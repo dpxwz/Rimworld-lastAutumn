@@ -1,0 +1,213 @@
+using System;
+using System.Collections.Generic;
+using CutsceneFramework;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+using Verse.AI;
+
+namespace LastAutumn;
+
+public sealed class LastAutumnCampaign : GameComponent
+{
+    private Building_EnergyTower tower;
+    private ChapterDef currentChapter;
+    private List<IncidentDef> fixedIncidentPool = new List<IncidentDef>();
+    private List<IncidentDef> randomIncidentPool = new List<IncidentDef>();
+    private List<IncidentDef> timedIncidentPool = new List<IncidentDef>();
+    private List<ChapterDef> pendingCutscenes = new List<ChapterDef>();
+
+    public LastAutumnCampaign(Game game)
+    {
+    }
+
+    public Building_EnergyTower Tower => tower;
+    public ChapterDef CurrentChapter => currentChapter;
+    public IReadOnlyList<IncidentDef> FixedIncidentPool => fixedIncidentPool;
+    public IReadOnlyList<IncidentDef> RandomIncidentPool => randomIncidentPool;
+    public IReadOnlyList<IncidentDef> TimedIncidentPool => timedIncidentPool;
+
+    public override void ExposeData()
+    {
+        Scribe_References.Look(ref tower, "energyTower");
+        Scribe_Defs.Look(ref currentChapter, "chapter");
+        Scribe_Collections.Look(ref fixedIncidentPool, "fixedIncidentPool", LookMode.Def);
+        Scribe_Collections.Look(ref randomIncidentPool, "randomIncidentPool", LookMode.Def);
+        Scribe_Collections.Look(ref timedIncidentPool, "timedIncidentPool", LookMode.Def);
+        Scribe_Collections.Look(ref pendingCutscenes, "pendingCutscenes", LookMode.Def);
+
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            fixedIncidentPool ??= new List<IncidentDef>();
+            randomIncidentPool ??= new List<IncidentDef>();
+            timedIncidentPool ??= new List<IncidentDef>();
+            pendingCutscenes ??= new List<ChapterDef>();
+        }
+    }
+
+    internal void StartCampaign(Map map)
+    {
+        if (currentChapter != null)
+            return;
+
+        ThingDef towerDef = LastAutumnDefs.LastAutumn_EnergyTower;
+        IntVec3 location = map == null ? IntVec3.Invalid : FindTowerSite(map, towerDef);
+        if (!location.IsValid)
+        {
+            Log.Error("[Last Autumn] Could not find a buildable site on the starting map for the energy tower.");
+            Messages.Message("LastAutumn_NoTowerSite".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        var building = (Building_EnergyTower)ThingMaker.MakeThing(towerDef);
+        building.SetFactionDirect(Faction.OfPlayer);
+        GenSpawn.Spawn(building, location, map, Rot4.North);
+        tower = building;
+        EnterChapter(LastAutumnDefs.LastAutumn_Chapter1);
+    }
+
+    internal bool TryCompleteUpgrade(Building_EnergyTowerUpgrade project)
+    {
+        ChapterDef next = currentChapter?.nextChapter;
+        if (next == null || next.upgradeProject != project.def || tower?.Spawned != true ||
+            tower.Map != project.Map || tower.Position != project.Position || tower.Faction != project.Faction)
+        {
+            return false;
+        }
+
+        EnterChapter(next);
+        return true;
+    }
+
+    internal void AdvanceUpgradeForDevMode(Building_EnergyTower building, ChapterDef next)
+    {
+        if (!Prefs.DevMode || building != tower || !building.Spawned || building.Faction != Faction.OfPlayer ||
+            next == null || currentChapter?.nextChapter != next)
+        {
+            return;
+        }
+
+        if (next.upgradeProject != null && building.FindUpgradeProject(next.upgradeProject) is Thing project)
+            project.Destroy(project is Blueprint or Frame ? DestroyMode.Cancel : DestroyMode.Vanish);
+
+        EnterChapter(next);
+    }
+
+    public override void GameComponentUpdate()
+    {
+        if (pendingCutscenes.Count == 0 || Current.ProgramState != ProgramState.Playing ||
+            Find.CurrentMap == null || CutsceneManager.IsPlaying || WorldComponent_GravshipController.CutsceneInProgress)
+        {
+            return;
+        }
+
+        ChapterDef chapter = pendingCutscenes[0];
+        if (tower?.Spawned != true || chapter?.entryCutscene == null)
+        {
+            pendingCutscenes.RemoveAt(0);
+            return;
+        }
+
+        var context = new CutsceneContext { TargetMap = tower.Map };
+        context.WithTarget("energyTower", tower)
+            .WithVar("chapterTitle", "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap));
+        if (CutsceneManager.Play(chapter.entryCutscene, context))
+            pendingCutscenes.RemoveAt(0);
+    }
+
+    private void EnterChapter(ChapterDef next)
+    {
+        ChapterDef previous = currentChapter;
+        RunEffects(previous?.onExit, previous, next);
+
+        currentChapter = next;
+        next.fixedIncidents?.ApplyTo(fixedIncidentPool);
+        next.randomIncidents?.ApplyTo(randomIncidentPool);
+        next.timedIncidents?.ApplyTo(timedIncidentPool);
+        tower.DirtyMapMesh(tower.Map);
+
+        if (next.entryCutscene != null)
+            pendingCutscenes.Add(next);
+
+        RunEffects(next.onEnter, previous, next);
+    }
+
+    private void RunEffects(List<ChapterEffect> effects, ChapterDef previous, ChapterDef next)
+    {
+        if (effects == null)
+            return;
+
+        foreach (ChapterEffect effect in effects)
+        {
+            try
+            {
+                effect.Apply(this, previous, next);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[Last Autumn] Chapter effect {effect?.GetType()} failed during transition to {next.defName}: {ex}");
+            }
+        }
+    }
+
+    private static IntVec3 FindTowerSite(Map map, ThingDef towerDef)
+    {
+        IntVec3 center = map.Center;
+        IntVec3 start = MapGenerator.PlayerStartSpotValid ? MapGenerator.PlayerStartSpot : IntVec3.Invalid;
+        if (CanPlaceTower(center, map, towerDef, start))
+            return center;
+
+        IntVec3 best = IntVec3.Invalid;
+        int bestDistance = int.MaxValue;
+        foreach (IntVec3 cell in CellRect.WholeMap(map))
+        {
+            int distance = cell.DistanceToSquared(center);
+            if (distance < bestDistance && CanPlaceTower(cell, map, towerDef, start))
+            {
+                best = cell;
+                bestDistance = distance;
+            }
+        }
+
+        return best;
+    }
+
+    private static bool CanPlaceTower(IntVec3 center, Map map, ThingDef towerDef, IntVec3 start)
+    {
+        CellRect footprint = GenAdj.OccupiedRect(center, Rot4.North, towerDef.size);
+        CellRect perimeter = footprint.ExpandedBy(1);
+        if (!perimeter.InBounds(map) || footprint.Contains(start) ||
+            !GenConstruct.CanBuildOnTerrain(towerDef, center, map, Rot4.North))
+        {
+            return false;
+        }
+
+        foreach (IntVec3 cell in footprint)
+        {
+            if (cell.InNoBuildEdgeArea(map))
+                return false;
+
+            foreach (Thing thing in cell.GetThingList(map))
+            {
+                if (thing is Building || thing is Pawn || thing is Skyfaller || thing.def.IsBlueprint ||
+                    (thing.def.category == ThingCategory.Item && GenSpawn.SpawningWipes(towerDef, thing.def)))
+                {
+                    return false;
+                }
+            }
+        }
+
+        foreach (IntVec3 cell in perimeter.EdgeCells)
+        {
+            bool sharesSide = (cell.x >= footprint.minX && cell.x <= footprint.maxX) ||
+                              (cell.z >= footprint.minZ && cell.z <= footprint.maxZ);
+            if (sharesSide && cell.Standable(map) && (!start.IsValid ||
+                map.reachability.CanReach(start, cell, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors))))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LastAutumn.ChapterDef Name="LastAutumn_Chapter" Abstract="True">
+    <towerGraphic>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8, 12)</drawSize>
+      <drawOffset>(0, 0, 3)</drawOffset>
+    </towerGraphic>
+  </LastAutumn.ChapterDef>
+
+  <LastAutumn.ChapterDef ParentName="LastAutumn_Chapter">
+    <defName>LastAutumn_Chapter1</defName>
+    <label>foundation</label>
+    <number>1</number>
+    <heatOutputPerSecond>40</heatOutputPerSecond>
+    <entryCutscene>LastAutumn_Chapter1Intro</entryCutscene>
+    <towerGraphic>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Site</texPath>
+    </towerGraphic>
+    <nextChapter>LastAutumn_Chapter2</nextChapter>
+  </LastAutumn.ChapterDef>
+  <LastAutumn.ChapterDef ParentName="LastAutumn_Chapter">
+    <defName>LastAutumn_Chapter2</defName>
+    <label>construction rig</label>
+    <number>2</number>
+    <heatOutputPerSecond>80</heatOutputPerSecond>
+    <entryCutscene>LastAutumn_Chapter2Intro</entryCutscene>
+    <towerGraphic>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>
+    </towerGraphic>
+    <upgradeProject>LastAutumn_EnergyTowerUpgradeRig</upgradeProject>
+    <nextChapter>LastAutumn_Chapter3</nextChapter>
+  </LastAutumn.ChapterDef>
+  <LastAutumn.ChapterDef ParentName="LastAutumn_Chapter">
+    <defName>LastAutumn_Chapter3</defName>
+    <label>boiler</label>
+    <number>3</number>
+    <heatOutputPerSecond>120</heatOutputPerSecond>
+    <entryCutscene>LastAutumn_Chapter3Intro</entryCutscene>
+    <towerGraphic>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Boiler</texPath>
+    </towerGraphic>
+    <upgradeProject>LastAutumn_EnergyTowerUpgradeBoiler</upgradeProject>
+    <nextChapter>LastAutumn_Chapter4</nextChapter>
+  </LastAutumn.ChapterDef>
+  <LastAutumn.ChapterDef ParentName="LastAutumn_Chapter">
+    <defName>LastAutumn_Chapter4</defName>
+    <label>furnace core</label>
+    <number>4</number>
+    <heatOutputPerSecond>180</heatOutputPerSecond>
+    <entryCutscene>LastAutumn_Chapter4Intro</entryCutscene>
+    <towerGraphic>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
+    </towerGraphic>
+    <upgradeProject>LastAutumn_EnergyTowerUpgradeCore</upgradeProject>
+    <nextChapter>LastAutumn_Chapter5</nextChapter>
+  </LastAutumn.ChapterDef>
+  <LastAutumn.ChapterDef ParentName="LastAutumn_Chapter">
+    <defName>LastAutumn_Chapter5</defName>
+    <label>completed tower</label>
+    <number>5</number>
+    <heatOutputPerSecond>240</heatOutputPerSecond>
+    <entryCutscene>LastAutumn_Chapter5Intro</entryCutscene>
+    <towerGraphic>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Complete</texPath>
+    </towerGraphic>
+    <upgradeProject>LastAutumn_EnergyTowerUpgradeComplete</upgradeProject>
+  </LastAutumn.ChapterDef>
+</Defs>

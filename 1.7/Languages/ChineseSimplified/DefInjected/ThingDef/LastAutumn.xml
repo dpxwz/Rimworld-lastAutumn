@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_EnergyTower.label>能量塔</LastAutumn_EnergyTower.label>
+  <LastAutumn_EnergyTower.description>最后的秋天的核心建设工程。</LastAutumn_EnergyTower.description>
+  <LastAutumn_EnergyTowerUpgradeRig.label>能量塔升级（施工井架）</LastAutumn_EnergyTowerUpgradeRig.label>
+  <LastAutumn_EnergyTowerUpgradeRig.description>运送材料并完成施工，以在原址升级能量塔。</LastAutumn_EnergyTowerUpgradeRig.description>
+  <LastAutumn_EnergyTowerUpgradeBoiler.label>能量塔升级（锅炉）</LastAutumn_EnergyTowerUpgradeBoiler.label>
+  <LastAutumn_EnergyTowerUpgradeBoiler.description>运送材料并完成施工，以在原址升级能量塔。</LastAutumn_EnergyTowerUpgradeBoiler.description>
+  <LastAutumn_EnergyTowerUpgradeCore.label>能量塔升级（炉芯）</LastAutumn_EnergyTowerUpgradeCore.label>
+  <LastAutumn_EnergyTowerUpgradeCore.description>运送材料并完成施工，以在原址升级能量塔。</LastAutumn_EnergyTowerUpgradeCore.description>
+  <LastAutumn_EnergyTowerUpgradeComplete.label>能量塔升级（完工塔体）</LastAutumn_EnergyTowerUpgradeComplete.label>
+  <LastAutumn_EnergyTowerUpgradeComplete.description>运送材料并完成施工，以在原址升级能量塔。</LastAutumn_EnergyTowerUpgradeComplete.description>
+</LanguageData>

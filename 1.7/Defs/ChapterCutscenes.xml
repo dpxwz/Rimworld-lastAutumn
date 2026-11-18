@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <CutsceneFramework.CutsceneDef Name="LastAutumn_ChapterIntro" Abstract="True">
+    <playbackMode>Cinematic</playbackMode>
+    <cameraTrack>
+      <li>
+        <duration>0.8</duration>
+        <to>
+          <targetKey>energyTower</targetKey>
+        </to>
+        <size>16</size>
+      </li>
+    </cameraTrack>
+    <subtitles>
+      <li>
+        <startTime>0.25</startTime>
+        <duration>2.25</duration>
+        <text>{chapterTitle}</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>30</fontSize>
+      </li>
+    </subtitles>
+  </CutsceneFramework.CutsceneDef>
+
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
+    <defName>LastAutumn_Chapter1Intro</defName>
+    <label>chapter 1 intro</label>
+  </CutsceneFramework.CutsceneDef>
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
+    <defName>LastAutumn_Chapter2Intro</defName>
+    <label>chapter 2 intro</label>
+  </CutsceneFramework.CutsceneDef>
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
+    <defName>LastAutumn_Chapter3Intro</defName>
+    <label>chapter 3 intro</label>
+  </CutsceneFramework.CutsceneDef>
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
+    <defName>LastAutumn_Chapter4Intro</defName>
+    <label>chapter 4 intro</label>
+  </CutsceneFramework.CutsceneDef>
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
+    <defName>LastAutumn_Chapter5Intro</defName>
+    <label>chapter 5 intro</label>
+  </CutsceneFramework.CutsceneDef>
+</Defs>

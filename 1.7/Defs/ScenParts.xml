@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenPartDef>
+    <defName>LastAutumn_Enable</defName>
+    <label>enable The Last Autumn</label>
+    <description>Begin with an energy tower foundation on the starting map and advance the story by upgrading it.</description>
+    <category>Misc</category>
+    <scenPartClass>LastAutumn.ScenPart_LastAutumn</scenPartClass>
+    <maxUses>1</maxUses>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+    <summaryPriority>1000</summaryPriority>
+  </ScenPartDef>
+</Defs>

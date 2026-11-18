@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ChapterStatus>Chapter {0} · {1}</LastAutumn_ChapterStatus>
+  <LastAutumn_Upgrade>Upgrade to {0}</LastAutumn_Upgrade>
+  <LastAutumn_UpgradeDesc>Place an upgrade blueprint over the energy tower. Constructors must deliver the required materials and finish the work.</LastAutumn_UpgradeDesc>
+  <LastAutumn_DevAdvanceUpgrade>DEV: Advance to {0}</LastAutumn_DevAdvanceUpgrade>
+  <LastAutumn_DevAdvanceUpgradeDesc>Skip materials and construction work to advance immediately. Any current upgrade project is canceled using the standard construction rules.</LastAutumn_DevAdvanceUpgradeDesc>
+  <LastAutumn_SelectUpgrade>Select upgrade project</LastAutumn_SelectUpgrade>
+  <LastAutumn_SelectUpgradeDesc>Select the current blueprint or frame to check progress or cancel construction.</LastAutumn_SelectUpgradeDesc>
+  <LastAutumn_UpgradeRequiresTower>This upgrade can only be placed at the energy tower's site.</LastAutumn_UpgradeRequiresTower>
+  <LastAutumn_NoTowerSite>The Last Autumn could not find a site for the energy tower on the starting map.</LastAutumn_NoTowerSite>
+  <LastAutumn_HeatOutput>Heat output: {0}/s</LastAutumn_HeatOutput>
+  <LastAutumn_HeatDemand>Heat required at full output: {0}/s</LastAutumn_HeatDemand>
+  <LastAutumn_HeatConnected>Connected to the energy tower</LastAutumn_HeatConnected>
+  <LastAutumn_HeatDisconnected>No pipe connection to the energy tower</LastAutumn_HeatDisconnected>
+  <LastAutumn_RadiatorNeedsWall>The mounting side must be backed by a wall along its full length.</LastAutumn_RadiatorNeedsWall>
+  <LastAutumn_PipeAlreadyPresent>A heating pipe or heating pipe project already occupies this tile.</LastAutumn_PipeAlreadyPresent>
+</LanguageData>

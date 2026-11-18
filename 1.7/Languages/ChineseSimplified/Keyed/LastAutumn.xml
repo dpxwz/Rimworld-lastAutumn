@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ChapterStatus>第 {0} 章 · {1}</LastAutumn_ChapterStatus>
+  <LastAutumn_Upgrade>升级为{0}</LastAutumn_Upgrade>
+  <LastAutumn_UpgradeDesc>在原址放置能量塔升级蓝图。殖民者需要运送所需材料并完成施工。</LastAutumn_UpgradeDesc>
+  <LastAutumn_DevAdvanceUpgrade>DEV：立即升级为{0}</LastAutumn_DevAdvanceUpgrade>
+  <LastAutumn_DevAdvanceUpgradeDesc>跳过材料和工时，立即进入下一建造阶段。正在进行的升级工程会按原版规则取消。</LastAutumn_DevAdvanceUpgradeDesc>
+  <LastAutumn_SelectUpgrade>选择升级工程</LastAutumn_SelectUpgrade>
+  <LastAutumn_SelectUpgradeDesc>选中当前的蓝图或框架，可查看施工进度或取消工程。</LastAutumn_SelectUpgradeDesc>
+  <LastAutumn_UpgradeRequiresTower>此升级只能在能量塔原址启动。</LastAutumn_UpgradeRequiresTower>
+  <LastAutumn_NoTowerSite>最后的秋天未能在初始地图上找到可放置能量塔的位置。</LastAutumn_NoTowerSite>
+  <LastAutumn_HeatOutput>供热量 {0}／秒</LastAutumn_HeatOutput>
+  <LastAutumn_HeatDemand>全功率需热量 {0}／秒</LastAutumn_HeatDemand>
+  <LastAutumn_HeatConnected>已接通能量塔</LastAutumn_HeatConnected>
+  <LastAutumn_HeatDisconnected>管道未接通能量塔</LastAutumn_HeatDisconnected>
+  <LastAutumn_RadiatorNeedsWall>安装侧需要沿全长紧邻墙面。</LastAutumn_RadiatorNeedsWall>
+  <LastAutumn_PipeAlreadyPresent>此处已有供暖管道或管道工程。</LastAutumn_PipeAlreadyPresent>
+</LanguageData>

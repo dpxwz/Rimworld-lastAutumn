@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_EnergyTower</defName>
+    <label>energy tower</label>
+    <description>The central construction project of The Last Autumn.</description>
+    <thingClass>LastAutumn.Building_EnergyTower</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Site</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8, 12)</drawSize>
+      <drawOffset>(0, 0, 3)</drawOffset>
+    </graphicData>
+    <size>(7, 7)</size>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase" Name="LastAutumn_UpgradeProject" Abstract="True">
+    <description>Deliver materials and complete construction to upgrade the energy tower at this site.</description>
+    <thingClass>LastAutumn.Building_EnergyTowerUpgrade</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_EnergyTowerUpgrade</li>
+    </placeWorkers>
+    <size>(7, 7)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <clearBuildingArea>false</clearBuildingArea>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <deconstructible>false</deconstructible>
+    </building>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8, 12)</drawSize>
+      <drawOffset>(0, 0, 3)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_UpgradeProject">
+    <defName>LastAutumn_EnergyTowerUpgradeRig</defName>
+    <label>energy tower upgrade (construction rig)</label>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>
+    </graphicData>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>400</WorkToBuild>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_UpgradeProject">
+    <defName>LastAutumn_EnergyTowerUpgradeBoiler</defName>
+    <label>energy tower upgrade (boiler)</label>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Boiler</texPath>
+    </graphicData>
+    <costList>
+      <Steel>60</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_UpgradeProject">
+    <defName>LastAutumn_EnergyTowerUpgradeCore</defName>
+    <label>energy tower upgrade (furnace core)</label>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
+    </graphicData>
+    <costList>
+      <Steel>80</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>800</WorkToBuild>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_UpgradeProject">
+    <defName>LastAutumn_EnergyTowerUpgradeComplete</defName>
+    <label>energy tower upgrade (completed tower)</label>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Complete</texPath>
+    </graphicData>
+    <costList>
+      <Steel>100</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>1000</WorkToBuild>
+    </statBases>
+  </ThingDef>
+</Defs>

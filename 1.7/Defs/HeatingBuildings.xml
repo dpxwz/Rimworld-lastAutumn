@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="LastAutumn_RadiatorBase" ParentName="BuildingBase" Abstract="True">
+    <description>A radiator that uses heat from the energy tower to warm its room. Connect it to the tower with heating pipes.</description>
+    <thingClass>LastAutumn.Building_Radiator</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>30</pathCost>
+    <constructEffect>ConstructMetal</constructEffect>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawRotated>false</drawRotated>
+      <drawOffset>(0, 0, 0.140625)</drawOffset>
+    </graphicData>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_RadiatorBase">
+    <defName>LastAutumn_CastRadiatorSmall</defName>
+    <label>cast radiator (1×1)</label>
+    <uiOrder>3100</uiOrder>
+    <size>(1, 1)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/CastRadiator1x1/CastRadiator1x1</texPath>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>250</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>21</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>15</heatRequiredPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_RadiatorBase">
+    <defName>LastAutumn_CastRadiatorLong</defName>
+    <label>cast radiator (1×2)</label>
+    <uiOrder>3110</uiOrder>
+    <size>(1, 2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/CastRadiator1x2/CastRadiator1x2</texPath>
+      <drawSize>(1, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>400</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>35</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>34</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>24</heatRequiredPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_RadiatorBase">
+    <defName>LastAutumn_ManifoldRadiator</defName>
+    <label>manifold radiator (2×2)</label>
+    <uiOrder>3120</uiOrder>
+    <size>(2, 2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/ManifoldRadiator2x2/ManifoldRadiator2x2</texPath>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>650</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>60</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>45</heatRequiredPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_RadiatorBase">
+    <defName>LastAutumn_WallRadiatorSmall</defName>
+    <label>wall radiator (1×1)</label>
+    <uiOrder>3130</uiOrder>
+    <size>(1, 1)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/WallRadiator1x1/WallRadiator1x1</texPath>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <WorkToBuild>220</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>16</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>12</heatRequiredPerSecond>
+        <wallOffset>(0, 0, -1)</wallOffset>
+      </li>
+    </modExtensions>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_WallRadiator</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_RadiatorBase">
+    <defName>LastAutumn_WallRadiatorLong</defName>
+    <label>wall radiator (1×2)</label>
+    <uiOrder>3140</uiOrder>
+    <size>(1, 2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/WallRadiator1x2/WallRadiator1x2</texPath>
+      <drawSize>(1, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>350</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>30</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>22</heatRequiredPerSecond>
+        <wallOffset>(-1, 0, 0)</wallOffset>
+      </li>
+    </modExtensions>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_WallRadiator</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef Name="LastAutumn_HeatingPipeBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>LastAutumn.Building_HeatingPipe</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <altitudeLayer>Conduits</altitudeLayer>
+    <passability>Standable</passability>
+    <rotatable>false</rotatable>
+    <clearBuildingArea>false</clearBuildingArea>
+    <constructEffect>ConstructMetal</constructEffect>
+    <drawStyleCategory>Conduits</drawStyleCategory>
+    <uiIconPath>Things/Building/LastAutumn/Pipes/HeatingPipe_Horizontal</uiIconPath>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+      <canConstructInCorner>true</canConstructInCorner>
+      <blueprintGraphicData>
+        <texPath>Things/Building/LastAutumn/Pipes/HeatingPipe_Horizontal</texPath>
+      </blueprintGraphicData>
+    </building>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>50</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_HeatingPipe</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_HeatingPipeBase">
+    <defName>LastAutumn_HeatingPipe</defName>
+    <label>heating pipe</label>
+    <description>Carries heat from the energy tower to radiators. Connects to both surface and underground heating pipes.</description>
+    <uiOrder>3150</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Pipes/HeatingPipe_Horizontal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <modExtensions>
+      <li Class="LastAutumn.HeatingPipeGraphic">
+        <verticalTexture>Things/Building/LastAutumn/Pipes/HeatingPipe_Vertical</verticalTexture>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_HeatingPipeBase">
+    <defName>LastAutumn_HeatingPipeUnderground</defName>
+    <label>underground heating pipe</label>
+    <description>A concealed heating pipe that connects to the same network as surface pipes.</description>
+    <uiOrder>3160</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Pipes/HeatingPipe_Underground</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </ThingDef>
+</Defs>

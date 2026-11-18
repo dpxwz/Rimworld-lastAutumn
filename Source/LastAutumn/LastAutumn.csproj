@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\SteamLibrary\steamapps\common\RimWorld</RimWorldDir>
+    <CutsceneFrameworkDll Condition="'$(CutsceneFrameworkDll)' == ''">$(MSBuildProjectDirectory)\..\..\..\Cutscene-framework\1.7\Assemblies\CutsceneFramework.dll</CutsceneFrameworkDll>
+  </PropertyGroup>
+
+  <!-- Compile against the installed RimWorld 1.7 Waylith runtime instead of SDK reference assemblies. -->
+  <Target Name="ResolveAssemblyReferences" />
+  <Target Name="ResolvePackageAssets" />
+
+  <ItemGroup>
+    <ReferencePath Include="$(RimWorldDir)\System.Private.CoreLib.dll" />
+    <ReferencePath Include="$(RimWorldDir)\System.Runtime.dll" />
+    <ReferencePath Include="$(RimWorldDir)\System.Collections.dll" />
+    <ReferencePath Include="$(RimWorldDir)\Assembly-CSharp.dll" />
+    <ReferencePath Include="$(RimWorldDir)\UnityStubs.dll" />
+    <ReferencePath Include="$(RimWorldDir)\Waylith.UnityCompat.dll" />
+    <ReferencePath Include="$(CutsceneFrameworkDll)" />
+  </ItemGroup>
+</Project>

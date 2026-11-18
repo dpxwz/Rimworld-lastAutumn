@@ -1,0 +1,81 @@
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace LastAutumn;
+
+public sealed class RadiatorProperties : DefModExtension
+{
+    public float heatRequiredPerSecond = 1f;
+    public IntVec3 wallOffset = IntVec3.Zero;
+
+    internal bool HasWallSupport(IntVec3 position, Rot4 rotation, ThingDef def, Map map)
+    {
+        if (wallOffset == IntVec3.Zero)
+            return true;
+
+        IntVec3 offset = wallOffset.RotatedBy(rotation);
+        CellRect footprint = GenAdj.OccupiedRect(position, rotation, def.size);
+        foreach (IntVec3 cell in footprint)
+        {
+            IntVec3 wallCell = cell + offset;
+            if (footprint.Contains(wallCell))
+                continue;
+
+            if (!wallCell.InBounds(map) || wallCell.GetEdifice(map)?.def.building.supportsWallAttachments != true)
+                return false;
+        }
+
+        return true;
+    }
+}
+
+public sealed class Building_Radiator : Building_HeatingNode
+{
+    private RadiatorProperties Properties => def.GetModExtension<RadiatorProperties>();
+    private CompTempControl TemperatureControl => GetComp<CompTempControl>();
+    private bool HasWallSupport => Properties.HasWallSupport(Position, Rotation, def, Map);
+
+    public float HeatRequiredPerSecond => Properties.heatRequiredPerSecond;
+
+    internal bool NeedsHeat()
+    {
+        Room room = Position.GetRoom(Map);
+        return room != null && !room.UsesOutdoorTemperature &&
+            room.Temperature < Mathf.Min(TemperatureControl.TargetTemperature, 120f) && HasWallSupport;
+    }
+
+    internal void HeatRoom(float supplyFraction)
+    {
+        CompTempControl control = TemperatureControl;
+        float efficiency = Mathf.InverseLerp(120f, 20f, AmbientTemperature);
+        float energy = control.Props.energyPerSecond * efficiency * supplyFraction;
+        float change = GenTemperature.ControlTemperatureTempChange(Position, Map, energy, control.TargetTemperature);
+        if (change > 0f)
+            Position.GetRoom(Map).Temperature += change;
+    }
+
+    public override string GetInspectString()
+    {
+        string details = base.GetInspectString();
+        if (!Spawned)
+            return details;
+
+        string status = !HasWallSupport ? "LastAutumn_RadiatorNeedsWall" :
+            Map.GetComponent<HeatingNetwork>().IsConnected(this) ? "LastAutumn_HeatConnected" : "LastAutumn_HeatDisconnected";
+        string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" + status.Translate();
+        return string.IsNullOrEmpty(details) ? heating : details + "\n" + heating;
+    }
+}
+
+public sealed class PlaceWorker_WallRadiator : PlaceWorker
+{
+    public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot,
+        Map map, Thing thingToIgnore = null, Thing thing = null)
+    {
+        var def = (ThingDef)checkingDef;
+        return def.GetModExtension<RadiatorProperties>().HasWallSupport(loc, rot, def, map)
+            ? AcceptanceReport.WasAccepted
+            : new AcceptanceReport("LastAutumn_RadiatorNeedsWall".Translate());
+    }
+}

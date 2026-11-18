@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>The Last Autumn</name>
+  <author>Alan</author>
+  <packageId>alan.lastautumn</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>alan.cutsceneframework</packageId>
+      <displayName>Cutscene Framework</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>alan.cutsceneframework</li>
+  </loadAfter>
+  <description>An opt-in scenario extension about building the Energy Tower.</description>
+</ModMetaData>
