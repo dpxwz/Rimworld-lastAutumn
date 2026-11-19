@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <LastAutumn_CoalDrilling.labelShort>煤矿钻井</LastAutumn_CoalDrilling.labelShort>
-  <LastAutumn_CoalDrilling.pawnLabel>钻井工</LastAutumn_CoalDrilling.pawnLabel>
-  <LastAutumn_CoalDrilling.gerundLabel>钻采煤矿</LastAutumn_CoalDrilling.gerundLabel>
-  <LastAutumn_CoalDrilling.description>操作人力煤矿钻井和高效煤矿钻井，开采煤矿。</LastAutumn_CoalDrilling.description>
-  <LastAutumn_CoalDrilling.verb>钻采煤矿</LastAutumn_CoalDrilling.verb>
-</LanguageData>
