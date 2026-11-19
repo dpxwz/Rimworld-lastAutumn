@@ -36,6 +36,7 @@ public sealed class IceAgeClimate : GameComponent
     private const int TicksPerClimateStep = 2 * GenDate.TicksPerDay;
     private const int MaximumCooling = 100;
     private const float SkyGlowLossPerStep = 0.008f;
+    private const float MinimumSkyGlowMultiplier = 0.2f;
 
     // RimWorld caches these values on the tile without a public invalidation method.
     private static readonly AccessTools.FieldRef<Tile, float?> MinTemperature =
@@ -55,7 +56,8 @@ public sealed class IceAgeClimate : GameComponent
 
     internal int TemperatureOffset => debugTemperatureOffset - appliedCooling;
 
-    internal static float SkyGlowMultiplier => Math.Max(0f, 1f - ElapsedClimateSteps * SkyGlowLossPerStep);
+    internal static float SkyGlowMultiplier =>
+        Math.Max(MinimumSkyGlowMultiplier, 1f - ElapsedClimateSteps * SkyGlowLossPerStep);
 
     private static int ElapsedClimateSteps => Find.TickManager.TicksGame / TicksPerClimateStep;
 

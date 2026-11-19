@@ -3,7 +3,7 @@
   <GameConditionDef>
     <defName>LastAutumn_IceAge</defName>
     <label>ice age</label>
-    <description>The planet's surface cools by 1°C every two days. After 200 days, it settles at 100°C below its original climate. Biomes shift as the planet cools. Every two days, the sky light multiplier drops by 0.8 percentage points until it reaches zero. It applies to the sky light at any time of day and in any weather.\n\nCurrent temperature change: {0}\nSky light is currently multiplied by {1}.</description>
+    <description>The planet's surface cools by 1°C every two days. After 200 days, it settles at 100°C below its original climate. Biomes shift as the planet cools. Every two days, the sky light multiplier drops by 0.8 percentage points. It reaches 20% on day 200 and stays there. It applies to the sky light at any time of day and in any weather.\n\nCurrent temperature change: {0}\nSky light is currently multiplied by {1}.</description>
     <conditionClass>LastAutumn.GameCondition_IceAge</conditionClass>
     <natural>false</natural>
   </GameConditionDef>
