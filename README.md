@@ -18,7 +18,7 @@
 dotnet build Source/LastAutumn/LastAutumn.csproj -c Release
 ```
 
-在项目根目录使用 .NET 9 SDK 构建。默认使用本机的 RimWorld 1.7 Waylith 安装与相邻 `Cutscene-framework` 项目编译出的 DLL。可用 MSBuild 属性 `RimWorldDir` 和 `CutsceneFrameworkDll` 覆盖路径。构建输出位于 `1.7/Assemblies/LastAutumn.dll`。安装时将 `About`、`LoadFolders.xml`、`1.7` 和 `Textures` 一起放进同一个 Mod 目录。
+在项目根目录使用 .NET 9 SDK 构建。默认使用本机的 RimWorld 1.7 Waylith 安装、Steam 创意工坊安装的 Harmony，以及相邻 `Cutscene-framework` 项目编译出的 DLL。可用 MSBuild 属性 `RimWorldDir`、`HarmonyDll` 和 `CutsceneFrameworkDll` 覆盖路径。构建输出位于 `1.7/Assemblies/LastAutumn.dll`。安装时将 `About`、`LoadFolders.xml`、`1.7` 和 `Textures` 一起放进同一个 Mod 目录。
 
 ## 扩展章节
 

@@ -5,6 +5,9 @@
   <LastAutumn_UpgradeDesc>Place an upgrade blueprint over the energy tower. Constructors must deliver the required materials and finish the work.</LastAutumn_UpgradeDesc>
   <LastAutumn_DevAdvanceUpgrade>DEV: Advance to {0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>Skip materials and construction work to advance immediately. Any current upgrade project is canceled using the standard construction rules.</LastAutumn_DevAdvanceUpgradeDesc>
+  <LastAutumn_DevRaiseMapTemperature>Raise map temperature by 10 °C</LastAutumn_DevRaiseMapTemperature>
+  <LastAutumn_DevLowerMapTemperature>Lower map temperature by 10 °C</LastAutumn_DevLowerMapTemperature>
+  <LastAutumn_DevMapTemperatureOffset>Map temperature offset: {0} °C</LastAutumn_DevMapTemperatureOffset>
   <LastAutumn_SelectUpgrade>Select upgrade project</LastAutumn_SelectUpgrade>
   <LastAutumn_SelectUpgradeDesc>Select the current blueprint or frame to check progress or cancel construction.</LastAutumn_SelectUpgradeDesc>
   <LastAutumn_UpgradeRequiresTower>This upgrade can only be placed at the energy tower's site.</LastAutumn_UpgradeRequiresTower>
