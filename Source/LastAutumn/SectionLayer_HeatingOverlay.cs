@@ -4,10 +4,17 @@ using Verse;
 
 namespace LastAutumn;
 
+[StaticConstructorOnStartup]
 public sealed class SectionLayer_HeatingOverlay : SectionLayer
 {
-    private static Material pipeMaterial;
-    private static Material portMaterial;
+    private static readonly Material PipeMaterial;
+    private static readonly Material PortMaterial;
+
+    static SectionLayer_HeatingOverlay()
+    {
+        PipeMaterial = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(0.25f, 0.85f, 1f));
+        PortMaterial = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(1f, 0.75f, 0.32f));
+    }
 
     public SectionLayer_HeatingOverlay(Section section) : base(section)
     {
@@ -33,8 +40,6 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
             if (!network.HasPortAt(cell) || cell.Fogged(Map))
                 continue;
 
-            pipeMaterial ??= MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(0.25f, 0.85f, 1f));
-            portMaterial ??= MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(1f, 0.75f, 0.32f));
             bool pipe = network.HasPipeAt(cell);
             Vector3 center = cell.ToVector3ShiftedWithAltitude(AltitudeLayer.MapDataOverlay);
             bool linked = false;
@@ -47,7 +52,7 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
 
                 Vector3 midpoint = center + new Vector3(step.x * 0.25f, 0f, step.z * 0.25f);
                 Vector2 size = step.x == 0 ? new Vector2(0.13f, 0.5f) : new Vector2(0.5f, 0.13f);
-                Printer_Plane.PrintPlane(this, midpoint, size, pipeMaterial, topVerticesAltitudeBias: 0f);
+                Printer_Plane.PrintPlane(this, midpoint, size, PipeMaterial, topVerticesAltitudeBias: 0f);
                 linked = true;
             }
 
@@ -56,7 +61,7 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
                 bool device = network.HasDeviceAt(cell);
                 Vector3 marker = center + new Vector3(0f, 0.001f, 0f);
                 float width = device ? 0.31f : 0.23f;
-                Printer_Plane.PrintPlane(this, marker, new Vector2(width, width), device ? portMaterial : pipeMaterial,
+                Printer_Plane.PrintPlane(this, marker, new Vector2(width, width), device ? PortMaterial : PipeMaterial,
                     topVerticesAltitudeBias: 0f);
             }
         }
