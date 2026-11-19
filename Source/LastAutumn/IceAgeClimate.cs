@@ -10,7 +10,7 @@ namespace LastAutumn;
 public sealed class GameCondition_IceAge : GameCondition
 {
     public override string Description => base.Description.Formatted(
-        (-(float)Current.Game.GetComponent<IceAgeClimate>().AppliedCooling).ToStringTemperatureOffset("F0"));
+        ((float)Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset).ToStringTemperatureOffset("F0"));
 }
 
 public sealed class IceAgeClimate : GameComponent
@@ -28,16 +28,18 @@ public sealed class IceAgeClimate : GameComponent
 
     private bool enabled;
     private int appliedCooling;
+    private int debugTemperatureOffset;
 
     public IceAgeClimate(Game game)
     {
     }
 
-    internal int AppliedCooling => appliedCooling;
+    internal int TemperatureOffset => debugTemperatureOffset - appliedCooling;
 
     public override void ExposeData()
     {
         Scribe_Values.Look(ref appliedCooling, "appliedCooling", 0);
+        Scribe_Values.Look(ref debugTemperatureOffset, "debugTemperatureOffset", 0);
     }
 
     public override void FinalizeInit()
@@ -66,19 +68,28 @@ public sealed class IceAgeClimate : GameComponent
     private void UpdateClimate()
     {
         int targetCooling = Math.Min(Find.TickManager.TicksGame / TicksPerDegree, MaximumCooling);
-        int decrease = targetCooling - appliedCooling;
-        if (decrease <= 0)
-            return;
+        if (targetCooling > appliedCooling)
+            ApplyClimate(targetCooling, debugTemperatureOffset);
+    }
 
+    internal void AdjustTemperatureForDebug(int change)
+    {
+        ApplyClimate(appliedCooling, debugTemperatureOffset + change);
+    }
+
+    private void ApplyClimate(int targetCooling, int targetDebugOffset)
+    {
+        int change = targetDebugOffset - targetCooling - TemperatureOffset;
         SurfaceLayer surface = Find.WorldGrid.Surface;
         foreach (Tile tile in surface.Tiles)
         {
-            tile.temperature -= decrease;
+            tile.temperature += change;
             MinTemperature(tile) = null;
             MaxTemperature(tile) = null;
         }
-        // The game serializes tile temperatures. Only apply the missing degrees after loading.
+        // The game serializes tile temperatures. Store both offsets so only their differences are applied later.
         appliedCooling = targetCooling;
+        debugTemperatureOffset = targetDebugOffset;
         Find.World.tileTemperatures.ClearCaches();
 
         List<BiomeDef> candidates = DefDatabase<BiomeDef>.AllDefsListForReading.FindAll(biome =>
