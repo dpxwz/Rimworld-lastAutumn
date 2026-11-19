@@ -232,4 +232,159 @@
       <shaderType>Transparent</shaderType>
     </graphicData>
   </ThingDef>
+
+  <ThingDef Name="LastAutumn_AdvancedRadiatorBase" ParentName="LastAutumn_RadiatorBase" Abstract="True">
+    <researchPrerequisites Inherit="False">
+      <li>LastAutumn_AdvancedHeatingFacilities</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- Advanced radiator balance values are placeholders. -->
+  <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
+    <defName>LastAutumn_AdvancedCastRadiatorSmall</defName>
+    <label>advanced cast radiator (1×1)</label>
+    <uiOrder>3170</uiOrder>
+    <size>(1, 1)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/AdvancedCastRadiator1x1/AdvancedCastRadiator1x1</texPath>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>350</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>30</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>18</heatRequiredPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
+    <defName>LastAutumn_AdvancedCastRadiatorLong</defName>
+    <label>advanced cast radiator (1×2)</label>
+    <uiOrder>3180</uiOrder>
+    <size>(1, 2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/AdvancedCastRadiator1x2/AdvancedCastRadiator1x2</texPath>
+      <drawSize>(1, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>550</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>48</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>29</heatRequiredPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
+    <defName>LastAutumn_AdvancedManifoldRadiator</defName>
+    <label>advanced manifold radiator (2×2)</label>
+    <uiOrder>3190</uiOrder>
+    <size>(2, 2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/AdvancedManifoldRadiator2x2/AdvancedManifoldRadiator2x2</texPath>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>225</MaxHitPoints>
+      <WorkToBuild>850</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>85</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>84</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>54</heatRequiredPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
+    <defName>LastAutumn_AdvancedWallRadiatorSmall</defName>
+    <label>advanced wall radiator (1×1)</label>
+    <uiOrder>3200</uiOrder>
+    <size>(1, 1)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/AdvancedWallRadiator1x1/AdvancedWallRadiator1x1</texPath>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>300</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>23</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>14</heatRequiredPerSecond>
+        <wallOffset>(0, 0, -1)</wallOffset>
+      </li>
+    </modExtensions>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_WallRadiator</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
+    <defName>LastAutumn_AdvancedWallRadiatorLong</defName>
+    <label>advanced wall radiator (1×2)</label>
+    <uiOrder>3210</uiOrder>
+    <size>(1, 2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Radiators/AdvancedWallRadiator1x2/AdvancedWallRadiator1x2</texPath>
+      <drawSize>(1, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>125</MaxHitPoints>
+      <WorkToBuild>480</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>42</energyPerSecond>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.RadiatorProperties">
+        <heatRequiredPerSecond>26</heatRequiredPerSecond>
+        <wallOffset>(-1, 0, 0)</wallOffset>
+      </li>
+    </modExtensions>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_WallRadiator</li>
+    </placeWorkers>
+  </ThingDef>
 </Defs>
