@@ -11,8 +11,8 @@
   <LastAutumn_NoTowerSite>最后的秋天未能在初始地图上找到可放置能量塔的位置。</LastAutumn_NoTowerSite>
   <LastAutumn_HeatOutput>供热量 {0}／秒</LastAutumn_HeatOutput>
   <LastAutumn_HeatDemand>全功率需热量 {0}／秒</LastAutumn_HeatDemand>
-  <LastAutumn_HeatConnected>已接通能量塔</LastAutumn_HeatConnected>
-  <LastAutumn_HeatDisconnected>管道未接通能量塔</LastAutumn_HeatDisconnected>
+  <LastAutumn_HeatConnected>已接通热源</LastAutumn_HeatConnected>
+  <LastAutumn_HeatDisconnected>管道未接通热源</LastAutumn_HeatDisconnected>
   <LastAutumn_RadiatorNeedsWall>安装侧需要沿全长紧邻墙面。</LastAutumn_RadiatorNeedsWall>
   <LastAutumn_PipeAlreadyPresent>此处已有供暖管道或管道工程。</LastAutumn_PipeAlreadyPresent>
 </LanguageData>

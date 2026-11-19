@@ -1,27 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CastRadiatorSmall.label>铸铁暖气片（1×1）</LastAutumn_CastRadiatorSmall.label>
-  <LastAutumn_CastRadiatorSmall.description>用供暖管道接通能量塔，再消耗管道提供的热量为房间升温。</LastAutumn_CastRadiatorSmall.description>
+  <LastAutumn_CastRadiatorSmall.description>用供暖管道接通热源，再消耗管道提供的热量为房间升温。</LastAutumn_CastRadiatorSmall.description>
   <LastAutumn_CastRadiatorLong.label>铸铁暖气片（1×2）</LastAutumn_CastRadiatorLong.label>
-  <LastAutumn_CastRadiatorLong.description>用供暖管道接通能量塔，再消耗管道提供的热量为房间升温。</LastAutumn_CastRadiatorLong.description>
+  <LastAutumn_CastRadiatorLong.description>用供暖管道接通热源，再消耗管道提供的热量为房间升温。</LastAutumn_CastRadiatorLong.description>
   <LastAutumn_ManifoldRadiator.label>双排暖气片（2×2）</LastAutumn_ManifoldRadiator.label>
-  <LastAutumn_ManifoldRadiator.description>用供暖管道接通能量塔，再消耗管道提供的热量为房间升温。</LastAutumn_ManifoldRadiator.description>
+  <LastAutumn_ManifoldRadiator.description>用供暖管道接通热源，再消耗管道提供的热量为房间升温。</LastAutumn_ManifoldRadiator.description>
   <LastAutumn_WallRadiatorSmall.label>挂壁暖气片（1×1）</LastAutumn_WallRadiatorSmall.label>
-  <LastAutumn_WallRadiatorSmall.description>紧贴墙面安装。用供暖管道接通能量塔后为房间升温。</LastAutumn_WallRadiatorSmall.description>
+  <LastAutumn_WallRadiatorSmall.description>紧贴墙面安装。用供暖管道接通热源后为房间升温。</LastAutumn_WallRadiatorSmall.description>
   <LastAutumn_WallRadiatorLong.label>挂壁暖气片（1×2）</LastAutumn_WallRadiatorLong.label>
-  <LastAutumn_WallRadiatorLong.description>沿长边紧贴墙面安装。用供暖管道接通能量塔后为房间升温。</LastAutumn_WallRadiatorLong.description>
+  <LastAutumn_WallRadiatorLong.description>沿长边紧贴墙面安装。用供暖管道接通热源后为房间升温。</LastAutumn_WallRadiatorLong.description>
   <LastAutumn_HeatingPipe.label>供暖管道</LastAutumn_HeatingPipe.label>
-  <LastAutumn_HeatingPipe.description>把能量塔的热量输送给暖气片。可与地下供暖管道混接。</LastAutumn_HeatingPipe.description>
+  <LastAutumn_HeatingPipe.description>把能量塔和蒸汽枢纽的热量输送给暖气片。可与地下供暖管道混接。</LastAutumn_HeatingPipe.description>
   <LastAutumn_HeatingPipeUnderground.label>地下供暖管道</LastAutumn_HeatingPipeUnderground.label>
   <LastAutumn_HeatingPipeUnderground.description>铺设后隐藏在地面下，可与普通供暖管道混接。</LastAutumn_HeatingPipeUnderground.description>
   <LastAutumn_AdvancedCastRadiatorSmall.label>高级铸铁暖气片（1×1）</LastAutumn_AdvancedCastRadiatorSmall.label>
-  <LastAutumn_AdvancedCastRadiatorSmall.description>用供暖管道接通能量塔，再消耗管道提供的热量为房间升温。</LastAutumn_AdvancedCastRadiatorSmall.description>
+  <LastAutumn_AdvancedCastRadiatorSmall.description>用供暖管道接通热源，再消耗管道提供的热量为房间升温。</LastAutumn_AdvancedCastRadiatorSmall.description>
   <LastAutumn_AdvancedCastRadiatorLong.label>高级铸铁暖气片（1×2）</LastAutumn_AdvancedCastRadiatorLong.label>
-  <LastAutumn_AdvancedCastRadiatorLong.description>用供暖管道接通能量塔，再消耗管道提供的热量为房间升温。</LastAutumn_AdvancedCastRadiatorLong.description>
+  <LastAutumn_AdvancedCastRadiatorLong.description>用供暖管道接通热源，再消耗管道提供的热量为房间升温。</LastAutumn_AdvancedCastRadiatorLong.description>
   <LastAutumn_AdvancedManifoldRadiator.label>高级双排暖气片（2×2）</LastAutumn_AdvancedManifoldRadiator.label>
-  <LastAutumn_AdvancedManifoldRadiator.description>用供暖管道接通能量塔，再消耗管道提供的热量为房间升温。</LastAutumn_AdvancedManifoldRadiator.description>
+  <LastAutumn_AdvancedManifoldRadiator.description>用供暖管道接通热源，再消耗管道提供的热量为房间升温。</LastAutumn_AdvancedManifoldRadiator.description>
   <LastAutumn_AdvancedWallRadiatorSmall.label>高级挂壁暖气片（1×1）</LastAutumn_AdvancedWallRadiatorSmall.label>
-  <LastAutumn_AdvancedWallRadiatorSmall.description>紧贴墙面安装。用供暖管道接通能量塔后为房间升温。</LastAutumn_AdvancedWallRadiatorSmall.description>
+  <LastAutumn_AdvancedWallRadiatorSmall.description>紧贴墙面安装。用供暖管道接通热源后为房间升温。</LastAutumn_AdvancedWallRadiatorSmall.description>
   <LastAutumn_AdvancedWallRadiatorLong.label>高级挂壁暖气片（1×2）</LastAutumn_AdvancedWallRadiatorLong.label>
-  <LastAutumn_AdvancedWallRadiatorLong.description>沿长边紧贴墙面安装。用供暖管道接通能量塔后为房间升温。</LastAutumn_AdvancedWallRadiatorLong.description>
+  <LastAutumn_AdvancedWallRadiatorLong.description>沿长边紧贴墙面安装。用供暖管道接通热源后为房间升温。</LastAutumn_AdvancedWallRadiatorLong.description>
+  <LastAutumn_SteamHub.label>蒸汽枢纽</LastAutumn_SteamHub.label>
+  <LastAutumn_SteamHub.description>小型热源。接入供暖管道后可向暖气片供热。</LastAutumn_SteamHub.description>
 </LanguageData>

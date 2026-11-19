@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ThingDef Name="LastAutumn_RadiatorBase" ParentName="BuildingBase" Abstract="True">
-    <description>A radiator that uses heat from the energy tower to warm its room. Connect it to the tower with heating pipes.</description>
+    <description>A radiator that uses heat from a heating pipe network to warm its room.</description>
     <thingClass>LastAutumn.Building_Radiator</thingClass>
     <designationCategory>Temperature</designationCategory>
     <researchPrerequisites>
@@ -208,7 +208,7 @@
   <ThingDef ParentName="LastAutumn_HeatingPipeBase">
     <defName>LastAutumn_HeatingPipe</defName>
     <label>heating pipe</label>
-    <description>Carries heat from the energy tower to radiators. Connects to both surface and underground heating pipes.</description>
+    <description>Carries heat from energy towers and steam hubs to radiators. Connects to both surface and underground heating pipes.</description>
     <uiOrder>3150</uiOrder>
     <graphicData>
       <texPath>Things/Building/LastAutumn/Pipes/HeatingPipe_Horizontal</texPath>
@@ -386,5 +386,45 @@
     <placeWorkers>
       <li>LastAutumn.PlaceWorker_WallRadiator</li>
     </placeWorkers>
+  </ThingDef>
+
+  <!-- Steam hub construction and heat output values are placeholders. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_SteamHub</defName>
+    <label>steam hub</label>
+    <description>A compact heat source. Connect heating pipes to supply radiators with heat.</description>
+    <thingClass>LastAutumn.Building_SteamHub</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites>
+      <li>LastAutumn_SteamHubResearch</li>
+    </researchPrerequisites>
+    <uiOrder>3220</uiOrder>
+    <size>(2, 2)</size>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <constructEffect>ConstructMetal</constructEffect>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamHub/SteamHub</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.875, 3.32)</drawSize>
+      <drawOffset>(0, 0, 1.02)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+    </costList>
+    <building>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+    </building>
+    <modExtensions>
+      <li Class="LastAutumn.SteamHubProperties">
+        <heatOutputPerSecond>60</heatOutputPerSecond>
+      </li>
+    </modExtensions>
   </ThingDef>
 </Defs>

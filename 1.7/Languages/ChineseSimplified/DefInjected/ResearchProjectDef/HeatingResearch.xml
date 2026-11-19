@@ -4,4 +4,6 @@
   <LastAutumn_BasicHeatingFacilities.description>研究基础供暖网络使用的管道和暖气片。</LastAutumn_BasicHeatingFacilities.description>
   <LastAutumn_AdvancedHeatingFacilities.label>进阶供暖设施</LastAutumn_AdvancedHeatingFacilities.label>
   <LastAutumn_AdvancedHeatingFacilities.description>研究供暖设备和热量输送方式的改进。</LastAutumn_AdvancedHeatingFacilities.description>
+  <LastAutumn_SteamHubResearch.label>蒸汽枢纽</LastAutumn_SteamHubResearch.label>
+  <LastAutumn_SteamHubResearch.description>研发能为供暖管网供热的小型热源。</LastAutumn_SteamHubResearch.description>
 </LanguageData>

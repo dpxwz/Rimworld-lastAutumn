@@ -32,4 +32,18 @@
     <researchViewX>1</researchViewX>
     <researchViewY>0</researchViewY>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_SteamHubResearch</defName>
+    <label>steam hub</label>
+    <description>Develop a compact heat source for heating pipe networks.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites>
+      <li>LastAutumn_AdvancedHeatingFacilities</li>
+    </prerequisites>
+    <baseCost>400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
 </Defs>

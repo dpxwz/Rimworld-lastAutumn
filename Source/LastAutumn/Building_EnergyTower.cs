@@ -6,7 +6,7 @@ using Verse;
 
 namespace LastAutumn;
 
-public sealed class Building_EnergyTower : Building_HeatingNode
+public sealed class Building_EnergyTower : Building_HeatSource
 {
     public ChapterDef Chapter
     {
@@ -19,7 +19,7 @@ public sealed class Building_EnergyTower : Building_HeatingNode
 
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
-    public float HeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public override float HeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
 
     public override Graphic Graphic => Chapter?.towerGraphic?.GraphicColoredFor(this) ?? base.Graphic;
 
@@ -31,7 +31,7 @@ public sealed class Building_EnergyTower : Building_HeatingNode
             return details;
 
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
-        status += "\n" + "LastAutumn_HeatOutput".Translate(HeatOutputPerSecond.ToString("0.#"));
+        status += "\n" + HeatOutputDescription;
         return string.IsNullOrEmpty(details) ? status : details + "\n" + status;
     }
 

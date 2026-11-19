@@ -21,13 +21,31 @@ public abstract class Building_HeatingNode : Building
     }
 }
 
+public abstract class Building_HeatSource : Building_HeatingNode
+{
+    public abstract float HeatOutputPerSecond { get; }
+
+    protected string HeatOutputDescription => "LastAutumn_HeatOutput".Translate(HeatOutputPerSecond.ToString("0.#"));
+}
+
 public sealed class HeatingNetwork : MapComponent
 {
+    private sealed class PipeNetwork
+    {
+        public readonly List<Building_HeatSource> Sources = new List<Building_HeatSource>();
+        public readonly HashSet<Building_Radiator> Radiators = new HashSet<Building_Radiator>();
+        public float Supply;
+    }
+
+    private readonly HashSet<Building_SteamHub> steamHubs = new HashSet<Building_SteamHub>();
+    private readonly HashSet<Building_HeatSource> connectedSources = new HashSet<Building_HeatSource>();
     private readonly HashSet<IntVec3> connectedPipes = new HashSet<IntVec3>();
     private readonly HashSet<Building_Radiator> connectedRadiators = new HashSet<Building_Radiator>();
+    private readonly List<PipeNetwork> networks = new List<PipeNetwork>();
     private readonly Queue<IntVec3> pipeFrontier = new Queue<IntVec3>();
-    private readonly List<Building_Radiator> requestingRadiators = new List<Building_Radiator>();
-    private Building_EnergyTower source;
+    private readonly Dictionary<Building_Radiator, (float availableSupply, float suppliedFraction)> requests =
+        new Dictionary<Building_Radiator, (float availableSupply, float suppliedFraction)>();
+    private Building_EnergyTower tower;
     private bool topologyDirty = true;
 
     public HeatingNetwork(Map map) : base(map)
@@ -49,6 +67,14 @@ public sealed class HeatingNetwork : MapComponent
     internal void NotifyTopologyChanged(Building_HeatingNode node)
     {
         topologyDirty = true;
+        if (node is Building_SteamHub hub)
+        {
+            if (hub.Spawned)
+                steamHubs.Add(hub);
+            else
+                steamHubs.Remove(hub);
+        }
+
         foreach (IntVec3 cell in GenAdj.CellsAdjacentCardinal(node))
         {
             if (cell.InBounds(map) && cell.GetFirstThing<Building_HeatingPipe>(map) != null)
@@ -62,61 +88,123 @@ public sealed class HeatingNetwork : MapComponent
             return;
 
         RebuildIfNeeded();
-        float supply = source?.HeatOutputPerSecond ?? 0f;
-        if (supply <= 0f || connectedRadiators.Count == 0)
+        if (connectedRadiators.Count == 0)
             return;
 
-        float demand = 0f;
         foreach (Building_Radiator radiator in connectedRadiators)
         {
             if (radiator.NeedsHeat())
+                requests.Add(radiator, default);
+        }
+
+        foreach (PipeNetwork network in networks)
+        {
+            network.Supply = 0f;
+            foreach (Building_HeatSource source in network.Sources)
+                network.Supply += Mathf.Max(0f, source.HeatOutputPerSecond);
+
+            if (network.Supply <= 0f)
+                continue;
+
+            foreach (Building_Radiator radiator in network.Radiators)
             {
-                requestingRadiators.Add(radiator);
-                demand += radiator.HeatRequiredPerSecond;
+                if (requests.TryGetValue(radiator, out var request))
+                    requests[radiator] = (request.availableSupply + network.Supply, 0f);
             }
         }
 
-        if (demand > 0f)
+        foreach (PipeNetwork network in networks)
         {
-            float supplyFraction = Mathf.Min(1f, supply / demand);
-            foreach (Building_Radiator radiator in requestingRadiators)
-                radiator.HeatRoom(supplyFraction);
+            if (network.Supply <= 0f)
+                continue;
+
+            // A radiator on separate pipe networks divides its demand between them without joining their pipes.
+            float demand = 0f;
+            foreach (Building_Radiator radiator in network.Radiators)
+            {
+                if (requests.TryGetValue(radiator, out var request))
+                    demand += radiator.HeatRequiredPerSecond * (network.Supply / request.availableSupply);
+            }
+
+            if (demand <= 0f)
+                continue;
+
+            float networkFraction = Mathf.Min(1f, network.Supply / demand);
+            foreach (Building_Radiator radiator in network.Radiators)
+            {
+                if (requests.TryGetValue(radiator, out var request))
+                {
+                    float contribution = networkFraction * (network.Supply / request.availableSupply);
+                    requests[radiator] = (request.availableSupply, request.suppliedFraction + contribution);
+                }
+            }
         }
 
-        requestingRadiators.Clear();
+        foreach (var entry in requests)
+        {
+            if (entry.Value.suppliedFraction > 0f)
+                entry.Key.HeatRoom(Mathf.Min(1f, entry.Value.suppliedFraction));
+        }
+
+        requests.Clear();
     }
 
     private void RebuildIfNeeded()
     {
-        Building_EnergyTower tower = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower;
-        if (tower?.Map != map)
-            tower = null;
+        Building_EnergyTower currentTower = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower;
+        if (currentTower?.Map != map)
+            currentTower = null;
 
-        if (!topologyDirty && source == tower)
+        if (!topologyDirty && tower == currentTower)
             return;
 
         topologyDirty = false;
-        source = tower;
+        tower = currentTower;
+        connectedSources.Clear();
         connectedPipes.Clear();
         connectedRadiators.Clear();
-        if (source == null)
-            return;
+        networks.Clear();
 
-        foreach (IntVec3 cell in source.OccupiedRect())
-            VisitCell(cell, collectRadiators: false);
+        if (tower != null)
+            DiscoverNetwork(tower);
 
-        foreach (IntVec3 cell in GenAdj.CellsAdjacentCardinal(source))
-            VisitCell(cell, collectRadiators: false);
-
-        while (pipeFrontier.TryDequeue(out IntVec3 cell))
+        foreach (Building_SteamHub hub in steamHubs)
         {
-            VisitCell(cell, collectRadiators: true);
-            foreach (IntVec3 direction in GenAdj.CardinalDirections)
-                VisitCell(cell + direction, collectRadiators: true);
+            if (!connectedSources.Contains(hub))
+                DiscoverNetwork(hub);
         }
     }
 
-    private void VisitCell(IntVec3 cell, bool collectRadiators)
+    private void DiscoverNetwork(Building_HeatSource source)
+    {
+        var network = new PipeNetwork();
+        VisitSource(source, network);
+
+        while (pipeFrontier.TryDequeue(out IntVec3 cell))
+        {
+            VisitCell(cell, network, fromPipe: true);
+            foreach (IntVec3 direction in GenAdj.CardinalDirections)
+                VisitCell(cell + direction, network, fromPipe: true);
+        }
+
+        if (network.Radiators.Count > 0)
+            networks.Add(network);
+    }
+
+    private void VisitSource(Building_HeatSource source, PipeNetwork network)
+    {
+        if (!connectedSources.Add(source))
+            return;
+
+        network.Sources.Add(source);
+        foreach (IntVec3 cell in source.OccupiedRect())
+            VisitCell(cell, network, fromPipe: false);
+
+        foreach (IntVec3 cell in GenAdj.CellsAdjacentCardinal(source))
+            VisitCell(cell, network, fromPipe: false);
+    }
+
+    private void VisitCell(IntVec3 cell, PipeNetwork network, bool fromPipe)
     {
         if (!cell.InBounds(map))
             return;
@@ -125,8 +213,13 @@ public sealed class HeatingNetwork : MapComponent
         {
             if (thing is Building_HeatingPipe && connectedPipes.Add(cell))
                 pipeFrontier.Enqueue(cell);
-            else if (collectRadiators && thing is Building_Radiator radiator)
+            else if (fromPipe && thing is Building_Radiator radiator)
+            {
+                network.Radiators.Add(radiator);
                 connectedRadiators.Add(radiator);
+            }
+            else if (fromPipe && thing is Building_HeatSource source && (source is Building_SteamHub || source == tower))
+                VisitSource(source, network);
         }
     }
 }
