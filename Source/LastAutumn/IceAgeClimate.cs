@@ -10,13 +10,32 @@ namespace LastAutumn;
 public sealed class GameCondition_IceAge : GameCondition
 {
     public override string Description => base.Description.Formatted(
-        ((float)Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset).ToStringTemperatureOffset("F0"));
+        ((float)Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset).ToStringTemperatureOffset("F0"),
+        IceAgeClimate.SkyGlowMultiplier.ToStringPercent("F1"));
+}
+
+[StaticConstructorOnStartup]
+[HarmonyPatch(typeof(SkyManager), "CurrentSkyTarget")]
+internal static class IceAgeSkyGlow
+{
+    static IceAgeSkyGlow()
+    {
+        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(IceAgeSkyGlow)).Patch();
+    }
+
+    private static void Postfix(Map ___map, ref SkyTarget __result)
+    {
+        GameCondition_IceAge condition = ___map.gameConditionManager.GetActiveCondition<GameCondition_IceAge>();
+        if (condition != null && condition.CanApplyOnMap(___map))
+            __result.glow *= IceAgeClimate.SkyGlowMultiplier;
+    }
 }
 
 public sealed class IceAgeClimate : GameComponent
 {
-    private const int TicksPerDegree = 2 * GenDate.TicksPerDay;
+    private const int TicksPerClimateStep = 2 * GenDate.TicksPerDay;
     private const int MaximumCooling = 100;
+    private const float SkyGlowLossPerStep = 0.008f;
 
     // RimWorld caches these values on the tile without a public invalidation method.
     private static readonly AccessTools.FieldRef<Tile, float?> MinTemperature =
@@ -35,6 +54,10 @@ public sealed class IceAgeClimate : GameComponent
     }
 
     internal int TemperatureOffset => debugTemperatureOffset - appliedCooling;
+
+    internal static float SkyGlowMultiplier => Math.Max(0f, 1f - ElapsedClimateSteps * SkyGlowLossPerStep);
+
+    private static int ElapsedClimateSteps => Find.TickManager.TicksGame / TicksPerClimateStep;
 
     public override void ExposeData()
     {
@@ -67,7 +90,7 @@ public sealed class IceAgeClimate : GameComponent
 
     private void UpdateClimate()
     {
-        int targetCooling = Math.Min(Find.TickManager.TicksGame / TicksPerDegree, MaximumCooling);
+        int targetCooling = Math.Min(ElapsedClimateSteps, MaximumCooling);
         if (targetCooling > appliedCooling)
             ApplyClimate(targetCooling, debugTemperatureOffset);
     }
