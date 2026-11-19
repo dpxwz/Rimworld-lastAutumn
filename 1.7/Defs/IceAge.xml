@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GameConditionDef>
+    <defName>LastAutumn_IceAge</defName>
+    <label>ice age</label>
+    <description>The planet's surface cools by 1°C every two days. After 200 days, it settles at 100°C below its original climate. Biomes shift as the planet cools.\n\nCurrent temperature change: {0}</description>
+    <conditionClass>LastAutumn.GameCondition_IceAge</conditionClass>
+    <natural>false</natural>
+  </GameConditionDef>
+</Defs>

@@ -12,6 +12,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_GearedCoalDrill;
     public static JobDef LastAutumn_OperateCoalDrill;
     public static ChapterDef LastAutumn_Chapter1;
+    public static GameConditionDef LastAutumn_IceAge;
 
     static LastAutumnDefs()
     {
