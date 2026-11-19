@@ -119,7 +119,7 @@ function compactTurbine() {
 
 const ink={ss:3,outer:.021,inner:.007,inkColor:[29,32,30],
   materials:{enamel:'#879890',enamelDark:'#61756e',copper:'#bb8963', brass:'#bda277',ironLight:'#92998f'}};
-render(beamEngine().transform(.12),path.join(output,'SteamBeamGenerator.png'),
+render(beamEngine().tris,path.join(output,'SteamBeamGenerator.png'),
   {...ink,width:256,height:256,ppu:132,cx:128,cy:156});
-render(compactTurbine().transform(.08),path.join(output,'SteamTurbineCompact.png'),
+render(compactTurbine().tris,path.join(output,'SteamTurbineCompact.png'),
   {...ink,width:128,height:128,ppu:128,cx:66,cy:79,outer:.016,inner:.005});
