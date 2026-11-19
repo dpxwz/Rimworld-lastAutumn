@@ -20,6 +20,9 @@
     <ReferencePath Include="$(RimWorldDir)\System.Private.CoreLib.dll" />
     <ReferencePath Include="$(RimWorldDir)\System.Runtime.dll" />
     <ReferencePath Include="$(RimWorldDir)\System.Collections.dll" />
+    <ReferencePath Include="$(RimWorldDir)\System.Linq.Expressions.dll" />
+    <ReferencePath Include="$(RimWorldDir)\System.Reflection.Emit.ILGeneration.dll" />
+    <ReferencePath Include="$(RimWorldDir)\System.Reflection.Primitives.dll" />
     <ReferencePath Include="$(RimWorldDir)\Assembly-CSharp.dll" />
     <ReferencePath Include="$(RimWorldDir)\UnityStubs.dll" />
     <ReferencePath Include="$(RimWorldDir)\Waylith.UnityCompat.dll" />

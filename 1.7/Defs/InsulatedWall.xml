@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="Wall">
+    <defName>LastAutumn_InsulatedWall</defName>
+    <label>insulated wall</label>
+    <description>A test wall that blocks heat transfer through it.</description>
+    <uiOrder>2001</uiOrder>
+    <designationHotKey IsNull="True" />
+  </ThingDef>
+</Defs>
