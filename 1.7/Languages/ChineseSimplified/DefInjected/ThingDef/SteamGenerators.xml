@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <LastAutumn_SteamGenerator.label>蒸汽发电机</LastAutumn_SteamGenerator.label>
-  <LastAutumn_SteamGenerator.description>卧式蒸汽机通过飞轮带动发电机。接上供暖管道和电网即可发电，供热不足时，输出功率按实际获得的热量下降。</LastAutumn_SteamGenerator.description>
-  <LastAutumn_SteamGeneratorCompact.label>紧凑型蒸汽发电机</LastAutumn_SteamGeneratorCompact.label>
-  <LastAutumn_SteamGeneratorCompact.description>采用上置调速轮的立式蒸汽机，整套发电设备仅占一格。接上供暖管道和电网即可发电，供热不足时，输出功率按实际获得的热量下降。</LastAutumn_SteamGeneratorCompact.description>
-</LanguageData>
