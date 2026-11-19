@@ -39,7 +39,7 @@
       <Steel>20</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>21</energyPerSecond>
       </li>
     </comps>
@@ -67,7 +67,7 @@
       <Steel>35</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>34</energyPerSecond>
       </li>
     </comps>
@@ -95,7 +95,7 @@
       <Steel>60</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>60</energyPerSecond>
       </li>
     </comps>
@@ -123,7 +123,7 @@
       <Steel>15</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>16</energyPerSecond>
       </li>
     </comps>
@@ -155,7 +155,7 @@
       <Steel>30</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>30</energyPerSecond>
       </li>
     </comps>
@@ -257,7 +257,7 @@
       <Steel>30</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>30</energyPerSecond>
       </li>
     </comps>
@@ -285,7 +285,7 @@
       <Steel>50</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>48</energyPerSecond>
       </li>
     </comps>
@@ -313,7 +313,7 @@
       <Steel>85</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>84</energyPerSecond>
       </li>
     </comps>
@@ -341,7 +341,7 @@
       <Steel>25</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>23</energyPerSecond>
       </li>
     </comps>
@@ -373,7 +373,7 @@
       <Steel>45</Steel>
     </costList>
     <comps>
-      <li Class="CompProperties_TempControl">
+      <li Class="LastAutumn.CompProperties_RadiatorTemperature">
         <energyPerSecond>42</energyPerSecond>
       </li>
     </comps>
