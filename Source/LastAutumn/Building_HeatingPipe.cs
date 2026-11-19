@@ -34,12 +34,13 @@ public sealed class Building_HeatingPipe : Building_HeatingNode
         }
 
         Vector3 center = this.TrueCenter();
+        HeatingNetwork network = Map.GetComponent<HeatingNetwork>();
         bool hasLink = false;
         for (int side = 0; side < GenAdj.CardinalDirections.Length; side++)
         {
             IntVec3 step = GenAdj.CardinalDirections[side];
             IntVec3 neighbour = Position + step;
-            if (!neighbour.InBounds(Map) || neighbour.GetFirstThing<Building_HeatingNode>(Map) == null)
+            if (!network.HasPortAt(neighbour))
                 continue;
 
             bool vertical = step.x == 0;
@@ -60,8 +61,7 @@ public sealed class Building_HeatingPipe : Building_HeatingNode
         if (!Spawned)
             return details;
 
-        string status = (Map.GetComponent<HeatingNetwork>().IsConnected(this)
-            ? "LastAutumn_HeatConnected" : "LastAutumn_HeatDisconnected").Translate();
+        string status = Map.GetComponent<HeatingNetwork>().DescribeNetwork(this);
         return string.IsNullOrEmpty(details) ? status : details + "\n" + status;
     }
 

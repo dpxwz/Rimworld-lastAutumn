@@ -13,6 +13,12 @@
   <LastAutumn_HeatDemand>Heat required at full output: {0}/s</LastAutumn_HeatDemand>
   <LastAutumn_HeatConnected>Connected to a heat source</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>No pipe connection to a heat source</LastAutumn_HeatDisconnected>
+  <LastAutumn_HeatNoPipe>Not connected to a heating pipe</LastAutumn_HeatNoPipe>
+  <LastAutumn_HeatNetworkSummary>Heating network: {0} pipe segments, {1} radiators, {2} heat/s</LastAutumn_HeatNetworkSummary>
+  <LastAutumn_HeatingOverlay>Heating network</LastAutumn_HeatingOverlay>
+  <LastAutumn_HeatingOverlayDesc>Show surface and underground heating pipes on this map. Yellow markers show equipment connections.</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_RemoveHeatingPipe>Deconstruct heating pipes</LastAutumn_RemoveHeatingPipe>
+  <LastAutumn_RemoveHeatingPipeDesc>Mark surface and underground heating pipes for deconstruction.</LastAutumn_RemoveHeatingPipeDesc>
   <LastAutumn_RadiatorNeedsWall>The mounting side must be backed by a wall along its full length.</LastAutumn_RadiatorNeedsWall>
   <LastAutumn_PipeAlreadyPresent>A heating pipe or heating pipe project already occupies this tile.</LastAutumn_PipeAlreadyPresent>
 </LanguageData>

@@ -13,6 +13,12 @@
   <LastAutumn_HeatDemand>全功率需热量 {0}／秒</LastAutumn_HeatDemand>
   <LastAutumn_HeatConnected>已接通热源</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>管道未接通热源</LastAutumn_HeatDisconnected>
+  <LastAutumn_HeatNoPipe>未接入供暖管道</LastAutumn_HeatNoPipe>
+  <LastAutumn_HeatNetworkSummary>供暖管网：{0} 段管道，{1} 台暖气片，供热量 {2}／秒</LastAutumn_HeatNetworkSummary>
+  <LastAutumn_HeatingOverlay>供暖管网</LastAutumn_HeatingOverlay>
+  <LastAutumn_HeatingOverlayDesc>显示本地图的地面和地下供暖管道。黄色标记表示设备接点。</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_RemoveHeatingPipe>拆除供暖管道</LastAutumn_RemoveHeatingPipe>
+  <LastAutumn_RemoveHeatingPipeDesc>标记要拆除的地面和地下供暖管道。</LastAutumn_RemoveHeatingPipeDesc>
   <LastAutumn_RadiatorNeedsWall>安装侧需要沿全长紧邻墙面。</LastAutumn_RadiatorNeedsWall>
   <LastAutumn_PipeAlreadyPresent>此处已有供暖管道或管道工程。</LastAutumn_PipeAlreadyPresent>
 </LanguageData>

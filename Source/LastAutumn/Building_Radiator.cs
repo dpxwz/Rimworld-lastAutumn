@@ -61,9 +61,9 @@ public sealed class Building_Radiator : Building_HeatingNode
         if (!Spawned)
             return details;
 
-        string status = !HasWallSupport ? "LastAutumn_RadiatorNeedsWall" :
-            Map.GetComponent<HeatingNetwork>().IsConnected(this) ? "LastAutumn_HeatConnected" : "LastAutumn_HeatDisconnected";
-        string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" + status.Translate();
+        string status = HasWallSupport ? Map.GetComponent<HeatingNetwork>().RadiatorStatus(this) :
+            "LastAutumn_RadiatorNeedsWall".Translate();
+        string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" + status;
         return string.IsNullOrEmpty(details) ? heating : details + "\n" + heating;
     }
 }
