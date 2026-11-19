@@ -146,11 +146,27 @@
     </comps>
   </ThingDef>
 
+  <WorkTypeDef>
+    <defName>LastAutumn_CoalDrilling</defName>
+    <labelShort>coal drilling</labelShort>
+    <pawnLabel>coal driller</pawnLabel>
+    <gerundLabel>drilling for coal</gerundLabel>
+    <description>Operate manual and geared coal drills to extract coal.</description>
+    <verb>Drill for coal</verb>
+    <naturalPriority>590</naturalPriority>
+    <relevantSkills><li>Mining</li></relevantSkills>
+    <workTags>
+      <li>ManualSkilled</li>
+      <li>Mining</li>
+      <li>Commoner</li>
+      <li>AllWork</li>
+    </workTags>
+  </WorkTypeDef>
   <WorkGiverDef>
     <defName>LastAutumn_DrillCoal</defName>
     <label>operate coal drill</label>
     <giverClass>LastAutumn.WorkGiver_OperateCoalDrill</giverClass>
-    <workType>Mining</workType>
+    <workType>LastAutumn_CoalDrilling</workType>
     <priorityInType>49</priorityInType>
     <verb>drill coal</verb>
     <gerund>drilling coal</gerund>
