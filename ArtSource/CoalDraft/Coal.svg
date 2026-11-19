@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g stroke="#19191a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- A squat block behind the main fractured lump. -->
+    <path fill="#363639" d="M58 55 L64 40 Q65 38 69 37 L84 31 L98 34 L108 46 L106 61 L99 70 L81 76 L60 68 Z"/>
+    <path fill="#525255" stroke="none" d="M65 41 L84 33 L97 36 L103 44 L92 49 L78 51 L63 48 Z"/>
+    <path fill="#28282b" stroke="none" d="M92 49 L106 45 L104 60 L98 69 L86 72 L89 61 Z"/>
+    <path fill="none" stroke="#737272" stroke-width="1.4" d="M68 41 L84 35 L91 36"/>
+    <path fill="#2c2c2e" stroke="none" d="M79 48 L88 44 L94 44 L84 48 Z"/>
+    <path fill="none" stroke="#48484a" stroke-width="1.4" d="M99 54 L104 51 M96 60 L102 57"/>
+    <!-- The broken top is broad and dull. The cleats run across the near face. -->
+    <path fill="#38383a" d="M16 66 L20 54 Q21 52 24 51 L34 43 L49 41 L62 43 L75 53 L79 65 L73 79 L59 88 L38 91 L22 83 L16 75 Z"/>
+    <path fill="#57575a" stroke="none" d="M21 55 L35 45 L49 43 L60 45 L67 50 L58 55 L48 56 L40 63 L23 66 L18 64 Z"/>
+    <path fill="#464649" stroke="none" d="M40 63 L49 55 L59 54 L68 50 L74 55 L69 61 L54 67 L44 69 Z"/>
+    <path fill="#242427" stroke="none" d="M54 67 L68 62 L76 57 L77 65 L71 78 L58 86 L44 89 L45 80 Z"/>
+    <path fill="#2d2d30" stroke="none" d="M19 67 L31 68 L35 73 L45 72 L41 84 L36 88 L23 81 L18 74 Z"/>
+    <path fill="none" stroke="#777677" stroke-width="1.5" d="M24 54 L35 46 L43 45"/>
+    <path fill="#303033" stroke="none" d="M30 60 L41 52 L48 51 L55 47 L50 52 L43 54 L37 59 Z"/>
+    <path fill="#242426" stroke="none" d="M33 68 L40 64 L44 61 L42 66 L36 70 L34 77 Z"/>
+    <path fill="none" stroke="#4a4a4d" stroke-width="1.6" d="M53 73 L62 69 L69 65 M52 78 L58 76"/>
+    <!-- Detached flake and low foreground fragment. -->
+    <path fill="#39393c" d="M70 81 L75 72 L88 65 L98 68 L104 77 L101 88 L90 95 L77 94 L69 89 Z"/>
+    <path fill="#555558" stroke="none" d="M74 77 L77 73 L88 67 L96 69 L100 74 L89 77 L84 81 Z"/>
+    <path fill="#252528" stroke="none" d="M86 83 L101 75 L102 78 L99 87 L90 93 L84 92 Z"/>
+    <path fill="none" stroke="#707071" stroke-width="1.3" d="M79 73 L87 69 M76 79 L82 81"/>
+    <path fill="#3e3e40" stroke-width="2.2" d="M49 94 L55 90 L62 91 L64 95 L58 99 L51 98 Z"/>
+    <path fill="#5a5a5c" stroke="none" d="M51 94 L56 91 L61 92 L58 95 Z"/>
+  </g>
+</svg>
