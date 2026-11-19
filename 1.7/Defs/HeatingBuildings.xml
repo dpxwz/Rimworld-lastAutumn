@@ -4,6 +4,9 @@
     <description>A radiator that uses heat from the energy tower to warm its room. Connect it to the tower with heating pipes.</description>
     <thingClass>LastAutumn.Building_Radiator</thingClass>
     <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites>
+      <li>LastAutumn_BasicHeatingFacilities</li>
+    </researchPrerequisites>
     <rotatable>true</rotatable>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>
@@ -170,6 +173,9 @@
   <ThingDef Name="LastAutumn_HeatingPipeBase" ParentName="BuildingBase" Abstract="True">
     <thingClass>LastAutumn.Building_HeatingPipe</thingClass>
     <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites>
+      <li>LastAutumn_BasicHeatingFacilities</li>
+    </researchPrerequisites>
     <altitudeLayer>Conduits</altitudeLayer>
     <passability>Standable</passability>
     <rotatable>false</rotatable>
