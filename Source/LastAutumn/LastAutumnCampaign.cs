@@ -42,6 +42,7 @@ public sealed class LastAutumnCampaign : GameComponent
             randomIncidentPool ??= new List<IncidentDef>();
             timedIncidentPool ??= new List<IncidentDef>();
             pendingCutscenes ??= new List<ChapterDef>();
+            tower?.SyncChapterValues();
         }
     }
 
@@ -124,6 +125,7 @@ public sealed class LastAutumnCampaign : GameComponent
         next.fixedIncidents?.ApplyTo(fixedIncidentPool);
         next.randomIncidents?.ApplyTo(randomIncidentPool);
         next.timedIncidents?.ApplyTo(timedIncidentPool);
+        tower.SyncChapterValues();
         tower.DirtyMapMesh(tower.Map);
 
         if (next.entryCutscene != null)

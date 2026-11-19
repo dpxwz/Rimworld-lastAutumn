@@ -13,6 +13,7 @@
     <label>foundation</label>
     <number>1</number>
     <heatOutputPerSecond>40</heatOutputPerSecond>
+    <coalCapacity>100</coalCapacity>
     <entryCutscene>LastAutumn_Chapter1Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Site</texPath>
@@ -24,6 +25,7 @@
     <label>construction rig</label>
     <number>2</number>
     <heatOutputPerSecond>80</heatOutputPerSecond>
+    <coalCapacity>200</coalCapacity>
     <entryCutscene>LastAutumn_Chapter2Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>
@@ -36,6 +38,7 @@
     <label>boiler</label>
     <number>3</number>
     <heatOutputPerSecond>120</heatOutputPerSecond>
+    <coalCapacity>350</coalCapacity>
     <entryCutscene>LastAutumn_Chapter3Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Boiler</texPath>
@@ -48,6 +51,7 @@
     <label>furnace core</label>
     <number>4</number>
     <heatOutputPerSecond>180</heatOutputPerSecond>
+    <coalCapacity>500</coalCapacity>
     <entryCutscene>LastAutumn_Chapter4Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
@@ -60,6 +64,7 @@
     <label>completed tower</label>
     <number>5</number>
     <heatOutputPerSecond>240</heatOutputPerSecond>
+    <coalCapacity>750</coalCapacity>
     <entryCutscene>LastAutumn_Chapter5Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Complete</texPath>

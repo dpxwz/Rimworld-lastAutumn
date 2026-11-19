@@ -8,6 +8,13 @@ namespace LastAutumn;
 
 public sealed class Building_EnergyTower : Building_HeatSource
 {
+    private CompTowerCoal coalComp;
+    private float efficiencyUpgradeMultiplier = 1f;
+    private float currentHeatOutputPerSecond;
+    private bool hasUnmetDemand;
+
+    public CompTowerCoal CoalComp => coalComp ??= GetComp<CompTowerCoal>();
+
     public ChapterDef Chapter
     {
         get
@@ -19,9 +26,146 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
-    public override float HeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public float CoalCapacity => Chapter?.coalCapacity ?? CoalComp?.Props.fuelCapacity ?? 0f;
+    public float CoalStored => CoalComp?.Fuel ?? 0f;
+    public float TargetCoalLevel => CoalComp?.TargetFuelLevel ?? 0f;
+    public bool HasCoal => CoalComp == null || CoalComp.HasFuel;
+    public float CurrentHeatOutputPerSecond => currentHeatOutputPerSecond;
+    internal bool HasUnmetHeatDemand => hasUnmetDemand;
+
+    public override float HeatOutputPerSecond => currentHeatOutputPerSecond;
+
+    public float EfficiencyUpgradeMultiplier => efficiencyUpgradeMultiplier > 0f ? efficiencyUpgradeMultiplier : 1f;
+
+    public float CoalEfficiency
+    {
+        get
+        {
+            ChapterDef chapter = Chapter;
+            float chapterMult = chapter != null && chapter.fuelEfficiencyMultiplier > 0f
+                ? chapter.fuelEfficiencyMultiplier
+                : 1f;
+            float efficiency = (CoalComp?.BaseEfficiency ?? 1f) *
+                               chapterMult *
+                               EfficiencyUpgradeMultiplier;
+
+            if (AllComps != null)
+            {
+                foreach (ThingComp comp in AllComps)
+                {
+                    if (comp is IEnergyTowerEfficiencyModifier modifier)
+                        efficiency *= modifier.EfficiencyMultiplier;
+                }
+            }
+
+            List<GameComponent> gameComponents = Current.Game?.components;
+            if (gameComponents != null)
+            {
+                foreach (GameComponent component in gameComponents)
+                {
+                    if (component is IEnergyTowerEfficiencyModifier modifier)
+                        efficiency *= modifier.EfficiencyMultiplier;
+                }
+            }
+
+            return Mathf.Max(0.01f, efficiency);
+        }
+    }
+
+    public float CoalPerHeatSecond => (CoalComp?.BaseCoalPerHeatSecond ?? 0.001f) / CoalEfficiency;
+    public float CurrentCoalConsumptionPerSecond => currentHeatOutputPerSecond * CoalPerHeatSecond;
+    public float CurrentCoalConsumptionPerDay =>
+        CurrentCoalConsumptionPerSecond * GenDate.TicksPerDay / GenTicks.TicksPerRealSecond;
 
     public override Graphic Graphic => Chapter?.towerGraphic?.GraphicColoredFor(this) ?? base.Graphic;
+
+    public void SetEfficiencyUpgradeMultiplier(float multiplier)
+    {
+        efficiencyUpgradeMultiplier = Mathf.Max(0.01f, multiplier);
+    }
+
+    public void MultiplyEfficiencyUpgrade(float factor)
+    {
+        if (factor > 0f)
+            efficiencyUpgradeMultiplier = Mathf.Max(0.01f, efficiencyUpgradeMultiplier * factor);
+    }
+
+    public override void SpawnSetup(Map map, bool respawningAfterLoad)
+    {
+        base.SpawnSetup(map, respawningAfterLoad);
+        SyncChapterValues();
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref efficiencyUpgradeMultiplier, "efficiencyUpgradeMultiplier", 1f);
+        Scribe_Values.Look(ref currentHeatOutputPerSecond, "currentHeatOutputPerSecond", 0f);
+        Scribe_Values.Look(ref hasUnmetDemand, "hasUnmetDemand", false);
+    }
+
+    internal void SyncChapterValues()
+    {
+        ChapterDef chapter = Chapter;
+        if (chapter != null && CoalComp != null && chapter.coalCapacity > 0f)
+            CoalComp.SetFuelCapacity(chapter.coalCapacity);
+    }
+
+    internal void ResetCurrentOutput()
+    {
+        currentHeatOutputPerSecond = 0f;
+        hasUnmetDemand = false;
+    }
+
+    internal float ConsumeCoalForHeatDemand(float requestedHeatPerSecond)
+    {
+        float requested = Mathf.Clamp(requestedHeatPerSecond, 0f, MaxHeatOutputPerSecond);
+        if (requested <= 0f)
+        {
+            currentHeatOutputPerSecond = 0f;
+            hasUnmetDemand = false;
+            return 0f;
+        }
+
+        CompTowerCoal coal = CoalComp;
+        if (coal == null)
+        {
+            currentHeatOutputPerSecond = requested;
+            hasUnmetDemand = false;
+            return requested;
+        }
+
+        if (!coal.HasFuel)
+        {
+            currentHeatOutputPerSecond = 0f;
+            hasUnmetDemand = true;
+            return 0f;
+        }
+
+        float coalNeeded = requested * CoalPerHeatSecond;
+        if (coalNeeded <= 0f)
+        {
+            currentHeatOutputPerSecond = requested;
+            hasUnmetDemand = false;
+            return requested;
+        }
+
+        float available = coal.Fuel;
+        if (available >= coalNeeded)
+        {
+            coal.ConsumeFuel(coalNeeded);
+            currentHeatOutputPerSecond = requested;
+            hasUnmetDemand = false;
+            return requested;
+        }
+
+        float delivered = requested * (available / coalNeeded);
+        coal.ConsumeFuel(available);
+        currentHeatOutputPerSecond = delivered;
+        hasUnmetDemand = true;
+        return delivered;
+    }
 
     public override string GetInspectString()
     {
@@ -31,7 +175,12 @@ public sealed class Building_EnergyTower : Building_HeatSource
             return details;
 
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
-        status += "\n" + HeatOutputDescription;
+        status += "\n" + "LastAutumn_TowerHeatOutput".Translate(
+            CurrentHeatOutputPerSecond.ToString("0.#"),
+            MaxHeatOutputPerSecond.ToString("0.#"));
+        status += "\n" + "LastAutumn_TowerCoalConsumption".Translate(
+            CurrentCoalConsumptionPerDay.ToString("0.#"),
+            CoalEfficiency.ToStringPercent("F0"));
         return string.IsNullOrEmpty(details) ? status : details + "\n" + status;
     }
 

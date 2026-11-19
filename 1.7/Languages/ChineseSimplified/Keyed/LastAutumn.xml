@@ -17,7 +17,18 @@
   <LastAutumn_HeatConnected>已接通热源</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>管道未接通热源</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>未接入供暖管道</LastAutumn_HeatNoPipe>
-  <LastAutumn_HeatNetworkSummary>供暖管网：{0} 段管道，{1} 台用热设备，供热量 {2}／秒</LastAutumn_HeatNetworkSummary>
+  <LastAutumn_HeatNetworkSummary>供暖管网：{0} 段管道，{1} 台用热设备，当前供热 {2}／秒（上限 {3}／秒）</LastAutumn_HeatNetworkSummary>
+  <LastAutumn_TowerHeatOutput>当前供热量：{0} / {1}／秒</LastAutumn_TowerHeatOutput>
+  <LastAutumn_TowerCoalConsumption>煤矿消耗：{0}／天（效率 {1}）</LastAutumn_TowerCoalConsumption>
+  <LastAutumn_SetTargetCoalLevel>设定目标储煤量：{0}</LastAutumn_SetTargetCoalLevel>
+  <LastAutumn_TowerCoalStorageStatus>当前储煤：{0} / {1}</LastAutumn_TowerCoalStorageStatus>
+  <LastAutumn_TargetCoalInputLabel>目标储煤量</LastAutumn_TargetCoalInputLabel>
+  <LastAutumn_SwitchedOff>已关闭</LastAutumn_SwitchedOff>
+  <LastAutumn_ToggleSwitchLabel>开关</LastAutumn_ToggleSwitchLabel>
+  <LastAutumn_ToggleSwitchDesc>指定切换此设备的开关状态。殖民者很快会前来扳动开关。</LastAutumn_ToggleSwitchDesc>
+  <LastAutumn_CoalLabel>煤矿</LastAutumn_CoalLabel>
+  <LastAutumn_CoalGizmoLabel>煤矿</LastAutumn_CoalGizmoLabel>
+  <LastAutumn_OutOfCoal>缺少煤矿</LastAutumn_OutOfCoal>
   <LastAutumn_HeatingOverlay>供暖管网</LastAutumn_HeatingOverlay>
   <LastAutumn_HeatingOverlayDesc>显示本地图的地面和地下供暖管道。黄色标记表示设备接点。</LastAutumn_HeatingOverlayDesc>
   <LastAutumn_RemoveHeatingPipe>拆除供暖管道</LastAutumn_RemoveHeatingPipe>

@@ -20,6 +20,13 @@
     <statBases>
       <Flammability>0</Flammability>
     </statBases>
+    <comps>
+      <li Class="CompProperties_Flickable">
+        <commandTexture>UI/Commands/DesirePower</commandTexture>
+        <commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey>
+        <commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="LastAutumn_RadiatorBase">
@@ -388,7 +395,7 @@
     </placeWorkers>
   </ThingDef>
 
-  <!-- Steam hub construction and heat output values are placeholders. -->
+  <!-- Steam hub construction, coal consumption and heat output values are placeholders. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_SteamHub</defName>
     <label>steam hub</label>
@@ -401,6 +408,7 @@
     <uiOrder>3220</uiOrder>
     <size>(2, 2)</size>
     <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
     <passability>Impassable</passability>
     <fillPercent>1</fillPercent>
     <constructEffect>ConstructMetal</constructEffect>
@@ -421,6 +429,31 @@
     <building>
       <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
     </building>
+    <comps>
+      <li Class="CompProperties_Flickable">
+        <commandTexture>UI/Commands/DesirePower</commandTexture>
+        <commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey>
+        <commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey>
+      </li>
+      <li Class="LastAutumn.CompProperties_CoalRefuelable">
+        <fuelConsumptionRate>75</fuelConsumptionRate>
+        <fuelCapacity>100</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>0.75</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <hideGizmosIfNotPlayerFaction>true</hideGizmosIfNotPlayerFaction>
+        <fuelIconPath>Things/Item/LastAutumn/Coal</fuelIconPath>
+        <fuelLabel>coal</fuelLabel>
+        <fuelGizmoLabel>Coal</fuelGizmoLabel>
+        <outOfFuelMessage>Out of coal</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>LastAutumn_Coal</li>
+          </thingDefs>
+        </fuelFilter>
+      </li>
+    </comps>
     <modExtensions>
       <li Class="LastAutumn.SteamHubProperties">
         <heatOutputPerSecond>60</heatOutputPerSecond>

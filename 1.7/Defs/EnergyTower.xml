@@ -13,6 +13,7 @@
     </graphicData>
     <size>(7, 7)</size>
     <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
     <passability>Impassable</passability>
     <fillPercent>1</fillPercent>
     <destroyable>false</destroyable>
@@ -26,6 +27,33 @@
       <deconstructible>false</deconstructible>
       <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
     </building>
+    <!-- Placeholder coal storage and consumption values; capacity overrides come from ChapterDef. -->
+    <comps>
+      <li Class="LastAutumn.CompProperties_TowerCoal">
+        <fuelCapacity>100</fuelCapacity>
+        <fuelConsumptionRate>40</fuelConsumptionRate>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>1.0</autoRefuelPercent>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>100</initialConfigurableTargetFuelLevel>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <hideGizmosIfNotPlayerFaction>true</hideGizmosIfNotPlayerFaction>
+        <fuelIconPath>Things/Item/LastAutumn/Coal</fuelIconPath>
+        <fuelLabel>coal</fuelLabel>
+        <fuelGizmoLabel>Coal</fuelGizmoLabel>
+        <outOfFuelMessage>Out of coal</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>LastAutumn_Coal</li>
+          </thingDefs>
+        </fuelFilter>
+        <coalPerHeatSecond>0.001</coalPerHeatSecond>
+        <baseEfficiency>1</baseEfficiency>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase" Name="LastAutumn_UpgradeProject" Abstract="True">

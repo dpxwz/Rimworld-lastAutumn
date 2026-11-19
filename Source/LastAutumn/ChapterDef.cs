@@ -11,6 +11,8 @@ public sealed class ChapterDef : Def
     public GraphicData towerGraphic;
     public ChapterDef nextChapter;
     public float heatOutputPerSecond;
+    public float coalCapacity;
+    public float fuelEfficiencyMultiplier = 1f;
     public ThingDef upgradeProject;
     public CutsceneDef entryCutscene;
     public ChapterIncidentChanges fixedIncidents;
@@ -27,6 +29,12 @@ public sealed class ChapterDef : Def
 
         if (number < 1 || towerGraphic == null)
             yield return "needs a positive chapter number and a tower graphic.";
+
+        if (coalCapacity <= 0f)
+            yield return "needs a positive coal capacity.";
+
+        if (fuelEfficiencyMultiplier <= 0f)
+            yield return "needs a positive fuel efficiency multiplier.";
 
         if (nextChapter != null && (nextChapter.number != number + 1 || nextChapter.upgradeProject == null))
             yield return "the next chapter must have the following chapter number and an upgrade project.";

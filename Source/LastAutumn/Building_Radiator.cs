@@ -34,11 +34,13 @@ public sealed class Building_Radiator : Building_HeatConsumer
 {
     private RadiatorProperties Properties => def.GetModExtension<RadiatorProperties>();
     private CompTempControl TemperatureControl => GetComp<CompTempControl>();
+    private CompFlickable Flickable => GetComp<CompFlickable>();
     private bool HasWallSupport => Properties.HasWallSupport(Position, Rotation, def, Map);
 
+    public bool IsSwitchedOn => Flickable == null || Flickable.SwitchIsOn;
     public float HeatRequiredPerSecond => Properties.heatRequiredPerSecond;
 
-    internal override float CurrentHeatDemand => NeedsHeat() ? HeatRequiredPerSecond : 0f;
+    internal override float CurrentHeatDemand => IsSwitchedOn && NeedsHeat() ? HeatRequiredPerSecond : 0f;
 
     private bool NeedsHeat()
     {
@@ -49,6 +51,9 @@ public sealed class Building_Radiator : Building_HeatConsumer
 
     internal override void ReceiveHeat(float supplyFraction)
     {
+        if (!IsSwitchedOn)
+            return;
+
         CompTempControl control = TemperatureControl;
         float efficiency = Mathf.InverseLerp(120f, 20f, AmbientTemperature);
         float energy = control.Props.energyPerSecond * efficiency * supplyFraction;
@@ -66,6 +71,8 @@ public sealed class Building_Radiator : Building_HeatConsumer
         string status = HasWallSupport ? Map.GetComponent<HeatingNetwork>().ConsumerStatus(this) :
             "LastAutumn_RadiatorNeedsWall".Translate();
         string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" + status;
+        if (!IsSwitchedOn)
+            heating += "\n" + "LastAutumn_SwitchedOff".Translate();
         return string.IsNullOrEmpty(details) ? heating : details + "\n" + heating;
     }
 }
