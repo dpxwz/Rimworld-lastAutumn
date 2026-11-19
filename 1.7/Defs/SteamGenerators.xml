@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="LastAutumn_SteamGeneratorBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>LastAutumn.Building_SteamGenerator</thingClass>
+    <designationCategory>Power</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+      <li>LastAutumn_BasicHeatingFacilities</li>
+    </researchPrerequisites>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.8</fillPercent>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <building>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Styleable" MayRequire="Ludeon.RimWorld.Ideology"/>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_SteamGeneratorBase">
+    <defName>LastAutumn_SteamGenerator</defName>
+    <label>steam generator</label>
+    <description>A horizontal steam engine turns a flywheel and dynamo. Connect it to a heating pipe and a power grid. Its power output falls in proportion to the heat supplied.</description>
+    <uiOrder>2110</uiOrder>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamGenerators/Engine_Industrial</texPath>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="LastAutumn.CompProperties_SteamGenerator">
+        <basePowerConsumption>-1000</basePowerConsumption>
+        <heatPerSecond>40</heatPerSecond>
+        <transmitsPower>true</transmitsPower>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_SteamGeneratorBase">
+    <defName>LastAutumn_SteamGeneratorCompact</defName>
+    <label>compact steam generator</label>
+    <description>A compact upright steam generator. Its upper governor and integral dynamo fit on a single tile. Connect it to a heating pipe and a power grid. Its power output falls in proportion to the heat supplied.</description>
+    <uiOrder>2111</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamGenerators/Compact_Industrial</texPath>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="LastAutumn.CompProperties_SteamGenerator">
+        <basePowerConsumption>-250</basePowerConsumption>
+        <heatPerSecond>10</heatPerSecond>
+        <transmitsPower>true</transmitsPower>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

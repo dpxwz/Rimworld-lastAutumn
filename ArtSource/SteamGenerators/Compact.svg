@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>$materials</defs>
+  <g stroke="#272724" stroke-linejoin="round" stroke-linecap="round">
+    <!-- An upright, direct-coupled machine on an octagonal foot. -->
+    <path fill="url(#darkMetal)" stroke-width="4.5" d="M22 68l18-14h65l25 18v54l-13 15H37l-15-12z"/>
+    <path fill="#68695e" stroke-width="2.8" d="M23 119l16 12h76l14-11v9l-13 13H37l-14-12z"/>
+    <path d="M25 122v-19q0-12 15-12h12" fill="none" stroke-width="17"/>
+    <path d="M25 122v-19q0-12 15-12h12" fill="none" stroke="url(#copper)" stroke-width="10"/>
+    <path d="M15 117h20v9H15z" fill="url(#trim)" stroke-width="2.8"/>
+    <!-- Ceramic terminal on a separate dynamo pot. -->
+    <rect x="105" y="61" width="32" height="55" rx="9" fill="url(#darkMetal)" stroke-width="3.5"/>
+    <path d="M107 83q14-6 28 0v15q-16-5-28 0z" fill="url(#copper)" stroke-width="2.6"/>
+    <path d="M108 91q12-5 26 0" stroke="#80573e" fill="none" stroke-width="2"/>
+    <path fill="#a6a89b" stroke-width="3" d="M114 61v-8l-3-3 3-4-2-4 7-4h6l6 4-3 4 3 4-4 3v8z"/>
+    <path fill="#ac875b" stroke-width="2" d="M117 39v-6h7v6z"/>
+    <path fill="url(#body)" stroke-width="3.8" d="M36 64q0-19 35-20t36 20v37q0 20-36 23t-35-20z"/>
+    <path fill="none" stroke="url(#trim)" stroke-width="5" d="M39 102q32 23 65 0"/>
+    <path fill="url(#steel)" stroke-width="3" d="M60 108q12 3 23 0v14q-10 6-23 1z"/>
+    $cover
+    <!-- Upper governor, with fewer and broader spokes at one-cell scale. -->
+    <g transform="translate(71 62) scale(1 .76)">
+      <circle cy="6" r="31" fill="#54584f" stroke-width="4"/>
+      <circle r="31" fill="url(#rim)" stroke-width="3.9"/>
+      <circle r="22" fill="#383b37" stroke-width="2.5"/>
+      <g fill="url(#trim)" stroke-width="1.4">$spokes</g>
+      <circle r="8" fill="url(#steel)" stroke-width="2.5"/>
+      <circle r="3" fill="#66685b" stroke-width="1.2"/>
+    </g>
+  </g>
+</svg>
