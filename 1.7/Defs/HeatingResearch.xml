@@ -4,7 +4,7 @@
     <defName>LastAutumn_Research</defName>
     <label>The Last Autumn</label>
     <generalTitle>The Last Autumn research</generalTitle>
-    <generalDescription>Research technologies for the energy tower's heating network.</generalDescription>
+    <generalDescription>Research heating systems and coal mining technologies.</generalDescription>
   </ResearchTabDef>
 
   <!-- Research costs, tech levels, and layout coordinates are temporary. -->

@@ -17,7 +17,7 @@
   <LastAutumn_HeatConnected>已接通热源</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>管道未接通热源</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>未接入供暖管道</LastAutumn_HeatNoPipe>
-  <LastAutumn_HeatNetworkSummary>供暖管网：{0} 段管道，{1} 台暖气片，供热量 {2}／秒</LastAutumn_HeatNetworkSummary>
+  <LastAutumn_HeatNetworkSummary>供暖管网：{0} 段管道，{1} 台用热设备，供热量 {2}／秒</LastAutumn_HeatNetworkSummary>
   <LastAutumn_HeatingOverlay>供暖管网</LastAutumn_HeatingOverlay>
   <LastAutumn_HeatingOverlayDesc>显示本地图的地面和地下供暖管道。黄色标记表示设备接点。</LastAutumn_HeatingOverlayDesc>
   <LastAutumn_RemoveHeatingPipe>拆除供暖管道</LastAutumn_RemoveHeatingPipe>

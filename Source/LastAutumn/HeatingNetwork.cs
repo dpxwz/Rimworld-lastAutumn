@@ -10,7 +10,7 @@ public sealed class HeatingNetwork : MapComponent
     {
         public readonly List<Building_HeatingNode> Conductors = new();
         public readonly List<Building_HeatSource> Sources = new();
-        public readonly HashSet<Building_Radiator> Radiators = new();
+        public readonly HashSet<Building_HeatConsumer> Consumers = new();
         public int PipeCount;
         public float Supply;
         public float Demand;
@@ -26,12 +26,12 @@ public sealed class HeatingNetwork : MapComponent
 
     private readonly Dictionary<IntVec3, List<Building_HeatingNode>> nodesAt = new();
     private readonly Dictionary<Building_HeatingNode, PipeNetwork> conductorNetworks = new();
-    private readonly Dictionary<Building_Radiator, HashSet<PipeNetwork>> radiatorNetworks = new();
+    private readonly Dictionary<Building_HeatConsumer, HashSet<PipeNetwork>> consumerNetworks = new();
     private readonly HashSet<PipeNetwork> networks = new();
     private readonly HashSet<PipeNetwork> affectedNetworks = new();
     private readonly HashSet<Building_HeatingNode> pendingRoots = new();
     private readonly Queue<Building_HeatingNode> frontier = new();
-    private readonly List<(Building_Radiator radiator, float demand, float supply)> requests = new();
+    private readonly List<(Building_HeatConsumer consumer, float supply)> requests = new();
     private Building_EnergyTower tower;
 
     public HeatingNetwork(Map map) : base(map)
@@ -75,10 +75,12 @@ public sealed class HeatingNetwork : MapComponent
         return conductorNetworks.TryGetValue(pipe, out PipeNetwork network) && network.Sources.Count > 0;
     }
 
-    public bool IsConnected(Building_Radiator radiator)
+    public bool IsConnected(Building_Radiator radiator) => IsConnected((Building_HeatConsumer)radiator);
+
+    private bool IsConnected(Building_HeatConsumer consumer)
     {
         RebuildChangedNetworks();
-        if (!radiatorNetworks.TryGetValue(radiator, out var attached))
+        if (!consumerNetworks.TryGetValue(consumer, out var attached))
             return false;
         foreach (PipeNetwork network in attached)
         {
@@ -88,11 +90,11 @@ public sealed class HeatingNetwork : MapComponent
         return false;
     }
 
-    internal string RadiatorStatus(Building_Radiator radiator)
+    internal string ConsumerStatus(Building_HeatConsumer consumer)
     {
-        if (IsConnected(radiator))
+        if (IsConnected(consumer))
             return "LastAutumn_HeatConnected".Translate();
-        return (radiatorNetworks.ContainsKey(radiator) ? "LastAutumn_HeatDisconnected" : "LastAutumn_HeatNoPipe").Translate();
+        return (consumerNetworks.ContainsKey(consumer) ? "LastAutumn_HeatDisconnected" : "LastAutumn_HeatNoPipe").Translate();
     }
 
     internal string DescribeNetwork(Building_HeatingNode conductor)
@@ -101,7 +103,7 @@ public sealed class HeatingNetwork : MapComponent
         if (!conductorNetworks.TryGetValue(conductor, out PipeNetwork network) || network.PipeCount == 0)
             return "LastAutumn_HeatNoPipe".Translate();
 
-        string summary = "LastAutumn_HeatNetworkSummary".Translate(network.PipeCount, network.Radiators.Count, network.ReadSupply().ToString("0.#"));
+        string summary = "LastAutumn_HeatNetworkSummary".Translate(network.PipeCount, network.Consumers.Count, network.ReadSupply().ToString("0.#"));
         return network.Sources.Count > 0 ? summary : summary + "\n" + "LastAutumn_HeatDisconnected".Translate();
     }
 
@@ -141,30 +143,30 @@ public sealed class HeatingNetwork : MapComponent
             return;
 
         RebuildChangedNetworks();
-        if (radiatorNetworks.Count == 0)
+        if (consumerNetworks.Count == 0)
             return;
 
         foreach (PipeNetwork network in networks)
         {
-            network.Supply = network.Radiators.Count > 0 ? network.ReadSupply() : 0f;
+            network.Supply = network.Consumers.Count > 0 ? network.ReadSupply() : 0f;
             network.Demand = 0f;
         }
 
-        foreach (var entry in radiatorNetworks)
+        foreach (var entry in consumerNetworks)
         {
-            Building_Radiator radiator = entry.Key;
-            float demand = radiator.HeatRequiredPerSecond;
-            if (demand <= 0f)
-                continue;
-
+            Building_HeatConsumer consumer = entry.Key;
             float supply = 0f;
             foreach (PipeNetwork network in entry.Value)
                 supply += network.Supply;
-            if (supply <= 0f || !radiator.NeedsHeat())
+            if (supply <= 0f)
                 continue;
 
-            requests.Add((radiator, demand, supply));
-            // A radiator may draw from several networks without linking their pipes.
+            float demand = consumer.CurrentHeatDemand;
+            if (demand <= 0f)
+                continue;
+
+            requests.Add((consumer, supply));
+            // A consumer may draw from several networks without linking their pipes.
             foreach (PipeNetwork network in entry.Value)
                 network.Demand += demand * (network.Supply / supply);
         }
@@ -172,14 +174,14 @@ public sealed class HeatingNetwork : MapComponent
         foreach (var request in requests)
         {
             float fraction = 0f;
-            foreach (PipeNetwork network in radiatorNetworks[request.radiator])
+            foreach (PipeNetwork network in consumerNetworks[request.consumer])
             {
                 if (network.Demand > 0f)
                     fraction += Mathf.Min(1f, network.Supply / network.Demand) * (network.Supply / request.supply);
             }
 
             if (fraction > 0f)
-                request.radiator.HeatRoom(Mathf.Min(1f, fraction));
+                request.consumer.ReceiveHeat(Mathf.Min(1f, fraction));
         }
         requests.Clear();
     }
@@ -224,12 +226,12 @@ public sealed class HeatingNetwork : MapComponent
                 if (node.Map == map)
                     pendingRoots.Add(node);
             }
-            foreach (Building_Radiator radiator in network.Radiators)
+            foreach (Building_HeatConsumer consumer in network.Consumers)
             {
-                var attached = radiatorNetworks[radiator];
+                var attached = consumerNetworks[consumer];
                 attached.Remove(network);
                 if (attached.Count == 0)
-                    radiatorNetworks.Remove(radiator);
+                    consumerNetworks.Remove(consumer);
             }
         }
         affectedNetworks.Clear();
@@ -262,12 +264,12 @@ public sealed class HeatingNetwork : MapComponent
 
             foreach (Building_HeatingNode neighbor in LinkedNodes(node))
             {
-                if (neighbor is Building_Radiator radiator)
+                if (neighbor is Building_HeatConsumer consumer)
                 {
-                    if (!network.Radiators.Add(radiator))
+                    if (!network.Consumers.Add(consumer))
                         continue;
-                    if (!radiatorNetworks.TryGetValue(radiator, out var attached))
-                        radiatorNetworks.Add(radiator, attached = new HashSet<PipeNetwork>());
+                    if (!consumerNetworks.TryGetValue(consumer, out var attached))
+                        consumerNetworks.Add(consumer, attached = new HashSet<PipeNetwork>());
                     attached.Add(network);
                 }
                 else if (IsConductor(neighbor) && conductorNetworks.TryAdd(neighbor, network))

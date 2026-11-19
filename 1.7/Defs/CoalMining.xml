@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Coal uses steel's resource values, without material stats or generated deposits. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>LastAutumn_Coal</defName>
+    <label>coal</label>
+    <description>Lumps of coal brought up by a coal drill.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/Coal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases>
+      <MarketValue>1.9</MarketValue>
+      <Mass>0.5</Mass>
+    </statBases>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <deepCountPerPortion>45</deepCountPerPortion>
+    <burnableByRecipe>false</burnableByRecipe>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>80</allowedArchonexusCount>
+  </ThingDef>
+
+  <!-- Research costs, tech levels and layout are placeholders. -->
+  <ResearchProjectDef>
+    <defName>LastAutumn_BasicCoalMining</defName>
+    <label>basic coal mining</label>
+    <description>Build hand-operated drills to extract coal.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>LastAutumn_EfficientCoalMining</defName>
+    <label>efficient coal mining</label>
+    <description>Use piped heat to help miners drive a geared coal drill.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites><li>LastAutumn_BasicCoalMining</li></prerequisites>
+    <baseCost>200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>LastAutumn_AutomatedCoalMining</defName>
+    <label>automated coal mining</label>
+    <description>Build steam-driven coal drills that can run unattended.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites><li>LastAutumn_EfficientCoalMining</li></prerequisites>
+    <baseCost>400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX>
+    <researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Construction, durability, heat demand and automatic throughput are placeholders. -->
+  <ThingDef Name="LastAutumn_CoalDrillBase" ParentName="BuildingBase" Abstract="True">
+    <designationCategory>Production</designationCategory>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <constructEffect>ConstructMetal</constructEffect>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-25</Beauty>
+      <Mass>35</Mass>
+    </statBases>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsProduction</li></thingCategories>
+    <building>
+      <uninstallWork>1800</uninstallWork>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <buildingTags><li>Production</li></buildingTags>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+  </ThingDef>
+
+  <ThingDef Name="LastAutumn_StaffedCoalDrillBase" ParentName="LastAutumn_CoalDrillBase" Abstract="True">
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <placeWorkers><li>PlaceWorker_PreventInteractionSpotOverlap</li></placeWorkers>
+    <comps><li Class="CompProperties_Forbiddable" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_StaffedCoalDrillBase">
+    <defName>LastAutumn_ManualCoalDrill</defName>
+    <label>manual coal drill</label>
+    <description>A hand-operated drill. A miner can extract coal here even without a surveyed deposit.</description>
+    <researchPrerequisites><li>LastAutumn_BasicCoalMining</li></researchPrerequisites>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/CoalDrills/ManualCoalDrill/ManualCoalDrill</texPath>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <costList><Steel>60</Steel></costList>
+    <comps><li Class="LastAutumn.CompProperties_CoalDrill" /></comps>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_StaffedCoalDrillBase">
+    <defName>LastAutumn_GearedCoalDrill</defName>
+    <label>geared coal drill</label>
+    <description>A miner can work this drill by hand or use piped heat to reach three times the normal drilling speed. The drill draws heat only while operated.</description>
+    <thingClass>LastAutumn.Building_HeatedCoalDrill</thingClass>
+    <researchPrerequisites><li>LastAutumn_EfficientCoalMining</li></researchPrerequisites>
+    <size>(3,2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/CoalDrills/GearedCoalDrill/GearedCoalDrill</texPath>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <costList><Steel>100</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <comps>
+      <li Class="LastAutumn.CompProperties_CoalDrill">
+        <heatPerSecond>20</heatPerSecond>
+        <heatedSpeedFactor>3</heatedSpeedFactor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_CoalDrillBase">
+    <defName>LastAutumn_SteamCoalDrill</defName>
+    <label>automated steam coal drill</label>
+    <description>A steam drill that extracts coal automatically while supplied with heat through a pipe. It stops when the heat supply is cut.</description>
+    <thingClass>LastAutumn.Building_HeatedCoalDrill</thingClass>
+    <researchPrerequisites><li>LastAutumn_AutomatedCoalMining</li></researchPrerequisites>
+    <size>(3,2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/CoalDrills/SteamCoalDrill/SteamCoalDrill</texPath>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <costList><Steel>160</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <comps>
+      <li Class="LastAutumn.CompProperties_CoalDrill">
+        <heatPerSecond>40</heatPerSecond>
+        <heatedSpeedFactor>1</heatedSpeedFactor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <WorkGiverDef>
+    <defName>LastAutumn_DrillCoal</defName>
+    <label>operate coal drill</label>
+    <giverClass>LastAutumn.WorkGiver_OperateCoalDrill</giverClass>
+    <workType>Mining</workType>
+    <priorityInType>49</priorityInType>
+    <verb>drill coal</verb>
+    <gerund>drilling coal</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+  <JobDef>
+    <defName>LastAutumn_OperateCoalDrill</defName>
+    <driverClass>LastAutumn.JobDriver_OperateCoalDrill</driverClass>
+    <reportString>drilling for coal at TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

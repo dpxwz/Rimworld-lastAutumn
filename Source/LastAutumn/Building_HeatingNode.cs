@@ -52,6 +52,12 @@ public abstract class Building_HeatingNode : Building
     }
 }
 
+public abstract class Building_HeatConsumer : Building_HeatingNode
+{
+    internal abstract float CurrentHeatDemand { get; }
+    internal abstract void ReceiveHeat(float supplyFraction);
+}
+
 public abstract class Building_HeatSource : Building_HeatingNode
 {
     public abstract float HeatOutputPerSecond { get; }

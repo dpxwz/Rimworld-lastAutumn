@@ -30,7 +30,7 @@ public sealed class RadiatorProperties : DefModExtension
     }
 }
 
-public sealed class Building_Radiator : Building_HeatingNode
+public sealed class Building_Radiator : Building_HeatConsumer
 {
     private RadiatorProperties Properties => def.GetModExtension<RadiatorProperties>();
     private CompTempControl TemperatureControl => GetComp<CompTempControl>();
@@ -38,14 +38,16 @@ public sealed class Building_Radiator : Building_HeatingNode
 
     public float HeatRequiredPerSecond => Properties.heatRequiredPerSecond;
 
-    internal bool NeedsHeat()
+    internal override float CurrentHeatDemand => NeedsHeat() ? HeatRequiredPerSecond : 0f;
+
+    private bool NeedsHeat()
     {
         Room room = Position.GetRoom(Map);
         return room != null && !room.UsesOutdoorTemperature &&
             room.Temperature < Mathf.Min(TemperatureControl.TargetTemperature, 120f) && HasWallSupport;
     }
 
-    internal void HeatRoom(float supplyFraction)
+    internal override void ReceiveHeat(float supplyFraction)
     {
         CompTempControl control = TemperatureControl;
         float efficiency = Mathf.InverseLerp(120f, 20f, AmbientTemperature);
@@ -61,7 +63,7 @@ public sealed class Building_Radiator : Building_HeatingNode
         if (!Spawned)
             return details;
 
-        string status = HasWallSupport ? Map.GetComponent<HeatingNetwork>().RadiatorStatus(this) :
+        string status = HasWallSupport ? Map.GetComponent<HeatingNetwork>().ConsumerStatus(this) :
             "LastAutumn_RadiatorNeedsWall".Translate();
         string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" + status;
         return string.IsNullOrEmpty(details) ? heating : details + "\n" + heating;

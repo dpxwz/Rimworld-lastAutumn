@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_Coal.label>煤矿</LastAutumn_Coal.label>
+  <LastAutumn_Coal.description>由煤矿钻井开采出来的块煤。</LastAutumn_Coal.description>
+  <LastAutumn_ManualCoalDrill.label>人力煤矿钻井</LastAutumn_ManualCoalDrill.label>
+  <LastAutumn_ManualCoalDrill.description>由矿工手动操作的钻井。在任何可建造的位置都能采出煤矿，无需探明矿脉。</LastAutumn_ManualCoalDrill.description>
+  <LastAutumn_GearedCoalDrill.label>高效煤矿钻井</LastAutumn_GearedCoalDrill.label>
+  <LastAutumn_GearedCoalDrill.description>由矿工操作的齿轮钻井。无供热时与人力钻井等速，供热充足时达到三倍钻速。仅在有人操作时消耗热量。</LastAutumn_GearedCoalDrill.description>
+  <LastAutumn_SteamCoalDrill.label>自动化蒸汽煤矿钻井</LastAutumn_SteamCoalDrill.label>
+  <LastAutumn_SteamCoalDrill.description>由蒸汽驱动的自动钻井。接通供热管道后自行开采煤矿，供热中断时停工。</LastAutumn_SteamCoalDrill.description>
+</LanguageData>
