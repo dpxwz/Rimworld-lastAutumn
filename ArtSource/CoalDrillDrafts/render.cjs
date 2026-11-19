@@ -1,8 +1,9 @@
-// Run with Node to rebuild the 36 directional concept textures.
+// Run with Node to rebuild all drafts, or pass a concept code (e.g. B2).
 const path = require('node:path');
 const {Mesh, PI, TAU, mix} = require('../geometry.cjs');
 const {render, k, v} = require('../illustrate.cjs');
 const {wheel, gauge} = require('../fittings.cjs');
+const {detailBeamRig} = require('./beam-details.cjs');
 const X = [1,0,0], Y = [0,1,0], Z = [0,0,1];
 const root = path.join(__dirname, 'Sprites');
 const dirs = [['south',0], ['east',PI/2], ['north',PI], ['west',-PI/2]];
@@ -101,7 +102,7 @@ function cableRig(t) {
 }
 
 // A curved horsehead and its counterweight stay on opposite ends of the beam.
-function beamRig(t) {
+function beamRig(t, revised=false) {
   const m=new Mesh(), small=t===1, auto=t===3;
   const h=small?.44:auto?1.08:.94, span=small?.29:.92, y=small?0:-.07, w=small?.12:.24;
   const frame=small?'ironLight':'redOxide';
@@ -148,13 +149,14 @@ function beamRig(t) {
     coalBox(m,-.74,.50,.77,.41,.16);
     if(auto) {
       firebox(m,.58,.51,.31,.58,'redOxide');
-      m.bent([[.48,.48,.55],[.10,.48,.55],[.10,-.49,.55],[.73,-.49,.55]],.052,'copper');
+      if(!revised) m.bent([[.48,.48,.55],[.10,.48,.55],[.10,-.49,.55],[.73,-.49,.55]],.052,'copper');
       m.box([.75,y+.04,hi[2]-.04],.42,.36,.24,'gunmetal',{corner:.07});
     } else {
-      m.rod([fx+.17,fy,fz-.13],[fx+.17,fy-.28,fz-.13],.045,'oak');
+      if(!revised) m.rod([fx+.17,fy,fz-.13],[fx+.17,fy-.28,fz-.13],.045,'oak');
       m.box([.72,-.71,.11],.64,.24,.13,'wood');
     }
   }
+  if(revised) detailBeamRig(m,t);
   return m;
 }
 
@@ -220,7 +222,9 @@ function rotaryRig(t) {
   return m;
 }
 
-for (const [name,build] of Object.entries({A:cableRig,B:beamRig,C:rotaryRig})) {
+const selected=new Set(process.argv.slice(2));
+for (const [name,build] of Object.entries({A:cableRig,B:beamRig,C:rotaryRig,B2:t=>beamRig(t,true)})) {
+  if(selected.size && !selected.has(name)) continue;
   for (const t of [1,2,3]) {
     const model=build(t);
     const lift=t===1?17:31;

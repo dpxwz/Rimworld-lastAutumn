@@ -1,4 +1,4 @@
-"""Build the three Chinese selection boards from the transparent draft textures."""
+"""Build the Chinese selection boards from the transparent draft textures."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -13,6 +13,7 @@ CONCEPTS = {
     "A": ("木构绳索井架", "#84502e", ["手摇绞盘", "双支架绳钻", "锅炉卷扬井架"]),
     "B": ("铸铁摇梁冲击钻", "#984d3e", ["手压杠杆", "飞轮摇梁", "蒸汽配重摇梁"]),
     "C": ("螺旋回转钻", "#47675c", ["手轮螺旋钻", "双柄进给钻台", "封闭式回转机头"]),
+    "B2": ("铸铁摇梁冲击钻 · 修订稿", "#984d3e", ["弹簧手压钻", "齿轮摇梁钻", "蒸汽摇梁钻"]),
 }
 
 
@@ -57,6 +58,30 @@ def board(code, title, accent, names):
     page.save(ROOT/f"{code}.png",optimize=True)
 
 
+def beam_comparison():
+    page = Image.new("RGB", (1160, 690), PAPER)
+    pen = ImageDraw.Draw(page)
+    pen.rectangle((0, 0, 1160, 79), fill="#272d2d")
+    pen.text((30, 36), "铸铁摇梁冲击钻", font=font(32, True), fill=PAPER, anchor="lm")
+    pen.text((1130, 39), "南向对照   /   每格 128 像素", font=font(18), fill="#dfdacf", anchor="rm")
+    columns = [(254,"开局人工","1 × 1"),(526,"中期人工高效","3 × 2"),(946,"后期自动化","3 × 2")]
+    for cx, title, size in columns:
+        pen.text((cx,112), f"{title}   {size}", font=font(19,True), fill=INK, anchor="mm")
+    for code, cy in [("B",270),("B2",548)]:
+        pen.text((32,cy-16), "原稿" if code=="B" else "修订稿", font=font(22,True), fill=INK, anchor="lm")
+        pen.text((32,cy+15), code, font=font(18), fill="#984d3e", anchor="lm")
+        for i,(cx,_,_) in enumerate(columns,1):
+            im=Image.open(ROOT/"Sprites"/code/f"T{i}_south.png")
+            x,y=cx-im.width//2,cy-im.height//2
+            for dx in range(0,im.width,128):
+                for dy in range(0,im.height,128):
+                    pen.rectangle((x+dx,y+dy,x+dx+128,y+dy+128), fill="#e9e5d9", outline="#d4cdbd")
+            page.paste(im,(x,y),im)
+    pen.line((28,409,1133,409),fill="#bdb6a7",width=2)
+    page.save(ROOT/"B-B2.png",optimize=True)
+
+
 if __name__ == "__main__":
     for code, spec in CONCEPTS.items():
         board(code,*spec)
+    beam_comparison()
