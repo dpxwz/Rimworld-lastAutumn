@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchTabDef>
+    <defName>LastAutumn_Research</defName>
+    <label>The Last Autumn</label>
+    <generalTitle>The Last Autumn research</generalTitle>
+    <generalDescription>Research technologies for the energy tower's heating network.</generalDescription>
+  </ResearchTabDef>
+
+  <!-- Research costs, tech levels, and layout coordinates are temporary. -->
+  <ResearchProjectDef>
+    <defName>LastAutumn_BasicHeatingFacilities</defName>
+    <label>basic heating facilities</label>
+    <description>Study the pipes and radiators used in a basic heating network.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_AdvancedHeatingFacilities</defName>
+    <label>advanced heating facilities</label>
+    <description>Study improvements to heating equipment and heat distribution.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites>
+      <li>LastAutumn_BasicHeatingFacilities</li>
+    </prerequisites>
+    <baseCost>200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+</Defs>

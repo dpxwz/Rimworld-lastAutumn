@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_BasicHeatingFacilities.label>基础供暖设施</LastAutumn_BasicHeatingFacilities.label>
+  <LastAutumn_BasicHeatingFacilities.description>研究基础供暖网络使用的管道和暖气片。</LastAutumn_BasicHeatingFacilities.description>
+  <LastAutumn_AdvancedHeatingFacilities.label>进阶供暖设施</LastAutumn_AdvancedHeatingFacilities.label>
+  <LastAutumn_AdvancedHeatingFacilities.description>研究供暖设备和热量输送方式的改进。</LastAutumn_AdvancedHeatingFacilities.description>
+</LanguageData>
