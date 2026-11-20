@@ -41,8 +41,13 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             fixedIncidentPool ??= new List<IncidentDef>();
             randomIncidentPool ??= new List<IncidentDef>();
-            // A save already in this chapter may predate additions to its random pool.
-            currentChapter?.randomIncidents?.ApplyTo(randomIncidentPool);
+            // Older saves may be missing random incidents added in any chapter they already reached.
+            for (ChapterDef chapter = LastAutumnDefs.LastAutumn_Chapter1;
+                 chapter != null && chapter.number <= currentChapter?.number;
+                 chapter = chapter.nextChapter)
+            {
+                chapter.randomIncidents?.ApplyTo(randomIncidentPool);
+            }
             timedIncidentPool ??= new List<IncidentDef>();
             pendingCutscenes ??= new List<ChapterDef>();
             tower?.SyncChapterValues();

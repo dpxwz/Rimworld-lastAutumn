@@ -1,0 +1,79 @@
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace LastAutumn;
+
+public sealed class IncidentWorker_CommsTowerCollapse : IncidentWorker_MakeGameCondition
+{
+    protected override bool CanFireNowSub(IncidentParms parms)
+    {
+        var campaign = Current.Game.GetComponent<LastAutumnCampaign>();
+        return campaign.HasRandomIncident(def) && parms.target is Map map && map.IsPlayerHome &&
+               !GameCondition.MapExcludedByFilter(def.gameCondition, map) && base.CanFireNowSub(parms);
+    }
+
+    protected override bool TryExecuteWorker(IncidentParms parms)
+    {
+        if (!CanFireNowSub(parms))
+            return false;
+
+        var map = (Map)parms.target;
+        GameCondition condition = GameConditionMaker.MakeConditionPermanent(def.gameCondition);
+        map.gameConditionManager.RegisterCondition(condition);
+        SendStandardLetter(def.letterLabel, condition.LetterText, def.letterDef, parms, LookTargets.Invalid);
+        return true;
+    }
+}
+
+[StaticConstructorOnStartup]
+[HarmonyPatch]
+internal static class CommsTowerCollapsePatches
+{
+    static CommsTowerCollapsePatches()
+    {
+        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(CommsTowerCollapsePatches)).Patch();
+    }
+
+    private static bool HasCollapse(Map map) =>
+        map != null && map.gameConditionManager.ConditionIsActive(LastAutumnDefs.LastAutumn_CommsTowerCollapse);
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(Building_CommsConsole), nameof(Building_CommsConsole.CanUseCommsNow), MethodType.Getter)]
+    private static void CanUseComms(Building_CommsConsole __instance, ref bool __result)
+    {
+        __result = __result && !HasCollapse(__instance.Map);
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(Building_CommsConsole), "GetFailureReason")]
+    private static bool CommsFailureReason(Building_CommsConsole __instance, ref FloatMenuOption __result)
+    {
+        if (!HasCollapse(__instance.Map))
+            return true;
+
+        __result = new FloatMenuOption("LastAutumn_CannotUseCommsTowerCollapse".Translate(), null);
+        return false;
+    }
+
+    // Check the target before the storyteller consults its per-tick, per-incident cache.
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(IncidentWorker), nameof(IncidentWorker.CanFireNow))]
+    private static bool CanFireIncident(IncidentWorker __instance, IncidentParms parms, ref bool __result) =>
+        __instance is not (IncidentWorker_OrbitalTraderArrival or IncidentWorker_CommsTowerCollapse) ||
+        ProceedIfCommsIntact(parms, ref __result);
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(IncidentWorker_OrbitalTraderArrival), "TryExecuteWorker")]
+    private static bool ExecuteOrbitalTrader(IncidentParms parms, ref bool __result) =>
+        ProceedIfCommsIntact(parms, ref __result);
+
+    private static bool ProceedIfCommsIntact(IncidentParms parms, ref bool result)
+    {
+        if (!HasCollapse(parms.target as Map))
+            return true;
+
+        result = false;
+        return false;
+    }
+}

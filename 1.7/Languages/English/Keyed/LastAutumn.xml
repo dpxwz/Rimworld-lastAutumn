@@ -36,4 +36,5 @@
   <LastAutumn_RadiatorNeedsWall>The mounting side must be backed by a wall along its full length.</LastAutumn_RadiatorNeedsWall>
   <LastAutumn_PipeAlreadyPresent>A heating pipe or heating pipe project already occupies this tile.</LastAutumn_PipeAlreadyPresent>
   <LastAutumn_HeatingNodeAlreadyPresent>A heating building already provides piping on this tile.</LastAutumn_HeatingNodeAlreadyPresent>
+  <LastAutumn_CannotUseCommsTowerCollapse>Cannot use (communications tower collapsed)</LastAutumn_CannotUseCommsTowerCollapse>
 </LanguageData>

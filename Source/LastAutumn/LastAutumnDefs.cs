@@ -16,6 +16,7 @@ public static class LastAutumnDefs
     public static ChapterDef LastAutumn_Chapter5;
     public static HediffDef LastAutumn_HowlingWind;
     public static GameConditionDef LastAutumn_IceAge;
+    public static GameConditionDef LastAutumn_CommsTowerCollapse;
 
     static LastAutumnDefs()
     {

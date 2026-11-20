@@ -40,6 +40,11 @@
     <heatOutputPerSecond>120</heatOutputPerSecond>
     <coalCapacity>350</coalCapacity>
     <entryCutscene>LastAutumn_Chapter3Intro</entryCutscene>
+    <randomIncidents>
+      <add>
+        <li>LastAutumn_CommsTowerCollapse</li>
+      </add>
+    </randomIncidents>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Boiler</texPath>
     </towerGraphic>
