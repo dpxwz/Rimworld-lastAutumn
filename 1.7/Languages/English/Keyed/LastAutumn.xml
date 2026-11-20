@@ -48,6 +48,8 @@
   <LastAutumn_KingdomRadioGoodwillUnavailable>Ratkin Kingdom not found</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
   <LastAutumn_KingdomRadioAcceptQuest>Accept a quest</LastAutumn_KingdomRadioAcceptQuest>
+  <LastAutumn_KingdomRadioCooldown>Available again in {0}</LastAutumn_KingdomRadioCooldown>
+  <LastAutumn_KingdomRadioNoQuest>The Ratkin Kingdom has no quests available right now.</LastAutumn_KingdomRadioNoQuest>
   <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>Mineral prospecting</LastAutumn_MineralProspectingName>
   <LastAutumn_MineralProspectingDescription>The Ratkin Kingdom's Royal Academy of Engineering has sent you its first directive. Submit a coal sample so the Academy can verify whether the local deposits can supply enough coal of suitable quality to keep the Energy Tower running over the long term.\n\nIf the sample passes, the Academy will send you the blueprint needed to upgrade the Energy Tower.\n\nAfter accepting, place {0} units of coal within range of powered orbital trade beacons, then submit the samples from the Quests tab. Coal within beacon range is transferred immediately.</LastAutumn_MineralProspectingDescription>

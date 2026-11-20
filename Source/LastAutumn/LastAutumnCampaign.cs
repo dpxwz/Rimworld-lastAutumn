@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using CutsceneFramework;
 using RimWorld;
 using RimWorld.Planet;
+using RimWorld.QuestGen;
 using Verse;
 using Verse.AI;
 
@@ -17,6 +18,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private List<IncidentDef> timedIncidentPool = new List<IncidentDef>();
     private List<ChapterDef> pendingCutscenes = new List<ChapterDef>();
     private int kingdomContribution;
+    private int nextKingdomQuestTick;
     private bool mineralProspectingIssued;
     private bool mineralProspectingPending;
 
@@ -30,8 +32,38 @@ public sealed class LastAutumnCampaign : GameComponent
     public IReadOnlyList<IncidentDef> RandomIncidentPool => randomIncidentPool;
     public IReadOnlyList<IncidentDef> TimedIncidentPool => timedIncidentPool;
     internal int KingdomContribution => kingdomContribution;
+    internal int KingdomQuestCooldownRemaining => Math.Max(0, nextKingdomQuestTick - Find.TickManager.TicksGame);
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
+
+    internal void RequestKingdomQuest(Map map, ModContentPack radioMod)
+    {
+        if (KingdomQuestCooldownRemaining > 0)
+            return;
+
+        float points = StorytellerUtility.DefaultThreatPointsNow(map);
+        var slate = new Slate();
+        slate.Set("points", points);
+        slate.Set("map", map);
+        var candidates = DefDatabase<QuestScriptDef>.AllDefsListForReading.FindAll(def =>
+            def.modContentPack == radioMod && def.HasModExtension<KingdomQuest>() &&
+            def.IsRootRandomSelected && def.CanRun(slate, map));
+        Quest quest = candidates.TryRandomElementByWeight(
+            def => NaturalRandomQuestChooser.GetNaturalRandomSelectionWeight(def, points, map.StoryState), out var root)
+            ? QuestGen.Generate(root, slate) : null;
+        if (quest == null)
+        {
+            Messages.Message("LastAutumn_KingdomRadioNoQuest".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        if (!quest.initiallyAccepted && !quest.PartsListForReading.Exists(part => part.PreventsAutoAccept)
+            && QuestUtility.CanAcceptQuest(quest))
+            quest.SetInitiallyAccepted();
+        Find.QuestManager.Add(quest);
+        nextKingdomQuestTick = Find.TickManager.TicksGame + 72 * GenDate.TicksPerHour;
+        QuestUtility.SendLetterQuestAvailable(quest);
+    }
 
     internal static Faction GetOrCreateKingdom()
     {
@@ -56,6 +88,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref timedIncidentPool, "timedIncidentPool", LookMode.Def);
         Scribe_Collections.Look(ref pendingCutscenes, "pendingCutscenes", LookMode.Def);
         Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
+        Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)

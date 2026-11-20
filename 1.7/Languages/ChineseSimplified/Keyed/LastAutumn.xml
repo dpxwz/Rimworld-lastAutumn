@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_PaperworkName>文书工作</LastAutumn_PaperworkName>
+  <LastAutumn_PaperworkName>文书处理</LastAutumn_PaperworkName>
   <LastAutumn_PaperworkDescription>皇家工程院向你布置了新的文书任务。这些文书任务可以说是毫无意义也毫无价值，在和平年代只负责创造无意义的岗位来浪费纳税鼠的钱。然而即便是大难当头之际，王国也没能改掉错综复杂的官僚机构的陋习。毕竟，暴风雪可能还有很久才到来，但领导下周就要看你的报告。\n\n接取后，鼠族王国会空投 {0} 份报告文件。请指派能从事研究的殖民者在研究台逐份处理，限期 {1} 天。全部归档后即可获得奖励。\n\n若逾期未接取，或接取后未能按时完成，鼠族王国好感度的基础惩罚为 −{2}。</LastAutumn_PaperworkDescription>
   <LastAutumn_PaperworkProgress>已归档报告：{0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>第 {0} 章 · {1}</LastAutumn_ChapterStatus>
@@ -48,6 +48,8 @@
   <LastAutumn_KingdomRadioGoodwillUnavailable>未发现鼠族王国</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>物资兑换</LastAutumn_KingdomRadioExchangeSupplies>
   <LastAutumn_KingdomRadioAcceptQuest>领取任务</LastAutumn_KingdomRadioAcceptQuest>
+  <LastAutumn_KingdomRadioCooldown>距下次领取还有 {0}</LastAutumn_KingdomRadioCooldown>
+  <LastAutumn_KingdomRadioNoQuest>鼠族王国目前没有可领取的任务。</LastAutumn_KingdomRadioNoQuest>
   <LastAutumn_KingdomRadioEnd>结束通讯</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>矿物勘探</LastAutumn_MineralProspectingName>
   <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院向你发送了第一条指令：上缴煤矿样本，以验证此地区的煤矿产量和质量是否能够支持能量塔的长期运转。\n\n如果验证通过，工程院将送来能量塔升级所需要的蓝图。\n\n接受任务后，将 {0} 单位煤矿放在已通电的轨道贸易信标范围内，再从任务页提交。提交时会直接扣除信标范围内的煤矿。</LastAutumn_MineralProspectingDescription>

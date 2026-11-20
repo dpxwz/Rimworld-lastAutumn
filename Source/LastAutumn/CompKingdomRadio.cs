@@ -4,6 +4,10 @@ using Verse;
 
 namespace LastAutumn;
 
+public sealed class KingdomQuest : DefModExtension
+{
+}
+
 public sealed class CompKingdomRadio : ThingComp
 {
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -33,7 +37,7 @@ public sealed class CompKingdomRadio : ThingComp
         });
     }
 
-    private static DiaNode CreateCommsNode(Map map)
+    private DiaNode CreateCommsNode(Map map)
     {
         bool iceAgeActive = GameCondition_IceAge.IsActiveOn(map);
         float temperatureOffset = iceAgeActive ? Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset : 0f;
@@ -42,12 +46,19 @@ public sealed class CompKingdomRadio : ThingComp
         Faction kingdom = kingdomDef == null ? null : Find.FactionManager.FirstFactionOfDef(kingdomDef);
         string goodwill = kingdom?.PlayerGoodwill.ToString()
             ?? (string)"LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
-        int contribution = Current.Game.GetComponent<LastAutumnCampaign>().KingdomContribution;
+        LastAutumnCampaign campaign = Current.Game.GetComponent<LastAutumnCampaign>();
 
         var node = new DiaNode("LastAutumn_KingdomRadioStatus".Translate(
-            temperatureOffset.ToStringTemperatureOffset("F0"), skyLightLoss.ToStringPercent("F1"), goodwill, contribution));
+            temperatureOffset.ToStringTemperatureOffset("F0"), skyLightLoss.ToStringPercent("F1"), goodwill, campaign.KingdomContribution));
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioExchangeSupplies".Translate()));
-        node.options.Add(new DiaOption("LastAutumn_KingdomRadioAcceptQuest".Translate()));
+        var request = new DiaOption("LastAutumn_KingdomRadioAcceptQuest".Translate())
+        {
+            action = () => campaign.RequestKingdomQuest(map, parent.def.modContentPack),
+            resolveTree = true
+        };
+        if (campaign.KingdomQuestCooldownRemaining > 0)
+            request.Disable("LastAutumn_KingdomRadioCooldown".Translate(campaign.KingdomQuestCooldownRemaining.ToStringTicksToPeriod()));
+        node.options.Add(request);
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioEnd".Translate()) { resolveTree = true });
         return node;
     }
