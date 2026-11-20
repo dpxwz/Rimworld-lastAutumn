@@ -9,6 +9,9 @@ namespace LastAutumn;
 
 public sealed class GameCondition_IceAge : GameCondition
 {
+    internal static bool IsActiveOn(Map map) =>
+        map.gameConditionManager.GetActiveCondition<GameCondition_IceAge>()?.CanApplyOnMap(map) == true;
+
     public override string Description => base.Description.Formatted(
         ((float)Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset).ToStringTemperatureOffset("F0"),
         IceAgeClimate.SkyGlowMultiplier.ToStringPercent("F1"));
@@ -25,8 +28,7 @@ internal static class IceAgeSkyGlow
 
     private static void Postfix(Map ___map, ref SkyTarget __result)
     {
-        GameCondition_IceAge condition = ___map.gameConditionManager.GetActiveCondition<GameCondition_IceAge>();
-        if (condition != null && condition.CanApplyOnMap(___map))
+        if (GameCondition_IceAge.IsActiveOn(___map))
             __result.glow *= IceAgeClimate.SkyGlowMultiplier;
     }
 }

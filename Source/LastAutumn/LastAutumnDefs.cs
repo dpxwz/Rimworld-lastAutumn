@@ -17,6 +17,7 @@ public static class LastAutumnDefs
     public static HediffDef LastAutumn_HowlingWind;
     public static GameConditionDef LastAutumn_IceAge;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
+    public static FactionDef Rakinia;
 
     static LastAutumnDefs()
     {

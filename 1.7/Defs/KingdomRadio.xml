@@ -29,6 +29,11 @@
       <!-- Placeholder uninstall work. -->
       <uninstallWork>200</uninstallWork>
     </building>
+    <comps>
+      <li>
+        <compClass>LastAutumn.CompKingdomRadio</compClass>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="MinifiedThing">

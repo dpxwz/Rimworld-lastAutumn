@@ -16,10 +16,16 @@
       <packageId>alan.cutsceneframework</packageId>
       <displayName>Cutscene Framework</displayName>
     </li>
+    <li>
+      <packageId>Solaris.RatkinRaceMod</packageId>
+      <displayName>NewRatkinPlus</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/1578693166</steamWorkshopUrl>
+    </li>
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>alan.cutsceneframework</li>
+    <li>Solaris.RatkinRaceMod</li>
   </loadAfter>
   <description>An opt-in scenario extension about building the Energy Tower.</description>
 </ModMetaData>

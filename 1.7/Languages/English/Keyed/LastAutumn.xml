@@ -38,4 +38,12 @@
   <LastAutumn_PipeAlreadyPresent>A heating pipe or heating pipe project already occupies this tile.</LastAutumn_PipeAlreadyPresent>
   <LastAutumn_HeatingNodeAlreadyPresent>A heating building already provides piping on this tile.</LastAutumn_HeatingNodeAlreadyPresent>
   <LastAutumn_CannotUseCommsTowerCollapse>Cannot use (communications tower collapsed)</LastAutumn_CannotUseCommsTowerCollapse>
+  <LastAutumn_KingdomRadioOpen>Contact the Ratkin Kingdom</LastAutumn_KingdomRadioOpen>
+  <LastAutumn_KingdomRadioOpenDesc>Open communications with the Ratkin Kingdom.</LastAutumn_KingdomRadioOpenDesc>
+  <LastAutumn_KingdomRadioTitle>Ratkin Kingdom communications</LastAutumn_KingdomRadioTitle>
+  <LastAutumn_KingdomRadioStatus>…&lt;static&gt;… Connection established. Go ahead.\n\nCurrent temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_KingdomRadioGoodwillUnavailable>Ratkin Kingdom not found</LastAutumn_KingdomRadioGoodwillUnavailable>
+  <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
+  <LastAutumn_KingdomRadioAcceptQuest>Accept a quest</LastAutumn_KingdomRadioAcceptQuest>
+  <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
 </LanguageData>
