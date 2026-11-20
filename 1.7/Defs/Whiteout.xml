@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>LastAutumn_Whiteout</defName>
+    <label>whiteout</label>
+    <workerClass>LastAutumn.IncidentWorker_Whiteout</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <gameCondition>LastAutumn_Whiteout</gameCondition>
+    <letterLabel>Whiteout</letterLabel>
+    <letterDef>ThreatBig</letterDef>
+    <baseChance>1</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <durationDays>14~21</durationDays>
+  </IncidentDef>
+
+  <GameConditionDef>
+    <defName>LastAutumn_Whiteout</defName>
+    <label>whiteout</label>
+    <conditionClass>LastAutumn.GameCondition_Whiteout</conditionClass>
+    <description>Blowing snow has swallowed the horizon. The outdoor temperature is 50°C lower. Howling wind cuts movement and sight outdoors to 30% of normal and adds 30 percentage points of pain.</description>
+    <letterText>A wall of snow has swept over the colony. For the next 14 to 21 days, the outdoor temperature will be 50°C lower. Anyone caught outside will suffer howling wind. Get people and animals under shelter.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <endMessage>The whiteout has lifted.</endMessage>
+    <allowUnderground>false</allowUnderground>
+    <temperatureOffset>-50</temperatureOffset>
+    <weatherDef>LastAutumn_Whiteout</weatherDef>
+  </GameConditionDef>
+
+  <HediffDef>
+    <defName>LastAutumn_HowlingWind</defName>
+    <label>howling wind</label>
+    <description>The wind drives snow into the eyes and makes every step painful. The effect lifts upon reaching an enclosed shelter.</description>
+    <hediffClass>Hediff</hediffClass>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painOffset>0.30</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.30</postFactor>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <postFactor>0.30</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

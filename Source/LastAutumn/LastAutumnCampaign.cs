@@ -26,6 +26,7 @@ public sealed class LastAutumnCampaign : GameComponent
     public IReadOnlyList<IncidentDef> FixedIncidentPool => fixedIncidentPool;
     public IReadOnlyList<IncidentDef> RandomIncidentPool => randomIncidentPool;
     public IReadOnlyList<IncidentDef> TimedIncidentPool => timedIncidentPool;
+    internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
 
     public override void ExposeData()
     {
@@ -40,6 +41,8 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             fixedIncidentPool ??= new List<IncidentDef>();
             randomIncidentPool ??= new List<IncidentDef>();
+            // A save already in this chapter may predate additions to its random pool.
+            currentChapter?.randomIncidents?.ApplyTo(randomIncidentPool);
             timedIncidentPool ??= new List<IncidentDef>();
             pendingCutscenes ??= new List<ChapterDef>();
             tower?.SyncChapterValues();

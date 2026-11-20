@@ -66,6 +66,11 @@
     <heatOutputPerSecond>240</heatOutputPerSecond>
     <coalCapacity>750</coalCapacity>
     <entryCutscene>LastAutumn_Chapter5Intro</entryCutscene>
+    <randomIncidents>
+      <add>
+        <li>LastAutumn_Whiteout</li>
+      </add>
+    </randomIncidents>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Complete</texPath>
     </towerGraphic>

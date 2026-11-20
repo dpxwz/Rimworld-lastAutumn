@@ -1,0 +1,120 @@
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace LastAutumn;
+
+public sealed class IncidentWorker_Whiteout : IncidentWorker_MakeGameCondition
+{
+    protected override bool CanFireNowSub(IncidentParms parms)
+    {
+        var campaign = Current.Game.GetComponent<LastAutumnCampaign>();
+        return campaign.CurrentChapter == LastAutumnDefs.LastAutumn_Chapter5 &&
+               campaign.HasRandomIncident(def) &&
+               parms.target is Map map && map.IsPlayerHome && !map.generatorDef.isUnderground &&
+               !GameCondition.MapExcludedByFilter(def.gameCondition, map) && base.CanFireNowSub(parms);
+    }
+
+    protected override bool TryExecuteWorker(IncidentParms parms)
+    {
+        return CanFireNowSub(parms) && base.TryExecuteWorker(parms);
+    }
+}
+
+public sealed class GameCondition_Whiteout : GameCondition
+{
+    private const int ExposureCheckInterval = 30;
+    private bool watchingPawns;
+
+    public override float TemperatureOffset() => def.temperatureOffset;
+    public override WeatherDef ForcedWeather() => def.weatherDef;
+
+    public override void Init()
+    {
+        base.Init();
+        if (SingleMap != null)
+        {
+            SingleMap.weatherManager.TransitionTo(ForcedWeather());
+            WatchPawns();
+        }
+    }
+
+    public override void GameConditionTick()
+    {
+        if (SingleMap == null)
+            return;
+
+        // RimWorld restores saved conditions without calling Init again.
+        if (!watchingPawns)
+            WatchPawns();
+        else if (TicksPassed % ExposureCheckInterval == 0)
+            UpdateExposure();
+    }
+
+    private void WatchPawns()
+    {
+        SingleMap.events.ThingDespawned += OnThingDespawned;
+        watchingPawns = true;
+        UpdateExposure();
+    }
+
+    private void UpdateExposure()
+    {
+        var pawns = SingleMap.mapPawns.AllPawnsSpawned;
+        for (int i = pawns.Count - 1; i >= 0; i--)
+        {
+            Pawn pawn = pawns[i];
+            bool outdoors = pawn.GetRoom()?.UsesOutdoorTemperature ?? !pawn.Position.Roofed(SingleMap);
+            SetExposure(pawn, outdoors);
+        }
+    }
+
+    private static void OnThingDespawned(Thing thing)
+    {
+        if (thing is Pawn pawn)
+            SetExposure(pawn, false);
+    }
+
+    private static void SetExposure(Pawn pawn, bool exposed)
+    {
+        HediffDef wind = LastAutumnDefs.LastAutumn_HowlingWind;
+        Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(wind);
+        if (exposed && existing == null)
+            pawn.health.AddHediff(wind);
+        else if (!exposed && existing != null)
+            pawn.health.RemoveHediff(existing);
+    }
+
+    public override void End()
+    {
+        base.End();
+        if (SingleMap == null)
+            return;
+
+        SingleMap.events.ThingDespawned -= OnThingDespawned;
+        var pawns = SingleMap.mapPawns.AllPawnsSpawned;
+        for (int i = pawns.Count - 1; i >= 0; i--)
+            SetExposure(pawns[i], false);
+
+        if (SingleMap.weatherManager.curWeather == ForcedWeather())
+            SingleMap.weatherDecider.StartNextWeather();
+    }
+}
+
+// Other conditions and devices can request weather transitions directly.
+[StaticConstructorOnStartup]
+[HarmonyPatch(typeof(WeatherManager), nameof(WeatherManager.TransitionTo))]
+internal static class WhiteoutWeatherLock
+{
+    static WhiteoutWeatherLock()
+    {
+        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(WhiteoutWeatherLock)).Patch();
+    }
+
+    private static void Prefix(Map ___map, ref WeatherDef newWeather)
+    {
+        var whiteout = ___map.gameConditionManager.GetActiveCondition<GameCondition_Whiteout>();
+        if (whiteout != null && whiteout.CanApplyOnMap(___map))
+            newWeather = whiteout.ForcedWeather();
+    }
+}
