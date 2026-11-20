@@ -4,6 +4,7 @@ const {Mesh,PI}=require('./geometry.cjs');
 const {render,v}=require('./illustrate.cjs');
 const {tower,towerMaterials}=require('./generator.cjs');
 const {radiators}=require('./radiators.cjs');
+const {junctions,junctionModel}=require('./pipe-junctions.cjs');
 const root=path.join(__dirname,'..','Textures','Things','Building','LastAutumn');
 const stages=['Site','Frame','Boiler','Core','Complete'];
 const dirs=[['south',0],['east',PI/2],['north',PI],['west',-PI/2]];
@@ -53,4 +54,13 @@ if(wants('pipes')){
   const blank="from PIL import Image; import sys; Image.new('RGBA', (128, 128)).save(sys.argv[1], compress_level=9)";
   const result=spawnSync(process.env.PYTHON||'python',['-c',blank,underground]);
   if(result.status!==0)throw Error(String(result.stderr));
+}
+if(wants('pipes') || wants('junctions')){
+  for(const sides of junctions){
+    const file=path.join(root,'Pipes','HeatingPipe_Junction'+sides+'.png');
+    render(junctionModel(sides).tris,file,{width:128,height:128,cy:64+.105*v*128,ss:4,outer:.016,inner:.007});
+  }
+  const result=spawnSync(process.env.PYTHON||'python',
+    [path.join(__dirname,'tile_pipe_edges.py'),path.join(root,'Pipes'),...junctions]);
+  if(result.status!==0)throw Error(String(result.stderr || result.error));
 }

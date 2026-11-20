@@ -224,6 +224,7 @@
     <modExtensions>
       <li Class="LastAutumn.HeatingPipeGraphic">
         <verticalTexture>Things/Building/LastAutumn/Pipes/HeatingPipe_Vertical</verticalTexture>
+        <junctionTexturePrefix>Things/Building/LastAutumn/Pipes/HeatingPipe_Junction</junctionTexturePrefix>
       </li>
     </modExtensions>
   </ThingDef>
