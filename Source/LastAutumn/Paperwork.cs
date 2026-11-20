@@ -106,9 +106,15 @@ public sealed class QuestPart_Paperwork : QuestPart
     }
 }
 
-public sealed class Reward_Paperwork : Reward
+public sealed class Reward_Paperwork : Reward_KingdomContribution
 {
-    private static string Label => "LastAutumn_KingdomContributionReward".Translate(QuestPart_Paperwork.Contribution);
+    protected override int Amount => QuestPart_Paperwork.Contribution;
+}
+
+public abstract class Reward_KingdomContribution : Reward
+{
+    protected abstract int Amount { get; }
+    private string Label => "LastAutumn_KingdomContributionReward".Translate(Amount);
 
     public override float TotalMarketValue => 0f;
     public override IEnumerable<GenUI.AnonymousStackElement> StackElements

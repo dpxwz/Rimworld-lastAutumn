@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_RefugeeNobles</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest"/>
+    </modExtensions>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3</expireDaysRange>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_RefugeeNobles"/>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

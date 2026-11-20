@@ -23,6 +23,7 @@ public static class LastAutumnDefs
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
     public static QuestScriptDef LastAutumn_MineralProspecting;
     public static FactionDef Rakinia;
+    public static PawnKindDef RatkinRefugeeNoble;
 
     static LastAutumnDefs()
     {

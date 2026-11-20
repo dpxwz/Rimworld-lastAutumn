@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_RefugeeNoblesName>逃难贵族</LastAutumn_RefugeeNoblesName>
+  <LastAutumn_RefugeeNoblesDescription>143号工程确实是王国境内保密程度最高的项目之一，但贵族总有自己的门道摸清楚皇室在搞什么鬼，而且退一万步讲，明眼人都能看得出来天气确实变冷了。\n\n以{0}为首的{1}名贵族在王国的机密文件中发现了你的存在，他们请求来到你的殖民地逃难，以求得在外部秩序彻底毁灭之前找到尚在供暖的居所，作为交换，他们能利用和皇室的联系帮你换取更多援助。\n\n逃难贵族只能执行艺术和科研工作。</LastAutumn_RefugeeNoblesDescription>
   <LastAutumn_PaperworkName>文书处理</LastAutumn_PaperworkName>
   <LastAutumn_PaperworkDescription>皇家工程院向你布置了新的文书任务。这些文书任务可以说是毫无意义也毫无价值，在和平年代只负责创造无意义的岗位来浪费纳税鼠的钱。然而即便是大难当头之际，王国也没能改掉错综复杂的官僚机构的陋习。毕竟，暴风雪可能还有很久才到来，但领导下周就要看你的报告。\n\n接取后，鼠族王国会空投 {0} 份报告文件。请指派能从事研究的殖民者在研究台逐份处理，限期 {1} 天。全部归档后即可获得奖励。\n\n若逾期未接取，或接取后未能按时完成，鼠族王国好感度的基础惩罚为 −{2}。</LastAutumn_PaperworkDescription>
   <LastAutumn_PaperworkProgress>已归档报告：{0}/{1}</LastAutumn_PaperworkProgress>
