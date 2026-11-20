@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_MakeCoalFromWood.label>使用木头合成煤炭</LastAutumn_MakeCoalFromWood.label>
+  <LastAutumn_MakeCoalFromWood.description>将木头精炼成一批煤炭。</LastAutumn_MakeCoalFromWood.description>
+  <LastAutumn_MakeCoalFromWood.jobString>正在用木头精炼煤炭。</LastAutumn_MakeCoalFromWood.jobString>
+</LanguageData>
