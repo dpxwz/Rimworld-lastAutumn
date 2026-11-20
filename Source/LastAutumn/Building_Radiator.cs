@@ -32,6 +32,8 @@ public sealed class RadiatorProperties : DefModExtension
 
 public sealed class Building_Radiator : Building_HeatConsumer
 {
+    private OverlayHandle? switchedOffOverlay;
+
     private RadiatorProperties Properties => def.GetModExtension<RadiatorProperties>();
     private CompTempControl TemperatureControl => GetComp<CompTempControl>();
     private CompFlickable Flickable => GetComp<CompFlickable>();
@@ -40,6 +42,41 @@ public sealed class Building_Radiator : Building_HeatConsumer
     public bool IsSwitchedOn => Flickable == null || Flickable.SwitchIsOn;
     public float HeatRequiredPerSecond => Properties.heatRequiredPerSecond;
     private float StandbyHeatRequiredPerSecond => HeatRequiredPerSecond * TemperatureControl.Props.lowPowerConsumptionFactor;
+
+    public override void SpawnSetup(Map map, bool respawningAfterLoad)
+    {
+        base.SpawnSetup(map, respawningAfterLoad);
+        UpdateSwitchedOffOverlay();
+    }
+
+    public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.DeSpawn(mode);
+        switchedOffOverlay = null;
+    }
+
+    protected override void ReceiveCompSignal(string signal)
+    {
+        base.ReceiveCompSignal(signal);
+        if (signal is CompFlickable.FlickedOnSignal or CompFlickable.FlickedOffSignal)
+            UpdateSwitchedOffOverlay();
+    }
+
+    private void UpdateSwitchedOffOverlay()
+    {
+        if (!Spawned)
+            return;
+
+        if (IsSwitchedOn)
+        {
+            if (switchedOffOverlay.HasValue)
+                Map.overlayDrawer.Disable(this, ref switchedOffOverlay);
+        }
+        else if (!switchedOffOverlay.HasValue)
+        {
+            switchedOffOverlay = Map.overlayDrawer.Enable(this, OverlayTypes.PowerOff);
+        }
+    }
 
     internal override float CurrentHeatDemand
     {
