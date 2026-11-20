@@ -10,11 +10,12 @@ namespace LastAutumn;
 public sealed class GameCondition_IceAge : GameCondition
 {
     internal static bool IsActiveOn(Map map) =>
-        map.gameConditionManager.GetActiveCondition<GameCondition_IceAge>()?.CanApplyOnMap(map) == true;
+        map?.gameConditionManager?.GetActiveCondition<GameCondition_IceAge>()?.CanApplyOnMap(map) == true;
 
     public override string Description => base.Description.Formatted(
         ((float)Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset).ToStringTemperatureOffset("F0"),
-        IceAgeClimate.SkyGlowMultiplier.ToStringPercent("F1"));
+        IceAgeClimate.SkyGlowMultiplier.ToStringPercent("F1"),
+        IceAgeClimate.PowerOutputMultiplier.ToStringPercent("F1"));
 }
 
 [StaticConstructorOnStartup]
@@ -33,12 +34,30 @@ internal static class IceAgeSkyGlow
     }
 }
 
+[StaticConstructorOnStartup]
+[HarmonyPatch(typeof(CompPowerTrader), nameof(CompPowerTrader.PowerOutput), MethodType.Getter)]
+internal static class IceAgePowerOutput
+{
+    static IceAgePowerOutput()
+    {
+        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(IceAgePowerOutput)).Patch();
+    }
+
+    private static void Postfix(CompPowerTrader __instance, ref float __result)
+    {
+        if (__result > 0f && GameCondition_IceAge.IsActiveOn(__instance.parent?.Map))
+            __result *= IceAgeClimate.PowerOutputMultiplier;
+    }
+}
+
 public sealed class IceAgeClimate : GameComponent
 {
     private const int TicksPerClimateStep = 2 * GenDate.TicksPerDay;
     private const int MaximumCooling = 100;
     private const float SkyGlowLossPerStep = 0.008f;
     private const float MinimumSkyGlowMultiplier = 0.2f;
+    private const float PowerOutputLossPerStep = 0.008f;
+    private const float MinimumPowerOutputMultiplier = 0.2f;
 
     // RimWorld caches these values on the tile without a public invalidation method.
     private static readonly AccessTools.FieldRef<Tile, float?> MinTemperature =
@@ -60,6 +79,9 @@ public sealed class IceAgeClimate : GameComponent
 
     internal static float SkyGlowMultiplier =>
         Math.Max(MinimumSkyGlowMultiplier, 1f - ElapsedClimateSteps * SkyGlowLossPerStep);
+
+    internal static float PowerOutputMultiplier =>
+        Math.Max(MinimumPowerOutputMultiplier, 1f - ElapsedClimateSteps * PowerOutputLossPerStep);
 
     private static int ElapsedClimateSteps => Find.TickManager.TicksGame / TicksPerClimateStep;
 
