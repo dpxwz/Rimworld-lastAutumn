@@ -57,8 +57,12 @@ public sealed class HeatingNetwork : MapComponent
     internal int PipeCount { get; private set; }
     internal bool ShowOverlay { get; set; }
 
-    internal bool HasPipeCell(IntVec3 cell) =>
+    internal bool HasHeatingNodeAt(IntVec3 cell) =>
         cell.InBounds(map) && cellNodes[map.cellIndices.CellToIndex(cell)] is { Count: > 0 };
+
+    internal bool HasPipeAt(IntVec3 cell) =>
+        cell.InBounds(map) && cellNodes[map.cellIndices.CellToIndex(cell)] is { } nodes &&
+        nodes.Exists(static node => node is Building_HeatingPipe);
 
     internal bool HasDeviceAt(IntVec3 cell)
     {

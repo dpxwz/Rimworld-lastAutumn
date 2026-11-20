@@ -51,7 +51,7 @@ public sealed class Building_HeatingPipe : Building_HeatingNode
         int lastSide = 0;
         for (int side = 0; side < Directions.Length; side++)
         {
-            if (network.HasPipeCell(Position + Directions[side]))
+            if (network.HasPipeAt(Position + Directions[side]))
             {
                 mask |= 1 << side;
                 lastSide = side;

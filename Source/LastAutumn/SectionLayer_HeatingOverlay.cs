@@ -37,14 +37,14 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
         HeatingNetwork network = Map.GetComponent<HeatingNetwork>();
         foreach (IntVec3 cell in section.CellRect)
         {
-            if (!network.HasPipeCell(cell) || cell.Fogged(Map))
+            if (!network.HasHeatingNodeAt(cell) || cell.Fogged(Map))
                 continue;
 
             Vector3 center = cell.ToVector3ShiftedWithAltitude(AltitudeLayer.MapDataOverlay);
             foreach (IntVec3 step in GenAdj.CardinalDirections)
             {
                 IntVec3 neighbor = cell + step;
-                if (!network.HasPipeCell(neighbor) || neighbor.Fogged(Map))
+                if (!network.HasHeatingNodeAt(neighbor) || neighbor.Fogged(Map))
                     continue;
 
                 Vector3 midpoint = center + new Vector3(step.x * 0.25f, 0f, step.z * 0.25f);
