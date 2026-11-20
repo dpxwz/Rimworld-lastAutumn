@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_Paperwork</defName>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3</expireDaysRange>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_Paperwork"/>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>LastAutumn_ReportFile</defName>
+    <label>report file</label>
+    <description>A bundle of forms from the Royal Academy of Engineering, awaiting review by a researcher.</description>
+    <thingClass>LastAutumn.ReportFile</thingClass>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/ReportFile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+  </ThingDef>
+
+  <WorkGiverDef>
+    <defName>LastAutumn_ProcessReport</defName>
+    <label>process report files</label>
+    <giverClass>LastAutumn.WorkGiver_ProcessReport</giverClass>
+    <workType>Research</workType>
+    <priorityInType>110</priorityInType>
+    <verb>process</verb>
+    <gerund>processing</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>LastAutumn_ProcessReport</defName>
+    <driverClass>LastAutumn.JobDriver_ProcessReport</driverClass>
+    <reportString>processing TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_OverduePaperwork</defName>
+    <label>paperwork overdue</label>
+  </HistoryEventDef>
+</Defs>

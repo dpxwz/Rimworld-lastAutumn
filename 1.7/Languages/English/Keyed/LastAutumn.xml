@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_PaperworkName>Paperwork</LastAutumn_PaperworkName>
+  <LastAutumn_PaperworkDescription>The Royal Academy of Engineering has sent you another paperwork assignment. In peacetime, forms like these served only to keep clerks in pointless jobs at the ratkin taxpayer's expense. Even on the brink of disaster, the kingdom cannot shake its bureaucratic habits. After all, the blizzard may still be a long way off, but the director wants your report next week.\n\nOn acceptance, the Ratkin Kingdom will deliver {0} report files by drop pod. Researchers have {1} days to process them at a research bench. File the entire batch to collect the reward.\n\nLetting the offer expire or missing the filing deadline carries a base penalty of −{2} goodwill with the Ratkin Kingdom.</LastAutumn_PaperworkDescription>
+  <LastAutumn_PaperworkProgress>Reports filed: {0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>Chapter {0} · {1}</LastAutumn_ChapterStatus>
   <LastAutumn_Upgrade>Upgrade to {0}</LastAutumn_Upgrade>
   <LastAutumn_UpgradeDesc>Place an upgrade blueprint over the energy tower. Constructors must deliver the required materials and finish the work.</LastAutumn_UpgradeDesc>
@@ -48,7 +51,7 @@
   <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>Mineral prospecting</LastAutumn_MineralProspectingName>
   <LastAutumn_MineralProspectingDescription>The Ratkin Kingdom's Royal Academy of Engineering has sent you its first directive. Submit a coal sample so the Academy can verify whether the local deposits can supply enough coal of suitable quality to keep the Energy Tower running over the long term.\n\nIf the sample passes, the Academy will send you the blueprint needed to upgrade the Energy Tower.\n\nAfter accepting, place {0} units of coal within range of powered orbital trade beacons, then submit the samples from the Quests tab. Coal within beacon range is transferred immediately.</LastAutumn_MineralProspectingDescription>
-  <LastAutumn_MineralProspectingContributionReward>Kingdom contribution +{0}</LastAutumn_MineralProspectingContributionReward>
+  <LastAutumn_KingdomContributionReward>Kingdom contribution +{0}</LastAutumn_KingdomContributionReward>
   <LastAutumn_MineralProspectingSubmit>Submit coal samples ({0})</LastAutumn_MineralProspectingSubmit>
   <LastAutumn_MineralProspectingMapRequired>Switch to the map with the orbital trade beacons and coal samples.</LastAutumn_MineralProspectingMapRequired>
   <LastAutumn_MineralProspectingInsufficientCoal>There is not enough coal within range of powered orbital trade beacons ({0}/{1}).</LastAutumn_MineralProspectingInsufficientCoal>

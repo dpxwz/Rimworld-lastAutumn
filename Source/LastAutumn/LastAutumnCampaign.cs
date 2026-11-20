@@ -33,6 +33,20 @@ public sealed class LastAutumnCampaign : GameComponent
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
 
+    internal static Faction GetOrCreateKingdom()
+    {
+        FactionDef def = LastAutumnDefs.Rakinia;
+        if (def == null)
+            return null;
+        Faction kingdom = Find.FactionManager.FirstFactionOfDef(def);
+        if (kingdom == null)
+        {
+            kingdom = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def));
+            Find.FactionManager.Add(kingdom);
+        }
+        return kingdom;
+    }
+
     public override void ExposeData()
     {
         Scribe_References.Look(ref tower, "energyTower");

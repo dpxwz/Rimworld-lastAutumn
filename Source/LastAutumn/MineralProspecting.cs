@@ -14,13 +14,7 @@ public sealed class QuestNode_MineralProspecting : QuestNode
 
     protected override void RunInt()
     {
-        FactionDef kingdomDef = LastAutumnDefs.Rakinia;
-        Faction kingdom = kingdomDef == null ? null : Find.FactionManager.FirstFactionOfDef(kingdomDef);
-        if (kingdom == null && kingdomDef != null)
-        {
-            kingdom = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(kingdomDef));
-            Find.FactionManager.Add(kingdom);
-        }
+        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
 
         QuestGen.slate.Set("resolvedQuestName", "LastAutumn_MineralProspectingName".Translate().RawText);
         QuestGen.slate.Set("resolvedQuestDescription", QuestPart_MineralProspecting.TaskDescription.RawText);
@@ -128,7 +122,7 @@ public sealed class Reward_MineralProspecting : Reward
     private static ThingDef Blueprint => LastAutumnDefs.LastAutumn_EnergyTowerBlueprintFrame;
 
     private static string ContributionLabel =>
-        "LastAutumn_MineralProspectingContributionReward".Translate(QuestPart_MineralProspecting.ContributionReward);
+        "LastAutumn_KingdomContributionReward".Translate(QuestPart_MineralProspecting.ContributionReward);
 
     public override float TotalMarketValue => Blueprint.BaseMarketValue;
 

@@ -13,6 +13,9 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_ManualCoalDrill;
     public static ThingDef LastAutumn_GearedCoalDrill;
     public static JobDef LastAutumn_OperateCoalDrill;
+    public static ThingDef LastAutumn_ReportFile;
+    public static JobDef LastAutumn_ProcessReport;
+    public static HistoryEventDef LastAutumn_OverduePaperwork;
     public static ChapterDef LastAutumn_Chapter1;
     public static ChapterDef LastAutumn_Chapter5;
     public static HediffDef LastAutumn_HowlingWind;
