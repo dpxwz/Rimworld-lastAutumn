@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="RKBasePawnKind">
+    <defName>RatkinRefugeeNoble</defName>
+    <label>ratkin refugee noble</label>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinNoble</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <startingHediffs>
+      <li><def>LastAutumn_RefugeeNoble</def></li>
+    </startingHediffs>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="RKBasePawnKind">
+    <defName>RatkinRefugeeCivilian</defName>
+    <label>ratkin refugee civilian</label>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinStory</li>
+          <!-- BaseRatkinBackStory supplies this to specialist and expansion stories too. -->
+          <li>RatkinViolence</li>
+        </categories>
+        <exclude>
+          <li>RatkinNoble</li>
+        </exclude>
+      </li>
+    </backstoryFiltersOverride>
+    <startingHediffs>
+      <li><def>LastAutumn_RefugeeCivilian</def></li>
+    </startingHediffs>
+  </PawnKindDef>
+
+  <HediffDef Name="LastAutumn_RefugeeStatus" Abstract="True">
+    <hediffClass>LastAutumn.Hediff_RefugeeStatus</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <minSeverity>1</minSeverity>
+    <initialSeverity>1</initialSeverity>
+  </HediffDef>
+
+  <HediffDef ParentName="LastAutumn_RefugeeStatus">
+    <defName>LastAutumn_RefugeeNoble</defName>
+    <label>refugee noble</label>
+    <description>This refugee noble will only undertake art and research.</description>
+    <modExtensions>
+      <li Class="LastAutumn.RefugeeWorkRestriction">
+        <allowedWorkTypes>
+          <li>Art</li>
+          <li>Research</li>
+        </allowedWorkTypes>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef ParentName="LastAutumn_RefugeeStatus">
+    <defName>LastAutumn_RefugeeCivilian</defName>
+    <label>refugee civilian</label>
+    <description>This refugee civilian will only mine, grow and cut plants, perform basic tasks, haul, and clean.</description>
+    <modExtensions>
+      <li Class="LastAutumn.RefugeeWorkRestriction">
+        <allowedWorkTypes>
+          <li>Mining</li>
+          <li>Growing</li>
+          <li>PlantCutting</li>
+          <li>BasicWorker</li>
+          <li>Hauling</li>
+          <li>Cleaning</li>
+        </allowedWorkTypes>
+      </li>
+    </modExtensions>
+  </HediffDef>
+</Defs>
