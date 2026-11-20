@@ -25,7 +25,7 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
     {
         Designator designator = Find.DesignatorManager.SelectedDesignator;
         if (Map.GetComponent<HeatingNetwork>().ShowOverlay || designator is Designator_DeconstructHeatingPipe ||
-            designator is Designator_Build { PlacingDef: ThingDef def } && typeof(Building_HeatingNode).IsAssignableFrom(def.thingClass))
+            designator is Designator_Place { PlacingDef: ThingDef def } && typeof(Building_HeatingNode).IsAssignableFrom(def.thingClass))
         {
             base.DrawLayer();
         }
@@ -37,33 +37,26 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
         HeatingNetwork network = Map.GetComponent<HeatingNetwork>();
         foreach (IntVec3 cell in section.CellRect)
         {
-            if (!network.HasPortAt(cell) || cell.Fogged(Map))
+            if (!network.HasPipeCell(cell) || cell.Fogged(Map))
                 continue;
 
-            bool pipe = network.HasPipeAt(cell);
             Vector3 center = cell.ToVector3ShiftedWithAltitude(AltitudeLayer.MapDataOverlay);
-            bool linked = false;
             foreach (IntVec3 step in GenAdj.CardinalDirections)
             {
                 IntVec3 neighbor = cell + step;
-                bool hasLink = pipe ? network.HasPortAt(neighbor) : network.HasPipeAt(neighbor);
-                if (!hasLink || neighbor.Fogged(Map))
+                if (!network.HasPipeCell(neighbor) || neighbor.Fogged(Map))
                     continue;
 
                 Vector3 midpoint = center + new Vector3(step.x * 0.25f, 0f, step.z * 0.25f);
                 Vector2 size = step.x == 0 ? new Vector2(0.13f, 0.5f) : new Vector2(0.5f, 0.13f);
                 Printer_Plane.PrintPlane(this, midpoint, size, PipeMaterial, topVerticesAltitudeBias: 0f);
-                linked = true;
             }
 
-            if (pipe || linked)
-            {
-                bool device = network.HasDeviceAt(cell);
-                Vector3 marker = center + new Vector3(0f, 0.001f, 0f);
-                float width = device ? 0.31f : 0.23f;
-                Printer_Plane.PrintPlane(this, marker, new Vector2(width, width), device ? PortMaterial : PipeMaterial,
-                    topVerticesAltitudeBias: 0f);
-            }
+            bool device = network.HasDeviceAt(cell);
+            Vector3 marker = center + new Vector3(0f, 0.001f, 0f);
+            float width = device ? 0.31f : 0.23f;
+            Printer_Plane.PrintPlane(this, marker, new Vector2(width, width), device ? PortMaterial : PipeMaterial,
+                topVerticesAltitudeBias: 0f);
         }
         FinalizeMesh(MeshParts.All);
     }

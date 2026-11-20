@@ -49,6 +49,11 @@ public abstract class Building_HeatingNode : Building
             if (cell.InBounds(map))
                 map.mapDrawer.MapMeshDirty(cell, flags);
         }
+        foreach (IntVec3 cell in GenAdj.CellsAdjacentCardinal(this))
+        {
+            if (cell.InBounds(map))
+                map.mapDrawer.MapMeshDirty(cell, flags);
+        }
     }
 }
 

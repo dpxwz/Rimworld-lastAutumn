@@ -35,4 +35,5 @@
   <LastAutumn_RemoveHeatingPipeDesc>标记要拆除的地面和地下供暖管道。</LastAutumn_RemoveHeatingPipeDesc>
   <LastAutumn_RadiatorNeedsWall>安装侧需要沿全长紧邻墙面。</LastAutumn_RadiatorNeedsWall>
   <LastAutumn_PipeAlreadyPresent>此处已有供暖管道或管道工程。</LastAutumn_PipeAlreadyPresent>
+  <LastAutumn_HeatingNodeAlreadyPresent>此格已有供暖建筑充当管道，无需再铺设管道。</LastAutumn_HeatingNodeAlreadyPresent>
 </LanguageData>

@@ -8,16 +8,15 @@ public sealed class HeatingNetwork : MapComponent
 {
     private sealed class PipeNetwork
     {
-        public readonly List<Building_HeatingNode> Conductors = new();
+        public readonly List<IntVec3> Cells = new();
+        public readonly HashSet<Building_HeatingNode> Nodes = new();
         public readonly List<Building_HeatSource> Sources = new();
-        public readonly HashSet<Building_HeatConsumer> Consumers = new();
+        public readonly List<Building_HeatConsumer> Consumers = new();
         public Building_EnergyTower Tower;
         public int PipeCount;
         public float FixedSupply;
         public float ActualSupply;
         public float Demand;
-
-        public float MaxSupply => FixedSupply + ReadTowerAvailableMax();
 
         public float ReadFixedSupply()
         {
@@ -30,9 +29,6 @@ public sealed class HeatingNetwork : MapComponent
             return supply;
         }
 
-        public float ReadTowerAvailableMax() =>
-            Tower != null && Tower.HasCoal ? Mathf.Max(0f, Tower.MaxHeatOutputPerSecond) : 0f;
-
         public float ReadCurrentSupply() =>
             ReadFixedSupply() + Mathf.Max(0f, Tower?.CurrentHeatOutputPerSecond ?? 0f);
 
@@ -40,87 +36,75 @@ public sealed class HeatingNetwork : MapComponent
             ReadFixedSupply() + Mathf.Max(0f, Tower?.MaxHeatOutputPerSecond ?? 0f);
     }
 
-    private readonly Dictionary<IntVec3, List<Building_HeatingNode>> nodesAt = new();
-    private readonly Dictionary<Building_HeatingNode, PipeNetwork> conductorNetworks = new();
-    private readonly Dictionary<Building_HeatConsumer, HashSet<PipeNetwork>> consumerNetworks = new();
+    private readonly List<Building_HeatingNode>[] cellNodes;
+    private readonly PipeNetwork[] cellNetworks;
+    private readonly HashSet<Building_HeatingNode> registeredNodes = new();
+    private readonly Dictionary<Building_HeatingNode, PipeNetwork> nodeNetworks = new();
     private readonly HashSet<PipeNetwork> networks = new();
     private readonly HashSet<PipeNetwork> affectedNetworks = new();
-    private readonly HashSet<Building_HeatingNode> pendingRoots = new();
-    private readonly Queue<Building_HeatingNode> frontier = new();
-    private readonly List<(Building_HeatConsumer consumer, PipeNetwork network)> singleRequests = new();
-    private readonly List<(Building_HeatConsumer consumer, float demand, HashSet<PipeNetwork> attached)> multiRequests = new();
-    private readonly List<(Building_HeatConsumer consumer, float demand, int sliceStart, int sliceCount)> multiAllocations = new();
-    private readonly List<(PipeNetwork network, float demand)> multiSlices = new();
+    private readonly HashSet<Building_HeatingNode> pendingNodes = new();
+    private readonly Queue<IntVec3> frontier = new();
+    private readonly List<Building_HeatConsumer> activeConsumers = new();
     private Building_EnergyTower tower;
 
     public HeatingNetwork(Map map) : base(map)
     {
+        int cellCount = map.cellIndices.NumGridCells;
+        cellNodes = new List<Building_HeatingNode>[cellCount];
+        cellNetworks = new PipeNetwork[cellCount];
     }
 
     internal int PipeCount { get; private set; }
     internal bool ShowOverlay { get; set; }
 
-    internal bool HasPortAt(IntVec3 cell) => nodesAt.ContainsKey(cell);
-
-    internal bool HasPipeAt(IntVec3 cell)
-    {
-        if (nodesAt.TryGetValue(cell, out var nodes))
-        {
-            foreach (Building_HeatingNode node in nodes)
-            {
-                if (node is Building_HeatingPipe)
-                    return true;
-            }
-        }
-        return false;
-    }
+    internal bool HasPipeCell(IntVec3 cell) =>
+        cell.InBounds(map) && cellNodes[map.cellIndices.CellToIndex(cell)] is { Count: > 0 };
 
     internal bool HasDeviceAt(IntVec3 cell)
     {
-        if (nodesAt.TryGetValue(cell, out var nodes))
-        {
-            foreach (Building_HeatingNode node in nodes)
-            {
-                if (node is not Building_HeatingPipe)
-                    return true;
-            }
-        }
-        return false;
-    }
-
-    public bool IsConnected(Building_HeatingPipe pipe)
-    {
-        RebuildChangedNetworks();
-        return conductorNetworks.TryGetValue(pipe, out PipeNetwork network) && network.Sources.Count > 0;
-    }
-
-    public bool IsConnected(Building_Radiator radiator) => IsConnected((Building_HeatConsumer)radiator);
-
-    private bool IsConnected(Building_HeatConsumer consumer)
-    {
-        RebuildChangedNetworks();
-        if (!consumerNetworks.TryGetValue(consumer, out var attached))
+        if (!cell.InBounds(map))
             return false;
-        foreach (PipeNetwork network in attached)
+
+        List<Building_HeatingNode> nodes = cellNodes[map.cellIndices.CellToIndex(cell)];
+        if (nodes == null)
+            return false;
+
+        foreach (Building_HeatingNode node in nodes)
         {
-            if (network.Sources.Count > 0)
+            if (node is not Building_HeatingPipe)
                 return true;
         }
         return false;
     }
 
-    internal string ConsumerStatus(Building_HeatConsumer consumer)
-    {
-        if (IsConnected(consumer))
-            return "LastAutumn_HeatConnected".Translate();
-        return (consumerNetworks.ContainsKey(consumer) ? "LastAutumn_HeatDisconnected" : "LastAutumn_HeatNoPipe").Translate();
-    }
+    public bool IsConnected(Building_HeatingPipe pipe) => IsConnected((Building_HeatingNode)pipe);
 
-    internal string DescribeNetwork(Building_HeatingNode conductor)
+    public bool IsConnected(Building_Radiator radiator) => IsConnected((Building_HeatingNode)radiator);
+
+    public bool IsConnected(Building_HeatingNode node)
     {
         RebuildChangedNetworks();
-        if (!conductorNetworks.TryGetValue(conductor, out PipeNetwork network) || network.PipeCount == 0)
+        return nodeNetworks.TryGetValue(node, out PipeNetwork network) && network.Sources.Count > 0;
+    }
+
+    internal string ConsumerStatus(Building_HeatConsumer consumer)
+    {
+        RebuildChangedNetworks();
+        if (!nodeNetworks.TryGetValue(consumer, out PipeNetwork network))
             return "LastAutumn_HeatNoPipe".Translate();
+        if (network.Sources.Count > 0)
+            return "LastAutumn_HeatConnected".Translate();
+        return (network.Nodes.Count > 1 ? "LastAutumn_HeatDisconnected" : "LastAutumn_HeatNoPipe").Translate();
+    }
+
+    internal string DescribeNetwork(Building_HeatingNode node)
+    {
+        RebuildChangedNetworks();
+        if (!nodeNetworks.TryGetValue(node, out PipeNetwork network) ||
+            (node is not Building_HeatingPipe && network.Nodes.Count <= 1))
+        {
+            return "LastAutumn_HeatNoPipe".Translate();
+        }
 
         string summary = "LastAutumn_HeatNetworkSummary".Translate(
             network.PipeCount,
@@ -132,28 +116,44 @@ public sealed class HeatingNetwork : MapComponent
 
     internal void Register(Building_HeatingNode node)
     {
+        if (!registeredNodes.Add(node))
+            return;
+
         foreach (IntVec3 cell in node.OccupiedRect())
         {
-            if (!nodesAt.TryGetValue(cell, out var nodes))
-                nodesAt.Add(cell, nodes = new List<Building_HeatingNode>());
+            if (!cell.InBounds(map))
+                continue;
+
+            int index = map.cellIndices.CellToIndex(cell);
+            List<Building_HeatingNode> nodes = cellNodes[index];
+            if (nodes == null)
+                cellNodes[index] = nodes = new List<Building_HeatingNode>(1);
             nodes.Add(node);
         }
 
         if (node is Building_HeatingPipe)
             PipeCount++;
-        pendingRoots.Add(node);
+        pendingNodes.Add(node);
         MarkAffectedNetworks(node);
     }
 
     internal void Deregister(Building_HeatingNode node)
     {
+        if (!registeredNodes.Remove(node))
+            return;
+
         MarkAffectedNetworks(node);
-        pendingRoots.Remove(node);
+        pendingNodes.Remove(node);
 
         foreach (IntVec3 cell in node.OccupiedRect())
         {
-            if (nodesAt.TryGetValue(cell, out var nodes) && nodes.Remove(node) && nodes.Count == 0)
-                nodesAt.Remove(cell);
+            if (!cell.InBounds(map))
+                continue;
+
+            int index = map.cellIndices.CellToIndex(cell);
+            List<Building_HeatingNode> nodes = cellNodes[index];
+            if (nodes != null && nodes.Remove(node) && nodes.Count == 0)
+                cellNodes[index] = null;
         }
 
         if (node is Building_HeatingPipe)
@@ -167,43 +167,29 @@ public sealed class HeatingNetwork : MapComponent
 
         RebuildChangedNetworks();
         tower?.ResetCurrentOutput();
+
         foreach (PipeNetwork network in networks)
         {
             network.FixedSupply = network.ReadFixedSupply();
-            network.ActualSupply = network.FixedSupply;
             network.Demand = 0f;
             network.Tower?.ResetCurrentOutput();
-        }
 
-        if (consumerNetworks.Count == 0)
-            return;
-
-        foreach (var entry in consumerNetworks)
-        {
-            Building_HeatConsumer consumer = entry.Key;
-            float demand = consumer.CurrentHeatDemand;
-            if (demand <= 0f)
+            if (network.Consumers.Count == 0)
+            {
+                network.ActualSupply = network.FixedSupply;
                 continue;
+            }
 
-            if (entry.Value.Count == 1)
+            activeConsumers.Clear();
+            foreach (Building_HeatConsumer consumer in network.Consumers)
             {
-                PipeNetwork singleNet = FirstNetwork(entry.Value);
-                if (singleNet.MaxSupply <= 0f && singleNet.Tower == null)
+                float demand = consumer.CurrentHeatDemand;
+                if (demand <= 0f)
                     continue;
-                singleNet.Demand += demand;
-                if (singleNet.MaxSupply > 0f)
-                    singleRequests.Add((consumer, singleNet));
+                network.Demand += demand;
+                activeConsumers.Add(consumer);
             }
-            else
-            {
-                multiRequests.Add((consumer, demand, entry.Value));
-            }
-        }
 
-        AllocateMultiNetworkDemands();
-
-        foreach (PipeNetwork network in networks)
-        {
             float towerOutput = 0f;
             if (network.Tower != null)
             {
@@ -211,138 +197,38 @@ public sealed class HeatingNetwork : MapComponent
                 towerOutput = network.Tower.ConsumeCoalForHeatDemand(needed);
             }
             network.ActualSupply = network.FixedSupply + towerOutput;
+
+            if (network.Demand > 0f && network.ActualSupply > 0f)
+            {
+                float fraction = Mathf.Min(1f, network.ActualSupply / network.Demand);
+                foreach (Building_HeatConsumer consumer in activeConsumers)
+                    consumer.ReceiveHeat(fraction);
+            }
         }
 
-        foreach (var request in singleRequests)
-        {
-            float fraction = request.network.Demand > 0f
-                ? Mathf.Min(1f, request.network.ActualSupply / request.network.Demand)
-                : 0f;
-            if (fraction > 0f)
-                request.consumer.ReceiveHeat(fraction);
-        }
-
-        foreach (var allocation in multiAllocations)
-        {
-            float delivered = 0f;
-            for (int i = 0; i < allocation.sliceCount; i++)
-            {
-                var slice = multiSlices[allocation.sliceStart + i];
-                if (slice.network.Demand > 0f)
-                    delivered += slice.demand * Mathf.Min(1f, slice.network.ActualSupply / slice.network.Demand);
-            }
-
-            float fraction = Mathf.Min(1f, delivered / allocation.demand);
-            if (fraction > 0f)
-                allocation.consumer.ReceiveHeat(fraction);
-        }
-
-        singleRequests.Clear();
-        multiRequests.Clear();
-        multiAllocations.Clear();
-        multiSlices.Clear();
-    }
-
-    private void AllocateMultiNetworkDemands()
-    {
-        foreach (var request in multiRequests)
-        {
-            float sumSpareFixed = 0f;
-            float sumMaxSupply = 0f;
-            foreach (PipeNetwork net in request.attached)
-            {
-                sumSpareFixed += Mathf.Max(0f, net.FixedSupply - net.Demand);
-                sumMaxSupply += net.MaxSupply;
-            }
-
-            if (sumMaxSupply <= 0f)
-            {
-                foreach (PipeNetwork net in request.attached)
-                {
-                    if (net.Tower != null)
-                        net.Demand += request.demand;
-                }
-                continue;
-            }
-
-            int sliceStart = multiSlices.Count;
-            float remaining = request.demand;
-
-            if (sumSpareFixed > 0f)
-            {
-                float fromFixed = Mathf.Min(remaining, sumSpareFixed);
-                foreach (PipeNetwork net in request.attached)
-                {
-                    float spare = Mathf.Max(0f, net.FixedSupply - net.Demand);
-                    if (spare > 0f)
-                    {
-                        float share = fromFixed * (spare / sumSpareFixed);
-                        net.Demand += share;
-                        multiSlices.Add((net, share));
-                    }
-                }
-                remaining -= fromFixed;
-            }
-
-            if (remaining > 0.0001f)
-            {
-                float sumSpareTotal = 0f;
-                foreach (PipeNetwork net in request.attached)
-                    sumSpareTotal += Mathf.Max(0f, net.MaxSupply - net.Demand);
-
-                if (sumSpareTotal > 0f)
-                {
-                    float fromSpare = Mathf.Min(remaining, sumSpareTotal);
-                    foreach (PipeNetwork net in request.attached)
-                    {
-                        float spare = Mathf.Max(0f, net.MaxSupply - net.Demand);
-                        if (spare > 0f)
-                        {
-                            float share = fromSpare * (spare / sumSpareTotal);
-                            net.Demand += share;
-                            multiSlices.Add((net, share));
-                        }
-                    }
-                    remaining -= fromSpare;
-                }
-            }
-
-            if (remaining > 0.0001f)
-            {
-                foreach (PipeNetwork net in request.attached)
-                {
-                    if (net.MaxSupply > 0f)
-                    {
-                        float share = remaining * (net.MaxSupply / sumMaxSupply);
-                        net.Demand += share;
-                        multiSlices.Add((net, share));
-                    }
-                }
-            }
-
-            int sliceCount = multiSlices.Count - sliceStart;
-            if (sliceCount > 0)
-                multiAllocations.Add((request.consumer, request.demand, sliceStart, sliceCount));
-        }
-    }
-
-    private static PipeNetwork FirstNetwork(HashSet<PipeNetwork> set)
-    {
-        foreach (PipeNetwork net in set)
-            return net;
-        return null;
+        activeConsumers.Clear();
     }
 
     private void MarkAffectedNetworks(Building_HeatingNode node)
     {
-        if (conductorNetworks.TryGetValue(node, out PipeNetwork previous))
+        if (nodeNetworks.TryGetValue(node, out PipeNetwork previous))
             affectedNetworks.Add(previous);
 
-        foreach (Building_HeatingNode neighbor in LinkedNodes(node))
-        {
-            if (conductorNetworks.TryGetValue(neighbor, out PipeNetwork network))
-                affectedNetworks.Add(network);
-        }
+        foreach (IntVec3 cell in node.OccupiedRect())
+            MarkCellNetworkAffected(cell);
+
+        foreach (IntVec3 cell in GenAdj.CellsAdjacentCardinal(node))
+            MarkCellNetworkAffected(cell);
+    }
+
+    private void MarkCellNetworkAffected(IntVec3 cell)
+    {
+        if (!cell.InBounds(map))
+            return;
+
+        PipeNetwork network = cellNetworks[map.cellIndices.CellToIndex(cell)];
+        if (network != null)
+            affectedNetworks.Add(network);
     }
 
     private void RebuildChangedNetworks()
@@ -353,109 +239,121 @@ public sealed class HeatingNetwork : MapComponent
 
         if (current != tower)
         {
-            if (tower?.Map == map)
+            if (tower != null && registeredNodes.Contains(tower))
             {
                 tower.ResetCurrentOutput();
                 MarkAffectedNetworks(tower);
+                pendingNodes.Add(tower);
             }
             tower = current;
-            if (tower != null)
+            if (tower != null && registeredNodes.Contains(tower))
             {
                 MarkAffectedNetworks(tower);
-                pendingRoots.Add(tower);
+                pendingNodes.Add(tower);
             }
         }
+
+        if (affectedNetworks.Count == 0 && pendingNodes.Count == 0)
+            return;
 
         // Drop the old memberships as a batch before flooding any pieces of a split or merged network.
         foreach (PipeNetwork network in affectedNetworks)
         {
             networks.Remove(network);
-            foreach (Building_HeatingNode node in network.Conductors)
+            foreach (IntVec3 cell in network.Cells)
             {
-                conductorNetworks.Remove(node);
-                if (node.Map == map)
-                    pendingRoots.Add(node);
+                int index = map.cellIndices.CellToIndex(cell);
+                if (cellNetworks[index] == network)
+                    cellNetworks[index] = null;
             }
-            foreach (Building_HeatConsumer consumer in network.Consumers)
+            foreach (Building_HeatingNode node in network.Nodes)
             {
-                var attached = consumerNetworks[consumer];
-                attached.Remove(network);
-                if (attached.Count == 0)
-                    consumerNetworks.Remove(consumer);
+                nodeNetworks.Remove(node);
+                if (registeredNodes.Contains(node))
+                    pendingNodes.Add(node);
             }
         }
         affectedNetworks.Clear();
 
-        foreach (Building_HeatingNode root in pendingRoots)
+        foreach (Building_HeatingNode root in pendingNodes)
         {
-            if (root.Map == map && IsConductor(root) && !conductorNetworks.ContainsKey(root))
-                FloodNetwork(root);
+            if (!registeredNodes.Contains(root))
+                continue;
+
+            foreach (IntVec3 cell in root.OccupiedRect())
+            {
+                if (cell.InBounds(map))
+                {
+                    FloodNetwork(cell);
+                    break;
+                }
+            }
         }
-        pendingRoots.Clear();
+        pendingNodes.Clear();
     }
 
-    private bool IsConductor(Building_HeatingNode node) =>
-        node is Building_HeatingPipe || node is Building_HeatSource && (node is not Building_EnergyTower || node == tower);
-
-    private void FloodNetwork(Building_HeatingNode root)
+    private void FloodNetwork(IntVec3 rootCell)
     {
+        int rootIndex = map.cellIndices.CellToIndex(rootCell);
+        if (cellNetworks[rootIndex] != null || cellNodes[rootIndex] is not { Count: > 0 })
+            return;
+
         var network = new PipeNetwork();
         networks.Add(network);
-        conductorNetworks.Add(root, network);
-        frontier.Enqueue(root);
+        cellNetworks[rootIndex] = network;
+        frontier.Enqueue(rootCell);
 
-        while (frontier.TryDequeue(out Building_HeatingNode node))
+        while (frontier.TryDequeue(out IntVec3 cell))
         {
-            network.Conductors.Add(node);
-            if (node is Building_HeatSource source)
+            network.Cells.Add(cell);
+            List<Building_HeatingNode> nodes = cellNodes[map.cellIndices.CellToIndex(cell)];
+            if (nodes != null)
             {
-                network.Sources.Add(source);
-                if (source is Building_EnergyTower energyTower)
-                    network.Tower = energyTower;
-            }
-            else
-            {
-                network.PipeCount++;
+                foreach (Building_HeatingNode node in nodes)
+                {
+                    if (!network.Nodes.Add(node))
+                        continue;
+
+                    nodeNetworks[node] = network;
+                    if (node is Building_HeatSource source)
+                    {
+                        if (source is Building_EnergyTower energyTower)
+                        {
+                            if (energyTower == tower)
+                            {
+                                network.Sources.Add(energyTower);
+                                network.Tower = energyTower;
+                            }
+                        }
+                        else
+                        {
+                            network.Sources.Add(source);
+                        }
+                    }
+                    else if (node is Building_HeatConsumer consumer)
+                    {
+                        network.Consumers.Add(consumer);
+                    }
+                    else if (node is Building_HeatingPipe)
+                    {
+                        network.PipeCount++;
+                    }
+                }
             }
 
-            foreach (Building_HeatingNode neighbor in LinkedNodes(node))
+            for (int i = 0; i < GenAdj.CardinalDirections.Length; i++)
             {
-                if (neighbor is Building_HeatConsumer consumer)
+                IntVec3 neighbor = cell + GenAdj.CardinalDirections[i];
+                if (!neighbor.InBounds(map))
+                    continue;
+
+                int neighborIndex = map.cellIndices.CellToIndex(neighbor);
+                if (cellNetworks[neighborIndex] == null && cellNodes[neighborIndex] is { Count: > 0 })
                 {
-                    if (!network.Consumers.Add(consumer))
-                        continue;
-                    if (!consumerNetworks.TryGetValue(consumer, out var attached))
-                        consumerNetworks.Add(consumer, attached = new HashSet<PipeNetwork>());
-                    attached.Add(network);
-                }
-                else if (IsConductor(neighbor) && conductorNetworks.TryAdd(neighbor, network))
-                {
+                    cellNetworks[neighborIndex] = network;
                     frontier.Enqueue(neighbor);
                 }
             }
         }
-    }
-
-    private IEnumerable<Building_HeatingNode> LinkedNodes(Building_HeatingNode node)
-    {
-        bool pipe = node is Building_HeatingPipe;
-        foreach (IntVec3 cell in ConnectionCells(node))
-        {
-            if (!nodesAt.TryGetValue(cell, out var nodes))
-                continue;
-            foreach (Building_HeatingNode neighbor in nodes)
-            {
-                if (neighbor != node && (pipe || neighbor is Building_HeatingPipe))
-                    yield return neighbor;
-            }
-        }
-    }
-
-    private static IEnumerable<IntVec3> ConnectionCells(Building_HeatingNode node)
-    {
-        foreach (IntVec3 cell in node.OccupiedRect())
-            yield return cell;
-        foreach (IntVec3 cell in GenAdj.CellsAdjacentCardinal(node))
-            yield return cell;
     }
 }

@@ -40,7 +40,7 @@ public sealed class Building_HeatingPipe : Building_HeatingNode
         {
             IntVec3 step = GenAdj.CardinalDirections[side];
             IntVec3 neighbour = Position + step;
-            if (!network.HasPortAt(neighbour))
+            if (!network.HasPipeCell(neighbour))
                 continue;
 
             bool vertical = step.x == 0;
@@ -78,12 +78,17 @@ public sealed class PlaceWorker_HeatingPipe : PlaceWorker
     {
         foreach (Thing existing in loc.GetThingList(map))
         {
-            if (existing != thingToIgnore && existing != thing &&
-                GenConstruct.BuiltDefOf(existing.def) is ThingDef { thingClass: var thingClass } &&
-                thingClass == typeof(Building_HeatingPipe))
-            {
+            if (existing == thingToIgnore || existing == thing)
+                continue;
+
+            if (GenConstruct.BuiltDefOf(existing.def) is not ThingDef { thingClass: var thingClass })
+                continue;
+
+            if (thingClass == typeof(Building_HeatingPipe))
                 return new AcceptanceReport("LastAutumn_PipeAlreadyPresent".Translate());
-            }
+
+            if (typeof(Building_HeatingNode).IsAssignableFrom(thingClass))
+                return new AcceptanceReport("LastAutumn_HeatingNodeAlreadyPresent".Translate());
         }
 
         return AcceptanceReport.WasAccepted;
