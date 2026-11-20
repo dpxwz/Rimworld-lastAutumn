@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_KingdomRadio</defName>
+    <label>kingdom communications radio</label>
+    <description>A portable communications radio.</description>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/FieldRadio/FieldRadio</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <size>(1, 1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <minifiedDef>LastAutumn_MinifiedKingdomRadio</minifiedDef>
+    <!-- Placeholder storage category and carrying weight. -->
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+      <!-- Placeholder uninstall work. -->
+      <uninstallWork>200</uninstallWork>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="MinifiedThing">
+    <defName>LastAutumn_MinifiedKingdomRadio</defName>
+    <label>packed kingdom communications radio</label>
+    <thingClass>LastAutumn.MinifiedKingdomRadio</thingClass>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+</Defs>
