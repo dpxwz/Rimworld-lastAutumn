@@ -46,4 +46,28 @@
   <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
   <LastAutumn_KingdomRadioAcceptQuest>Accept a quest</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
+  <LastAutumn_DevPlayChapter1Intro>Play Chapter 1 intro cutscene</LastAutumn_DevPlayChapter1Intro>
+  <LastAutumn_Ch1Intro_FallbackColonist>the engineer</LastAutumn_Ch1Intro_FallbackColonist>
+  <LastAutumn_Ch1Intro_FallbackWorkerA>Engineer A</LastAutumn_Ch1Intro_FallbackWorkerA>
+  <LastAutumn_Ch1Intro_FallbackWorkerB>Engineer B</LastAutumn_Ch1Intro_FallbackWorkerB>
+  <LastAutumn_Ch1Intro_PronounMale>he</LastAutumn_Ch1Intro_PronounMale>
+  <LastAutumn_Ch1Intro_PronounFemale>she</LastAutumn_Ch1Intro_PronounFemale>
+  <LastAutumn_Ch1Intro_PossessiveMale>his</LastAutumn_Ch1Intro_PossessiveMale>
+  <LastAutumn_Ch1Intro_PossessiveFemale>her</LastAutumn_Ch1Intro_PossessiveFemale>
+  <LastAutumn_Ch1Intro_Act1_Line1>Kingdom Directive No. 143: The Last Autumn</LastAutumn_Ch1Intro_Act1_Line1>
+  <LastAutumn_Ch1Intro_Act1_Line2>---TOP SECRET---</LastAutumn_Ch1Intro_Act1_Line2>
+  <LastAutumn_Ch1Intro_Act1_Line3>Dispatch an engineering team to the Wasteland to build a doomsday bastion centered on the Energy Tower.</LastAutumn_Ch1Intro_Act1_Line3>
+  <LastAutumn_Ch1Intro_Act1_Line4>This project carries Class-V secrecy; disclosure to unauthorized personnel is strictly forbidden.</LastAutumn_Ch1Intro_Act1_Line4>
+  <LastAutumn_Ch1Intro_Act1_Line5>The Royal Academy of Engineering will deliver the detailed blueprints for the Energy Tower shortly.</LastAutumn_Ch1Intro_Act1_Line5>
+  <LastAutumn_Ch1Intro_Act1_Line6>End of directive.</LastAutumn_Ch1Intro_Act1_Line6>
+  <LastAutumn_Ch1Intro_Act1_Line7>---END OF TRANSMISSION---</LastAutumn_Ch1Intro_Act1_Line7>
+  <LastAutumn_Ch1Intro_Act2_Line1>Many years later, when {0} returned to {1} homeland, {2} would remember the first time seeing the Energy Tower's foundation.</LastAutumn_Ch1Intro_Act2_Line1>
+  <LastAutumn_Ch1Intro_Act2_Line2>{0} was one of the fortunate few.</LastAutumn_Ch1Intro_Act2_Line2>
+  <LastAutumn_Ch1Intro_Act3_Line1>This is Site 7? This gods-forsaken middle of nowhere?</LastAutumn_Ch1Intro_Act3_Line1>
+  <LastAutumn_Ch1Intro_Act3_Line2>It's not like you're working for free. Triple hazard pay and you're still complaining?</LastAutumn_Ch1Intro_Act3_Line2>
+  <LastAutumn_Ch1Intro_Act3_Line3>Besides, if those rumors are true, money won't be worth the paper it's printed on soon enough.</LastAutumn_Ch1Intro_Act3_Line3>
+  <LastAutumn_Ch1Intro_Act3_Line4>All that talk about a great freeze—minus a hundred degrees across the whole world...</LastAutumn_Ch1Intro_Act3_Line4>
+  <LastAutumn_Ch1Intro_Act3_Line5>Ha, you actually buy their plans? Just the Royals losing their minds again. Let's finish up—I still want to make it home for Christmas.</LastAutumn_Ch1Intro_Act3_Line5>
+  <LastAutumn_Ch1Intro_Act4_Heading>CHAPTER  1</LastAutumn_Ch1Intro_Act4_Heading>
+  <LastAutumn_Ch1Intro_Act4_Subtitle>Breaking Ground</LastAutumn_Ch1Intro_Act4_Subtitle>
 </LanguageData>

@@ -22,9 +22,15 @@
     </subtitles>
   </CutsceneFramework.CutsceneDef>
 
-  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
+  <CutsceneFramework.CutsceneDef>
     <defName>LastAutumn_Chapter1Intro</defName>
     <label>chapter 1 intro</label>
+    <playbackMode>Cinematic</playbackMode>
+    <font>CF_SourceHanSans</font>
+    <independentDialogueTimeline>true</independentDialogueTimeline>
+    <restoreCameraOnEnd>false</restoreCameraOnEnd>
+    <showLetterbox>true</showLetterbox>
+    <letterboxHeightRatio>0.075</letterboxHeightRatio>
   </CutsceneFramework.CutsceneDef>
   <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
     <defName>LastAutumn_Chapter2Intro</defName>
