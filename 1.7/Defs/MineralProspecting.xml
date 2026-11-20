@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_MineralProspecting</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <endOnColonyMove>false</endOnColonyMove>
+    <everAcceptableInSpace>true</everAcceptableInSpace>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_MineralProspecting" />
+  </QuestScriptDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>LastAutumn_EnergyTowerBlueprintFrame</defName>
+    <label>energy tower blueprint - frame</label>
+    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's frame.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/TechprintUltratech</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <thingCategories><li>Techprints</li></thingCategories>
+    <statBases>
+      <Beauty>0</Beauty>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <MarketValue>1000</MarketValue>
+      <Mass>0.03</Mass>
+      <SellPriceFactor>0.1</SellPriceFactor>
+    </statBases>
+  </ThingDef>
+</Defs>

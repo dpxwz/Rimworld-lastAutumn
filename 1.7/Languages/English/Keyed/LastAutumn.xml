@@ -46,6 +46,12 @@
   <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
   <LastAutumn_KingdomRadioAcceptQuest>Accept a quest</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
+  <LastAutumn_MineralProspectingName>Mineral prospecting</LastAutumn_MineralProspectingName>
+  <LastAutumn_MineralProspectingDescription>The Ratkin Kingdom's Royal Academy of Engineering has sent you its first directive. Submit a coal sample so the Academy can verify whether the local deposits can supply enough coal of suitable quality to keep the Energy Tower running over the long term.\n\nIf the sample passes, the Academy will send you the blueprint needed to upgrade the Energy Tower.\n\nAfter accepting, place {0} units of coal within range of powered orbital trade beacons, then submit the samples from the Quests tab. Coal within beacon range is transferred immediately.\n\nRewards: +{1} Kingdom contribution, {2} ×1, and +{3} Ratkin Kingdom goodwill.</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingSubmit>Submit coal samples ({0})</LastAutumn_MineralProspectingSubmit>
+  <LastAutumn_MineralProspectingMapRequired>Switch to the map with the orbital trade beacons and coal samples.</LastAutumn_MineralProspectingMapRequired>
+  <LastAutumn_MineralProspectingInsufficientCoal>There is not enough coal within range of powered orbital trade beacons ({0}/{1}).</LastAutumn_MineralProspectingInsufficientCoal>
+  <LastAutumn_MineralProspectingNoDeliverySpace>There is no space to receive the blueprint near the coal samples.</LastAutumn_MineralProspectingNoDeliverySpace>
   <LastAutumn_DevPlayChapter1Intro>Play Chapter 1 intro cutscene</LastAutumn_DevPlayChapter1Intro>
   <LastAutumn_Ch1Intro_FallbackColonist>the engineer</LastAutumn_Ch1Intro_FallbackColonist>
   <LastAutumn_Ch1Intro_FallbackWorkerA>Engineer A</LastAutumn_Ch1Intro_FallbackWorkerA>

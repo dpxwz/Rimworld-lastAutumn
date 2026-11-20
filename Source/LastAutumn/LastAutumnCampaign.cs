@@ -16,6 +16,9 @@ public sealed class LastAutumnCampaign : GameComponent
     private List<IncidentDef> randomIncidentPool = new List<IncidentDef>();
     private List<IncidentDef> timedIncidentPool = new List<IncidentDef>();
     private List<ChapterDef> pendingCutscenes = new List<ChapterDef>();
+    private int kingdomContribution;
+    private bool mineralProspectingIssued;
+    private bool mineralProspectingPending;
 
     public LastAutumnCampaign(Game game)
     {
@@ -26,7 +29,9 @@ public sealed class LastAutumnCampaign : GameComponent
     public IReadOnlyList<IncidentDef> FixedIncidentPool => fixedIncidentPool;
     public IReadOnlyList<IncidentDef> RandomIncidentPool => randomIncidentPool;
     public IReadOnlyList<IncidentDef> TimedIncidentPool => timedIncidentPool;
+    internal int KingdomContribution => kingdomContribution;
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
+    internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
 
     public override void ExposeData()
     {
@@ -36,6 +41,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref randomIncidentPool, "randomIncidentPool", LookMode.Def);
         Scribe_Collections.Look(ref timedIncidentPool, "timedIncidentPool", LookMode.Def);
         Scribe_Collections.Look(ref pendingCutscenes, "pendingCutscenes", LookMode.Def);
+        Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
+        Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -52,6 +59,27 @@ public sealed class LastAutumnCampaign : GameComponent
             pendingCutscenes ??= new List<ChapterDef>();
             tower?.SyncChapterValues();
         }
+    }
+
+    public override void FinalizeInit()
+    {
+        mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
+    }
+
+    public override void GameComponentTick()
+    {
+        if (!mineralProspectingPending || Find.TickManager.TicksGame < GenDate.TicksPerDay)
+            return;
+
+        mineralProspectingPending = false;
+        Quest quest = RimWorld.QuestGen.QuestGen.Generate(LastAutumnDefs.LastAutumn_MineralProspecting,
+            new RimWorld.QuestGen.Slate());
+        if (quest?.GetFirstPartOfType<QuestPart_MineralProspecting>() == null)
+            return;
+
+        Find.QuestManager.Add(quest);
+        mineralProspectingIssued = true;
+        QuestUtility.SendLetterQuestAvailable(quest);
     }
 
     internal void StartCampaign(Map map)

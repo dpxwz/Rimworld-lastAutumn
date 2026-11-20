@@ -9,6 +9,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_EnergyTower;
     public static ThingDef LastAutumn_InsulatedWall;
     public static ThingDef LastAutumn_Coal;
+    public static ThingDef LastAutumn_EnergyTowerBlueprintFrame;
     public static ThingDef LastAutumn_ManualCoalDrill;
     public static ThingDef LastAutumn_GearedCoalDrill;
     public static JobDef LastAutumn_OperateCoalDrill;
@@ -17,6 +18,7 @@ public static class LastAutumnDefs
     public static HediffDef LastAutumn_HowlingWind;
     public static GameConditionDef LastAutumn_IceAge;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
+    public static QuestScriptDef LastAutumn_MineralProspecting;
     public static FactionDef Rakinia;
 
     static LastAutumnDefs()

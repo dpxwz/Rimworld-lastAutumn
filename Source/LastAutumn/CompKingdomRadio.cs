@@ -42,9 +42,10 @@ public sealed class CompKingdomRadio : ThingComp
         Faction kingdom = kingdomDef == null ? null : Find.FactionManager.FirstFactionOfDef(kingdomDef);
         string goodwill = kingdom?.PlayerGoodwill.ToString()
             ?? (string)"LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
+        int contribution = Current.Game.GetComponent<LastAutumnCampaign>().KingdomContribution;
 
         var node = new DiaNode("LastAutumn_KingdomRadioStatus".Translate(
-            temperatureOffset.ToStringTemperatureOffset("F0"), skyLightLoss.ToStringPercent("F1"), goodwill, 0));
+            temperatureOffset.ToStringTemperatureOffset("F0"), skyLightLoss.ToStringPercent("F1"), goodwill, contribution));
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioExchangeSupplies".Translate()));
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioAcceptQuest".Translate()));
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioEnd".Translate()) { resolveTree = true });
