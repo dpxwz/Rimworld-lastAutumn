@@ -14,6 +14,7 @@
   <LastAutumn_NoTowerSite>最后的秋天未能在初始地图上找到可放置能量塔的位置。</LastAutumn_NoTowerSite>
   <LastAutumn_HeatOutput>供热量 {0}／秒</LastAutumn_HeatOutput>
   <LastAutumn_HeatDemand>全功率需热量 {0}／秒</LastAutumn_HeatDemand>
+  <LastAutumn_StandbyHeatDemand>待机需热量 {0}／秒</LastAutumn_StandbyHeatDemand>
   <LastAutumn_HeatConnected>已接通热源</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>管道未接通热源</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>未接入供暖管道</LastAutumn_HeatNoPipe>

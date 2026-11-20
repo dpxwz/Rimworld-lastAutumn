@@ -39,19 +39,28 @@ public sealed class Building_Radiator : Building_HeatConsumer
 
     public bool IsSwitchedOn => Flickable == null || Flickable.SwitchIsOn;
     public float HeatRequiredPerSecond => Properties.heatRequiredPerSecond;
+    private float StandbyHeatRequiredPerSecond => HeatRequiredPerSecond * TemperatureControl.Props.lowPowerConsumptionFactor;
 
-    internal override float CurrentHeatDemand => IsSwitchedOn && NeedsHeat() ? HeatRequiredPerSecond : 0f;
+    internal override float CurrentHeatDemand
+    {
+        get
+        {
+            if (!IsSwitchedOn || !HasWallSupport)
+                return 0f;
+            return NeedsHeat() ? HeatRequiredPerSecond : StandbyHeatRequiredPerSecond;
+        }
+    }
 
     private bool NeedsHeat()
     {
         Room room = Position.GetRoom(Map);
         return room != null && !room.UsesOutdoorTemperature &&
-            room.Temperature < Mathf.Min(TemperatureControl.TargetTemperature, 120f) && HasWallSupport;
+            room.Temperature < Mathf.Min(TemperatureControl.TargetTemperature, 120f);
     }
 
     internal override void ReceiveHeat(float supplyFraction)
     {
-        if (!IsSwitchedOn)
+        if (!IsSwitchedOn || !NeedsHeat())
             return;
 
         CompTempControl control = TemperatureControl;
@@ -70,7 +79,8 @@ public sealed class Building_Radiator : Building_HeatConsumer
 
         string status = HasWallSupport ? Map.GetComponent<HeatingNetwork>().ConsumerStatus(this) :
             "LastAutumn_RadiatorNeedsWall".Translate();
-        string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" + status;
+        string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" +
+            "LastAutumn_StandbyHeatDemand".Translate(StandbyHeatRequiredPerSecond.ToString("0.#")) + "\n" + status;
         if (!IsSwitchedOn)
             heating += "\n" + "LastAutumn_SwitchedOff".Translate();
         return string.IsNullOrEmpty(details) ? heating : details + "\n" + heating;

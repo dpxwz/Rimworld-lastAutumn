@@ -14,6 +14,7 @@
   <LastAutumn_NoTowerSite>The Last Autumn could not find a site for the energy tower on the starting map.</LastAutumn_NoTowerSite>
   <LastAutumn_HeatOutput>Heat output: {0}/s</LastAutumn_HeatOutput>
   <LastAutumn_HeatDemand>Heat required at full output: {0}/s</LastAutumn_HeatDemand>
+  <LastAutumn_StandbyHeatDemand>Heat required on standby: {0}/s</LastAutumn_StandbyHeatDemand>
   <LastAutumn_HeatConnected>Connected to a heat source</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>No pipe connection to a heat source</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>Not connected to a heating pipe</LastAutumn_HeatNoPipe>
