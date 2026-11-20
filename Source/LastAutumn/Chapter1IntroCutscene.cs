@@ -408,12 +408,13 @@ internal static class Chapter1TitleCardOverlay
         float sw = UI.screenWidth;
         float sh = UI.screenHeight;
 
-        Font headingFont = ResolveArialBlack(out bool useBoldStyle);
-        Font subtitleFont = ResolveSourceHanSans();
+        Font titleFont = ResolveSourceHanSans();
+        Font referenceFont = ResolveArialBlack(out bool useBoldStyle) ?? titleFont;
 
-        // Dynamically size "CHAPTER  1" so it nearly fills the width of the screen.
-        GUIStyle measureStyle = CreateStyle(headingFont, 100, useBoldStyle ? FontStyle.Bold : FontStyle.Normal);
-        Vector2 refHeadingSize = measureStyle.CalcSize(new GUIContent(state.Heading));
+        // Use the original heading as the reference for font size and divider width.
+        var referenceHeading = new GUIContent("CHAPTER  1");
+        GUIStyle measureStyle = CreateStyle(referenceFont, 100, useBoldStyle ? FontStyle.Bold : FontStyle.Normal);
+        Vector2 refHeadingSize = measureStyle.CalcSize(referenceHeading);
         float targetWidth = sw * 0.84f;
         int headingFontSize = refHeadingSize.x > 1f
             ? Mathf.RoundToInt(100f * (targetWidth / refHeadingSize.x))
@@ -422,13 +423,14 @@ internal static class Chapter1TitleCardOverlay
 
         int subtitleFontSize = Mathf.Clamp(Mathf.RoundToInt(headingFontSize * 0.42f), 28, Mathf.Max(28, Mathf.RoundToInt(sh * 0.14f)));
 
-        GUIStyle headingStyle = CreateStyle(headingFont, headingFontSize, useBoldStyle ? FontStyle.Bold : FontStyle.Normal);
-        GUIStyle subtitleStyle = CreateStyle(subtitleFont, subtitleFontSize, FontStyle.Normal);
+        GUIStyle headingStyle = CreateStyle(titleFont, headingFontSize, FontStyle.Normal);
+        GUIStyle subtitleStyle = CreateStyle(titleFont, subtitleFontSize, FontStyle.Normal);
 
         Vector2 headingDims = headingStyle.CalcSize(new GUIContent(state.Heading));
         Vector2 subtitleDims = subtitleStyle.CalcSize(new GUIContent(state.Subtitle));
 
-        float lineWidth = Mathf.Clamp(headingDims.x, sw * 0.45f, sw * 0.88f);
+        measureStyle.fontSize = headingFontSize;
+        float lineWidth = Mathf.Clamp(measureStyle.CalcSize(referenceHeading).x, sw * 0.45f, sw * 0.88f);
         float lineThickness = Mathf.Clamp(Mathf.Round(headingFontSize * 0.045f), 4f, 12f);
         float gapAboveLine = Mathf.Round(headingFontSize * 0.08f);
         float gapBelowLine = Mathf.Round(headingFontSize * 0.14f);
@@ -442,7 +444,7 @@ internal static class Chapter1TitleCardOverlay
 
         Color prevColor = GUI.color;
 
-        // 1. "CHAPTER  1" in solid black (Arial Black).
+        // 1. Chapter heading in solid black.
         GUI.color = new Color(0f, 0f, 0f, alpha);
         GUI.Label(headingRect, state.Heading, headingStyle);
 
@@ -493,7 +495,7 @@ internal static class Chapter1TitleCardOverlay
         }
 
         useBoldStyle = arialBlackFallbackBold;
-        return cachedArialBlack ?? ResolveSourceHanSans();
+        return cachedArialBlack;
     }
 
     private static Font TryCreateOsFont(string fontName)
