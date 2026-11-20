@@ -416,8 +416,8 @@
     <graphicData>
       <texPath>Things/Building/LastAutumn/SteamHub/SteamHub</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.875, 3.32)</drawSize>
-      <drawOffset>(0, 0, 1.02)</drawOffset>
+      <drawSize>(2.25, 3.25)</drawSize>
+      <drawOffset>(0, 0, 0.9375)</drawOffset>
     </graphicData>
     <statBases>
       <MaxHitPoints>240</MaxHitPoints>
