@@ -27,7 +27,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
     public float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
-    public float CoalCapacity => Chapter?.coalCapacity ?? CoalComp?.Props.fuelCapacity ?? 0f;
+    protected override bool ConnectsToHeatingNetwork => MaxHeatOutputPerSecond > 0f;
+    public float CoalCapacity => ConnectsToHeatingNetwork ? Chapter.coalCapacity : 0f;
     public float CoalStored => CoalComp?.Fuel ?? 0f;
     public float TargetCoalLevel => CoalComp?.TargetFuelLevel ?? 0f;
     public bool HasCoal => CoalComp == null || CoalComp.HasFuel;
@@ -107,9 +108,18 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     internal void SyncChapterValues()
     {
-        ChapterDef chapter = Chapter;
-        if (chapter != null && CoalComp != null && chapter.coalCapacity > 0f)
-            CoalComp.SetFuelCapacity(chapter.coalCapacity);
+        if (!ConnectsToHeatingNetwork)
+            ResetCurrentOutput();
+
+        CompTowerCoal coal = CoalComp;
+        coal?.SetFuelCapacity(CoalCapacity);
+
+        if (Spawned)
+        {
+            UpdateHeatingConnection(Map);
+            if (!ConnectsToHeatingNetwork && coal?.Fuel > 0f)
+                coal.EjectFuel();
+        }
     }
 
     internal void ResetCurrentOutput()
@@ -175,12 +185,15 @@ public sealed class Building_EnergyTower : Building_HeatSource
             return details;
 
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
-        status += "\n" + "LastAutumn_TowerHeatOutput".Translate(
-            CurrentHeatOutputPerSecond.ToString("0.#"),
-            MaxHeatOutputPerSecond.ToString("0.#"));
-        status += "\n" + "LastAutumn_TowerCoalConsumption".Translate(
-            CurrentCoalConsumptionPerDay.ToString("0.#"),
-            CoalEfficiency.ToStringPercent("F0"));
+        if (ConnectsToHeatingNetwork)
+        {
+            status += "\n" + "LastAutumn_TowerHeatOutput".Translate(
+                CurrentHeatOutputPerSecond.ToString("0.#"),
+                MaxHeatOutputPerSecond.ToString("0.#"));
+            status += "\n" + "LastAutumn_TowerCoalConsumption".Translate(
+                CurrentCoalConsumptionPerDay.ToString("0.#"),
+                CoalEfficiency.ToStringPercent("F0"));
+        }
         return string.IsNullOrEmpty(details) ? status : details + "\n" + status;
     }
 

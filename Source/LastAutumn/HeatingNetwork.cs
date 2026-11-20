@@ -118,10 +118,10 @@ public sealed class HeatingNetwork : MapComponent
         return network.Sources.Count > 0 ? summary : summary + "\n" + "LastAutumn_HeatDisconnected".Translate();
     }
 
-    internal void Register(Building_HeatingNode node)
+    internal bool Register(Building_HeatingNode node)
     {
         if (!registeredNodes.Add(node))
-            return;
+            return false;
 
         foreach (IntVec3 cell in node.OccupiedRect())
         {
@@ -139,12 +139,13 @@ public sealed class HeatingNetwork : MapComponent
             PipeCount++;
         pendingNodes.Add(node);
         MarkAffectedNetworks(node);
+        return true;
     }
 
-    internal void Deregister(Building_HeatingNode node)
+    internal bool Deregister(Building_HeatingNode node)
     {
         if (!registeredNodes.Remove(node))
-            return;
+            return false;
 
         MarkAffectedNetworks(node);
         pendingNodes.Remove(node);
@@ -162,6 +163,7 @@ public sealed class HeatingNetwork : MapComponent
 
         if (node is Building_HeatingPipe)
             PipeCount--;
+        return true;
     }
 
     public override void MapComponentTick()

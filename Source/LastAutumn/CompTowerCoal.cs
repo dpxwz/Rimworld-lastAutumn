@@ -91,13 +91,21 @@ public sealed class CompTowerCoal : CompCoalRefuelable
     internal void SetFuelCapacity(float capacity)
     {
         CompProperties_TowerCoal instance = Props;
-        instance.fuelCapacity = Mathf.Max(1f, capacity);
-        if (TargetFuelLevel > instance.fuelCapacity)
-            TargetFuelLevel = instance.fuelCapacity;
+        bool enabling = instance.fuelCapacity == 0f && capacity > 0f;
+        instance.fuelCapacity = capacity;
+        if (enabling)
+            TargetFuelLevel = instance.initialConfigurableTargetFuelLevel;
+        else if (TargetFuelLevel > capacity)
+            TargetFuelLevel = capacity;
     }
+
+    public override string CompInspectStringExtra() => Props.fuelCapacity > 0f ? base.CompInspectStringExtra() : null;
 
     public override void PostDraw()
     {
+        if (Props.fuelCapacity <= 0f)
+            return;
+
         base.PostDraw();
         if (parent is Building_EnergyTower tower && !HasFuel && tower.HasUnmetHeatDemand && parent.Spawned)
             parent.Map.overlayDrawer.DrawOverlay(parent, OverlayTypes.OutOfFuel);
@@ -105,6 +113,9 @@ public sealed class CompTowerCoal : CompCoalRefuelable
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
+        if (Props.fuelCapacity <= 0f)
+            yield break;
+
         foreach (Gizmo gizmo in base.CompGetGizmosExtra())
         {
             if (gizmo is Command_SetTargetFuelLevel existing)

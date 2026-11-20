@@ -12,8 +12,6 @@
     <defName>LastAutumn_Chapter1</defName>
     <label>foundation</label>
     <number>1</number>
-    <heatOutputPerSecond>40</heatOutputPerSecond>
-    <coalCapacity>100</coalCapacity>
     <entryCutscene>LastAutumn_Chapter1Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Site</texPath>
@@ -24,8 +22,6 @@
     <defName>LastAutumn_Chapter2</defName>
     <label>construction rig</label>
     <number>2</number>
-    <heatOutputPerSecond>80</heatOutputPerSecond>
-    <coalCapacity>200</coalCapacity>
     <entryCutscene>LastAutumn_Chapter2Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>

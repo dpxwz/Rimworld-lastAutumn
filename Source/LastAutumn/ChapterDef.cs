@@ -30,8 +30,14 @@ public sealed class ChapterDef : Def
         if (number < 1 || towerGraphic == null)
             yield return "needs a positive chapter number and a tower graphic.";
 
-        if (coalCapacity <= 0f)
-            yield return "needs a positive coal capacity.";
+        if (heatOutputPerSecond < 0f)
+            yield return "cannot have negative heat output.";
+
+        if (heatOutputPerSecond > 0f && coalCapacity <= 0f)
+            yield return "needs a positive coal capacity when producing heat.";
+
+        if (heatOutputPerSecond == 0f && coalCapacity != 0f)
+            yield return "needs zero coal capacity when heat output is zero.";
 
         if (fuelEfficiencyMultiplier <= 0f)
             yield return "needs a positive fuel efficiency multiplier.";

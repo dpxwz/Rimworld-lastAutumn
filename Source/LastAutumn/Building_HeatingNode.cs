@@ -7,19 +7,20 @@ namespace LastAutumn;
 
 public abstract class Building_HeatingNode : Building
 {
+    protected virtual bool ConnectsToHeatingNetwork => true;
+
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
-        map.GetComponent<HeatingNetwork>().Register(this);
-        DirtyHeatingMeshes(map);
+        UpdateHeatingConnection(map);
     }
 
     public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
     {
         Map map = Map;
         base.DeSpawn(mode);
-        map.GetComponent<HeatingNetwork>().Deregister(this);
-        DirtyHeatingMeshes(map);
+        if (map.GetComponent<HeatingNetwork>().Deregister(this))
+            DirtyHeatingMeshes(map);
     }
 
     public override IEnumerable<Gizmo> GetGizmos()
@@ -27,7 +28,7 @@ public abstract class Building_HeatingNode : Building
         foreach (Gizmo gizmo in base.GetGizmos())
             yield return gizmo;
 
-        if (!Spawned)
+        if (!Spawned || !ConnectsToHeatingNetwork)
             yield break;
 
         HeatingNetwork network = Map.GetComponent<HeatingNetwork>();
@@ -39,6 +40,14 @@ public abstract class Building_HeatingNode : Building
             isActive = () => network.ShowOverlay,
             toggleAction = () => network.ShowOverlay = !network.ShowOverlay
         };
+    }
+
+    protected void UpdateHeatingConnection(Map map)
+    {
+        HeatingNetwork network = map.GetComponent<HeatingNetwork>();
+        bool changed = ConnectsToHeatingNetwork ? network.Register(this) : network.Deregister(this);
+        if (changed)
+            DirtyHeatingMeshes(map);
     }
 
     private void DirtyHeatingMeshes(Map map)
@@ -71,7 +80,7 @@ public abstract class Building_HeatSource : Building_HeatingNode
     public override string GetInspectString()
     {
         string details = base.GetInspectString();
-        if (!Spawned)
+        if (!Spawned || !ConnectsToHeatingNetwork)
             return details;
 
         string network = Map.GetComponent<HeatingNetwork>().DescribeNetwork(this);
