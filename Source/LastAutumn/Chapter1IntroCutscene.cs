@@ -182,7 +182,7 @@ internal static class Chapter1IntroCutscene
             easing = CutsceneEasing.SmoothStep
         });
 
-        // Act 3: Five non-interactive RPG dialogues (timeout-only) while the camera pans down linearly to the tower.
+        // Act 3: Five non-interactive RPG dialogues (timeout-only) while the camera pans down to the tower.
         float act3Start = act2End + 0.4f;
         var dialogueSpecs = new (string speakerKey, DialoguePortraitSide side, string text, float timeout)[]
         {
@@ -232,7 +232,7 @@ internal static class Chapter1IntroCutscene
             size = CameraStartSize
         });
 
-        // Constant-velocity downward pan arriving dead-center on the energy tower as the final dialogue times out.
+        // Ease to a stop over the energy tower as the final dialogue times out.
         def.cameraTrack.Add(new CameraKeyframe
         {
             startTime = act3Start,
@@ -241,7 +241,7 @@ internal static class Chapter1IntroCutscene
             to = towerEndSpec,
             fromSize = CameraStartSize,
             size = CameraEndSize,
-            easing = CutsceneEasing.Linear
+            easing = CutsceneEasing.EaseInOutSine
         });
 
         // Act 4: Instant full-screen Chapter 1 title card.
