@@ -4,6 +4,7 @@ using RimWorld;
 using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
+using Verse.Grammar;
 
 namespace LastAutumn;
 
@@ -22,10 +23,10 @@ public sealed class QuestNode_MineralProspecting : QuestNode
         }
 
         QuestGen.slate.Set("resolvedQuestName", "LastAutumn_MineralProspectingName".Translate().RawText);
-        QuestGen.slate.Set("resolvedQuestDescription", "LastAutumn_MineralProspectingDescription".Translate(
-            QuestPart_MineralProspecting.CoalRequired, QuestPart_MineralProspecting.ContributionReward,
-            LastAutumnDefs.LastAutumn_EnergyTowerBlueprintFrame.LabelCap, QuestPart_MineralProspecting.GoodwillReward).RawText);
-        QuestGen.quest.AddPart(new QuestPart_MineralProspecting { kingdom = kingdom });
+        QuestGen.slate.Set("resolvedQuestDescription", QuestPart_MineralProspecting.TaskDescription.RawText);
+        var objective = new QuestPart_MineralProspecting { kingdom = kingdom };
+        QuestGen.quest.AddPart(objective);
+        objective.AddRewardChoice();
     }
 }
 
@@ -36,6 +37,8 @@ public sealed class QuestPart_MineralProspecting : QuestPart
     internal const int GoodwillReward = 10;
 
     internal Faction kingdom;
+
+    internal static TaggedString TaskDescription => "LastAutumn_MineralProspectingDescription".Translate(CoalRequired);
 
     public override IEnumerable<Faction> InvolvedFactions
     {
@@ -50,6 +53,18 @@ public sealed class QuestPart_MineralProspecting : QuestPart
     {
         base.ExposeData();
         Scribe_References.Look(ref kingdom, "kingdom");
+    }
+
+    internal void AddRewardChoice()
+    {
+        var choice = new QuestPart_Choice.Choice();
+        choice.rewards.Add(new Reward_MineralProspecting());
+        if (kingdom != null)
+            choice.rewards.Add(new Reward_Goodwill { amount = GoodwillReward, faction = kingdom });
+
+        var choices = new QuestPart_Choice();
+        choices.choices.Add(choice);
+        quest.AddPart(choices);
     }
 
     internal void SubmitSamples(Map map)
@@ -106,6 +121,40 @@ public sealed class QuestPart_MineralProspecting : QuestPart
             Faction.OfPlayer.TryAffectGoodwillWith(kingdom, GoodwillReward, reason: HistoryEventDefOf.QuestGoodwillReward);
         quest.End(QuestEndOutcome.Success);
     }
+}
+
+public sealed class Reward_MineralProspecting : Reward
+{
+    private static ThingDef Blueprint => LastAutumnDefs.LastAutumn_EnergyTowerBlueprintFrame;
+
+    private static string ContributionLabel =>
+        "LastAutumn_MineralProspectingContributionReward".Translate(QuestPart_MineralProspecting.ContributionReward);
+
+    public override float TotalMarketValue => Blueprint.BaseMarketValue;
+
+    public override IEnumerable<GenUI.AnonymousStackElement> StackElements
+    {
+        get
+        {
+            var blueprint = new Reward_Items.RememberedItem(
+                new ThingStuffPairWithQuality(Blueprint, null, QualityCategory.Normal), 1, Blueprint.label);
+            foreach (GenUI.AnonymousStackElement element in QuestPartUtility.GetRewardStackElementsForThings(new[] { blueprint }))
+                yield return element;
+
+            yield return QuestPartUtility.GetStandardRewardStackElement(ContributionLabel,
+                LastAutumnDefs.Rakinia?.FactionIcon ?? TexButton.Info, null);
+        }
+    }
+
+    public override void InitFromValue(float rewardValue, RewardsGeneratorParams parms, out float valueActuallyUsed) =>
+        valueActuallyUsed = TotalMarketValue;
+
+    // SubmitSamples grants the fixed reward when the coal is delivered.
+    public override IEnumerable<QuestPart> GenerateQuestParts(int index, RewardsGeneratorParams parms,
+        string customLetterLabel, string customLetterText, RulePack customLetterLabelRules, RulePack customLetterTextRules) =>
+        System.Array.Empty<QuestPart>();
+
+    public override string GetDescription(RewardsGeneratorParams parms) => $"{Blueprint.LabelCap}\n{ContributionLabel}";
 }
 
 [StaticConstructorOnStartup]

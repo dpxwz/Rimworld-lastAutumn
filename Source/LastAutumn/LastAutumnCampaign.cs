@@ -63,6 +63,17 @@ public sealed class LastAutumnCampaign : GameComponent
 
     public override void FinalizeInit()
     {
+        foreach (Quest quest in Find.QuestManager.QuestsListForReading)
+        {
+            if (quest.root == LastAutumnDefs.LastAutumn_MineralProspecting &&
+                quest.GetFirstPartOfType<QuestPart_Choice>() == null &&
+                quest.GetFirstPartOfType<QuestPart_MineralProspecting>() is QuestPart_MineralProspecting objective)
+            {
+                quest.description = QuestPart_MineralProspecting.TaskDescription;
+                objective.AddRewardChoice();
+            }
+        }
+
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
     }
 

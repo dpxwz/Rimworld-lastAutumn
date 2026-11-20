@@ -47,7 +47,8 @@
   <LastAutumn_KingdomRadioAcceptQuest>领取任务</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioEnd>结束通讯</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>矿物勘探</LastAutumn_MineralProspectingName>
-  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院向你发送了第一条指令：上缴煤矿样本，以验证此地区的煤矿产量和质量是否能够支持能量塔的长期运转。\n\n如果验证通过，工程院将送来能量塔升级所需要的蓝图。\n\n接受任务后，将 {0} 单位煤矿放在已通电的轨道贸易信标范围内，再从任务页提交。提交时会直接扣除信标范围内的煤矿。\n\n奖励：王国贡献 +{1}、{2} ×1、鼠族王国好感 +{3}。</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院向你发送了第一条指令：上缴煤矿样本，以验证此地区的煤矿产量和质量是否能够支持能量塔的长期运转。\n\n如果验证通过，工程院将送来能量塔升级所需要的蓝图。\n\n接受任务后，将 {0} 单位煤矿放在已通电的轨道贸易信标范围内，再从任务页提交。提交时会直接扣除信标范围内的煤矿。</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingContributionReward>王国贡献 +{0}</LastAutumn_MineralProspectingContributionReward>
   <LastAutumn_MineralProspectingSubmit>提交煤矿样本（{0} 单位）</LastAutumn_MineralProspectingSubmit>
   <LastAutumn_MineralProspectingMapRequired>请切换到放置了轨道贸易信标和煤矿样本的地图。</LastAutumn_MineralProspectingMapRequired>
   <LastAutumn_MineralProspectingInsufficientCoal>已通电的轨道贸易信标范围内煤矿不足（{0}/{1}）。</LastAutumn_MineralProspectingInsufficientCoal>
