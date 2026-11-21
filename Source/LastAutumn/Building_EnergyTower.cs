@@ -250,6 +250,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
             icon = icon,
             action = () => PlaceUpgradeProject(next)
         };
+        if (EnergyTowerConstruction.UsesPartialDeliveries(next.upgradeProject))
+            command.defaultDesc += "\n" + "LastAutumn_PartialTowerUpgradeDesc".Translate();
         AcceptanceReport report = GenConstruct.CanPlaceBlueprintAt(next.upgradeProject, Position, Rotation, Map);
         if (!report.Accepted)
             command.Disable(report.Reason);

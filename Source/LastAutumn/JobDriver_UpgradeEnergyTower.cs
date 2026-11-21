@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
 namespace LastAutumn;
 
 [StaticConstructorOnStartup]
-[HarmonyPatch(typeof(WorkGiver_ConstructFinishFrames), nameof(WorkGiver_ConstructFinishFrames.JobOnThing))]
+[HarmonyPatch]
 internal static class EnergyTowerConstruction
 {
     static EnergyTowerConstruction()
@@ -15,22 +16,84 @@ internal static class EnergyTowerConstruction
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(EnergyTowerConstruction)).Patch();
     }
 
-    private static void Postfix(Pawn pawn, bool forced, ref Job __result)
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(WorkGiver_ConstructFinishFrames), nameof(WorkGiver_ConstructFinishFrames.JobOnThing))]
+    private static bool GiveConstructionJob(Pawn pawn, Thing t, bool forced, ref Job __result)
     {
-        if (__result == null || __result.def != JobDefOf.FinishFrame || __result.targetA.Thing is not Frame frame ||
-            (frame.def.entityDefToBuild as ThingDef)?.thingClass != typeof(Building_EnergyTowerUpgrade))
-            return;
+        if (t is not Frame frame || frame.BuildDef?.thingClass != typeof(Building_EnergyTowerUpgrade))
+            return true;
 
-        IntVec3 cell = FindWorkCell(pawn, frame, forced);
-        if (!cell.IsValid)
+        __result = null;
+        if (!frame.Spawned || frame.Faction != pawn.Faction || !Qualified(pawn, frame) ||
+            frame.workDone >= WorkLimit(frame) || !GenConstruct.CanTouchTargetFromValidCell(frame, pawn))
+            return false;
+        if (GenConstruct.FirstBlockingThing(frame, pawn) != null)
         {
-            JobMaker.ReturnToPool(__result);
-            __result = null;
-            return;
+            __result = GenConstruct.HandleBlockingThingJob(frame, pawn, forced);
+            return false;
         }
+        if (GenConstruct.CanConstruct(frame, pawn, checkSkills: true, forced, JobDefOf.HaulToContainer))
+        {
+            IntVec3 cell = FindWorkCell(pawn, frame, forced);
+            if (cell.IsValid)
+                __result = JobMaker.MakeJob(LastAutumnDefs.LastAutumn_UpgradeEnergyTower, frame, cell);
+        }
+        return false;
+    }
 
-        __result.def = LastAutumnDefs.LastAutumn_UpgradeEnergyTower;
-        __result.targetB = cell;
+    internal static bool Qualified(Pawn pawn, Frame frame)
+    {
+        int level = pawn.skills?.GetSkill(SkillDefOf.Construction).Level ??
+            (pawn.IsColonyMech ? pawn.RaceProps.mechFixedSkillLevel : 0);
+        if (level >= frame.BuildDef.constructionSkillPrerequisite)
+            return true;
+        JobFailReason.Is("LastAutumn_TowerSkillRequired".Translate(frame.BuildDef.constructionSkillPrerequisite));
+        return false;
+    }
+
+    internal static bool UsesPartialDeliveries(BuildableDef project) =>
+        project != null &&
+        (project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeRig ||
+         project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler);
+
+    internal static float WorkLimit(Frame frame)
+    {
+        if (!UsesPartialDeliveries(frame.BuildDef))
+            return frame.IsCompleted() ? frame.WorkToBuild : 0f;
+        return WorkLimit(frame, out _);
+    }
+
+    private static float WorkLimit(Frame frame, out ThingDef limitingMaterial)
+    {
+        double fraction = 1d;
+        limitingMaterial = null;
+        foreach (ThingDefCountClass cost in frame.TotalMaterialCost())
+        {
+            int delivered = frame.resourceContainer.TotalStackCountOfDef(cost.thingDef);
+            if (delivered >= cost.count)
+                continue;
+            bool prefab = cost.thingDef == LastAutumnDefs.LastAutumn_PrefabricatedMaterial;
+            double limit = prefab ? (double)delivered / cost.count : 0.5d;
+            if (limit < fraction || (limit == fraction && !prefab))
+            {
+                fraction = limit;
+                limitingMaterial = cost.thingDef;
+            }
+        }
+        return (float)(frame.WorkToBuild * fraction);
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(Frame), nameof(Frame.GetInspectString))]
+    private static void InspectProgress(Frame __instance, ref string __result)
+    {
+        if (!UsesPartialDeliveries(__instance.BuildDef))
+            return;
+        float limit = WorkLimit(__instance, out ThingDef limitingMaterial);
+        __result += "\n" + "LastAutumn_TowerWorkProgress".Translate(__instance.PercentComplete.ToStringPercent("F1"),
+            (limit / __instance.WorkToBuild).ToStringPercent("F1"));
+        if (limitingMaterial != null && __instance.workDone >= limit)
+            __result += "\n" + "LastAutumn_TowerWaitingFor".Translate(limitingMaterial.LabelCap);
     }
 
     internal static IntVec3 FindWorkCell(Pawn pawn, Frame frame, bool forced)
@@ -65,7 +128,8 @@ public sealed class JobDriver_UpgradeEnergyTower : JobDriver_ConstructFinishFram
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
-        if (job.targetA.Thing is not Frame { Spawned: true } frame || frame.Map != pawn.Map)
+        if (job.targetA.Thing is not Frame { Spawned: true } frame || frame.Map != pawn.Map ||
+            !EnergyTowerConstruction.Qualified(pawn, frame) || frame.workDone >= EnergyTowerConstruction.WorkLimit(frame))
             return false;
         if (pawn.Map.reservationManager.ReservedBy(job.targetB, pawn, job))
             return true;
@@ -94,26 +158,44 @@ public sealed class JobDriver_UpgradeEnergyTower : JobDriver_ConstructFinishFram
                 priority.Clear();
         });
 
-        foreach (Toil toil in base.MakeNewToils())
+        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+
+        Toil build = ToilMaker.MakeToil("BuildEnergyTower");
+        build.defaultCompleteMode = ToilCompleteMode.Delay;
+        build.defaultDuration = WorkShiftTicks;
+        build.activeSkill = () => SkillDefOf.Construction;
+        build.handlingFacing = true;
+        build.WithEffect(() => frame.ConstructionEffect, TargetIndex.A);
+        build.FailOn(() => pawn.Position != job.targetB.Cell ||
+            !GenConstruct.CanConstruct(frame, pawn, checkSkills: true, jobForReservation: JobDefOf.HaulToContainer));
+        build.initAction = () => GenClamor.DoClamor(pawn, 15f, ClamorDefOf.Construction);
+        build.tickIntervalAction = delta =>
         {
-            if (toil.defaultCompleteMode == ToilCompleteMode.PatherArrival)
+            // A different worker can finish the frame before this worker's next interval.
+            if (!frame.Spawned || !EnergyTowerConstruction.Qualified(pawn, frame))
             {
-                // Vanilla GotoBuild can stop at the first adjacent cell instead of our reserved one.
-                toil.initAction = () => pawn.pather.StartPath(job.targetB, PathEndMode.OnCell);
-                toil.tickIntervalAction = null;
+                EndJobWith(JobCondition.Incompletable);
+                return;
             }
-            else if (toil.defaultCompleteMode == ToilCompleteMode.Delay)
+            float limit = EnergyTowerConstruction.WorkLimit(frame);
+            if (frame.workDone < limit)
             {
-                // Keep the vanilla work, XP, failure roll and completion on the shared frame.
-                toil.defaultDuration = WorkShiftTicks;
-                toil.FailOn(() => pawn.Position != job.targetB.Cell);
-                toil.AddPreTickIntervalAction(_ =>
+                pawn.rotationTracker.FaceTarget(frame);
+                float speed = pawn.GetStatValue(StatDefOf.ConstructionSpeed) * 1.7f;
+                if (speed > 0f)
                 {
-                    if (!frame.Spawned)
-                        EndJobWith(JobCondition.Incompletable);
-                });
+                    float ticksWorked = Mathf.Min(delta, (limit - frame.workDone) / speed);
+                    frame.workDone = Mathf.Min(limit, frame.workDone + speed * delta);
+                    pawn.skills?.Learn(SkillDefOf.Construction, 0.25f * ticksWorked);
+                }
             }
-            yield return toil;
-        }
+            if (frame.workDone < limit)
+                return;
+            if (frame.workDone >= frame.WorkToBuild && frame.IsCompleted())
+                frame.CompleteConstruction(pawn);
+            ReadyForNextToil();
+        };
+        yield return build;
     }
 }

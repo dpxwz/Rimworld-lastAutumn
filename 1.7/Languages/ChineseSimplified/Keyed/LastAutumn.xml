@@ -12,7 +12,11 @@
   <LastAutumn_PaperworkProgress>已归档报告：{0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>第 {0} 章 · {1}</LastAutumn_ChapterStatus>
   <LastAutumn_Upgrade>升级为{0}</LastAutumn_Upgrade>
-  <LastAutumn_UpgradeDesc>在原址放置能量塔升级蓝图。殖民者需要运送所需材料并完成施工。</LastAutumn_UpgradeDesc>
+  <LastAutumn_UpgradeDesc>在能量塔原址设立升级工程。施工需要建造等级 5，建造能量塔不会发生施工失误。</LastAutumn_UpgradeDesc>
+  <LastAutumn_TowerSkillRequired>需要建造等级 {0}</LastAutumn_TowerSkillRequired>
+  <LastAutumn_TowerWorkProgress>已施工 {0} · 当前上限 {1}</LastAutumn_TowerWorkProgress>
+  <LastAutumn_TowerWaitingFor>等待送达{0}</LastAutumn_TowerWaitingFor>
+  <LastAutumn_PartialTowerUpgradeDesc>预制材料送达多少，就能完成相应比例的工作量。施工超过 50% 需要先送达本次升级的蓝图。</LastAutumn_PartialTowerUpgradeDesc>
   <LastAutumn_DevAdvanceUpgrade>DEV：立即升级为{0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>跳过材料和工时，立即进入下一建造阶段。正在进行的升级工程会按原版规则取消。</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevRaiseGlobalTemperature>全球地表温度 +10 °C</LastAutumn_DevRaiseGlobalTemperature>

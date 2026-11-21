@@ -12,7 +12,11 @@
   <LastAutumn_PaperworkProgress>Reports filed: {0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>Chapter {0} · {1}</LastAutumn_ChapterStatus>
   <LastAutumn_Upgrade>Upgrade to {0}</LastAutumn_Upgrade>
-  <LastAutumn_UpgradeDesc>Place an upgrade blueprint over the energy tower. Constructors must deliver the required materials and finish the work.</LastAutumn_UpgradeDesc>
+  <LastAutumn_UpgradeDesc>Place an upgrade project over the energy tower. Builders need Construction 5 and cannot botch tower construction.</LastAutumn_UpgradeDesc>
+  <LastAutumn_TowerSkillRequired>Requires Construction {0}</LastAutumn_TowerSkillRequired>
+  <LastAutumn_TowerWorkProgress>Construction {0} complete · Current limit {1}</LastAutumn_TowerWorkProgress>
+  <LastAutumn_TowerWaitingFor>Waiting for {0}</LastAutumn_TowerWaitingFor>
+  <LastAutumn_PartialTowerUpgradeDesc>Each delivery of prefabricated material unlocks a proportional share of the work. Deliver the matching blueprint to build past 50%.</LastAutumn_PartialTowerUpgradeDesc>
   <LastAutumn_DevAdvanceUpgrade>DEV: Advance to {0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>Skip materials and construction work to advance immediately. Any current upgrade project is canceled using the standard construction rules.</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevRaiseGlobalTemperature>Raise global temperature by 10 °C</LastAutumn_DevRaiseGlobalTemperature>

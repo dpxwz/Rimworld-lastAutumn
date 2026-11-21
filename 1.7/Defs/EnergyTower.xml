@@ -66,6 +66,7 @@
   <ThingDef ParentName="BuildingBase" Name="LastAutumn_UpgradeProject" Abstract="True">
     <description>Deliver materials and complete construction to upgrade the energy tower at this site.</description>
     <thingClass>LastAutumn.Building_EnergyTowerUpgrade</thingClass>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
     <designationCategory>Misc</designationCategory>
     <placeWorkers>
       <li>LastAutumn.PlaceWorker_EnergyTowerUpgrade</li>
