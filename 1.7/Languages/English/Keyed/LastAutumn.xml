@@ -61,6 +61,11 @@
   <LastAutumn_KingdomRadioStatus>…&lt;static&gt;… Connection established. Go ahead.\n\nCurrent temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_KingdomRadioGoodwillUnavailable>Ratkin Kingdom not found</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
+  <LastAutumn_KingdomRadioExchangeBalance>Kingdom contribution available: {0}</LastAutumn_KingdomRadioExchangeBalance>
+  <LastAutumn_KingdomRadioExchangeOffer>Spend {0} Kingdom contribution for {1} × {2}</LastAutumn_KingdomRadioExchangeOffer>
+  <LastAutumn_KingdomRadioInsufficientContribution>Insufficient Kingdom contribution</LastAutumn_KingdomRadioInsufficientContribution>
+  <LastAutumn_KingdomRadioNoDropSpot>No suitable drop pod landing site.</LastAutumn_KingdomRadioNoDropSpot>
+  <LastAutumn_KingdomRadioExchangeDispatched>The Kingdom has dispatched {0} × {1} by drop pod.</LastAutumn_KingdomRadioExchangeDispatched>
   <LastAutumn_KingdomRadioSubmitSupplies>Send supplies</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>Which supplies will you send?</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>Send silver</LastAutumn_KingdomRadioSubmitSilver>

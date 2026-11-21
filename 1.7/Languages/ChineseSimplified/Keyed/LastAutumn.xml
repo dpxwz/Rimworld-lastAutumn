@@ -61,6 +61,11 @@
   <LastAutumn_KingdomRadioStatus>……&lt;杂音&gt;……通讯已接通，请讲\n\n当前降温：{0}\n当前亮度折损：{1}\n当前鼠族王国好感度：{2}\n当前王国贡献：{3}\n当前隐蔽值：{4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_KingdomRadioGoodwillUnavailable>未发现鼠族王国</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>物资兑换</LastAutumn_KingdomRadioExchangeSupplies>
+  <LastAutumn_KingdomRadioExchangeBalance>可用王国贡献：{0}</LastAutumn_KingdomRadioExchangeBalance>
+  <LastAutumn_KingdomRadioExchangeOffer>消耗 {0} 点王国贡献兑换 {2} × {1}</LastAutumn_KingdomRadioExchangeOffer>
+  <LastAutumn_KingdomRadioInsufficientContribution>王国贡献不足</LastAutumn_KingdomRadioInsufficientContribution>
+  <LastAutumn_KingdomRadioNoDropSpot>找不到合适的空投仓着陆点。</LastAutumn_KingdomRadioNoDropSpot>
+  <LastAutumn_KingdomRadioExchangeDispatched>王国已通过空投仓发出{1} × {0}。</LastAutumn_KingdomRadioExchangeDispatched>
   <LastAutumn_KingdomRadioSubmitSupplies>上缴物资</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>

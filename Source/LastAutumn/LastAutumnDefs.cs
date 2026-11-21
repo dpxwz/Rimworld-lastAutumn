@@ -9,6 +9,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_EnergyTower;
     public static ThingDef LastAutumn_InsulatedWall;
     public static ThingDef LastAutumn_Coal;
+    public static ThingDef LastAutumn_PrefabricatedMaterial;
     public static ThingDef LastAutumn_EnergyTowerBlueprintFrame;
     public static ThingDef LastAutumn_ManualCoalDrill;
     public static ThingDef LastAutumn_GearedCoalDrill;

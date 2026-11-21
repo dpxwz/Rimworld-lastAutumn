@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -10,6 +11,9 @@ public sealed class KingdomQuest : DefModExtension
 
 public sealed class CompKingdomRadio : ThingComp
 {
+    private const int PrefabricatedMaterialCost = 10;
+    private const int PrefabricatedMaterialAmount = 100;
+
     private static readonly int[] ContributionTiers = { 1, 5, 10, 50 };
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -57,7 +61,10 @@ public sealed class CompKingdomRadio : ThingComp
         var node = new DiaNode("LastAutumn_KingdomRadioStatus".Translate(
             temperatureOffset.ToStringTemperatureOffset("F0"), skyLightLoss.ToStringPercent("F1"), goodwill,
             campaign.KingdomContribution, concealmentText));
-        node.options.Add(new DiaOption("LastAutumn_KingdomRadioExchangeSupplies".Translate()));
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioExchangeSupplies".Translate())
+        {
+            linkLateBind = () => CreateExchangeNode(map, campaign)
+        });
         var request = new DiaOption("LastAutumn_KingdomRadioAcceptQuest".Translate())
         {
             action = () => campaign.RequestKingdomQuest(map, parent.def.modContentPack),
@@ -72,6 +79,57 @@ public sealed class CompKingdomRadio : ThingComp
         });
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioEnd".Translate()) { resolveTree = true });
         return node;
+    }
+
+    private DiaNode CreateExchangeNode(Map map, LastAutumnCampaign campaign)
+    {
+        ThingDef supply = LastAutumnDefs.LastAutumn_PrefabricatedMaterial;
+        var node = new DiaNode("LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution));
+        var option = new DiaOption("LastAutumn_KingdomRadioExchangeOffer".Translate(
+            PrefabricatedMaterialCost, PrefabricatedMaterialAmount, supply.label))
+        {
+            action = () => ExchangeSupplies(map, campaign, supply, PrefabricatedMaterialAmount, PrefabricatedMaterialCost),
+            linkLateBind = () => CreateExchangeNode(map, campaign)
+        };
+        if (campaign.KingdomContribution < PrefabricatedMaterialCost)
+            option.Disable("LastAutumn_KingdomRadioInsufficientContribution".Translate());
+        node.options.Add(option);
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioBack".Translate())
+        {
+            linkLateBind = () => CreateCommsNode(map)
+        });
+        return node;
+    }
+
+    private static void ExchangeSupplies(Map map, LastAutumnCampaign campaign, ThingDef supply, int amount, int cost)
+    {
+        if (campaign.KingdomContribution < cost)
+        {
+            Messages.Message("LastAutumn_KingdomRadioInsufficientContribution".Translate(),
+                MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        IntVec3 landingCell = DropCellFinder.TradeDropSpot(map);
+        if (!DropCellFinder.IsGoodDropSpot(landingCell, map, allowFogged: false, canRoofPunch: false))
+        {
+            Messages.Message("LastAutumn_KingdomRadioNoDropSpot".Translate(),
+                MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        var pod = new ActiveTransporterInfo();
+        for (int remaining = amount; remaining > 0; remaining -= supply.stackLimit)
+        {
+            Thing stack = ThingMaker.MakeThing(supply);
+            stack.stackCount = Math.Min(remaining, supply.stackLimit);
+            pod.innerContainer.TryAdd(stack, canMergeWithExistingStacks: false);
+        }
+
+        DropPodUtility.MakeDropPodAt(landingCell, map, pod);
+        campaign.AddKingdomContribution(-cost);
+        Messages.Message("LastAutumn_KingdomRadioExchangeDispatched".Translate(amount, supply.label),
+            new TargetInfo(landingCell, map), MessageTypeDefOf.PositiveEvent);
     }
 
     private DiaNode CreateSupplyNode(Map map)
