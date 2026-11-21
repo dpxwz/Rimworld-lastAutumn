@@ -61,6 +61,15 @@
   <LastAutumn_KingdomRadioStatus>……&lt;杂音&gt;……通讯已接通，请讲\n\n当前降温：{0}\n当前亮度折损：{1}\n当前鼠族王国好感度：{2}\n当前王国贡献：{3}\n当前隐蔽值：{4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_KingdomRadioGoodwillUnavailable>未发现鼠族王国</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>物资兑换</LastAutumn_KingdomRadioExchangeSupplies>
+  <LastAutumn_KingdomRadioSubmitSupplies>上缴物资</LastAutumn_KingdomRadioSubmitSupplies>
+  <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
+  <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>
+  <LastAutumn_KingdomRadioSubmitMeals>上缴包装生存食品</LastAutumn_KingdomRadioSubmitMeals>
+  <LastAutumn_KingdomRadioBack>返回上级</LastAutumn_KingdomRadioBack>
+  <LastAutumn_KingdomRadioChooseAmount>请选择要上缴的{0}数量。\n\n本地图已通电的轨道交易信标范围内可上缴：{1}</LastAutumn_KingdomRadioChooseAmount>
+  <LastAutumn_KingdomRadioSupplyOffer>上缴 {0}（王国贡献 +{1}）</LastAutumn_KingdomRadioSupplyOffer>
+  <LastAutumn_KingdomRadioInsufficientSupply>信标范围内物资不足</LastAutumn_KingdomRadioInsufficientSupply>
+  <LastAutumn_KingdomRadioSupplyReceived>已上缴{0} × {1}，获得 {2} 点王国贡献。</LastAutumn_KingdomRadioSupplyReceived>
   <LastAutumn_KingdomRadioAcceptQuest>领取任务</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioCooldown>距下次领取还有 {0}</LastAutumn_KingdomRadioCooldown>
   <LastAutumn_KingdomRadioNoQuest>鼠族王国目前没有可领取的任务。</LastAutumn_KingdomRadioNoQuest>

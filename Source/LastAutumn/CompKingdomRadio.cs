@@ -10,6 +10,8 @@ public sealed class KingdomQuest : DefModExtension
 
 public sealed class CompKingdomRadio : ThingComp
 {
+    private static readonly int[] ContributionTiers = { 1, 5, 10, 50 };
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         if (!parent.Spawned)
@@ -64,7 +66,67 @@ public sealed class CompKingdomRadio : ThingComp
         if (campaign.KingdomQuestCooldownRemaining > 0)
             request.Disable("LastAutumn_KingdomRadioCooldown".Translate(campaign.KingdomQuestCooldownRemaining.ToStringTicksToPeriod()));
         node.options.Add(request);
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioSubmitSupplies".Translate())
+        {
+            linkLateBind = () => CreateSupplyNode(map)
+        });
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioEnd".Translate()) { resolveTree = true });
         return node;
+    }
+
+    private DiaNode CreateSupplyNode(Map map)
+    {
+        var node = new DiaNode("LastAutumn_KingdomRadioChooseSupply".Translate());
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioSubmitSilver".Translate())
+        {
+            linkLateBind = () => CreateAmountNode(map, ThingDefOf.Silver, 100)
+        });
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioSubmitMeals".Translate())
+        {
+            linkLateBind = () => CreateAmountNode(map, ThingDefOf.MealSurvivalPack, 10)
+        });
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioBack".Translate())
+        {
+            linkLateBind = () => CreateCommsNode(map)
+        });
+        return node;
+    }
+
+    private DiaNode CreateAmountNode(Map map, ThingDef supply, int unitsPerPoint)
+    {
+        OrbitalQuestDelivery.FindCargo(map, supply, int.MaxValue, out int available);
+        var node = new DiaNode("LastAutumn_KingdomRadioChooseAmount".Translate(supply.label, available));
+        foreach (int points in ContributionTiers)
+        {
+            int amount = points * unitsPerPoint;
+            var option = new DiaOption("LastAutumn_KingdomRadioSupplyOffer".Translate(amount, points))
+            {
+                action = () => SubmitSupplies(map, supply, amount, points),
+                linkLateBind = () => CreateAmountNode(map, supply, unitsPerPoint)
+            };
+            if (available < amount)
+                option.Disable("LastAutumn_KingdomRadioInsufficientSupply".Translate());
+            node.options.Add(option);
+        }
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioBack".Translate())
+        {
+            linkLateBind = () => CreateSupplyNode(map)
+        });
+        return node;
+    }
+
+    private static void SubmitSupplies(Map map, ThingDef supply, int amount, int points)
+    {
+        var cargo = OrbitalQuestDelivery.FindCargo(map, supply, amount, out int available);
+        if (available < amount)
+        {
+            Messages.Message("LastAutumn_KingdomRadioInsufficientSupply".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        OrbitalQuestDelivery.TransferCargo(cargo, amount);
+        Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(points);
+        Messages.Message("LastAutumn_KingdomRadioSupplyReceived".Translate(supply.label, amount, points),
+            MessageTypeDefOf.PositiveEvent, historical: false);
     }
 }

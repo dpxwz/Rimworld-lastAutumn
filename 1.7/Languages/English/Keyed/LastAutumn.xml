@@ -61,6 +61,15 @@
   <LastAutumn_KingdomRadioStatus>…&lt;static&gt;… Connection established. Go ahead.\n\nCurrent temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_KingdomRadioGoodwillUnavailable>Ratkin Kingdom not found</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
+  <LastAutumn_KingdomRadioSubmitSupplies>Send supplies</LastAutumn_KingdomRadioSubmitSupplies>
+  <LastAutumn_KingdomRadioChooseSupply>Which supplies will you send?</LastAutumn_KingdomRadioChooseSupply>
+  <LastAutumn_KingdomRadioSubmitSilver>Send silver</LastAutumn_KingdomRadioSubmitSilver>
+  <LastAutumn_KingdomRadioSubmitMeals>Send packaged survival meals</LastAutumn_KingdomRadioSubmitMeals>
+  <LastAutumn_KingdomRadioBack>Go back</LastAutumn_KingdomRadioBack>
+  <LastAutumn_KingdomRadioChooseAmount>Choose how much to send ({0}).\n\nAvailable within range of powered orbital trade beacons on this map: {1}</LastAutumn_KingdomRadioChooseAmount>
+  <LastAutumn_KingdomRadioSupplyOffer>Send {0} (Kingdom contribution +{1})</LastAutumn_KingdomRadioSupplyOffer>
+  <LastAutumn_KingdomRadioInsufficientSupply>Insufficient supplies within beacon range</LastAutumn_KingdomRadioInsufficientSupply>
+  <LastAutumn_KingdomRadioSupplyReceived>Sent {0} × {1} and earned {2} Kingdom contribution.</LastAutumn_KingdomRadioSupplyReceived>
   <LastAutumn_KingdomRadioAcceptQuest>Accept a quest</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioCooldown>Available again in {0}</LastAutumn_KingdomRadioCooldown>
   <LastAutumn_KingdomRadioNoQuest>The Ratkin Kingdom has no quests available right now.</LastAutumn_KingdomRadioNoQuest>
