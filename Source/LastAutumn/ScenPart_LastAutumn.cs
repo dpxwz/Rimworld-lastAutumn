@@ -9,6 +9,9 @@ public sealed class ScenPart_LastAutumn : ScenPart
     {
         get
         {
+            if (Find.Scenario == null)
+                return false;
+
             foreach (ScenPart part in Find.Scenario.AllParts)
             {
                 if (part is ScenPart_LastAutumn)

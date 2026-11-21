@@ -8,10 +8,13 @@
     </towerGraphic>
   </LastAutumn.ChapterDef>
 
+  <!-- Placeholder concealment bounds per chapter; adjust once gameplay tuning begins. -->
   <LastAutumn.ChapterDef ParentName="LastAutumn_Chapter">
     <defName>LastAutumn_Chapter1</defName>
     <label>foundation</label>
     <number>1</number>
+    <minConcealment>0.5</minConcealment>
+    <maxConcealment>1.0</maxConcealment>
     <entryCutscene>LastAutumn_Chapter1Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Site</texPath>
@@ -22,6 +25,8 @@
     <defName>LastAutumn_Chapter2</defName>
     <label>construction rig</label>
     <number>2</number>
+    <minConcealment>0.35</minConcealment>
+    <maxConcealment>0.9</maxConcealment>
     <entryCutscene>LastAutumn_Chapter2Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>
@@ -35,6 +40,8 @@
     <number>3</number>
     <heatOutputPerSecond>120</heatOutputPerSecond>
     <coalCapacity>350</coalCapacity>
+    <minConcealment>0.2</minConcealment>
+    <maxConcealment>0.8</maxConcealment>
     <entryCutscene>LastAutumn_Chapter3Intro</entryCutscene>
     <randomIncidents>
       <add>
@@ -53,6 +60,8 @@
     <number>4</number>
     <heatOutputPerSecond>180</heatOutputPerSecond>
     <coalCapacity>500</coalCapacity>
+    <minConcealment>0.1</minConcealment>
+    <maxConcealment>0.65</maxConcealment>
     <entryCutscene>LastAutumn_Chapter4Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
@@ -66,6 +75,8 @@
     <number>5</number>
     <heatOutputPerSecond>240</heatOutputPerSecond>
     <coalCapacity>750</coalCapacity>
+    <minConcealment>0.0</minConcealment>
+    <maxConcealment>0.5</maxConcealment>
     <entryCutscene>LastAutumn_Chapter5Intro</entryCutscene>
     <randomIncidents>
       <add>

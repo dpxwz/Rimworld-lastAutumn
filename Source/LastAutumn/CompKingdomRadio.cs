@@ -47,9 +47,14 @@ public sealed class CompKingdomRadio : ThingComp
         string goodwill = kingdom?.PlayerGoodwill.ToString()
             ?? (string)"LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
         LastAutumnCampaign campaign = Current.Game.GetComponent<LastAutumnCampaign>();
+        LastAutumnConcealment concealment = Current.Game.GetComponent<LastAutumnConcealment>();
+        string concealmentText = concealment?.Enabled == true
+            ? concealment.Concealment.ToStringPercent("F1")
+            : "-";
 
         var node = new DiaNode("LastAutumn_KingdomRadioStatus".Translate(
-            temperatureOffset.ToStringTemperatureOffset("F0"), skyLightLoss.ToStringPercent("F1"), goodwill, campaign.KingdomContribution));
+            temperatureOffset.ToStringTemperatureOffset("F0"), skyLightLoss.ToStringPercent("F1"), goodwill,
+            campaign.KingdomContribution, concealmentText));
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioExchangeSupplies".Translate()));
         var request = new DiaOption("LastAutumn_KingdomRadioAcceptQuest".Translate())
         {

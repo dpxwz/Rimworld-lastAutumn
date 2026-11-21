@@ -35,6 +35,9 @@ public sealed class LastAutumnCampaign : GameComponent
     internal int KingdomQuestCooldownRemaining => Math.Max(0, nextKingdomQuestTick - Find.TickManager.TicksGame);
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
+    public float Concealment => Current.Game?.GetComponent<LastAutumnConcealment>()?.Concealment ?? 0f;
+    public float ChangeConcealment(float delta) =>
+        Current.Game?.GetComponent<LastAutumnConcealment>()?.ChangeConcealment(delta) ?? 0f;
 
     internal void RequestKingdomQuest(Map map, ModContentPack radioMod)
     {
@@ -223,6 +226,7 @@ public sealed class LastAutumnCampaign : GameComponent
         RunEffects(previous?.onExit, previous, next);
 
         currentChapter = next;
+        Current.Game?.GetComponent<LastAutumnConcealment>()?.OnChapterEntered(next, previous == null);
         next.fixedIncidents?.ApplyTo(fixedIncidentPool);
         next.randomIncidents?.ApplyTo(randomIncidentPool);
         next.timedIncidents?.ApplyTo(timedIncidentPool);

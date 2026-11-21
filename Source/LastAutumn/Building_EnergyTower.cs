@@ -194,6 +194,16 @@ public sealed class Building_EnergyTower : Building_HeatSource
                 CurrentCoalConsumptionPerDay.ToString("0.#"),
                 CoalEfficiency.ToStringPercent("F0"));
         }
+        LastAutumnConcealment concealment = Current.Game?.GetComponent<LastAutumnConcealment>();
+        if (concealment?.Enabled == true)
+        {
+            status += "\n" + "LastAutumn_TowerConcealmentStatus".Translate(
+                concealment.Concealment.ToStringPercent("F1"),
+                concealment.MinConcealment.ToStringPercent("F0"),
+                concealment.MaxConcealment.ToStringPercent("F0"),
+                concealment.ThreatPointsMultiplier.ToStringPercent("F0"),
+                LastAutumnConcealment.FormatSignedPercent(concealment.DailyNetChange));
+        }
         return string.IsNullOrEmpty(details) ? status : details + "\n" + status;
     }
 

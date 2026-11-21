@@ -21,6 +21,7 @@ public static class LastAutumnDefs
     public static ChapterDef LastAutumn_Chapter5;
     public static HediffDef LastAutumn_HowlingWind;
     public static GameConditionDef LastAutumn_IceAge;
+    public static GameConditionDef LastAutumn_Concealment;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
     public static QuestScriptDef LastAutumn_MineralProspecting;
     public static FactionDef Rakinia;
