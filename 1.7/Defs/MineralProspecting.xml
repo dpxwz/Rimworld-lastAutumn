@@ -9,7 +9,14 @@
     <endOnColonyMove>false</endOnColonyMove>
     <everAcceptableInSpace>true</everAcceptableInSpace>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
-    <root Class="LastAutumn.QuestNode_MineralProspecting" />
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="LastAutumn.QuestNode_MineralProspecting" />
+      </nodes>
+    </root>
   </QuestScriptDef>
 
   <ThingDef ParentName="ResourceBase" Name="LastAutumn_EnergyTowerBlueprintBase" Abstract="True">

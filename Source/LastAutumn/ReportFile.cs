@@ -7,7 +7,7 @@ namespace LastAutumn;
 
 public sealed class ReportFile : ThingWithComps
 {
-    private const float WorkRequired = 5000f;
+    internal const float WorkRequired = 5000f;
     private float workDone;
     internal QuestPart_Paperwork objective;
     internal float Progress => workDone / WorkRequired;

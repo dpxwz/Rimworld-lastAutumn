@@ -9,7 +9,12 @@
     <expireDaysRange>3</expireDaysRange>
     <endOnColonyMove>false</endOnColonyMove>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
-    <root Class="LastAutumn.QuestNode_CoverProject"/>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_CoverProject"/>
+      </nodes>
+    </root>
   </QuestScriptDef>
 
   <HistoryEventDef>

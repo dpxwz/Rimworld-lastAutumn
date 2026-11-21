@@ -36,9 +36,12 @@ public sealed class QuestNode_RefugeeNobles : QuestNode
         slate.Set("resolvedQuestName", "LastAutumn_RefugeeNoblesName".Translate().RawText);
         slate.Set("resolvedQuestDescription", "LastAutumn_RefugeeNoblesDescription".Translate(
             arrival.pawns[0].Name.ToStringFull, count).RawText);
-        var choice = new QuestPart_Choice.Choice();
-        choice.rewards.Add(new Reward_RefugeeNobles());
-        quest.AddPart<QuestPart_Choice>().choices.Add(choice);
+
+        float rewardValue = KingdomQuestRewards.CalculateRefugeeNoblesRewardValue(count);
+        arrival.completedSignal = KingdomQuestRewards.AddChoices(
+            quest, slate, map, kingdom, QuestPart_RefugeeNoblesArrive.Contribution, rewardValue,
+            useDifficultyFactor: true,
+            thingRewardItemsOnly: true);
     }
 }
 
@@ -46,6 +49,7 @@ public sealed class QuestPart_RefugeeNoblesArrive : QuestPart_PawnsArrive
 {
     internal const int Contribution = 10;
     internal Faction kingdom;
+    internal string completedSignal;
 
     public override bool PreventsAutoAccept => true;
     public override IEnumerable<Faction> InvolvedFactions
@@ -65,7 +69,10 @@ public sealed class QuestPart_RefugeeNoblesArrive : QuestPart_PawnsArrive
             return;
         }
 
-        Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(Contribution);
+        if (!string.IsNullOrEmpty(completedSignal))
+            Find.SignalManager.SendSignal(new Signal(completedSignal));
+        else
+            Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(Contribution);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
     }
 
@@ -73,6 +80,7 @@ public sealed class QuestPart_RefugeeNoblesArrive : QuestPart_PawnsArrive
     {
         base.ExposeData();
         Scribe_References.Look(ref kingdom, "kingdom");
+        Scribe_Values.Look(ref completedSignal, "completedSignal");
     }
 }
 

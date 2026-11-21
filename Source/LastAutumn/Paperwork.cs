@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using RimWorld;
 using RimWorld.QuestGen;
 using Verse;
-using Verse.Grammar;
 
 namespace LastAutumn;
 
@@ -15,20 +14,24 @@ public sealed class QuestNode_Paperwork : QuestNode
     protected override void RunInt()
     {
         Quest quest = QuestGen.quest;
-        Map map = QuestGen.slate.Get<Map>("map");
-        QuestGen.slate.Set("resolvedQuestName", "LastAutumn_PaperworkName".Translate().RawText);
-        QuestGen.slate.Set("resolvedQuestDescription", "LastAutumn_PaperworkDescription".Translate(
+        Slate slate = QuestGen.slate;
+        Map map = slate.Get<Map>("map") ?? Find.AnyPlayerHomeMap;
+        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        slate.Set("resolvedQuestName", "LastAutumn_PaperworkName".Translate().RawText);
+        slate.Set("resolvedQuestDescription", "LastAutumn_PaperworkDescription".Translate(
             QuestPart_Paperwork.FileCount, QuestPart_Paperwork.WorkDays, QuestPart_Paperwork.GoodwillPenalty).RawText);
 
         var objective = quest.AddPart<QuestPart_Paperwork>();
-        objective.kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        objective.kingdom = kingdom;
         quest.DropPods(map.Parent, objective.CreateBatch(), useTradeDropSpot: true, dropAllInSamePod: true);
         quest.Delay(QuestPart_Paperwork.WorkDays * GenDate.TicksPerDay,
             () => quest.End(QuestEndOutcome.Fail, sendStandardLetter: true, playSound: true), isQuestTimeout: true);
 
-        var choice = new QuestPart_Choice.Choice();
-        choice.rewards.Add(new Reward_Paperwork());
-        quest.AddPart<QuestPart_Choice>().choices.Add(choice);
+        float rewardValue = KingdomQuestRewards.CalculatePaperworkRewardValue(
+            map, slate, QuestPart_Paperwork.FileCount, ReportFile.WorkRequired);
+        objective.completedSignal = KingdomQuestRewards.AddChoices(
+            quest, slate, map, kingdom, QuestPart_Paperwork.Contribution, rewardValue,
+            useDifficultyFactor: true);
     }
 }
 
@@ -40,6 +43,7 @@ public sealed class QuestPart_Paperwork : QuestPart
     internal const int Contribution = 10;
 
     internal Faction kingdom;
+    internal string completedSignal;
     private List<ReportFile> pending = new List<ReportFile>();
     private int filed;
 
@@ -75,7 +79,10 @@ public sealed class QuestPart_Paperwork : QuestPart
         report.Destroy();
         if (++filed == FileCount)
         {
-            Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(Contribution);
+            if (!string.IsNullOrEmpty(completedSignal))
+                Find.SignalManager.SendSignal(new Signal(completedSignal));
+            else
+                Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(Contribution);
             quest.End(QuestEndOutcome.Success);
         }
     }
@@ -99,6 +106,7 @@ public sealed class QuestPart_Paperwork : QuestPart
     {
         base.ExposeData();
         Scribe_References.Look(ref kingdom, "kingdom");
+        Scribe_Values.Look(ref completedSignal, "completedSignal");
         Scribe_Values.Look(ref filed, "filed");
         Scribe_Collections.Look(ref pending, "pending", LookMode.Reference);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -113,25 +121,4 @@ public sealed class QuestPart_Paperwork : QuestPart
 public sealed class Reward_Paperwork : Reward_KingdomContribution
 {
     protected override int Amount => QuestPart_Paperwork.Contribution;
-}
-
-public abstract class Reward_KingdomContribution : Reward
-{
-    protected abstract int Amount { get; }
-    private string Label => "LastAutumn_KingdomContributionReward".Translate(Amount);
-
-    public override float TotalMarketValue => 0f;
-    public override IEnumerable<GenUI.AnonymousStackElement> StackElements
-    {
-        get { yield return QuestPartUtility.GetStandardRewardStackElement(Label, LastAutumnDefs.Rakinia.FactionIcon, null); }
-    }
-
-    public override void InitFromValue(float rewardValue, RewardsGeneratorParams parms, out float valueActuallyUsed) =>
-        valueActuallyUsed = 0f;
-
-    public override IEnumerable<QuestPart> GenerateQuestParts(int index, RewardsGeneratorParams parms,
-        string customLetterLabel, string customLetterText, RulePack customLetterLabelRules, RulePack customLetterTextRules) =>
-        System.Array.Empty<QuestPart>();
-
-    public override string GetDescription(RewardsGeneratorParams parms) => Label;
 }

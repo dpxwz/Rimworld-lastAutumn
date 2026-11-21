@@ -15,17 +15,23 @@ public sealed class QuestNode_CoverProject : QuestNode
     {
         Quest quest = QuestGen.quest;
         Slate slate = QuestGen.slate;
+        Map map = slate.Get<Map>("map") ?? Find.AnyPlayerHomeMap;
+        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
         slate.Set("resolvedQuestName", "LastAutumn_CoverProjectName".Translate().RawText);
         slate.Set("resolvedQuestDescription", "LastAutumn_CoverProjectDescription".Translate(
             QuestPart_CoverProject.RiceRequired, QuestPart_CoverProject.DeliveryDays).RawText);
 
-        quest.AddPart<QuestPart_CoverProject>().kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        var objective = quest.AddPart<QuestPart_CoverProject>();
+        objective.kingdom = kingdom;
         quest.Delay(QuestPart_CoverProject.DeadlineTicks,
             () => quest.End(QuestEndOutcome.Fail, sendStandardLetter: true, playSound: true), isQuestTimeout: true);
 
-        var choice = new QuestPart_Choice.Choice();
-        choice.rewards.Add(new Reward_CoverProject());
-        quest.AddPart<QuestPart_Choice>().choices.Add(choice);
+        float rewardValue = KingdomQuestRewards.CalculateDeliveryRewardValue(
+            map, LastAutumnDefs.RawRice, QuestPart_CoverProject.RiceRequired, 1.5f, 2.1f, riskMultiplier: 1.2f);
+        objective.completedSignal = KingdomQuestRewards.AddChoices(
+            quest, slate, map, kingdom, QuestPart_CoverProject.Contribution, rewardValue,
+            useDifficultyFactor: false,
+            disallowedThingDefs: new List<ThingDef> { LastAutumnDefs.RawRice });
     }
 }
 
@@ -38,6 +44,7 @@ public sealed class QuestPart_CoverProject : QuestPart
     private const int GoodwillPenalty = 15;
 
     internal Faction kingdom;
+    internal string completedSignal;
 
     public override bool PreventsAutoAccept => true;
 
@@ -67,7 +74,10 @@ public sealed class QuestPart_CoverProject : QuestPart
         }
 
         OrbitalQuestDelivery.TransferCargo(rice, RiceRequired);
-        Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(Contribution);
+        if (!string.IsNullOrEmpty(completedSignal))
+            Find.SignalManager.SendSignal(new Signal(completedSignal));
+        else
+            Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(Contribution);
         quest.End(QuestEndOutcome.Success);
     }
 
@@ -84,6 +94,7 @@ public sealed class QuestPart_CoverProject : QuestPart
     {
         base.ExposeData();
         Scribe_References.Look(ref kingdom, "kingdom");
+        Scribe_Values.Look(ref completedSignal, "completedSignal");
     }
 }
 

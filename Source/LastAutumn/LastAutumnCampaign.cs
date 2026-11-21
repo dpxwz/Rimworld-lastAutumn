@@ -132,9 +132,15 @@ public sealed class LastAutumnCampaign : GameComponent
         if (!mineralProspectingPending || Find.TickManager.TicksGame < GenDate.TicksPerDay)
             return;
 
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        if (map == null)
+            return;
+
         mineralProspectingPending = false;
-        Quest quest = RimWorld.QuestGen.QuestGen.Generate(LastAutumnDefs.LastAutumn_MineralProspecting,
-            new RimWorld.QuestGen.Slate());
+        var slate = new RimWorld.QuestGen.Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        Quest quest = RimWorld.QuestGen.QuestGen.Generate(LastAutumnDefs.LastAutumn_MineralProspecting, slate);
         if (quest?.GetFirstPartOfType<QuestPart_MineralProspecting>() == null)
             return;
 
