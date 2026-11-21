@@ -21,4 +21,52 @@
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <allowedArchonexusCount>80</allowedArchonexusCount>
   </ThingDef>
+
+  <!-- Royalty generates Techprint_LastAutumn_PrefabricatedMaterialResearch for this project. -->
+  <ResearchProjectDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>LastAutumn_PrefabricatedMaterialResearch</defName>
+    <label>prefabricated materials</label>
+    <description>Learn to machine steel into prefabricated channels at a machining table.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>2</researchViewY>
+    <techprintCount>1</techprintCount>
+    <techprintCommonality>1</techprintCommonality>
+    <techprintMarketValue>1000</techprintMarketValue>
+    <heldByFactionCategoryTags>
+      <li>Empire</li>
+    </heldByFactionCategoryTags>
+  </ResearchProjectDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>LastAutumn_MakePrefabricatedMaterial</defName>
+    <label>make prefabricated materials</label>
+    <description>Machine steel into a batch of prefabricated channels.</description>
+    <jobString>Making prefabricated materials.</jobString>
+    <workAmount>3600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs><li>Steel</li></thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <LastAutumn_PrefabricatedMaterial>50</LastAutumn_PrefabricatedMaterial>
+    </products>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <researchPrerequisite>LastAutumn_PrefabricatedMaterialResearch</researchPrerequisite>
+  </RecipeDef>
 </Defs>

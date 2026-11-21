@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_MakePrefabricatedMaterial.label MayRequire="Ludeon.RimWorld.Royalty">制作预制材料</LastAutumn_MakePrefabricatedMaterial.label>
+  <LastAutumn_MakePrefabricatedMaterial.description MayRequire="Ludeon.RimWorld.Royalty">将一批钢铁加工成预制槽钢。</LastAutumn_MakePrefabricatedMaterial.description>
+  <LastAutumn_MakePrefabricatedMaterial.jobString MayRequire="Ludeon.RimWorld.Royalty">正在制作预制材料。</LastAutumn_MakePrefabricatedMaterial.jobString>
+</LanguageData>
