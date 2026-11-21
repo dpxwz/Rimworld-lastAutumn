@@ -12,10 +12,7 @@
     <root Class="LastAutumn.QuestNode_MineralProspecting" />
   </QuestScriptDef>
 
-  <ThingDef ParentName="ResourceBase">
-    <defName>LastAutumn_EnergyTowerBlueprintFrame</defName>
-    <label>energy tower blueprint - frame</label>
-    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's frame.</description>
+  <ThingDef ParentName="ResourceBase" Name="LastAutumn_EnergyTowerBlueprintBase" Abstract="True">
     <graphicData>
       <texPath>Things/Item/Special/TechprintUltratech</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -31,5 +28,17 @@
       <Mass>0.03</Mass>
       <SellPriceFactor>0.1</SellPriceFactor>
     </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
+    <defName>LastAutumn_EnergyTowerBlueprintFrame</defName>
+    <label>energy tower blueprint - frame</label>
+    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's frame.</description>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
+    <defName>LastAutumn_EnergyTowerBlueprintBoiler</defName>
+    <label>energy tower blueprint - boiler</label>
+    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's boiler.</description>
   </ThingDef>
 </Defs>

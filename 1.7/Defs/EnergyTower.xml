@@ -92,11 +92,11 @@
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>
     </graphicData>
     <costList>
-      <Steel>40</Steel>
+      <LastAutumn_PrefabricatedMaterial>400</LastAutumn_PrefabricatedMaterial>
       <LastAutumn_EnergyTowerBlueprintFrame>1</LastAutumn_EnergyTowerBlueprintFrame>
     </costList>
     <statBases>
-      <WorkToBuild>400</WorkToBuild>
+      <WorkToBuild>50000</WorkToBuild>
     </statBases>
   </ThingDef>
   <ThingDef ParentName="LastAutumn_UpgradeProject">
@@ -106,10 +106,11 @@
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Boiler</texPath>
     </graphicData>
     <costList>
-      <Steel>60</Steel>
+      <LastAutumn_PrefabricatedMaterial>1000</LastAutumn_PrefabricatedMaterial>
+      <LastAutumn_EnergyTowerBlueprintBoiler>1</LastAutumn_EnergyTowerBlueprintBoiler>
     </costList>
     <statBases>
-      <WorkToBuild>600</WorkToBuild>
+      <WorkToBuild>100000</WorkToBuild>
     </statBases>
   </ThingDef>
   <ThingDef ParentName="LastAutumn_UpgradeProject">
