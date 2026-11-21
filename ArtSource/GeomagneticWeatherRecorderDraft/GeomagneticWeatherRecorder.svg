@@ -1,122 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="576" viewBox="0 0 192 432">
-  <title>Field observatory mast with cup anemometer, wind vane, weather screen and magnetic probe</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="576" viewBox="0 0 192 432">
+  <title>Geomagnetic weather recorder, industrial field mast</title>
+  <!-- All coordinates are in the south-facing elevation. One map cell is 96 units. -->
   <defs>
-    <linearGradient id="tube">
-      <stop stop-color="#545750"/><stop offset=".23" stop-color="#b1afa2"/><stop offset=".49" stop-color="#8e9084"/><stop offset=".82" stop-color="#676b61"/><stop offset="1" stop-color="#51564e"/>
-    </linearGradient>
-    <linearGradient id="ivory" x2=".15" y2="1">
-      <stop stop-color="#dbd8c8"/><stop offset=".35" stop-color="#c3c3b5"/><stop offset=".75" stop-color="#a3a697"/><stop offset="1" stop-color="#808478"/>
-    </linearGradient>
-    <linearGradient id="cabinet" x2=".63" y2="1">
-      <stop stop-color="#8b8e7c"/><stop offset=".45" stop-color="#757a69"/><stop offset="1" stop-color="#575d51"/>
-    </linearGradient>
-    <linearGradient id="red" x2=".4" y2="1">
-      <stop stop-color="#ad7a64"/><stop offset=".52" stop-color="#946751"/><stop offset="1" stop-color="#735141"/>
-    </linearGradient>
-    <radialGradient id="cup" cx=".37" cy=".18" r=".78">
-      <stop stop-color="#aaa99c"/><stop offset=".62" stop-color="#828679"/><stop offset="1" stop-color="#565d53"/>
-    </radialGradient>
-    <g id="nut" stroke="#42443e" stroke-width=".8">
-      <path fill="#a09e8f" d="M-2.8 -1 L-1.5 -2.2 H1.6 L3 -.8 V.8 L1.4 2 H-1.7 L-2.8 1 Z"/>
+    <g id="bolt">
+      <path fill="#454647" d="M-2.5-1.6 -1-2.5H1.7L2.7-1V1.4L1 2.5H-1.7L-2.5 1Z"/>
+      <path fill="#999995" d="M-2-1.3 -1-2H1.5L2-.9H-1L-2 .5Z"/>
     </g>
-    <path id="louvre" d="M-13 0 Q-14 -1 -12 -2.4 L-9 -4.5 Q0 -7 9 -4.5 L12 -2.4 Q14 -.8 13 0 Q3 4.8 -8 2.3 Z"/>
+    <g id="plate">
+      <path fill="#414343" d="M-12 0-8-3H8L13 0 10 3H-9Z"/>
+      <path fill="#a4a5a0" d="M-13-1-9-4H8L13-1 10 .5H-10Z"/>
+      <path fill="#c0c0b8" d="M-12-1-8-3.6H7L9-2.5H-7Z"/>
+    </g>
   </defs>
-  <g stroke="#1b1d19" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
-    <!-- A single concrete footing with four embedded anchor bolts. -->
-    <path fill="#77766a" d="M53 379 L63 366 L127 366 L139 379 L139 400 L133 406 H58 L52 401 Z"/>
-    <path fill="#9a998b" stroke-width="1.5" d="M54 379 L64 367.5 H126 L137 379 L131 393 H60 Z"/>
-    <path fill="#66675c" stroke="none" d="M132 394 L137.5 381 L137.5 400 L132 404 Z"/>
-    <path fill="none" stroke="#858475" stroke-width="1.4" d="M59 396 L65 396 M111 396 L121 396"/>
-    <path fill="#53594f" d="M66 379 L72 373 H117 L125 380 L121 389 H69 L65 386 Z"/>
-    <path fill="#7f8477" stroke="none" d="M68 380 L73 375 H116 L122 380 L119 385 H70 Z"/>
-    <use xlink:href="#nut" x="72" y="383"/><use xlink:href="#nut" x="116" y="383"/>
-    <!-- Narrow triangular mast. A rear chord stays visible through the open bays. -->
-    <path fill="#51594f" stroke-width="1.6" d="M94 376 L95 191 L98 188 L99 376 Z"/>
-    <path fill="none" stroke="#40483f" stroke-width="3.6" d="M95 207 L104 229 L96 249 L107 274 L96 301 L110 328 L97 356 L113 378"/>
-    <path fill="none" stroke-width="5" d="M86 220 L103 245 L84 273 L107 300 L81 329 L109 356 L79 380"/>
-    <path fill="none" stroke="#84897a" stroke-width="2.25" d="M86 220 L103 245 L84 273 L107 300 L81 329 L109 356 L79 380"/>
-    <path fill="url(#tube)" stroke-width="2" d="M89 194 L92 194 L82 381 L77 381 Z"/>
-    <path fill="url(#tube)" stroke-width="2.2" d="M98 194 L102 193 L114 381 L108 381 Z"/>
-    <path fill="none" stroke="#4c5348" stroke-width="3.2" d="M85 246 L104 246 M80 328 L109 328 M78 357 L111 357"/>
-    <!-- Lower junction and telescoping column. -->
-    <path fill="url(#tube)" d="M91 198 L92.2 91 L99 90 L101.5 199 Z"/>
-    <path fill="#565e52" stroke-width="1.8" d="M87 193 L103 193 L104 202 L88 202 Z"/>
-    <path fill="url(#tube)" stroke-width="2.1" d="M93 97 L93.6 52 L98.1 51 L99 97 Z"/>
-    <path fill="#56594e" stroke-width="1.4" d="M91 95 Q96 96.5 100 94.5 V99 Q95 100.5 91 99 Z"/>
-    <path fill="none" stroke="#3e433b" stroke-width="1.85" d="M99 103 C104 112 99 147 104 168 L106 205 L110 259 Q111 265 106 270"/>
-    <!-- Upper crossarm, its diagonal stay, and two independently pivoted wind sensors. -->
-    <path fill="none" stroke="#323a31" stroke-width="3.2" d="M47 73 L94 94 L143 68"/>
-    <path fill="none" stroke="#8d9182" stroke-width="1.2" d="M47 72.5 L94 92.5 L143 67.5"/>
-    <path fill="none" stroke-width="6.3" d="M42 68 L43 73 L95 74 L148 66 L148 62"/>
-    <path fill="none" stroke="#9fa191" stroke-width="2.85" d="M42 68 L43 72.5 L95 73.4 L148 65.5 L148 62"/>
-    <path fill="#62695d" stroke-width="1.6" d="M90 69 L100 68.7 L101 77 L91 78 Z"/>
-    <path fill="url(#tube)" stroke-width="1.8" d="M94 58 L94.8 26 L96.6 10 L97.7 26 L98 58 Z"/>
-    <path fill="#656b5f" stroke-width="1.6" d="M92.6 53 H99.4 V58 H92.6 Z"/>
-    <!-- Cup set. The near cup shows its hollow mouth, the far ones their backs. -->
-    <path fill="url(#tube)" stroke-width="2.1" d="M39 66 L40 38 H45 L46 66 Q42 69 39 66 Z"/>
-    <path fill="#6c7165" stroke-width="2" d="M37.5 65 H47 V70 Q43 72 38 70 Z"/>
-    <path fill="none" stroke-width="3.1" d="M42.5 37 L48 23 M42 37 L19 40 M43 37 L60 45"/>
-    <path fill="url(#cup)" stroke-width="2" d="M43 21 Q45 13 54 15 Q58 16 59 19 L56 26 Q48 28 43 21 Z"/>
-    <path fill="#414940" stroke-width="1.4" d="M55 25 Q53 19 59 17 Q62 20 59 24 Q57 27 55 25 Z"/>
-    <path fill="url(#cup)" stroke-width="2.3" d="M11 37 Q16 31 23 34 Q27 36 28 40 Q24 45 18 46 Q12 45 11 37 Z"/>
-    <path fill="#3f453d" stroke-width="1.15" d="M11.3 37 Q17 35 21 44 Q16 48 12 43 Z"/>
-    <path fill="url(#cup)" stroke-width="2.4" d="M55 40 Q61 36 68 40 Q73 43 72 48 Q68 53 62 53 Q55 51 55 40 Z"/>
-    <path fill="#454b41" stroke-width="1.5" d="M63 51 Q63 44 71 42 Q75 46 71 50 Q66 54 63 51 Z"/>
-    <path fill="#929487" stroke-width="2" d="M38.6 35 Q42 31 46 35 L46.5 40 Q43 43 39 40 Z"/>
-    <!-- A separate sheet-metal vane, with its counterweight and bearing. -->
-    <path fill="url(#tube)" stroke-width="2" d="M145 63 L145.5 44 H150 L151 62 Q149 65 145 63 Z"/>
-    <path fill="url(#red)" stroke-width="2.3" d="M156 42 L166 34 L175 26 L182 25 L178 34 L181 41 L168 44 L156 46 Z"/>
-    <path fill="none" stroke="#b17c63" stroke-width="1.2" d="M165 38 L177 29"/>
-    <path fill="none" stroke="#45483e" stroke-width="2.8" d="M124 49 L171 40"/>
-    <path fill="#7a7c6f" stroke-width="1.8" d="M119 46 L127 44 L129 50 L121 52 Q118 51 119 46 Z"/>
-    <path fill="#62675c" stroke-width="1.7" d="M144 44 Q147 41 151 43 L151 48 L145 50 Z"/>
-    <!-- Standpipe rain collector: rolled open rim, deep funnel and counting chamber. -->
-    <path fill="none" stroke="#383e34" stroke-width="3" d="M63 140 L92 156"/>
-    <path fill="none" stroke-width="5" d="M61 133 L62 138 L92 139"/>
-    <path fill="none" stroke="#929486" stroke-width="2.2" d="M61 133 L62 137.5 L92 138.5"/>
-    <path fill="url(#tube)" stroke-width="2.2" d="M49 106 L74 105 L73 120 Q72.5 126 68 128 L67.5 134 Q61 137 55 133 L54 127 Q50 125 50 120 Z"/>
-    <path fill="none" stroke="#575d51" stroke-width="1.5" d="M51 123 Q61 127 72 122"/>
-    <ellipse cx="61.3" cy="106" rx="13.5" ry="4.9" fill="#53594e" stroke-width="2.2"/>
-    <path fill="#2f352e" stroke="none" d="M50 106 Q53 101 63 102.8 Q70 103 72 105 Q59 103.5 54 108 Z"/>
-    <path fill="none" stroke="#b0b0a1" stroke-width="1.2" d="M50 107 Q60 112 72 107"/>
-    <!-- Louvered temperature/humidity screen, with a shaded air gap under each plate. -->
-    <path fill="none" stroke-width="5.5" d="M99 156 L136 150 L138 142"/>
-    <path fill="none" stroke="#919587" stroke-width="2.5" d="M99 155.5 L135.5 149.5 L137.5 142"/>
-    <path fill="none" stroke="#42493f" stroke-width="2.6" d="M100 170 L133 151"/>
-    <path fill="#61695d" stroke-width="2" d="M131 122 H145 L144 145 Q137 148 132 145 Z"/>
-    <g fill="url(#ivory)" stroke-width="1.65">
-      <use xlink:href="#louvre" x="138" y="139"/><use xlink:href="#louvre" x="138" y="134"/>
-      <use xlink:href="#louvre" x="138" y="129"/><use xlink:href="#louvre" x="138" y="124"/>
-      <path d="M123 120 Q125 114 133 112 Q138 111 145 113 Q150 115 153 120 Q140 127 123 120 Z"/>
-    </g>
-    <path fill="#646b5f" stroke-width="1.75" d="M89.5 151 L101 150 L102 157 L90 159 Z"/>
-    <!-- Sealed fluxgate head on a long separate boom, with a gland and a cable tied below it. -->
-    <path fill="none" stroke="#353a32" stroke-width="2.2" d="M44 193 C49 191 52 193 52 200 C52 208 49 210 57 213 L84 222 Q90 224 90 233"/>
-    <path fill="none" stroke="#41473b" stroke-width="3.5" d="M42 207 L87 240 L90 223"/>
-    <path fill="none" stroke="#959585" stroke-width="1.3" d="M43 207 L87 238"/>
-    <path fill="none" stroke-width="6.3" d="M31 196 L33 205 L90 222"/>
-    <path fill="none" stroke="#939383" stroke-width="3.3" d="M31 196 L33 204.5 L90 221"/>
-    <path fill="#62695d" stroke-width="1.8" d="M84 217 L94 219 L94 225 L84 224 Z"/>
-    <path fill="#555c51" stroke-width="1.7" d="M18 189 L44 192 L46 197 L43 200 L18 197 Z"/>
-    <path fill="url(#ivory)" stroke-width="2.2" d="M13 181 Q14 179 17 179 L43 183 Q47 185 46 191 Q46 195 42 196 L15 192 Q11 189 13 181 Z"/>
-    <path fill="#808579" stroke-width="1.5" d="M13 181 Q17 179 19 183 Q21 188 17 192 Q12 193 11.8 187 Q11 183 13 181 Z"/>
-    <path fill="#74796d" stroke-width="1.2" d="M36 182 L39 183 Q42 188 38 194 L35 194 Q38 189 36 182 Z"/>
-    <!-- Handsized service latches and two glands on a weatherproof field recorder. -->
-    <path fill="none" stroke="#343a31" stroke-width="4.4" d="M71 330 L71 344 Q71 350 78 350 H84 Q89 350 89 355 L89 378"/>
-    <path fill="none" stroke="#797b6c" stroke-width="1.5" d="M70.5 334 L70.5 345 Q71 349 77 349 H83"/>
-    <path fill="none" stroke="#373c33" stroke-width="2.4" d="M84 329 V337 Q84 344 92 342 L103 337"/>
-    <path fill="url(#cabinet)" d="M54 274 L61 267 L94 266 L100 272 L100 319 L94 328 H57 Q53 327 53 323 Z"/>
-    <path fill="#98998b" stroke="none" d="M56 274 L62 269 L93 268 L97 272 L92 275 Z"/>
-    <path fill="#53594e" stroke-width="1" d="M93 277 L98.3 273 L98.3 318 L93.5 325 Z"/>
-    <path fill="#777c6c" stroke="#444b3f" stroke-width="1.7" d="M57 278 Q57 276 59 276 L89 276 L90 322 L58 323 Z"/>
-    <path fill="none" stroke="#929583" stroke-width="1.1" d="M60 303 V279 H85"/>
-    <path fill="#53584b" stroke="#3b4137" stroke-width="1" d="M62 285 H78 V291 H62 Z"/>
-    <path fill="#afaa90" stroke="none" d="M64 286.4 H76 V289 H64 Z"/>
-    <path fill="none" stroke="#4e5548" stroke-width="1.9" d="M63 310 H75 M63 314 H75"/>
-    <path fill="#a4a392" stroke="#42483c" stroke-width="1.4" d="M85 295 H89 V303 L86 304 Z"/>
-    <g fill="#585e52" stroke="#393f35" stroke-width="1.2">
-      <path d="M54 282 H57 V289 H54 Z M54 309 H57 V316 H54 Z"/>
-    </g>
-    <path fill="#50574b" stroke-width="1.5" d="M67 328 H75 V333 H67 Z M81 328 H87 V331.5 H81 Z"/>
+  <!-- Single-cell cast footing, recessed sill and rail shoes. -->
+  <path fill="#454749" stroke="#070809" stroke-width="3.2" d="M51 365 59 352H132L141 365V398L135 406H56L50 400Z"/>
+  <path fill="#737475" d="M53 365 61 354H131L138 365 133 386H59Z"/>
+  <path fill="#5d5e5f" d="M53 366 60 386H133L138 366V393L133 398H58L53 393Z"/>
+  <path fill="#343638" d="M56 399H135L132 403H58Z"/>
+  <path fill="#353738" d="M58 365 64 357H128L133 365 128 381H63Z"/>
+  <path fill="#92938f" d="M53 366 60 355H72L68 358H61L56 369Z"/>
+  <use href="#bolt" x="58" y="374"/><use href="#bolt" x="134" y="374"/>
+  <use href="#bolt" x="60" y="390"/><use href="#bolt" x="131" y="390"/>
+  <!-- Rear rail and long telescoping box section. -->
+  <path fill="#414448" stroke="#08090a" stroke-width="3.1" d="M81 329V195L86 186V113L90 107V66H108L110 113 115 119V194L120 200V329Z"/>
+  <path fill="#777a7a" d="M92 69H100V114H92Z"/>
+  <path fill="#565a5d" d="M100 69H106L108 113H100Z"/>
+  <path fill="#929491" d="M88 117 92 112H110L113 118 109 121H88Z"/>
+  <path fill="#686b6d" d="M88 120H106V189H88Z"/>
+  <path fill="#959695" d="M89 122H92V177L89 182Z"/>
+  <path fill="#44474a" d="M107 120H113V190H107Z"/>
+  <path fill="#4b4e50" d="M95 136H102V166L99 170H95Z"/>
+  <path fill="#35383a" d="M80 206 86 194H110L118 201V321H80Z"/>
+  <path fill="#77797a" d="M83 204 88 195H109L115 201 111 206H86Z"/>
+  <path fill="#606264" d="M85 208H109V303L103 312H85Z"/>
+  <path fill="#858584" d="M85 208H89V282L85 289Z"/>
+  <path fill="#4a4d50" d="M111 206 117 203V301L111 309Z"/>
+  <path fill="#424547" d="M94 216H105V236L101 242H94Z M94 249H105V269L101 275H94Z M94 282H105V301L101 307H94Z"/>
+  <path fill="#373a3b" d="M94 216H105V220H94Z M94 249H105V253H94Z M94 282H105V286H94Z"/>
+  <!-- Protected cable run. Saddles hold it against the spine. -->
+  <path fill="none" stroke="#161819" stroke-width="5" d="M124 118V132L118 139V184L123 190V228L119 234V288L123 296V324"/>
+  <path fill="none" stroke="#575c60" stroke-width="1.7" d="M123.5 118V132L117 139V185L122 190V228L118 234V288L122 296V324"/>
+  <path fill="#828484" d="M114 171H121V174H114Z M118 209H126V212H118Z M115 260H122V264H115Z"/>
+  <!-- Isolated fluxgate cartridge on a deep cantilever with a bored gusset. -->
+  <path fill="#44484a" stroke="#090a0b" stroke-width="2.5" fill-rule="evenodd" d="M40 174 85 183 94 179 96 202 86 206 40 187ZM57 184 82 189 84 197Z"/>
+  <path fill="#7b7e7e" d="M40 173 85 181 93 178 95 183 86 187 41 179Z"/>
+  <path fill="#585c5f" d="M41 180 86 188 86 192 41 184Z"/>
+  <path fill="#46494b" stroke="#0b0c0c" stroke-width="2.8" d="M25 143 30 136H43L49 143V177L45 183H30L25 178Z"/>
+  <path fill="#a9a9a2" d="M27 143 31 138H42L47 143 43 146H30Z"/>
+  <path fill="#8a8d89" d="M27 145 31 147H40V173L31 176 27 172Z"/>
+  <path fill="#676c69" d="M41 147 47 144V172L41 175Z"/>
+  <path fill="#45494a" d="M26 149 31 152H42L48 149V154L42 157H31L26 154Z M26 168 31 171H42L48 168V172L42 176H31L26 173Z"/>
+  <path fill="#414548" d="M34 178H46L44 181H34Z"/>
+  <path fill="none" stroke="#202326" stroke-width="2.7" d="M33 182V188L38 193 73 201 82 209"/>
+  <!-- The open acoustic path sits between two decks. Both stay pairs are behind the front lip. -->
+  <path fill="#46494b" stroke="#08090a" stroke-width="2.8" d="M56 52 62 48 113 44 124 49 123 57 115 64 110 76 104 80H87L81 71 70 65 58 61Z"/>
+  <path fill="#777b7b" d="M58 52 66 49 111 45 120 49 114 55 71 60 59 57Z"/>
+  <path fill="#585c5d" d="M60 58 71 61 113 56 121 51 121 56 114 62 72 66 61 61Z"/>
+  <path fill="#383b3e" d="M75 65 112 61 107 70 91 73 84 69Z"/>
+  <path fill="#65686b" d="M87 71 106 69 103 77H91Z"/>
+  <path fill="#515557" stroke="#121314" stroke-width="1.9" d="M65 51 62 28 68 27 73 48 72 54H66Z M105 48 105 25 111 22 112 46 109 50Z"/>
+  <path fill="#8d908d" d="M63 28 66.5 28 71 49 68 50Z M106 26 109 24 109 44 106 47Z"/>
+  <path fill="#343739" d="M67 54 72 48 77 49 80 53 76 56Z M100 49 104 44 109 44 113 48 108 51Z"/>
+  <path fill="#b0b1aa" d="M70 50 73 47 78 48 80 50 76 53Z M103 46 105.5 43 110 44 111.5 46 108 49Z"/>
+  <!-- Rain-shedding upper shield, with paired downward-facing transducers. -->
+  <path fill="#393c3e" stroke="#0b0c0c" stroke-width="2" d="M72 26 104 21 110 26 103 32 99 31 97 27 83 29 80 34 76 35 72 32Z"/>
+  <path fill="#969b98" d="M74 32 77 30 81 32 79 35 76 35Z M100 29 103 27 107 29 104 32 101 32Z"/>
+  <path fill="#686d70" stroke="#08090a" stroke-width="2.9" d="M53 23 59 17 72 13 102 10 113 12 120 16 121 23 115 28 73 33 60 31 53 28Z"/>
+  <path fill="#9b9d9c" d="M55 23 61 18 74 14 101 11.5 112 13.5 117 16 111 20 68 26 56 25Z"/>
+  <path fill="#858886" d="M69 24 75 18 101 14 110 15 106 18Z"/>
+  <path fill="#bec0b9" d="M56 23 62 18.6 74 15 93 13 79 16 67 19Z"/>
+  <path fill="#55595b" d="M55 25 68 27 112 21 119 17.5 119 22 114 26 72 31 61 29Z"/>
+  <path fill="#80837f" d="M70 27 89 24.5 86 27 72 29Z"/>
+  <path fill="#343739" d="M56 54 60 50 68 49 70 52 65 56Z"/>
+  <path fill="#686c70" d="M88 77H109V88L105 92H89Z"/>
+  <path fill="#333638" d="M89 85H108V89H89Z"/>
+  <!-- Short outboard weather screen docked on a box-section shoulder. -->
+  <path fill="#494d50" stroke="#08090a" stroke-width="2.7" d="M104 102 120 97 143 99 150 108V121L140 128H105Z"/>
+  <path fill="#878989" d="M106 103 121 98.5 142 100.5 148 107 141 110H106Z"/>
+  <path fill="#5e6265" d="M107 111H140L148 108V117L138 123H107Z"/>
+  <path fill="#383c3e" d="M129 114H142L137 119H129Z"/>
+  <path fill="#606467" stroke="#090a0a" stroke-width="2.6" d="M125 79 131 73H146L152 79V101L147 106H130L125 101Z"/>
+  <g transform="translate(138.5 0)">
+    <use href="#plate" y="99"/><use href="#plate" y="94"/><use href="#plate" y="89"/><use href="#plate" y="84"/>
   </g>
+  <path fill="#8b8e8b" stroke="#17191a" stroke-width="1.2" d="M123 79 127 74 133 71H146L153 77 153 80 149 82H129Z"/>
+  <path fill="#c0c0b8" d="M125 78 132 73H145L150 77 147 78Z"/>
+  <!-- Armoured plug block and retaining bars at the field splice. -->
+  <path fill="#36393c" stroke="#111214" stroke-width="2.2" d="M77 239 81 235H91L95 238V260L91 264H78L76 261Z"/>
+  <path fill="#718087" d="M79 240 82 237H90L93 240V245H79Z"/>
+  <path fill="#59666d" d="M79 248H93V255H79Z M79 257H93L90 261H79Z"/>
+  <path fill="#42484c" d="M90 239 93 240V245H90Z M90 248H93V255H90Z"/>
+  <path fill="#989c9a" d="M80 239 83 237.5H87L85 239Z"/>
+  <!-- Integrated recorder body covers the lower carriage; two folded steel side cheeks transfer its load to the feet. -->
+  <path fill="#46494c" stroke="#070809" stroke-width="3" d="M60 375 62 318 73 297 82 291H114L125 300 130 320 132 374 126 384H67Z"/>
+  <path fill="#737577" d="M64 316 74 298 83 293H113L122 300 127 316 120 324H70Z"/>
+  <path fill="#878987" d="M66 315 76 299 83 295H91L79 301 72 315Z"/>
+  <path fill="#383b3e" d="M77 301 85 296H111L120 302 116 309H81Z"/>
+  <path fill="#56595b" d="M82 301 87 297H109L114 301 111 306H85Z"/>
+  <path fill="#383a3c" d="M63 318 73 322V363L67 376H62Z"/>
+  <path fill="#626669" d="M63 320 68 322V352L63 361Z"/>
+  <path fill="#333537" d="M121 322 128 319 130 373 126 379H121Z"/>
+  <path fill="#5f6265" d="M124 326 128 322 129 353 125 347Z"/>
+  <path fill="#353739" d="M70 323 76 314H115L122 321V366L114 376H73L69 368Z"/>
+  <path fill="#686b6d" d="M73 323 77 317H114L119 322V359L113 370H75L72 364Z"/>
+  <path fill="#818384" d="M74 323 78 318H114L116 320H80L76 326V350L73 354Z"/>
+  <path fill="#46494b" d="M75 360 81 366H111L117 358 115 365 111 370H75Z"/>
+  <path fill="#393c3f" d="M82 325H110V338H80V327Z"/>
+  <path fill="#58666b" d="M83 327H107V334H83Z"/>
+  <path fill="#788588" d="M84 327H98L93 329H84Z"/>
+  <path fill="#ac8b52" d="M105 336H109V338H105Z"/>
+  <path fill="#45484b" d="M82 348H101V350.5H82Z M82 353H101V355.5H82Z M82 358H101V360.5H82Z"/>
+  <path fill="#3c3e40" d="M109 344H115V356H109Z"/>
+  <path fill="#92948f" d="M110 346H113V352H110Z"/>
+  <path fill="#4c5053" d="M62 364 69 354 74 359 69 380H61Z M124 354 130 361 132 378 125 381 120 360Z"/>
+  <path fill="#828583" d="M63 365 69 357 70 361 66 376H62Z"/>
+  <use href="#bolt" x="77" y="342"/><use href="#bolt" x="114" y="363"/>
 </svg>
