@@ -93,6 +93,7 @@
     </graphicData>
     <costList>
       <Steel>40</Steel>
+      <LastAutumn_EnergyTowerBlueprintFrame>1</LastAutumn_EnergyTowerBlueprintFrame>
     </costList>
     <statBases>
       <WorkToBuild>400</WorkToBuild>
