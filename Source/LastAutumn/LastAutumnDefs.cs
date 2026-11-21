@@ -7,6 +7,7 @@ namespace LastAutumn;
 public static class LastAutumnDefs
 {
     public static ThingDef LastAutumn_EnergyTower;
+    public static JobDef LastAutumn_UpgradeEnergyTower;
     public static ThingDef LastAutumn_InsulatedWall;
     public static ThingDef LastAutumn_Coal;
     public static ThingDef LastAutumn_PrefabricatedMaterial;
