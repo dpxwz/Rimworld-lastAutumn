@@ -38,7 +38,8 @@ internal static class KingdomQuestPatches
     [HarmonyPatch(typeof(QuestUtility), nameof(QuestUtility.CanAcceptQuest))]
     private static bool CanAccept(Quest quest, ref AcceptanceReport __result)
     {
-        if (!KingdomQuest.BlockedByHostility(quest.root) || quest.State != QuestState.NotYetAccepted)
+        if (!KingdomQuest.BlockedByHostility(quest.root) || quest.State != QuestState.NotYetAccepted ||
+            Current.Game?.GetComponent<LastAutumnCampaign>()?.IsDebugTriggeredQuest(quest) == true)
             return true;
 
         __result = "LastAutumn_RequiresNonHostileKingdom".Translate();

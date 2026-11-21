@@ -8,7 +8,7 @@ using Verse.AI.Group;
 
 namespace LastAutumn;
 
-public sealed class IncidentWorker_LostSurveyors : IncidentWorker
+public sealed class IncidentWorker_LostSurveyors : IncidentWorker, IDebugForceExecutableIncident
 {
     protected override bool CanFireNowSub(IncidentParms parms) =>
         parms.target is Map map && map.IsPlayerHome && map.CanEverExit &&
@@ -20,9 +20,23 @@ public sealed class IncidentWorker_LostSurveyors : IncidentWorker
         if (!CanFireNowSub(parms))
             return false;
 
-        var map = (Map)parms.target;
-        if (!RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, 0.5f))
+        return SpawnSurveyors(parms, allowFallbackEntry: false);
+    }
+
+    public bool ForceExecuteForDebug(IncidentParms parms) =>
+        SpawnSurveyors(parms, allowFallbackEntry: true);
+
+    private bool SpawnSurveyors(IncidentParms parms, bool allowFallbackEntry)
+    {
+        if (parms?.target is not Map map || LastAutumnDefs.RatkinMerchant == null)
             return false;
+
+        if (!RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, 0.5f) &&
+            (!allowFallbackEntry || !CellFinder.TryFindRandomEdgeCellWith(
+                cell => cell.Standable(map) && !cell.Fogged(map), map, CellFinder.EdgeRoadChance_Neutral, out entry)))
+        {
+            return false;
+        }
 
         District entryDistrict = entry.GetDistrict(map);
         if (!CellFinder.TryFindRandomCellNear(entry, map, 4,

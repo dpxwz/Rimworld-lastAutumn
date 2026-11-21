@@ -4,7 +4,7 @@ using Verse;
 
 namespace LastAutumn;
 
-public sealed class IncidentWorker_CommsTowerCollapse : IncidentWorker_MakeGameCondition
+public sealed class IncidentWorker_CommsTowerCollapse : IncidentWorker_MakeGameCondition, IDebugForceExecutableIncident
 {
     protected override bool CanFireNowSub(IncidentParms parms)
     {
@@ -18,7 +18,29 @@ public sealed class IncidentWorker_CommsTowerCollapse : IncidentWorker_MakeGameC
         if (!CanFireNowSub(parms))
             return false;
 
-        var map = (Map)parms.target;
+        return ExecuteCollapse((Map)parms.target, parms, replaceExisting: false);
+    }
+
+    public bool ForceExecuteForDebug(IncidentParms parms)
+    {
+        if (parms?.target is not Map map)
+            return false;
+
+        return ExecuteCollapse(map, parms, replaceExisting: true);
+    }
+
+    private bool ExecuteCollapse(Map map, IncidentParms parms, bool replaceExisting)
+    {
+        if (replaceExisting)
+        {
+            GameCondition existing = map.gameConditionManager.GetActiveCondition(def.gameCondition);
+            if (existing != null)
+            {
+                existing.suppressEndMessage = true;
+                existing.End();
+            }
+        }
+
         GameCondition condition = GameConditionMaker.MakeConditionPermanent(def.gameCondition);
         map.gameConditionManager.RegisterCondition(condition);
         SendStandardLetter(def.letterLabel, condition.LetterText, def.letterDef, parms, LookTargets.Invalid);

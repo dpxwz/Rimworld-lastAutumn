@@ -17,6 +17,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private List<IncidentDef> randomIncidentPool = new List<IncidentDef>();
     private List<IncidentDef> timedIncidentPool = new List<IncidentDef>();
     private List<ChapterDef> pendingCutscenes = new List<ChapterDef>();
+    private HashSet<int> debugTriggeredQuestIds = new HashSet<int>();
     private int kingdomContribution;
     private int nextKingdomQuestTick;
     private bool mineralProspectingIssued;
@@ -35,6 +36,8 @@ public sealed class LastAutumnCampaign : GameComponent
     internal int KingdomQuestCooldownRemaining => Math.Max(0, nextKingdomQuestTick - Find.TickManager.TicksGame);
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
+    internal void MarkDebugTriggeredQuest(int questId) => debugTriggeredQuestIds.Add(questId);
+    internal bool IsDebugTriggeredQuest(Quest quest) => quest != null && debugTriggeredQuestIds.Contains(quest.id);
     public float Concealment => Current.Game?.GetComponent<LastAutumnConcealment>()?.Concealment ?? 0f;
     public float ChangeConcealment(float delta) =>
         Current.Game?.GetComponent<LastAutumnConcealment>()?.ChangeConcealment(delta) ?? 0f;
@@ -98,6 +101,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref randomIncidentPool, "randomIncidentPool", LookMode.Def);
         Scribe_Collections.Look(ref timedIncidentPool, "timedIncidentPool", LookMode.Def);
         Scribe_Collections.Look(ref pendingCutscenes, "pendingCutscenes", LookMode.Def);
+        Scribe_Collections.Look(ref debugTriggeredQuestIds, "debugTriggeredQuestIds", LookMode.Value);
         Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
         Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
@@ -115,6 +119,7 @@ public sealed class LastAutumnCampaign : GameComponent
             }
             timedIncidentPool ??= new List<IncidentDef>();
             pendingCutscenes ??= new List<ChapterDef>();
+            debugTriggeredQuestIds ??= new HashSet<int>();
             tower?.SyncChapterValues();
         }
     }

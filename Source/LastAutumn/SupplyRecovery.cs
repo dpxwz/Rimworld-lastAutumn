@@ -15,9 +15,15 @@ public sealed class QuestNode_SupplyRecovery : QuestNode
     {
         Quest quest = QuestGen.quest;
         Slate slate = QuestGen.slate;
-        Map map = slate.Get<Map>("map");
+        Map map = slate.Get<Map>("map") ?? Find.AnyPlayerHomeMap ?? Find.CurrentMap;
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
-        Site site = SiteMaker.MakeSite(LastAutumnDefs.LastAutumn_LostConvoy, slate.Get<PlanetTile>("siteTile"),
+        if (!slate.TryGet<PlanetTile>("siteTile", out PlanetTile siteTile) || !siteTile.Valid)
+        {
+            if (!TileFinder.TryFindNewSiteTile(out siteTile, map?.Tile ?? PlanetTile.Invalid, 1, 60, selectLandmarkChance: 0f))
+                siteTile = TileFinder.RandomSettlementTileFor(null);
+            slate.Set("siteTile", siteTile);
+        }
+        Site site = SiteMaker.MakeSite(LastAutumnDefs.LastAutumn_LostConvoy, siteTile,
             faction: null, threatPoints: 0f);
         slate.Set("site", site);
         slate.Set("resolvedQuestName", "LastAutumn_SupplyRecoveryName".Translate().RawText);

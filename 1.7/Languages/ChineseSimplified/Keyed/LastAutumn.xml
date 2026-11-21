@@ -27,6 +27,9 @@
   <LastAutumn_DevSetConcealmentMax>隐蔽值设为本章上限</LastAutumn_DevSetConcealmentMax>
   <LastAutumn_DevSetConcealmentMin>隐蔽值设为本章下限</LastAutumn_DevSetConcealmentMin>
   <LastAutumn_DevConcealmentStatus>隐蔽值：{0}（本章范围 {1} – {2}，袭击强度系数 {3}）</LastAutumn_DevConcealmentStatus>
+  <LastAutumn_DevTriggerQuest>触发任务：{0}</LastAutumn_DevTriggerQuest>
+  <LastAutumn_DevTriggerIncident>触发事件：{0}</LastAutumn_DevTriggerIncident>
+  <LastAutumn_DevTriggerFailed>触发{0}失败。</LastAutumn_DevTriggerFailed>
   <LastAutumn_ConcealmentHudLabel>隐蔽值：{0}</LastAutumn_ConcealmentHudLabel>
   <LastAutumn_TowerConcealmentStatus>隐蔽值：{0}（范围 {1} – {2}，袭击强度 {3}，{4}／天）</LastAutumn_TowerConcealmentStatus>
   <LastAutumn_SelectUpgrade>选择升级工程</LastAutumn_SelectUpgrade>

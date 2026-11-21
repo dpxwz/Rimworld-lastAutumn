@@ -4,7 +4,7 @@ using Verse;
 
 namespace LastAutumn;
 
-public sealed class IncidentWorker_Whiteout : IncidentWorker_MakeGameCondition
+public sealed class IncidentWorker_Whiteout : IncidentWorker_MakeGameCondition, IDebugForceExecutableIncident
 {
     protected override bool CanFireNowSub(IncidentParms parms)
     {
@@ -18,6 +18,21 @@ public sealed class IncidentWorker_Whiteout : IncidentWorker_MakeGameCondition
     protected override bool TryExecuteWorker(IncidentParms parms)
     {
         return CanFireNowSub(parms) && base.TryExecuteWorker(parms);
+    }
+
+    public bool ForceExecuteForDebug(IncidentParms parms)
+    {
+        if (parms?.target is not Map map)
+            return false;
+
+        GameCondition existing = map.gameConditionManager.GetActiveCondition(def.gameCondition);
+        if (existing != null)
+        {
+            existing.suppressEndMessage = true;
+            existing.End();
+        }
+
+        return base.TryExecuteWorker(parms);
     }
 }
 

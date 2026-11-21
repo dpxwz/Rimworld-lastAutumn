@@ -17,7 +17,7 @@ public sealed class QuestNode_RefugeeNobles : QuestNode
     {
         Quest quest = QuestGen.quest;
         Slate slate = QuestGen.slate;
-        Map map = slate.Get<Map>("map");
+        Map map = slate.Get<Map>("map") ?? Find.AnyPlayerHomeMap ?? Find.CurrentMap;
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
         int population = map.mapPawns.FreeAdultColonistsSpawnedCount;
         int count = Mathf.Max(1, Mathf.RoundToInt(population * Rand.Range(0.10f, 0.25f)));
