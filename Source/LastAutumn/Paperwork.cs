@@ -8,7 +8,9 @@ namespace LastAutumn;
 
 public sealed class QuestNode_Paperwork : QuestNode
 {
-    protected override bool TestRunInt(Slate slate) => ScenPart_LastAutumn.IsEnabled && LastAutumnDefs.Rakinia != null;
+    protected override bool TestRunInt(Slate slate) =>
+        ScenPart_LastAutumn.IsEnabled && LastAutumnDefs.Rakinia != null &&
+        Current.Game.GetComponent<LastAutumnCampaign>().CurrentChapter?.number is null or < 4;
 
     protected override void RunInt()
     {

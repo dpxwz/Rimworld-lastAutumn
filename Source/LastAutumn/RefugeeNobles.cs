@@ -9,7 +9,8 @@ namespace LastAutumn;
 public sealed class QuestNode_RefugeeNobles : QuestNode
 {
     protected override bool TestRunInt(Slate slate) =>
-        ScenPart_LastAutumn.IsEnabled && Current.Game.GetComponent<LastAutumnCampaign>().CurrentChapter?.number >= 2 &&
+        ScenPart_LastAutumn.IsEnabled &&
+        Current.Game.GetComponent<LastAutumnCampaign>().CurrentChapter?.number is >= 2 and < 4 &&
         LastAutumnDefs.Rakinia != null && LastAutumnDefs.RatkinRefugeeNoble != null;
 
     protected override void RunInt()
