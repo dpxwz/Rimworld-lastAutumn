@@ -19,6 +19,7 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_OperateCoalDrill;
     public static ThingDef LastAutumn_ReportFile;
     public static JobDef LastAutumn_ProcessReport;
+    public static JobDef LastAutumn_TalkToSurveyor;
     public static HistoryEventDef LastAutumn_OverduePaperwork;
     public static HistoryEventDef LastAutumn_OverdueCoverProject;
     public static ChapterDef LastAutumn_Chapter1;
@@ -28,8 +29,10 @@ public static class LastAutumnDefs
     public static GameConditionDef LastAutumn_Concealment;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
     public static QuestScriptDef LastAutumn_MineralProspecting;
+    public static IncidentDef LastAutumn_LostSurveyors;
     public static FactionDef Rakinia;
     public static PawnKindDef RatkinRefugeeNoble;
+    public static PawnKindDef RatkinMerchant;
     public static ThingDef RawRice;
 
     static LastAutumnDefs()

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SurveyorTalk>与{0}交谈</LastAutumn_SurveyorTalk>
+  <LastAutumn_SurveyorCannotTalk>无法交谈</LastAutumn_SurveyorCannotTalk>
+  <LastAutumn_SurveyorDialogue>{0}和同伴已经看到了能量塔。你打算如何让他们保守秘密？</LastAutumn_SurveyorDialogue>
+  <LastAutumn_SurveyorBribe>支付封口费（{0} 白银）</LastAutumn_SurveyorBribe>
+  <LastAutumn_SurveyorInsufficientSilver>可用白银不足。</LastAutumn_SurveyorInsufficientSilver>
+  <LastAutumn_SurveyorThreaten>警告他们，泄密将招致皇室处罚</LastAutumn_SurveyorThreaten>
+  <LastAutumn_SurveyorBribed>测绘员接受了封口费，开始离开。隐蔽值下降了 {0}。</LastAutumn_SurveyorBribed>
+  <LastAutumn_SurveyorThreatened>测绘员听完警告后开始离开。隐蔽值下降了 {0}。</LastAutumn_SurveyorThreatened>
+  <LastAutumn_SurveyorDeparted>有测绘员离开了工地。隐蔽值下降了 {0}。</LastAutumn_SurveyorDeparted>
+  <LastAutumn_SurveyorHostile>测绘员遭到攻击，已转为敌对。</LastAutumn_SurveyorHostile>
+</LanguageData>

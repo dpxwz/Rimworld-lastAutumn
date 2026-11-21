@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>LastAutumn_LostSurveyors</defName>
+    <label>lost surveyors</label>
+    <workerClass>LastAutumn.IncidentWorker_LostSurveyors</workerClass>
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <letterDef>ThreatSmall</letterDef>
+    <letterLabel>Lost surveyors</letterLabel>
+    <letterText>After days of wandering lost, a team from the Kingdom's Survey Department stumbled across the Project 143 worksite and saw the Energy Tower under construction. The Royal Academy of Engineering has a simple instruction: deal with the witnesses. As long as word doesn't get out, the Crown won't ask questions.\n\nPaying for silence is the simplest solution. Who would turn down a little silver? Or you could invoke your authority under the Crown and threaten the trespassers. That would be cheaper.\n\nThen again, only the dead can keep a secret forever.</letterText>
+    <baseChance>1</baseChance>
+  </IncidentDef>
+
+  <JobDef>
+    <defName>LastAutumn_TalkToSurveyor</defName>
+    <driverClass>LastAutumn.JobDriver_TalkToSurveyor</driverClass>
+    <reportString>approaching TargetA to talk.</reportString>
+  </JobDef>
+</Defs>

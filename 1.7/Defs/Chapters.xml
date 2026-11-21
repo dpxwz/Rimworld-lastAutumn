@@ -16,6 +16,11 @@
     <minConcealment>0.5</minConcealment>
     <maxConcealment>1.0</maxConcealment>
     <entryCutscene>LastAutumn_Chapter1Intro</entryCutscene>
+    <randomIncidents>
+      <add>
+        <li>LastAutumn_LostSurveyors</li>
+      </add>
+    </randomIncidents>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Site</texPath>
     </towerGraphic>
@@ -47,6 +52,9 @@
       <add>
         <li>LastAutumn_CommsTowerCollapse</li>
       </add>
+      <remove>
+        <li>LastAutumn_LostSurveyors</li>
+      </remove>
     </randomIncidents>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Boiler</texPath>

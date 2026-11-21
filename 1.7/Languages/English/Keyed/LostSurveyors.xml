@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SurveyorTalk>Talk to {0}</LastAutumn_SurveyorTalk>
+  <LastAutumn_SurveyorCannotTalk>Cannot talk</LastAutumn_SurveyorCannotTalk>
+  <LastAutumn_SurveyorDialogue>{0} and their companion have seen the Energy Tower. How will you keep them quiet?</LastAutumn_SurveyorDialogue>
+  <LastAutumn_SurveyorBribe>Pay for their silence ({0} silver)</LastAutumn_SurveyorBribe>
+  <LastAutumn_SurveyorInsufficientSilver>There is not enough available silver.</LastAutumn_SurveyorInsufficientSilver>
+  <LastAutumn_SurveyorThreaten>Warn them that the Crown will punish them if they talk</LastAutumn_SurveyorThreaten>
+  <LastAutumn_SurveyorBribed>The surveyors took the silver and are leaving. Concealment dropped by {0}.</LastAutumn_SurveyorBribed>
+  <LastAutumn_SurveyorThreatened>The surveyors are leaving after hearing the warning. Concealment dropped by {0}.</LastAutumn_SurveyorThreatened>
+  <LastAutumn_SurveyorDeparted>A surveyor has left the worksite. Concealment dropped by {0}.</LastAutumn_SurveyorDeparted>
+  <LastAutumn_SurveyorHostile>The surveyors were attacked and have turned hostile.</LastAutumn_SurveyorHostile>
+</LanguageData>
