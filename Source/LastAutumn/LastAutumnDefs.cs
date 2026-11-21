@@ -16,6 +16,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_ReportFile;
     public static JobDef LastAutumn_ProcessReport;
     public static HistoryEventDef LastAutumn_OverduePaperwork;
+    public static HistoryEventDef LastAutumn_OverdueCoverProject;
     public static ChapterDef LastAutumn_Chapter1;
     public static ChapterDef LastAutumn_Chapter5;
     public static HediffDef LastAutumn_HowlingWind;
@@ -24,6 +25,7 @@ public static class LastAutumnDefs
     public static QuestScriptDef LastAutumn_MineralProspecting;
     public static FactionDef Rakinia;
     public static PawnKindDef RatkinRefugeeNoble;
+    public static ThingDef RawRice;
 
     static LastAutumnDefs()
     {

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_CoverProjectName>幌子工程</LastAutumn_CoverProjectName>
+  <LastAutumn_CoverProjectDescription>皇家工程院不能明目张胆的说143工程是为了即将带来的末日做准备——皇室已决定尽可能的封锁消息防止恐慌，看来他们是真的很想在永不结束的冬日到来前最后再多收两个月税。但说回来，王都议会眼睛也不瞎，为了向议会解释为什么大批建材被运往荒土，皇家工程院宣称这是为了建立新的“皇家寒地农业试验场”——没错，我们其实早就是种地的了。工程院嘴上说的漂亮，身体却不愿意自己平账，只好命令你来按期交出一批毫无意义的农业品，运回皇都走过场\n\n未能完成此任务将失去鼠族王国的好感\n\n接取后，请在 {1} 天内将至少 {0} 单位水稻放进已通电的轨道贸易信标覆盖范围，再从任务页提交。</LastAutumn_CoverProjectDescription>
+  <LastAutumn_CoverProjectSubmit>提交水稻（{0} 单位）</LastAutumn_CoverProjectSubmit>
+  <LastAutumn_CoverProjectMapRequired>请切换到放有水稻和轨道贸易信标的地图。</LastAutumn_CoverProjectMapRequired>
+  <LastAutumn_CoverProjectInsufficientRice>已通电的轨道贸易信标范围内水稻不足（{0}/{1}）。</LastAutumn_CoverProjectInsufficientRice>
   <LastAutumn_RefugeeNoblesName>逃难贵族</LastAutumn_RefugeeNoblesName>
   <LastAutumn_RefugeeNoblesDescription>143号工程确实是王国境内保密程度最高的项目之一，但贵族总有自己的门道摸清楚皇室在搞什么鬼，而且退一万步讲，明眼人都能看得出来天气确实变冷了。\n\n以{0}为首的{1}名贵族在王国的机密文件中发现了你的存在，他们请求来到你的殖民地逃难，以求得在外部秩序彻底毁灭之前找到尚在供暖的居所，作为交换，他们能利用和皇室的联系帮你换取更多援助。\n\n逃难贵族只能执行艺术和科研工作。</LastAutumn_RefugeeNoblesDescription>
   <LastAutumn_PaperworkName>文书处理</LastAutumn_PaperworkName>

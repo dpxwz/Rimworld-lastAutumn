@@ -1,8 +1,6 @@
 using System.Collections.Generic;
-using HarmonyLib;
 using RimWorld;
 using RimWorld.QuestGen;
-using UnityEngine;
 using Verse;
 using Verse.Grammar;
 
@@ -73,19 +71,7 @@ public sealed class QuestPart_MineralProspecting : QuestPart
             return;
         }
 
-        var samples = new List<Thing>();
-        int available = 0;
-        foreach (Thing stack in TradeUtility.AllLaunchableThingsForTrade(map))
-        {
-            if (stack.def != LastAutumnDefs.LastAutumn_Coal)
-                continue;
-
-            samples.Add(stack);
-            available += stack.stackCount;
-            if (available >= CoalRequired)
-                break;
-        }
-
+        var samples = OrbitalQuestDelivery.FindCargo(map, LastAutumnDefs.LastAutumn_Coal, CoalRequired, out int available);
         if (available < CoalRequired)
         {
             Messages.Message("LastAutumn_MineralProspectingInsufficientCoal".Translate(available, CoalRequired),
@@ -102,14 +88,7 @@ public sealed class QuestPart_MineralProspecting : QuestPart
             return;
         }
 
-        int remaining = CoalRequired;
-        foreach (Thing stack in samples)
-        {
-            int used = System.Math.Min(remaining, stack.stackCount);
-            stack.SplitOff(used).Destroy();
-            remaining -= used;
-        }
-
+        OrbitalQuestDelivery.TransferCargo(samples, CoalRequired);
         Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(ContributionReward);
         if (kingdom != null)
             Faction.OfPlayer.TryAffectGoodwillWith(kingdom, GoodwillReward, reason: HistoryEventDefOf.QuestGoodwillReward);
@@ -149,28 +128,4 @@ public sealed class Reward_MineralProspecting : Reward
         System.Array.Empty<QuestPart>();
 
     public override string GetDescription(RewardsGeneratorParams parms) => $"{Blueprint.LabelCap}\n{ContributionLabel}";
-}
-
-[StaticConstructorOnStartup]
-[HarmonyPatch(typeof(MainTabWindow_Quests), "DoDescription")]
-internal static class MineralProspectingQuestButton
-{
-    static MineralProspectingQuestButton()
-    {
-        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(MineralProspectingQuestButton)).Patch();
-    }
-
-    private static void Postfix(Quest ___selected, Rect innerRect, ref float curY)
-    {
-        if (___selected.State != QuestState.Ongoing ||
-            ___selected.GetFirstPartOfType<QuestPart_MineralProspecting>() is not QuestPart_MineralProspecting objective)
-        {
-            return;
-        }
-
-        var button = new Rect(innerRect.x, curY, 260f, 36f);
-        if (Widgets.ButtonText(button, "LastAutumn_MineralProspectingSubmit".Translate(QuestPart_MineralProspecting.CoalRequired)))
-            objective.SubmitSamples(Find.CurrentMap);
-        curY += button.height + 10f;
-    }
 }
