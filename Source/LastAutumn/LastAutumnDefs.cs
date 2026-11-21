@@ -1,5 +1,6 @@
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace LastAutumn;
 
@@ -13,6 +14,8 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_InsulatedWall;
     public static ThingDef LastAutumn_Coal;
     public static ThingDef LastAutumn_PrefabricatedMaterial;
+    [MayRequireRoyalty]
+    public static ResearchProjectDef LastAutumn_PrefabricatedMaterialResearch;
     public static ThingDef LastAutumn_EnergyTowerBlueprintFrame;
     public static ThingDef LastAutumn_ManualCoalDrill;
     public static ThingDef LastAutumn_GearedCoalDrill;
@@ -20,6 +23,9 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_ReportFile;
     public static JobDef LastAutumn_ProcessReport;
     public static JobDef LastAutumn_TalkToSurveyor;
+    public static JobDef LastAutumn_TalkToDeserterSearcher;
+    public static DutyDef LastAutumn_SearchForDeserter;
+    public static DutyDef LastAutumn_CaptureDeserter;
     public static HistoryEventDef LastAutumn_OverduePaperwork;
     public static HistoryEventDef LastAutumn_OverdueCoverProject;
     public static HistoryEventDef LastAutumn_OverdueSupplyRecovery;
@@ -30,11 +36,14 @@ public static class LastAutumnDefs
     public static GameConditionDef LastAutumn_Concealment;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
     public static QuestScriptDef LastAutumn_MineralProspecting;
+    public static QuestScriptDef LastAutumn_Deserter;
     public static SitePartDef LastAutumn_LostConvoy;
     public static IncidentDef LastAutumn_LostSurveyors;
     public static FactionDef Rakinia;
+    public static PawnKindDef RatkinColonist;
     public static PawnKindDef RatkinRefugeeNoble;
     public static PawnKindDef RatkinMerchant;
+    public static PawnKindDef RatkinSoldier;
     public static ThingDef RawRice;
 
     static LastAutumnDefs()

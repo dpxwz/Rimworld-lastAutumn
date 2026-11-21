@@ -115,4 +115,22 @@
   <LastAutumn_Ch1Intro_Act3_Line5>Ha, you actually buy their plans? Just the Royals losing their minds again. Let's finish up—I still want to make it home for Christmas.</LastAutumn_Ch1Intro_Act3_Line5>
   <LastAutumn_Ch1Intro_Act4_Heading>CHAPTER  1</LastAutumn_Ch1Intro_Act4_Heading>
   <LastAutumn_Ch1Intro_Act4_Subtitle>Breaking Ground</LastAutumn_Ch1Intro_Act4_Subtitle>
+  <LastAutumn_DeserterName>Deserter</LastAutumn_DeserterName>
+  <LastAutumn_DeserterDescription>We received a transmission from {0}, who claims to be a survivor of Project 144. Like our own site, Project 144 was an Energy Tower construction project under the Royal Academy of Engineering. After the Academy repeatedly imposed unreasonable demands that dragged out construction, Project 144's chief engineer openly defied orders and even raided an Academy logistics convoy to seize the fabrication blueprints for prefabricated materials. In retaliation, the Crown dispatched the Provost Corps to purge Project 144 and replace the crew with "absolutely loyal" new laborers. {0} slipped away during a lapse in the Provost Corps' watch and begs us to shelter {1}.\n\nIf we take {0} in, the Ratkin Kingdom's Provost Corps will arrive before long!</LastAutumn_DeserterDescription>
+  <LastAutumn_Deserter_ObjectiveMale>him</LastAutumn_Deserter_ObjectiveMale>
+  <LastAutumn_Deserter_ObjectiveFemale>her</LastAutumn_Deserter_ObjectiveFemale>
+  <LastAutumn_DeserterSearchersLetterLabel>Royal Provost Corps</LastAutumn_DeserterSearchersLetterLabel>
+  <LastAutumn_DeserterSearchersLetterText>The Kingdom's Provost Corps has arrived. They claim to have evidence that their prime suspect, {0}, fled to our colony, and demand a thorough inspection of the premises.\n\nWe must keep {0} hidden until the Provost Corps leaves. Still, if we offer a small "gift," perhaps they would be willing to look the other way...</LastAutumn_DeserterSearchersLetterText>
+  <LastAutumn_DeserterRaidLetterLabel>{0} pursuit force</LastAutumn_DeserterRaidLetterLabel>
+  <LastAutumn_DeserterRaidLetterText>A Provost Corps detachment from {0} has tracked {1} to our colony and is attacking immediately!</LastAutumn_DeserterRaidLetterText>
+  <LastAutumn_DeserterSearcherTalk>Talk to {0}</LastAutumn_DeserterSearcherTalk>
+  <LastAutumn_DeserterSearcherCannotTalk>Cannot talk</LastAutumn_DeserterSearcherCannotTalk>
+  <LastAutumn_DeserterSearcherDialogue>{0} is leading the Kingdom's Provost Corps in a search of the colony for their prime suspect, {1}.</LastAutumn_DeserterSearcherDialogue>
+  <LastAutumn_DeserterSearcherBribe>Offer a small "gift" ({0} silver)</LastAutumn_DeserterSearcherBribe>
+  <LastAutumn_DeserterSearcherInsufficientSilver>There is not enough available silver.</LastAutumn_DeserterSearcherInsufficientSilver>
+  <LastAutumn_DeserterSearcherCancel>Leave</LastAutumn_DeserterSearcherCancel>
+  <LastAutumn_DeserterSearcherBribed>The Provost Corps took the silver, ended their search, and are leaving the colony.</LastAutumn_DeserterSearcherBribed>
+  <LastAutumn_DeserterSearchersLeaving>Having failed to find {0}, the Provost Corps has ended its search and is leaving.</LastAutumn_DeserterSearchersLeaving>
+  <LastAutumn_DeserterSpotted>{0} spotted {1}! The Provost Corps is moving in to subdue and take {1} away!</LastAutumn_DeserterSpotted>
+  <LastAutumn_DeserterKidnapped>The Provost Corps has captured {0} and carried them away from the colony.</LastAutumn_DeserterKidnapped>
 </LanguageData>

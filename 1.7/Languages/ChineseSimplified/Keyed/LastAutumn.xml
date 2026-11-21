@@ -115,4 +115,22 @@
   <LastAutumn_Ch1Intro_Act3_Line5>哈，你还真信他们的鬼话啊，皇室日常发癫罢了，赶紧干完活，我还想回家过圣诞呢</LastAutumn_Ch1Intro_Act3_Line5>
   <LastAutumn_Ch1Intro_Act4_Heading>第1章</LastAutumn_Ch1Intro_Act4_Heading>
   <LastAutumn_Ch1Intro_Act4_Subtitle>破土</LastAutumn_Ch1Intro_Act4_Subtitle>
+  <LastAutumn_DeserterName>逃兵</LastAutumn_DeserterName>
+  <LastAutumn_DeserterDescription>我们接到通讯，{0}说，自己是144号工程的幸存者。144号工程也是皇家工程院下辖的能量塔建设项目之一，但144工程的首席工程师在工程院一而再，再而三的提出各类无理任务，反复拖慢施工进度后，选择公然抗命，甚至袭击了工程院的物流车队夺取了预制材料的制作蓝图。作为报复，皇室派出了督军队，血洗了144号工程并换上了一批”绝对忠诚“的新劳工。{0}趁着督军队疏忽的间隙逃了出来，并请求我们为{1}提供庇护\n\n如果我们接纳了{0}，鼠族王国的督军队将很快到来！</LastAutumn_DeserterDescription>
+  <LastAutumn_Deserter_ObjectiveMale>他</LastAutumn_Deserter_ObjectiveMale>
+  <LastAutumn_Deserter_ObjectiveFemale>她</LastAutumn_Deserter_ObjectiveFemale>
+  <LastAutumn_DeserterSearchersLetterLabel>王国的督军队</LastAutumn_DeserterSearchersLetterLabel>
+  <LastAutumn_DeserterSearchersLetterText>王国的督军队来了，他们表示有证据怀疑他们的头号嫌犯{0}逃到了我们的殖民地，要求彻查殖民地。\n\n我们必须在督军队离开前藏好{0}。不过，只要我们能提供一点小小的“礼物”，或许督军队也愿意睁一只眼闭一只眼……</LastAutumn_DeserterSearchersLetterText>
+  <LastAutumn_DeserterRaidLetterLabel>{0}的追击部队</LastAutumn_DeserterRaidLetterLabel>
+  <LastAutumn_DeserterRaidLetterText>{0}的督军队追寻着{1}来到了我们的殖民地，并立即发起了进攻！</LastAutumn_DeserterRaidLetterText>
+  <LastAutumn_DeserterSearcherTalk>与{0}交谈</LastAutumn_DeserterSearcherTalk>
+  <LastAutumn_DeserterSearcherCannotTalk>无法交谈</LastAutumn_DeserterSearcherCannotTalk>
+  <LastAutumn_DeserterSearcherDialogue>{0}正带领王国的督军队搜查殖民地，寻找头号嫌犯{1}。</LastAutumn_DeserterSearcherDialogue>
+  <LastAutumn_DeserterSearcherBribe>送上一点小小的“礼物”（{0} 白银）</LastAutumn_DeserterSearcherBribe>
+  <LastAutumn_DeserterSearcherInsufficientSilver>可用白银不足。</LastAutumn_DeserterSearcherInsufficientSilver>
+  <LastAutumn_DeserterSearcherCancel>离开</LastAutumn_DeserterSearcherCancel>
+  <LastAutumn_DeserterSearcherBribed>督军队收下了白银，立刻结束搜寻并开始离开殖民地。</LastAutumn_DeserterSearcherBribed>
+  <LastAutumn_DeserterSearchersLeaving>督军队未能搜出{0}，已结束搜寻并开始离开殖民地。</LastAutumn_DeserterSearchersLeaving>
+  <LastAutumn_DeserterSpotted>{0}发现了{1}！督军队正试图将{1}击倒并带走！</LastAutumn_DeserterSpotted>
+  <LastAutumn_DeserterKidnapped>督军队已将{0}抓获并带离了殖民地。</LastAutumn_DeserterKidnapped>
 </LanguageData>

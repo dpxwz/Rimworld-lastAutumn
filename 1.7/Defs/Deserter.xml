@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_Deserter</defName>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3</expireDaysRange>
+    <rootIncreasesPopulation>true</rootIncreasesPopulation>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_Deserter"/>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <DutyDef>
+    <defName>LastAutumn_SearchForDeserter</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_SearchForDeserter"/>
+        <li Class="JobGiver_WanderAnywhere"/>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_CaptureDeserter</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_CaptureDeserter"/>
+        <li Class="JobGiver_ExitMapBest">
+          <defaultLocomotion>Jog</defaultLocomotion>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>LastAutumn_TalkToDeserterSearcher</defName>
+    <driverClass>LastAutumn.JobDriver_TalkToDeserterSearcher</driverClass>
+    <reportString>approaching TargetA to talk.</reportString>
+  </JobDef>
+</Defs>
