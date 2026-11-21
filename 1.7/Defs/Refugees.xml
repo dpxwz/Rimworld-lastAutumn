@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>LastAutumn_RefugeesArrive</defName>
+    <label>refugees</label>
+    <category>Misc</category>
+    <workerClass>LastAutumn.IncidentWorker_Refugees</workerClass>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <baseChance>1</baseChance>
+  </IncidentDef>
+  <QuestScriptDef>
+    <defName>LastAutumn_Refugees</defName>
+    <label>refugees</label>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <hideInvolvedFactionsInfo>true</hideInvolvedFactionsInfo>
+    <root Class="LastAutumn.QuestNode_Refugees"/>
+  </QuestScriptDef>
+  <ThoughtDef Name="LastAutumn_RefusedShelter" Abstract="True">
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+  </ThoughtDef>
+  <ThoughtDef ParentName="LastAutumn_RefusedShelter">
+    <defName>LastAutumn_RefusedRefugees</defName>
+    <stages>
+      <li>
+        <label>turned children away</label>
+        <description>Those children came all this way for shelter. We sent them back into the cold.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="LastAutumn_RefusedShelter">
+    <defName>LastAutumn_OnlyShelteredChildren</defName>
+    <stages>
+      <li>
+        <label>only sheltered the children</label>
+        <description>The children are safe, but we turned away the people who brought them here.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

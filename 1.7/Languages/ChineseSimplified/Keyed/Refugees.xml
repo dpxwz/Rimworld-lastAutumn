@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RefugeesName>难民</LastAutumn_RefugeesName>
+  <LastAutumn_RefugeesDescription>以{0}为首的一群孤苦伶仃的鼠族难民来到了{1}，他们自称来自王国边境的村落，而他们口中的村落已经毁灭于寒流。他们靠着多年攒下的口粮一路流浪来到了这里，并希望你能够收留他们。</LastAutumn_RefugeesDescription>
+  <LastAutumn_RefugeesTalkHint>派一名殖民者与难民领袖交谈，决定收留谁。</LastAutumn_RefugeesTalkHint>
+  <LastAutumn_ShelterNone>拒绝全部难民（全员心情 −8，持续两天）</LastAutumn_ShelterNone>
+  <LastAutumn_ShelterWorkers>仅接受劳动力（年满 13 岁，全员心情 −8，持续两天）</LastAutumn_ShelterWorkers>
+  <LastAutumn_ShelterChildren>仅接受儿童（未满 13 岁，全员心情 −4，持续两天）</LastAutumn_ShelterChildren>
+  <LastAutumn_ShelterAll>全部接纳</LastAutumn_ShelterAll>
+</LanguageData>

@@ -43,6 +43,10 @@ public static class LastAutumnDefs
     public static FactionDef Rakinia;
     public static PawnKindDef RatkinColonist;
     public static PawnKindDef RatkinRefugeeNoble;
+    public static PawnKindDef RatkinRefugeeCivilian;
+    public static QuestScriptDef LastAutumn_Refugees;
+    public static ThoughtDef LastAutumn_RefusedRefugees;
+    public static ThoughtDef LastAutumn_OnlyShelteredChildren;
     public static PawnKindDef RatkinMerchant;
     public static PawnKindDef RatkinSoldier;
     public static ThingDef RawRice;

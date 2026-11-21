@@ -64,22 +64,21 @@ public sealed class IncidentWorker_LostSurveyors : IncidentWorker, IDebugForceEx
     }
 }
 
-public sealed class LordJob_LostSurveyors : LordJob_VisitColony
+public abstract class LordJob_InteractiveVisitors : LordJob_VisitColony
 {
-    private const int BribeCost = 1000;
-    private const string LeaveMemo = "LastAutumn_SurveyorsLeave";
-    private Pawn speaker;
-    private bool concealmentLossApplied;
+    protected const string LeaveMemo = "LastAutumn_SurveyorsLeave";
 
-    public LordJob_LostSurveyors()
-    {
-    }
+    protected LordJob_InteractiveVisitors() { }
 
-    public LordJob_LostSurveyors(Pawn speaker, IntVec3 meetingSpot)
-        : base(null, meetingSpot, Rand.Range(8000, 22000))
-    {
-        this.speaker = speaker;
-    }
+    protected LordJob_InteractiveVisitors(IntVec3 meetingSpot)
+        : base(null, meetingSpot, Rand.Range(8000, 22000)) { }
+
+    internal abstract bool CanTalkTo(Pawn target);
+    internal abstract void OpenDialogue(Pawn colonist);
+
+    internal static bool CanTalk(Pawn colonist) =>
+        colonist.Spawned && colonist.IsFreeColonist && !colonist.Downed && !colonist.InMentalState &&
+        colonist.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
 
     public override StateGraph CreateGraph()
     {
@@ -97,6 +96,25 @@ public sealed class LordJob_LostSurveyors : LordJob_VisitColony
         return graph;
     }
 
+}
+
+public sealed class LordJob_LostSurveyors : LordJob_InteractiveVisitors
+{
+    private const int BribeCost = 1000;
+
+    private Pawn speaker;
+    private bool concealmentLossApplied;
+
+    public LordJob_LostSurveyors()
+    {
+    }
+
+    public LordJob_LostSurveyors(Pawn speaker, IntVec3 meetingSpot)
+        : base(meetingSpot)
+    {
+        this.speaker = speaker;
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -110,15 +128,11 @@ public sealed class LordJob_LostSurveyors : LordJob_VisitColony
             ApplyConcealmentLoss(0.20f, "LastAutumn_SurveyorDeparted", pawn);
     }
 
-    internal bool CanTalkTo(Pawn target) =>
+    internal override bool CanTalkTo(Pawn target) =>
         target == speaker && target?.Spawned == true && !target.Downed && !target.InMentalState &&
         !concealmentLossApplied && (lord.CurLordToil == lord.Graph.StartingToil || lord.CurLordToil is LordToil_DefendPoint);
 
-    internal static bool CanTalk(Pawn colonist) =>
-        colonist.Spawned && colonist.IsFreeColonist && !colonist.Downed && !colonist.InMentalState &&
-        colonist.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
-
-    internal void OpenDialogue(Pawn colonist)
+    internal override void OpenDialogue(Pawn colonist)
     {
         var node = new DiaNode("LastAutumn_SurveyorDialogue".Translate(speaker.LabelShort));
         var bribe = new DiaOption("LastAutumn_SurveyorBribe".Translate(BribeCost))
@@ -212,12 +226,12 @@ public sealed class FloatMenuOptionProvider_TalkToSurveyor : FloatMenuOptionProv
 
     protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
     {
-        if (clickedPawn.GetLord()?.LordJob is not LordJob_LostSurveyors visit || !visit.CanTalkTo(clickedPawn))
+        if (clickedPawn.GetLord()?.LordJob is not LordJob_InteractiveVisitors visit || !visit.CanTalkTo(clickedPawn))
             return null;
 
         Pawn colonist = context.FirstSelectedPawn;
         TaggedString label = "LastAutumn_SurveyorTalk".Translate(clickedPawn.LabelShort);
-        if (!LordJob_LostSurveyors.CanTalk(colonist))
+        if (!LordJob_InteractiveVisitors.CanTalk(colonist))
             return new FloatMenuOption("LastAutumn_SurveyorCannotTalk".Translate(), null);
 
         if (!colonist.CanReach(clickedPawn, PathEndMode.Touch, Danger.Deadly))
@@ -241,12 +255,12 @@ public sealed class JobDriver_TalkToSurveyor : JobDriver
     {
         var target = (Pawn)job.targetA.Thing;
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => !LordJob_LostSurveyors.CanTalk(pawn) ||
-            target.GetLord()?.LordJob is not LordJob_LostSurveyors visit || !visit.CanTalkTo(target));
+        this.FailOn(() => !LordJob_InteractiveVisitors.CanTalk(pawn) ||
+            target.GetLord()?.LordJob is not LordJob_InteractiveVisitors visit || !visit.CanTalkTo(target));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.Do(() =>
         {
-            if (target.GetLord()?.LordJob is LordJob_LostSurveyors visit && visit.CanTalkTo(target))
+            if (target.GetLord()?.LordJob is LordJob_InteractiveVisitors visit && visit.CanTalkTo(target))
                 visit.OpenDialogue(pawn);
         });
     }

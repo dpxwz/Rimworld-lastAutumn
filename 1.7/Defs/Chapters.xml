@@ -51,6 +51,7 @@
     <randomIncidents>
       <add>
         <li>LastAutumn_CommsTowerCollapse</li>
+        <li>LastAutumn_RefugeesArrive</li>
       </add>
       <remove>
         <li>LastAutumn_LostSurveyors</li>
@@ -90,6 +91,9 @@
       <add>
         <li>LastAutumn_Whiteout</li>
       </add>
+      <remove>
+        <li>LastAutumn_RefugeesArrive</li>
+      </remove>
     </randomIncidents>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Complete</texPath>
