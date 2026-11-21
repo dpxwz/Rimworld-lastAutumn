@@ -20,16 +20,8 @@ public sealed class QuestNode_Deserter : QuestNode
     internal const int MinSearcherCount = 2;
     internal const int MaxSearcherCount = 3;
 
-    internal static ResearchProjectDef ResolvePrefabricatedMaterialResearch() =>
-        LastAutumnDefs.LastAutumn_PrefabricatedMaterialResearch
-        ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("LastAutumn_PrefabricatedMaterialResearch");
-
-    internal static ThingDef ResolvePrefabricatedMaterialTechprintDef() =>
-        ResolvePrefabricatedMaterialResearch()?.Techprint
-        ?? DefDatabase<ThingDef>.GetNamedSilentFail("Techprint_LastAutumn_PrefabricatedMaterialResearch");
-
     internal static bool IsPrefabricatedMaterialResearchFinished =>
-        ResolvePrefabricatedMaterialResearch()?.IsFinished == true;
+        LastAutumnDefs.ResolvePrefabricatedMaterialResearch()?.IsFinished == true;
 
     internal static PawnKindDef ResolveJoinerPawnKind() =>
         LastAutumnDefs.RatkinColonist
@@ -46,7 +38,7 @@ public sealed class QuestNode_Deserter : QuestNode
         if (joiner == null)
             return;
 
-        ThingDef techprintDef = ResolvePrefabricatedMaterialTechprintDef();
+        ThingDef techprintDef = LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef();
         if (techprintDef == null)
             return;
 

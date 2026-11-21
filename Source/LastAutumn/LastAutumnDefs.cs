@@ -17,6 +17,7 @@ public static class LastAutumnDefs
     [MayRequireRoyalty]
     public static ResearchProjectDef LastAutumn_PrefabricatedMaterialResearch;
     public static ThingDef LastAutumn_EnergyTowerBlueprintFrame;
+    public static ThingDef LastAutumn_EnergyTowerBlueprintBoiler;
     public static ThingDef LastAutumn_ManualCoalDrill;
     public static ThingDef LastAutumn_GearedCoalDrill;
     public static JobDef LastAutumn_OperateCoalDrill;
@@ -50,4 +51,12 @@ public static class LastAutumnDefs
     {
         DefOfHelper.EnsureInitializedInCtor(typeof(LastAutumnDefs));
     }
+
+    internal static ResearchProjectDef ResolvePrefabricatedMaterialResearch() =>
+        LastAutumn_PrefabricatedMaterialResearch
+        ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("LastAutumn_PrefabricatedMaterialResearch");
+
+    internal static ThingDef ResolvePrefabricatedMaterialTechprintDef() =>
+        ResolvePrefabricatedMaterialResearch()?.Techprint
+        ?? DefDatabase<ThingDef>.GetNamedSilentFail("Techprint_LastAutumn_PrefabricatedMaterialResearch");
 }

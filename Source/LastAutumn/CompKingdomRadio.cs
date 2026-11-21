@@ -7,9 +7,6 @@ namespace LastAutumn;
 
 public sealed class CompKingdomRadio : ThingComp
 {
-    private const int PrefabricatedMaterialCost = 10;
-    private const int PrefabricatedMaterialAmount = 100;
-
     private static readonly int[] ContributionTiers = { 1, 5, 10, 50 };
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -85,22 +82,30 @@ public sealed class CompKingdomRadio : ThingComp
 
     private DiaNode CreateExchangeNode(Map map, LastAutumnCampaign campaign)
     {
-        ThingDef supply = LastAutumnDefs.LastAutumn_PrefabricatedMaterial;
         var node = new DiaNode("LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution));
-        var option = new DiaOption("LastAutumn_KingdomRadioExchangeOffer".Translate(
-            PrefabricatedMaterialCost, PrefabricatedMaterialAmount, supply.label))
-        {
-            action = () => ExchangeSupplies(map, campaign, supply, PrefabricatedMaterialAmount, PrefabricatedMaterialCost),
-            linkLateBind = () => CreateExchangeNode(map, campaign)
-        };
-        if (campaign.KingdomContribution < PrefabricatedMaterialCost)
-            option.Disable("LastAutumn_KingdomRadioInsufficientContribution".Translate());
-        node.options.Add(option);
+        AddOffer(LastAutumnDefs.LastAutumn_PrefabricatedMaterial, amount: 100, cost: 10);
+        AddOffer(LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef(), amount: 1, cost: 200);
+        AddOffer(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler, amount: 1, cost: 100);
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioBack".Translate())
         {
             linkLateBind = () => CreateCommsNode(map)
         });
         return node;
+
+        void AddOffer(ThingDef supply, int amount, int cost)
+        {
+            if (supply == null)
+                return;
+
+            var option = new DiaOption("LastAutumn_KingdomRadioExchangeOffer".Translate(cost, amount, supply.label))
+            {
+                action = () => ExchangeSupplies(map, campaign, supply, amount, cost),
+                linkLateBind = () => CreateExchangeNode(map, campaign)
+            };
+            if (campaign.KingdomContribution < cost)
+                option.Disable("LastAutumn_KingdomRadioInsufficientContribution".Translate());
+            node.options.Add(option);
+        }
     }
 
     private static void ExchangeSupplies(Map map, LastAutumnCampaign campaign, ThingDef supply, int amount, int cost)
