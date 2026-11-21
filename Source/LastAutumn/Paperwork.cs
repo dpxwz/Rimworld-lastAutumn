@@ -43,6 +43,8 @@ public sealed class QuestPart_Paperwork : QuestPart
     private List<ReportFile> pending = new List<ReportFile>();
     private int filed;
 
+    public override bool PreventsAutoAccept => true;
+
     public override IEnumerable<Faction> InvolvedFactions
     {
         get { if (kingdom != null) yield return kingdom; }
