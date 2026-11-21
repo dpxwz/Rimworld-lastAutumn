@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <PawnKindDef ParentName="RKBasePawnKind">
+  <PawnKindDef Name="LastAutumn_RefugeePawnKindBase" ParentName="RKBasePawnKind" Abstract="True">
+    <isFighter>false</isFighter>
+    <canBeScattered>false</canBeScattered>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind"/>
+    </modExtensions>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="LastAutumn_RefugeePawnKindBase">
     <defName>RatkinRefugeeNoble</defName>
     <label>ratkin refugee noble</label>
     <backstoryFiltersOverride>
@@ -15,7 +24,7 @@
     </startingHediffs>
   </PawnKindDef>
 
-  <PawnKindDef ParentName="RKBasePawnKind">
+  <PawnKindDef ParentName="LastAutumn_RefugeePawnKindBase">
     <defName>RatkinRefugeeCivilian</defName>
     <label>ratkin refugee civilian</label>
     <backstoryFiltersOverride>
