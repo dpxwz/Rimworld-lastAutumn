@@ -68,12 +68,20 @@ public sealed class LastAutumnCampaign : GameComponent
         QuestUtility.SendLetterQuestAvailable(quest);
     }
 
+    internal static bool KingdomIsHostile => FindKingdom()?.HostileTo(Faction.OfPlayer) == true;
+
+    internal static Faction FindKingdom()
+    {
+        FactionDef def = LastAutumnDefs.Rakinia;
+        return def == null ? null : Find.World?.factionManager?.FirstFactionOfDef(def);
+    }
+
     internal static Faction GetOrCreateKingdom()
     {
         FactionDef def = LastAutumnDefs.Rakinia;
         if (def == null)
             return null;
-        Faction kingdom = Find.FactionManager.FirstFactionOfDef(def);
+        Faction kingdom = FindKingdom();
         if (kingdom == null)
         {
             kingdom = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def));
@@ -129,7 +137,8 @@ public sealed class LastAutumnCampaign : GameComponent
 
     public override void GameComponentTick()
     {
-        if (!mineralProspectingPending || Find.TickManager.TicksGame < GenDate.TicksPerDay)
+        if (!mineralProspectingPending || Find.TickManager.TicksGame < GenDate.TicksPerDay ||
+            KingdomQuest.BlockedByHostility(LastAutumnDefs.LastAutumn_MineralProspecting))
             return;
 
         Map map = tower?.Map ?? Find.AnyPlayerHomeMap;

@@ -5,10 +5,6 @@ using Verse;
 
 namespace LastAutumn;
 
-public sealed class KingdomQuest : DefModExtension
-{
-}
-
 public sealed class CompKingdomRadio : ThingComp
 {
     private const int PrefabricatedMaterialCost = 10;
@@ -21,7 +17,7 @@ public sealed class CompKingdomRadio : ThingComp
         if (!parent.Spawned)
             yield break;
 
-        yield return new Command_Action
+        var command = new Command_Action
         {
             defaultLabel = "LastAutumn_KingdomRadioOpen".Translate(),
             defaultDesc = "LastAutumn_KingdomRadioOpenDesc".Translate(),
@@ -29,11 +25,14 @@ public sealed class CompKingdomRadio : ThingComp
             alsoClickIfOtherInGroupClicked = false,
             action = OpenComms
         };
+        if (LastAutumnCampaign.KingdomIsHostile)
+            command.Disable("LastAutumn_RequiresNonHostileKingdom".Translate());
+        yield return command;
     }
 
     private void OpenComms()
     {
-        if (!parent.Spawned)
+        if (!parent.Spawned || !CheckCanContactKingdom())
             return;
 
         Find.WindowStack.Add(new Dialog_NodeTree(CreateCommsNode(parent.Map), radioMode: true,
@@ -48,8 +47,7 @@ public sealed class CompKingdomRadio : ThingComp
         bool iceAgeActive = GameCondition_IceAge.IsActiveOn(map);
         float temperatureOffset = iceAgeActive ? Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset : 0f;
         float skyLightLoss = iceAgeActive ? 1f - IceAgeClimate.SkyGlowMultiplier : 0f;
-        FactionDef kingdomDef = LastAutumnDefs.Rakinia;
-        Faction kingdom = kingdomDef == null ? null : Find.FactionManager.FirstFactionOfDef(kingdomDef);
+        Faction kingdom = LastAutumnCampaign.FindKingdom();
         string goodwill = kingdom?.PlayerGoodwill.ToString()
             ?? (string)"LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
         LastAutumnCampaign campaign = Current.Game.GetComponent<LastAutumnCampaign>();
@@ -67,7 +65,11 @@ public sealed class CompKingdomRadio : ThingComp
         });
         var request = new DiaOption("LastAutumn_KingdomRadioAcceptQuest".Translate())
         {
-            action = () => campaign.RequestKingdomQuest(map, parent.def.modContentPack),
+            action = () =>
+            {
+                if (CheckCanContactKingdom())
+                    campaign.RequestKingdomQuest(map, parent.def.modContentPack);
+            },
             resolveTree = true
         };
         if (campaign.KingdomQuestCooldownRemaining > 0)
@@ -103,6 +105,9 @@ public sealed class CompKingdomRadio : ThingComp
 
     private static void ExchangeSupplies(Map map, LastAutumnCampaign campaign, ThingDef supply, int amount, int cost)
     {
+        if (!CheckCanContactKingdom())
+            return;
+
         if (campaign.KingdomContribution < cost)
         {
             Messages.Message("LastAutumn_KingdomRadioInsufficientContribution".Translate(),
@@ -175,6 +180,9 @@ public sealed class CompKingdomRadio : ThingComp
 
     private static void SubmitSupplies(Map map, ThingDef supply, int amount, int points)
     {
+        if (!CheckCanContactKingdom())
+            return;
+
         var cargo = OrbitalQuestDelivery.FindCargo(map, supply, amount, out int available);
         if (available < amount)
         {
@@ -186,5 +194,15 @@ public sealed class CompKingdomRadio : ThingComp
         Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(points);
         Messages.Message("LastAutumn_KingdomRadioSupplyReceived".Translate(supply.label, amount, points),
             MessageTypeDefOf.PositiveEvent, historical: false);
+    }
+
+    private static bool CheckCanContactKingdom()
+    {
+        if (!LastAutumnCampaign.KingdomIsHostile)
+            return true;
+
+        Messages.Message("LastAutumn_RequiresNonHostileKingdom".Translate(),
+            MessageTypeDefOf.RejectInput, historical: false);
+        return false;
     }
 }

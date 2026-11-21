@@ -61,6 +61,7 @@
   <LastAutumn_CannotUseCommsTowerCollapse>无法使用（通信塔已倒塌）</LastAutumn_CannotUseCommsTowerCollapse>
   <LastAutumn_KingdomRadioOpen>联系鼠族王国</LastAutumn_KingdomRadioOpen>
   <LastAutumn_KingdomRadioOpenDesc>打开与鼠族王国的通讯界面。</LastAutumn_KingdomRadioOpenDesc>
+  <LastAutumn_RequiresNonHostileKingdom>仅在鼠族王国非敌对时才启用</LastAutumn_RequiresNonHostileKingdom>
   <LastAutumn_KingdomRadioTitle>鼠族王国通讯</LastAutumn_KingdomRadioTitle>
   <LastAutumn_KingdomRadioStatus>……&lt;杂音&gt;……通讯已接通，请讲\n\n当前降温：{0}\n当前亮度折损：{1}\n当前鼠族王国好感度：{2}\n当前王国贡献：{3}\n当前隐蔽值：{4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_KingdomRadioGoodwillUnavailable>未发现鼠族王国</LastAutumn_KingdomRadioGoodwillUnavailable>

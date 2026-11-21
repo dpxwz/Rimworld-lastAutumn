@@ -3,7 +3,9 @@
   <QuestScriptDef>
     <defName>LastAutumn_MineralProspecting</defName>
     <modExtensions>
-      <li Class="LastAutumn.KingdomQuest"/>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+      </li>
     </modExtensions>
     <randomlySelectable>false</randomlySelectable>
     <endOnColonyMove>false</endOnColonyMove>

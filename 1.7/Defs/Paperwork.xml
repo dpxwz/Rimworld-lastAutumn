@@ -3,7 +3,9 @@
   <QuestScriptDef>
     <defName>LastAutumn_Paperwork</defName>
     <modExtensions>
-      <li Class="LastAutumn.KingdomQuest"/>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+      </li>
     </modExtensions>
     <rootSelectionWeight>1</rootSelectionWeight>
     <expireDaysRange>3</expireDaysRange>
