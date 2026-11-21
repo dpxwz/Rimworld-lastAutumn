@@ -32,7 +32,7 @@
     <showLetterbox>true</showLetterbox>
     <letterboxHeightRatio>0.075</letterboxHeightRatio>
   </CutsceneFramework.CutsceneDef>
-  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
+  <CutsceneFramework.CutsceneDef>
     <defName>LastAutumn_Chapter2Intro</defName>
     <label>chapter 2 intro</label>
   </CutsceneFramework.CutsceneDef>

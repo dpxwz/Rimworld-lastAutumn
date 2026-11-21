@@ -13,7 +13,7 @@ namespace LastAutumn;
 internal static class Chapter1IntroCutscene
 {
     internal const string DefName = "LastAutumn_Chapter1Intro";
-    private const string SourceHanSansFont = "CF_SourceHanSans";
+    private const string SourceHanSansFont = ChapterTitleCardOverlay.FontDefName;
     private const string TypewriterSound = "CF_TypewriterTick";
 
     private const float Act1TypewriterSpeed = 12f;
@@ -22,20 +22,6 @@ internal static class Chapter1IntroCutscene
     private const float CameraStartNorthOffset = 26f;
     private const float CameraStartSize = 18f;
     private const float CameraEndSize = 16f;
-    private const float TitleCardHoldDuration = 2.6f;
-    private const float TitleCardFadeOutDuration = 0.8f;
-
-    internal sealed class TitleCardState
-    {
-        public CutsceneDef Def;
-        public float StartTime;
-        public float EndTime;
-        public float FadeOutDuration;
-        public string Heading;
-        public string Subtitle;
-    }
-
-    internal static TitleCardState ActiveTitleCard { get; private set; }
 
     internal static bool Play(Building_EnergyTower tower)
     {
@@ -244,21 +230,6 @@ internal static class Chapter1IntroCutscene
             easing = CutsceneEasing.EaseInOutSine
         });
 
-        // Act 4: Instant full-screen Chapter 1 title card.
-        float act4Start = act3Start + totalDialogueRealTime;
-        float act4End = act4Start + TitleCardHoldDuration + TitleCardFadeOutDuration;
-        def.totalDuration = act4End;
-
-        var titleCard = new TitleCardState
-        {
-            Def = def,
-            StartTime = act4Start,
-            EndTime = act4End,
-            FadeOutDuration = TitleCardFadeOutDuration,
-            Heading = "LastAutumn_Ch1Intro_Act4_Heading".Translate().ToString(),
-            Subtitle = "LastAutumn_Ch1Intro_Act4_Subtitle".Translate().ToString()
-        };
-
         var context = new CutsceneContext { TargetMap = map };
         if (tower != null)
             context.WithTarget("energyTower", tower);
@@ -273,21 +244,9 @@ internal static class Chapter1IntroCutscene
         else
             context.WithSpeaker("colonistB", "LastAutumn_Ch1Intro_FallbackWorkerB".Translate().ToString());
 
-        context.OnFinish(_ =>
-        {
-            if (ActiveTitleCard == titleCard)
-                ActiveTitleCard = null;
-        });
-
-        ActiveTitleCard = titleCard;
-        if (!CutsceneManager.Play(def, context))
-        {
-            if (ActiveTitleCard == titleCard)
-                ActiveTitleCard = null;
-            return false;
-        }
-
-        return true;
+        return ChapterTitleCardOverlay.Play(def, context, act3Start + totalDialogueRealTime,
+            "LastAutumn_Ch1Intro_Act4_Heading".Translate().ToString(),
+            "LastAutumn_Ch1Intro_Act4_Subtitle".Translate().ToString());
     }
 
     private static int CountVisibleChars(string text)
@@ -367,8 +326,15 @@ internal static class Chapter1IntroCutscene
 
 [StaticConstructorOnStartup]
 [HarmonyPatch(typeof(CutsceneSession), nameof(CutsceneSession.DrawOnGUI))]
-internal static class Chapter1TitleCardOverlay
+internal static class ChapterTitleCardOverlay
 {
+    internal const string FontDefName = "CF_SourceHanSans";
+
+    private const float HoldDuration = 2.6f;
+    private const float FadeOutDuration = 0.8f;
+
+    private sealed record TitleCardState(CutsceneDef Def, float StartTime, string Heading, string Subtitle, bool FitHeadingToScreen);
+
     private static readonly MethodInfo ResolveFontMethod = AccessTools.Method(
         typeof(CutsceneDef).Assembly.GetType("CutsceneFramework.CutsceneFontResolver"),
         "Resolve",
@@ -377,16 +343,37 @@ internal static class Chapter1TitleCardOverlay
     private static Font cachedArialBlack;
     private static bool arialBlackSearched;
     private static bool arialBlackFallbackBold;
+    private static TitleCardState activeTitleCard;
 
-    static Chapter1TitleCardOverlay()
+    static ChapterTitleCardOverlay()
     {
-        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(Chapter1TitleCardOverlay)).Patch();
+        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(ChapterTitleCardOverlay)).Patch();
+    }
+
+    internal static bool Play(CutsceneDef def, CutsceneContext context, float startTime, string heading, string subtitle,
+        bool fitHeadingToScreen = false)
+    {
+        def.totalDuration = startTime + HoldDuration + FadeOutDuration;
+        var state = new TitleCardState(def, startTime, heading, subtitle, fitHeadingToScreen);
+        context.OnFinish(_ =>
+        {
+            if (activeTitleCard == state)
+                activeTitleCard = null;
+        });
+
+        activeTitleCard = state;
+        if (CutsceneManager.Play(def, context))
+            return true;
+
+        if (activeTitleCard == state)
+            activeTitleCard = null;
+        return false;
     }
 
     [HarmonyPostfix]
     private static void DrawTitleCard(CutsceneSession __instance)
     {
-        Chapter1IntroCutscene.TitleCardState state = Chapter1IntroCutscene.ActiveTitleCard;
+        TitleCardState state = activeTitleCard;
         if (state == null || __instance == null || !ReferenceEquals(__instance.Def, state.Def))
             return;
 
@@ -394,12 +381,12 @@ internal static class Chapter1TitleCardOverlay
             return;
 
         float time = __instance.CurrentTime;
-        if (time < state.StartTime || time > state.EndTime)
+        if (time < state.StartTime || time > state.Def.totalDuration)
             return;
 
-        float remain = state.EndTime - time;
-        float alpha = state.FadeOutDuration > 0.001f && remain < state.FadeOutDuration
-            ? CutsceneEasingUtility.Evaluate(CutsceneEasing.SmoothStep, Mathf.Clamp01(remain / state.FadeOutDuration))
+        float remain = state.Def.totalDuration - time;
+        float alpha = remain < FadeOutDuration
+            ? CutsceneEasingUtility.Evaluate(CutsceneEasing.SmoothStep, Mathf.Clamp01(remain / FadeOutDuration))
             : 1f;
 
         if (alpha <= 0.005f)
@@ -409,19 +396,26 @@ internal static class Chapter1TitleCardOverlay
         float sh = UI.screenHeight;
 
         Font titleFont = ResolveSourceHanSans();
-        Font referenceFont = ResolveArialBlack(out bool useBoldStyle) ?? titleFont;
+        Font referenceFont = titleFont;
+        bool useBoldStyle = false;
+        if (!state.FitHeadingToScreen)
+            referenceFont = ResolveArialBlack(out useBoldStyle) ?? titleFont;
 
-        // Use the original heading as the reference for font size and divider width.
-        var referenceHeading = new GUIContent("CHAPTER  1");
+        var referenceHeading = new GUIContent(state.FitHeadingToScreen ? state.Heading : "CHAPTER  1");
         GUIStyle measureStyle = CreateStyle(referenceFont, 100, useBoldStyle ? FontStyle.Bold : FontStyle.Normal);
         Vector2 refHeadingSize = measureStyle.CalcSize(referenceHeading);
         float targetWidth = sw * 0.84f;
         int headingFontSize = refHeadingSize.x > 1f
             ? Mathf.RoundToInt(100f * (targetWidth / refHeadingSize.x))
             : Mathf.RoundToInt(sh * 0.2f);
-        headingFontSize = Mathf.Clamp(headingFontSize, 48, Mathf.Max(48, Mathf.RoundToInt(sh * 0.34f)));
+        int maxHeadingFontSize = state.FitHeadingToScreen
+            ? FitHeadingHeight(state.Subtitle, titleFont, refHeadingSize.y, sh)
+            : Mathf.RoundToInt(sh * 0.34f);
+        headingFontSize = Mathf.Clamp(headingFontSize, 48, Mathf.Max(48, maxHeadingFontSize));
 
-        int subtitleFontSize = Mathf.Clamp(Mathf.RoundToInt(headingFontSize * 0.42f), 28, Mathf.Max(28, Mathf.RoundToInt(sh * 0.14f)));
+        int subtitleFontSize = Mathf.Max(28, Mathf.RoundToInt(headingFontSize * 0.42f));
+        if (!state.FitHeadingToScreen)
+            subtitleFontSize = Mathf.Min(subtitleFontSize, Mathf.Max(28, Mathf.RoundToInt(sh * 0.14f)));
 
         GUIStyle headingStyle = CreateStyle(titleFont, headingFontSize, FontStyle.Normal);
         GUIStyle subtitleStyle = CreateStyle(titleFont, subtitleFontSize, FontStyle.Normal);
@@ -451,7 +445,7 @@ internal static class Chapter1TitleCardOverlay
         // 2. Solid black divider bar.
         Widgets.DrawBoxSolid(dividerRect, new Color(0f, 0f, 0f, alpha));
 
-        // 3. "破土" in white (Source Han Sans) with a subtle dark shadow for readability over terrain.
+        // 3. White subtitle with a subtle dark shadow for readability over terrain.
         Color shadowColor = new Color(0f, 0f, 0f, 0.6f * alpha);
         GUI.color = shadowColor;
         GUI.Label(new Rect(subtitleRect.x + 2f, subtitleRect.y + 2f, subtitleRect.width, subtitleRect.height), state.Subtitle, subtitleStyle);
@@ -459,6 +453,14 @@ internal static class Chapter1TitleCardOverlay
         GUI.Label(subtitleRect, state.Subtitle, subtitleStyle);
 
         GUI.color = prevColor;
+    }
+
+    private static int FitHeadingHeight(string subtitle, Font font, float headingHeight, float screenHeight)
+    {
+        GUIStyle subtitleStyle = CreateStyle(font, 42, FontStyle.Normal);
+        float subtitleHeight = subtitleStyle.CalcSize(new GUIContent(subtitle)).y;
+        const float gapsAndDividerAtReferenceSize = 27f;
+        return Mathf.FloorToInt(100f * screenHeight * 0.82f / (headingHeight + subtitleHeight + gapsAndDividerAtReferenceSize));
     }
 
     private static GUIStyle CreateStyle(Font font, int fontSize, FontStyle fontStyle)
@@ -521,7 +523,7 @@ internal static class Chapter1TitleCardOverlay
 
         try
         {
-            return ResolveFontMethod.Invoke(null, new object[] { "CF_SourceHanSans", null }) as Font;
+            return ResolveFontMethod.Invoke(null, new object[] { FontDefName, null }) as Font;
         }
         catch (Exception ex)
         {

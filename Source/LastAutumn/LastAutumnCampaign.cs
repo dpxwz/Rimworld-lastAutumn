@@ -213,6 +213,13 @@ public sealed class LastAutumnCampaign : GameComponent
             return;
         }
 
+        if (chapter.entryCutscene.defName == Chapter2IntroCutscene.DefName)
+        {
+            if (Chapter2IntroCutscene.Play(tower))
+                pendingCutscenes.RemoveAt(0);
+            return;
+        }
+
         var context = new CutsceneContext { TargetMap = tower.Map };
         context.WithTarget("energyTower", tower)
             .WithVar("chapterTitle", "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap));
