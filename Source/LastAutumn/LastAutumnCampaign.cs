@@ -11,6 +11,8 @@ namespace LastAutumn;
 
 public sealed class LastAutumnCampaign : GameComponent
 {
+    private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
+
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
     private List<IncidentDef> fixedIncidentPool = new List<IncidentDef>();
@@ -22,6 +24,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private int nextKingdomQuestTick;
     private bool mineralProspectingIssued;
     private bool mineralProspectingPending;
+    private int deserterQuestTick = -1;
+    private bool deserterQuestIssued;
 
     public LastAutumnCampaign(Game game)
     {
@@ -105,6 +109,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
         Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
+        Scribe_Values.Look(ref deserterQuestTick, "deserterQuestTick", -1);
+        Scribe_Values.Look(ref deserterQuestIssued, "deserterQuestIssued");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -126,8 +132,12 @@ public sealed class LastAutumnCampaign : GameComponent
 
     public override void FinalizeInit()
     {
+        bool needsDeserterSchedule = currentChapter?.number >= 2 && deserterQuestTick < 0 && !deserterQuestIssued;
         foreach (Quest quest in Find.QuestManager.QuestsListForReading)
         {
+            if (needsDeserterSchedule && quest.root == LastAutumnDefs.LastAutumn_Deserter && !IsDebugTriggeredQuest(quest))
+                deserterQuestIssued = true;
+
             if (quest.root == LastAutumnDefs.LastAutumn_MineralProspecting &&
                 quest.GetFirstPartOfType<QuestPart_Choice>() == null &&
                 quest.GetFirstPartOfType<QuestPart_MineralProspecting>() is QuestPart_MineralProspecting objective)
@@ -137,10 +147,20 @@ public sealed class LastAutumnCampaign : GameComponent
             }
         }
 
+        // Older saves do not record when Chapter 2 began, so offer any missing quest as soon as possible.
+        if (needsDeserterSchedule && !deserterQuestIssued)
+            deserterQuestTick = Find.TickManager.TicksGame;
+
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
     }
 
     public override void GameComponentTick()
+    {
+        TryIssueMineralProspecting();
+        TryIssueDeserterQuest();
+    }
+
+    private void TryIssueMineralProspecting()
     {
         if (!mineralProspectingPending || Find.TickManager.TicksGame < GenDate.TicksPerDay ||
             KingdomQuest.BlockedByHostility(LastAutumnDefs.LastAutumn_MineralProspecting))
@@ -160,6 +180,31 @@ public sealed class LastAutumnCampaign : GameComponent
 
         Find.QuestManager.Add(quest);
         mineralProspectingIssued = true;
+        QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    private void TryIssueDeserterQuest()
+    {
+        if (deserterQuestIssued || deserterQuestTick < 0 || Find.TickManager.TicksGame < deserterQuestTick)
+            return;
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_Deserter;
+        if (map == null || questDef == null)
+            return;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
+        if (quest?.GetFirstPartOfType<QuestPart_DeserterFollowUp>() == null)
+            return;
+
+        Find.QuestManager.Add(quest);
+        deserterQuestIssued = true;
         QuestUtility.SendLetterQuestAvailable(quest);
     }
 
@@ -253,6 +298,9 @@ public sealed class LastAutumnCampaign : GameComponent
         RunEffects(previous?.onExit, previous, next);
 
         currentChapter = next;
+        if (next.number == 2)
+            deserterQuestTick = Find.TickManager.TicksGame + DeserterQuestDelayTicks;
+
         Current.Game?.GetComponent<LastAutumnConcealment>()?.OnChapterEntered(next, previous == null);
         next.fixedIncidents?.ApplyTo(fixedIncidentPool);
         next.randomIncidents?.ApplyTo(randomIncidentPool);

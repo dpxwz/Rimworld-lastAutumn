@@ -2,7 +2,7 @@
 <Defs>
   <QuestScriptDef>
     <defName>LastAutumn_Deserter</defName>
-    <rootSelectionWeight>1</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
     <expireDaysRange>3</expireDaysRange>
     <rootIncreasesPopulation>true</rootIncreasesPopulation>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>

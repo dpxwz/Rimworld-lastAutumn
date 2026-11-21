@@ -20,9 +20,6 @@ public sealed class QuestNode_Deserter : QuestNode
     internal const int MinSearcherCount = 2;
     internal const int MaxSearcherCount = 3;
 
-    internal static bool IsPrefabricatedMaterialResearchFinished =>
-        LastAutumnDefs.ResolvePrefabricatedMaterialResearch()?.IsFinished == true;
-
     internal static PawnKindDef ResolveJoinerPawnKind() =>
         LastAutumnDefs.RatkinColonist
         ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("RatkinColonist");
@@ -49,8 +46,6 @@ public sealed class QuestNode_Deserter : QuestNode
 
     protected override bool TestRunInt(Slate slate) =>
         ScenPart_LastAutumn.IsEnabled &&
-        Current.Game?.GetComponent<LastAutumnCampaign>()?.CurrentChapter?.number is >= 2 and < 4 &&
-        !IsPrefabricatedMaterialResearchFinished &&
         LastAutumnDefs.Rakinia != null &&
         ResolveJoinerPawnKind() != null;
 
