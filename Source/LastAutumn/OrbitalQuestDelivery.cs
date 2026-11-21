@@ -60,6 +60,11 @@ internal static class OrbitalQuestDelivery
             if (Widgets.ButtonText(button, "LastAutumn_CoverProjectSubmit".Translate(QuestPart_CoverProject.RiceRequired)))
                 coverProject.SubmitRice(Find.CurrentMap);
         }
+        else if (___selected.TryGetFirstPartOfType(out QuestPart_SupplyRecovery recovery) && recovery.HasManifest)
+        {
+            if (Widgets.ButtonText(button, "LastAutumn_SupplyRecoverySubmit".Translate()))
+                recovery.SubmitCargo(Find.CurrentMap);
+        }
         else
         {
             return;

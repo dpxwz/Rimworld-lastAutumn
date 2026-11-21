@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SupplyRecoveryName>物资回收</LastAutumn_SupplyRecoveryName>
+  <LastAutumn_SupplyRecoveryDescription>来自皇家工程院的物流部队在运送物资时突然失联，考虑到失联地点非常靠近143号工程，上头要求你调查物流部队的失联地点，并回收物资。\n\n派殖民者前往失联地点，查明现场的钢材、包装生存食品和预制材料数量。接取后 {0} 天内，在已通电的轨道贸易信标范围内备齐清单上的物资，再从任务页一次性提交。可以用库存补足。\n\n接取后逾期未交付，鼠族王国的好感将降低 15 点。</LastAutumn_SupplyRecoveryDescription>
+  <LastAutumn_SupplyRecoveryManifest>现场回收清单\n{0}</LastAutumn_SupplyRecoveryManifest>
+  <LastAutumn_SupplyRecoverySubmit>按清单提交物资</LastAutumn_SupplyRecoverySubmit>
+  <LastAutumn_SupplyRecoveryMapRequired>请切换到存放物资并设有轨道贸易信标的地图。</LastAutumn_SupplyRecoveryMapRequired>
+  <LastAutumn_SupplyRecoveryMissing>已通电的轨道贸易信标范围内物资不足。\n{0}</LastAutumn_SupplyRecoveryMissing>
+</LanguageData>

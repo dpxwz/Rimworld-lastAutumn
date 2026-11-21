@@ -65,9 +65,22 @@ internal static class KingdomQuestRewards
     internal static float CalculateRefugeeNoblesRewardValue(int nobleCount) =>
         RefugeeNobleCountToRewardCurve.Evaluate(nobleCount) * Rand.Range(0.85f, 1.15f);
 
+    internal static float CalculateSupplyRecoveryRewardValue(Map map, Slate slate, List<ThingDefCount> cargo)
+    {
+        float shipmentValue = 0f;
+        foreach (ThingDefCount line in cargo)
+            shipmentValue += line.Count * line.ThingDef.BaseMarketValue;
+
+        float deliveryValue = shipmentValue * WealthRewardValueFactorCurve.Evaluate(map.wealthWatcher.WealthTotal);
+        // The convoy supplies the goods. Pay for a short expedition and its possible ambush.
+        float expeditionValue = 0.35f * PointsToRewardValueCurve.Evaluate(ResolveThreatPoints(map, slate));
+        return (deliveryValue + expeditionValue) * Rand.Range(0.85f, 1.15f);
+    }
+
     internal static string AddChoices(Quest quest, Slate slate, Map map, Faction kingdom, int contribution,
         float rewardValue, bool useDifficultyFactor, bool thingRewardItemsOnly = false,
-        List<ThingDef> disallowedThingDefs = null, Func<Reward> extraFixedRewardFactory = null)
+        List<ThingDef> disallowedThingDefs = null, Func<Reward> extraFixedRewardFactory = null,
+        bool requireThreeChoices = false)
     {
         string completedSignal = QuestGenUtility.HardcodedSignalWithQuestID("Completed");
         Map resolvedMap = map ?? slate.Get<Map>("map") ?? Find.AnyPlayerHomeMap;
@@ -87,7 +100,7 @@ internal static class KingdomQuestRewards
         {
             rewardValue = rewardValue,
             giverFaction = giverFaction,
-            allowGoodwill = giverFaction != null,
+            allowGoodwill = giverFaction != null && (!requireThreeChoices || !giverFaction.HostileTo(Faction.OfPlayer)),
             allowRoyalFavor = false,
             allowDevelopmentPoints = true,
             thingRewardItemsOnly = thingRewardItemsOnly,
@@ -98,6 +111,21 @@ internal static class KingdomQuestRewards
             useDifficultyFactor: useDifficultyFactor, variants: DefaultChoiceCount, asker: asker);
         if (choicePart == null)
             return completedSignal;
+
+        // Vanilla can discard a duplicate roll. Roll a standalone item bundle for each missing slot.
+        if (requireThreeChoices && choicePart.choices.Count < DefaultChoiceCount)
+        {
+            parms.allowGoodwill = false;
+            parms.thingRewardItemsOnly = true;
+            parms.thingRewardRequired = true;
+            for (int i = choicePart.choices.Count; i < DefaultChoiceCount; i++)
+            {
+                QuestPart_Choice extra = quest.GiveRewards(parms, inSignal: completedSignal,
+                    useDifficultyFactor: useDifficultyFactor, variants: 1, asker: asker);
+                choicePart.choices.AddRange(extra.choices);
+                quest.RemovePart(extra);
+            }
+        }
 
         if (choicePart.choices.Count == 0)
             choicePart.choices.Add(new QuestPart_Choice.Choice());
