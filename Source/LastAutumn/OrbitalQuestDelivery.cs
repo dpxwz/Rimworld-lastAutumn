@@ -60,6 +60,17 @@ internal static class OrbitalQuestDelivery
             if (Widgets.ButtonText(button, "LastAutumn_CoverProjectSubmit".Translate(QuestPart_CoverProject.RiceRequired)))
                 coverProject.SubmitRice(Find.CurrentMap);
         }
+        else if (___selected.TryGetFirstPartOfType(out QuestPart_WinterTax winterTax) &&
+                 winterTax.Stage == WinterTaxStage.AwaitingDeclaration)
+        {
+            if (Widgets.ButtonText(button, "LastAutumn_WinterTaxOpenDialogButton".Translate()))
+                winterTax.OpenDeclarationDialog();
+        }
+        else if (___selected.TryGetFirstPartOfType(out QuestPart_WinterTaxCoalDelivery winterTaxCoal))
+        {
+            if (Widgets.ButtonText(button, "LastAutumn_WinterTaxCoalSubmit".Translate(winterTaxCoal.CoalRequired)))
+                winterTaxCoal.SubmitCoal(Find.CurrentMap);
+        }
         else if (___selected.TryGetFirstPartOfType(out QuestPart_SupplyRecovery recovery) && recovery.HasManifest)
         {
             string manifest = recovery.ManifestText;

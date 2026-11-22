@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WinterTaxLowball.label>冬税恶意虚报</LastAutumn_WinterTaxLowball.label>
+  <LastAutumn_WinterTaxUnderreportExposed.label>冬税瞒报被审计官揭穿</LastAutumn_WinterTaxUnderreportExposed.label>
+  <LastAutumn_OverdueWinterTaxCoal.label>紧急冬税煤矿逾期未缴</LastAutumn_OverdueWinterTaxCoal.label>
+  <LastAutumn_WinterTaxRefusedExplanation.label>拒绝解释审计官死因</LastAutumn_WinterTaxRefusedExplanation.label>
+  <LastAutumn_WinterTaxCorpseOverdue.label>逾期未移交审计官尸体</LastAutumn_WinterTaxCorpseOverdue.label>
+  <LastAutumn_WinterTaxCorpseOrganMissing.label>审计官遗体器官缺失</LastAutumn_WinterTaxCorpseOrganMissing.label>
+  <LastAutumn_WinterTaxCorpseSuspicious.label>涉嫌伪造审计官死因</LastAutumn_WinterTaxCorpseSuspicious.label>
+  <LastAutumn_WinterTaxCorpseAccepted.label>审计官在辖区内意外身亡</LastAutumn_WinterTaxCorpseAccepted.label>
+</LanguageData>

@@ -12,6 +12,7 @@ namespace LastAutumn;
 public sealed class LastAutumnCampaign : GameComponent
 {
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
+    private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
 
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
@@ -26,6 +27,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool mineralProspectingPending;
     private int deserterQuestTick = -1;
     private bool deserterQuestIssued;
+    private int winterTaxTick = -1;
+    private bool winterTaxIssued;
     private bool project141Issued;
     private bool project141Pending;
 
@@ -113,6 +116,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
         Scribe_Values.Look(ref deserterQuestTick, "deserterQuestTick", -1);
         Scribe_Values.Look(ref deserterQuestIssued, "deserterQuestIssued");
+        Scribe_Values.Look(ref winterTaxTick, "winterTaxTick", -1);
+        Scribe_Values.Look(ref winterTaxIssued, "winterTaxIssued");
         Scribe_Values.Look(ref project141Issued, "project141Issued");
         Scribe_Values.Look(ref project141Pending, "project141Pending");
 
@@ -137,10 +142,14 @@ public sealed class LastAutumnCampaign : GameComponent
     public override void FinalizeInit()
     {
         bool needsDeserterSchedule = currentChapter?.number >= 2 && deserterQuestTick < 0 && !deserterQuestIssued;
+        bool needsWinterTaxSchedule = currentChapter?.number == 3 && winterTaxTick < 0 && !winterTaxIssued;
         foreach (Quest quest in Find.QuestManager.QuestsListForReading)
         {
             if (needsDeserterSchedule && quest.root == LastAutumnDefs.LastAutumn_Deserter && !IsDebugTriggeredQuest(quest))
                 deserterQuestIssued = true;
+
+            if (needsWinterTaxSchedule && quest.root == LastAutumnDefs.LastAutumn_WinterTax && !IsDebugTriggeredQuest(quest))
+                winterTaxIssued = true;
 
             if (quest.root == LastAutumnDefs.LastAutumn_MineralProspecting &&
                 quest.GetFirstPartOfType<QuestPart_Choice>() == null &&
@@ -154,6 +163,10 @@ public sealed class LastAutumnCampaign : GameComponent
         // Older saves do not record when Chapter 2 began, so offer any missing quest as soon as possible.
         if (needsDeserterSchedule && !deserterQuestIssued)
             deserterQuestTick = Find.TickManager.TicksGame;
+        if (needsWinterTaxSchedule && !winterTaxIssued)
+            winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
+        if (currentChapter?.number >= 4 && !winterTaxIssued)
+            winterTaxIssued = true;
 
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
         if (!project141Issued && currentChapter?.number == 3 && tower?.Spawned == true &&
@@ -167,6 +180,7 @@ public sealed class LastAutumnCampaign : GameComponent
     {
         TryIssueMineralProspecting();
         TryIssueDeserterQuest();
+        TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
     }
 
@@ -239,6 +253,40 @@ public sealed class LastAutumnCampaign : GameComponent
         Find.QuestManager.Add(quest);
         deserterQuestIssued = true;
         QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    private void TryIssueWinterTaxQuest()
+    {
+        if (winterTaxIssued || winterTaxTick < 0 || Find.TickManager.TicksGame < winterTaxTick)
+            return;
+
+        if (currentChapter?.number is null or >= 4)
+        {
+            winterTaxIssued = true;
+            return;
+        }
+
+        if (currentChapter.number != 3)
+            return;
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_WinterTax;
+        if (map == null || questDef == null)
+            return;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(questDef, slate);
+        if (quest?.GetFirstPartOfType<QuestPart_WinterTax>() == null)
+            return;
+
+        winterTaxIssued = true;
+        if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
+            QuestUtility.SendLetterQuestAvailable(quest);
     }
 
     internal void StartCampaign(Map map)
@@ -333,6 +381,10 @@ public sealed class LastAutumnCampaign : GameComponent
         currentChapter = next;
         if (next.number == 2)
             deserterQuestTick = Find.TickManager.TicksGame + DeserterQuestDelayTicks;
+        if (next.number == 3 && !winterTaxIssued)
+            winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
+        if (next.number >= 4 && !winterTaxIssued)
+            winterTaxIssued = true;
         if (next.number == 4 && !project141Issued)
             project141Pending = true;
 

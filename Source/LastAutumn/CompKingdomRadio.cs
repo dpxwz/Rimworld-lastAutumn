@@ -76,7 +76,71 @@ public sealed class CompKingdomRadio : ThingComp
         {
             linkLateBind = () => CreateSupplyNode(map)
         });
+        QuestPart_WinterTax activeAudit = WinterTax.FindActiveAuditorQuestPart();
+        if (activeAudit != null && activeAudit.ShouldShowRadioExplanationOption)
+        {
+            var explainOption = new DiaOption("LastAutumn_KingdomRadioExplainAuditorDeath".Translate())
+            {
+                linkLateBind = () => CreateExplainAuditorDeathNode(map, activeAudit)
+            };
+            if (activeAudit.Auditor?.Dead != true)
+                explainOption.Disable("LastAutumn_KingdomRadioAuditorNotDeadYet".Translate());
+            node.options.Add(explainOption);
+        }
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioEnd".Translate()) { resolveTree = true });
+        return node;
+    }
+
+    private DiaNode CreateExplainAuditorDeathNode(Map map, QuestPart_WinterTax audit)
+    {
+        string auditorName = audit.Auditor?.Name?.ToStringShort ?? audit.Auditor?.LabelShort ?? "";
+        var node = new DiaNode("LastAutumn_WinterTaxRadioExplainPrompt".Translate(auditorName));
+        node.options.Add(new DiaOption("LastAutumn_WinterTaxRadioRefuseExplain".Translate())
+        {
+            action = () =>
+            {
+                if (CheckCanContactKingdom())
+                    audit.RefuseToExplainDeath(map);
+            },
+            resolveTree = true
+        });
+        node.options.Add(new DiaOption("LastAutumn_WinterTaxRadioFakeDeath".Translate())
+        {
+            linkLateBind = () => CreateFakeAuditorDeathNode(map, audit)
+        });
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioBack".Translate())
+        {
+            linkLateBind = () => CreateCommsNode(map)
+        });
+        return node;
+    }
+
+    private DiaNode CreateFakeAuditorDeathNode(Map map, QuestPart_WinterTax audit)
+    {
+        string auditorName = audit.Auditor?.Name?.ToStringShort ?? audit.Auditor?.LabelShort ?? "";
+        var node = new DiaNode("LastAutumn_WinterTaxRadioFakePrompt".Translate(auditorName));
+        node.options.Add(new DiaOption("LastAutumn_WinterTaxRadioClaimRoofCollapse".Translate())
+        {
+            action = () =>
+            {
+                if (CheckCanContactKingdom())
+                    audit.FabricateDeathCause(map, ClaimedDeathCause.RoofCollapse);
+            },
+            resolveTree = true
+        });
+        node.options.Add(new DiaOption("LastAutumn_WinterTaxRadioClaimHypothermia".Translate())
+        {
+            action = () =>
+            {
+                if (CheckCanContactKingdom())
+                    audit.FabricateDeathCause(map, ClaimedDeathCause.Hypothermia);
+            },
+            resolveTree = true
+        });
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioBack".Translate())
+        {
+            linkLateBind = () => CreateExplainAuditorDeathNode(map, audit)
+        });
         return node;
     }
 

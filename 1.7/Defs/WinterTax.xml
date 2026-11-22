@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_WinterTax</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+      </li>
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_WinterTax"/>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_WinterTaxCoalDelivery</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+      </li>
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_WinterTaxCoalDelivery"/>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_WinterTaxCorpseDelivery</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+      </li>
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_WinterTaxCorpseDelivery"/>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>LastAutumn_KingdomRendezvous</defName>
+    <label>Kingdom rendezvous point</label>
+    <description>A temporary rendezvous point designated by the Ratkin Kingdom's forensic team to receive the auditor's remains.</description>
+    <worldObjectClass>LastAutumn.WorldObject_KingdomRendezvous</worldObjectClass>
+    <texture>World/WorldObjects/Sites/GenericSite</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <expandingIconPriority>50</expandingIconPriority>
+    <expandMore>true</expandMore>
+    <canHaveMap>false</canHaveMap>
+  </WorldObjectDef>
+
+  <PawnKindDef ParentName="RKBasePawnKind">
+    <defName>LastAutumn_RatkinAuditor</defName>
+    <label>ratkin auditor</label>
+    <isFighter>false</isFighter>
+    <canBeScattered>false</canBeScattered>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <apparelMoney>600~1200</apparelMoney>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind"/>
+    </modExtensions>
+  </PawnKindDef>
+
+  <DutyDef>
+    <defName>LastAutumn_AuditWinterTax</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_SearchForDeserter"/>
+        <li Class="JobGiver_WanderAnywhere"/>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>LastAutumn_TalkToWinterTaxAuditor</defName>
+    <driverClass>LastAutumn.JobDriver_TalkToWinterTaxAuditor</driverClass>
+    <reportString>approaching TargetA to talk.</reportString>
+  </JobDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxLowball</defName>
+    <label>blatant winter tax underreporting</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxUnderreportExposed</defName>
+    <label>winter tax underreporting exposed by auditor</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_OverdueWinterTaxCoal</defName>
+    <label>missed winter tax coal delivery deadline</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxRefusedExplanation</defName>
+    <label>refused to explain auditor's death</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxCorpseOverdue</defName>
+    <label>failed to deliver auditor's corpse on time</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxCorpseOrganMissing</defName>
+    <label>auditor's corpse missing vital organs</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxCorpseSuspicious</defName>
+    <label>suspected of faking auditor's death</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxCorpseAccepted</defName>
+    <label>auditor died in colony accident</label>
+  </HistoryEventDef>
+</Defs>
