@@ -54,7 +54,8 @@ internal static class EnergyTowerConstruction
     internal static bool UsesPartialDeliveries(BuildableDef project) =>
         project != null &&
         (project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeRig ||
-         project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler);
+         project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler ||
+         project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore);
 
     internal static float WorkLimit(Frame frame)
     {
@@ -65,22 +66,26 @@ internal static class EnergyTowerConstruction
 
     private static float WorkLimit(Frame frame, out ThingDef limitingMaterial)
     {
-        double fraction = 1d;
-        limitingMaterial = null;
+        double prefabFraction = 1d;
+        double partsFraction = 1d;
+        bool coreUpgrade = frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore;
+        ThingDef missingPart = null;
         foreach (ThingDefCountClass cost in frame.TotalMaterialCost())
         {
             int delivered = frame.resourceContainer.TotalStackCountOfDef(cost.thingDef);
             if (delivered >= cost.count)
                 continue;
-            bool prefab = cost.thingDef == LastAutumnDefs.LastAutumn_PrefabricatedMaterial;
-            double limit = prefab ? (double)delivered / cost.count : 0.5d;
-            if (limit < fraction || (limit == fraction && !prefab))
+            if (cost.thingDef == LastAutumnDefs.LastAutumn_PrefabricatedMaterial)
+                prefabFraction = (double)delivered / cost.count;
+            else
             {
-                fraction = limit;
-                limitingMaterial = cost.thingDef;
+                // The core has three non-prefab costs, each holding back one quarter until fully delivered.
+                partsFraction = coreUpgrade ? partsFraction - 0.25d : 0.5d;
+                missingPart = cost.thingDef;
             }
         }
-        return (float)(frame.WorkToBuild * fraction);
+        limitingMaterial = prefabFraction < partsFraction ? LastAutumnDefs.LastAutumn_PrefabricatedMaterial : missingPart;
+        return (float)(frame.WorkToBuild * System.Math.Min(prefabFraction, partsFraction));
     }
 
     [HarmonyPostfix]
@@ -93,7 +98,12 @@ internal static class EnergyTowerConstruction
         __result += "\n" + "LastAutumn_TowerWorkProgress".Translate(__instance.PercentComplete.ToStringPercent("F1"),
             (limit / __instance.WorkToBuild).ToStringPercent("F1"));
         if (limitingMaterial != null && __instance.workDone >= limit)
-            __result += "\n" + "LastAutumn_TowerWaitingFor".Translate(limitingMaterial.LabelCap);
+        {
+            bool waitingForCorePart = __instance.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore &&
+                limitingMaterial != LastAutumnDefs.LastAutumn_PrefabricatedMaterial;
+            __result += "\n" + (waitingForCorePart ? "LastAutumn_WaitingForCoreParts".Translate() :
+                "LastAutumn_TowerWaitingFor".Translate(limitingMaterial.LabelCap));
+        }
     }
 
     internal static IntVec3 FindWorkCell(Pawn pawn, Frame frame, bool forced)

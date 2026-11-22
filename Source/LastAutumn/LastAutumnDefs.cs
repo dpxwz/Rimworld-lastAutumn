@@ -10,6 +10,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_EnergyTower;
     public static ThingDef LastAutumn_EnergyTowerUpgradeRig;
     public static ThingDef LastAutumn_EnergyTowerUpgradeBoiler;
+    public static ThingDef LastAutumn_EnergyTowerUpgradeCore;
     public static JobDef LastAutumn_UpgradeEnergyTower;
     public static ThingDef LastAutumn_InsulatedWall;
     public static ThingDef LastAutumn_Coal;

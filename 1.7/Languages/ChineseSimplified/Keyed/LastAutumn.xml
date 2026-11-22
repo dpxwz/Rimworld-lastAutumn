@@ -17,6 +17,8 @@
   <LastAutumn_TowerWorkProgress>已施工 {0} · 当前上限 {1}</LastAutumn_TowerWorkProgress>
   <LastAutumn_TowerWaitingFor>等待送达{0}</LastAutumn_TowerWaitingFor>
   <LastAutumn_PartialTowerUpgradeDesc>预制材料送达多少，就能完成相应比例的工作量。施工超过 50% 需要先送达本次升级的蓝图。</LastAutumn_PartialTowerUpgradeDesc>
+  <LastAutumn_CoreTowerUpgradeDesc>炉芯工程初始解锁 25% 的工作量。高级零部件、能量塔核心和锅炉蓝图每交齐一类，再解锁 25%。施工进度同时受预制材料送达比例限制。</LastAutumn_CoreTowerUpgradeDesc>
+  <LastAutumn_WaitingForCoreParts>等待补齐高级零部件、能量塔核心或锅炉蓝图中的任一缺项。</LastAutumn_WaitingForCoreParts>
   <LastAutumn_DevAdvanceUpgrade>DEV：立即升级为{0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>跳过材料和工时，立即进入下一建造阶段。正在进行的升级工程会按原版规则取消。</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevRaiseGlobalTemperature>全球地表温度 +10 °C</LastAutumn_DevRaiseGlobalTemperature>

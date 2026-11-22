@@ -17,6 +17,8 @@
   <LastAutumn_TowerWorkProgress>Construction {0} complete · Current limit {1}</LastAutumn_TowerWorkProgress>
   <LastAutumn_TowerWaitingFor>Waiting for {0}</LastAutumn_TowerWaitingFor>
   <LastAutumn_PartialTowerUpgradeDesc>Each delivery of prefabricated material unlocks a proportional share of the work. Deliver the matching blueprint to build past 50%.</LastAutumn_PartialTowerUpgradeDesc>
+  <LastAutumn_CoreTowerUpgradeDesc>The furnace core starts with 25% of the work unlocked. Delivering all advanced components, the energy tower core, or the boiler blueprint unlocks another 25% each. Work is also capped by the proportion of prefabricated material delivered.</LastAutumn_CoreTowerUpgradeDesc>
+  <LastAutumn_WaitingForCoreParts>Waiting for any missing delivery of advanced components, the energy tower core, or the boiler blueprint.</LastAutumn_WaitingForCoreParts>
   <LastAutumn_DevAdvanceUpgrade>DEV: Advance to {0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>Skip materials and construction work to advance immediately. Any current upgrade project is canceled using the standard construction rules.</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevRaiseGlobalTemperature>Raise global temperature by 10 °C</LastAutumn_DevRaiseGlobalTemperature>
