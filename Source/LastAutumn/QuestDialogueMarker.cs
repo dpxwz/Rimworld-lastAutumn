@@ -1,0 +1,29 @@
+using HarmonyLib;
+using Verse;
+using Verse.AI.Group;
+
+namespace LastAutumn;
+
+[StaticConstructorOnStartup]
+[HarmonyPatch(typeof(Pawn), nameof(Pawn.ShouldShowQuestionMark))]
+internal static class QuestDialogueMarker
+{
+    static QuestDialogueMarker()
+    {
+        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(QuestDialogueMarker)).Patch();
+    }
+
+    [HarmonyPostfix]
+    private static void ShowForDialogueTarget(Pawn __instance, ref bool __result)
+    {
+        if (__result)
+            return;
+
+        __result = __instance.GetLord()?.LordJob switch
+        {
+            LordJob_InteractiveVisitors visit => visit.CanTalkTo(__instance),
+            LordJob_DeserterSearch search => search.CanTalkTo(__instance),
+            _ => false
+        };
+    }
+}
