@@ -1318,9 +1318,10 @@ public sealed class QuestNode_WinterTaxCoalDelivery : QuestNode
         objective.contributionReward = contribution;
         objective.AddRewardChoice();
 
-        quest.Delay(QuestPart_WinterTaxCoalDelivery.DeadlineTicks,
-            () => quest.End(QuestEndOutcome.Fail, sendStandardLetter: true, playSound: true),
+        QuestPart_Delay deadline = quest.Delay(QuestPart_WinterTaxCoalDelivery.DeadlineTicks, inner: null,
             isQuestTimeout: true);
+        quest.End(QuestEndOutcome.Fail, inSignal: deadline.OutSignalCompleted, sendStandardLetter: true,
+            playSound: true);
     }
 }
 
@@ -1480,9 +1481,10 @@ public sealed class QuestNode_WinterTaxCorpseDelivery : QuestNode
         objective.expectedCoal = expectedCoal;
         rendezvous.objective = objective;
 
-        quest.Delay(QuestPart_WinterTaxCorpseDelivery.DeadlineTicks,
-            () => objective.NotifyDeadlineExpired(),
+        // The inner action runs during quest generation. Resolve the audit from the runtime signal.
+        QuestPart_Delay deadline = quest.Delay(QuestPart_WinterTaxCorpseDelivery.DeadlineTicks, inner: null,
             isQuestTimeout: true);
+        objective.deadlineSignal = deadline.OutSignalCompleted;
     }
 }
 
@@ -1500,6 +1502,7 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
     internal bool tookRoofCollapseDamage;
     internal int declaredCoal = WinterTax.MinExpectedCoal;
     internal int expectedCoal = WinterTax.MinExpectedCoal;
+    internal string deadlineSignal;
     private bool resolved;
 
     internal Pawn Auditor => auditor;
@@ -1635,7 +1638,13 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
         quest.End(QuestEndOutcome.Success, sendLetter: false);
     }
 
-    internal void NotifyDeadlineExpired()
+    public override void Notify_QuestSignalReceived(Signal signal)
+    {
+        if (signal.tag == deadlineSignal && quest.State == QuestState.Ongoing)
+            NotifyDeadlineExpired();
+    }
+
+    private void NotifyDeadlineExpired()
     {
         if (resolved || CheckLostAuditor())
             return;
@@ -1688,6 +1697,7 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
         Scribe_Values.Look(ref tookRoofCollapseDamage, "tookRoofCollapseDamage");
         Scribe_Values.Look(ref declaredCoal, "declaredCoal", WinterTax.MinExpectedCoal);
         Scribe_Values.Look(ref expectedCoal, "expectedCoal", WinterTax.MinExpectedCoal);
+        Scribe_Values.Look(ref deadlineSignal, "deadlineSignal");
         Scribe_Values.Look(ref resolved, "resolved");
         if (Scribe.mode == LoadSaveMode.PostLoadInit && rendezvous != null)
             rendezvous.objective = this;
