@@ -62,6 +62,11 @@ internal static class OrbitalQuestDelivery
         }
         else if (___selected.TryGetFirstPartOfType(out QuestPart_SupplyRecovery recovery) && recovery.HasManifest)
         {
+            string manifest = recovery.ManifestText;
+            float manifestHeight = Text.CalcHeight(manifest, innerRect.width);
+            Widgets.Label(new Rect(innerRect.x, curY, innerRect.width, manifestHeight), manifest);
+            curY += manifestHeight + 10f;
+            button.y = curY;
             if (Widgets.ButtonText(button, "LastAutumn_SupplyRecoverySubmit".Translate()))
                 recovery.SubmitCargo(Find.CurrentMap);
         }

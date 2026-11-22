@@ -29,7 +29,7 @@ internal static class LostConvoyEncounter
                 if (!GenPlace.TryPlaceThing(pile, ScatterCell(), map, ThingPlaceMode.Near, (_, count) => placed += count))
                     pile.Destroy();
             }
-            if (placed > 0)
+            if (placed > 0 && line.ThingDef != ThingDefOf.MealSurvivalPack)
                 manifest.Add(line.WithCount(placed));
         }
 
@@ -46,11 +46,14 @@ internal static class LostConvoyEncounter
 
         if (ModsConfig.RoyaltyActive)
         {
-            var research = DefDatabase<ResearchProjectDef>.GetNamed("LastAutumn_PrefabricatedMaterialResearch");
-            if (!research.IsFinished && !research.TechprintRequirementMet && Rand.Chance(0.1f))
+            var research = LastAutumnDefs.ResolvePrefabricatedMaterialResearch();
+            if (research != null && !research.IsFinished && !research.TechprintRequirementMet && Rand.Chance(0.1f)
+                && LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef() is ThingDef printDef)
             {
-                Thing print = ThingMaker.MakeThing(research.Techprint);
-                if (!GenPlace.TryPlaceThing(print, ScatterCell(), map, ThingPlaceMode.Near))
+                Thing print = ThingMaker.MakeThing(printDef);
+                if (GenPlace.TryPlaceThing(print, ScatterCell(), map, ThingPlaceMode.Near))
+                    manifest.Add(new ThingDefCount(printDef, 1));
+                else
                     print.Destroy();
             }
         }

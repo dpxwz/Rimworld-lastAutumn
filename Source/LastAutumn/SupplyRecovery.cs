@@ -27,8 +27,7 @@ public sealed class QuestNode_SupplyRecovery : QuestNode
             faction: null, threatPoints: 0f);
         slate.Set("site", site);
         slate.Set("resolvedQuestName", "LastAutumn_SupplyRecoveryName".Translate().RawText);
-        slate.Set("resolvedQuestDescription", "LastAutumn_SupplyRecoveryDescription".Translate(
-            QuestPart_SupplyRecovery.DeliveryDays).RawText);
+        slate.Set("resolvedQuestDescription", QuestPart_SupplyRecovery.TaskDescription.RawText);
         quest.SpawnWorldObject(site);
 
         var objective = quest.AddPart<QuestPart_SupplyRecovery>();
@@ -55,6 +54,8 @@ public sealed class QuestPart_SupplyRecovery : QuestPartActivable
 {
     internal const int DeliveryDays = 14;
     internal const int DeadlineTicks = DeliveryDays * GenDate.TicksPerDay;
+    internal static TaggedString TaskDescription => "LastAutumn_SupplyRecoveryDescription".Translate(DeliveryDays);
+
     internal Site site;
     internal Faction kingdom;
     internal string completedSignal;
@@ -67,9 +68,8 @@ public sealed class QuestPart_SupplyRecovery : QuestPartActivable
     }
     internal bool HasManifest => !manifest.NullOrEmpty();
 
-    public override string DescriptionPart => HasManifest
-        ? "LastAutumn_SupplyRecoveryManifest".Translate(string.Join("\n", manifest.ConvertAll(line => line.LabelCap))).RawText
-        : null;
+    internal string ManifestText => "LastAutumn_SupplyRecoveryManifest".Translate(
+        string.Join("\n", manifest.ConvertAll(line => $"{line.ThingDef.LabelCap} ×{line.Count}"))).Resolve();
 
     protected override void Enable(SignalArgs receivedArgs)
     {
@@ -136,5 +136,10 @@ public sealed class QuestPart_SupplyRecovery : QuestPartActivable
         Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_Values.Look(ref completedSignal, "completedSignal");
         Scribe_Collections.Look(ref manifest, "manifest", LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && quest.State is QuestState.NotYetAccepted or QuestState.Ongoing)
+        {
+            manifest?.RemoveAll(line => line.ThingDef == ThingDefOf.MealSurvivalPack);
+            quest.description = TaskDescription;
+        }
     }
 }
