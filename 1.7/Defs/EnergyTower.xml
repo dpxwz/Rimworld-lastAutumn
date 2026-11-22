@@ -63,6 +63,23 @@
     </comps>
   </ThingDef>
 
+  <ThingDef ParentName="ResourceBase">
+    <defName>LastAutumn_EnergyTowerCore</defName>
+    <label>energy tower core</label>
+    <description>A core used to build the energy tower's furnace.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/EnergyTowerCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <stackLimit>1</stackLimit>
+    <!-- Placeholder values until the core is balanced. -->
+    <statBases>
+      <MarketValue>1</MarketValue>
+      <Mass>1</Mass>
+    </statBases>
+  </ThingDef>
+
   <ThingDef ParentName="BuildingBase" Name="LastAutumn_UpgradeProject" Abstract="True">
     <description>Deliver materials and complete construction to upgrade the energy tower at this site.</description>
     <thingClass>LastAutumn.Building_EnergyTowerUpgrade</thingClass>
@@ -128,10 +145,13 @@
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
     </graphicData>
     <costList>
-      <Steel>80</Steel>
+      <LastAutumn_PrefabricatedMaterial>2000</LastAutumn_PrefabricatedMaterial>
+      <LastAutumn_EnergyTowerBlueprintBoiler>1</LastAutumn_EnergyTowerBlueprintBoiler>
+      <ComponentSpacer>20</ComponentSpacer>
+      <LastAutumn_EnergyTowerCore>1</LastAutumn_EnergyTowerCore>
     </costList>
     <statBases>
-      <WorkToBuild>800</WorkToBuild>
+      <WorkToBuild>200000</WorkToBuild>
     </statBases>
   </ThingDef>
   <ThingDef ParentName="LastAutumn_UpgradeProject">
