@@ -50,10 +50,11 @@
     <entryCutscene>LastAutumn_Chapter3Intro</entryCutscene>
     <randomIncidents>
       <add>
-        <li>LastAutumn_CommsTowerCollapse</li>
         <li>LastAutumn_RefugeesArrive</li>
       </add>
       <remove>
+        <!-- Clear the earlier unlock when reloading an existing chapter 3 save. -->
+        <li>LastAutumn_CommsTowerCollapse</li>
         <li>LastAutumn_LostSurveyors</li>
       </remove>
     </randomIncidents>
@@ -72,6 +73,11 @@
     <minConcealment>0.1</minConcealment>
     <maxConcealment>0.65</maxConcealment>
     <entryCutscene>LastAutumn_Chapter4Intro</entryCutscene>
+    <randomIncidents>
+      <add>
+        <li>LastAutumn_CommsTowerCollapse</li>
+      </add>
+    </randomIncidents>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
     </towerGraphic>
