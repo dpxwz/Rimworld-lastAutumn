@@ -197,6 +197,8 @@ public sealed class JobDriver_UpgradeEnergyTower : JobDriver_ConstructFinishFram
                 {
                     float ticksWorked = Mathf.Min(delta, (limit - frame.workDone) / speed);
                     frame.workDone = Mathf.Min(limit, frame.workDone + speed * delta);
+                    if (frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore)
+                        Current.Game.GetComponent<LastAutumnCampaign>().NotifyCoreProgress(frame);
                     pawn.skills?.Learn(SkillDefOf.Construction, 0.25f * ticksWorked);
                 }
             }

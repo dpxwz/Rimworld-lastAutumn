@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_Project141Recovery</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_Project141Recovery" />
+  </QuestScriptDef>
+
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_Project141Site</defName>
+    <label>Project 141 ruins</label>
+    <worldObjectClass>LastAutumn.Site_Project141</worldObjectClass>
+    <mapGenerator>LastAutumn_Project141Map</mapGenerator>
+  </WorldObjectDef>
+  <SitePartDef>
+    <defName>LastAutumn_Project141Ruins</defName>
+    <label>Project 141 ruins</label>
+    <description>An abandoned engineering camp. The damaged energy tower still stands in the middle of the yard.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+  <MapGeneratorDef>
+    <defName>LastAutumn_Project141Map</defName>
+    <genSteps>
+      <li>LastAutumn_Project141Layout</li>
+      <li>Fog</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <GenStepDef>
+    <defName>LastAutumn_Project141Layout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_Project141Ruins" />
+    <!-- The engine appends biome and tile steps even for a dedicated map generator. -->
+    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
+      <li>AncientDrillPlatform</li>
+      <li>AncientExcavator</li>
+      <li>AncientExplosivesCrate</li>
+      <li>AncientMiningCharge</li>
+      <li>AncientRuins_Scarlands</li>
+      <li>AncientTuneller</li>
+      <li>CratersLarge</li>
+      <li>CratersMedium</li>
+      <li>CratersSmall</li>
+      <li>FrozenRuins</li>
+      <li>GeothermalVents</li>
+      <li>Glaciers</li>
+      <li>GrasslandsElevationReduction</li>
+      <li>ScarlandsJunkClusters</li>
+      <li>ScarlandsJunkPrefabs</li>
+    </preventsGenSteps>
+  </GenStepDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_DamagedEnergyTower</defName>
+    <label>damaged energy tower</label>
+    <description>The boiler is cold and the tower has fallen silent. Its engineering archive may still hold a usable blueprint.</description>
+    <thingClass>LastAutumn.Building_DamagedEnergyTower</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Damaged</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8, 12)</drawSize>
+      <drawOffset>(0, 0, 3)</drawOffset>
+    </graphicData>
+    <size>(7, 7)</size>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases><Flammability>0</Flammability></statBases>
+    <building><deconstructible>false</deconstructible></building>
+  </ThingDef>
+  <JobDef>
+    <defName>LastAutumn_ExtractBoilerBlueprint</defName>
+    <driverClass>LastAutumn.JobDriver_ExtractBoilerBlueprint</driverClass>
+    <reportString>extracting the blueprint from TargetA.</reportString>
+  </JobDef>
+</Defs>

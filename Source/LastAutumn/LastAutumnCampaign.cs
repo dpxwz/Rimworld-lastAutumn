@@ -26,6 +26,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool mineralProspectingPending;
     private int deserterQuestTick = -1;
     private bool deserterQuestIssued;
+    private bool project141Issued;
+    private bool project141Pending;
 
     public LastAutumnCampaign(Game game)
     {
@@ -111,6 +113,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
         Scribe_Values.Look(ref deserterQuestTick, "deserterQuestTick", -1);
         Scribe_Values.Look(ref deserterQuestIssued, "deserterQuestIssued");
+        Scribe_Values.Look(ref project141Issued, "project141Issued");
+        Scribe_Values.Look(ref project141Pending, "project141Pending");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -152,12 +156,41 @@ public sealed class LastAutumnCampaign : GameComponent
             deserterQuestTick = Find.TickManager.TicksGame;
 
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
+        if (!project141Issued && currentChapter?.number == 3 && tower?.Spawned == true &&
+            tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore) is Frame frame)
+            NotifyCoreProgress(frame);
+        if (!project141Issued && currentChapter?.number >= 4)
+            project141Pending = true;
     }
 
     public override void GameComponentTick()
     {
         TryIssueMineralProspecting();
         TryIssueDeserterQuest();
+        TryIssueProject141Recovery();
+    }
+
+    private void TryIssueProject141Recovery()
+    {
+        if (!project141Pending || (tower?.Map ?? Find.AnyPlayerHomeMap) is not Map map)
+            return;
+        var slate = new Slate();
+        slate.Set("map", map);
+        Quest quest = QuestGen.Generate(LastAutumnDefs.LastAutumn_Project141Recovery, slate);
+        if (quest == null)
+            return;
+        Find.QuestManager.Add(quest);
+        project141Issued = true;
+        project141Pending = false;
+        QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    internal void NotifyCoreProgress(Frame frame)
+    {
+        if (!project141Issued && currentChapter?.number == 3 && tower?.Spawned == true &&
+            frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore && frame.PercentComplete >= 0.25f &&
+            frame.Map == tower.Map && frame.Position == tower.Position && frame.Faction == tower.Faction)
+            project141Pending = true;
     }
 
     private void TryIssueMineralProspecting()
@@ -300,6 +333,8 @@ public sealed class LastAutumnCampaign : GameComponent
         currentChapter = next;
         if (next.number == 2)
             deserterQuestTick = Find.TickManager.TicksGame + DeserterQuestDelayTicks;
+        if (next.number == 4 && !project141Issued)
+            project141Pending = true;
 
         Current.Game?.GetComponent<LastAutumnConcealment>()?.OnChapterEntered(next, previous == null);
         next.fixedIncidents?.ApplyTo(fixedIncidentPool);
