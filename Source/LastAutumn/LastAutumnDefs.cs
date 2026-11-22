@@ -40,6 +40,8 @@ public static class LastAutumnDefs
     public static HistoryEventDef LastAutumn_OverdueSupplyRecovery;
     public static HistoryEventDef LastAutumn_WinterTaxLowball;
     public static HistoryEventDef LastAutumn_WinterTaxUnderreportExposed;
+    public static HistoryEventDef LastAutumn_WinterTaxThreatenedAuditorEscaped;
+    public static HistoryEventDef LastAutumn_WinterTaxDeclarationOverdue;
     public static HistoryEventDef LastAutumn_OverdueWinterTaxCoal;
     public static HistoryEventDef LastAutumn_WinterTaxRefusedExplanation;
     public static HistoryEventDef LastAutumn_WinterTaxCorpseOverdue;

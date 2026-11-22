@@ -1,42 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_WinterTaxName>紧急冬税</LastAutumn_WinterTaxName>
-  <LastAutumn_WinterTaxDescription>鼠族王国严重低估了严冬中维持王都供暖所需的燃料消耗，如今王都的储煤已捉襟见肘，正在不惜一切手段从各地工程点与辖区搜刮足够的煤炭。\n\n王国按照殖民地财富征收煤矿（每 100,000 财富对应需要上缴 1,000 单位煤矿）。根据王国档案对本地财富（{0}）的估算，我们的应上缴基准值为 {1} 单位煤矿。\n\n请填报本殖民地自报的煤矿上缴数量。</LastAutumn_WinterTaxDescription>
-  <LastAutumn_WinterTaxDescription_Auditing>我们向王国自报了 {1} 单位的煤矿上缴额度（应上缴基准值：{2} 单位）。由于申报数额明显偏低，鼠族王国派出了审计官 {0} 前来现场核查。\n\n我们必须在 {0} 完成核查离开前采取行动：要么花费 {3} 白银贿赂审计官，要么拘捕审计官并伪造其意外死亡（如屋顶坍塌或低温症）。如果让审计官自然离开殖民地，我们的瞒报将被当场揭穿！</LastAutumn_WinterTaxDescription_Auditing>
-  <LastAutumn_WinterTaxDescription_Imprisoned>审计官 {0} 已被我们拘捕关押（自报煤矿额度：{1} 单位，应缴基准：{2} 单位）。\n\n请伪造审计官的意外死亡（屋顶坍塌伤害或低温症），随后通过鼠族王国通讯电台向王国解释审计官的死因。</LastAutumn_WinterTaxDescription_Imprisoned>
-  <LastAutumn_WinterTaxDescription_AuditorDead>审计官 {0} 已经死亡（自报煤矿额度：{1} 单位，应缴基准：{2} 单位）。\n\n请通过鼠族王国通讯电台解锁的“解释审计官死因”选项向王国做出交代。</LastAutumn_WinterTaxDescription_AuditorDead>
+  <LastAutumn_WinterTaxDescription>鼠族王国严重低估了严冬中维持王都供暖所需的燃料消耗，如今王都的储煤已捉襟见肘，正在不惜一切手段从各地工程点与辖区搜刮足够的煤炭。\n\n王国按照殖民地财富征收煤矿（每 100,000 财富对应需要上缴 1,000 单位煤矿）。根据王国档案对本地财富（{0}）的估算，我们的应上缴基准值为 {1} 单位煤矿。\n\n请在 24 小时内填报煤矿上缴数量。逾期将扣除 {2} 点王国好感，冬税任务随即结束。</LastAutumn_WinterTaxDescription>
+  <LastAutumn_WinterTaxDescription_Auditing>我们向王国自报了 {1} 单位煤矿（应缴基准为 {2} 单位）。王国认为数额偏低，派审计官 {0} 来核查。\n\n你可以花费 {3} 白银贿赂审计官。审计官活着离开会揭穿瞒报，受威胁后逃脱的处罚更重。拘禁审计官或审计官死亡后，你有 24 小时通过王国通讯电台作出解释。</LastAutumn_WinterTaxDescription_Auditing>
+  <LastAutumn_WinterTaxDescription_Imprisoned>审计官 {0} 已被拘禁（自报 {1} 单位，应缴基准 {2} 单位）。\n\n请在 24 小时内通过鼠族王国通讯电台使用“解释审计官死因”。可以在审计官还活着时申报死因，随后按期移交遗体。拒绝解释、逾期或失去对审计官的控制都会扣除 {3} 点王国好感。</LastAutumn_WinterTaxDescription_Imprisoned>
+  <LastAutumn_WinterTaxDescription_AuditorDead>审计官 {0} 已经死亡（自报 {1} 单位，应缴基准 {2} 单位）。\n\n请在截止前通过鼠族王国通讯电台使用“解释审计官死因”。期限自拘禁或死亡中先发生的一刻起算，共 24 小时。拒绝解释或逾期都会扣除 {3} 点王国好感。</LastAutumn_WinterTaxDescription_AuditorDead>
 
   <LastAutumn_WinterTaxOpenDialogButton>填报煤矿上缴数量</LastAutumn_WinterTaxOpenDialogButton>
-  <LastAutumn_WinterTaxDialogBody>鼠族王国低估了维持王都供暖所需的资源，现在正在尽一切手段收集足够王都供暖的煤炭。\n\n王国按照财富征收煤矿：每 10 万财富对应需要上缴 1000 单位煤矿。请填入本殖民地自报的煤矿上缴数量：\n\n当前殖民地财富：{0}\n按财富应上缴煤矿基准：{1} 单位\n当前殖民地库存煤矿：{2} 单位</LastAutumn_WinterTaxDialogBody>
+  <LastAutumn_WinterTaxDialogBody>鼠族王国正在征收维持王都供暖所需的煤矿。殖民地每 10 万财富对应 1000 单位应缴煤矿。\n\n当前殖民地财富：{0}\n按财富应上缴煤矿基准：{1} 单位\n当前殖民地库存煤矿：{2} 单位\n申报剩余时间：{3}</LastAutumn_WinterTaxDialogBody>
+  <LastAutumn_WinterTaxDeclarationTimeLeft>申报剩余时间：{0}</LastAutumn_WinterTaxDeclarationTimeLeft>
+  <LastAutumn_WinterTaxExplanationTimeLeft>解释审计官死因剩余时间：{0}</LastAutumn_WinterTaxExplanationTimeLeft>
   <LastAutumn_WinterTaxInputLabel>自报上缴煤矿数量（占应缴值 {0}）：</LastAutumn_WinterTaxInputLabel>
   <LastAutumn_WinterTaxConfirmButton>确认上报</LastAutumn_WinterTaxConfirmButton>
-  <LastAutumn_WinterTaxLowballTitle>来自王都的斥责</LastAutumn_WinterTaxLowballTitle>
   <LastAutumn_WinterTaxLowballReply>“你他妈骗鬼呢？！”\n\n上头看到你只报了 {0} 单位煤矿（应缴基准 {1} 单位），当场在通讯里破口大骂。鼠族王国好感度 −{2}，并勒令你立刻重新填报！</LastAutumn_WinterTaxLowballReply>
+  <LastAutumn_WinterTaxDeclarationOverdueLetterLabel>冬税逾期未申报</LastAutumn_WinterTaxDeclarationOverdueLetterLabel>
+  <LastAutumn_WinterTaxDeclarationOverdueLetterText>我们未在 24 小时内填报冬税额度。鼠族王国好感度 −{0}，本次冬税征收结束。</LastAutumn_WinterTaxDeclarationOverdueLetterText>
 
   <LastAutumn_WinterTaxAuditorLetterLabel>王国审计官到访</LastAutumn_WinterTaxAuditorLetterLabel>
-  <LastAutumn_WinterTaxAuditorLetterText>由于我们上报的冬税煤矿额度（{1} 单位）明显低于按财富测算的应上缴值（{2} 单位），鼠族王国派来了审计官 {0} 前往殖民地进行实地核查。\n\n{0} 将在殖民地内游荡视察数小时后离开。你必须尽快做出抉择：\n• 派遣殖民者与 {0} 交谈并花费 {3} 白银加以贿赂；\n• 或者拘捕、囚禁 {0} 并伪造其意外死亡（屋顶坍塌或低温症），再通过王国通讯电台搪塞过去。\n\n注意：如果让审计官自然离开或逃脱殖民地，我们的虚假上报将被彻底揭穿！（对审计官的攻击、拘捕、杀死或手术均不会直接扣除阵营好感。）</LastAutumn_WinterTaxAuditorLetterText>
+  <LastAutumn_WinterTaxAuditorLetterText>由于我们上报的冬税煤矿额度（{1} 单位）明显低于应上缴值（{2} 单位），鼠族王国派审计官 {0} 来现场核查。\n\n{0} 将在殖民地视察数小时后离开。你可以派殖民者与 {0} 交谈并花费 {3} 白银贿赂对方。拘禁审计官或审计官死亡后，你有 24 小时通过王国通讯电台作出解释。\n\n审计官活着离开会揭穿瞒报，受威胁后逃脱的处罚更重。</LastAutumn_WinterTaxAuditorLetterText>
   <LastAutumn_WinterTaxAuditorDialogue>审计官 {0} 正在拿着账本核对殖民地的实际资产（你们自报了 {1} 单位煤矿，而按财富估算应缴 {2} 单位）。\n\n如果能塞给审计官 {3} 白银的“封口费”，这笔烂账或许就能在报告上平掉……</LastAutumn_WinterTaxAuditorDialogue>
   <LastAutumn_WinterTaxAuditorBribe>贿赂审计官（{0} 白银）</LastAutumn_WinterTaxAuditorBribe>
   <LastAutumn_WinterTaxAuditorBribed>审计官 {0} 心照不宣地收下了白银，在核查报告上签了字，随即动身离开殖民地。</LastAutumn_WinterTaxAuditorBribed>
   <LastAutumn_WinterTaxAuditorFinishedLeaving>审计官 {0} 已完成殖民地资产核查，正在离开殖民地！</LastAutumn_WinterTaxAuditorFinishedLeaving>
   <LastAutumn_WinterTaxAuditorFleeing>审计官 {0} 受到了威胁，正试图逃离殖民地！</LastAutumn_WinterTaxAuditorFleeing>
-  <LastAutumn_WinterTaxAuditorImprisonedMsg>审计官 {0} 已被关押。请伪造其意外死亡（屋顶坍塌或低温症），随后通过鼠族王国通讯电台解释死因。</LastAutumn_WinterTaxAuditorImprisonedMsg>
-  <LastAutumn_WinterTaxAuditorDeadRadioHint>审计官 {0} 已死亡。现在可以通过鼠族王国通讯电台解释审计官死因。</LastAutumn_WinterTaxAuditorDeadRadioHint>
+  <LastAutumn_WinterTaxAuditorImprisonedMsg>审计官 {0} 已被关押。请在 24 小时内通过鼠族王国通讯电台解释审计官死因。</LastAutumn_WinterTaxAuditorImprisonedMsg>
+  <LastAutumn_WinterTaxAuditorDeadRadioHint>审计官 {0} 已死亡。请在截止前通过鼠族王国通讯电台解释审计官死因。</LastAutumn_WinterTaxAuditorDeadRadioHint>
 
   <LastAutumn_WinterTaxExposedLetterLabel>冬税瞒报败露</LastAutumn_WinterTaxExposedLetterLabel>
   <LastAutumn_WinterTaxExposedLetterText>审计官 {0} 离开了我们的殖民地，并将核查结果如实上报给了王都。王国发现我们虚报了冬税份额（自报 {1} 单位，实际应缴 {2} 单位），鼠族王国好感度 −{3}。\n\n王国现已下达强制征收令，要求我们按 100% 应上缴值（{2} 单位煤矿）如数上缴！</LastAutumn_WinterTaxExposedLetterText>
+  <LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText>审计官 {0} 在受到威胁后逃脱，向王都报告了经过，并揭穿了我们的瞒报（自报 {1} 单位，实际应缴 {2} 单位）。鼠族王国好感度 −{3}。\n\n王国已下达强制征收令，要求按应缴基准的 100% 上缴（{2} 单位煤矿）。</LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText>
 
   <LastAutumn_KingdomRadioExplainAuditorDeath>解释审计官死因</LastAutumn_KingdomRadioExplainAuditorDeath>
-  <LastAutumn_KingdomRadioAuditorNotDeadYet>审计官尚未死亡</LastAutumn_KingdomRadioAuditorNotDeadYet>
-  <LastAutumn_WinterTaxRadioExplainPrompt>王都审计署正在追问审计官 {0} 为何迟迟没有发回核查报告。你打算如何解释审计官的死因？</LastAutumn_WinterTaxRadioExplainPrompt>
+  <LastAutumn_WinterTaxRadioExplainPrompt>王都审计署正在追问审计官 {0} 为何迟迟没有发回核查报告。你打算如何解释审计官的死因？\n\n剩余时间：{1}</LastAutumn_WinterTaxRadioExplainPrompt>
   <LastAutumn_WinterTaxRadioRefuseExplain>拒绝解释审计官死亡原因</LastAutumn_WinterTaxRadioRefuseExplain>
   <LastAutumn_WinterTaxRadioFakeDeath>伪造死亡原因</LastAutumn_WinterTaxRadioFakeDeath>
-  <LastAutumn_WinterTaxRadioFakePrompt>请选择要向鼠族王国上报的审计官 {0} 死亡原因：</LastAutumn_WinterTaxRadioFakePrompt>
+  <LastAutumn_WinterTaxRadioFakePrompt>请选择要向鼠族王国上报的审计官 {0} 死因。\n\n剩余时间：{1}</LastAutumn_WinterTaxRadioFakePrompt>
   <LastAutumn_WinterTaxRadioClaimRoofCollapse>称审计官因工地意外而死（死因为屋顶坍塌伤害）</LastAutumn_WinterTaxRadioClaimRoofCollapse>
   <LastAutumn_WinterTaxRadioClaimHypothermia>称审计官在路上因寒冷而死（死因为低温症）</LastAutumn_WinterTaxRadioClaimHypothermia>
 
-  <LastAutumn_WinterTaxRefusedExplainLetterLabel>拒绝解释审计官死因</LastAutumn_WinterTaxRefusedExplainLetterLabel>
-  <LastAutumn_WinterTaxRefusedExplainLetterText>我们公然拒绝向王都解释审计官 {0} 的死因。王都审计署对此震怒不已，鼠族王国好感度 −{1}。\n\n由于死无对证，王国暂按我们原先自申报的份额（{2} 单位煤矿）下达了冬税上缴期限。</LastAutumn_WinterTaxRefusedExplainLetterText>
+  <LastAutumn_WinterTaxRefusedExplainLetterLabel>审计官去向未获交代</LastAutumn_WinterTaxRefusedExplainLetterLabel>
+  <LastAutumn_WinterTaxRefusedExplainLetterText>我们拒绝向王都解释审计官 {0} 的去向。王都审计署对此震怒不已，鼠族王国好感度 −{1}。</LastAutumn_WinterTaxRefusedExplainLetterText>
+  <LastAutumn_WinterTaxExplanationOverdueLetterText>我们未在 24 小时内向王都解释审计官 {0} 的去向。王国视为拒绝解释，鼠族王国好感度 −{1}。</LastAutumn_WinterTaxExplanationOverdueLetterText>
+  <LastAutumn_WinterTaxAuditorLostLetterText>审计官 {0} 被拘禁后脱离了我们的控制。王国视为拒绝解释，鼠族王国好感度 −{1}。</LastAutumn_WinterTaxAuditorLostLetterText>
+  <LastAutumn_WinterTaxRefusedExplainCoalFollowUp>王国按我们原先自报的份额征收冬税，要求上缴 {0} 单位煤矿。</LastAutumn_WinterTaxRefusedExplainCoalFollowUp>
 
   <LastAutumn_WinterTaxCoalDeliveryName>煤矿上缴</LastAutumn_WinterTaxCoalDeliveryName>
   <LastAutumn_WinterTaxCoalDeliveryDesc>鼠族王国的紧急冬税征收令已正式生效。我们必须在 {1} 天内上缴 {0} 单位煤矿，以支援王都的供暖需求。\n\n按时完成上缴将获得 {2} 点王国贡献奖励。若任务过期未能按时上缴，鼠族王国好感度将扣除 {3} 点。\n\n请将至少 {0} 单位煤矿放置在已通电的轨道贸易信标覆盖范围内，再从任务页点击提交。</LastAutumn_WinterTaxCoalDeliveryDesc>

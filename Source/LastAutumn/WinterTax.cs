@@ -44,12 +44,14 @@ internal static class WinterTax
 
     internal const int CoalDeliveryDays = 14;
     internal const int CorpseDeliveryDays = 7;
+    internal const int ResponseDeadlineTicks = GenDate.TicksPerDay;
 
     internal const int MinAuditDurationTicks = 8 * GenDate.TicksPerHour;
     internal const int MaxAuditDurationTicks = 12 * GenDate.TicksPerHour;
 
     internal const int LowballGoodwillPenalty = 10;
     internal const int UnderreportExposedGoodwillPenalty = 15;
+    internal const int ThreatenedAuditorEscapedGoodwillPenalty = 50;
     internal const int CoalOverdueGoodwillPenalty = 30;
     internal const int RefusedExplanationGoodwillPenalty = 50;
     internal const int CorpseOverdueGoodwillPenalty = 50;
@@ -96,7 +98,7 @@ internal static class WinterTax
         ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("RatkinColonist")
         ?? PawnKindDefOf.Villager;
 
-    internal static QuestPart_WinterTax FindActiveAuditorQuestPart()
+    internal static QuestPart_WinterTax FindAuditorAwaitingExplanation()
     {
         List<Quest> quests = Find.QuestManager?.QuestsListForReading;
         if (quests == null)
@@ -108,9 +110,7 @@ internal static class WinterTax
             if (quest?.State != QuestState.Ongoing)
                 continue;
 
-            if (quest.TryGetFirstPartOfType(out QuestPart_WinterTax part) &&
-                part.Stage is WinterTaxStage.AuditorInspecting or WinterTaxStage.AwaitingDeathExplanation &&
-                part.Auditor != null)
+            if (quest.TryGetFirstPartOfType(out QuestPart_WinterTax part) && part.ShouldShowRadioExplanationOption)
             {
                 return part;
             }
@@ -165,9 +165,34 @@ internal static class WinterTax
         return false;
     }
 
-    internal static Quest GiveCoalDeliveryQuest(Map map, int coalRequired, int expectedCoal)
+    internal static QuestPart_WinterTaxCorpseDelivery FindActiveCorpseDelivery(Pawn auditor)
     {
-        if (LastAutumnCampaign.KingdomIsHostile || LastAutumnDefs.LastAutumn_WinterTaxCoalDelivery == null)
+        List<Quest> quests = Find.QuestManager?.QuestsListForReading;
+        if (quests == null)
+            return null;
+
+        for (int i = quests.Count - 1; i >= 0; i--)
+        {
+            if (quests[i]?.State == QuestState.Ongoing &&
+                quests[i].TryGetFirstPartOfType(out QuestPart_WinterTaxCorpseDelivery part) && part.Auditor == auditor)
+            {
+                return part;
+            }
+        }
+        return null;
+    }
+
+    internal static bool HasAuditorInCustody(Pawn auditor) =>
+        auditor is { Destroyed: false, IsPrisonerOfColony: true } && !auditor.guest.Released &&
+        (auditor.SpawnedOrAnyParentSpawned || auditor.GetCaravan()?.IsPlayerControlled == true ||
+         ThingOwnerUtility.GetAnyParent<TravellingTransporters>(auditor)?.IsPlayerControlled == true);
+
+    internal static string AuditorName(Pawn auditor) => auditor?.Name?.ToStringShort ?? auditor?.LabelShort ?? "";
+
+    internal static Quest GiveCoalDeliveryQuest(Map map, int coalRequired, int expectedCoal, bool enforceAfterHostility = false)
+    {
+        if ((!enforceAfterHostility && LastAutumnCampaign.KingdomIsHostile) ||
+            LastAutumnDefs.LastAutumn_WinterTaxCoalDelivery == null)
             return null;
 
         Map resolvedMap = map ?? Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.Map ?? Find.AnyPlayerHomeMap;
@@ -184,6 +209,27 @@ internal static class WinterTax
         if (quest != null && !quest.hidden)
             QuestUtility.SendLetterQuestAvailable(quest);
         return quest;
+    }
+
+    internal static void ResolveUnansweredAudit(Quest quest, Map map, Pawn auditor, Faction kingdom,
+        int declaredCoal, int expectedCoal, string letterTextKey)
+    {
+        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
+        if (resolvedKingdom != null)
+        {
+            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -RefusedExplanationGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_WinterTaxRefusedExplanation);
+        }
+
+        Quest coalQuest = GiveCoalDeliveryQuest(map, declaredCoal, expectedCoal);
+        TaggedString explanation = letterTextKey.Translate(AuditorName(auditor), RefusedExplanationGoodwillPenalty);
+        if (coalQuest != null)
+            explanation += "\n\n" + "LastAutumn_WinterTaxRefusedExplainCoalFollowUp".Translate(declaredCoal);
+
+        Find.LetterStack?.ReceiveLetter(
+            "LastAutumn_WinterTaxRefusedExplainLetterLabel".Translate(), explanation,
+            LetterDefOf.NegativeEvent, LookTargets.Invalid, relatedFaction: resolvedKingdom, quest: quest);
+        quest.End(QuestEndOutcome.Fail, sendLetter: false);
     }
 
     internal static Quest GiveCorpseDeliveryQuest(Map map, Pawn auditor, ClaimedDeathCause claimedCause,
@@ -245,6 +291,26 @@ internal static class WinterTax
                 return true;
         }
         return false;
+    }
+
+    internal static ActualDeathCause IdentifyDeathCause(Pawn auditor, DamageInfo? dinfo, Hediff exactCulprit,
+        bool tookRoofCollapseDamage)
+    {
+        bool collapseHit = dinfo.HasValue &&
+                           (dinfo.Value.Category == DamageInfo.SourceCategory.Collapse ||
+                            (dinfo.Value.Def == DamageDefOf.Crush && dinfo.Value.Instigator == null && dinfo.Value.Weapon == null));
+        bool weaponFatal = dinfo.HasValue && !collapseHit &&
+                           (dinfo.Value.Instigator != null || dinfo.Value.Weapon != null ||
+                            dinfo.Value.Def == DamageDefOf.ExecutionCut || dinfo.Value.Def == DamageDefOf.SurgicalCut);
+
+        if (collapseHit || (tookRoofCollapseDamage && !weaponFatal))
+            return ActualDeathCause.RoofCollapse;
+
+        if (exactCulprit?.def == HediffDefOf.Hypothermia ||
+            (!weaponFatal && auditor?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Hypothermia) is Hediff h && h.Severity >= 0.6f))
+            return ActualDeathCause.Hypothermia;
+
+        return ActualDeathCause.Other;
     }
 
     internal static bool DoesDeathCauseMatch(Pawn auditor, ClaimedDeathCause claimedCause,
@@ -363,7 +429,7 @@ public sealed class QuestNode_WinterTax : QuestNode
 
         slate.Set("resolvedQuestName", "LastAutumn_WinterTaxName".Translate().RawText);
         slate.Set("resolvedQuestDescription", "LastAutumn_WinterTaxDescription".Translate(
-            wealth.ToStringMoney(), expectedCoal).RawText);
+            wealth.ToStringMoney(), expectedCoal, WinterTax.CoalOverdueGoodwillPenalty).RawText);
 
         var part = quest.AddPart<QuestPart_WinterTax>();
         part.inSignalEnable = quest.InitiateSignal;
@@ -386,7 +452,8 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
     internal Pawn auditor;
     internal bool bribed;
     internal bool hostileActionTaken;
-    internal bool auditorImprisonedNotified;
+    private bool auditorWasImprisoned;
+    private int responseDeadlineTick = -1;
     internal bool tookRoofCollapseDamage;
     internal ActualDeathCause actualDeathCause = ActualDeathCause.Unknown;
 
@@ -395,12 +462,22 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
     internal int ExpectedCoal => expectedCoal;
     internal int DeclaredCoal => declaredCoal;
     internal int BribeCost => WinterTax.CalculateBribeCost(expectedCoal, declaredCoal);
+    internal int ResponseTicksRemaining => responseDeadlineTick < 0
+        ? WinterTax.ResponseDeadlineTicks
+        : Math.Max(0, responseDeadlineTick - Find.TickManager.TicksGame);
 
     internal bool ShouldShowRadioExplanationOption =>
-        quest?.State == QuestState.Ongoing &&
-        (stage == WinterTaxStage.AwaitingDeathExplanation ||
-         (stage == WinterTaxStage.AuditorInspecting &&
-          (hostileActionTaken || auditor?.Dead == true || auditor?.IsPrisonerOfColony == true)));
+        quest?.State == QuestState.Ongoing && stage == WinterTaxStage.AwaitingDeathExplanation &&
+        ResponseTicksRemaining > 0 && (auditor?.Dead == true || WinterTax.HasAuditorInCustody(auditor));
+
+    public override string ExpiryInfoPart => stage switch
+    {
+        WinterTaxStage.AwaitingDeclaration => "LastAutumn_WinterTaxDeclarationTimeLeft".Translate(
+            ResponseTicksRemaining.ToStringTicksToPeriod()),
+        WinterTaxStage.AwaitingDeathExplanation => "LastAutumn_WinterTaxExplanationTimeLeft".Translate(
+            ResponseTicksRemaining.ToStringTicksToPeriod()),
+        _ => null
+    };
 
     public override IEnumerable<Faction> InvolvedFactions
     {
@@ -440,12 +517,23 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
             declaredCoal = expectedCoal;
         }
 
+        StartDeclarationDeadline();
         OpenDeclarationDialog();
+    }
+
+    private void StartDeclarationDeadline()
+    {
+        responseDeadlineTick = Find.TickManager.TicksGame + WinterTax.ResponseDeadlineTicks;
+        quest.description = "LastAutumn_WinterTaxDescription".Translate(
+            wealthSnapshot.ToStringMoney(), expectedCoal, WinterTax.CoalOverdueGoodwillPenalty).RawText;
     }
 
     internal void OpenDeclarationDialog()
     {
         if (quest?.State != QuestState.Ongoing || stage != WinterTaxStage.AwaitingDeclaration)
+            return;
+
+        if (TryExpireDeclaration())
             return;
 
         if (Find.WindowStack != null && !Find.WindowStack.IsOpen<Dialog_WinterTaxDeclaration>())
@@ -455,7 +543,7 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
     internal bool SubmitDeclaration(int value, out string lowballReply)
     {
         lowballReply = null;
-        if (quest?.State != QuestState.Ongoing || stage != WinterTaxStage.AwaitingDeclaration)
+        if (quest?.State != QuestState.Ongoing || stage != WinterTaxStage.AwaitingDeclaration || TryExpireDeclaration())
             return true;
 
         int clamped = Math.Max(0, value);
@@ -494,6 +582,30 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
 
         stage = WinterTaxStage.AuditorInspecting;
         SpawnAuditor();
+        return true;
+    }
+
+    private bool TryExpireDeclaration()
+    {
+        // Saves made before the deadline was introduced receive a full day to respond.
+        if (responseDeadlineTick < 0)
+            StartDeclarationDeadline();
+        if (ResponseTicksRemaining > 0)
+            return false;
+
+        stage = WinterTaxStage.Resolved;
+        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
+        if (resolvedKingdom != null)
+        {
+            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.CoalOverdueGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_WinterTaxDeclarationOverdue);
+        }
+
+        Find.LetterStack?.ReceiveLetter(
+            "LastAutumn_WinterTaxDeclarationOverdueLetterLabel".Translate(),
+            "LastAutumn_WinterTaxDeclarationOverdueLetterText".Translate(WinterTax.CoalOverdueGoodwillPenalty),
+            LetterDefOf.NegativeEvent, LookTargets.Invalid, relatedFaction: resolvedKingdom, quest: quest);
+        quest.End(QuestEndOutcome.Fail, sendLetter: false);
         return true;
     }
 
@@ -560,8 +672,38 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
 
     public override void QuestPartTick()
     {
-        if (quest?.State != QuestState.Ongoing || stage == WinterTaxStage.AwaitingDeclaration || stage == WinterTaxStage.Resolved)
+        if (quest?.State != QuestState.Ongoing || stage == WinterTaxStage.Resolved)
             return;
+
+        if (stage == WinterTaxStage.AwaitingDeclaration)
+        {
+            TryExpireDeclaration();
+            return;
+        }
+
+        if (stage == WinterTaxStage.AwaitingDeathExplanation)
+        {
+            CheckExplanationDeadlineAndCustody();
+            return;
+        }
+
+        if (auditor?.Dead == true)
+        {
+            NotifyAuditorDied(null, null);
+            return;
+        }
+
+        if (WinterTax.HasAuditorInCustody(auditor))
+        {
+            NotifyAuditorImprisoned();
+            return;
+        }
+
+        if (auditorWasImprisoned)
+        {
+            ResolveUnansweredAudit(null, "LastAutumn_WinterTaxAuditorLostLetterText");
+            return;
+        }
 
         if (LastAutumnCampaign.KingdomIsHostile)
         {
@@ -570,47 +712,21 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
             return;
         }
 
-        if (stage == WinterTaxStage.AuditorInspecting)
+        if (auditor == null || (!auditor.Spawned && auditor.ParentHolder is not Pawn_CarryTracker))
         {
-            if (auditor == null)
-            {
-                NotifyAuditorExitedMapAlive();
-                return;
-            }
+            NotifyAuditorExitedMapAlive();
+            return;
+        }
 
-            if (auditor.Dead)
-            {
-                NotifyAuditorDied(null, null);
-                return;
-            }
-
-            // Prevent accidental hypothermia while the auditor is freely wandering outdoors in Chapter 3.
-            // Once imprisoned, downed, stripped, or walled in, the auditor can freeze to death normally.
-            if (auditor.Spawned && !auditor.IsPrisoner && !auditor.Downed &&
-                auditor.apparel?.WornApparelCount > 0 &&
-                auditor.GetLord()?.LordJob is LordJob_WinterTaxAuditor &&
-                auditor.CanReachMapEdge())
-            {
-                Hediff hypo = auditor.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
-                if (hypo != null && hypo.Severity > 0.05f)
-                    hypo.Severity = 0.05f;
-            }
-
-            if (auditor.IsPrisonerOfColony && !auditorImprisonedNotified)
-            {
-                auditorImprisonedNotified = true;
-                hostileActionTaken = true;
-                string auditorName = auditor.Name?.ToStringShort ?? auditor.LabelShort ?? "";
-                quest.description = "LastAutumn_WinterTaxDescription_Imprisoned".Translate(
-                    auditorName, declaredCoal, expectedCoal).RawText;
-                Messages.Message("LastAutumn_WinterTaxAuditorImprisonedMsg".Translate(auditorName),
-                    auditor, MessageTypeDefOf.NeutralEvent);
-            }
-
-            if (!auditor.Spawned && !auditor.Dead && auditor.ParentHolder is not Pawn_CarryTracker)
-            {
-                NotifyAuditorExitedMapAlive();
-            }
+        // Prevent accidental hypothermia while the auditor is freely wandering outdoors in Chapter 3.
+        if (auditor.Spawned && !auditor.IsPrisoner && !auditor.Downed &&
+            auditor.apparel?.WornApparelCount > 0 &&
+            auditor.GetLord()?.LordJob is LordJob_WinterTaxAuditor &&
+            auditor.CanReachMapEdge())
+        {
+            Hediff hypo = auditor.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+            if (hypo != null && hypo.Severity > 0.05f)
+                hypo.Severity = 0.05f;
         }
     }
 
@@ -630,115 +746,140 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
 
     internal void NotifyAuditorExitedMapAlive()
     {
-        if (stage != WinterTaxStage.AuditorInspecting || bribed || auditor?.Dead == true)
+        if (quest?.State != QuestState.Ongoing || stage != WinterTaxStage.AuditorInspecting ||
+            bribed || auditor?.Dead == true)
             return;
+
+        if (auditorWasImprisoned)
+        {
+            if (!WinterTax.HasAuditorInCustody(auditor))
+                ResolveUnansweredAudit(null, "LastAutumn_WinterTaxAuditorLostLetterText");
+            return;
+        }
 
         stage = WinterTaxStage.Resolved;
         Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
+        int goodwillPenalty = hostileActionTaken
+            ? WinterTax.ThreatenedAuditorEscapedGoodwillPenalty
+            : WinterTax.UnderreportExposedGoodwillPenalty;
         if (resolvedKingdom != null)
         {
-            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.UnderreportExposedGoodwillPenalty,
-                reason: LastAutumnDefs.LastAutumn_WinterTaxUnderreportExposed);
+            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -goodwillPenalty,
+                reason: hostileActionTaken
+                    ? LastAutumnDefs.LastAutumn_WinterTaxThreatenedAuditorEscaped
+                    : LastAutumnDefs.LastAutumn_WinterTaxUnderreportExposed);
         }
 
-        string auditorName = auditor?.Name?.ToStringShort ?? auditor?.LabelShort ?? "";
+        string letterTextKey = hostileActionTaken
+            ? "LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText"
+            : "LastAutumn_WinterTaxExposedLetterText";
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_WinterTaxExposedLetterLabel".Translate(),
-            "LastAutumn_WinterTaxExposedLetterText".Translate(
-                auditorName, declaredCoal, expectedCoal, WinterTax.UnderreportExposedGoodwillPenalty),
+            letterTextKey.Translate(WinterTax.AuditorName(auditor), declaredCoal, expectedCoal, goodwillPenalty),
             LetterDefOf.NegativeEvent,
             LookTargets.Invalid,
             relatedFaction: resolvedKingdom,
             quest: quest);
 
-        if (!LastAutumnCampaign.KingdomIsHostile)
-            WinterTax.GiveCoalDeliveryQuest(ResolveMap(), expectedCoal, expectedCoal);
+        WinterTax.GiveCoalDeliveryQuest(ResolveMap(), expectedCoal, expectedCoal, enforceAfterHostility: hostileActionTaken);
 
         if (quest?.State == QuestState.Ongoing)
             quest.End(QuestEndOutcome.Fail, sendLetter: false);
+    }
+
+    internal void NotifyAuditorImprisoned()
+    {
+        if (quest?.State != QuestState.Ongoing || stage != WinterTaxStage.AuditorInspecting)
+            return;
+
+        auditorWasImprisoned = true;
+        hostileActionTaken = true;
+        StartExplanationDeadline();
+        UpdateExplanationDescription(alive: true);
+        Messages.Message("LastAutumn_WinterTaxAuditorImprisonedMsg".Translate(WinterTax.AuditorName(auditor)),
+            auditor, MessageTypeDefOf.NeutralEvent);
     }
 
     internal void NotifyAuditorDied(DamageInfo? dinfo, Hediff exactCulprit)
     {
-        hostileActionTaken = true;
-        if (actualDeathCause == ActualDeathCause.Unknown)
-        {
-            bool collapseHit = dinfo.HasValue &&
-                               (dinfo.Value.Category == DamageInfo.SourceCategory.Collapse ||
-                                (dinfo.Value.Def == DamageDefOf.Crush && dinfo.Value.Instigator == null && dinfo.Value.Weapon == null));
-            bool weaponFatal = dinfo.HasValue &&
-                               !collapseHit &&
-                               (dinfo.Value.Instigator != null || dinfo.Value.Weapon != null ||
-                                dinfo.Value.Def == DamageDefOf.ExecutionCut || dinfo.Value.Def == DamageDefOf.SurgicalCut);
+        if (quest?.State != QuestState.Ongoing ||
+            stage is not (WinterTaxStage.AuditorInspecting or WinterTaxStage.AwaitingDeathExplanation))
+            return;
 
-            if (collapseHit || (tookRoofCollapseDamage && !weaponFatal))
-            {
-                actualDeathCause = ActualDeathCause.RoofCollapse;
-            }
-            else if (exactCulprit?.def == HediffDefOf.Hypothermia ||
-                     (!weaponFatal && auditor?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Hypothermia) is Hediff h && h.Severity >= 0.6f))
-            {
-                actualDeathCause = ActualDeathCause.Hypothermia;
-            }
-            else
-            {
-                actualDeathCause = ActualDeathCause.Other;
-            }
-        }
+        if (actualDeathCause == ActualDeathCause.Unknown)
+            actualDeathCause = WinterTax.IdentifyDeathCause(auditor, dinfo, exactCulprit, tookRoofCollapseDamage);
 
         if (stage == WinterTaxStage.AuditorInspecting)
+            StartExplanationDeadline();
+        UpdateExplanationDescription(alive: false);
+        Messages.Message("LastAutumn_WinterTaxAuditorDeadRadioHint".Translate(WinterTax.AuditorName(auditor)),
+            auditor?.Corpse != null ? new LookTargets(auditor.Corpse) : LookTargets.Invalid,
+            MessageTypeDefOf.NeutralEvent);
+    }
+
+    private void StartExplanationDeadline()
+    {
+        stage = WinterTaxStage.AwaitingDeathExplanation;
+        responseDeadlineTick = Find.TickManager.TicksGame + WinterTax.ResponseDeadlineTicks;
+    }
+
+    private void UpdateExplanationDescription(bool alive)
+    {
+        string descriptionKey = alive
+            ? "LastAutumn_WinterTaxDescription_Imprisoned"
+            : "LastAutumn_WinterTaxDescription_AuditorDead";
+        quest.description = descriptionKey.Translate(WinterTax.AuditorName(auditor), declaredCoal, expectedCoal,
+            WinterTax.RefusedExplanationGoodwillPenalty).RawText;
+    }
+
+    private bool CheckExplanationDeadlineAndCustody()
+    {
+        if (quest?.State != QuestState.Ongoing || stage != WinterTaxStage.AwaitingDeathExplanation)
+            return false;
+
+        bool alive = auditor?.Dead != true;
+        if (responseDeadlineTick < 0)
         {
-            stage = WinterTaxStage.AwaitingDeathExplanation;
-            string auditorName = auditor?.Name?.ToStringShort ?? auditor?.LabelShort ?? "";
-            quest.description = "LastAutumn_WinterTaxDescription_AuditorDead".Translate(
-                auditorName, declaredCoal, expectedCoal).RawText;
-            Messages.Message("LastAutumn_WinterTaxAuditorDeadRadioHint".Translate(auditorName),
-                auditor?.Corpse != null ? new LookTargets(auditor.Corpse) : LookTargets.Invalid,
-                MessageTypeDefOf.NeutralEvent);
+            StartExplanationDeadline();
+            UpdateExplanationDescription(alive);
         }
+
+        if (alive && !WinterTax.HasAuditorInCustody(auditor))
+        {
+            ResolveUnansweredAudit(null, "LastAutumn_WinterTaxAuditorLostLetterText");
+            return false;
+        }
+
+        if (ResponseTicksRemaining > 0)
+            return true;
+
+        ResolveUnansweredAudit(null, "LastAutumn_WinterTaxExplanationOverdueLetterText");
+        return false;
+    }
+
+    private void ResolveUnansweredAudit(Map map, string letterTextKey)
+    {
+        stage = WinterTaxStage.Resolved;
+        WinterTax.ResolveUnansweredAudit(quest, map ?? ResolveMap(), auditor, kingdom, declaredCoal, expectedCoal, letterTextKey);
     }
 
     internal void RefuseToExplainDeath(Map map)
     {
-        if (stage != WinterTaxStage.AwaitingDeathExplanation)
-            return;
-
-        stage = WinterTaxStage.Resolved;
-        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
-        if (resolvedKingdom != null)
-        {
-            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.RefusedExplanationGoodwillPenalty,
-                reason: LastAutumnDefs.LastAutumn_WinterTaxRefusedExplanation);
-        }
-
-        string auditorName = auditor?.Name?.ToStringShort ?? auditor?.LabelShort ?? "";
-        Find.LetterStack?.ReceiveLetter(
-            "LastAutumn_WinterTaxRefusedExplainLetterLabel".Translate(),
-            "LastAutumn_WinterTaxRefusedExplainLetterText".Translate(
-                auditorName, WinterTax.RefusedExplanationGoodwillPenalty, declaredCoal),
-            LetterDefOf.NegativeEvent,
-            LookTargets.Invalid,
-            relatedFaction: resolvedKingdom,
-            quest: quest);
-
-        if (!LastAutumnCampaign.KingdomIsHostile)
-            WinterTax.GiveCoalDeliveryQuest(map ?? ResolveMap(), declaredCoal, expectedCoal);
-
-        if (quest?.State == QuestState.Ongoing)
-            quest.End(QuestEndOutcome.Fail, sendLetter: false);
+        if (CheckExplanationDeadlineAndCustody())
+            ResolveUnansweredAudit(map, "LastAutumn_WinterTaxRefusedExplainLetterText");
     }
 
     internal void FabricateDeathCause(Map map, ClaimedDeathCause claimedCause)
     {
-        if (stage != WinterTaxStage.AwaitingDeathExplanation)
+        if (!CheckExplanationDeadlineAndCustody())
+            return;
+
+        if (WinterTax.GiveCorpseDeliveryQuest(map ?? ResolveMap(), auditor, claimedCause,
+                declaredCoal, expectedCoal, actualDeathCause, tookRoofCollapseDamage) == null)
             return;
 
         stage = WinterTaxStage.Resolved;
-        WinterTax.GiveCorpseDeliveryQuest(map ?? ResolveMap(), auditor, claimedCause,
-            declaredCoal, expectedCoal, actualDeathCause, tookRoofCollapseDamage);
-
-        if (quest?.State == QuestState.Ongoing)
-            quest.End(QuestEndOutcome.Success, sendLetter: false);
+        quest.End(QuestEndOutcome.Success, sendLetter: false);
     }
 
     public override void ExposeData()
@@ -753,7 +894,8 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
         Scribe_References.Look(ref auditor, "auditor", saveDestroyedThings: true);
         Scribe_Values.Look(ref bribed, "bribed");
         Scribe_Values.Look(ref hostileActionTaken, "hostileActionTaken");
-        Scribe_Values.Look(ref auditorImprisonedNotified, "auditorImprisonedNotified");
+        Scribe_Values.Look(ref auditorWasImprisoned, "auditorImprisonedNotified");
+        Scribe_Values.Look(ref responseDeadlineTick, "responseDeadlineTick", -1);
         Scribe_Values.Look(ref tookRoofCollapseDamage, "tookRoofCollapseDamage");
         Scribe_Values.Look(ref actualDeathCause, "actualDeathCause", ActualDeathCause.Unknown);
     }
@@ -765,6 +907,7 @@ public sealed class Dialog_WinterTaxDeclaration : Window
     private int inputValue;
     private string inputBuffer;
     private string errorReply;
+    private Vector2 scrollPosition;
 
     public Dialog_WinterTaxDeclaration(QuestPart_WinterTax taxPart)
     {
@@ -778,7 +921,7 @@ public sealed class Dialog_WinterTaxDeclaration : Window
         doCloseX = true;
     }
 
-    public override Vector2 InitialSize => new Vector2(540f, string.IsNullOrEmpty(errorReply) ? 380f : 440f);
+    public override Vector2 InitialSize => new Vector2(Math.Min(540f, UI.screenWidth), Math.Min(440f, UI.screenHeight));
 
     public override void DoWindowContents(Rect inRect)
     {
@@ -789,45 +932,22 @@ public sealed class Dialog_WinterTaxDeclaration : Window
             return;
         }
 
-        if (Event.current.type == EventType.KeyDown &&
-            (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter))
-        {
-            TrySubmit();
+        bool acceptPressed = Event.current.type == EventType.KeyDown &&
+            (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter);
+        if (acceptPressed)
             Event.current.Use();
-            return;
-        }
-
-        float curY = inRect.y;
 
         Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, curY, inRect.width, 34f), "LastAutumn_WinterTaxName".Translate());
-        curY += 38f;
+        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "LastAutumn_WinterTaxName".Translate());
 
         Text.Font = GameFont.Small;
-        Map map = taxPart.ResolveMap();
-        int availableCoal = 0;
-        if (map?.resourceCounter != null && LastAutumnDefs.LastAutumn_Coal != null)
-            availableCoal = map.resourceCounter.GetCount(LastAutumnDefs.LastAutumn_Coal);
-
-        string bodyText = "LastAutumn_WinterTaxDialogBody".Translate(
-            taxPart.wealthSnapshot.ToStringMoney(),
-            taxPart.ExpectedCoal,
-            availableCoal).Resolve();
-        float bodyHeight = Text.CalcHeight(bodyText, inRect.width);
-        Widgets.Label(new Rect(inRect.x, curY, inRect.width, bodyHeight), bodyText);
-        curY += bodyHeight + 12f;
-
-        if (!string.IsNullOrEmpty(errorReply))
-        {
-            GUI.color = ColorLibrary.RedReadable;
-            float errHeight = Text.CalcHeight(errorReply, inRect.width);
-            Widgets.Label(new Rect(inRect.x, curY, inRect.width, errHeight), errorReply);
-            GUI.color = Color.white;
-            curY += errHeight + 10f;
-        }
+        Rect submitRect = new Rect(inRect.center.x - 90f, inRect.yMax - 34f, 180f, 34f);
+        Rect inputRow = new Rect(inRect.x, submitRect.y - 54f, inRect.width, 44f);
+        Rect sliderRect = new Rect(inRect.x, inputRow.y - 32f, inRect.width, 28f);
+        float infoTop = inRect.y + 38f;
+        DrawDeclarationInfo(new Rect(inRect.x, infoTop, inRect.width, sliderRect.y - infoTop - 6f));
 
         int maxSlider = Math.Max(taxPart.ExpectedCoal * 2, 2000);
-        Rect sliderRect = new Rect(inRect.x, curY, inRect.width, 28f);
         int sliderVal = Mathf.Clamp(inputValue, 0, maxSlider);
         int slid = Mathf.RoundToInt(Widgets.HorizontalSlider(sliderRect, sliderVal, 0f, maxSlider,
             middleAlignment: true, leftAlignedLabel: "0", rightAlignedLabel: maxSlider.ToString(), roundTo: 1f));
@@ -836,20 +956,45 @@ public sealed class Dialog_WinterTaxDeclaration : Window
             inputValue = slid;
             inputBuffer = inputValue.ToString();
         }
-        curY += 36f;
 
-        Rect inputRow = new Rect(inRect.x, curY, inRect.width, 28f);
         Rect labelRect = new Rect(inputRow.x, inputRow.y, inputRow.width * 0.58f, inputRow.height);
-        Rect fieldRect = new Rect(labelRect.xMax + 8f, inputRow.y, inputRow.width * 0.42f - 8f, inputRow.height);
+        Rect fieldRect = new Rect(labelRect.xMax + 8f, inputRow.center.y - 14f, inputRow.width * 0.42f - 8f, 28f);
         Text.Anchor = TextAnchor.MiddleLeft;
         float ratio = taxPart.ExpectedCoal > 0 ? (float)inputValue / taxPart.ExpectedCoal : 0f;
         Widgets.Label(labelRect, "LastAutumn_WinterTaxInputLabel".Translate(ratio.ToStringPercent("F0")));
         Text.Anchor = TextAnchor.UpperLeft;
         Widgets.TextFieldNumeric(fieldRect, ref inputValue, ref inputBuffer, 0f, 1000000f);
 
-        Rect submitRect = new Rect(inRect.x + (inRect.width - 180f) * 0.5f, inRect.yMax - 34f, 180f, 34f);
-        if (Widgets.ButtonText(submitRect, "LastAutumn_WinterTaxConfirmButton".Translate()))
+        if (Widgets.ButtonText(submitRect, "LastAutumn_WinterTaxConfirmButton".Translate()) || acceptPressed)
             TrySubmit();
+    }
+
+    private void DrawDeclarationInfo(Rect rect)
+    {
+        Map map = taxPart.ResolveMap();
+        int availableCoal = 0;
+        if (map?.resourceCounter != null && LastAutumnDefs.LastAutumn_Coal != null)
+            availableCoal = map.resourceCounter.GetCount(LastAutumnDefs.LastAutumn_Coal);
+
+        string bodyText = "LastAutumn_WinterTaxDialogBody".Translate(
+            taxPart.wealthSnapshot.ToStringMoney(),
+            taxPart.ExpectedCoal,
+            availableCoal,
+            taxPart.ResponseTicksRemaining.ToStringTicksToPeriod()).Resolve();
+        float width = rect.width - 18f;
+        float bodyHeight = Text.CalcHeight(bodyText, width);
+        float replyHeight = errorReply.NullOrEmpty() ? 0f : Text.CalcHeight(errorReply, width);
+        float replyTop = bodyHeight + 8f;
+        Widgets.BeginScrollView(rect, ref scrollPosition, new Rect(0f, 0f, width, replyTop + replyHeight));
+        Widgets.Label(new Rect(0f, 0f, width, bodyHeight), bodyText);
+
+        if (replyHeight > 0f)
+        {
+            GUI.color = ColorLibrary.RedReadable;
+            Widgets.Label(new Rect(0f, replyTop, width, replyHeight), errorReply);
+            GUI.color = Color.white;
+        }
+        Widgets.EndScrollView();
     }
 
     private void TrySubmit()
@@ -861,13 +1006,7 @@ public sealed class Dialog_WinterTaxDeclaration : Window
         else
         {
             errorReply = reply;
-            if (!string.IsNullOrEmpty(reply))
-            {
-                Find.WindowStack?.Add(new Dialog_MessageBox(
-                    reply,
-                    "OK".Translate(),
-                    title: "LastAutumn_WinterTaxLowballTitle".Translate()));
-            }
+            scrollPosition.y = float.MaxValue;
         }
     }
 }
@@ -1332,6 +1471,7 @@ public sealed class QuestNode_WinterTaxCorpseDelivery : QuestNode
         objective.mapParent = map?.Parent;
         objective.kingdom = kingdom;
         objective.auditor = auditor;
+        objective.auditorAliveWhenReported = auditor is { Dead: false };
         objective.rendezvous = rendezvous;
         objective.claimedCause = claimedCause;
         objective.actualDeathCause = actualDeathCause;
@@ -1353,6 +1493,7 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
     internal MapParent mapParent;
     internal Faction kingdom;
     internal Pawn auditor;
+    internal bool auditorAliveWhenReported;
     internal WorldObject_KingdomRendezvous rendezvous;
     internal ClaimedDeathCause claimedCause = ClaimedDeathCause.RoofCollapse;
     internal ActualDeathCause actualDeathCause = ActualDeathCause.Unknown;
@@ -1399,6 +1540,19 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
             return corpse.InnerPawn == auditor;
 
         return corpse.InnerPawn.kindDef == LastAutumnDefs.LastAutumn_RatkinAuditor;
+    }
+
+    internal bool CheckLostAuditor()
+    {
+        if (resolved || quest.State != QuestState.Ongoing || !auditorAliveWhenReported ||
+            auditor?.Dead == true || WinterTax.HasAuditorInCustody(auditor))
+            return false;
+
+        resolved = true;
+        QuestPart_DestroyWorldObject.TryRemove(rendezvous);
+        WinterTax.ResolveUnansweredAudit(quest, ResolveMap(), auditor, kingdom, declaredCoal, expectedCoal,
+            "LastAutumn_WinterTaxAuditorLostLetterText");
+        return true;
     }
 
     internal void NotifyCorpseDelivered(Corpse corpse)
@@ -1483,7 +1637,7 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
 
     internal void NotifyDeadlineExpired()
     {
-        if (resolved)
+        if (resolved || CheckLostAuditor())
             return;
 
         resolved = true;
@@ -1527,6 +1681,7 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
         Scribe_References.Look(ref mapParent, "mapParent");
         Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_References.Look(ref auditor, "auditor", saveDestroyedThings: true);
+        Scribe_Values.Look(ref auditorAliveWhenReported, "auditorAliveWhenReported");
         Scribe_References.Look(ref rendezvous, "rendezvous");
         Scribe_Values.Look(ref claimedCause, "claimedCause", ClaimedDeathCause.RoofCollapse);
         Scribe_Values.Look(ref actualDeathCause, "actualDeathCause", ActualDeathCause.Unknown);
@@ -1631,7 +1786,11 @@ public sealed class WorldObject_KingdomRendezvous : WorldObject
     protected override void TickInterval(int delta)
     {
         base.TickInterval(delta);
-        if (!Spawned || Objective == null || Objective.IsResolved)
+        if (!Spawned)
+            return;
+
+        QuestPart_WinterTaxCorpseDelivery activeObjective = Objective;
+        if (activeObjective == null || activeObjective.IsResolved || activeObjective.CheckLostAuditor())
             return;
 
         List<Caravan> caravans = Find.WorldObjects?.Caravans;
@@ -1947,6 +2106,14 @@ internal static class WinterTaxPatches
     private static bool SuppressAuditorViolationReport(Pawn pawn) =>
         !WinterTax.IsAuditor(pawn);
 
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(Pawn_GuestTracker), nameof(Pawn_GuestTracker.SetGuestStatus))]
+    private static void TrackAuditorImprisonment(Pawn ___pawn)
+    {
+        if (___pawn.IsPrisonerOfColony && !___pawn.Dead && !___pawn.guest.Released && WinterTax.IsAuditor(___pawn))
+            WinterTax.FindQuestPartForAuditor(___pawn)?.NotifyAuditorImprisoned();
+    }
+
     [HarmonyPrefix]
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.CheckAcceptArrest))]
     private static bool HandleAuditorArrestAttempt(Pawn __instance, Pawn arrester, ref bool __result)
@@ -2059,6 +2226,13 @@ internal static class WinterTaxPatches
 
         QuestPart_WinterTax taxPart = WinterTax.FindQuestPartForAuditor(__instance);
         taxPart?.NotifyAuditorDied(dinfo, exactCulprit);
+
+        QuestPart_WinterTaxCorpseDelivery delivery = WinterTax.FindActiveCorpseDelivery(__instance);
+        if (delivery?.actualDeathCause == ActualDeathCause.Unknown)
+        {
+            delivery.actualDeathCause = WinterTax.IdentifyDeathCause(
+                __instance, dinfo, exactCulprit, delivery.tookRoofCollapseDamage);
+        }
     }
 
     [HarmonyPostfix]

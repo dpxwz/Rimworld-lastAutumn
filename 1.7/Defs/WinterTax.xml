@@ -109,6 +109,16 @@
   </HistoryEventDef>
 
   <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxThreatenedAuditorEscaped</defName>
+    <label>winter tax auditor escaped after being threatened</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WinterTaxDeclarationOverdue</defName>
+    <label>missed winter tax declaration deadline</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
     <defName>LastAutumn_OverdueWinterTaxCoal</defName>
     <label>missed winter tax coal delivery deadline</label>
   </HistoryEventDef>

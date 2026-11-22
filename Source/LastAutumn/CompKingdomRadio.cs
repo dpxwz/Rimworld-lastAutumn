@@ -76,16 +76,13 @@ public sealed class CompKingdomRadio : ThingComp
         {
             linkLateBind = () => CreateSupplyNode(map)
         });
-        QuestPart_WinterTax activeAudit = WinterTax.FindActiveAuditorQuestPart();
-        if (activeAudit != null && activeAudit.ShouldShowRadioExplanationOption)
+        QuestPart_WinterTax activeAudit = WinterTax.FindAuditorAwaitingExplanation();
+        if (activeAudit != null)
         {
-            var explainOption = new DiaOption("LastAutumn_KingdomRadioExplainAuditorDeath".Translate())
+            node.options.Add(new DiaOption("LastAutumn_KingdomRadioExplainAuditorDeath".Translate())
             {
                 linkLateBind = () => CreateExplainAuditorDeathNode(map, activeAudit)
-            };
-            if (activeAudit.Auditor?.Dead != true)
-                explainOption.Disable("LastAutumn_KingdomRadioAuditorNotDeadYet".Translate());
-            node.options.Add(explainOption);
+            });
         }
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioEnd".Translate()) { resolveTree = true });
         return node;
@@ -93,8 +90,11 @@ public sealed class CompKingdomRadio : ThingComp
 
     private DiaNode CreateExplainAuditorDeathNode(Map map, QuestPart_WinterTax audit)
     {
-        string auditorName = audit.Auditor?.Name?.ToStringShort ?? audit.Auditor?.LabelShort ?? "";
-        var node = new DiaNode("LastAutumn_WinterTaxRadioExplainPrompt".Translate(auditorName));
+        if (!audit.ShouldShowRadioExplanationOption)
+            return CreateCommsNode(map);
+
+        var node = new DiaNode("LastAutumn_WinterTaxRadioExplainPrompt".Translate(
+            WinterTax.AuditorName(audit.Auditor), audit.ResponseTicksRemaining.ToStringTicksToPeriod()));
         node.options.Add(new DiaOption("LastAutumn_WinterTaxRadioRefuseExplain".Translate())
         {
             action = () =>
@@ -117,8 +117,11 @@ public sealed class CompKingdomRadio : ThingComp
 
     private DiaNode CreateFakeAuditorDeathNode(Map map, QuestPart_WinterTax audit)
     {
-        string auditorName = audit.Auditor?.Name?.ToStringShort ?? audit.Auditor?.LabelShort ?? "";
-        var node = new DiaNode("LastAutumn_WinterTaxRadioFakePrompt".Translate(auditorName));
+        if (!audit.ShouldShowRadioExplanationOption)
+            return CreateCommsNode(map);
+
+        var node = new DiaNode("LastAutumn_WinterTaxRadioFakePrompt".Translate(
+            WinterTax.AuditorName(audit.Auditor), audit.ResponseTicksRemaining.ToStringTicksToPeriod()));
         node.options.Add(new DiaOption("LastAutumn_WinterTaxRadioClaimRoofCollapse".Translate())
         {
             action = () =>
