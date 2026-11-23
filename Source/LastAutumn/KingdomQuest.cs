@@ -8,6 +8,16 @@ namespace LastAutumn;
 public sealed class KingdomQuest : DefModExtension
 {
     public bool requiresNonHostileKingdom = false;
+    public IntRange activeCampaignChapters;
+
+    internal bool CanOfferInCampaign()
+    {
+        if (activeCampaignChapters.max <= 0)
+            return true;
+
+        int chapter = Current.Game?.GetComponent<LastAutumnCampaign>()?.CurrentChapter?.number ?? 0;
+        return ScenPart_LastAutumn.IsEnabled && chapter >= activeCampaignChapters.min && chapter <= activeCampaignChapters.max;
+    }
 
     internal static bool BlockedByHostility(QuestScriptDef def) =>
         def?.GetModExtension<KingdomQuest>()?.requiresNonHostileKingdom == true && LastAutumnCampaign.KingdomIsHostile;
@@ -22,12 +32,13 @@ internal static class KingdomQuestPatches
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(KingdomQuestPatches)).Patch();
     }
 
-    // Check the relationship outside CanRun's per-tick cache so changes apply even while paused.
+    // Check chapter and relationship changes outside CanRun's per-tick cache.
     [HarmonyPrefix]
     [HarmonyPatch(typeof(QuestScriptDef), nameof(QuestScriptDef.CanRun), typeof(Slate), typeof(IIncidentTarget))]
     private static bool CanRun(QuestScriptDef __instance, ref bool __result)
     {
-        if (!KingdomQuest.BlockedByHostility(__instance))
+        if (__instance.GetModExtension<KingdomQuest>()?.CanOfferInCampaign() != false &&
+            !KingdomQuest.BlockedByHostility(__instance))
             return true;
 
         __result = false;

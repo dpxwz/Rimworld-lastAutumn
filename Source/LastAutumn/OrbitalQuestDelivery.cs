@@ -16,13 +16,37 @@ internal static class OrbitalQuestDelivery
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(OrbitalQuestDelivery)).Patch();
     }
 
-    internal static List<Thing> FindCargo(Map map, ThingDef cargoDef, int required, out int available)
+    internal static List<Thing> FindCargo(Map map, ThingDef cargoDef, int required, out int available) =>
+        FindCargo(TradeUtility.AllLaunchableThingsForTrade(map), stack => stack.def == cargoDef, required, out available);
+
+    internal static List<Thing> FindCargo(Map map, ThingCategoryDef category, int required, out int available) =>
+        FindCargo(ThingsInPoweredBeaconRange(map), stack => stack.def.category == ThingCategory.Item &&
+            category.ContainedInThisOrDescendant(stack.def), required, out available);
+
+    private static IEnumerable<Thing> ThingsInPoweredBeaconRange(Map map)
+    {
+        // Quest cargo can include goods that orbital traders won't buy, such as vanilla stone blocks.
+        var visitedCells = new HashSet<IntVec3>();
+        foreach (Building_OrbitalTradeBeacon beacon in Building_OrbitalTradeBeacon.AllPowered(map))
+        {
+            foreach (IntVec3 cell in beacon.TradeableCells)
+            {
+                if (!visitedCells.Add(cell))
+                    continue;
+
+                foreach (Thing thing in cell.GetThingList(map))
+                    yield return thing;
+            }
+        }
+    }
+
+    private static List<Thing> FindCargo(IEnumerable<Thing> stacks, Predicate<Thing> matches, int required, out int available)
     {
         var cargo = new List<Thing>();
         available = 0;
-        foreach (Thing stack in TradeUtility.AllLaunchableThingsForTrade(map))
+        foreach (Thing stack in stacks)
         {
-            if (stack.def != cargoDef)
+            if (!matches(stack))
                 continue;
 
             cargo.Add(stack);
@@ -59,6 +83,11 @@ internal static class OrbitalQuestDelivery
         {
             if (Widgets.ButtonText(button, "LastAutumn_CoverProjectSubmit".Translate(QuestPart_CoverProject.RiceRequired)))
                 coverProject.SubmitRice(Find.CurrentMap);
+        }
+        else if (___selected.TryGetFirstPartOfType(out QuestPart_LocalStoneQualification stoneQualification))
+        {
+            if (Widgets.ButtonText(button, "LastAutumn_LocalStoneQualificationSubmit".Translate(QuestPart_LocalStoneQualification.BlocksRequired)))
+                stoneQualification.SubmitBlocks(Find.CurrentMap);
         }
         else if (___selected.TryGetFirstPartOfType(out QuestPart_WinterTax winterTax) &&
                  winterTax.Stage == WinterTaxStage.AwaitingDeclaration)
