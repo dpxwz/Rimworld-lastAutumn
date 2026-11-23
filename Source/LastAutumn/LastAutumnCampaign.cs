@@ -23,6 +23,10 @@ public sealed class LastAutumnCampaign : GameComponent
     private HashSet<int> debugTriggeredQuestIds = new HashSet<int>();
     private int kingdomContribution;
     private int nextKingdomQuestTick;
+    private int nextFreeBasicRecruitTick;
+    private KingdomRecruitOffer activeBasicOffer;
+    private KingdomRecruitOffer activeAdvancedOffer;
+    private List<PendingRecruitArrival> pendingRecruitArrivals = new List<PendingRecruitArrival>();
     private bool mineralProspectingIssued;
     private bool mineralProspectingPending;
     private int deserterQuestTick = -1;
@@ -43,8 +47,22 @@ public sealed class LastAutumnCampaign : GameComponent
     public IReadOnlyList<IncidentDef> TimedIncidentPool => timedIncidentPool;
     internal int KingdomContribution => kingdomContribution;
     internal int KingdomQuestCooldownRemaining => Math.Max(0, nextKingdomQuestTick - Find.TickManager.TicksGame);
+    internal int FreeBasicRecruitCooldownRemaining => Math.Max(0, nextFreeBasicRecruitTick - Find.TickManager.TicksGame);
+    internal bool IsBasicRecruitmentFree => FreeBasicRecruitCooldownRemaining == 0;
+    internal KingdomRecruitOffer ActiveBasicOffer => activeBasicOffer;
+    internal KingdomRecruitOffer ActiveAdvancedOffer => activeAdvancedOffer;
+    internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
+    internal void ResetFreeBasicRecruitmentCooldown() =>
+        nextFreeBasicRecruitTick = Find.TickManager.TicksGame + KingdomRecruitmentUtility.BasicFreeCooldownTicks;
+    internal void SetActiveBasicOffer(KingdomRecruitOffer offer) => activeBasicOffer = offer;
+    internal void SetActiveAdvancedOffer(KingdomRecruitOffer offer) => activeAdvancedOffer = offer;
+    internal void AddPendingRecruitArrival(PendingRecruitArrival arrival)
+    {
+        if (arrival != null)
+            pendingRecruitArrivals.Add(arrival);
+    }
     internal void MarkDebugTriggeredQuest(int questId) => debugTriggeredQuestIds.Add(questId);
     internal bool IsDebugTriggeredQuest(Quest quest) => quest != null && debugTriggeredQuestIds.Contains(quest.id);
     public float Concealment => Current.Game?.GetComponent<LastAutumnConcealment>()?.Concealment ?? 0f;
@@ -113,6 +131,10 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref debugTriggeredQuestIds, "debugTriggeredQuestIds", LookMode.Value);
         Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
         Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
+        Scribe_Values.Look(ref nextFreeBasicRecruitTick, "nextFreeBasicRecruitTick");
+        Scribe_Deep.Look(ref activeBasicOffer, "activeBasicOffer");
+        Scribe_Deep.Look(ref activeAdvancedOffer, "activeAdvancedOffer");
+        Scribe_Collections.Look(ref pendingRecruitArrivals, "pendingRecruitArrivals", LookMode.Deep);
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
         Scribe_Values.Look(ref deserterQuestTick, "deserterQuestTick", -1);
         Scribe_Values.Look(ref deserterQuestIssued, "deserterQuestIssued");
@@ -135,6 +157,8 @@ public sealed class LastAutumnCampaign : GameComponent
             timedIncidentPool ??= new List<IncidentDef>();
             pendingCutscenes ??= new List<ChapterDef>();
             debugTriggeredQuestIds ??= new HashSet<int>();
+            pendingRecruitArrivals ??= new List<PendingRecruitArrival>();
+            pendingRecruitArrivals.RemoveAll(a => a == null);
             tower?.SyncChapterValues();
         }
     }
@@ -182,6 +206,7 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueDeserterQuest();
         TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
+        KingdomRecruitmentUtility.ProcessPendingArrivals(this);
     }
 
     private void TryIssueProject141Recovery()

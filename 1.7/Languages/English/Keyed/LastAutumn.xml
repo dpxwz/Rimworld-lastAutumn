@@ -88,6 +88,54 @@
   <LastAutumn_KingdomRadioAcceptQuest>Accept a quest</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioCooldown>Available again in {0}</LastAutumn_KingdomRadioCooldown>
   <LastAutumn_KingdomRadioNoQuest>The Ratkin Kingdom has no quests available right now.</LastAutumn_KingdomRadioNoQuest>
+  <LastAutumn_KingdomRadioRecruitTalent>Talent recruitment</LastAutumn_KingdomRadioRecruitTalent>
+  <LastAutumn_KingdomRadioNoMap>No suitable colony map is available.</LastAutumn_KingdomRadioNoMap>
+  <LastAutumn_RecruitGenerationFailed>Failed to generate eligible ratkin candidates.</LastAutumn_RecruitGenerationFailed>
+  <LastAutumn_RecruitSelectSkillFirst>Select a target skill first.</LastAutumn_RecruitSelectSkillFirst>
+  <LastAutumn_RecruitAbandoned>Recruitment batch dismissed with no recruits selected.</LastAutumn_RecruitAbandoned>
+  <LastAutumn_RecruitDispatched>Confirmed recruitment of {0} ratkin ({1}). They will arrive and join the colony in about {2}.</LastAutumn_RecruitDispatched>
+  <LastAutumn_RecruitArrivedSingleLabel>Recruited ratkin arrived: {PAWN_labelShort}</LastAutumn_RecruitArrivedSingleLabel>
+  <LastAutumn_RecruitArrivedSingleText>{PAWN_nameFull}, recruited via the Ratkin Kingdom communications radio, has arrived and joined your colony.</LastAutumn_RecruitArrivedSingleText>
+  <LastAutumn_RecruitArrivedAdvancedText>{PAWN_nameFull}, a {1} specialist recruited via the Ratkin Kingdom communications radio, has arrived and joined your colony.</LastAutumn_RecruitArrivedAdvancedText>
+  <LastAutumn_RecruitArrivedMultiLabel>Recruited ratkins arrived</LastAutumn_RecruitArrivedMultiLabel>
+  <LastAutumn_RecruitArrivedMultiText>{0} ratkins recruited via the Ratkin Kingdom communications radio ({1}) have arrived and joined your colony.</LastAutumn_RecruitArrivedMultiText>
+  <LastAutumn_RecruitWindowTitle>Kingdom Talent Recruitment</LastAutumn_RecruitWindowTitle>
+  <LastAutumn_RecruitBasicTabPending>Basic · Pending</LastAutumn_RecruitBasicTabPending>
+  <LastAutumn_RecruitBasicTabFree>Basic (Free)</LastAutumn_RecruitBasicTabFree>
+  <LastAutumn_RecruitBasicTabCost>Basic ({0} contrib.)</LastAutumn_RecruitBasicTabCost>
+  <LastAutumn_RecruitAdvancedTabPending>Advanced · Pending</LastAutumn_RecruitAdvancedTabPending>
+  <LastAutumn_RecruitAdvancedTabCost>Advanced ({0} contrib.)</LastAutumn_RecruitAdvancedTabCost>
+  <LastAutumn_RecruitInTransitBadge>En route: {0} (earliest in {1})</LastAutumn_RecruitInTransitBadge>
+  <LastAutumn_RecruitInTransitLine>{0}: arriving in {1}</LastAutumn_RecruitInTransitLine>
+  <LastAutumn_RecruitBasicTitle>Basic Talent Recruitment</LastAutumn_RecruitBasicTitle>
+  <LastAutumn_RecruitBasicDesc>· Costs {0} Kingdom contribution (free once every 7 days)\n· Rolls {1} random ratkin candidates sharing the Ratkin Kingdom's culture\n· Choose 0–{2} candidates; selected recruits will arrive and join within 1–2 days</LastAutumn_RecruitBasicDesc>
+  <LastAutumn_RecruitFreeReady>7-day free recruitment is ready (free this time)</LastAutumn_RecruitFreeReady>
+  <LastAutumn_RecruitFreeCooldown>Free cooldown: {0} remaining (costs {1} Kingdom contribution now)</LastAutumn_RecruitFreeCooldown>
+  <LastAutumn_RecruitBasicStartFree>Roll {0} candidates (Free)</LastAutumn_RecruitBasicStartFree>
+  <LastAutumn_RecruitBasicStartPaid>Spend {0} contribution to roll {1} candidates</LastAutumn_RecruitBasicStartPaid>
+  <LastAutumn_RecruitAdvancedTitle>Advanced Talent Recruitment</LastAutumn_RecruitAdvancedTitle>
+  <LastAutumn_RecruitAdvancedDesc>Spend {0} Kingdom contribution and specify one skill to roll {1} ratkin candidates sharing the Ratkin Kingdom's culture. Their target skill is guaranteed to be level {2}–{3} with at least Minor passion. Choose at most 1; the selected recruit will arrive and join within 1–2 days.</LastAutumn_RecruitAdvancedDesc>
+  <LastAutumn_RecruitPickSkillPrompt>Choose a target skill:</LastAutumn_RecruitPickSkillPrompt>
+  <LastAutumn_RecruitNeedMoreContribution>Insufficient Kingdom contribution (requires {0}, available {1})</LastAutumn_RecruitNeedMoreContribution>
+  <LastAutumn_RecruitAdvancedStart>Spend {0} contribution for {1} ({2} candidates)</LastAutumn_RecruitAdvancedStart>
+  <LastAutumn_RecruitBasicSelectPrompt>Select 0–{2} of the {0} candidates below ({1}/{2} selected):</LastAutumn_RecruitBasicSelectPrompt>
+  <LastAutumn_RecruitAdvancedSelectPrompt>Target skill: {0} (Lv {1}–{2}, at least Interested) — select up to {4} ({3}/{4} selected):</LastAutumn_RecruitAdvancedSelectPrompt>
+  <LastAutumn_RecruitArrivalHint>Click a card or its button to toggle selection. Use the (i) icon to inspect full details.</LastAutumn_RecruitArrivalHint>
+  <LastAutumn_RecruitAbandonButton>Dismiss all (0)</LastAutumn_RecruitAbandonButton>
+  <LastAutumn_RecruitConfirmNeedSelection>Select at least 1 candidate, or click "Dismiss all (0)".</LastAutumn_RecruitConfirmNeedSelection>
+  <LastAutumn_RecruitConfirmButton>Confirm ({0}/{1})</LastAutumn_RecruitConfirmButton>
+  <LastAutumn_RecruitAgeGender>Age {0} · {1}</LastAutumn_RecruitAgeGender>
+  <LastAutumn_RecruitCardSelected>✓ Selected</LastAutumn_RecruitCardSelected>
+  <LastAutumn_RecruitCardLimitReached>Limit reached ({0}/{1})</LastAutumn_RecruitCardLimitReached>
+  <LastAutumn_RecruitCardSwitch>Switch to this</LastAutumn_RecruitCardSwitch>
+  <LastAutumn_RecruitCardSelect>Select</LastAutumn_RecruitCardSelect>
+  <LastAutumn_RecruitTraitsLine>Traits: {0}</LastAutumn_RecruitTraitsLine>
+  <LastAutumn_RecruitTraitsNone>Traits: None</LastAutumn_RecruitTraitsNone>
+  <LastAutumn_RecruitIncapableLine>Incapable: {0}</LastAutumn_RecruitIncapableLine>
+  <LastAutumn_RecruitIncapableNone>No work restrictions</LastAutumn_RecruitIncapableNone>
+  <LastAutumn_RecruitHealthIssues>Health issues: {0}</LastAutumn_RecruitHealthIssues>
+  <LastAutumn_RecruitHealthGood>Healthy</LastAutumn_RecruitHealthGood>
+  <LastAutumn_RecruitLimitExceeded>You can select at most {0} candidates.</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>Mineral prospecting</LastAutumn_MineralProspectingName>
   <LastAutumn_MineralProspectingDescription>The Ratkin Kingdom's Royal Academy of Engineering has sent you its first directive. Submit a coal sample so the Academy can verify whether the local deposits can supply enough coal of suitable quality to keep the Energy Tower running over the long term.\n\nIf the sample passes, the Academy will send you the blueprint needed to upgrade the Energy Tower.\n\nAfter accepting, place {0} units of coal within range of powered orbital trade beacons, then submit the samples from the Quests tab. Coal within beacon range is transferred immediately.</LastAutumn_MineralProspectingDescription>

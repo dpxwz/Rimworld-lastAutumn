@@ -76,6 +76,15 @@ public sealed class CompKingdomRadio : ThingComp
         {
             linkLateBind = () => CreateSupplyNode(map)
         });
+        node.options.Add(new DiaOption("LastAutumn_KingdomRadioRecruitTalent".Translate())
+        {
+            action = () =>
+            {
+                if (CheckCanContactKingdom())
+                    Find.WindowStack.Add(new Dialog_KingdomRecruitment(map, OpenComms));
+            },
+            resolveTree = true
+        });
         QuestPart_WinterTax activeAudit = WinterTax.FindAuditorAwaitingExplanation();
         if (activeAudit != null)
         {

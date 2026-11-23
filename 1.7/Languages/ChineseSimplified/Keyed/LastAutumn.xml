@@ -88,6 +88,54 @@
   <LastAutumn_KingdomRadioAcceptQuest>领取任务</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioCooldown>距下次领取还有 {0}</LastAutumn_KingdomRadioCooldown>
   <LastAutumn_KingdomRadioNoQuest>鼠族王国目前没有可领取的任务。</LastAutumn_KingdomRadioNoQuest>
+  <LastAutumn_KingdomRadioRecruitTalent>人才征募</LastAutumn_KingdomRadioRecruitTalent>
+  <LastAutumn_KingdomRadioNoMap>找不到可用的殖民地地图。</LastAutumn_KingdomRadioNoMap>
+  <LastAutumn_RecruitGenerationFailed>未能生成符合条件的鼠族候选人。</LastAutumn_RecruitGenerationFailed>
+  <LastAutumn_RecruitSelectSkillFirst>请先选择一项指定能力。</LastAutumn_RecruitSelectSkillFirst>
+  <LastAutumn_RecruitAbandoned>已放弃本次候选人，未招募任何鼠族。</LastAutumn_RecruitAbandoned>
+  <LastAutumn_RecruitDispatched>已确认招募 {0} 名鼠族（{1}），他们将在约 {2} 后抵达并加入殖民地。</LastAutumn_RecruitDispatched>
+  <LastAutumn_RecruitArrivedSingleLabel>招募的鼠族抵达：{PAWN_labelShort}</LastAutumn_RecruitArrivedSingleLabel>
+  <LastAutumn_RecruitArrivedSingleText>通过鼠族王国通讯电台征募的 {PAWN_nameFull} 已经抵达并加入你的殖民地。</LastAutumn_RecruitArrivedSingleText>
+  <LastAutumn_RecruitArrivedAdvancedText>通过鼠族王国通讯电台特聘的【{1}】人才 {PAWN_nameFull} 已经抵达并加入你的殖民地。</LastAutumn_RecruitArrivedAdvancedText>
+  <LastAutumn_RecruitArrivedMultiLabel>招募的鼠族抵达</LastAutumn_RecruitArrivedMultiLabel>
+  <LastAutumn_RecruitArrivedMultiText>通过鼠族王国通讯电台征募的 {0} 名鼠族（{1}）已经抵达并加入你的殖民地。</LastAutumn_RecruitArrivedMultiText>
+  <LastAutumn_RecruitWindowTitle>王国人才征募</LastAutumn_RecruitWindowTitle>
+  <LastAutumn_RecruitBasicTabPending>基础征募 · 待确认</LastAutumn_RecruitBasicTabPending>
+  <LastAutumn_RecruitBasicTabFree>基础征募（免费）</LastAutumn_RecruitBasicTabFree>
+  <LastAutumn_RecruitBasicTabCost>基础征募（{0}贡献）</LastAutumn_RecruitBasicTabCost>
+  <LastAutumn_RecruitAdvancedTabPending>进阶招募 · 待确认</LastAutumn_RecruitAdvancedTabPending>
+  <LastAutumn_RecruitAdvancedTabCost>进阶招募（{0}贡献）</LastAutumn_RecruitAdvancedTabCost>
+  <LastAutumn_RecruitInTransitBadge>在途：{0} 名（最快 {1} 后抵达）</LastAutumn_RecruitInTransitBadge>
+  <LastAutumn_RecruitInTransitLine>{0}：预计 {1} 后抵达</LastAutumn_RecruitInTransitLine>
+  <LastAutumn_RecruitBasicTitle>基础人才征募</LastAutumn_RecruitBasicTitle>
+  <LastAutumn_RecruitBasicDesc>· 消耗 {0} 点王国贡献（每 7 天免费一次）\n· 随机刷新 {1} 名与鼠族王国同文化的鼠族候选人\n· 你可从中选择 0–{2} 名，入选者将在 1–2 天内抵达并加入殖民地</LastAutumn_RecruitBasicDesc>
+  <LastAutumn_RecruitFreeReady>7 天免费征募已就绪（本次免费）</LastAutumn_RecruitFreeReady>
+  <LastAutumn_RecruitFreeCooldown>免费冷却中：剩余 {0}（本次需消耗 {1} 点王国贡献）</LastAutumn_RecruitFreeCooldown>
+  <LastAutumn_RecruitBasicStartFree>免费刷新 {0} 名候选人</LastAutumn_RecruitBasicStartFree>
+  <LastAutumn_RecruitBasicStartPaid>消耗 {0} 点王国贡献刷新 {1} 名候选人</LastAutumn_RecruitBasicStartPaid>
+  <LastAutumn_RecruitAdvancedTitle>进阶人才招募</LastAutumn_RecruitAdvancedTitle>
+  <LastAutumn_RecruitAdvancedDesc>消耗 {0} 点王国贡献并指定一项能力，随机刷新 {1} 名与鼠族王国同文化的鼠族候选人。他们的指定能力必定在 {2}–{3} 级之间，且兴趣度至少为“好奇”。你至多可选择 1 名，入选者将在 1–2 天内抵达并加入殖民地。</LastAutumn_RecruitAdvancedDesc>
+  <LastAutumn_RecruitPickSkillPrompt>请选择要指定的能力：</LastAutumn_RecruitPickSkillPrompt>
+  <LastAutumn_RecruitNeedMoreContribution>王国贡献不足（需要 {0}，当前可用 {1}）</LastAutumn_RecruitNeedMoreContribution>
+  <LastAutumn_RecruitAdvancedStart>消耗 {0} 贡献招募【{1}】人才（刷新 {2} 名）</LastAutumn_RecruitAdvancedStart>
+  <LastAutumn_RecruitBasicSelectPrompt>请从以下 {0} 名候选人中选择 0–{2} 名（已选 {1}/{2}）：</LastAutumn_RecruitBasicSelectPrompt>
+  <LastAutumn_RecruitAdvancedSelectPrompt>指定能力：【{0}】（{1}–{2} 级，至少好奇）— 至多选择 {4} 名（已选 {3}/{4}）：</LastAutumn_RecruitAdvancedSelectPrompt>
+  <LastAutumn_RecruitArrivalHint>点击卡片或下方按钮切换选中状态，点击右上角信息图标可查看完整属性与健康状态。</LastAutumn_RecruitArrivalHint>
+  <LastAutumn_RecruitAbandonButton>放弃本次（0人）</LastAutumn_RecruitAbandonButton>
+  <LastAutumn_RecruitConfirmNeedSelection>请先选择至少 1 名候选人，或点击“放弃本次（0人）”。</LastAutumn_RecruitConfirmNeedSelection>
+  <LastAutumn_RecruitConfirmButton>确认招募（{0}/{1}）</LastAutumn_RecruitConfirmButton>
+  <LastAutumn_RecruitAgeGender>{0} 岁 · {1}</LastAutumn_RecruitAgeGender>
+  <LastAutumn_RecruitCardSelected>✓ 已选择</LastAutumn_RecruitCardSelected>
+  <LastAutumn_RecruitCardLimitReached>已达上限（{0}/{1}）</LastAutumn_RecruitCardLimitReached>
+  <LastAutumn_RecruitCardSwitch>改选此人</LastAutumn_RecruitCardSwitch>
+  <LastAutumn_RecruitCardSelect>选择此人</LastAutumn_RecruitCardSelect>
+  <LastAutumn_RecruitTraitsLine>特质：{0}</LastAutumn_RecruitTraitsLine>
+  <LastAutumn_RecruitTraitsNone>特质：无</LastAutumn_RecruitTraitsNone>
+  <LastAutumn_RecruitIncapableLine>无法：{0}</LastAutumn_RecruitIncapableLine>
+  <LastAutumn_RecruitIncapableNone>无工作限制</LastAutumn_RecruitIncapableNone>
+  <LastAutumn_RecruitHealthIssues>健康异常：{0} 项</LastAutumn_RecruitHealthIssues>
+  <LastAutumn_RecruitHealthGood>健康状况良好</LastAutumn_RecruitHealthGood>
+  <LastAutumn_RecruitLimitExceeded>最多只能选择 {0} 名候选人。</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>结束通讯</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>矿物勘探</LastAutumn_MineralProspectingName>
   <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院向你发送了第一条指令：上缴煤矿样本，以验证此地区的煤矿产量和质量是否能够支持能量塔的长期运转。\n\n如果验证通过，工程院将送来能量塔升级所需要的蓝图。\n\n接受任务后，将 {0} 单位煤矿放在已通电的轨道贸易信标范围内，再从任务页提交。提交时会直接扣除信标范围内的煤矿。</LastAutumn_MineralProspectingDescription>
