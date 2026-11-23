@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WeatherDetectionName>气象探测</LastAutumn_WeatherDetectionName>
+  <LastAutumn_WeatherDetectionDescription>皇家工程院要求 143 号工程建立持续的气象与地磁监测节点，以便实时核验全球降温曲线并传回王都存档。\n\n接取任务后，鼠族王国会向你的殖民地空投一台气象探测仪。将其安装并接通电力即可完成部署。\n\n通电运行期间，气象探测仪会每 {0} 天自动向王国回传一次监测数据并换取王国贡献：\n- 低档位：每 {0} 天被动提供 +{1} 点王国贡献；\n- 高档位：每 {0} 天被动提供 +{2} 点王国贡献，但每日隐蔽值下降 {3}。</LastAutumn_WeatherDetectionDescription>
+  <LastAutumn_WeatherDetectionObjective>安装气象探测仪并为其接通电力。</LastAutumn_WeatherDetectionObjective>
+  <LastAutumn_WeatherProbeModeLowButton>档位：低档位</LastAutumn_WeatherProbeModeLowButton>
+  <LastAutumn_WeatherProbeModeHighButton>档位：高档位</LastAutumn_WeatherProbeModeHighButton>
+  <LastAutumn_WeatherProbeModeLowDesc>当前处于低档位（每 {0} 天 +{1} 点王国贡献，不降低隐蔽值）。点击切换至高档位（每 {0} 天 +{2} 点王国贡献，每日隐蔽值 -{3}）。</LastAutumn_WeatherProbeModeLowDesc>
+  <LastAutumn_WeatherProbeModeHighDesc>当前处于高档位（每 {0} 天 +{2} 点王国贡献，每日隐蔽值 -{3}）。点击切换至低档位（每 {0} 天 +{1} 点王国贡献，不降低隐蔽值）。</LastAutumn_WeatherProbeModeHighDesc>
+  <LastAutumn_WeatherProbeModeLowStatus>运行档位：低档位（每 {0} 天 +{1} 点王国贡献）</LastAutumn_WeatherProbeModeLowStatus>
+  <LastAutumn_WeatherProbeModeHighStatus>运行档位：高档位（每 {0} 天 +{1} 点王国贡献，隐蔽值 -{2}／天）</LastAutumn_WeatherProbeModeHighStatus>
+  <LastAutumn_WeatherProbePausedUnpowered>未通电（探测暂停）</LastAutumn_WeatherProbePausedUnpowered>
+  <LastAutumn_WeatherProbePausedHostile>与鼠族王国处于敌对状态（回传暂停）</LastAutumn_WeatherProbePausedHostile>
+  <LastAutumn_WeatherProbeProgress>本周期进度：{0}（剩余 {1}，预计结算 +{2} 点贡献）</LastAutumn_WeatherProbeProgress>
+  <LastAutumn_WeatherProbeContributionReceived>气象探测仪完成了本周期数据回传，获得 {0} 点王国贡献。</LastAutumn_WeatherProbeContributionReceived>
+  <LastAutumn_WeatherProbeLocked>需先接取“气象探测”任务后才可建造。</LastAutumn_WeatherProbeLocked>
+  <LastAutumn_WeatherProbeAlreadyExists>同时只能部署一台气象探测仪。</LastAutumn_WeatherProbeAlreadyExists>
+</LanguageData>

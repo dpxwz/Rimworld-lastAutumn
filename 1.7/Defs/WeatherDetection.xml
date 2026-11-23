@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_WeatherDetection</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+      </li>
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <endOnColonyMove>false</endOnColonyMove>
+    <everAcceptableInSpace>true</everAcceptableInSpace>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="LastAutumn.QuestNode_WeatherDetection" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Placeholder construction cost, power draw, mass, and hit points pending balance. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_WeatherProbe</defName>
+    <label>weather probe</label>
+    <description>A compact meteorological and geomagnetic monitoring mast supplied by the Royal Academy of Engineering. While powered, it passively transmits climate telemetry to the Ratkin Kingdom for Kingdom Contribution. High-power transmission doubles the output every 7 days, but reduces concealment by 8% per day.</description>
+    <thingClass>Building</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>3250</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/GeomagneticWeatherRecorder/GeomagneticWeatherRecorder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 4.5)</drawSize>
+      <drawOffset>(0, 0, 1.75)</drawOffset>
+    </graphicData>
+    <size>(1, 1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>30</pathCost>
+    <constructEffect>ConstructMetal</constructEffect>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Mass>15</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_WeatherProbe</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="LastAutumn.CompProperties_WeatherProbe" />
+    </comps>
+  </ThingDef>
+</Defs>

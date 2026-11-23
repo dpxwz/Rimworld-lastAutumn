@@ -11,6 +11,7 @@ namespace LastAutumn;
 
 public sealed class LastAutumnCampaign : GameComponent
 {
+    private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
 
@@ -29,6 +30,9 @@ public sealed class LastAutumnCampaign : GameComponent
     private List<PendingRecruitArrival> pendingRecruitArrivals = new List<PendingRecruitArrival>();
     private bool mineralProspectingIssued;
     private bool mineralProspectingPending;
+    private bool weatherDetectionIssued;
+    private bool weatherDetectionPending;
+    private bool weatherProbeUnlocked;
     private int deserterQuestTick = -1;
     private bool deserterQuestIssued;
     private int winterTaxTick = -1;
@@ -53,6 +57,8 @@ public sealed class LastAutumnCampaign : GameComponent
     internal KingdomRecruitOffer ActiveAdvancedOffer => activeAdvancedOffer;
     internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
+    internal bool WeatherProbeUnlocked => weatherProbeUnlocked;
+    internal void UnlockWeatherProbe() => weatherProbeUnlocked = true;
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
     internal void ResetFreeBasicRecruitmentCooldown() =>
         nextFreeBasicRecruitTick = Find.TickManager.TicksGame + KingdomRecruitmentUtility.BasicFreeCooldownTicks;
@@ -136,6 +142,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Deep.Look(ref activeAdvancedOffer, "activeAdvancedOffer");
         Scribe_Collections.Look(ref pendingRecruitArrivals, "pendingRecruitArrivals", LookMode.Deep);
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
+        Scribe_Values.Look(ref weatherDetectionIssued, "weatherDetectionIssued");
+        Scribe_Values.Look(ref weatherProbeUnlocked, "weatherProbeUnlocked");
         Scribe_Values.Look(ref deserterQuestTick, "deserterQuestTick", -1);
         Scribe_Values.Look(ref deserterQuestIssued, "deserterQuestIssued");
         Scribe_Values.Look(ref winterTaxTick, "winterTaxTick", -1);
@@ -172,6 +180,14 @@ public sealed class LastAutumnCampaign : GameComponent
             if (needsDeserterSchedule && quest.root == LastAutumnDefs.LastAutumn_Deserter && !IsDebugTriggeredQuest(quest))
                 deserterQuestIssued = true;
 
+            if (quest.root == LastAutumnDefs.LastAutumn_WeatherDetection)
+            {
+                if (!IsDebugTriggeredQuest(quest))
+                    weatherDetectionIssued = true;
+                if (quest.EverAccepted)
+                    weatherProbeUnlocked = true;
+            }
+
             if (needsWinterTaxSchedule && quest.root == LastAutumnDefs.LastAutumn_WinterTax && !IsDebugTriggeredQuest(quest))
                 winterTaxIssued = true;
 
@@ -193,6 +209,7 @@ public sealed class LastAutumnCampaign : GameComponent
             winterTaxIssued = true;
 
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
+        weatherDetectionPending = !weatherDetectionIssued && ScenPart_LastAutumn.IsEnabled;
         if (!project141Issued && currentChapter?.number == 3 && tower?.Spawned == true &&
             tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore) is Frame frame)
             NotifyCoreProgress(frame);
@@ -203,6 +220,7 @@ public sealed class LastAutumnCampaign : GameComponent
     public override void GameComponentTick()
     {
         TryIssueMineralProspecting();
+        TryIssueWeatherDetection();
         TryIssueDeserterQuest();
         TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
@@ -252,6 +270,33 @@ public sealed class LastAutumnCampaign : GameComponent
 
         Find.QuestManager.Add(quest);
         mineralProspectingIssued = true;
+        QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    private void TryIssueWeatherDetection()
+    {
+        if (!weatherDetectionPending || Find.TickManager.TicksGame < WeatherDetectionDelayTicks ||
+            KingdomQuest.BlockedByHostility(LastAutumnDefs.LastAutumn_WeatherDetection))
+            return;
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_WeatherDetection;
+        if (map == null || questDef == null)
+            return;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
+        if (quest?.GetFirstPartOfType<QuestPart_WeatherDetection>() == null)
+            return;
+
+        weatherDetectionPending = false;
+        Find.QuestManager.Add(quest);
+        weatherDetectionIssued = true;
         QuestUtility.SendLetterQuestAvailable(quest);
     }
 

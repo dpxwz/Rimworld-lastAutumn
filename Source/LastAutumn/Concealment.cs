@@ -47,7 +47,29 @@ public sealed class LastAutumnConcealment : GameComponent
 
     public float DailyNaturalGain => DefaultNaturalGainPerDay;
     public float DailyHeatLoss => CurrentTowerHeatOutput * DefaultHeatLossPerHeatPerDay;
-    public float DailyNetChange => DailyNaturalGain - DailyHeatLoss;
+    public float DailyWeatherProbeLoss
+    {
+        get
+        {
+            ThingDef probeDef = LastAutumnDefs.LastAutumn_WeatherProbe;
+            if (probeDef == null || Find.Maps == null)
+                return 0f;
+
+            float loss = 0f;
+            foreach (Map map in Find.Maps)
+            {
+                foreach (Building building in map.listerBuildings.AllBuildingsColonistOfDef(probeDef))
+                {
+                    if (building.TryGetComp<CompWeatherProbe>()?.IsDrainingConcealment == true)
+                        loss += CompWeatherProbe.HighModeConcealmentLossPerDay;
+                }
+            }
+
+            return loss;
+        }
+    }
+
+    public float DailyNetChange => DailyNaturalGain - DailyHeatLoss - DailyWeatherProbeLoss;
 
     public override void ExposeData()
     {
@@ -166,7 +188,8 @@ public sealed class GameCondition_Concealment : GameCondition
                 LastAutumnConcealment.FormatSignedPercent(tracker.DailyNaturalGain),
                 LastAutumnConcealment.FormatSignedPercent(-tracker.DailyHeatLoss),
                 tracker.CurrentTowerHeatOutput.ToString("0.#"),
-                LastAutumnConcealment.FormatSignedPercent(tracker.DailyNetChange));
+                LastAutumnConcealment.FormatSignedPercent(tracker.DailyNetChange),
+                LastAutumnConcealment.FormatSignedPercent(-tracker.DailyWeatherProbeLoss));
         }
     }
 }

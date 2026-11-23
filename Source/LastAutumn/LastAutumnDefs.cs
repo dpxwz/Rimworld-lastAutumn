@@ -28,6 +28,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_GearedCoalDrill;
     public static JobDef LastAutumn_OperateCoalDrill;
     public static ThingDef LastAutumn_ReportFile;
+    public static ThingDef LastAutumn_WeatherProbe;
     public static JobDef LastAutumn_ProcessReport;
     public static JobDef LastAutumn_TalkToSurveyor;
     public static JobDef LastAutumn_TalkToDeserterSearcher;
@@ -55,6 +56,7 @@ public static class LastAutumnDefs
     public static GameConditionDef LastAutumn_Concealment;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
     public static QuestScriptDef LastAutumn_MineralProspecting;
+    public static QuestScriptDef LastAutumn_WeatherDetection;
     public static QuestScriptDef LastAutumn_Deserter;
     public static QuestScriptDef LastAutumn_WinterTax;
     public static QuestScriptDef LastAutumn_WinterTaxCoalDelivery;

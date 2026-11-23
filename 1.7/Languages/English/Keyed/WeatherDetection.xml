@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WeatherDetectionName>Weather detection</LastAutumn_WeatherDetectionName>
+  <LastAutumn_WeatherDetectionDescription>The Royal Academy of Engineering has requested continuous meteorological and geomagnetic telemetry from Site 7 to verify the rate of global cooling.\n\nIf you accept, the Ratkin Kingdom will drop-pod a weather probe to your colony. Install and power it to complete the deployment.\n\nWhile powered, the weather probe passively transmits data back to the Kingdom every {0} days:\n- Low mode: +{1} Kingdom Contribution every {0} days.\n- High mode: +{2} Kingdom Contribution every {0} days, at the cost of -{3} concealment per day.</LastAutumn_WeatherDetectionDescription>
+  <LastAutumn_WeatherDetectionObjective>Install and connect the weather probe to power.</LastAutumn_WeatherDetectionObjective>
+  <LastAutumn_WeatherProbeModeLowButton>Mode: Low</LastAutumn_WeatherProbeModeLowButton>
+  <LastAutumn_WeatherProbeModeHighButton>Mode: High</LastAutumn_WeatherProbeModeHighButton>
+  <LastAutumn_WeatherProbeModeLowDesc>Currently in low-power mode (+{1} Kingdom Contribution every {0} days, no concealment penalty). Click to switch to high-power mode (+{2} Kingdom Contribution every {0} days, -{3} concealment/day).</LastAutumn_WeatherProbeModeLowDesc>
+  <LastAutumn_WeatherProbeModeHighDesc>Currently in high-power mode (+{2} Kingdom Contribution every {0} days, -{3} concealment/day). Click to switch to low-power mode (+{1} Kingdom Contribution every {0} days, no concealment penalty).</LastAutumn_WeatherProbeModeHighDesc>
+  <LastAutumn_WeatherProbeModeLowStatus>Mode: Low (+{1} Kingdom Contribution / {0} days)</LastAutumn_WeatherProbeModeLowStatus>
+  <LastAutumn_WeatherProbeModeHighStatus>Mode: High (+{1} Kingdom Contribution / {0} days, concealment -{2}/day)</LastAutumn_WeatherProbeModeHighStatus>
+  <LastAutumn_WeatherProbePausedUnpowered>Unpowered (monitoring paused)</LastAutumn_WeatherProbePausedUnpowered>
+  <LastAutumn_WeatherProbePausedHostile>Hostile to the Ratkin Kingdom (transmission paused)</LastAutumn_WeatherProbePausedHostile>
+  <LastAutumn_WeatherProbeProgress>Cycle progress: {0} ({1} remaining, projected +{2} contribution)</LastAutumn_WeatherProbeProgress>
+  <LastAutumn_WeatherProbeContributionReceived>Weather probe completed its telemetry cycle and earned {0} Kingdom Contribution.</LastAutumn_WeatherProbeContributionReceived>
+  <LastAutumn_WeatherProbeLocked>Requires accepting the Weather Detection quest first.</LastAutumn_WeatherProbeLocked>
+  <LastAutumn_WeatherProbeAlreadyExists>Only one weather probe can be deployed at a time.</LastAutumn_WeatherProbeAlreadyExists>
+</LanguageData>
