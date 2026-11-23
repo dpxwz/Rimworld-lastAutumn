@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_CasualtyTransfer</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+        <activeCampaignChapters>1~3</activeCampaignChapters>
+      </li>
+    </modExtensions>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3</expireDaysRange>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_CasualtyTransfer"/>
+        <li Class="QuestNode_LeaveOnCleanup">
+          <pawns>$patients</pawns>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+        <li Class="QuestNode_SetAllApparelLocked">
+          <pawns>$patients</pawns>
+        </li>
+        <li Class="QuestNode_DamageUntilDowned">
+          <pawns>$patients</pawns>
+          <allowBleedingWounds>false</allowBleedingWounds>
+        </li>
+        <li Class="QuestNode_DropPods">
+          <contents>$patients</contents>
+          <joinPlayer>true</joinPlayer>
+          <useTradeDropSpot>true</useTradeDropSpot>
+          <customLetterLabel>$arrivalLabel</customLetterLabel>
+          <customLetterText>$arrivalText</customLetterText>
+        </li>
+        <li Class="QuestNode_ShuttleDelay">
+          <delayTicks>$recoveryTicks</delayTicks>
+          <lodgers>$patients</lodgers>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_SubScript">
+                <def>Util_TransportShip_Pickup</def>
+                <parms>
+                  <owningFaction>$kingdom</owningFaction>
+                  <requiredPawns>$patients</requiredPawns>
+                  <leaveDelayTicks>180000</leaveDelayTicks>
+                  <leaveImmediatelyWhenSatisfied>true</leaveImmediatelyWhenSatisfied>
+                  <sendAwayIfAllDespawned>$patients</sendAwayIfAllDespawned>
+                </parms>
+              </li>
+              <li Class="QuestNode_Letter">
+                <label>$pickupLabel</label>
+                <text>$pickupText</text>
+                <lookTargets>$pickupShipThing</lookTargets>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

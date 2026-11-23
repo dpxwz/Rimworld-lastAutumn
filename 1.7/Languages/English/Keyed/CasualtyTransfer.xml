@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CasualtyTransferName>Casualty transfer</LastAutumn_CasualtyTransferName>
+  <LastAutumn_CasualtyTransferDescription>A construction accident at nearby Project 155 has overwhelmed the colony's infirmary. The Ratkin Kingdom's Royal Academy of Engineering is transferring the injured to neighboring colonies for treatment.\n\nIf you accept, the Academy will send {0} injured ratkin to your colony. Care for them until the kingdom sends a shuttle to collect them in {1} days. If any patient dies, the quest will fail.</LastAutumn_CasualtyTransferDescription>
+  <LastAutumn_CasualtyTransferArrivalLabel>Casualties from Project 155 have arrived</LastAutumn_CasualtyTransferArrivalLabel>
+  <LastAutumn_CasualtyTransferArrivalText>The drop pods carrying the injured have arrived. Bring the patients to bed for treatment.</LastAutumn_CasualtyTransferArrivalText>
+  <LastAutumn_CasualtyTransferPickupLabel>Medical shuttle arrived</LastAutumn_CasualtyTransferPickupLabel>
+  <LastAutumn_CasualtyTransferPickupText>The kingdom's shuttle has arrived. You have three days to board every patient. Have a colonist carry anyone who still cannot walk. The shuttle will depart as soon as everyone is aboard.</LastAutumn_CasualtyTransferPickupText>
+</LanguageData>

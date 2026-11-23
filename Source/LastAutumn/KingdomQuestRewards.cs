@@ -65,6 +65,14 @@ internal static class KingdomQuestRewards
     internal static float CalculateRefugeeNoblesRewardValue(int nobleCount) =>
         RefugeeNobleCountToRewardCurve.Evaluate(nobleCount) * Rand.Range(0.85f, 1.15f);
 
+    internal static float CalculateCasualtyTransferRewardValue(Map map, Slate slate, int patients, int days)
+    {
+        // Vanilla Hospitality pays 45 per nonworking guest-day and 60 for a paralyzed guest.
+        float careValue = 50f * patients * days;
+        float progressionValue = 0.15f * PointsToRewardValueCurve.Evaluate(ResolveThreatPoints(map, slate));
+        return (careValue + progressionValue) * Rand.Range(0.85f, 1.15f);
+    }
+
     internal static float CalculateSupplyRecoveryRewardValue(Map map, Slate slate, List<ThingDefCount> cargo)
     {
         float shipmentValue = 0f;
@@ -80,9 +88,9 @@ internal static class KingdomQuestRewards
     internal static string AddChoices(Quest quest, Slate slate, Map map, Faction kingdom, int contribution,
         float rewardValue, bool useDifficultyFactor, bool thingRewardItemsOnly = false,
         List<ThingDef> disallowedThingDefs = null, Func<Reward> extraFixedRewardFactory = null,
-        bool requireThreeChoices = false)
+        bool requireThreeChoices = false, string rewardSignal = "Completed")
     {
-        string completedSignal = QuestGenUtility.HardcodedSignalWithQuestID("Completed");
+        string completedSignal = QuestGenUtility.HardcodedSignalWithQuestID(rewardSignal);
         Map resolvedMap = map ?? slate.Get<Map>("map") ?? Find.AnyPlayerHomeMap;
         if (resolvedMap != null && slate.Get<Map>("map") == null)
             slate.Set("map", resolvedMap);
