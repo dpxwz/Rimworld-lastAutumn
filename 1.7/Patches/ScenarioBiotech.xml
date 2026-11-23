@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Biotech</li>
+    </mods>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/ScenarioDef[defName="LastAutumn_Scenario"]/scenario/parts/li[def="ConfigPage_ConfigureStartingPawns"]</xpath>
+      <value>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes">
+          <def>ConfigurePawnsXenotypes</def>
+          <pawnChoiceCount>8</pawnChoiceCount>
+          <overrideKinds>
+            <li>
+              <xenotype>RK_XenoType_Ratkin</xenotype>
+              <pawnKind>RatkinColonist</pawnKind>
+            </li>
+          </overrideKinds>
+          <xenotypeCounts>
+            <li>
+              <xenotype>RK_XenoType_Ratkin</xenotype>
+              <count>4</count>
+              <allowedDevelopmentalStages>Adult</allowedDevelopmentalStages>
+            </li>
+          </xenotypeCounts>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>
