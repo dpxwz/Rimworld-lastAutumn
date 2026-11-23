@@ -60,6 +60,7 @@ public static class LastAutumnDefs
     public static QuestScriptDef LastAutumn_WinterTaxCoalDelivery;
     public static QuestScriptDef LastAutumn_WinterTaxCorpseDelivery;
     public static WorldObjectDef LastAutumn_KingdomRendezvous;
+    public static WorldObjectDef LastAutumn_WinterClothingStation;
     public static SitePartDef LastAutumn_LostConvoy;
     public static IncidentDef LastAutumn_LostSurveyors;
     public static FactionDef Rakinia;

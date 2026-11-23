@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_EmergencyWinterSuppliesName>Emergency Winter Supplies</LastAutumn_EmergencyWinterSuppliesName>
+  <LastAutumn_EmergencyWinterSuppliesDescription>The cold has driven up demand for heating fuel and overwhelmed the Kingdom's logistics network. Deliveries beyond the capital have slowed to a crawl. A nearby resource collection station is still waiting for the winter coats it was promised and burned through its coal long ago. The workers are now offering a high price on the public radio channel for any clothing that can help them survive the cold.\n\nAccept the quest to reveal the {0} on the world map. Deliver clothing as often as you like over the next {1} days by drop pod, shuttle, or caravan. The station pays a flat {3} silver per item with at least {2}°C of cold insulation. Payment arrives at your colony by drop pod.</LastAutumn_EmergencyWinterSuppliesDescription>
+  <LastAutumn_WinterClothingStationCaravanOption>Sell all eligible clothing in inventory at {0}</LastAutumn_WinterClothingStationCaravanOption>
+  <LastAutumn_WinterClothingStationCaravanReport>Traveling to {0} to sell clothing.</LastAutumn_WinterClothingStationCaravanReport>
+  <LastAutumn_WinterClothingStationTransportOption>Deliver clothing for sale at {0}</LastAutumn_WinterClothingStationTransportOption>
+  <LastAutumn_WinterClothingStationNoClothes>The cargo has no clothing with at least {0}°C of cold insulation.</LastAutumn_WinterClothingStationNoClothes>
+  <LastAutumn_WinterClothingStationNoTile>No nearby tile is available for the resource station. The deal has been canceled.</LastAutumn_WinterClothingStationNoTile>
+  <LastAutumn_WinterClothingStationNoColony>There is no colony that can receive the payment by drop pod.</LastAutumn_WinterClothingStationNoColony>
+  <LastAutumn_WinterClothingStationNoDropSpot>The colony has no suitable drop spot. The sale has been canceled.</LastAutumn_WinterClothingStationNoDropSpot>
+  <LastAutumn_WinterClothingStationPaid>The resource station bought {0} items of clothing and sent {1} silver by drop pod.</LastAutumn_WinterClothingStationPaid>
+</LanguageData>

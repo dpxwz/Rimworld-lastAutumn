@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_EmergencyWinterSuppliesName>应急过冬补给</LastAutumn_EmergencyWinterSuppliesName>
+  <LastAutumn_EmergencyWinterSuppliesDescription>王国物流网络在降温后因为激增的供暖燃料需求已经严重超负荷，王都地区以外的物流已经陷入半瘫痪状态。附近的一个资源采集站点迟迟收不到上头许诺的冬季大衣，煤也早就烧光了，只好在公共无线电频道上高价求购任何能够帮助他们抵御严寒的衣物。\n\n接受任务后，世界地图上会出现「{0}」。你可以在 {1} 天内通过空投仓、穿梭机或远行队多次交货。站点以每件 {3} 白银的固定价格收购隔寒至少为 {2}°C 的衣物，货款会空投到殖民地。</LastAutumn_EmergencyWinterSuppliesDescription>
+  <LastAutumn_WinterClothingStationCaravanOption>向「{0}」出售携带的所有合格衣物</LastAutumn_WinterClothingStationCaravanOption>
+  <LastAutumn_WinterClothingStationCaravanReport>正前往「{0}」出售衣物。</LastAutumn_WinterClothingStationCaravanReport>
+  <LastAutumn_WinterClothingStationTransportOption>运往「{0}」出售衣物</LastAutumn_WinterClothingStationTransportOption>
+  <LastAutumn_WinterClothingStationNoClothes>货物中没有隔寒至少为 {0}°C 的衣物。</LastAutumn_WinterClothingStationNoClothes>
+  <LastAutumn_WinterClothingStationNoTile>附近没有可用的资源采集站地点，交易已取消。</LastAutumn_WinterClothingStationNoTile>
+  <LastAutumn_WinterClothingStationNoColony>目前没有可接收货款空投的殖民地。</LastAutumn_WinterClothingStationNoColony>
+  <LastAutumn_WinterClothingStationNoDropSpot>殖民地没有合适的空投落点，本次交易已取消。</LastAutumn_WinterClothingStationNoDropSpot>
+  <LastAutumn_WinterClothingStationPaid>资源采集站收购了 {0} 件衣物，并空投了 {1} 白银。</LastAutumn_WinterClothingStationPaid>
+</LanguageData>

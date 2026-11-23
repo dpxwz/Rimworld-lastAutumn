@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_EmergencyWinterSupplies</defName>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3</expireDaysRange>
+    <neverPossibleInSpace>true</neverPossibleInSpace>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_EmergencyWinterSupplies"/>
+  </QuestScriptDef>
+
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>LastAutumn_WinterClothingStation</defName>
+    <label>resource station buying clothing</label>
+    <description>A resource collection station buying cold-weather clothing on the public radio channel.</description>
+    <worldObjectClass>LastAutumn.WorldObject_WinterClothingStation</worldObjectClass>
+    <texture>World/WorldObjects/Sites/GenericSite</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <expandingIconPriority>50</expandingIconPriority>
+    <expandMore>true</expandMore>
+    <canHaveFaction>false</canHaveFaction>
+    <canHaveMap>false</canHaveMap>
+  </WorldObjectDef>
+</Defs>
