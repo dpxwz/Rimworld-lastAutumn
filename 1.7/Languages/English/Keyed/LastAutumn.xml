@@ -80,6 +80,7 @@
   <LastAutumn_KingdomRadioChooseSupply>Which supplies will you send?</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>Send silver</LastAutumn_KingdomRadioSubmitSilver>
   <LastAutumn_KingdomRadioSubmitMeals>Send packaged survival meals</LastAutumn_KingdomRadioSubmitMeals>
+  <LastAutumn_KingdomRadioSubmitHardtack>Send hardtack</LastAutumn_KingdomRadioSubmitHardtack>
   <LastAutumn_KingdomRadioBack>Go back</LastAutumn_KingdomRadioBack>
   <LastAutumn_KingdomRadioChooseAmount>Choose how much to send ({0}).\n\nAvailable within range of powered orbital trade beacons on this map: {1}</LastAutumn_KingdomRadioChooseAmount>
   <LastAutumn_KingdomRadioSupplyOffer>Send {0} (Kingdom contribution +{1})</LastAutumn_KingdomRadioSupplyOffer>

@@ -7,6 +7,10 @@ namespace LastAutumn;
 
 public sealed class CompKingdomRadio : ThingComp
 {
+    private const int SilverUnitsPerPoint = 100;
+    private const int MealSurvivalPackUnitsPerPoint = 3;
+    private const int HardtackUnitsPerPoint = 40;
+
     private static readonly int[] ContributionTiers = { 1, 5, 10, 50 };
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -223,12 +227,19 @@ public sealed class CompKingdomRadio : ThingComp
         var node = new DiaNode("LastAutumn_KingdomRadioChooseSupply".Translate());
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioSubmitSilver".Translate())
         {
-            linkLateBind = () => CreateAmountNode(map, ThingDefOf.Silver, 100)
+            linkLateBind = () => CreateAmountNode(map, ThingDefOf.Silver, SilverUnitsPerPoint)
         });
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioSubmitMeals".Translate())
         {
-            linkLateBind = () => CreateAmountNode(map, ThingDefOf.MealSurvivalPack, 10)
+            linkLateBind = () => CreateAmountNode(map, ThingDefOf.MealSurvivalPack, MealSurvivalPackUnitsPerPoint)
         });
+        if (LastAutumnDefs.RK_Food_Hardtack != null)
+        {
+            node.options.Add(new DiaOption("LastAutumn_KingdomRadioSubmitHardtack".Translate())
+            {
+                linkLateBind = () => CreateAmountNode(map, LastAutumnDefs.RK_Food_Hardtack, HardtackUnitsPerPoint)
+            });
+        }
         node.options.Add(new DiaOption("LastAutumn_KingdomRadioBack".Translate())
         {
             linkLateBind = () => CreateCommsNode(map)

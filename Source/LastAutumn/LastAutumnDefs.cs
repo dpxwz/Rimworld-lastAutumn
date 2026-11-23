@@ -75,6 +75,7 @@ public static class LastAutumnDefs
     public static ThoughtDef LastAutumn_OnlyShelteredChildren;
     public static PawnKindDef RatkinMerchant;
     public static PawnKindDef RatkinSoldier;
+    public static ThingDef RK_Food_Hardtack;
     public static ThingDef RawRice;
 
     static LastAutumnDefs()

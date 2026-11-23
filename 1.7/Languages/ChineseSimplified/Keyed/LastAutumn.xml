@@ -80,6 +80,7 @@
   <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>
   <LastAutumn_KingdomRadioSubmitMeals>上缴包装生存食品</LastAutumn_KingdomRadioSubmitMeals>
+  <LastAutumn_KingdomRadioSubmitHardtack>上缴硬饼干</LastAutumn_KingdomRadioSubmitHardtack>
   <LastAutumn_KingdomRadioBack>返回上级</LastAutumn_KingdomRadioBack>
   <LastAutumn_KingdomRadioChooseAmount>请选择要上缴的{0}数量。\n\n本地图已通电的轨道交易信标范围内可上缴：{1}</LastAutumn_KingdomRadioChooseAmount>
   <LastAutumn_KingdomRadioSupplyOffer>上缴 {0}（王国贡献 +{1}）</LastAutumn_KingdomRadioSupplyOffer>
