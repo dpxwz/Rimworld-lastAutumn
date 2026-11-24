@@ -110,6 +110,7 @@
     </graphicData>
   </ThingDef>
 
+  <!-- WorkToBuild uses internal units. RimWorld displays one work point per 60 internal units. -->
   <ThingDef ParentName="LastAutumn_UpgradeProject">
     <defName>LastAutumn_EnergyTowerUpgradeRig</defName>
     <label>energy tower upgrade (construction rig)</label>
@@ -121,7 +122,7 @@
       <LastAutumn_EnergyTowerBlueprintFrame>1</LastAutumn_EnergyTowerBlueprintFrame>
     </costList>
     <statBases>
-      <WorkToBuild>50000</WorkToBuild>
+      <WorkToBuild>3000000</WorkToBuild>
     </statBases>
   </ThingDef>
   <ThingDef ParentName="LastAutumn_UpgradeProject">
@@ -135,7 +136,7 @@
       <LastAutumn_EnergyTowerBlueprintBoiler>1</LastAutumn_EnergyTowerBlueprintBoiler>
     </costList>
     <statBases>
-      <WorkToBuild>100000</WorkToBuild>
+      <WorkToBuild>6000000</WorkToBuild>
     </statBases>
   </ThingDef>
   <ThingDef ParentName="LastAutumn_UpgradeProject">
@@ -151,7 +152,7 @@
       <LastAutumn_EnergyTowerCore>1</LastAutumn_EnergyTowerCore>
     </costList>
     <statBases>
-      <WorkToBuild>200000</WorkToBuild>
+      <WorkToBuild>12000000</WorkToBuild>
     </statBases>
   </ThingDef>
   <ThingDef ParentName="LastAutumn_UpgradeProject">
@@ -164,7 +165,7 @@
       <Steel>100</Steel>
     </costList>
     <statBases>
-      <WorkToBuild>1000</WorkToBuild>
+      <WorkToBuild>60000</WorkToBuild>
     </statBases>
   </ThingDef>
 </Defs>

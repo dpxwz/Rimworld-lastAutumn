@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
-using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -11,9 +12,45 @@ namespace LastAutumn;
 [HarmonyPatch]
 internal static class EnergyTowerConstruction
 {
+    private sealed class WorkRemainder
+    {
+        public double Amount;
+    }
+
+    private static readonly ConditionalWeakTable<Frame, WorkRemainder> workRemainders = new();
+
     static EnergyTowerConstruction()
     {
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(EnergyTowerConstruction)).Patch();
+    }
+
+    [HarmonyTranspiler]
+    [HarmonyPatch(typeof(StatWorker), nameof(StatWorker.FinalizeValue))]
+    private static IEnumerable<CodeInstruction> ApplyTowerWorkMaximum(IEnumerable<CodeInstruction> instructions)
+    {
+        var maxValue = AccessTools.Field(typeof(StatDef), nameof(StatDef.maxValue));
+        foreach (CodeInstruction instruction in instructions)
+        {
+            if (!instruction.LoadsField(maxValue))
+            {
+                yield return instruction;
+                continue;
+            }
+
+            instruction.opcode = OpCodes.Ldarg_1;
+            instruction.operand = null;
+            yield return instruction;
+            yield return CodeInstruction.Call(typeof(EnergyTowerConstruction), nameof(WorkStatMaximum));
+        }
+    }
+
+    private static float WorkStatMaximum(StatDef stat, StatRequest request)
+    {
+        // The furnace core exceeds the game's default maximum of 9,999,999 internal units.
+        if (stat == StatDefOf.WorkToBuild && request.Def is ThingDef def &&
+            def.thingClass == typeof(Building_EnergyTowerUpgrade))
+            return float.MaxValue;
+        return stat.maxValue;
     }
 
     [HarmonyPrefix]
@@ -86,6 +123,19 @@ internal static class EnergyTowerConstruction
         }
         limitingMaterial = prefabFraction < partsFraction ? LastAutumnDefs.LastAutumn_PrefabricatedMaterial : missingPart;
         return (float)(frame.WorkToBuild * System.Math.Min(prefabFraction, partsFraction));
+    }
+
+    internal static float AddWork(Frame frame, float limit, float speed, int ticks)
+    {
+        // Large projects can make one tick of work smaller than the spacing between float values.
+        // Carry the fraction across workers and round down so a frame cannot complete early.
+        WorkRemainder remainder = workRemainders.GetValue(frame, _ => new WorkRemainder());
+        double previousWork = frame.workDone + remainder.Amount;
+        double totalWork = System.Math.Min(limit, previousWork + (double)speed * ticks);
+        float roundedWork = (float)totalWork;
+        frame.workDone = roundedWork > totalWork ? System.MathF.BitDecrement(roundedWork) : roundedWork;
+        remainder.Amount = totalWork - frame.workDone;
+        return (float)((totalWork - previousWork) / speed);
     }
 
     [HarmonyPostfix]
@@ -195,8 +245,7 @@ public sealed class JobDriver_UpgradeEnergyTower : JobDriver_ConstructFinishFram
                 float speed = pawn.GetStatValue(StatDefOf.ConstructionSpeed) * 1.7f;
                 if (speed > 0f)
                 {
-                    float ticksWorked = Mathf.Min(delta, (limit - frame.workDone) / speed);
-                    frame.workDone = Mathf.Min(limit, frame.workDone + speed * delta);
+                    float ticksWorked = EnergyTowerConstruction.AddWork(frame, limit, speed, delta);
                     if (frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore)
                         Current.Game.GetComponent<LastAutumnCampaign>().NotifyCoreProgress(frame);
                     pawn.skills?.Learn(SkillDefOf.Construction, 0.25f * ticksWorked);
