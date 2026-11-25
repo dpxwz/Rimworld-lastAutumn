@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_WeatherDetectionName>Weather detection</LastAutumn_WeatherDetectionName>
-  <LastAutumn_WeatherDetectionDescription>The Royal Academy of Engineering has requested continuous meteorological and geomagnetic telemetry from Site 7 to verify the rate of global cooling.\n\nIf you accept, the Ratkin Kingdom will drop-pod a weather probe to your colony. Install and power it to complete the deployment.\n\nWhile powered, the weather probe passively transmits data back to the Kingdom every {0} days:\n- Low mode: +{1} Kingdom Contribution every {0} days.\n- High mode: +{2} Kingdom Contribution every {0} days, at the cost of -{3} concealment per day.</LastAutumn_WeatherDetectionDescription>
+  <LastAutumn_WeatherDetectionDescription>The Royal Academy of Engineering wants continuous meteorological and geomagnetic telemetry from Site 7 to track the rate of global cooling.\n\nIf you accept, the Ratkin Kingdom will deliver a weather probe to your colony by drop pod. Install and power it to complete deployment.\n\nWhile powered, the probe transmits telemetry to the Kingdom every {0} days:\n- Low mode: +{1} Kingdom Contribution every {0} days\n- High mode: +{2} Kingdom Contribution every {0} days, but reduces concealment by {3} per day</LastAutumn_WeatherDetectionDescription>
   <LastAutumn_WeatherDetectionObjective>Install and connect the weather probe to power.</LastAutumn_WeatherDetectionObjective>
   <LastAutumn_WeatherProbeModeLowButton>Mode: Low</LastAutumn_WeatherProbeModeLowButton>
   <LastAutumn_WeatherProbeModeHighButton>Mode: High</LastAutumn_WeatherProbeModeHighButton>

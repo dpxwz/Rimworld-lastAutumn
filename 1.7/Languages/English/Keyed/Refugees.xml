@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_RefugeesName>Refugees</LastAutumn_RefugeesName>
-  <LastAutumn_RefugeesDescription>A group of destitute ratkin refugees led by {0} has arrived at {1}. They say a cold snap destroyed their village on the Kingdom’s border. They made it here on the food they had saved over the years, and now they ask you for shelter.</LastAutumn_RefugeesDescription>
+  <LastAutumn_RefugeesDescription>A group of destitute ratkin refugees led by {0} has arrived at {1}. They say their village on the Kingdom's border was destroyed by the cold snap.\n\nHaving survived the journey on years of saved rations, they are now begging your colony for shelter.</LastAutumn_RefugeesDescription>
   <LastAutumn_RefugeesTalkHint>Send a colonist to speak to their leader.</LastAutumn_RefugeesTalkHint>
   <LastAutumn_ShelterNone>Turn everyone away (−8 mood for two days)</LastAutumn_ShelterNone>
   <LastAutumn_ShelterWorkers>Accept only workers aged 13 and over (−8 mood for two days)</LastAutumn_ShelterWorkers>

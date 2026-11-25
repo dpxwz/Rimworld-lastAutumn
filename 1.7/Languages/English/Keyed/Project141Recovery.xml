@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_Project141RecoveryName>Project 141 blueprint recovery</LastAutumn_Project141RecoveryName>
-  <LastAutumn_Project141RecoveryDescription>The Royal Academy of Engineering has ordered {0} to recover the materials and energy tower upgrade blueprints left behind at Project 141. The Academy has provided only the coordinates and says the location should be safe. It refuses to explain further.</LastAutumn_Project141RecoveryDescription>
+  <LastAutumn_Project141RecoveryDescription>The Royal Academy of Engineering has ordered {0} to recover the salvaged materials and energy tower upgrade blueprint left behind at Project 141.\n\nThe Academy has provided only the coordinates, claiming the site "should be safe" while refusing to explain further. Accept this quest to reveal Project 141 on the world map.</LastAutumn_Project141RecoveryDescription>
   <LastAutumn_ExtractBlueprint>Extract blueprint</LastAutumn_ExtractBlueprint>
 </LanguageData>

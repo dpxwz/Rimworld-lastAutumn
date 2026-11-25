@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_WeatherDetectionName>气象探测</LastAutumn_WeatherDetectionName>
-  <LastAutumn_WeatherDetectionDescription>皇家工程院要求 143 号工程建立持续的气象与地磁监测节点，以便实时核验全球降温曲线并传回王都存档。\n\n接取任务后，鼠族王国会向你的殖民地空投一台气象探测仪。将其安装并接通电力即可完成部署。\n\n通电运行期间，气象探测仪会每 {0} 天自动向王国回传一次监测数据并换取王国贡献：\n- 低档位：每 {0} 天被动提供 +{1} 点王国贡献；\n- 高档位：每 {0} 天被动提供 +{2} 点王国贡献，但每日隐蔽值下降 {3}。</LastAutumn_WeatherDetectionDescription>
+  <LastAutumn_WeatherDetectionDescription>皇家工程院要求在 143 号工程建立持续的气象与地磁监测点，以便实时核验全球降温曲线并将数据传回王都存档。\n\n如果你接受任务，鼠族王国会向你的殖民地空投一台气象探测仪。将其安装并接通电力，即可完成部署。\n\n通电运行期间，气象探测仪每 {0} 天会自动回传一次监测数据并换取王国贡献：\n- 低档位：每 {0} 天提供 +{1} 点王国贡献，不影响隐蔽值\n- 高档位：每 {0} 天提供 +{2} 点王国贡献，但每日隐蔽值下降 {3}</LastAutumn_WeatherDetectionDescription>
   <LastAutumn_WeatherDetectionObjective>安装气象探测仪并为其接通电力。</LastAutumn_WeatherDetectionObjective>
   <LastAutumn_WeatherProbeModeLowButton>档位：低档位</LastAutumn_WeatherProbeModeLowButton>
   <LastAutumn_WeatherProbeModeHighButton>档位：高档位</LastAutumn_WeatherProbeModeHighButton>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CoverProjectName>幌子工程</LastAutumn_CoverProjectName>
-  <LastAutumn_CoverProjectDescription>皇家工程院不能明目张胆的说143工程是为了即将带来的末日做准备——皇室已决定尽可能的封锁消息防止恐慌，看来他们是真的很想在永不结束的冬日到来前最后再多收两个月税。但说回来，王都议会眼睛也不瞎，为了向议会解释为什么大批建材被运往荒土，皇家工程院宣称这是为了建立新的“皇家寒地农业试验场”——没错，我们其实早就是种地的了。工程院嘴上说的漂亮，身体却不愿意自己平账，只好命令你来按期交出一批毫无意义的农业品，运回皇都走过场\n\n未能完成此任务将失去鼠族王国的好感\n\n接取后，请在 {1} 天内将至少 {0} 单位水稻放进已通电的轨道贸易信标覆盖范围，再从任务页提交。</LastAutumn_CoverProjectDescription>
+  <LastAutumn_CoverProjectDescription>皇家工程院无法公开承认 143 号工程是在为末日做准备。为了掩盖大批建材运往荒土的去向，工程院向王都议会宣称这里只是一座新建的“皇家寒地农业试验场”。\n\n为了把戏做足、不让账目露馅，皇家工程院下令让你按期上缴一批农产品运回王都走过场。\n\n如果你接受任务，请在 {1} 天内将至少 {0} 单位水稻放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n注意：若逾期未接取或未能按时完成，将会降低鼠族王国对你的好感度。</LastAutumn_CoverProjectDescription>
   <LastAutumn_CoverProjectSubmit>提交水稻（{0} 单位）</LastAutumn_CoverProjectSubmit>
   <LastAutumn_CoverProjectMapRequired>请切换到放有水稻和轨道贸易信标的地图。</LastAutumn_CoverProjectMapRequired>
   <LastAutumn_CoverProjectInsufficientRice>已通电的轨道贸易信标范围内水稻不足（{0}/{1}）。</LastAutumn_CoverProjectInsufficientRice>
   <LastAutumn_RefugeeNoblesName>逃难贵族</LastAutumn_RefugeeNoblesName>
-  <LastAutumn_RefugeeNoblesDescription>143号工程确实是王国境内保密程度最高的项目之一，但贵族总有自己的门道摸清楚皇室在搞什么鬼，而且退一万步讲，明眼人都能看得出来天气确实变冷了。\n\n以{0}为首的{1}名贵族在王国的机密文件中发现了你的存在，他们请求来到你的殖民地逃难，以求得在外部秩序彻底毁灭之前找到尚在供暖的居所，作为交换，他们能利用和皇室的联系帮你换取更多援助。\n\n逃难贵族只能执行艺术和科研工作。</LastAutumn_RefugeeNoblesDescription>
+  <LastAutumn_RefugeeNoblesDescription>尽管 143 号工程在王国境内属于高度机密，但贵族们总有办法打听到皇室的动向——更何况，任何人都能察觉到天气正在一天天变冷。\n\n包括 {0} 在内的 {1} 名王国贵族从机密档案中查到了你的站点。他们请求在外部秩序崩塌前前来你的殖民地避难，寻求一处仍在供暖的居所。\n\n如果你接受请求，这批贵族将加入你的殖民地，并动用王室人脉为你换取更多援助。\n\n注意：逃难贵族只会从事艺术与科研工作。</LastAutumn_RefugeeNoblesDescription>
   <LastAutumn_PaperworkName>文书处理</LastAutumn_PaperworkName>
-  <LastAutumn_PaperworkDescription>皇家工程院向你布置了新的文书任务。这些文书任务可以说是毫无意义也毫无价值，在和平年代只负责创造无意义的岗位来浪费纳税鼠的钱。然而即便是大难当头之际，王国也没能改掉错综复杂的官僚机构的陋习。毕竟，暴风雪可能还有很久才到来，但领导下周就要看你的报告。\n\n接取后，鼠族王国会空投 {0} 份报告文件。请指派能从事研究的殖民者在研究台逐份处理，限期 {1} 天。全部归档后即可获得奖励。\n\n若逾期未接取，或接取后未能按时完成，鼠族王国好感度的基础惩罚为 −{2}。</LastAutumn_PaperworkDescription>
+  <LastAutumn_PaperworkDescription>皇家工程院向你下达了新的文书任务。即便末日临近，王国那套繁琐的官僚作风依然毫无收敛——暴风雪或许还有一段时间才到，但领导下周就要看到你的报告。\n\n如果你接受任务，鼠族王国会通过空投舱送来 {0} 份报告文件。你需要在 {1} 天内指派殖民者在研究台将其全部处理归档。\n\n注意：若逾期未接取或未能按时完成，鼠族王国好感度的基础惩罚为 −{2}。</LastAutumn_PaperworkDescription>
   <LastAutumn_PaperworkProgress>已归档报告：{0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>第 {0} 章 · {1}</LastAutumn_ChapterStatus>
   <LastAutumn_Upgrade>升级为{0}</LastAutumn_Upgrade>
@@ -139,7 +139,7 @@
   <LastAutumn_RecruitLimitExceeded>最多只能选择 {0} 名候选人。</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>结束通讯</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>矿物勘探</LastAutumn_MineralProspectingName>
-  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院向你发送了第一条指令：上缴煤矿样本，以验证此地区的煤矿产量和质量是否能够支持能量塔的长期运转。\n\n如果验证通过，工程院将送来能量塔升级所需要的蓝图。\n\n接受任务后，将 {0} 单位煤矿放在已通电的轨道贸易信标范围内，再从任务页提交。提交时会直接扣除信标范围内的煤矿。</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院发来了第一条指令：要求你上缴一批煤矿样本，以检验当地矿藏的产量与品质能否支撑能量塔长期运转。\n\n如果你接受任务，请将 {0} 单位煤矿放入已通电的轨道贸易信标范围内，再从任务页面提交。交付的煤矿会立即从信标范围内扣除。\n\n完成检验后，工程院会为你送来升级能量塔所需的蓝图。</LastAutumn_MineralProspectingDescription>
   <LastAutumn_KingdomContributionReward>王国贡献 +{0}</LastAutumn_KingdomContributionReward>
   <LastAutumn_MineralProspectingSubmit>提交煤矿样本（{0} 单位）</LastAutumn_MineralProspectingSubmit>
   <LastAutumn_MineralProspectingMapRequired>请切换到放置了轨道贸易信标和煤矿样本的地图。</LastAutumn_MineralProspectingMapRequired>
@@ -170,7 +170,7 @@
   <LastAutumn_Ch1Intro_Act4_Heading>第1章</LastAutumn_Ch1Intro_Act4_Heading>
   <LastAutumn_Ch1Intro_Act4_Subtitle>破土</LastAutumn_Ch1Intro_Act4_Subtitle>
   <LastAutumn_DeserterName>逃兵</LastAutumn_DeserterName>
-  <LastAutumn_DeserterDescription>我们接到通讯，{0}说，自己是144号工程的幸存者。144号工程也是皇家工程院下辖的能量塔建设项目之一，但144工程的首席工程师在工程院一而再，再而三的提出各类无理任务，反复拖慢施工进度后，选择公然抗命，甚至袭击了工程院的物流车队夺取了预制材料的制作蓝图。作为报复，皇室派出了督军队，血洗了144号工程并换上了一批”绝对忠诚“的新劳工。{0}趁着督军队疏忽的间隙逃了出来，并请求我们为{1}提供庇护\n\n如果我们接纳了{0}，鼠族王国的督军队将很快到来！</LastAutumn_DeserterDescription>
+  <LastAutumn_DeserterDescription>{0} 向我们发来通讯，称自己是 144 号工程的幸存者。这座同属皇家工程院的能量塔工地因长期承受无理摊派而工期一再延误，首席工程师最终选择公然抗命，并袭击工程院物流车队夺走了预制材料蓝图。\n\n作为报复，皇室派出督军队清洗了整座工地。{0} 趁看守疏忽逃了出来，请求我们为{1}提供庇护并加入殖民地。\n\n警告：如果我们接纳 {0}，鼠族王国的督军队很快就会追查到这里！</LastAutumn_DeserterDescription>
   <LastAutumn_Deserter_ObjectiveMale>他</LastAutumn_Deserter_ObjectiveMale>
   <LastAutumn_Deserter_ObjectiveFemale>她</LastAutumn_Deserter_ObjectiveFemale>
   <LastAutumn_DeserterSearchersLetterLabel>王国的督军队</LastAutumn_DeserterSearchersLetterLabel>

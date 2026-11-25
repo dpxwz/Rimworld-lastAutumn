@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CasualtyTransferName>伤员转移</LastAutumn_CasualtyTransferName>
-  <LastAutumn_CasualtyTransferDescription>附近的155号工程发生了大规模工地事故，伤员数量远超当地殖民地的救治能力。鼠族王国的皇家工程院正在将伤员暂时转移到其他殖民地，以分摊救治压力。\n\n如果你接受任务，工程院会将 {0} 名鼠族伤员送到你的殖民地。请照料他们，直到王国在 {1} 天后派穿梭机来接走全员。任何一名伤员死亡，任务都会失败。</LastAutumn_CasualtyTransferDescription>
+  <LastAutumn_CasualtyTransferDescription>附近的 155 号工程发生了大规模工地事故，当地医疗设施已不堪重负。鼠族王国的皇家工程院正将部分伤员转运至周边殖民地，以分担救治压力。\n\n如果你接受任务，工程院会将 {0} 名鼠族伤员空投至你的殖民地。你需要照料他们 {1} 天，随后王国会派穿梭机接走全员。\n\n注意：任何一名伤员死亡都会导致任务失败。</LastAutumn_CasualtyTransferDescription>
   <LastAutumn_CasualtyTransferArrivalLabel>155号工程伤员抵达</LastAutumn_CasualtyTransferArrivalLabel>
   <LastAutumn_CasualtyTransferArrivalText>载有伤员的空投舱已抵达。请将伤员送往病床救治。</LastAutumn_CasualtyTransferArrivalText>
   <LastAutumn_CasualtyTransferPickupLabel>接送伤员的穿梭机抵达</LastAutumn_CasualtyTransferPickupLabel>

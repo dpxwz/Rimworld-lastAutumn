@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_WinterTaxName>紧急冬税</LastAutumn_WinterTaxName>
-  <LastAutumn_WinterTaxDescription>鼠族王国严重低估了严冬中维持王都供暖所需的燃料消耗，如今王都的储煤已捉襟见肘，正在不惜一切手段从各地工程点与辖区搜刮足够的煤炭。\n\n王国按照殖民地财富征收煤矿（每 100,000 财富对应需要上缴 1,000 单位煤矿）。根据王国档案对本地财富（{0}）的估算，我们的应上缴基准值为 {1} 单位煤矿。\n\n请在 24 小时内填报煤矿上缴数量。逾期将扣除 {2} 点王国好感，冬税任务随即结束。</LastAutumn_WinterTaxDescription>
-  <LastAutumn_WinterTaxDescription_Auditing>我们向王国自报了 {1} 单位煤矿（应缴基准为 {2} 单位）。王国认为数额偏低，派审计官 {0} 来核查。\n\n你可以花费 {3} 白银贿赂审计官。审计官活着离开会揭穿瞒报，受威胁后逃脱的处罚更重。拘禁审计官或审计官死亡后，你有 24 小时通过王国通讯电台作出解释。</LastAutumn_WinterTaxDescription_Auditing>
-  <LastAutumn_WinterTaxDescription_Imprisoned>审计官 {0} 已被拘禁（自报 {1} 单位，应缴基准 {2} 单位）。\n\n请在 24 小时内通过鼠族王国通讯电台使用“解释审计官死因”。可以在审计官还活着时申报死因，随后按期移交遗体。拒绝解释、逾期或失去对审计官的控制都会扣除 {3} 点王国好感。</LastAutumn_WinterTaxDescription_Imprisoned>
-  <LastAutumn_WinterTaxDescription_AuditorDead>审计官 {0} 已经死亡（自报 {1} 单位，应缴基准 {2} 单位）。\n\n请在截止前通过鼠族王国通讯电台使用“解释审计官死因”。期限自拘禁或死亡中先发生的一刻起算，共 24 小时。拒绝解释或逾期都会扣除 {3} 点王国好感。</LastAutumn_WinterTaxDescription_AuditorDead>
+  <LastAutumn_WinterTaxDescription>鼠族王国严重低估了严冬中维持王都供暖所需的燃料消耗。如今王都储煤告急，皇室正紧急向各地工程点与辖区征收煤矿。\n\n征税标准为每 100,000 殖民地财富上缴 1,000 单位煤矿。根据王国对本地财富（{0}）的估算，我们的应缴基准为 {1} 单位煤矿。\n\n请在 24 小时内从任务页面填报上缴数量。\n\n注意：逾期未申报将直接结束本次征税，并扣除 {2} 点鼠族王国好感度。</LastAutumn_WinterTaxDescription>
+  <LastAutumn_WinterTaxDescription_Auditing>我们申报了 {1} 单位煤矿（应缴基准 {2} 单位）。鼠族王国认为数额偏低，已派出审计官 {0} 前来核查。\n\n应对方式：\n- 贿赂封口：指派殖民者与 {0} 交谈，花费 {3} 白银让其认可申报。\n- 拘禁或灭口：若审计官被拘禁或死亡，你必须在 24 小时内通过王国通讯电台向王都解释去向。\n\n警告：若审计官未收贿便活着离开，你的瞒报将被揭穿；若其受威胁后逃脱，惩罚会更加严厉。</LastAutumn_WinterTaxDescription_Auditing>
+  <LastAutumn_WinterTaxDescription_Imprisoned>审计官 {0} 已被拘禁（自报 {1} 单位，应缴基准 {2} 单位）。\n\n请在 24 小时内通过鼠族王国通讯电台选择“解释审计官死因”。即使审计官尚在人世，也可以提前申报死因，随后按期移交遗体。\n\n警告：拒绝解释、逾期未答复或失去对审计官的控制，都会扣除 {3} 点鼠族王国好感度。</LastAutumn_WinterTaxDescription_Imprisoned>
+  <LastAutumn_WinterTaxDescription_AuditorDead>审计官 {0} 已经死亡（自报 {1} 单位，应缴基准 {2} 单位）。\n\n请在截止前通过鼠族王国通讯电台选择“解释审计官死因”（24 小时倒计时自拘禁或死亡中较早发生的一刻起算）。\n\n警告：拒绝解释或逾期未答复都会扣除 {3} 点鼠族王国好感度。</LastAutumn_WinterTaxDescription_AuditorDead>
 
   <LastAutumn_WinterTaxOpenDialogButton>填报煤矿上缴数量</LastAutumn_WinterTaxOpenDialogButton>
   <LastAutumn_WinterTaxDialogBody>鼠族王国正在征收维持王都供暖所需的煤矿。殖民地每 10 万财富对应 1000 单位应缴煤矿。\n\n当前殖民地财富：{0}\n按财富应上缴煤矿基准：{1} 单位\n当前殖民地库存煤矿：{2} 单位\n申报剩余时间：{3}</LastAutumn_WinterTaxDialogBody>
@@ -45,15 +45,15 @@
   <LastAutumn_WinterTaxRefusedExplainCoalFollowUp>王国按我们原先自报的份额征收冬税，要求上缴 {0} 单位煤矿。</LastAutumn_WinterTaxRefusedExplainCoalFollowUp>
 
   <LastAutumn_WinterTaxCoalDeliveryName>煤矿上缴</LastAutumn_WinterTaxCoalDeliveryName>
-  <LastAutumn_WinterTaxCoalDeliveryDesc>鼠族王国的紧急冬税征收令已正式生效。我们必须在 {1} 天内上缴 {0} 单位煤矿，以支援王都的供暖需求。\n\n按时完成上缴将获得 {2} 点王国贡献奖励。若任务过期未能按时上缴，鼠族王国好感度将扣除 {3} 点。\n\n请将至少 {0} 单位煤矿放置在已通电的轨道贸易信标覆盖范围内，再从任务页点击提交。</LastAutumn_WinterTaxCoalDeliveryDesc>
-  <LastAutumn_WinterTaxCoalDeliveryDescOver>鼠族王国的紧急冬税征收令已正式生效。由于我们主动超额认缴了 {0} 单位煤矿，工程院与王都对此大加赞赏，每单位煤矿都将提供更高的王国贡献奖励！\n\n在 {1} 天内完成上缴将获得 {2} 点王国贡献奖励（含超额上缴奖励）。若任务过期未能按时上缴，鼠族王国好感度将扣除 {3} 点。\n\n请将至少 {0} 单位煤矿放置在已通电的轨道贸易信标覆盖范围内，再从任务页点击提交。</LastAutumn_WinterTaxCoalDeliveryDescOver>
+  <LastAutumn_WinterTaxCoalDeliveryDesc>鼠族王国的紧急冬税征收令已正式生效，要求我们上缴 {0} 单位煤矿以支援王都供暖。按时完成将获得 {2} 点王国贡献。\n\n请在 {1} 天内将至少 {0} 单位煤矿放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n注意：若逾期未能交付，鼠族王国好感度将降低 {3} 点。</LastAutumn_WinterTaxCoalDeliveryDesc>
+  <LastAutumn_WinterTaxCoalDeliveryDescOver>鼠族王国的紧急冬税征收令已正式生效。由于我们主动超额认缴了 {0} 单位煤矿，王都对此大加赞赏，并提高了每单位煤矿的贡献回报——按时完成将获得 {2} 点王国贡献（含超额奖励）。\n\n请在 {1} 天内将至少 {0} 单位煤矿放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n注意：若逾期未能交付，鼠族王国好感度将降低 {3} 点。</LastAutumn_WinterTaxCoalDeliveryDescOver>
   <LastAutumn_WinterTaxCoalSubmit>提交冬税煤矿（{0} 单位）</LastAutumn_WinterTaxCoalSubmit>
   <LastAutumn_WinterTaxCoalSubmittedMsg>已上缴冬税煤矿 × {0}，获得 {1} 点王国贡献。</LastAutumn_WinterTaxCoalSubmittedMsg>
 
   <LastAutumn_WinterTaxDeathCauseRoofCollapse>工地意外（屋顶坍塌伤害）</LastAutumn_WinterTaxDeathCauseRoofCollapse>
   <LastAutumn_WinterTaxDeathCauseHypothermia>在路上受寒（低温症）</LastAutumn_WinterTaxDeathCauseHypothermia>
   <LastAutumn_WinterTaxCorpseDeliveryName>移交审计官遗体</LastAutumn_WinterTaxCorpseDeliveryName>
-  <LastAutumn_WinterTaxCorpseDeliveryDesc>我们向鼠族王国声称审计官 {0} 死于“{1}”。王都审计署与法医部门对此将信将疑，已在世界地图上设立了一处临时“王国接头处”。\n\n王国要求我们在 {2} 天内，通过远行队或空投仓将审计官 {0} 的尸体交付至“王国接头处”接受法医尸检。\n\n若逾期未能交付，或者尸检发现明显破绽，将会招致王国的严厉惩处。</LastAutumn_WinterTaxCorpseDeliveryDesc>
+  <LastAutumn_WinterTaxCorpseDeliveryDesc>我们向鼠族王国上报称审计官 {0} 死于“{1}”。王都审计署与法医部门对此将信将疑，已在世界地图上设立了一处临时“王国接头处”。\n\n请在 {2} 天内，通过远行队或运输舱将审计官 {0} 的遗体送往“王国接头处”接受法医尸检。\n\n警告：若逾期未交付，或尸检发现明显破绽，将会招致王国的严厉惩处。</LastAutumn_WinterTaxCorpseDeliveryDesc>
   <LastAutumn_WinterTaxDeliverCorpseOption>向{0}交付审计官尸体</LastAutumn_WinterTaxDeliverCorpseOption>
   <LastAutumn_WinterTaxDeliverCorpseReport>正前往{0}交付审计官尸体。</LastAutumn_WinterTaxDeliverCorpseReport>
   <LastAutumn_WinterTaxCaravanMissingCorpse>远行队未携带审计官的尸体</LastAutumn_WinterTaxCaravanMissingCorpse>
