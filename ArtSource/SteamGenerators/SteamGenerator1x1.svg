@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Uniform rounded RimWorld-style outer ink outline for 1x1 (128px) -->
+    <filter id="rw-outline-1x1" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.25" result="blur"/>
+      <feComponentTransfer in="blur" result="solid">
+        <feFuncA type="table" tableValues="0 0 0.72 1 1 1 1 1 1 1 1"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#191510" result="ink"/>
+      <feComposite in="ink" in2="solid" operator="in" result="outline"/>
+      <feMerge>
+        <feMergeNode in="outline"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Plinth & weathered dark warm stone-iron -->
+    <linearGradient id="plinthTop" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#6b6048"/>
+      <stop offset="55%" stop-color="#574d39"/>
+      <stop offset="100%" stop-color="#453d2d"/>
+    </linearGradient>
+    <linearGradient id="plinthRecess" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#463e2f"/>
+      <stop offset="100%" stop-color="#332c20"/>
+    </linearGradient>
+    <linearGradient id="plinthFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#423a2b"/>
+      <stop offset="100%" stop-color="#2a241a"/>
+    </linearGradient>
+
+    <!-- Aged dark ochre-yellow steampunk cast metal -->
+    <linearGradient id="ochreArchTop" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#baa15e"/>
+      <stop offset="48%" stop-color="#927b42"/>
+      <stop offset="100%" stop-color="#635229"/>
+    </linearGradient>
+    <linearGradient id="ochreFace" x1="0.1" y1="0" x2="0.82" y2="1">
+      <stop offset="0%" stop-color="#a28b4d"/>
+      <stop offset="52%" stop-color="#7c6837"/>
+      <stop offset="100%" stop-color="#504120"/>
+    </linearGradient>
+    <linearGradient id="ochreCyl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#baa05e"/>
+      <stop offset="24%" stop-color="#9c8448"/>
+      <stop offset="58%" stop-color="#746032"/>
+      <stop offset="86%" stop-color="#514221"/>
+      <stop offset="100%" stop-color="#3b2f17"/>
+    </linearGradient>
+
+    <!-- Burnished antique brass -->
+    <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2c372"/>
+      <stop offset="38%" stop-color="#ba9748"/>
+      <stop offset="80%" stop-color="#83672c"/>
+      <stop offset="100%" stop-color="#5c471c"/>
+    </linearGradient>
+    <linearGradient id="brassH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dfb968"/>
+      <stop offset="50%" stop-color="#b49043"/>
+      <stop offset="100%" stop-color="#6e5522"/>
+    </linearGradient>
+    <radialGradient id="brassHub" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#e6c879"/>
+      <stop offset="55%" stop-color="#b18f43"/>
+      <stop offset="100%" stop-color="#664e1e"/>
+    </radialGradient>
+
+    <!-- Per-segment cylindrical dark oxidized copper -->
+    <linearGradient id="copperPipeHSeg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d28550"/>
+      <stop offset="30%" stop-color="#aa6236"/>
+      <stop offset="72%" stop-color="#794121"/>
+      <stop offset="100%" stop-color="#502913"/>
+    </linearGradient>
+    <linearGradient id="copperPipeVSeg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d28550"/>
+      <stop offset="32%" stop-color="#a86035"/>
+      <stop offset="74%" stop-color="#763f20"/>
+      <stop offset="100%" stop-color="#4d2611"/>
+    </linearGradient>
+    <radialGradient id="copperCoilGrad" cx="35%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#d47f48"/>
+      <stop offset="55%" stop-color="#9d4f29"/>
+      <stop offset="100%" stop-color="#5f2b14"/>
+    </radialGradient>
+
+    <!-- Warm cast iron & steel rod -->
+    <linearGradient id="ironDarkV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d5647"/>
+      <stop offset="55%" stop-color="#423c31"/>
+      <stop offset="100%" stop-color="#2a261e"/>
+    </linearGradient>
+    <linearGradient id="ironWheel" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#6b6352"/>
+      <stop offset="50%" stop-color="#4a4336"/>
+      <stop offset="100%" stop-color="#2d2820"/>
+    </linearGradient>
+    <linearGradient id="steelRod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9ca9f"/>
+      <stop offset="48%" stop-color="#988a69"/>
+      <stop offset="100%" stop-color="#544b38"/>
+    </linearGradient>
+
+    <!-- Oxblood valve wheel -->
+    <linearGradient id="valveRed" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#bd4d38"/>
+      <stop offset="55%" stop-color="#8c3323"/>
+      <stop offset="100%" stop-color="#571d13"/>
+    </linearGradient>
+
+    <!-- Aged parchment dial & ceramic -->
+    <radialGradient id="dialFace" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f2e6bc"/>
+      <stop offset="72%" stop-color="#d5c493"/>
+      <stop offset="100%" stop-color="#b09d6b"/>
+    </radialGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#efe3bb"/>
+      <stop offset="55%" stop-color="#cfc093"/>
+      <stop offset="100%" stop-color="#98895f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tight grounded ambient shadow under plinth skirt -->
+  <ellipse cx="64" cy="116.5" rx="45" ry="4.8" fill="#120f0a" opacity="0.30"/>
+
+  <!-- Main 1x1 Compact Steam Generator -->
+  <g id="steam-generator-1x1" filter="url(#rw-outline-1x1)" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- ==================== 1. COMPACT HEAVY PLINTH ==================== -->
+    <g id="plinth-1x1">
+      <!-- Front footing pads -->
+      <path d="M 19,108 L 37,108 L 35,118 L 21,118 Z" fill="url(#ironDarkV)" stroke="#1e1a14" stroke-width="1.4"/>
+      <path d="M 91,108 L 109,108 L 107,118 L 93,118 Z" fill="url(#ironDarkV)" stroke="#1e1a14" stroke-width="1.4"/>
+
+      <!-- Plinth front 2.5D vertical skirt -->
+      <path d="M 12,98 L 20,106 L 108,106 L 116,98 L 116,108 L 108,115 L 20,115 L 12,108 Z"
+            fill="url(#plinthFront)" stroke="#1e1a14" stroke-width="1.5"/>
+      <line x1="20" y1="106" x2="20" y2="115" stroke="#1e1a14" stroke-width="1.2"/>
+      <line x1="108" y1="106" x2="108" y2="115" stroke="#1e1a14" stroke-width="1.2"/>
+      <!-- Mini brass front nameplate -->
+      <rect x="48" y="109" width="32" height="3.5" rx="1" fill="#6d5a30" stroke="#1e1a14" stroke-width="0.9"/>
+
+      <!-- Plinth top deck -->
+      <polygon points="20,30 108,30 116,38 116,98 108,106 20,106 12,98 12,38"
+               fill="url(#plinthTop)" stroke="#1e1a14" stroke-width="1.5"/>
+      <polyline points="15,96 15,39 21,33 106,33" fill="none" stroke="#8f8161" stroke-width="1.5" opacity="0.68"/>
+
+      <!-- Recessed bedplate -->
+      <polygon points="23,35 105,35 111,41 111,95 105,101 23,101 17,95 17,41"
+               fill="url(#plinthRecess)" stroke="#241f17" stroke-width="1.3"/>
+      <!-- Floor grate in upper-right deck corner (fills negative space authentically) -->
+      <g stroke="#201b13" stroke-width="1.1">
+        <rect x="76" y="38.5" width="29" height="10" rx="1.2" fill="#282219"/>
+        <line x1="82" y1="39.5" x2="82" y2="47.5"/>
+        <line x1="88" y1="39.5" x2="88" y2="47.5"/>
+        <line x1="94" y1="39.5" x2="94" y2="47.5"/>
+        <line x1="100" y1="39.5" x2="100" y2="47.5"/>
+      </g>
+      <!-- Corner bolts -->
+      <g fill="#a68847" stroke="#1e1a14" stroke-width="0.9">
+        <circle cx="17" cy="37" r="1.8"/>
+        <circle cx="111" cy="37" r="1.8"/>
+        <circle cx="17" cy="99" r="1.8"/>
+        <circle cx="111" cy="99" r="1.8"/>
+      </g>
+    </g>
+
+    <!-- Plinth cast shadows -->
+    <g fill="#17130d" opacity="0.36">
+      <ellipse cx="52" cy="78" rx="31" ry="12"/>
+      <ellipse cx="89" cy="83" rx="22" ry="9"/>
+      <rect x="30" y="92" width="82" height="6" rx="3"/>
+    </g>
+
+    <!-- ==================== 2. COMPACT STATOR-RING FLYWHEEL DYNAMO (UPPER-LEFT) ==================== -->
+    <g id="stator-1x1">
+      <!-- Mounting feet -->
+      <rect x="16" y="61" width="11" height="16" rx="1.5" fill="url(#ironDarkV)" stroke="#1e1a14" stroke-width="1.4"/>
+      <rect x="69" y="61" width="11" height="16" rx="1.5" fill="url(#ironDarkV)" stroke="#1e1a14" stroke-width="1.4"/>
+
+      <!-- 3D Top arched stator shell -->
+      <path d="M 18,57 A 30,27 0 0 1 78,57 L 78,46 A 30,27 0 0 0 18,46 Z"
+            fill="url(#ochreArchTop)" stroke="#1e1a14" stroke-width="1.5"/>
+      <path d="M 21,50 A 27,24 0 0 1 75,50" fill="none" stroke="#cfb772" stroke-width="1.6" opacity="0.62"/>
+      <!-- Top arch bolt bosses -->
+      <g fill="#453921" stroke="#1e1a14" stroke-width="0.9">
+        <circle cx="31" cy="32" r="2.2"/>
+        <circle cx="48" cy="24" r="2.3"/>
+        <circle cx="65" cy="32" r="2.2"/>
+      </g>
+
+      <!-- Front stator ring face -->
+      <ellipse cx="48" cy="57" rx="30" ry="26.5" fill="url(#ochreFace)" stroke="#1e1a14" stroke-width="1.6"/>
+      <!-- Dark stator aperture -->
+      <ellipse cx="48" cy="58" rx="23.8" ry="21" fill="#211b13" stroke="#1e1a14" stroke-width="1.4"/>
+
+      <!-- EXPOSED COPPER STATOR COIL WINDINGS (elliptically conformed!) -->
+      <g id="coils-1x1" transform="translate(48, 58) scale(1, 0.882)" stroke="#24150c" stroke-width="1.0">
+        <circle cx="0" cy="0" r="21" fill="none" stroke="url(#copperCoilGrad)" stroke-width="5.8"/>
+        <!-- 14 crisp readable coil packs hugging exact ellipse -->
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#d4834e"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#ca7946" transform="rotate(25.7)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#b46638" transform="rotate(51.4)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#99522a" transform="rotate(77.1)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#824221" transform="rotate(102.9)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#6f371b" transform="rotate(128.6)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#622f16" transform="rotate(154.3)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#5e2d15" transform="rotate(180)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#6b3419" transform="rotate(205.7)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#834321" transform="rotate(231.4)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#9e562d" transform="rotate(257.1)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#b76a3b" transform="rotate(282.9)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#ca7946" transform="rotate(308.6)"/>
+        <rect x="-2.4" y="-23.8" width="4.8" height="6" rx="1.5" fill="#d58652" transform="rotate(334.3)"/>
+      </g>
+
+      <!-- Recessed rotor pit & 5-spoked flywheel -->
+      <ellipse cx="48" cy="58.5" rx="16.8" ry="14.8" fill="#1c1711" stroke="#18130e" stroke-width="1.3"/>
+      <ellipse cx="48" cy="58.5" rx="15" ry="13.2" fill="none" stroke="url(#ironWheel)" stroke-width="3.6"/>
+      <ellipse cx="48" cy="58.5" rx="13" ry="11.4" fill="none" stroke="#947c47" stroke-width="0.9"/>
+      <!-- 5 spokes -->
+      <g stroke="#4e473a" stroke-width="3.4">
+        <line x1="48" y1="58.5" x2="48" y2="46"/>
+        <line x1="48" y1="58.5" x2="60" y2="54.5"/>
+        <line x1="48" y1="58.5" x2="55.5" y2="69"/>
+        <line x1="48" y1="58.5" x2="40.5" y2="69"/>
+        <line x1="48" y1="58.5" x2="36" y2="54.5"/>
+      </g>
+      <g stroke="#857b66" stroke-width="1">
+        <line x1="47.5" y1="57" x2="47.5" y2="47"/>
+        <line x1="46.5" y1="58" x2="37.5" y2="55"/>
+      </g>
+      <!-- Brass central hub -->
+      <ellipse cx="48" cy="58.5" rx="6.4" ry="5.6" fill="url(#brassHub)" stroke="#1e1a14" stroke-width="1.3"/>
+      <circle cx="48" cy="58.5" r="2.3" fill="#3a3328"/>
+
+      <!-- Compact top porcelain insulator terminal block -->
+      <rect x="36" y="18" width="24" height="8" rx="1.5" fill="#5e4e2a" stroke="#1e1a14" stroke-width="1.3"/>
+      <g stroke="#1e1a14" stroke-width="1.1">
+        <ellipse cx="43" cy="16.5" rx="3.5" ry="2.2" fill="url(#ceramic)"/>
+        <ellipse cx="43" cy="13.5" rx="2.6" ry="1.6" fill="url(#ceramic)"/>
+        <circle cx="43" cy="11.8" r="1.4" fill="url(#brassHub)"/>
+        <ellipse cx="53" cy="16.5" rx="3.5" ry="2.2" fill="url(#ceramic)"/>
+        <ellipse cx="53" cy="13.5" rx="2.6" ry="1.6" fill="url(#ceramic)"/>
+        <circle cx="53" cy="11.8" r="1.4" fill="url(#brassHub)"/>
+      </g>
+    </g>
+
+    <!-- ==================== 3. SINGLE COMPACT HORIZONTAL STEAM CYLINDER (RIGHT) ==================== -->
+    <g id="cylinder-1x1">
+      <!-- Short piston rod & crosshead housing joining flywheel crank -->
+      <rect x="55" y="61" width="24" height="14" rx="2" fill="url(#ironDarkV)" stroke="#1e1a14" stroke-width="1.4"/>
+      <rect x="59" y="64.5" width="17" height="7" rx="1.2" fill="#211c15"/>
+      <rect x="58" y="66.5" width="20" height="3.2" fill="url(#steelRod)" stroke="#1e1a14" stroke-width="0.9"/>
+      <rect x="64" y="64.5" width="5.5" height="7" rx="1" fill="url(#brassV)" stroke="#1e1a14" stroke-width="1"/>
+
+      <!-- Cylinder mounting foot -->
+      <path d="M 74,77 L 106,77 L 108,85 L 72,85 Z" fill="url(#ironDarkV)" stroke="#1e1a14" stroke-width="1.4"/>
+
+      <!-- Main ochre-yellow cylinder body -->
+      <path d="M 74,52 L 105,52 A 6.5,14 0 0 1 105,80 L 74,80 A 6.5,14 0 0 1 74,52 Z"
+            fill="url(#ochreCyl)" stroke="#1e1a14" stroke-width="1.5"/>
+      <line x1="76" y1="56.5" x2="103" y2="56.5" stroke="#dcc480" stroke-width="1.6" opacity="0.6"/>
+      <!-- Brass reinforcing rib band -->
+      <path d="M 86,52 A 4.5,14 0 0 1 86,80 L 92,80 A 4.5,14 0 0 0 92,52 Z"
+            fill="url(#brassV)" stroke="#1e1a14" stroke-width="1.2"/>
+
+      <!-- Bolted circular East end-cap -->
+      <ellipse cx="105.5" cy="66" rx="6.8" ry="14" fill="url(#ochreFace)" stroke="#1e1a14" stroke-width="1.5"/>
+      <ellipse cx="106.2" cy="66" rx="4.2" ry="9" fill="#5b4c28" stroke="#1e1a14" stroke-width="1.1"/>
+      <!-- Top brass valve boss & linkage rod -->
+      <rect x="81" y="46.5" width="16" height="6.5" rx="1.5" fill="#776335" stroke="#1e1a14" stroke-width="1.3"/>
+      <circle cx="89" cy="48.5" r="2.2" fill="url(#brassHub)" stroke="#1e1a14" stroke-width="0.9"/>
+      <line x1="72" y1="48.5" x2="91" y2="48.5" stroke="#cca959" stroke-width="1.4"/>
+    </g>
+
+    <!-- ==================== 4. FRONT COPPER PIPE, OXBLOOD VALVE & PRESSURE GAUGE ==================== -->
+    <g id="piping-1x1">
+      <!-- Bolted floor intake flange UNDER the front-left pipe drop -->
+      <ellipse cx="29" cy="96.5" rx="8.2" ry="4.8" fill="url(#ironDarkV)" stroke="#1e1a14" stroke-width="1.3"/>
+      <ellipse cx="29" cy="95.4" rx="5.6" ry="3.2" fill="url(#brassH)" stroke="#1e1a14" stroke-width="1"/>
+
+      <!-- Properly 3D-shaded per-segment copper piping -->
+      <!-- Right horizontal cylinder stub -->
+      <rect x="105" y="62" width="10" height="8" rx="2" fill="url(#copperPipeHSeg)" stroke="#1c1610" stroke-width="1.4"/>
+      <!-- Vertical right drop + corners -->
+      <path d="M 111,62 Q 119.5,62 119.5,70.5 L 119.5,90 Q 119.5,98.5 111,98.5 L 109,98.5 L 109,91 L 111,91 Q 112,91 112,89.5 L 112,70.5 Q 112,69.5 111,69.5 Z"
+            fill="url(#copperPipeVSeg)" stroke="#1c1610" stroke-width="1.4"/>
+      <line x1="114.2" y1="68" x2="114.2" y2="92" stroke="#e29a65" stroke-width="1.3" opacity="0.6"/>
+
+      <!-- Front horizontal copper pipe run -->
+      <rect x="28" y="90.5" width="84" height="8" rx="3" fill="url(#copperPipeHSeg)" stroke="#1c1610" stroke-width="1.4"/>
+      <line x1="33" y1="92.7" x2="110" y2="92.7" stroke="#e29a65" stroke-width="1.4" opacity="0.62"/>
+
+      <!-- Front-left vertical drop diving into floor intake flange -->
+      <path d="M 25,84 L 33,84 L 33,95.2 A 4,2.4 0 0 1 25,95.2 Z"
+            fill="url(#copperPipeVSeg)" stroke="#1c1610" stroke-width="1.4"/>
+      <line x1="27.3" y1="85.5" x2="27.3" y2="94.5" stroke="#e29a65" stroke-width="1.2" opacity="0.6"/>
+
+      <!-- Prominent mini Oxblood Valve Handwheel (Front-Right) -->
+      <g id="valve-1x1">
+        <rect x="75" y="87.5" width="15" height="14" rx="2" fill="url(#valveRed)" stroke="#1e1a14" stroke-width="1.4"/>
+        <rect x="73" y="89" width="3.5" height="11" rx="1" fill="url(#brassV)" stroke="#1e1a14" stroke-width="1"/>
+        <rect x="88.5" y="89" width="3.5" height="11" rx="1" fill="url(#brassV)" stroke="#1e1a14" stroke-width="1"/>
+        <rect x="81" y="79" width="3" height="9" fill="url(#brassH)" stroke="#1e1a14" stroke-width="1"/>
+        <ellipse cx="82.5" cy="79.5" rx="10" ry="7" fill="none" stroke="#1e1a14" stroke-width="4.2"/>
+        <ellipse cx="82.5" cy="79.5" rx="10" ry="7" fill="none" stroke="url(#valveRed)" stroke-width="2.4"/>
+        <g stroke="#7c2c1f" stroke-width="1.5">
+          <line x1="74" y1="79.5" x2="91" y2="79.5"/>
+          <line x1="78" y1="74" x2="87" y2="85"/>
+          <line x1="87" y1="74" x2="78" y2="85"/>
+        </g>
+        <path d="M 74,77.5 A 9.5,6.5 0 0 1 90,76.5" fill="none" stroke="#d46b55" stroke-width="1" opacity="0.72"/>
+        <circle cx="82.5" cy="79.5" r="2.2" fill="url(#brassHub)" stroke="#1e1a14" stroke-width="0.9"/>
+      </g>
+
+      <!-- Mini Brass Pressure Gauge (Front-Left perched on elbow) -->
+      <g id="gauge-1x1">
+        <circle cx="29" cy="77.5" r="9.5" fill="url(#brassHub)" stroke="#1e1a14" stroke-width="1.5"/>
+        <circle cx="29" cy="77.5" r="7" fill="url(#dialFace)" stroke="#4c3e20" stroke-width="0.9"/>
+        <path d="M 32.5,73 A 5.5,5.5 0 0 1 34.5,78" fill="none" stroke="#9e3626" stroke-width="1.3"/>
+        <line x1="29" y1="77.5" x2="33.5" y2="74" stroke="#1e1913" stroke-width="1.5"/>
+        <circle cx="29" cy="77.5" r="1.6" fill="#463a25"/>
+      </g>
+    </g>
+
+  </g>
+</svg>
