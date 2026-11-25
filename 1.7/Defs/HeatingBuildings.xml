@@ -396,7 +396,7 @@
     </placeWorkers>
   </ThingDef>
 
-  <!-- Steam hub construction, coal consumption and heat output values are placeholders. -->
+  <!-- Steam hub construction costs are placeholders; heat output (up to two 13x13 rooms at full freeze) and coal consumption (0.020 coal/day per heat/s, 80% of tower efficiency) are balanced. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_SteamHub</defName>
     <label>steam hub</label>
@@ -437,7 +437,7 @@
         <commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey>
       </li>
       <li Class="LastAutumn.CompProperties_CoalRefuelable">
-        <fuelConsumptionRate>75</fuelConsumptionRate>
+        <fuelConsumptionRate>5</fuelConsumptionRate>
         <fuelCapacity>100</fuelCapacity>
         <initialFuelPercent>0</initialFuelPercent>
         <autoRefuelPercent>0.75</autoRefuelPercent>
@@ -457,7 +457,118 @@
     </comps>
     <modExtensions>
       <li Class="LastAutumn.SteamHubProperties">
-        <heatOutputPerSecond>60</heatOutputPerSecond>
+        <heatOutputPerSecond>250</heatOutputPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Steam generator construction costs, durability, and research prerequisites are placeholders; heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
+  <ThingDef Name="LastAutumn_SteamGeneratorBase" ParentName="BuildingBase" Abstract="True">
+    <description>Converts heat from a heating pipe network into electrical power. Unaffected by the Ice Age power output penalty.</description>
+    <thingClass>LastAutumn.Building_SteamGenerator</thingClass>
+    <designationCategory>Power</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+      <li>LastAutumn_BasicHeatingFacilities</li>
+    </researchPrerequisites>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <blockWind>true</blockWind>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable">
+        <commandTexture>UI/Commands/DesirePower</commandTexture>
+        <commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey>
+        <commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey>
+      </li>
+      <li Class="CompProperties_Stunnable">
+        <useLargeEMPEffecter>true</useLargeEMPEffecter>
+        <affectedDamageDefs>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_SteamGeneratorBase">
+    <defName>LastAutumn_SteamGeneratorSmall</defName>
+    <label>small steam generator (1×1)</label>
+    <uiOrder>2120</uiOrder>
+    <size>(1, 1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>40</pathCost>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamGenerators/SteamGenerator1x1</texPath>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Beauty>-10</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>LastAutumn.CompPowerPlantSteamGenerator</compClass>
+        <basePowerConsumption>-450</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <soundAmbientProducingPower>ChemfuelFiredGenerator_Ambience</soundAmbientProducingPower>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.SteamGeneratorProperties">
+        <heatRequiredPerSecond>60</heatRequiredPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_SteamGeneratorBase">
+    <defName>LastAutumn_SteamGeneratorLarge</defName>
+    <label>large steam generator (2×2)</label>
+    <uiOrder>2125</uiOrder>
+    <size>(2, 2)</size>
+    <fillPercent>0.9</fillPercent>
+    <pathCost>50</pathCost>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamGenerators/SteamGenerator2x2</texPath>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Beauty>-20</Beauty>
+    </statBases>
+    <costList>
+      <Steel>140</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>LastAutumn.CompPowerPlantSteamGenerator</compClass>
+        <basePowerConsumption>-2000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <soundAmbientProducingPower>ChemfuelFiredGenerator_Ambience</soundAmbientProducingPower>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.SteamGeneratorProperties">
+        <heatRequiredPerSecond>250</heatRequiredPerSecond>
       </li>
     </modExtensions>
   </ThingDef>

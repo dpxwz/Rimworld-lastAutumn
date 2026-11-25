@@ -43,7 +43,7 @@
     <defName>LastAutumn_Chapter3</defName>
     <label>boiler</label>
     <number>3</number>
-    <heatOutputPerSecond>120</heatOutputPerSecond>
+    <heatOutputPerSecond>1000</heatOutputPerSecond>
     <coalCapacity>350</coalCapacity>
     <minConcealment>0.2</minConcealment>
     <maxConcealment>0.8</maxConcealment>
@@ -68,7 +68,7 @@
     <defName>LastAutumn_Chapter4</defName>
     <label>furnace core</label>
     <number>4</number>
-    <heatOutputPerSecond>180</heatOutputPerSecond>
+    <heatOutputPerSecond>1750</heatOutputPerSecond>
     <coalCapacity>500</coalCapacity>
     <minConcealment>0.1</minConcealment>
     <maxConcealment>0.65</maxConcealment>
@@ -88,7 +88,7 @@
     <defName>LastAutumn_Chapter5</defName>
     <label>completed tower</label>
     <number>5</number>
-    <heatOutputPerSecond>240</heatOutputPerSecond>
+    <heatOutputPerSecond>2500</heatOutputPerSecond>
     <coalCapacity>750</coalCapacity>
     <minConcealment>0.0</minConcealment>
     <maxConcealment>0.5</maxConcealment>
