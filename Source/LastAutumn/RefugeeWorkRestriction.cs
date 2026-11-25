@@ -7,23 +7,49 @@ namespace LastAutumn;
 public sealed class RefugeeWorkRestriction : DefModExtension
 {
     public List<WorkTypeDef> allowedWorkTypes;
+    public WorkTags allowedWorkTags;
+    public WorkTags disallowedWorkTags;
+
+    internal bool Allows(WorkTypeDef workType)
+    {
+        if (workType == null)
+            return true;
+
+        // Work types without work tags (e.g. Patient, PatientBedRest) are never disabled by WorkTags restrictions.
+        if (workType.workTags == WorkTags.None)
+            return true;
+
+        if (allowedWorkTypes != null && allowedWorkTypes.Contains(workType))
+            return true;
+
+        if (allowedWorkTags == WorkTags.None)
+            return false;
+
+        if ((workType.workTags & disallowedWorkTags) != WorkTags.None)
+            return false;
+
+        return (workType.workTags & allowedWorkTags) != WorkTags.None;
+    }
 }
 
 public sealed class Hediff_RefugeeStatus : Hediff
 {
-    internal bool Disables(WorkTypeDef workType) =>
-        !def.GetModExtension<RefugeeWorkRestriction>().allowedWorkTypes.Contains(workType);
+    internal bool Disables(WorkTypeDef workType)
+    {
+        var restriction = def.GetModExtension<RefugeeWorkRestriction>();
+        return restriction != null && !restriction.Allows(workType);
+    }
 
     public override void PostAdd(DamageInfo? dinfo)
     {
         base.PostAdd(dinfo);
-        pawn.Notify_DisabledWorkTypesChanged();
+        pawn?.Notify_DisabledWorkTypesChanged();
     }
 
     public override void PostRemoved()
     {
         base.PostRemoved();
-        pawn.Notify_DisabledWorkTypesChanged();
+        pawn?.Notify_DisabledWorkTypesChanged();
     }
 }
 

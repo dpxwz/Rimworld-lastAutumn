@@ -19,6 +19,14 @@
         </categories>
       </li>
     </backstoryFiltersOverride>
+    <apparelMoney>
+      <min>800</min>
+      <max>2500</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>RK_Noble</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0.3</apparelAllowHeadgearChance>
     <startingHediffs>
       <li><def>LastAutumn_RefugeeNoble</def></li>
     </startingHediffs>
@@ -39,6 +47,15 @@
         </exclude>
       </li>
     </backstoryFiltersOverride>
+    <apparelMoney>
+      <min>500</min>
+      <max>1200</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>RK_Worker</li>
+      <li>RK_Servant</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0.3</apparelAllowHeadgearChance>
     <startingHediffs>
       <li><def>LastAutumn_RefugeeCivilian</def></li>
     </startingHediffs>
@@ -55,13 +72,38 @@
   <HediffDef ParentName="LastAutumn_RefugeeStatus">
     <defName>LastAutumn_RefugeeNoble</defName>
     <label>refugee noble</label>
-    <description>This refugee noble will only undertake art and research.</description>
+    <description>Aside from firefighting, medical care, and bed rest, this refugee noble will only undertake art and research.</description>
     <modExtensions>
       <li Class="LastAutumn.RefugeeWorkRestriction">
         <allowedWorkTypes>
+          <li>Firefighter</li>
+          <li>Patient</li>
+          <li>PatientBedRest</li>
           <li>Art</li>
           <li>Research</li>
         </allowedWorkTypes>
+        <allowedWorkTags>
+          <li>Firefighting</li>
+          <li>Artistic</li>
+          <li>Intellectual</li>
+        </allowedWorkTags>
+        <disallowedWorkTags>
+          <li>ManualDumb</li>
+          <li>ManualSkilled</li>
+          <li>Violent</li>
+          <li>Caring</li>
+          <li>Social</li>
+          <li>Animals</li>
+          <li>Crafting</li>
+          <li>Cooking</li>
+          <li>Cleaning</li>
+          <li>Hauling</li>
+          <li>PlantWork</li>
+          <li>Mining</li>
+          <li>Hunting</li>
+          <li>Constructing</li>
+          <li>Shooting</li>
+        </disallowedWorkTags>
       </li>
     </modExtensions>
   </HediffDef>
@@ -69,17 +111,41 @@
   <HediffDef ParentName="LastAutumn_RefugeeStatus">
     <defName>LastAutumn_RefugeeCivilian</defName>
     <label>refugee civilian</label>
-    <description>This refugee civilian will only mine, grow and cut plants, perform basic tasks, haul, and clean.</description>
+    <description>Aside from firefighting, medical care, and bed rest, this refugee civilian will only mine, grow and cut plants, perform basic tasks, haul, and clean.</description>
     <modExtensions>
       <li Class="LastAutumn.RefugeeWorkRestriction">
         <allowedWorkTypes>
+          <li>Firefighter</li>
+          <li>Patient</li>
+          <li>PatientBedRest</li>
+          <li>BasicWorker</li>
           <li>Mining</li>
           <li>Growing</li>
           <li>PlantCutting</li>
-          <li>BasicWorker</li>
           <li>Hauling</li>
           <li>Cleaning</li>
         </allowedWorkTypes>
+        <allowedWorkTags>
+          <li>Firefighting</li>
+          <li>ManualDumb</li>
+          <li>Mining</li>
+          <li>PlantWork</li>
+          <li>Hauling</li>
+          <li>Cleaning</li>
+        </allowedWorkTags>
+        <disallowedWorkTags>
+          <li>Violent</li>
+          <li>Caring</li>
+          <li>Social</li>
+          <li>Intellectual</li>
+          <li>Animals</li>
+          <li>Artistic</li>
+          <li>Crafting</li>
+          <li>Cooking</li>
+          <li>Hunting</li>
+          <li>Constructing</li>
+          <li>Shooting</li>
+        </disallowedWorkTags>
       </li>
     </modExtensions>
   </HediffDef>
