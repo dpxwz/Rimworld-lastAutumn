@@ -34,7 +34,7 @@
       <deconstructible>false</deconstructible>
       <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
     </building>
-    <!-- Placeholder coal storage and consumption values; capacity overrides come from ChapterDef. -->
+    <!-- Coal capacity overrides come from ChapterDef; coalPerHeatSecond is balanced against vanilla chemfuel heating (0.016 coal/day per heat/s, 1500 heat-hours per coal). -->
     <comps>
       <li Class="LastAutumn.CompProperties_TowerCoal">
         <fuelCapacity>100</fuelCapacity>
@@ -57,7 +57,7 @@
             <li>LastAutumn_Coal</li>
           </thingDefs>
         </fuelFilter>
-        <coalPerHeatSecond>0.001</coalPerHeatSecond>
+        <coalPerHeatSecond>0.000016</coalPerHeatSecond>
         <baseEfficiency>1</baseEfficiency>
       </li>
     </comps>
