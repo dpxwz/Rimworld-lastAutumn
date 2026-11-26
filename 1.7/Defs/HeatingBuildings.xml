@@ -408,6 +408,7 @@
     </researchPrerequisites>
     <uiOrder>3220</uiOrder>
     <size>(2, 2)</size>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
     <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
     <passability>Impassable</passability>
