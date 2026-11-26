@@ -163,7 +163,13 @@
   <LastAutumn_KingdomRadioOpenDesc>Open communications with the Ratkin Kingdom.</LastAutumn_KingdomRadioOpenDesc>
   <LastAutumn_RequiresNonHostileKingdom>Available only when the Ratkin Kingdom is not hostile.</LastAutumn_RequiresNonHostileKingdom>
   <LastAutumn_KingdomRadioTitle>Ratkin Kingdom communications</LastAutumn_KingdomRadioTitle>
-  <LastAutumn_KingdomRadioStatus>…&lt;static&gt;… Connection established. Go ahead.\n\nCurrent temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_KingdomRadioStatus>Current temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_KingdomRadioGreeting1>...Connection established. Go ahead.</LastAutumn_KingdomRadioGreeting1>
+  <LastAutumn_KingdomRadioGreeting2>...Connection established. How is progress?</LastAutumn_KingdomRadioGreeting2>
+  <LastAutumn_KingdomRadioGreeting3>...Connection established.</LastAutumn_KingdomRadioGreeting3>
+  <LastAutumn_KingdomRadioGreeting4>...Connection established. How does the nutrient paste taste?</LastAutumn_KingdomRadioGreeting4>
+  <LastAutumn_KingdomRadioGreeting5>...Connection established. Hazelnut on the line.</LastAutumn_KingdomRadioGreeting5>
+  <LastAutumn_KingdomRadioGreeting6>...Connection established... sorry, just woke up.</LastAutumn_KingdomRadioGreeting6>
   <LastAutumn_KingdomRadioGoodwillUnavailable>Ratkin Kingdom not found</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
   <LastAutumn_KingdomRadioExchangeBalance>Kingdom contribution available: {0}</LastAutumn_KingdomRadioExchangeBalance>

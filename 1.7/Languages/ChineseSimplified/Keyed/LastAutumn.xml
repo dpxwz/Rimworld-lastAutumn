@@ -163,7 +163,13 @@
   <LastAutumn_KingdomRadioOpenDesc>打开与鼠族王国的通讯界面。</LastAutumn_KingdomRadioOpenDesc>
   <LastAutumn_RequiresNonHostileKingdom>仅在鼠族王国非敌对时才启用</LastAutumn_RequiresNonHostileKingdom>
   <LastAutumn_KingdomRadioTitle>鼠族王国通讯</LastAutumn_KingdomRadioTitle>
-  <LastAutumn_KingdomRadioStatus>……&lt;杂音&gt;……通讯已接通，请讲\n\n当前降温：{0}\n当前亮度折损：{1}\n当前鼠族王国好感度：{2}\n当前王国贡献：{3}\n当前隐蔽值：{4}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_KingdomRadioStatus>当前降温：{0}\n当前亮度折损：{1}\n当前鼠族王国好感度：{2}\n当前王国贡献：{3}\n当前隐蔽值：{4}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_KingdomRadioGreeting1>……通讯已接通，请讲</LastAutumn_KingdomRadioGreeting1>
+  <LastAutumn_KingdomRadioGreeting2>……通讯已接通，进展如何</LastAutumn_KingdomRadioGreeting2>
+  <LastAutumn_KingdomRadioGreeting3>……通讯已接通</LastAutumn_KingdomRadioGreeting3>
+  <LastAutumn_KingdomRadioGreeting4>……通讯已接通，营养膏味道如何</LastAutumn_KingdomRadioGreeting4>
+  <LastAutumn_KingdomRadioGreeting5>……通讯已接通，榛子在线</LastAutumn_KingdomRadioGreeting5>
+  <LastAutumn_KingdomRadioGreeting6>……通讯已接通……抱歉，刚睡醒</LastAutumn_KingdomRadioGreeting6>
   <LastAutumn_KingdomRadioGoodwillUnavailable>未发现鼠族王国</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>物资兑换</LastAutumn_KingdomRadioExchangeSupplies>
   <LastAutumn_KingdomRadioExchangeBalance>可用王国贡献：{0}</LastAutumn_KingdomRadioExchangeBalance>

@@ -61,6 +61,8 @@ public sealed class Dialog_KingdomRadio : Window
     private const float EntryGap = 4f;
     private const float SeparatorHeight = 16f;
     private const float OptionVerticalPad = 4f;
+    private const float TypewriterCharsPerSecond = 120f;
+    private const float SeparatorRevealCharCost = 6f;
 
     private static readonly Color TerminalBgColor = new Color(0.055f, 0.072f, 0.082f, 0.96f);
     private static readonly Color TerminalBorderColor = new Color(0.32f, 0.40f, 0.44f, 0.90f);
@@ -96,6 +98,12 @@ public sealed class Dialog_KingdomRadio : Window
     private int nextOptionGroupId = 1;
     private int activeOptionGroupId;
 
+    private int revealEntryIndex;
+    private float revealCharProgress;
+    private float lastRevealUpdateTime;
+
+    private bool IsRevealing => revealEntryIndex < entries.Count;
+
     public Dialog_KingdomRadio(CompKingdomRadio radioComp)
     {
         this.radioComp = radioComp;
@@ -109,6 +117,7 @@ public sealed class Dialog_KingdomRadio : Window
         soundAppear = SoundDefOf.CommsWindow_Open;
         soundClose = SoundDefOf.CommsWindow_Close;
 
+        lastRevealUpdateTime = Time.realtimeSinceStartup;
         PrintInitialStatus();
     }
 
@@ -125,6 +134,9 @@ public sealed class Dialog_KingdomRadio : Window
             Close();
             return;
         }
+
+        if (Event.current.type == EventType.Layout)
+            AdvanceTypewriter();
 
         Rect headerRect = new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight);
         DrawHeader(headerRect, campaign);
@@ -199,20 +211,31 @@ public sealed class Dialog_KingdomRadio : Window
 
         Action deferredOptionClick = null;
         float curY = 0f;
+        int visibleCount = GetVisibleEntryCount();
 
-        for (int i = 0; i < entries.Count; i++)
+        for (int i = 0; i < visibleCount; i++)
         {
             TerminalEntry entry = entries[i];
+            bool isCurrentReveal = i == revealEntryIndex;
+
             switch (entry.Kind)
             {
                 case EntryKind.Separator:
-                    DrawDashedSeparator(new Rect(0f, curY, contentWidth, SeparatorHeight));
+                {
+                    float progress = isCurrentReveal
+                        ? Mathf.Clamp01(revealCharProgress / SeparatorRevealCharCost)
+                        : 1f;
+                    DrawDashedSeparator(new Rect(0f, curY, contentWidth, SeparatorHeight), progress);
                     curY += SeparatorHeight + EntryGap;
                     break;
+                }
 
                 case EntryKind.Text:
                 {
-                    string display = FormatTextLine(entry.Text);
+                    string fullDisplay = FormatTextLine(entry.Text);
+                    string display = isCurrentReveal
+                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        : fullDisplay;
                     float h = Mathf.Max(22f, Text.CalcHeight(display, contentWidth));
                     Rect lineRect = new Rect(0f, curY, contentWidth, h);
                     GUI.color = GetToneColor(entry.Tone);
@@ -227,7 +250,10 @@ public sealed class Dialog_KingdomRadio : Window
                     bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
                     bool isClickable = isLatest && entry.DisabledReason.NullOrEmpty();
 
-                    string display = FormatOptionLine(entry, isLatest);
+                    string fullDisplay = FormatOptionLine(entry, isLatest);
+                    string display = isCurrentReveal
+                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        : fullDisplay;
                     float textPadLeft = 10f;
                     float textWidth = Mathf.Max(40f, contentWidth - textPadLeft - 6f);
                     float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
@@ -284,6 +310,17 @@ public sealed class Dialog_KingdomRadio : Window
         }
 
         Widgets.EndScrollView();
+
+        // Clicking inside the terminal content area while typing immediately reveals pending text.
+        Rect skipRect = new Rect(viewRect.x, viewRect.y, contentWidth, viewRect.height);
+        if (IsRevealing && deferredOptionClick == null &&
+            Event.current.type == EventType.MouseDown && Event.current.button == 0 &&
+            skipRect.Contains(Event.current.mousePosition))
+        {
+            CompletePendingReveal();
+            Event.current.Use();
+        }
+
         GUI.color = Color.white;
         return deferredOptionClick;
     }
@@ -297,6 +334,7 @@ public sealed class Dialog_KingdomRadio : Window
             return;
         }
 
+        CompletePendingReveal();
         clickedEntry.WasChosen = true;
         activeOptionGroupId = 0;
         SoundDefOf.Click.PlayOneShotOnCamera();
@@ -397,6 +435,7 @@ public sealed class Dialog_KingdomRadio : Window
                     string reason = spec.DisabledReason;
                     deferredAction = () =>
                     {
+                        CompletePendingReveal();
                         InvalidateActiveOptions();
                         AddSeparatorIfNeeded();
                         AddText(reason, TextTone.Warning);
@@ -406,7 +445,11 @@ public sealed class Dialog_KingdomRadio : Window
                 {
                     SoundDefOf.Click.PlayOneShotOnCamera();
                     Action action = spec.OnClick;
-                    deferredAction = action;
+                    deferredAction = () =>
+                    {
+                        CompletePendingReveal();
+                        action();
+                    };
                 }
             }
         }
@@ -416,23 +459,20 @@ public sealed class Dialog_KingdomRadio : Window
     {
         string raw = CompKingdomRadio.BuildStatusText(map);
         string[] lines = raw.Split(new[] { '\n' }, StringSplitOptions.None);
-        bool separatorInserted = false;
 
         for (int i = 0; i < lines.Length; i++)
         {
             string trimmed = lines[i].Trim();
             if (trimmed.Length == 0)
-            {
-                if (!separatorInserted && entries.Count > 0)
-                {
-                    AddSeparator();
-                    separatorInserted = true;
-                }
                 continue;
-            }
 
-            AddText(trimmed, !separatorInserted ? TextTone.Prompt : TextTone.Normal);
+            AddText(trimmed, TextTone.Normal);
         }
+
+        if (entries.Count > 0)
+            AddSeparator();
+
+        AddText(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
     }
 
     private void ShowExchangeMenu(LastAutumnCampaign campaign)
@@ -804,19 +844,120 @@ public sealed class Dialog_KingdomRadio : Window
 
     private void AppendEntry(TerminalEntry entry)
     {
+        bool wasIdle = !IsRevealing;
         entries.Add(entry);
         if (entries.Count > MaxEntries)
-            entries.RemoveRange(0, entries.Count - MaxEntries);
+        {
+            int removed = entries.Count - MaxEntries;
+            entries.RemoveRange(0, removed);
+            revealEntryIndex = Mathf.Max(0, revealEntryIndex - removed);
+        }
+
+        if (wasIdle)
+        {
+            revealCharProgress = 0f;
+            lastRevealUpdateTime = Time.realtimeSinceStartup;
+        }
 
         scrollToBottomPending = true;
+    }
+
+    private void CompletePendingReveal()
+    {
+        revealEntryIndex = entries.Count;
+        revealCharProgress = 0f;
+        lastRevealUpdateTime = Time.realtimeSinceStartup;
+        scrollToBottomPending = true;
+    }
+
+    private void AdvanceTypewriter()
+    {
+        float now = Time.realtimeSinceStartup;
+        float dt = Mathf.Clamp(now - lastRevealUpdateTime, 0f, 0.1f);
+        lastRevealUpdateTime = now;
+
+        if (revealEntryIndex >= entries.Count)
+            return;
+
+        float budget = dt * TypewriterCharsPerSecond;
+        if (budget <= 0f)
+            return;
+
+        int prevEntry = revealEntryIndex;
+        int prevChars = (int)revealCharProgress;
+
+        while (revealEntryIndex < entries.Count && budget > 0f)
+        {
+            float targetCost = GetEntryRevealCost(entries[revealEntryIndex]);
+            float remaining = targetCost - revealCharProgress;
+            if (budget >= remaining)
+            {
+                budget -= remaining;
+                revealEntryIndex++;
+                revealCharProgress = 0f;
+            }
+            else
+            {
+                revealCharProgress += budget;
+                budget = 0f;
+            }
+        }
+
+        if (revealEntryIndex != prevEntry || (int)revealCharProgress != prevChars)
+            scrollToBottomPending = true;
+    }
+
+    private int GetVisibleEntryCount()
+    {
+        if (entries.Count == 0)
+            return 0;
+
+        return Mathf.Min(entries.Count, revealEntryIndex + 1);
+    }
+
+    private float GetEntryRevealCost(TerminalEntry entry)
+    {
+        switch (entry.Kind)
+        {
+            case EntryKind.Separator:
+                return SeparatorRevealCharCost;
+
+            case EntryKind.Text:
+                return Mathf.Max(1, FormatTextLine(entry.Text).Length);
+
+            case EntryKind.Option:
+            {
+                bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
+                return Mathf.Max(1, FormatOptionLine(entry, isLatest).Length);
+            }
+
+            default:
+                return 1f;
+        }
+    }
+
+    private static string SliceRevealText(string fullText, int charCount)
+    {
+        if (fullText.NullOrEmpty() || charCount <= 0)
+            return string.Empty;
+
+        if (charCount >= fullText.Length)
+            return fullText;
+
+        if (char.IsHighSurrogate(fullText[charCount - 1]) && charCount < fullText.Length)
+            charCount++;
+
+        return fullText.Substring(0, charCount);
     }
 
     private float MeasureEntriesHeight(float contentWidth)
     {
         float height = 0f;
-        for (int i = 0; i < entries.Count; i++)
+        int visibleCount = GetVisibleEntryCount();
+        for (int i = 0; i < visibleCount; i++)
         {
             TerminalEntry entry = entries[i];
+            bool isCurrentReveal = i == revealEntryIndex;
             switch (entry.Kind)
             {
                 case EntryKind.Separator:
@@ -825,7 +966,10 @@ public sealed class Dialog_KingdomRadio : Window
 
                 case EntryKind.Text:
                 {
-                    string display = FormatTextLine(entry.Text);
+                    string fullDisplay = FormatTextLine(entry.Text);
+                    string display = isCurrentReveal
+                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        : fullDisplay;
                     height += Mathf.Max(22f, Text.CalcHeight(display, contentWidth)) + EntryGap;
                     break;
                 }
@@ -833,7 +977,10 @@ public sealed class Dialog_KingdomRadio : Window
                 case EntryKind.Option:
                 {
                     bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
-                    string display = FormatOptionLine(entry, isLatest);
+                    string fullDisplay = FormatOptionLine(entry, isLatest);
+                    string display = isCurrentReveal
+                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        : fullDisplay;
                     float textWidth = Mathf.Max(40f, contentWidth - 16f);
                     float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
                     height += textHeight + OptionVerticalPad * 2f + EntryGap;
@@ -864,16 +1011,19 @@ public sealed class Dialog_KingdomRadio : Window
         _ => TextNormalColor
     };
 
-    private static void DrawDashedSeparator(Rect rect)
+    private static void DrawDashedSeparator(Rect rect, float revealProgress = 1f)
     {
         const float dashWidth = 10f;
         const float dashGap = 7f;
         const float lineHeight = 1.5f;
         float y = rect.y + (rect.height - lineHeight) * 0.5f;
+        float maxX = rect.x + rect.width * Mathf.Clamp01(revealProgress);
 
-        for (float x = rect.x; x < rect.xMax; x += dashWidth + dashGap)
+        for (float x = rect.x; x < maxX; x += dashWidth + dashGap)
         {
-            float w = Mathf.Min(dashWidth, rect.xMax - x);
+            float w = Mathf.Min(dashWidth, maxX - x);
+            if (w <= 0f)
+                break;
             Widgets.DrawBoxSolid(new Rect(x, y, w, lineHeight), SeparatorColor);
         }
     }
