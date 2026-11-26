@@ -189,6 +189,16 @@
   <LastAutumn_KingdomRadioAuditorReported>已向王都上报审计官 {0} 的死因为“{1}”。</LastAutumn_KingdomRadioAuditorReported>
   <LastAutumn_KingdomRadioOptionExpired>历史选项（已失效，仅可与最新打印的选项交互）</LastAutumn_KingdomRadioOptionExpired>
   <LastAutumn_KingdomRadioRecruitTalent>人才征募</LastAutumn_KingdomRadioRecruitTalent>
+  <LastAutumn_KingdomRadioCallCaravan>呼叫王国商队</LastAutumn_KingdomRadioCallCaravan>
+  <LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>第 3 章后已禁用。</LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>
+  <LastAutumn_KingdomRadioCallCaravanPrompt>请选择要呼叫的鼠族王国商队类型：</LastAutumn_KingdomRadioCallCaravanPrompt>
+  <LastAutumn_KingdomRadioCallCaravanFreeReady>7 天免费呼叫已就绪（本次免费，平时消耗 {0} 点王国贡献）</LastAutumn_KingdomRadioCallCaravanFreeReady>
+  <LastAutumn_KingdomRadioCallCaravanFreeCooldown>免费冷却中：剩余 {0}（本次需消耗 {1} 点王国贡献）</LastAutumn_KingdomRadioCallCaravanFreeCooldown>
+  <LastAutumn_KingdomRadioCallCaravanOptionFree>呼叫{0}（免费）</LastAutumn_KingdomRadioCallCaravanOptionFree>
+  <LastAutumn_KingdomRadioCallCaravanOptionPaid>呼叫{0}（消耗 {1} 点王国贡献）</LastAutumn_KingdomRadioCallCaravanOptionPaid>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedFree>已免费呼叫鼠族王国{0}，商队预计将在约 {1} 后抵达。</LastAutumn_KingdomRadioCallCaravanDispatchedFree>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedPaid>已消耗 {1} 点王国贡献呼叫鼠族王国{0}，商队预计将在约 {2} 后抵达。</LastAutumn_KingdomRadioCallCaravanDispatchedPaid>
+  <LastAutumn_KingdomRadioNoCaravanKinds>鼠族王国目前没有可供呼叫的商队类型。</LastAutumn_KingdomRadioNoCaravanKinds>
   <LastAutumn_KingdomRadioNoMap>找不到可用的殖民地地图。</LastAutumn_KingdomRadioNoMap>
   <LastAutumn_RecruitGenerationFailed>未能生成符合条件的鼠族候选人。</LastAutumn_RecruitGenerationFailed>
   <LastAutumn_RecruitSelectSkillFirst>请先选择一项指定能力。</LastAutumn_RecruitSelectSkillFirst>

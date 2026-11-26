@@ -189,6 +189,16 @@
   <LastAutumn_KingdomRadioAuditorReported>Reported Auditor {0}'s cause of death as "{1}".</LastAutumn_KingdomRadioAuditorReported>
   <LastAutumn_KingdomRadioOptionExpired>Previous option (inactive; only the latest printed options can be clicked)</LastAutumn_KingdomRadioOptionExpired>
   <LastAutumn_KingdomRadioRecruitTalent>Talent recruitment</LastAutumn_KingdomRadioRecruitTalent>
+  <LastAutumn_KingdomRadioCallCaravan>Call caravan</LastAutumn_KingdomRadioCallCaravan>
+  <LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>Unavailable after Chapter 3.</LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>
+  <LastAutumn_KingdomRadioCallCaravanPrompt>Choose a Ratkin Kingdom trade caravan to request:</LastAutumn_KingdomRadioCallCaravanPrompt>
+  <LastAutumn_KingdomRadioCallCaravanFreeReady>7-day free caravan request is ready (free this time; normally costs {0} Kingdom contribution)</LastAutumn_KingdomRadioCallCaravanFreeReady>
+  <LastAutumn_KingdomRadioCallCaravanFreeCooldown>Free cooldown: {0} remaining (costs {1} Kingdom contribution now)</LastAutumn_KingdomRadioCallCaravanFreeCooldown>
+  <LastAutumn_KingdomRadioCallCaravanOptionFree>Request {0} (Free)</LastAutumn_KingdomRadioCallCaravanOptionFree>
+  <LastAutumn_KingdomRadioCallCaravanOptionPaid>Request {0} ({1} Kingdom contribution)</LastAutumn_KingdomRadioCallCaravanOptionPaid>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedFree>Requested a Ratkin Kingdom {0} (free). The caravan will arrive in about {1}.</LastAutumn_KingdomRadioCallCaravanDispatchedFree>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedPaid>Spent {1} Kingdom contribution to request a Ratkin Kingdom {0}. The caravan will arrive in about {2}.</LastAutumn_KingdomRadioCallCaravanDispatchedPaid>
+  <LastAutumn_KingdomRadioNoCaravanKinds>The Ratkin Kingdom has no trade caravans available to request.</LastAutumn_KingdomRadioNoCaravanKinds>
   <LastAutumn_KingdomRadioNoMap>No suitable colony map is available.</LastAutumn_KingdomRadioNoMap>
   <LastAutumn_RecruitGenerationFailed>Failed to generate eligible ratkin candidates.</LastAutumn_RecruitGenerationFailed>
   <LastAutumn_RecruitSelectSkillFirst>Select a target skill first.</LastAutumn_RecruitSelectSkillFirst>

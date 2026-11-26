@@ -10,6 +10,10 @@ public sealed class CompKingdomRadio : ThingComp
     internal const int SilverUnitsPerPoint = 100;
     internal const int MealSurvivalPackUnitsPerPoint = 3;
     internal const int HardtackUnitsPerPoint = 40;
+    internal const int CallCaravanCost = 5;
+    internal const int CallCaravanFreeCooldownTicks = 7 * GenDate.TicksPerDay;
+    internal const int CallCaravanArrivalDelayTicks = 120000;
+    internal const int CallCaravanRetryDurationTicks = 240000;
 
     internal static readonly int[] ContributionTiers = { 1, 5, 10, 50 };
 
@@ -119,6 +123,96 @@ public sealed class CompKingdomRadio : ThingComp
         OrbitalQuestDelivery.TransferCargo(cargo, amount);
         Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(points);
         feedbackMessage = "LastAutumn_KingdomRadioSupplyReceived".Translate(supply.label, amount, points);
+        Messages.Message(feedbackMessage, MessageTypeDefOf.PositiveEvent, historical: false);
+        return true;
+    }
+
+    internal static List<TraderKindDef> GetRequestableCaravanTraderKinds(Faction kingdom)
+    {
+        var result = new List<TraderKindDef>();
+        List<TraderKindDef> kinds = kingdom?.def?.caravanTraderKinds;
+        if (kinds == null)
+            return result;
+
+        for (int i = 0; i < kinds.Count; i++)
+        {
+            TraderKindDef kind = kinds[i];
+            if (kind != null && kind.requestable)
+                result.Add(kind);
+        }
+
+        return result;
+    }
+
+    internal static bool TryRequestKingdomCaravan(Map map, LastAutumnCampaign campaign, TraderKindDef traderKind,
+        out string feedbackMessage)
+    {
+        if (campaign == null || map == null || !map.IsPlayerHome)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioNoMap".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        if (!CheckCanContactKingdom())
+        {
+            feedbackMessage = "LastAutumn_RequiresNonHostileKingdom".Translate();
+            return false;
+        }
+
+        if (campaign.IsKingdomCaravanDisabledByChapter)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        if (kingdom == null)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        if (traderKind == null || kingdom.def?.caravanTraderKinds == null ||
+            !kingdom.def.caravanTraderKinds.Contains(traderKind) || !traderKind.requestable)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioNoCaravanKinds".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        bool isFree = campaign.IsKingdomCaravanFree;
+        if (!isFree && campaign.KingdomContribution < CallCaravanCost)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        var parms = new IncidentParms
+        {
+            target = map,
+            faction = kingdom,
+            traderKind = traderKind,
+            forced = true
+        };
+        Find.Storyteller.incidentQueue.Add(
+            IncidentDefOf.TraderCaravanArrival,
+            Find.TickManager.TicksGame + CallCaravanArrivalDelayTicks,
+            parms,
+            CallCaravanRetryDurationTicks);
+
+        if (isFree)
+            campaign.ResetFreeKingdomCaravanCooldown();
+        else
+            campaign.AddKingdomContribution(-CallCaravanCost);
+
+        string delayText = CallCaravanArrivalDelayTicks.ToStringTicksToPeriod();
+        feedbackMessage = isFree
+            ? "LastAutumn_KingdomRadioCallCaravanDispatchedFree".Translate(traderKind.label, delayText)
+            : "LastAutumn_KingdomRadioCallCaravanDispatchedPaid".Translate(traderKind.label, CallCaravanCost, delayText);
         Messages.Message(feedbackMessage, MessageTypeDefOf.PositiveEvent, historical: false);
         return true;
     }

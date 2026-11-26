@@ -312,7 +312,7 @@ public sealed class Dialog_KingdomRadio : Window
 
     private void DrawBottomButtons(Rect rect, LastAutumnCampaign campaign, ref Action deferredAction)
     {
-        var buttons = new List<BottomButtonSpec>(6);
+        var buttons = new List<BottomButtonSpec>(7);
 
         // 1. Exchange supplies (submenu)
         buttons.Add(new BottomButtonSpec(
@@ -339,7 +339,16 @@ public sealed class Dialog_KingdomRadio : Window
             "LastAutumn_KingdomRadioRecruitTalent".Translate(),
             OpenRecruitmentDialog));
 
-        // 5. Conditional: Explain auditor's cause of death (submenu)
+        // 5. Call Kingdom trade caravan (submenu; disabled after Chapter 3)
+        string caravanDisabled = campaign.IsKingdomCaravanDisabledByChapter
+            ? (string)"LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3".Translate()
+            : null;
+        buttons.Add(new BottomButtonSpec(
+            "LastAutumn_KingdomRadioCallCaravan".Translate(),
+            () => ShowCallCaravanMenu(campaign),
+            caravanDisabled));
+
+        // 6. Conditional: Explain auditor's cause of death (submenu)
         QuestPart_WinterTax activeAudit = WinterTax.FindAuditorAwaitingExplanation();
         if (activeAudit != null)
         {
@@ -349,7 +358,7 @@ public sealed class Dialog_KingdomRadio : Window
                 isUrgent: true));
         }
 
-        // 6. End communications
+        // 7. End communications
         buttons.Add(new BottomButtonSpec(
             "LastAutumn_KingdomRadioEnd".Translate(),
             () => Close()));
@@ -562,6 +571,79 @@ public sealed class Dialog_KingdomRadio : Window
 
         Close(doCloseSound: false);
         Find.WindowStack.Add(new Dialog_KingdomRecruitment(map, radioComp.OpenComms));
+    }
+
+    private void ShowCallCaravanMenu(LastAutumnCampaign campaign)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        if (campaign.IsKingdomCaravanDisabledByChapter)
+        {
+            InvalidateActiveOptions();
+            AddSeparatorIfNeeded();
+            AddText("LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3".Translate(), TextTone.Warning);
+            return;
+        }
+
+        if (map == null || !map.IsPlayerHome)
+        {
+            InvalidateActiveOptions();
+            AddSeparatorIfNeeded();
+            AddText("LastAutumn_KingdomRadioNoMap".Translate(), TextTone.Warning);
+            return;
+        }
+
+        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        if (kingdom == null)
+        {
+            InvalidateActiveOptions();
+            AddSeparatorIfNeeded();
+            AddText("LastAutumn_KingdomRadioGoodwillUnavailable".Translate(), TextTone.Error);
+            return;
+        }
+
+        List<TraderKindDef> traderKinds = CompKingdomRadio.GetRequestableCaravanTraderKinds(kingdom);
+        if (traderKinds.Count == 0)
+        {
+            InvalidateActiveOptions();
+            AddSeparatorIfNeeded();
+            AddText("LastAutumn_KingdomRadioNoCaravanKinds".Translate(), TextTone.Warning);
+            return;
+        }
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+        AddText("LastAutumn_KingdomRadioCallCaravanPrompt".Translate(), TextTone.Prompt);
+
+        bool isFree = campaign.IsKingdomCaravanFree;
+        string costStatus = isFree
+            ? "LastAutumn_KingdomRadioCallCaravanFreeReady".Translate(CompKingdomRadio.CallCaravanCost)
+            : "LastAutumn_KingdomRadioCallCaravanFreeCooldown".Translate(
+                campaign.FreeKingdomCaravanCooldownRemaining.ToStringTicksToPeriod(),
+                CompKingdomRadio.CallCaravanCost);
+        AddText(costStatus, TextTone.Muted);
+
+        string disabled = !isFree && campaign.KingdomContribution < CompKingdomRadio.CallCaravanCost
+            ? (string)"LastAutumn_KingdomRadioInsufficientContribution".Translate()
+            : null;
+
+        for (int i = 0; i < traderKinds.Count; i++)
+        {
+            TraderKindDef localKind = traderKinds[i];
+            string label = isFree
+                ? "LastAutumn_KingdomRadioCallCaravanOptionFree".Translate(localKind.LabelCap)
+                : "LastAutumn_KingdomRadioCallCaravanOptionPaid".Translate(localKind.LabelCap, CompKingdomRadio.CallCaravanCost);
+
+            AddOption(groupId, label, () =>
+            {
+                bool ok = CompKingdomRadio.TryRequestKingdomCaravan(map, campaign, localKind, out string feedback);
+                AddText(feedback, ok ? TextTone.Success : TextTone.Error);
+            }, disabled);
+        }
     }
 
     private void ShowExplainAuditorDeathMenu(QuestPart_WinterTax audit)

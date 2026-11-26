@@ -26,6 +26,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private int nextKingdomQuestTick;
     private List<QuestScriptDef> recentKingdomQuests = new List<QuestScriptDef>();
     private int nextFreeBasicRecruitTick;
+    private int nextFreeKingdomCaravanTick;
     private KingdomRecruitOffer activeBasicOffer;
     private KingdomRecruitOffer activeAdvancedOffer;
     private List<PendingRecruitArrival> pendingRecruitArrivals = new List<PendingRecruitArrival>();
@@ -54,6 +55,9 @@ public sealed class LastAutumnCampaign : GameComponent
     internal int KingdomQuestCooldownRemaining => Math.Max(0, nextKingdomQuestTick - Find.TickManager.TicksGame);
     internal int FreeBasicRecruitCooldownRemaining => Math.Max(0, nextFreeBasicRecruitTick - Find.TickManager.TicksGame);
     internal bool IsBasicRecruitmentFree => FreeBasicRecruitCooldownRemaining == 0;
+    internal int FreeKingdomCaravanCooldownRemaining => Math.Max(0, nextFreeKingdomCaravanTick - Find.TickManager.TicksGame);
+    internal bool IsKingdomCaravanFree => FreeKingdomCaravanCooldownRemaining == 0;
+    internal bool IsKingdomCaravanDisabledByChapter => currentChapter?.number > 3;
     internal KingdomRecruitOffer ActiveBasicOffer => activeBasicOffer;
     internal KingdomRecruitOffer ActiveAdvancedOffer => activeAdvancedOffer;
     internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
@@ -63,6 +67,8 @@ public sealed class LastAutumnCampaign : GameComponent
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
     internal void ResetFreeBasicRecruitmentCooldown() =>
         nextFreeBasicRecruitTick = Find.TickManager.TicksGame + KingdomRecruitmentUtility.BasicFreeCooldownTicks;
+    internal void ResetFreeKingdomCaravanCooldown() =>
+        nextFreeKingdomCaravanTick = Find.TickManager.TicksGame + CompKingdomRadio.CallCaravanFreeCooldownTicks;
     internal void SetActiveBasicOffer(KingdomRecruitOffer offer) => activeBasicOffer = offer;
     internal void SetActiveAdvancedOffer(KingdomRecruitOffer offer) => activeAdvancedOffer = offer;
     internal void AddPendingRecruitArrival(PendingRecruitArrival arrival)
@@ -157,6 +163,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
         Scribe_Collections.Look(ref recentKingdomQuests, "recentKingdomQuests", LookMode.Def);
         Scribe_Values.Look(ref nextFreeBasicRecruitTick, "nextFreeBasicRecruitTick");
+        Scribe_Values.Look(ref nextFreeKingdomCaravanTick, "nextFreeKingdomCaravanTick");
         Scribe_Deep.Look(ref activeBasicOffer, "activeBasicOffer");
         Scribe_Deep.Look(ref activeAdvancedOffer, "activeAdvancedOffer");
         Scribe_Collections.Look(ref pendingRecruitArrivals, "pendingRecruitArrivals", LookMode.Deep);
