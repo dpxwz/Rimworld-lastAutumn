@@ -24,6 +24,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private HashSet<int> debugTriggeredQuestIds = new HashSet<int>();
     private int kingdomContribution;
     private int nextKingdomQuestTick;
+    private List<QuestScriptDef> recentKingdomQuests = new List<QuestScriptDef>();
     private int nextFreeBasicRecruitTick;
     private KingdomRecruitOffer activeBasicOffer;
     private KingdomRecruitOffer activeAdvancedOffer;
@@ -87,9 +88,12 @@ public sealed class LastAutumnCampaign : GameComponent
         var candidates = DefDatabase<QuestScriptDef>.AllDefsListForReading.FindAll(def =>
             def.modContentPack == radioMod && def.HasModExtension<KingdomQuest>() &&
             def.IsRootRandomSelected && def.CanRun(slate, map));
-        Quest quest = candidates.TryRandomElementByWeight(
-            def => NaturalRandomQuestChooser.GetNaturalRandomSelectionWeight(def, points, map.StoryState), out var root)
-            ? QuestGen.Generate(root, slate) : null;
+        QuestScriptDef root = KingdomQuestSelector.SelectQuestDef(
+            candidates,
+            recentKingdomQuests,
+            def => NaturalRandomQuestChooser.GetNaturalRandomSelectionWeight(def, points, map.StoryState),
+            KingdomQuestSelector.CountActiveOrPendingQuests);
+        Quest quest = root != null ? QuestGen.Generate(root, slate) : null;
         if (quest == null)
         {
             Messages.Message("LastAutumn_KingdomRadioNoQuest".Translate(), MessageTypeDefOf.RejectInput, historical: false);
@@ -100,9 +104,22 @@ public sealed class LastAutumnCampaign : GameComponent
             && QuestUtility.CanAcceptQuest(quest))
             quest.SetInitiallyAccepted();
         Find.QuestManager.Add(quest);
+        RecordKingdomQuestIssued(root, map);
         nextKingdomQuestTick = Find.TickManager.TicksGame + 72 * GenDate.TicksPerHour;
         QuestUtility.SendLetterQuestAvailable(quest);
         return quest;
+    }
+
+    private void RecordKingdomQuestIssued(QuestScriptDef root, Map map)
+    {
+        if (root == null)
+            return;
+
+        recentKingdomQuests.Insert(0, root);
+        while (recentKingdomQuests.Count > KingdomQuestSelector.RecentHistoryCapacity)
+            recentKingdomQuests.RemoveAt(recentKingdomQuests.Count - 1);
+
+        map?.StoryState?.RecordRandomQuestFired(root);
     }
 
     internal static bool KingdomIsHostile => FindKingdom()?.HostileTo(Faction.OfPlayer) == true;
@@ -138,6 +155,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref debugTriggeredQuestIds, "debugTriggeredQuestIds", LookMode.Value);
         Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
         Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
+        Scribe_Collections.Look(ref recentKingdomQuests, "recentKingdomQuests", LookMode.Def);
         Scribe_Values.Look(ref nextFreeBasicRecruitTick, "nextFreeBasicRecruitTick");
         Scribe_Deep.Look(ref activeBasicOffer, "activeBasicOffer");
         Scribe_Deep.Look(ref activeAdvancedOffer, "activeAdvancedOffer");
@@ -166,6 +184,8 @@ public sealed class LastAutumnCampaign : GameComponent
             timedIncidentPool ??= new List<IncidentDef>();
             pendingCutscenes ??= new List<ChapterDef>();
             debugTriggeredQuestIds ??= new HashSet<int>();
+            recentKingdomQuests ??= new List<QuestScriptDef>();
+            recentKingdomQuests.RemoveAll(def => def == null);
             pendingRecruitArrivals ??= new List<PendingRecruitArrival>();
             pendingRecruitArrivals.RemoveAll(a => a == null);
             tower?.SyncChapterValues();
