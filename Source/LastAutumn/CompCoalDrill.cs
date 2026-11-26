@@ -98,22 +98,42 @@ public sealed class Building_HeatedCoalDrill : Building_HeatConsumer
         operatorPawn = miner;
     }
 
+    private bool IsActivelyStaffed =>
+        operatorPawn != null && !operatorPawn.Destroyed && operatorPawn.Spawned &&
+        operatorPawn.CurJob?.def == LastAutumnDefs.LastAutumn_OperateCoalDrill &&
+        operatorPawn.CurJob.targetA.Thing == this && operatorPawn.Position == InteractionCell;
+
     internal override float CurrentHeatDemand
     {
         get
         {
             if (Automatic)
                 return drill.Settings.heatPerSecond;
-            if (workInterval != CurrentInterval || staffedWork <= 0f ||
-                operatorPawn?.CurJob?.def != LastAutumnDefs.LastAutumn_OperateCoalDrill ||
-                operatorPawn.CurJob.targetA.Thing != this || operatorPawn.Position != InteractionCell)
+            if (workInterval != CurrentInterval || staffedWork <= 0f || !IsActivelyStaffed)
                 return 0f;
             return drill.Settings.heatPerSecond * staffedTicks / GenTicks.TicksPerRealSecond;
         }
     }
 
+    internal override float LiveHeatDemand
+    {
+        get
+        {
+            if (drill == null)
+                return 0f;
+            if (Automatic)
+                return drill.Settings.heatPerSecond;
+            return IsActivelyStaffed ? drill.Settings.heatPerSecond : 0f;
+        }
+    }
+
+    internal override float RatedHeatDemand => LiveHeatDemand;
+
     internal override void ReceiveHeat(float supplyFraction)
     {
+        if (supplyFraction <= 0f)
+            return;
+
         if (Automatic)
         {
             drill.AddWork(GenTicks.TicksPerRealSecond * drill.Settings.heatedSpeedFactor * supplyFraction, 1f);
@@ -138,8 +158,12 @@ public sealed class Building_HeatedCoalDrill : Building_HeatConsumer
         string details = base.GetInspectString();
         if (!Spawned)
             return details;
+        HeatingNetwork network = Map.GetComponent<HeatingNetwork>();
         string heat = "LastAutumn_HeatDemand".Translate(drill.Settings.heatPerSecond.ToString("0.#")) +
-            "\n" + Map.GetComponent<HeatingNetwork>().ConsumerStatus(this);
+            "\n" + network.ConsumerStatus(this);
+        string netSummary = network.DescribeConsumerNetworkBrief(this);
+        if (!string.IsNullOrEmpty(netSummary))
+            heat += "\n" + netSummary;
         return string.IsNullOrEmpty(details) ? heat : details + "\n" + heat;
     }
 }

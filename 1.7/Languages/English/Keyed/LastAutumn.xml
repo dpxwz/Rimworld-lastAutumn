@@ -41,10 +41,38 @@
   <LastAutumn_HeatOutput>Heat output: {0}/s</LastAutumn_HeatOutput>
   <LastAutumn_HeatDemand>Heat required at full output: {0}/s</LastAutumn_HeatDemand>
   <LastAutumn_StandbyHeatDemand>Heat required on standby: {0}/s</LastAutumn_StandbyHeatDemand>
+  <LastAutumn_RadiatorHeatDemandLine>Heat required: {0}/s active / {1}/s standby</LastAutumn_RadiatorHeatDemandLine>
   <LastAutumn_HeatConnected>Connected to a heat source</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>No pipe connection to a heat source</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>Not connected to a heating pipe</LastAutumn_HeatNoPipe>
   <LastAutumn_HeatNetworkSummary>Heating network: {0} pipe segments, {1} heat consumers, {2} / {3} heat/s</LastAutumn_HeatNetworkSummary>
+  <LastAutumn_HeatStatusSwitchedOff>Heat supply: Switched off (0/s)</LastAutumn_HeatStatusSwitchedOff>
+  <LastAutumn_HeatStatusBrokenDown>Heat supply: Broken down (0/s)</LastAutumn_HeatStatusBrokenDown>
+  <LastAutumn_HeatStatusNoPipe>Heat supply: Not connected to heating pipes</LastAutumn_HeatStatusNoPipe>
+  <LastAutumn_HeatStatusNoSource>Heat supply: Cut off (no heat source connected, needs {0}/s)</LastAutumn_HeatStatusNoSource>
+  <LastAutumn_HeatStatusCutOff>Heat supply: Cut off (heat sources offline, needs {0}/s)</LastAutumn_HeatStatusCutOff>
+  <LastAutumn_HeatStatusInsufficient>Heat supply: Insufficient ({0}, receiving {1} / {2}/s)</LastAutumn_HeatStatusInsufficient>
+  <LastAutumn_HeatStatusSupplied>Heat supply: Full (100%, {0}/s)</LastAutumn_HeatStatusSupplied>
+  <LastAutumn_HeatStatusSuppliedStandby>Heat supply: Full · Standby (100%, {0}/s)</LastAutumn_HeatStatusSuppliedStandby>
+  <LastAutumn_HeatStatusIdleNoSource>Heat supply: Idle (no heat source connected)</LastAutumn_HeatStatusIdleNoSource>
+  <LastAutumn_HeatStatusIdleOffline>Heat supply: Idle (heat sources offline)</LastAutumn_HeatStatusIdleOffline>
+  <LastAutumn_HeatStatusIdleDeficit>Heat supply: Idle (network in deficit)</LastAutumn_HeatStatusIdleDeficit>
+  <LastAutumn_HeatStatusIdleReady>Heat supply: Idle (heat source ready)</LastAutumn_HeatStatusIdleReady>
+  <LastAutumn_ConsumerNetNoSource>Network: No pipe connection to a heat source</LastAutumn_ConsumerNetNoSource>
+  <LastAutumn_ConsumerNetNoSourceDemand>Network: No heat source ({0}/s demand)</LastAutumn_ConsumerNetNoSourceDemand>
+  <LastAutumn_ConsumerNetOutage>Network: Cut off -{0}/s ({0} demand / 0 available)</LastAutumn_ConsumerNetOutage>
+  <LastAutumn_ConsumerNetOffline>Network: Sources offline ({0}/s rated)</LastAutumn_ConsumerNetOffline>
+  <LastAutumn_ConsumerNetDeficit>Network: -{0}/s deficit ({1} demand / {2} available, {3} supply)</LastAutumn_ConsumerNetDeficit>
+  <LastAutumn_ConsumerNetSurplus>Network: +{0}/s surplus ({1} demand / {2} available)</LastAutumn_ConsumerNetSurplus>
+  <LastAutumn_HeatNetNoSource>Heating network: No pipe connection to a heat source</LastAutumn_HeatNetNoSource>
+  <LastAutumn_HeatNetNoSourceDemand>Heating network: No heat source ({0}/s demand, -{0}/s deficit)</LastAutumn_HeatNetNoSourceDemand>
+  <LastAutumn_HeatNetOutage>Heating network: Cut off -{0}/s ({0} demand / 0 available, sources offline)</LastAutumn_HeatNetOutage>
+  <LastAutumn_HeatNetSourcesOffline>Heating network: Sources offline (0 demand / 0 available, {0}/s rated)</LastAutumn_HeatNetSourcesOffline>
+  <LastAutumn_HeatNetDeficit>Heating network: -{0}/s deficit ({1} demand / {2} available, {3} supply)</LastAutumn_HeatNetDeficit>
+  <LastAutumn_HeatNetSurplus>Heating network: +{0}/s surplus ({1} demand / {2} available)</LastAutumn_HeatNetSurplus>
+  <LastAutumn_HeatNetSurplusPeak>Heating network: +{0}/s surplus ({1} demand / {2} available, {3} peak)</LastAutumn_HeatNetSurplusPeak>
+  <LastAutumn_HeatNetComposition>Network: {0} pipes, {1} heat sources, {2} consumers</LastAutumn_HeatNetComposition>
+  <LastAutumn_HeatNetCompositionRated>Network: {0} pipes, {1} heat sources, {2} consumers ({3}/s rated max)</LastAutumn_HeatNetCompositionRated>
   <LastAutumn_TowerHeatOutput>Heat output: {0} / {1}/s</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerCoalConsumption>Coal consumption: {0}/day (efficiency {1})</LastAutumn_TowerCoalConsumption>
   <LastAutumn_SetTargetCoalLevel>Set target coal level: {0}</LastAutumn_SetTargetCoalLevel>
@@ -57,7 +85,74 @@
   <LastAutumn_CoalGizmoLabel>Coal</LastAutumn_CoalGizmoLabel>
   <LastAutumn_OutOfCoal>Out of coal</LastAutumn_OutOfCoal>
   <LastAutumn_HeatingOverlay>Heating network</LastAutumn_HeatingOverlay>
-  <LastAutumn_HeatingOverlayDesc>Show surface and underground heating pipes on this map. Yellow markers show equipment connections.</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_HeatingOverlayDesc>Show surface and underground heating pipes with live supply status. Green = supplied, amber = insufficient, red = cut off, gold = heat source, gray = off/idle.</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_HeatingOverlayToggleTooltip>Toggle the heating pipe network and live supply status overlay.</LastAutumn_HeatingOverlayToggleTooltip>
+  <LastAutumn_HeatingOverview>Network overview</LastAutumn_HeatingOverview>
+  <LastAutumn_HeatingOverviewShort>Overview</LastAutumn_HeatingOverviewShort>
+  <LastAutumn_HeatingOverviewDesc>Open the heating network overview to inspect heat surplus/deficit, heat source output, and the live supply status of every consumer.</LastAutumn_HeatingOverviewDesc>
+  <LastAutumn_MapBadgeCutOff>NO HEAT</LastAutumn_MapBadgeCutOff>
+  <LastAutumn_MapBadgeInsufficient>{0}</LastAutumn_MapBadgeInsufficient>
+  <LastAutumn_MapBadgeSupplied>100%</LastAutumn_MapBadgeSupplied>
+  <LastAutumn_MapBadgeStandby>STBY</LastAutumn_MapBadgeStandby>
+  <LastAutumn_MapBadgeOff>OFF</LastAutumn_MapBadgeOff>
+  <LastAutumn_MapBadgeIdle>IDLE</LastAutumn_MapBadgeIdle>
+  <LastAutumn_MapBadgeSourceNoCoal>NO COAL</LastAutumn_MapBadgeSourceNoCoal>
+  <LastAutumn_MapBadgeSourceOffline>OFFLINE</LastAutumn_MapBadgeSourceOffline>
+  <LastAutumn_OverlayHudCutOff>Heat alert: {0}/s · {1} cut off, {2} low</LastAutumn_OverlayHudCutOff>
+  <LastAutumn_OverlayHudDeficit>Heat deficit: -{0}/s · {1} under-supplied</LastAutumn_OverlayHudDeficit>
+  <LastAutumn_OverlayHudSurplus>Heat grid: {0}/s ({1} demand / {2} avail.)</LastAutumn_OverlayHudSurplus>
+  <LastAutumn_LegendSupplied>Full</LastAutumn_LegendSupplied>
+  <LastAutumn_LegendInsufficient>Low</LastAutumn_LegendInsufficient>
+  <LastAutumn_LegendCutOff>Cut off</LastAutumn_LegendCutOff>
+  <LastAutumn_LegendSource>Source</LastAutumn_LegendSource>
+  <LastAutumn_LegendPipe>Pipe</LastAutumn_LegendPipe>
+  <LastAutumn_LegendInactive>Off/Idle</LastAutumn_LegendInactive>
+  <LastAutumn_OverviewTitle>Heating Network Overview</LastAutumn_OverviewTitle>
+  <LastAutumn_OverviewShowOverlay>Show overlay</LastAutumn_OverviewShowOverlay>
+  <LastAutumn_OverviewHideOverlay>Hide overlay</LastAutumn_OverviewHideOverlay>
+  <LastAutumn_OverviewEmpty>No heat sources or heat consumers are built on this map.</LastAutumn_OverviewEmpty>
+  <LastAutumn_OverviewNetworkTab>Net #{0} ({1})</LastAutumn_OverviewNetworkTab>
+  <LastAutumn_OverviewUnconnectedTab>Unconnected ({0})</LastAutumn_OverviewUnconnectedTab>
+  <LastAutumn_OverviewTagNoSource>No src</LastAutumn_OverviewTagNoSource>
+  <LastAutumn_OverviewHeadlineSurplus>Heat surplus +{0}/s</LastAutumn_OverviewHeadlineSurplus>
+  <LastAutumn_OverviewHeadlineDeficit>Heat deficit -{0}/s</LastAutumn_OverviewHeadlineDeficit>
+  <LastAutumn_OverviewHeadlineOutage>Network cut off (-{0}/s deficit)</LastAutumn_OverviewHeadlineOutage>
+  <LastAutumn_OverviewHeadlineOffline>Heat sources offline</LastAutumn_OverviewHeadlineOffline>
+  <LastAutumn_OverviewHeadlineNoSource>No heat source connected</LastAutumn_OverviewHeadlineNoSource>
+  <LastAutumn_OverviewHeadlineUnconnected>{0} unconnected consumers</LastAutumn_OverviewHeadlineUnconnected>
+  <LastAutumn_OverviewSupplyRatio>Supply ratio: {0} · {1} pipes</LastAutumn_OverviewSupplyRatio>
+  <LastAutumn_OverviewSupplyStats>Output {0} / Available {1}/s</LastAutumn_OverviewSupplyStats>
+  <LastAutumn_OverviewSupplyStatsRated>Output {0} / Avail. {1} (Rated {2})/s</LastAutumn_OverviewSupplyStatsRated>
+  <LastAutumn_OverviewDemandStats>Current demand: {0}/s</LastAutumn_OverviewDemandStats>
+  <LastAutumn_OverviewDemandStatsPeak>Demand {0} / Peak {1} ({2} at peak)/s</LastAutumn_OverviewDemandStatsPeak>
+  <LastAutumn_OverviewCountSupplied>Full {0}</LastAutumn_OverviewCountSupplied>
+  <LastAutumn_OverviewCountInsufficient>Low {0}</LastAutumn_OverviewCountInsufficient>
+  <LastAutumn_OverviewCountCutOff>Cut off {0}</LastAutumn_OverviewCountCutOff>
+  <LastAutumn_OverviewCountInactive>Off/Idle {0}</LastAutumn_OverviewCountInactive>
+  <LastAutumn_OverviewSourcesHeader>Heat sources ({0}) · Click to jump</LastAutumn_OverviewSourcesHeader>
+  <LastAutumn_OverviewNoSources>No heat sources connected to this network</LastAutumn_OverviewNoSources>
+  <LastAutumn_OverviewSourceActive>Heating</LastAutumn_OverviewSourceActive>
+  <LastAutumn_OverviewSourceStandby>Ready</LastAutumn_OverviewSourceStandby>
+  <LastAutumn_OverviewTowerOutputLine>Out {0} · Avail {1} / Max {2}/s</LastAutumn_OverviewTowerOutputLine>
+  <LastAutumn_OverviewHubOutputLine>Out {0} / Max {1}/s</LastAutumn_OverviewHubOutputLine>
+  <LastAutumn_OverviewConsumersHeader>Heat consumers ({0}) · Click to jump</LastAutumn_OverviewConsumersHeader>
+  <LastAutumn_OverviewNoConsumersMatch>No consumers match this filter</LastAutumn_OverviewNoConsumersMatch>
+  <LastAutumn_FilterAll>All ({0})</LastAutumn_FilterAll>
+  <LastAutumn_FilterCutOff>Cut off ({0})</LastAutumn_FilterCutOff>
+  <LastAutumn_FilterInsufficient>Low ({0})</LastAutumn_FilterInsufficient>
+  <LastAutumn_FilterSupplied>Full ({0})</LastAutumn_FilterSupplied>
+  <LastAutumn_FilterInactive>Off/Idle ({0})</LastAutumn_FilterInactive>
+  <LastAutumn_OverviewConsumerHeatRatio>{0} / {1}/s</LastAutumn_OverviewConsumerHeatRatio>
+  <LastAutumn_OverviewConsumerHeatZero>0/s</LastAutumn_OverviewConsumerHeatZero>
+  <LastAutumn_RowStatusSupplied>Full supply (100%)</LastAutumn_RowStatusSupplied>
+  <LastAutumn_RowStatusSuppliedStandby>Full supply · Standby (100%)</LastAutumn_RowStatusSuppliedStandby>
+  <LastAutumn_RowStatusInsufficient>Insufficient heat ({0})</LastAutumn_RowStatusInsufficient>
+  <LastAutumn_RowStatusCutOff>Cut off (heat sources offline)</LastAutumn_RowStatusCutOff>
+  <LastAutumn_RowStatusNoSource>Cut off (no heat source connected)</LastAutumn_RowStatusNoSource>
+  <LastAutumn_RowStatusNoPipe>Cut off (not connected to pipes)</LastAutumn_RowStatusNoPipe>
+  <LastAutumn_RowStatusBroken>Broken down</LastAutumn_RowStatusBroken>
+  <LastAutumn_RowStatusNeedsWall>Needs wall support</LastAutumn_RowStatusNeedsWall>
+  <LastAutumn_RowStatusIdle>Idle (not operating)</LastAutumn_RowStatusIdle>
   <LastAutumn_RemoveHeatingPipe>Deconstruct heating pipes</LastAutumn_RemoveHeatingPipe>
   <LastAutumn_RemoveHeatingPipeDesc>Mark surface and underground heating pipes for deconstruction.</LastAutumn_RemoveHeatingPipeDesc>
   <LastAutumn_RadiatorNeedsWall>The mounting side must be backed by a wall along its full length.</LastAutumn_RadiatorNeedsWall>

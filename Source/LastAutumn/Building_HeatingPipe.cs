@@ -90,7 +90,7 @@ public sealed class Building_HeatingPipe : Building_HeatingNode
         if (!Spawned)
             return details;
 
-        string status = Map.GetComponent<HeatingNetwork>().DescribeNetwork(this);
+        string status = Map.GetComponent<HeatingNetwork>().DescribeNetwork(this, includeComposition: true);
         return string.IsNullOrEmpty(details) ? status : details + "\n" + status;
     }
 

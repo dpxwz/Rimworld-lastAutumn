@@ -88,6 +88,11 @@ public sealed class Building_Radiator : Building_HeatConsumer
         }
     }
 
+    internal override float RatedHeatDemand => IsSwitchedOn && HasWallSupport ? HeatRequiredPerSecond : 0f;
+    internal override bool IsSwitchedOffForUI => !IsSwitchedOn;
+    internal override bool IsMissingSupportForUI => !HasWallSupport;
+    internal override bool IsStandbyForUI => IsSwitchedOn && HasWallSupport && !NeedsHeat();
+
     private bool NeedsHeat()
     {
         Room room = Position.GetRoom(Map);
@@ -97,7 +102,7 @@ public sealed class Building_Radiator : Building_HeatConsumer
 
     internal override void ReceiveHeat(float supplyFraction)
     {
-        if (!IsSwitchedOn || !NeedsHeat())
+        if (!IsSwitchedOn || !NeedsHeat() || supplyFraction <= 0f)
             return;
 
         CompTempControl control = TemperatureControl;
@@ -114,12 +119,14 @@ public sealed class Building_Radiator : Building_HeatConsumer
         if (!Spawned)
             return details;
 
-        string status = HasWallSupport ? Map.GetComponent<HeatingNetwork>().ConsumerStatus(this) :
-            "LastAutumn_RadiatorNeedsWall".Translate();
-        string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" +
-            "LastAutumn_StandbyHeatDemand".Translate(StandbyHeatRequiredPerSecond.ToString("0.#")) + "\n" + status;
-        if (!IsSwitchedOn)
-            heating += "\n" + "LastAutumn_SwitchedOff".Translate();
+        HeatingNetwork network = Map.GetComponent<HeatingNetwork>();
+        string heating = "LastAutumn_RadiatorHeatDemandLine".Translate(
+            HeatRequiredPerSecond.ToString("0.#"),
+            StandbyHeatRequiredPerSecond.ToString("0.#"));
+        heating += "\n" + (HasWallSupport ? network.ConsumerStatus(this) : "LastAutumn_RadiatorNeedsWall".Translate().ToString());
+        string netSummary = network.DescribeConsumerNetworkBrief(this);
+        if (!string.IsNullOrEmpty(netSummary))
+            heating += "\n" + netSummary;
         return string.IsNullOrEmpty(details) ? heating : details + "\n" + heating;
     }
 }

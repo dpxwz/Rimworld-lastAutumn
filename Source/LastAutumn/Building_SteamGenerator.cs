@@ -38,6 +38,9 @@ public sealed class Building_SteamGenerator : Building_HeatConsumer
     }
 
     internal override float CurrentHeatDemand => CanOperate ? HeatRequiredPerSecond : 0f;
+    internal override float RatedHeatDemand => CanOperate ? HeatRequiredPerSecond : 0f;
+    internal override bool IsSwitchedOffForUI => !IsSwitchedOn;
+    internal override bool IsBrokenDownForUI => IsBrokenDown;
 
     internal override void ReceiveHeat(float supplyFraction)
     {
@@ -81,10 +84,12 @@ public sealed class Building_SteamGenerator : Building_HeatConsumer
         if (!Spawned)
             return details;
 
+        HeatingNetwork network = Map.GetComponent<HeatingNetwork>();
         string heating = "LastAutumn_HeatDemand".Translate(HeatRequiredPerSecond.ToString("0.#")) + "\n" +
-            Map.GetComponent<HeatingNetwork>().ConsumerStatus(this);
-        if (!IsSwitchedOn)
-            heating += "\n" + "LastAutumn_SwitchedOff".Translate();
+            network.ConsumerStatus(this);
+        string netSummary = network.DescribeConsumerNetworkBrief(this);
+        if (!string.IsNullOrEmpty(netSummary))
+            heating += "\n" + netSummary;
         return string.IsNullOrEmpty(details) ? heating : details + "\n" + heating;
     }
 

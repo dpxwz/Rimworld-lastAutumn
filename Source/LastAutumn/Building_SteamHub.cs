@@ -16,7 +16,10 @@ public sealed class Building_SteamHub : Building_HeatSource
     public bool IsSwitchedOn => Flickable == null || Flickable.SwitchIsOn;
     public bool HasCoal => Refuelable == null || Refuelable.HasFuel;
     public bool IsActive => IsSwitchedOn && HasCoal;
-    public float MaxHeatOutputPerSecond => def.GetModExtension<SteamHubProperties>()?.heatOutputPerSecond ?? 0f;
+    public override float MaxHeatOutputPerSecond => def.GetModExtension<SteamHubProperties>()?.heatOutputPerSecond ?? 0f;
+    public override float AvailableHeatOutputPerSecond => HeatOutputPerSecond;
+    public override bool IsSourceSwitchedOffForUI => !IsSwitchedOn;
+    public override bool IsSourceOutOfFuelForUI => !HasCoal;
 
     public override float HeatOutputPerSecond => IsActive ? MaxHeatOutputPerSecond : 0f;
 

@@ -26,7 +26,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
-    public float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public override float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal ? MaxHeatOutputPerSecond : 0f;
+    public override bool IsSourceOutOfFuelForUI => ConnectsToHeatingNetwork && !HasCoal;
     protected override bool ConnectsToHeatingNetwork => MaxHeatOutputPerSecond > 0f;
     public float CoalCapacity => ConnectsToHeatingNetwork ? Chapter.coalCapacity : 0f;
     public float CoalStored => CoalComp?.Fuel ?? 0f;

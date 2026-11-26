@@ -38,7 +38,14 @@ public abstract class Building_HeatingNode : Building
             defaultDesc = "LastAutumn_HeatingOverlayDesc".Translate(),
             icon = ContentFinder<Texture2D>.Get("Things/Building/LastAutumn/Pipes/HeatingPipe_Horizontal"),
             isActive = () => network.ShowOverlay,
-            toggleAction = () => network.ShowOverlay = !network.ShowOverlay
+            toggleAction = () => network.ToggleOverlay()
+        };
+        yield return new Command_Action
+        {
+            defaultLabel = "LastAutumn_HeatingOverview".Translate(),
+            defaultDesc = "LastAutumn_HeatingOverviewDesc".Translate(),
+            icon = ContentFinder<Texture2D>.Get("Things/Building/LastAutumn/SteamHub/SteamHub"),
+            action = () => Dialog_HeatingNetworkOverview.OpenOrFocus(Map, this)
         };
     }
 
@@ -69,12 +76,22 @@ public abstract class Building_HeatingNode : Building
 public abstract class Building_HeatConsumer : Building_HeatingNode
 {
     internal abstract float CurrentHeatDemand { get; }
+    internal virtual float LiveHeatDemand => CurrentHeatDemand;
+    internal virtual float RatedHeatDemand => LiveHeatDemand;
+    internal virtual bool IsSwitchedOffForUI => false;
+    internal virtual bool IsBrokenDownForUI => false;
+    internal virtual bool IsMissingSupportForUI => false;
+    internal virtual bool IsStandbyForUI => false;
     internal abstract void ReceiveHeat(float supplyFraction);
 }
 
 public abstract class Building_HeatSource : Building_HeatingNode
 {
     public abstract float HeatOutputPerSecond { get; }
+    public virtual float MaxHeatOutputPerSecond => HeatOutputPerSecond;
+    public virtual float AvailableHeatOutputPerSecond => HeatOutputPerSecond;
+    public virtual bool IsSourceSwitchedOffForUI => false;
+    public virtual bool IsSourceOutOfFuelForUI => false;
     protected string HeatOutputDescription => "LastAutumn_HeatOutput".Translate(HeatOutputPerSecond.ToString("0.#"));
 
     public override string GetInspectString()
@@ -83,7 +100,7 @@ public abstract class Building_HeatSource : Building_HeatingNode
         if (!Spawned || !ConnectsToHeatingNetwork)
             return details;
 
-        string network = Map.GetComponent<HeatingNetwork>().DescribeNetwork(this);
+        string network = Map.GetComponent<HeatingNetwork>().DescribeNetwork(this, includeComposition: false);
         return string.IsNullOrEmpty(details) ? network : details + "\n" + network;
     }
 }

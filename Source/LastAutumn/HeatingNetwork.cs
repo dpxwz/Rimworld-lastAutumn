@@ -1,11 +1,176 @@
+using System;
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
 namespace LastAutumn;
 
+internal enum NetworkHealthState
+{
+    NoSource,
+    Offline,
+    Deficit,
+    Surplus
+}
+
+internal enum ConsumerSupplyState
+{
+    NoPipe,
+    SwitchedOff,
+    BrokenDown,
+    MissingWall,
+    Idle,
+    NoHeatSource,
+    CutOff,
+    Insufficient,
+    Supplied
+}
+
+internal enum OverlayPipeTone : byte
+{
+    None = 0,
+    Surplus = 1,
+    Deficit = 2,
+    Outage = 3,
+    Inactive = 4
+}
+
+internal enum OverlayDeviceTone : byte
+{
+    None = 0,
+    SourceActive = 1,
+    SourceOffline = 2,
+    ConsumerSupplied = 3,
+    ConsumerInsufficient = 4,
+    ConsumerCutOff = 5,
+    ConsumerInactive = 6
+}
+
+internal readonly struct NetworkSnapshot
+{
+    public readonly int PipeCount;
+    public readonly int SourceCount;
+    public readonly int ActiveSourceCount;
+    public readonly int ConsumerCount;
+    public readonly int SuppliedConsumerCount;
+    public readonly int InsufficientConsumerCount;
+    public readonly int CutOffConsumerCount;
+    public readonly int InactiveConsumerCount;
+    public readonly float FixedSupply;
+    public readonly float AvailableSupply;
+    public readonly float RatedCapacity;
+    public readonly float CurrentSupply;
+    public readonly float CurrentDemand;
+    public readonly float PeakDemand;
+    public readonly float Balance;
+    public readonly float PeakBalance;
+    public readonly float SupplyFraction;
+    public readonly NetworkHealthState HealthState;
+
+    public NetworkSnapshot(
+        int pipeCount,
+        int sourceCount,
+        int activeSourceCount,
+        int consumerCount,
+        int suppliedConsumerCount,
+        int insufficientConsumerCount,
+        int cutOffConsumerCount,
+        int inactiveConsumerCount,
+        float fixedSupply,
+        float availableSupply,
+        float ratedCapacity,
+        float currentSupply,
+        float currentDemand,
+        float peakDemand,
+        float supplyFraction,
+        NetworkHealthState healthState)
+    {
+        PipeCount = pipeCount;
+        SourceCount = sourceCount;
+        ActiveSourceCount = activeSourceCount;
+        ConsumerCount = consumerCount;
+        SuppliedConsumerCount = suppliedConsumerCount;
+        InsufficientConsumerCount = insufficientConsumerCount;
+        CutOffConsumerCount = cutOffConsumerCount;
+        InactiveConsumerCount = inactiveConsumerCount;
+        FixedSupply = fixedSupply;
+        AvailableSupply = availableSupply;
+        RatedCapacity = ratedCapacity;
+        CurrentSupply = currentSupply;
+        CurrentDemand = currentDemand;
+        PeakDemand = peakDemand;
+        Balance = availableSupply - currentDemand;
+        PeakBalance = availableSupply - peakDemand;
+        SupplyFraction = supplyFraction;
+        HealthState = healthState;
+    }
+}
+
+internal readonly struct ConsumerSupplyInfo
+{
+    public readonly ConsumerSupplyState State;
+    public readonly float Demand;
+    public readonly float Received;
+    public readonly float SupplyFraction;
+    public readonly float NetworkAvailableSupply;
+    public readonly bool HasNetwork;
+    public readonly bool HasHeatSource;
+    public readonly bool IsStandby;
+
+    public ConsumerSupplyInfo(
+        ConsumerSupplyState state,
+        float demand,
+        float received,
+        float supplyFraction,
+        float networkAvailableSupply,
+        bool hasNetwork,
+        bool hasHeatSource,
+        bool isStandby)
+    {
+        State = state;
+        Demand = demand;
+        Received = received;
+        SupplyFraction = supplyFraction;
+        NetworkAvailableSupply = networkAvailableSupply;
+        HasNetwork = hasNetwork;
+        HasHeatSource = hasHeatSource;
+        IsStandby = isStandby;
+    }
+}
+
+internal sealed class NetworkOverviewEntry
+{
+    public readonly NetworkSnapshot Snapshot;
+    public readonly List<Building_HeatSource> Sources;
+    public readonly List<Building_HeatConsumer> Consumers;
+    public readonly HashSet<Building_HeatingNode> Nodes;
+    public readonly Building_HeatingNode AnchorNode;
+    public readonly bool IsUnconnectedGroup;
+
+    public NetworkOverviewEntry(
+        NetworkSnapshot snapshot,
+        List<Building_HeatSource> sources,
+        List<Building_HeatConsumer> consumers,
+        HashSet<Building_HeatingNode> nodes,
+        Building_HeatingNode anchorNode,
+        bool isUnconnectedGroup = false)
+    {
+        Snapshot = snapshot;
+        Sources = sources;
+        Consumers = consumers;
+        Nodes = nodes;
+        AnchorNode = anchorNode;
+        IsUnconnectedGroup = isUnconnectedGroup;
+    }
+
+    public bool ContainsNode(Building_HeatingNode node) => node != null && Nodes.Contains(node);
+}
+
 public sealed class HeatingNetwork : MapComponent
 {
+    private const float HeatEpsilon = 0.05f;
+
     private sealed class PipeNetwork
     {
         public readonly List<IntVec3> Cells = new();
@@ -29,16 +194,35 @@ public sealed class HeatingNetwork : MapComponent
             return supply;
         }
 
-        public float ReadCurrentSupply() =>
-            ReadFixedSupply() + Mathf.Max(0f, Tower?.CurrentHeatOutputPerSecond ?? 0f);
+        public float ReadFixedRatedCapacity()
+        {
+            float capacity = 0f;
+            foreach (Building_HeatSource source in Sources)
+            {
+                if (source is not Building_EnergyTower)
+                    capacity += Mathf.Max(0f, source.MaxHeatOutputPerSecond);
+            }
+            return capacity;
+        }
 
-        public float ReadMaxCapacity() =>
-            ReadFixedSupply() + Mathf.Max(0f, Tower?.MaxHeatOutputPerSecond ?? 0f);
+        public float ReadAvailableSupply()
+        {
+            float supply = ReadFixedSupply();
+            if (Tower != null)
+                supply += Mathf.Max(0f, Tower.AvailableHeatOutputPerSecond);
+            return supply;
+        }
+
+        public float ReadRatedCapacity() =>
+            ReadFixedRatedCapacity() + Mathf.Max(0f, Tower?.MaxHeatOutputPerSecond ?? 0f);
     }
 
     private readonly List<Building_HeatingNode>[] cellNodes;
     private readonly PipeNetwork[] cellNetworks;
+    private readonly byte[] cellOverlayStates;
     private readonly HashSet<Building_HeatingNode> registeredNodes = new();
+    private readonly List<Building_HeatSource> allSources = new();
+    private readonly List<Building_HeatConsumer> allConsumers = new();
     private readonly Dictionary<Building_HeatingNode, PipeNetwork> nodeNetworks = new();
     private readonly HashSet<PipeNetwork> networks = new();
     private readonly HashSet<PipeNetwork> affectedNetworks = new();
@@ -47,15 +231,28 @@ public sealed class HeatingNetwork : MapComponent
     private readonly List<Building_HeatConsumer> activeConsumers = new();
     private Building_EnergyTower tower;
 
+    private bool wasOverlayVisible;
+
     public HeatingNetwork(Map map) : base(map)
     {
         int cellCount = map.cellIndices.NumGridCells;
         cellNodes = new List<Building_HeatingNode>[cellCount];
         cellNetworks = new PipeNetwork[cellCount];
+        cellOverlayStates = new byte[cellCount];
     }
 
     internal int PipeCount { get; private set; }
     internal bool ShowOverlay { get; set; }
+    internal bool HasAnyHeatingNode => registeredNodes.Count > 0;
+    internal IReadOnlyList<Building_HeatSource> AllSources => allSources;
+    internal IReadOnlyList<Building_HeatConsumer> AllConsumers => allConsumers;
+
+    internal void ToggleOverlay()
+    {
+        ShowOverlay = !ShowOverlay;
+        if (ShowOverlay)
+            RefreshOverlayMeshes(overlayVisible: true);
+    }
 
     internal bool HasHeatingNodeAt(IntVec3 cell) =>
         cell.InBounds(map) && cellNodes[map.cellIndices.CellToIndex(cell)] is { Count: > 0 };
@@ -81,6 +278,53 @@ public sealed class HeatingNetwork : MapComponent
         return false;
     }
 
+    internal void GetCellOverlayTones(IntVec3 cell, out OverlayPipeTone pipeTone, out OverlayDeviceTone deviceTone)
+    {
+        RebuildChangedNetworks();
+        pipeTone = OverlayPipeTone.None;
+        deviceTone = OverlayDeviceTone.None;
+        if (!cell.InBounds(map))
+            return;
+
+        int index = map.cellIndices.CellToIndex(cell);
+        List<Building_HeatingNode> nodes = cellNodes[index];
+        if (nodes == null || nodes.Count == 0)
+            return;
+
+        PipeNetwork network = cellNetworks[index];
+        if (network != null)
+        {
+            NetworkSnapshot snapshot = ComputeSnapshot(network);
+            pipeTone = GetPipeTone(snapshot);
+        }
+        else
+        {
+            pipeTone = OverlayPipeTone.Inactive;
+        }
+
+        // Priority for cells containing non-pipe devices: CutOff > Insufficient > OfflineSource > ActiveSource > Supplied > Inactive
+        OverlayDeviceTone best = OverlayDeviceTone.None;
+        foreach (Building_HeatingNode node in nodes)
+        {
+            if (node is Building_HeatingPipe)
+                continue;
+
+            OverlayDeviceTone tone = node switch
+            {
+                Building_HeatSource source => source.AvailableHeatOutputPerSecond > HeatEpsilon
+                    ? OverlayDeviceTone.SourceActive
+                    : OverlayDeviceTone.SourceOffline,
+                Building_HeatConsumer consumer => GetConsumerDeviceTone(GetConsumerSupplyInfo(consumer)),
+                _ => OverlayDeviceTone.ConsumerInactive
+            };
+
+            if (DeviceTonePriority(tone) > DeviceTonePriority(best))
+                best = tone;
+        }
+
+        deviceTone = best;
+    }
+
     public bool IsConnected(Building_HeatingPipe pipe) => IsConnected((Building_HeatingNode)pipe);
 
     public bool IsConnected(Building_Radiator radiator) => IsConnected((Building_HeatingNode)radiator);
@@ -91,17 +335,115 @@ public sealed class HeatingNetwork : MapComponent
         return nodeNetworks.TryGetValue(node, out PipeNetwork network) && network.Sources.Count > 0;
     }
 
-    internal string ConsumerStatus(Building_HeatConsumer consumer)
+    internal bool TryGetNetworkSnapshot(Building_HeatingNode node, out NetworkSnapshot snapshot)
     {
         RebuildChangedNetworks();
-        if (!nodeNetworks.TryGetValue(consumer, out PipeNetwork network))
-            return "LastAutumn_HeatNoPipe".Translate();
-        if (network.Sources.Count > 0)
-            return "LastAutumn_HeatConnected".Translate();
-        return (network.Nodes.Count > 1 ? "LastAutumn_HeatDisconnected" : "LastAutumn_HeatNoPipe").Translate();
+        if (node == null || !nodeNetworks.TryGetValue(node, out PipeNetwork network))
+        {
+            snapshot = default;
+            return false;
+        }
+
+        snapshot = ComputeSnapshot(network);
+        return true;
     }
 
-    internal string DescribeNetwork(Building_HeatingNode node)
+    internal ConsumerSupplyInfo GetConsumerSupplyInfo(Building_HeatConsumer consumer)
+    {
+        RebuildChangedNetworks();
+        if (consumer == null || !consumer.Spawned)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.NoPipe, 0f, 0f, 0f, 0f, false, false, false);
+
+        bool hasNetwork = nodeNetworks.TryGetValue(consumer, out PipeNetwork network) && network.Nodes.Count > 1;
+        bool hasHeatSource = hasNetwork && network.Sources.Count > 0;
+        NetworkSnapshot snapshot = hasNetwork ? ComputeSnapshot(network) : default;
+        float networkAvailable = hasNetwork ? snapshot.AvailableSupply : 0f;
+        float networkFraction = hasNetwork ? snapshot.SupplyFraction : 0f;
+
+        if (consumer.IsMissingSupportForUI)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.MissingWall, 0f, 0f, 0f, networkAvailable, hasNetwork, hasHeatSource, false);
+
+        if (consumer.IsSwitchedOffForUI)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.SwitchedOff, 0f, 0f, 0f, networkAvailable, hasNetwork, hasHeatSource, false);
+
+        if (consumer.IsBrokenDownForUI)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.BrokenDown, 0f, 0f, 0f, networkAvailable, hasNetwork, hasHeatSource, false);
+
+        float demand = Mathf.Max(0f, consumer.LiveHeatDemand);
+        if (demand <= HeatEpsilon)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.Idle, 0f, 0f, networkFraction, networkAvailable, hasNetwork, hasHeatSource, false);
+
+        if (!hasNetwork)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.NoPipe, demand, 0f, 0f, 0f, false, false, false);
+
+        if (!hasHeatSource)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.NoHeatSource, demand, 0f, 0f, 0f, true, false, false);
+
+        if (snapshot.AvailableSupply <= HeatEpsilon || snapshot.SupplyFraction <= 0.0001f)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.CutOff, demand, 0f, 0f, snapshot.AvailableSupply, true, true, consumer.IsStandbyForUI);
+
+        float received = demand * snapshot.SupplyFraction;
+        if (snapshot.SupplyFraction < 0.999f)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.Insufficient, demand, received, snapshot.SupplyFraction, snapshot.AvailableSupply, true, true, consumer.IsStandbyForUI);
+
+        return new ConsumerSupplyInfo(ConsumerSupplyState.Supplied, demand, demand, 1f, snapshot.AvailableSupply, true, true, consumer.IsStandbyForUI);
+    }
+
+    internal string ConsumerStatus(Building_HeatConsumer consumer)
+    {
+        ConsumerSupplyInfo info = GetConsumerSupplyInfo(consumer);
+        return info.State switch
+        {
+            ConsumerSupplyState.MissingWall => "LastAutumn_RadiatorNeedsWall".Translate(),
+            ConsumerSupplyState.SwitchedOff => "LastAutumn_HeatStatusSwitchedOff".Translate(),
+            ConsumerSupplyState.BrokenDown => "LastAutumn_HeatStatusBrokenDown".Translate(),
+            ConsumerSupplyState.NoPipe => "LastAutumn_HeatStatusNoPipe".Translate(),
+            ConsumerSupplyState.NoHeatSource => "LastAutumn_HeatStatusNoSource".Translate(FormatHeat(info.Demand)),
+            ConsumerSupplyState.CutOff => "LastAutumn_HeatStatusCutOff".Translate(FormatHeat(info.Demand)),
+            ConsumerSupplyState.Insufficient => "LastAutumn_HeatStatusInsufficient".Translate(
+                FormatPercent(info.SupplyFraction), FormatHeat(info.Received), FormatHeat(info.Demand)),
+            ConsumerSupplyState.Supplied => info.IsStandby
+                ? "LastAutumn_HeatStatusSuppliedStandby".Translate(FormatHeat(info.Received))
+                : "LastAutumn_HeatStatusSupplied".Translate(FormatHeat(info.Received)),
+            ConsumerSupplyState.Idle => FormatIdleStatus(info),
+            _ => "LastAutumn_HeatStatusNoPipe".Translate()
+        };
+    }
+
+    internal string DescribeConsumerNetworkBrief(Building_HeatConsumer consumer)
+    {
+        RebuildChangedNetworks();
+        if (consumer == null || !nodeNetworks.TryGetValue(consumer, out PipeNetwork network) || network.Nodes.Count <= 1)
+        {
+            // Avoid repeating "not connected" when ConsumerStatus already says NoPipe.
+            return consumer != null && (consumer.IsSwitchedOffForUI || consumer.IsBrokenDownForUI || consumer.IsMissingSupportForUI)
+                ? "LastAutumn_HeatNoPipe".Translate().ToString()
+                : null;
+        }
+
+        NetworkSnapshot snap = ComputeSnapshot(network);
+        return snap.HealthState switch
+        {
+            NetworkHealthState.NoSource => snap.CurrentDemand > HeatEpsilon
+                ? "LastAutumn_ConsumerNetNoSourceDemand".Translate(FormatHeat(snap.CurrentDemand)).ToString()
+                : "LastAutumn_ConsumerNetNoSource".Translate().ToString(),
+            NetworkHealthState.Offline => snap.CurrentDemand > HeatEpsilon
+                ? "LastAutumn_ConsumerNetOutage".Translate(FormatHeat(snap.CurrentDemand)).ToString()
+                : "LastAutumn_ConsumerNetOffline".Translate(FormatHeat(snap.RatedCapacity)).ToString(),
+            NetworkHealthState.Deficit => "LastAutumn_ConsumerNetDeficit".Translate(
+                FormatHeat(-snap.Balance),
+                FormatHeat(snap.CurrentDemand),
+                FormatHeat(snap.AvailableSupply),
+                FormatPercent(snap.SupplyFraction)).ToString(),
+            NetworkHealthState.Surplus => "LastAutumn_ConsumerNetSurplus".Translate(
+                FormatHeat(snap.Balance),
+                FormatHeat(snap.CurrentDemand),
+                FormatHeat(snap.AvailableSupply)).ToString(),
+            _ => null
+        };
+    }
+
+    internal string DescribeNetwork(Building_HeatingNode node, bool includeComposition = false)
     {
         RebuildChangedNetworks();
         if (!nodeNetworks.TryGetValue(node, out PipeNetwork network) ||
@@ -110,18 +452,152 @@ public sealed class HeatingNetwork : MapComponent
             return "LastAutumn_HeatNoPipe".Translate();
         }
 
-        string summary = "LastAutumn_HeatNetworkSummary".Translate(
-            network.PipeCount,
-            network.Consumers.Count,
-            network.ReadCurrentSupply().ToString("0.#"),
-            network.ReadMaxCapacity().ToString("0.#"));
-        return network.Sources.Count > 0 ? summary : summary + "\n" + "LastAutumn_HeatDisconnected".Translate();
+        NetworkSnapshot snap = ComputeSnapshot(network);
+        string line1 = snap.HealthState switch
+        {
+            NetworkHealthState.NoSource => snap.CurrentDemand > HeatEpsilon
+                ? "LastAutumn_HeatNetNoSourceDemand".Translate(FormatHeat(snap.CurrentDemand)).ToString()
+                : "LastAutumn_HeatNetNoSource".Translate().ToString(),
+            NetworkHealthState.Offline => snap.CurrentDemand > HeatEpsilon
+                ? "LastAutumn_HeatNetOutage".Translate(FormatHeat(snap.CurrentDemand)).ToString()
+                : "LastAutumn_HeatNetSourcesOffline".Translate(FormatHeat(snap.RatedCapacity)).ToString(),
+            NetworkHealthState.Deficit => "LastAutumn_HeatNetDeficit".Translate(
+                FormatHeat(-snap.Balance),
+                FormatHeat(snap.CurrentDemand),
+                FormatHeat(snap.AvailableSupply),
+                FormatPercent(snap.SupplyFraction)).ToString(),
+            NetworkHealthState.Surplus => snap.PeakDemand > snap.CurrentDemand + HeatEpsilon
+                ? "LastAutumn_HeatNetSurplusPeak".Translate(
+                    FormatHeat(snap.Balance),
+                    FormatHeat(snap.CurrentDemand),
+                    FormatHeat(snap.AvailableSupply),
+                    FormatHeat(snap.PeakDemand)).ToString()
+                : "LastAutumn_HeatNetSurplus".Translate(
+                    FormatHeat(snap.Balance),
+                    FormatHeat(snap.CurrentDemand),
+                    FormatHeat(snap.AvailableSupply)).ToString(),
+            _ => "LastAutumn_HeatNoPipe".Translate().ToString()
+        };
+
+        if (!includeComposition)
+            return line1;
+
+        string line2 = snap.RatedCapacity > snap.AvailableSupply + HeatEpsilon
+            ? "LastAutumn_HeatNetCompositionRated".Translate(
+                snap.PipeCount, snap.SourceCount, snap.ConsumerCount, FormatHeat(snap.RatedCapacity)).ToString()
+            : "LastAutumn_HeatNetComposition".Translate(
+                snap.PipeCount, snap.SourceCount, snap.ConsumerCount).ToString();
+
+        return line1 + "\n" + line2;
+    }
+
+    internal List<NetworkOverviewEntry> BuildOverviewEntries()
+    {
+        RebuildChangedNetworks();
+        var entries = new List<NetworkOverviewEntry>();
+        var isolatedConsumers = new List<Building_HeatConsumer>();
+        var isolatedNodes = new HashSet<Building_HeatingNode>();
+
+        foreach (PipeNetwork network in networks)
+        {
+            if (network.Sources.Count == 0 && network.Consumers.Count == 0)
+                continue;
+
+            // Single isolated consumer with no pipe attached -> collect into unconnected group.
+            if (network.Nodes.Count == 1 && network.Consumers.Count == 1 && network.Sources.Count == 0)
+            {
+                Building_HeatConsumer lonely = network.Consumers[0];
+                isolatedConsumers.Add(lonely);
+                isolatedNodes.Add(lonely);
+                continue;
+            }
+
+            NetworkSnapshot snapshot = ComputeSnapshot(network);
+            Building_HeatingNode anchor = network.Tower ?? (Building_HeatingNode)(network.Sources.Count > 0 ? network.Sources[0] : network.Consumers[0]);
+            entries.Add(new NetworkOverviewEntry(
+                snapshot,
+                new List<Building_HeatSource>(network.Sources),
+                new List<Building_HeatConsumer>(network.Consumers),
+                new HashSet<Building_HeatingNode>(network.Nodes),
+                anchor,
+                isUnconnectedGroup: false));
+        }
+
+        // Order networks: Energy Tower network first, then highest rated capacity, then highest consumer count.
+        entries.Sort((a, b) =>
+        {
+            bool aHasTower = a.Sources.Exists(static s => s is Building_EnergyTower);
+            bool bHasTower = b.Sources.Exists(static s => s is Building_EnergyTower);
+            if (aHasTower != bHasTower)
+                return bHasTower.CompareTo(aHasTower);
+
+            int capCmp = b.Snapshot.RatedCapacity.CompareTo(a.Snapshot.RatedCapacity);
+            if (capCmp != 0)
+                return capCmp;
+
+            int consCmp = b.Snapshot.ConsumerCount.CompareTo(a.Snapshot.ConsumerCount);
+            if (consCmp != 0)
+                return consCmp;
+
+            return b.Snapshot.PipeCount.CompareTo(a.Snapshot.PipeCount);
+        });
+
+        if (isolatedConsumers.Count > 0)
+        {
+            float demand = 0f;
+            float peak = 0f;
+            int cutOff = 0;
+            int inactive = 0;
+            foreach (Building_HeatConsumer consumer in isolatedConsumers)
+            {
+                float d = Mathf.Max(0f, consumer.LiveHeatDemand);
+                demand += d;
+                peak += Mathf.Max(0f, consumer.RatedHeatDemand);
+                if (d > HeatEpsilon)
+                    cutOff++;
+                else
+                    inactive++;
+            }
+
+            var isoSnap = new NetworkSnapshot(
+                pipeCount: 0,
+                sourceCount: 0,
+                activeSourceCount: 0,
+                consumerCount: isolatedConsumers.Count,
+                suppliedConsumerCount: 0,
+                insufficientConsumerCount: 0,
+                cutOffConsumerCount: cutOff,
+                inactiveConsumerCount: inactive,
+                fixedSupply: 0f,
+                availableSupply: 0f,
+                ratedCapacity: 0f,
+                currentSupply: 0f,
+                currentDemand: demand,
+                peakDemand: peak,
+                supplyFraction: 0f,
+                healthState: NetworkHealthState.NoSource);
+
+            entries.Add(new NetworkOverviewEntry(
+                isoSnap,
+                new List<Building_HeatSource>(),
+                isolatedConsumers,
+                isolatedNodes,
+                isolatedConsumers[0],
+                isUnconnectedGroup: true));
+        }
+
+        return entries;
     }
 
     internal bool Register(Building_HeatingNode node)
     {
         if (!registeredNodes.Add(node))
             return false;
+
+        if (node is Building_HeatSource source)
+            allSources.Add(source);
+        else if (node is Building_HeatConsumer consumer)
+            allConsumers.Add(consumer);
 
         foreach (IntVec3 cell in node.OccupiedRect())
         {
@@ -147,6 +623,11 @@ public sealed class HeatingNetwork : MapComponent
         if (!registeredNodes.Remove(node))
             return false;
 
+        if (node is Building_HeatSource source)
+            allSources.Remove(source);
+        else if (node is Building_HeatConsumer consumer)
+            allConsumers.Remove(consumer);
+
         MarkAffectedNetworks(node);
         pendingNodes.Remove(node);
 
@@ -158,7 +639,10 @@ public sealed class HeatingNetwork : MapComponent
             int index = map.cellIndices.CellToIndex(cell);
             List<Building_HeatingNode> nodes = cellNodes[index];
             if (nodes != null && nodes.Remove(node) && nodes.Count == 0)
+            {
                 cellNodes[index] = null;
+                cellOverlayStates[index] = 0;
+            }
         }
 
         if (node is Building_HeatingPipe)
@@ -204,16 +688,280 @@ public sealed class HeatingNetwork : MapComponent
             }
             network.ActualSupply = network.FixedSupply + towerOutput;
 
-            if (network.Demand > 0f && network.ActualSupply > 0f)
+            if (network.Demand > 0f)
             {
-                float fraction = Mathf.Min(1f, network.ActualSupply / network.Demand);
+                float fraction = network.ActualSupply > 0f ? Mathf.Min(1f, network.ActualSupply / network.Demand) : 0f;
                 foreach (Building_HeatConsumer consumer in activeConsumers)
                     consumer.ReceiveHeat(fraction);
             }
         }
 
         activeConsumers.Clear();
+        bool overlayVisible = SectionLayer_HeatingOverlay.ShouldShowOverlay(map);
+        RefreshOverlayMeshes(overlayVisible);
     }
+
+    public override void MapComponentOnGUI()
+    {
+        bool overlayVisible = SectionLayer_HeatingOverlay.ShouldShowOverlay(map);
+        if (overlayVisible && !wasOverlayVisible)
+            RefreshOverlayMeshes(overlayVisible: true);
+        wasOverlayVisible = overlayVisible;
+
+        HeatingNetworkOverlayHUD.DrawOnGUI(map, this);
+    }
+
+    internal void RefreshOverlayMeshes(bool overlayVisible)
+    {
+        if (!overlayVisible || registeredNodes.Count == 0)
+            return;
+
+        RebuildChangedNetworks();
+        ulong dirtyFlag = (ulong)MapMeshFlagDefOf.Buildings;
+
+        foreach (PipeNetwork network in networks)
+        {
+            NetworkSnapshot snapshot = ComputeSnapshot(network);
+            OverlayPipeTone pipeTone = GetPipeTone(snapshot);
+
+            foreach (IntVec3 cell in network.Cells)
+            {
+                if (!cell.InBounds(map))
+                    continue;
+
+                int index = map.cellIndices.CellToIndex(cell);
+                OverlayDeviceTone deviceTone = ComputeCellDeviceTone(index, network, snapshot);
+                byte encoded = (byte)(((byte)pipeTone << 4) | (byte)deviceTone);
+
+                if (cellOverlayStates[index] != encoded)
+                {
+                    cellOverlayStates[index] = encoded;
+                    map.mapDrawer.MapMeshDirty(cell, dirtyFlag);
+                }
+            }
+        }
+    }
+
+    private OverlayDeviceTone ComputeCellDeviceTone(int cellIndex, PipeNetwork network, NetworkSnapshot snapshot)
+    {
+        List<Building_HeatingNode> nodes = cellNodes[cellIndex];
+        if (nodes == null)
+            return OverlayDeviceTone.None;
+
+        OverlayDeviceTone best = OverlayDeviceTone.None;
+        foreach (Building_HeatingNode node in nodes)
+        {
+            if (node is Building_HeatingPipe)
+                continue;
+
+            OverlayDeviceTone tone;
+            if (node is Building_HeatSource source)
+            {
+                tone = source.AvailableHeatOutputPerSecond > HeatEpsilon
+                    ? OverlayDeviceTone.SourceActive
+                    : OverlayDeviceTone.SourceOffline;
+            }
+            else if (node is Building_HeatConsumer consumer)
+            {
+                tone = GetConsumerDeviceTone(ComputeConsumerInfoInNetwork(consumer, network, snapshot));
+            }
+            else
+            {
+                tone = OverlayDeviceTone.ConsumerInactive;
+            }
+
+            if (DeviceTonePriority(tone) > DeviceTonePriority(best))
+                best = tone;
+        }
+
+        return best;
+    }
+
+    private ConsumerSupplyInfo ComputeConsumerInfoInNetwork(Building_HeatConsumer consumer, PipeNetwork network, NetworkSnapshot snapshot)
+    {
+        bool hasNetwork = network != null && network.Nodes.Count > 1;
+        bool hasHeatSource = hasNetwork && network.Sources.Count > 0;
+        float networkAvailable = hasNetwork ? snapshot.AvailableSupply : 0f;
+        float networkFraction = hasNetwork ? snapshot.SupplyFraction : 0f;
+
+        if (consumer.IsMissingSupportForUI)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.MissingWall, 0f, 0f, 0f, networkAvailable, hasNetwork, hasHeatSource, false);
+        if (consumer.IsSwitchedOffForUI)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.SwitchedOff, 0f, 0f, 0f, networkAvailable, hasNetwork, hasHeatSource, false);
+        if (consumer.IsBrokenDownForUI)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.BrokenDown, 0f, 0f, 0f, networkAvailable, hasNetwork, hasHeatSource, false);
+
+        float demand = Mathf.Max(0f, consumer.LiveHeatDemand);
+        if (demand <= HeatEpsilon)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.Idle, 0f, 0f, networkFraction, networkAvailable, hasNetwork, hasHeatSource, false);
+        if (!hasNetwork)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.NoPipe, demand, 0f, 0f, 0f, false, false, false);
+        if (!hasHeatSource)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.NoHeatSource, demand, 0f, 0f, 0f, true, false, false);
+        if (snapshot.AvailableSupply <= HeatEpsilon || snapshot.SupplyFraction <= 0.0001f)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.CutOff, demand, 0f, 0f, snapshot.AvailableSupply, true, true, consumer.IsStandbyForUI);
+
+        float received = demand * snapshot.SupplyFraction;
+        if (snapshot.SupplyFraction < 0.999f)
+            return new ConsumerSupplyInfo(ConsumerSupplyState.Insufficient, demand, received, snapshot.SupplyFraction, snapshot.AvailableSupply, true, true, consumer.IsStandbyForUI);
+
+        return new ConsumerSupplyInfo(ConsumerSupplyState.Supplied, demand, demand, 1f, snapshot.AvailableSupply, true, true, consumer.IsStandbyForUI);
+    }
+
+    private NetworkSnapshot ComputeSnapshot(PipeNetwork network)
+    {
+        float fixedSupply = network.ReadFixedSupply();
+        float towerAvailable = network.Tower != null ? Mathf.Max(0f, network.Tower.AvailableHeatOutputPerSecond) : 0f;
+        float availableSupply = fixedSupply + towerAvailable;
+        float ratedCapacity = network.ReadRatedCapacity();
+
+        int activeSources = 0;
+        foreach (Building_HeatSource source in network.Sources)
+        {
+            if (source.AvailableHeatOutputPerSecond > HeatEpsilon)
+                activeSources++;
+        }
+
+        float currentDemand = 0f;
+        float peakDemand = 0f;
+        int activeConsumerCount = 0;
+        int inactiveConsumerCount = 0;
+
+        foreach (Building_HeatConsumer consumer in network.Consumers)
+        {
+            float d = Mathf.Max(0f, consumer.LiveHeatDemand);
+            float p = Mathf.Max(0f, consumer.RatedHeatDemand);
+            currentDemand += d;
+            peakDemand += p;
+            if (d > HeatEpsilon)
+                activeConsumerCount++;
+            else
+                inactiveConsumerCount++;
+        }
+
+        float currentSupply = fixedSupply + Mathf.Min(towerAvailable, Mathf.Max(0f, currentDemand - fixedSupply));
+
+        NetworkHealthState health;
+        float fraction;
+        if (network.Sources.Count == 0)
+        {
+            health = NetworkHealthState.NoSource;
+            fraction = 0f;
+        }
+        else if (availableSupply <= HeatEpsilon)
+        {
+            health = NetworkHealthState.Offline;
+            fraction = 0f;
+        }
+        else if (currentDemand > availableSupply + HeatEpsilon)
+        {
+            health = NetworkHealthState.Deficit;
+            fraction = Mathf.Clamp01(availableSupply / currentDemand);
+        }
+        else
+        {
+            health = NetworkHealthState.Surplus;
+            fraction = 1f;
+        }
+
+        int supplied = 0;
+        int insufficient = 0;
+        int cutOff = 0;
+        if (activeConsumerCount > 0)
+        {
+            if (health == NetworkHealthState.Surplus)
+                supplied = activeConsumerCount;
+            else if (health == NetworkHealthState.Deficit)
+                insufficient = activeConsumerCount;
+            else
+                cutOff = activeConsumerCount;
+        }
+
+        return new NetworkSnapshot(
+            network.PipeCount,
+            network.Sources.Count,
+            activeSources,
+            network.Consumers.Count,
+            supplied,
+            insufficient,
+            cutOff,
+            inactiveConsumerCount,
+            fixedSupply,
+            availableSupply,
+            ratedCapacity,
+            currentSupply,
+            currentDemand,
+            peakDemand,
+            fraction,
+            health);
+    }
+
+    private static OverlayPipeTone GetPipeTone(NetworkSnapshot snapshot)
+    {
+        return snapshot.HealthState switch
+        {
+            NetworkHealthState.Surplus => OverlayPipeTone.Surplus,
+            NetworkHealthState.Deficit => OverlayPipeTone.Deficit,
+            NetworkHealthState.Offline => snapshot.CurrentDemand > HeatEpsilon ? OverlayPipeTone.Outage : OverlayPipeTone.Inactive,
+            NetworkHealthState.NoSource => snapshot.CurrentDemand > HeatEpsilon ? OverlayPipeTone.Outage : OverlayPipeTone.Inactive,
+            _ => OverlayPipeTone.Inactive
+        };
+    }
+
+    private static OverlayDeviceTone GetConsumerDeviceTone(ConsumerSupplyInfo info)
+    {
+        return info.State switch
+        {
+            ConsumerSupplyState.Supplied => OverlayDeviceTone.ConsumerSupplied,
+            ConsumerSupplyState.Insufficient => OverlayDeviceTone.ConsumerInsufficient,
+            ConsumerSupplyState.CutOff or ConsumerSupplyState.NoHeatSource or ConsumerSupplyState.NoPipe => OverlayDeviceTone.ConsumerCutOff,
+            _ => OverlayDeviceTone.ConsumerInactive
+        };
+    }
+
+    private static int DeviceTonePriority(OverlayDeviceTone tone)
+    {
+        return tone switch
+        {
+            OverlayDeviceTone.ConsumerCutOff => 6,
+            OverlayDeviceTone.ConsumerInsufficient => 5,
+            OverlayDeviceTone.SourceOffline => 4,
+            OverlayDeviceTone.SourceActive => 3,
+            OverlayDeviceTone.ConsumerSupplied => 2,
+            OverlayDeviceTone.ConsumerInactive => 1,
+            _ => 0
+        };
+    }
+
+    private static string FormatIdleStatus(ConsumerSupplyInfo info)
+    {
+        if (!info.HasNetwork)
+            return "LastAutumn_HeatStatusNoPipe".Translate();
+        if (!info.HasHeatSource)
+            return "LastAutumn_HeatStatusIdleNoSource".Translate();
+        if (info.NetworkAvailableSupply <= HeatEpsilon)
+            return "LastAutumn_HeatStatusIdleOffline".Translate();
+        if (info.SupplyFraction < 0.999f)
+            return "LastAutumn_HeatStatusIdleDeficit".Translate();
+        return "LastAutumn_HeatStatusIdleReady".Translate();
+    }
+
+    internal static string FormatHeat(float value)
+    {
+        if (Mathf.Abs(value) < HeatEpsilon)
+            return "0";
+        return value.ToString("0.#");
+    }
+
+    internal static string FormatSignedHeat(float value)
+    {
+        if (Mathf.Abs(value) < HeatEpsilon)
+            return "+0";
+        return value > 0f ? "+" + value.ToString("0.#") : value.ToString("0.#");
+    }
+
+    internal static string FormatPercent(float fraction) =>
+        Mathf.RoundToInt(Mathf.Clamp01(fraction) * 100f) + "%";
 
     private void MarkAffectedNetworks(Building_HeatingNode node)
     {

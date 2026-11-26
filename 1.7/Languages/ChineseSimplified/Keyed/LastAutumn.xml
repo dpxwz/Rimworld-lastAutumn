@@ -41,10 +41,38 @@
   <LastAutumn_HeatOutput>供热量 {0}／秒</LastAutumn_HeatOutput>
   <LastAutumn_HeatDemand>全功率需热量 {0}／秒</LastAutumn_HeatDemand>
   <LastAutumn_StandbyHeatDemand>待机需热量 {0}／秒</LastAutumn_StandbyHeatDemand>
+  <LastAutumn_RadiatorHeatDemandLine>需热量：全功率 {0}／待机 {1}／秒</LastAutumn_RadiatorHeatDemandLine>
   <LastAutumn_HeatConnected>已接通热源</LastAutumn_HeatConnected>
   <LastAutumn_HeatDisconnected>管道未接通热源</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>未接入供暖管道</LastAutumn_HeatNoPipe>
   <LastAutumn_HeatNetworkSummary>供暖管网：{0} 段管道，{1} 台用热设备，当前供热 {2}／秒（上限 {3}／秒）</LastAutumn_HeatNetworkSummary>
+  <LastAutumn_HeatStatusSwitchedOff>供热状态：已关闭（不消耗热量）</LastAutumn_HeatStatusSwitchedOff>
+  <LastAutumn_HeatStatusBrokenDown>供热状态：设备故障（不消耗热量）</LastAutumn_HeatStatusBrokenDown>
+  <LastAutumn_HeatStatusNoPipe>供热状态：未接入供暖管道</LastAutumn_HeatStatusNoPipe>
+  <LastAutumn_HeatStatusNoSource>供热状态：已断供（未接通热源，需要 {0}／秒）</LastAutumn_HeatStatusNoSource>
+  <LastAutumn_HeatStatusCutOff>供热状态：已断供（热源无输出，需要 {0}／秒）</LastAutumn_HeatStatusCutOff>
+  <LastAutumn_HeatStatusInsufficient>供热状态：供热不足（{0}，实得 {1} / {2}／秒）</LastAutumn_HeatStatusInsufficient>
+  <LastAutumn_HeatStatusSupplied>供热状态：正常供热（100%，{0}／秒）</LastAutumn_HeatStatusSupplied>
+  <LastAutumn_HeatStatusSuppliedStandby>供热状态：正常供热 · 待机（100%，{0}／秒）</LastAutumn_HeatStatusSuppliedStandby>
+  <LastAutumn_HeatStatusIdleNoSource>供热状态：待机未运行（未接通热源）</LastAutumn_HeatStatusIdleNoSource>
+  <LastAutumn_HeatStatusIdleOffline>供热状态：待机未运行（热源无输出）</LastAutumn_HeatStatusIdleOffline>
+  <LastAutumn_HeatStatusIdleDeficit>供热状态：待机未运行（管网供热不足）</LastAutumn_HeatStatusIdleDeficit>
+  <LastAutumn_HeatStatusIdleReady>供热状态：待机未运行（热源就绪）</LastAutumn_HeatStatusIdleReady>
+  <LastAutumn_ConsumerNetNoSource>所属管网：管道未接通热源</LastAutumn_ConsumerNetNoSource>
+  <LastAutumn_ConsumerNetNoSourceDemand>所属管网：未接通热源（需热 {0}／秒）</LastAutumn_ConsumerNetNoSourceDemand>
+  <LastAutumn_ConsumerNetOutage>所属管网：已断供 -{0}／秒（需热 {0}／可用 0）</LastAutumn_ConsumerNetOutage>
+  <LastAutumn_ConsumerNetOffline>所属管网：热源无输出（额定 {0}／秒）</LastAutumn_ConsumerNetOffline>
+  <LastAutumn_ConsumerNetDeficit>所属管网：缺口 -{0}／秒（需热 {1}／可用 {2}，供给 {3}）</LastAutumn_ConsumerNetDeficit>
+  <LastAutumn_ConsumerNetSurplus>所属管网：盈余 +{0}／秒（需热 {1}／可用 {2}）</LastAutumn_ConsumerNetSurplus>
+  <LastAutumn_HeatNetNoSource>供暖管网：管道未接通热源</LastAutumn_HeatNetNoSource>
+  <LastAutumn_HeatNetNoSourceDemand>供暖管网：未接通热源（需热 {0}／秒，缺口 -{0}／秒）</LastAutumn_HeatNetNoSourceDemand>
+  <LastAutumn_HeatNetOutage>供暖管网：已断供 -{0}／秒（需热 {0}／可用 0，热源无输出）</LastAutumn_HeatNetOutage>
+  <LastAutumn_HeatNetSourcesOffline>供暖管网：热源无输出（需热 0／可用 0，额定 {0}／秒）</LastAutumn_HeatNetSourcesOffline>
+  <LastAutumn_HeatNetDeficit>供暖管网：缺口 -{0}／秒（需热 {1}／可用 {2}，供给 {3}）</LastAutumn_HeatNetDeficit>
+  <LastAutumn_HeatNetSurplus>供暖管网：盈余 +{0}／秒（需热 {1}／可用 {2}）</LastAutumn_HeatNetSurplus>
+  <LastAutumn_HeatNetSurplusPeak>供暖管网：盈余 +{0}／秒（需热 {1}／可用 {2}，满载需热 {3}）</LastAutumn_HeatNetSurplusPeak>
+  <LastAutumn_HeatNetComposition>管网构成：{0} 段管道，{1} 处热源，{2} 台用热设备</LastAutumn_HeatNetComposition>
+  <LastAutumn_HeatNetCompositionRated>管网构成：{0} 段管道，{1} 处热源，{2} 台用热设备（额定上限 {3}／秒）</LastAutumn_HeatNetCompositionRated>
   <LastAutumn_TowerHeatOutput>当前供热量：{0} / {1}／秒</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerCoalConsumption>煤矿消耗：{0}／天（效率 {1}）</LastAutumn_TowerCoalConsumption>
   <LastAutumn_SetTargetCoalLevel>设定目标储煤量：{0}</LastAutumn_SetTargetCoalLevel>
@@ -57,7 +85,74 @@
   <LastAutumn_CoalGizmoLabel>煤矿</LastAutumn_CoalGizmoLabel>
   <LastAutumn_OutOfCoal>缺少煤矿</LastAutumn_OutOfCoal>
   <LastAutumn_HeatingOverlay>供暖管网</LastAutumn_HeatingOverlay>
-  <LastAutumn_HeatingOverlayDesc>显示本地图的地面和地下供暖管道。黄色标记表示设备接点。</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_HeatingOverlayDesc>显示本地图的地面和地下供暖管道及实时供热状态。绿=正常供热，橙=供热不足，红=已断供，金=热源，灰=未用热或无热源。</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_HeatingOverlayToggleTooltip>切换供暖管网与实时供热状态视图。</LastAutumn_HeatingOverlayToggleTooltip>
+  <LastAutumn_HeatingOverview>管网总览</LastAutumn_HeatingOverview>
+  <LastAutumn_HeatingOverviewShort>管网总览</LastAutumn_HeatingOverviewShort>
+  <LastAutumn_HeatingOverviewDesc>打开供暖管网总览面板，查看各管网的热量盈余／缺口、热源输出以及每台用热设备的实际供给状态。</LastAutumn_HeatingOverviewDesc>
+  <LastAutumn_MapBadgeCutOff>断供</LastAutumn_MapBadgeCutOff>
+  <LastAutumn_MapBadgeInsufficient>供热 {0}</LastAutumn_MapBadgeInsufficient>
+  <LastAutumn_MapBadgeSupplied>100%</LastAutumn_MapBadgeSupplied>
+  <LastAutumn_MapBadgeStandby>待机</LastAutumn_MapBadgeStandby>
+  <LastAutumn_MapBadgeOff>已关</LastAutumn_MapBadgeOff>
+  <LastAutumn_MapBadgeIdle>闲置</LastAutumn_MapBadgeIdle>
+  <LastAutumn_MapBadgeSourceNoCoal>缺煤</LastAutumn_MapBadgeSourceNoCoal>
+  <LastAutumn_MapBadgeSourceOffline>停机</LastAutumn_MapBadgeSourceOffline>
+  <LastAutumn_OverlayHudCutOff>热网告警：{0}／秒 · {1} 台断供，{2} 台不足</LastAutumn_OverlayHudCutOff>
+  <LastAutumn_OverlayHudDeficit>热网缺口：-{0}／秒 · {1} 台设备供热不足</LastAutumn_OverlayHudDeficit>
+  <LastAutumn_OverlayHudSurplus>全图热网：盈余 {0}／秒（需热 {1}／可用 {2}）</LastAutumn_OverlayHudSurplus>
+  <LastAutumn_LegendSupplied>正常</LastAutumn_LegendSupplied>
+  <LastAutumn_LegendInsufficient>不足</LastAutumn_LegendInsufficient>
+  <LastAutumn_LegendCutOff>断供</LastAutumn_LegendCutOff>
+  <LastAutumn_LegendSource>热源</LastAutumn_LegendSource>
+  <LastAutumn_LegendPipe>管线</LastAutumn_LegendPipe>
+  <LastAutumn_LegendInactive>关闭/闲置</LastAutumn_LegendInactive>
+  <LastAutumn_OverviewTitle>供暖管网总览</LastAutumn_OverviewTitle>
+  <LastAutumn_OverviewShowOverlay>开启管网视图</LastAutumn_OverviewShowOverlay>
+  <LastAutumn_OverviewHideOverlay>关闭管网视图</LastAutumn_OverviewHideOverlay>
+  <LastAutumn_OverviewEmpty>当前地图上没有已建成的供暖热源或用热设备。</LastAutumn_OverviewEmpty>
+  <LastAutumn_OverviewNetworkTab>管网 #{0}（{1}）</LastAutumn_OverviewNetworkTab>
+  <LastAutumn_OverviewUnconnectedTab>未接管设备（{0}）</LastAutumn_OverviewUnconnectedTab>
+  <LastAutumn_OverviewTagNoSource>无热源</LastAutumn_OverviewTagNoSource>
+  <LastAutumn_OverviewHeadlineSurplus>热量盈余 +{0}／秒</LastAutumn_OverviewHeadlineSurplus>
+  <LastAutumn_OverviewHeadlineDeficit>热量缺口 -{0}／秒</LastAutumn_OverviewHeadlineDeficit>
+  <LastAutumn_OverviewHeadlineOutage>管网已断供（缺口 -{0}／秒）</LastAutumn_OverviewHeadlineOutage>
+  <LastAutumn_OverviewHeadlineOffline>热源无输出</LastAutumn_OverviewHeadlineOffline>
+  <LastAutumn_OverviewHeadlineNoSource>管网未接通热源</LastAutumn_OverviewHeadlineNoSource>
+  <LastAutumn_OverviewHeadlineUnconnected>{0} 台设备未接入供暖管道</LastAutumn_OverviewHeadlineUnconnected>
+  <LastAutumn_OverviewSupplyRatio>实际供给率：{0} · {1} 段管道</LastAutumn_OverviewSupplyRatio>
+  <LastAutumn_OverviewSupplyStats>当前输出 {0}／可用上限 {1}／秒</LastAutumn_OverviewSupplyStats>
+  <LastAutumn_OverviewSupplyStatsRated>当前输出 {0}／可用 {1}（额定 {2}）／秒</LastAutumn_OverviewSupplyStatsRated>
+  <LastAutumn_OverviewDemandStats>当前总需热：{0}／秒</LastAutumn_OverviewDemandStats>
+  <LastAutumn_OverviewDemandStatsPeak>当前需热 {0}／满载 {1}（满载 {2}）／秒</LastAutumn_OverviewDemandStatsPeak>
+  <LastAutumn_OverviewCountSupplied>正常 {0}</LastAutumn_OverviewCountSupplied>
+  <LastAutumn_OverviewCountInsufficient>不足 {0}</LastAutumn_OverviewCountInsufficient>
+  <LastAutumn_OverviewCountCutOff>断供 {0}</LastAutumn_OverviewCountCutOff>
+  <LastAutumn_OverviewCountInactive>关闭/闲置 {0}</LastAutumn_OverviewCountInactive>
+  <LastAutumn_OverviewSourcesHeader>热源（{0}）· 点击定位</LastAutumn_OverviewSourcesHeader>
+  <LastAutumn_OverviewNoSources>此管网未接入任何热源</LastAutumn_OverviewNoSources>
+  <LastAutumn_OverviewSourceActive>供热中</LastAutumn_OverviewSourceActive>
+  <LastAutumn_OverviewSourceStandby>就绪</LastAutumn_OverviewSourceStandby>
+  <LastAutumn_OverviewTowerOutputLine>输出 {0} · 可用 {1}／额定 {2}／秒</LastAutumn_OverviewTowerOutputLine>
+  <LastAutumn_OverviewHubOutputLine>输出 {0}／额定 {1}／秒</LastAutumn_OverviewHubOutputLine>
+  <LastAutumn_OverviewConsumersHeader>用热设备（{0}）· 点击定位</LastAutumn_OverviewConsumersHeader>
+  <LastAutumn_OverviewNoConsumersMatch>当前筛选条件下没有用热设备</LastAutumn_OverviewNoConsumersMatch>
+  <LastAutumn_FilterAll>全部 ({0})</LastAutumn_FilterAll>
+  <LastAutumn_FilterCutOff>断供 ({0})</LastAutumn_FilterCutOff>
+  <LastAutumn_FilterInsufficient>不足 ({0})</LastAutumn_FilterInsufficient>
+  <LastAutumn_FilterSupplied>正常 ({0})</LastAutumn_FilterSupplied>
+  <LastAutumn_FilterInactive>关/闲 ({0})</LastAutumn_FilterInactive>
+  <LastAutumn_OverviewConsumerHeatRatio>{0} / {1}／秒</LastAutumn_OverviewConsumerHeatRatio>
+  <LastAutumn_OverviewConsumerHeatZero>0／秒</LastAutumn_OverviewConsumerHeatZero>
+  <LastAutumn_RowStatusSupplied>正常供热（100%）</LastAutumn_RowStatusSupplied>
+  <LastAutumn_RowStatusSuppliedStandby>正常供热 · 室温待机（100%）</LastAutumn_RowStatusSuppliedStandby>
+  <LastAutumn_RowStatusInsufficient>供热不足（{0}）</LastAutumn_RowStatusInsufficient>
+  <LastAutumn_RowStatusCutOff>已断供（热源无输出）</LastAutumn_RowStatusCutOff>
+  <LastAutumn_RowStatusNoSource>已断供（管网未接通热源）</LastAutumn_RowStatusNoSource>
+  <LastAutumn_RowStatusNoPipe>已断供（未接入供暖管道）</LastAutumn_RowStatusNoPipe>
+  <LastAutumn_RowStatusBroken>设备故障</LastAutumn_RowStatusBroken>
+  <LastAutumn_RowStatusNeedsWall>未紧邻墙面</LastAutumn_RowStatusNeedsWall>
+  <LastAutumn_RowStatusIdle>待机未运行</LastAutumn_RowStatusIdle>
   <LastAutumn_RemoveHeatingPipe>拆除供暖管道</LastAutumn_RemoveHeatingPipe>
   <LastAutumn_RemoveHeatingPipeDesc>标记要拆除的地面和地下供暖管道。</LastAutumn_RemoveHeatingPipeDesc>
   <LastAutumn_RadiatorNeedsWall>安装侧需要沿全长紧邻墙面。</LastAutumn_RadiatorNeedsWall>
