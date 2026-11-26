@@ -1,0 +1,798 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.Sound;
+
+namespace LastAutumn;
+
+[StaticConstructorOnStartup]
+public sealed class Dialog_KingdomRadio : Window
+{
+    private enum EntryKind
+    {
+        Text,
+        Separator,
+        Option
+    }
+
+    private enum TextTone
+    {
+        Normal,
+        Prompt,
+        Muted,
+        Success,
+        Warning,
+        Error
+    }
+
+    private sealed class TerminalEntry
+    {
+        public EntryKind Kind;
+        public TextTone Tone;
+        public string Text;
+        public int GroupId;
+        public string DisabledReason;
+        public Action OnClick;
+        public bool WasChosen;
+    }
+
+    private readonly struct BottomButtonSpec
+    {
+        public readonly string Label;
+        public readonly string DisabledReason;
+        public readonly bool IsUrgent;
+        public readonly Action OnClick;
+
+        public BottomButtonSpec(string label, Action onClick, string disabledReason = null, bool isUrgent = false)
+        {
+            Label = label;
+            OnClick = onClick;
+            DisabledReason = disabledReason;
+            IsUrgent = isUrgent;
+        }
+    }
+
+    private const int MaxEntries = 240;
+    private const float HeaderHeight = 32f;
+    private const float ButtonBarHeight = 52f;
+    private const float TerminalPadding = 14f;
+    private const float EntryGap = 4f;
+    private const float SeparatorHeight = 16f;
+    private const float OptionVerticalPad = 4f;
+
+    private static readonly Color TerminalBgColor = new Color(0.055f, 0.072f, 0.082f, 0.96f);
+    private static readonly Color TerminalBorderColor = new Color(0.32f, 0.40f, 0.44f, 0.90f);
+    private static readonly Color SeparatorColor = new Color(0.36f, 0.45f, 0.49f, 0.72f);
+
+    private static readonly Color TextNormalColor = new Color(0.86f, 0.91f, 0.90f);
+    private static readonly Color TextPromptColor = new Color(0.95f, 0.98f, 1.00f);
+    private static readonly Color TextMutedColor = new Color(0.58f, 0.65f, 0.68f);
+    private static readonly Color TextSuccessColor = new Color(0.45f, 0.90f, 0.56f);
+    private static readonly Color TextWarningColor = new Color(0.98f, 0.78f, 0.36f);
+    private static readonly Color TextErrorColor = new Color(0.96f, 0.44f, 0.42f);
+
+    // Interactive latest printed options: bright terminal blue.
+    private static readonly Color ActiveOptionColor = new Color(0.36f, 0.72f, 1.00f);
+    private static readonly Color ActiveOptionHoverColor = new Color(0.64f, 0.87f, 1.00f);
+    private static readonly Color ActiveOptionHoverBgColor = new Color(0.16f, 0.42f, 0.72f, 0.28f);
+    private static readonly Color ActiveOptionAccentColor = new Color(0.36f, 0.72f, 1.00f, 0.95f);
+    private static readonly Color ActiveOptionDisabledColor = new Color(0.38f, 0.48f, 0.58f);
+
+    // Older printed options: dimmed and strictly non-interactive.
+    private static readonly Color ExpiredOptionColor = new Color(0.40f, 0.45f, 0.50f);
+    private static readonly Color ExpiredChosenOptionColor = new Color(0.46f, 0.63f, 0.78f);
+
+    private static readonly Color ButtonDisabledColor = new Color(0.62f, 0.62f, 0.62f);
+    private static readonly Color UrgentButtonBorderColor = new Color(0.95f, 0.72f, 0.28f, 0.90f);
+
+    private readonly CompKingdomRadio radioComp;
+    private readonly Map map;
+    private readonly List<TerminalEntry> entries = new List<TerminalEntry>();
+
+    private Vector2 scrollPosition;
+    private bool scrollToBottomPending;
+    private int nextOptionGroupId = 1;
+    private int activeOptionGroupId;
+
+    public Dialog_KingdomRadio(CompKingdomRadio radioComp)
+    {
+        this.radioComp = radioComp;
+        map = radioComp.parent.Map;
+
+        forcePause = true;
+        absorbInputAroundWindow = true;
+        doCloseX = true;
+        closeOnCancel = true;
+        closeOnAccept = false;
+        soundAppear = SoundDefOf.CommsWindow_Open;
+        soundClose = SoundDefOf.CommsWindow_Close;
+
+        PrintInitialStatus();
+    }
+
+    public override Vector2 InitialSize => new Vector2(
+        Mathf.Min(880f, UI.screenWidth - 40f),
+        Mathf.Min(640f, UI.screenHeight - 40f));
+
+    public override void DoWindowContents(Rect inRect)
+    {
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        if (campaign == null || radioComp?.parent == null || !radioComp.parent.Spawned ||
+            LastAutumnCampaign.KingdomIsHostile)
+        {
+            Close();
+            return;
+        }
+
+        Rect headerRect = new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight);
+        DrawHeader(headerRect, campaign);
+
+        Rect buttonBarRect = new Rect(inRect.x, inRect.yMax - ButtonBarHeight, inRect.width, ButtonBarHeight);
+
+        float terminalTop = headerRect.yMax + 8f;
+        float terminalHeight = buttonBarRect.y - terminalTop - 12f;
+        Rect terminalRect = new Rect(inRect.x, terminalTop, inRect.width, Mathf.Max(120f, terminalHeight));
+
+        Action deferredAction = DrawTerminal(terminalRect);
+        DrawBottomButtons(buttonBarRect, campaign, ref deferredAction);
+
+        if (deferredAction != null)
+            deferredAction();
+
+        Text.Anchor = TextAnchor.UpperLeft;
+        Text.Font = GameFont.Small;
+        GUI.color = Color.white;
+    }
+
+    private void DrawHeader(Rect rect, LastAutumnCampaign campaign)
+    {
+        Text.Font = GameFont.Medium;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        GUI.color = Color.white;
+        Widgets.Label(new Rect(rect.x, rect.y, rect.width * 0.55f, rect.height),
+            "LastAutumn_KingdomRadioTitle".Translate());
+
+        Text.Font = GameFont.Small;
+        string balanceText = "LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution);
+        float badgeWidth = Text.CalcSize(balanceText).x + 18f;
+        Rect badgeRect = new Rect(rect.xMax - badgeWidth, rect.y + 3f, badgeWidth, rect.height - 6f);
+        Widgets.DrawBoxSolidWithOutline(
+            badgeRect,
+            new Color(0.11f, 0.14f, 0.16f, 0.9f),
+            new Color(0.32f, 0.42f, 0.48f, 0.85f));
+        Text.Anchor = TextAnchor.MiddleCenter;
+        GUI.color = TextNormalColor;
+        Widgets.Label(badgeRect, balanceText);
+
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
+    }
+
+    private Action DrawTerminal(Rect outerRect)
+    {
+        Widgets.DrawBoxSolidWithOutline(outerRect, TerminalBgColor, TerminalBorderColor, 2);
+
+        Rect viewRect = outerRect.ContractedBy(TerminalPadding);
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.UpperLeft;
+
+        // Measure total content height first (accounting for scrollbar width if needed).
+        float contentWidth = viewRect.width;
+        float totalHeight = MeasureEntriesHeight(contentWidth);
+        if (totalHeight > viewRect.height)
+        {
+            contentWidth = viewRect.width - 18f;
+            totalHeight = MeasureEntriesHeight(contentWidth);
+        }
+
+        if (scrollToBottomPending)
+        {
+            scrollPosition.y = Mathf.Max(0f, totalHeight - viewRect.height);
+            if (Event.current.type == EventType.Repaint)
+                scrollToBottomPending = false;
+        }
+
+        Rect contentRect = new Rect(0f, 0f, contentWidth, Mathf.Max(viewRect.height, totalHeight));
+        Widgets.BeginScrollView(viewRect, ref scrollPosition, contentRect);
+
+        Action deferredOptionClick = null;
+        float curY = 0f;
+
+        for (int i = 0; i < entries.Count; i++)
+        {
+            TerminalEntry entry = entries[i];
+            switch (entry.Kind)
+            {
+                case EntryKind.Separator:
+                    DrawDashedSeparator(new Rect(0f, curY, contentWidth, SeparatorHeight));
+                    curY += SeparatorHeight + EntryGap;
+                    break;
+
+                case EntryKind.Text:
+                {
+                    string display = FormatTextLine(entry.Text);
+                    float h = Mathf.Max(22f, Text.CalcHeight(display, contentWidth));
+                    Rect lineRect = new Rect(0f, curY, contentWidth, h);
+                    GUI.color = GetToneColor(entry.Tone);
+                    Widgets.Label(lineRect, display);
+                    GUI.color = Color.white;
+                    curY += h + EntryGap;
+                    break;
+                }
+
+                case EntryKind.Option:
+                {
+                    bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
+                    bool isClickable = isLatest && entry.DisabledReason.NullOrEmpty();
+
+                    string display = FormatOptionLine(entry, isLatest);
+                    float textPadLeft = 10f;
+                    float textWidth = Mathf.Max(40f, contentWidth - textPadLeft - 6f);
+                    float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
+                    float rowHeight = textHeight + OptionVerticalPad * 2f;
+                    Rect rowRect = new Rect(0f, curY, contentWidth, rowHeight);
+
+                    bool hovered = isClickable && Mouse.IsOver(rowRect);
+                    if (hovered)
+                    {
+                        Widgets.DrawBoxSolid(rowRect, ActiveOptionHoverBgColor);
+                        Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y + 2f, 3f, rowRect.height - 4f),
+                            ActiveOptionAccentColor);
+                    }
+
+                    if (isClickable)
+                    {
+                        GUI.color = hovered ? ActiveOptionHoverColor : ActiveOptionColor;
+                    }
+                    else if (isLatest)
+                    {
+                        GUI.color = ActiveOptionDisabledColor;
+                    }
+                    else
+                    {
+                        GUI.color = entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor;
+                    }
+
+                    Rect labelRect = new Rect(rowRect.x + textPadLeft, rowRect.y + OptionVerticalPad, textWidth, textHeight);
+                    Widgets.Label(labelRect, display);
+                    GUI.color = Color.white;
+
+                    if (isClickable)
+                    {
+                        if (Widgets.ButtonInvisible(rowRect) && deferredOptionClick == null)
+                        {
+                            TerminalEntry clickedEntry = entry;
+                            int expectedGroup = activeOptionGroupId;
+                            deferredOptionClick = () => ExecuteOption(clickedEntry, expectedGroup);
+                        }
+                    }
+                    else if (isLatest && !entry.DisabledReason.NullOrEmpty())
+                    {
+                        TooltipHandler.TipRegion(rowRect, entry.DisabledReason);
+                    }
+                    else if (!isLatest)
+                    {
+                        TooltipHandler.TipRegion(rowRect, "LastAutumn_KingdomRadioOptionExpired".Translate());
+                    }
+
+                    curY += rowHeight + EntryGap;
+                    break;
+                }
+            }
+        }
+
+        Widgets.EndScrollView();
+        GUI.color = Color.white;
+        return deferredOptionClick;
+    }
+
+    private void ExecuteOption(TerminalEntry clickedEntry, int expectedGroup)
+    {
+        // Strict guard: only the latest active printed option group can ever fire, and at most once.
+        if (clickedEntry == null || expectedGroup == 0 || activeOptionGroupId != expectedGroup ||
+            clickedEntry.GroupId != expectedGroup || !clickedEntry.DisabledReason.NullOrEmpty())
+        {
+            return;
+        }
+
+        clickedEntry.WasChosen = true;
+        activeOptionGroupId = 0;
+        SoundDefOf.Click.PlayOneShotOnCamera();
+
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        clickedEntry.OnClick?.Invoke();
+    }
+
+    private void DrawBottomButtons(Rect rect, LastAutumnCampaign campaign, ref Action deferredAction)
+    {
+        var buttons = new List<BottomButtonSpec>(6);
+
+        // 1. Exchange supplies (submenu)
+        buttons.Add(new BottomButtonSpec(
+            "LastAutumn_KingdomRadioExchangeSupplies".Translate(),
+            () => ShowExchangeMenu(campaign)));
+
+        // 2. Accept a quest (direct action)
+        string questDisabled = campaign.KingdomQuestCooldownRemaining > 0
+            ? (string)"LastAutumn_KingdomRadioCooldown".Translate(
+                campaign.KingdomQuestCooldownRemaining.ToStringTicksToPeriod())
+            : null;
+        buttons.Add(new BottomButtonSpec(
+            "LastAutumn_KingdomRadioAcceptQuest".Translate(),
+            () => HandleAcceptQuest(campaign),
+            questDisabled));
+
+        // 3. Submit supplies (submenu)
+        buttons.Add(new BottomButtonSpec(
+            "LastAutumn_KingdomRadioSubmitSupplies".Translate(),
+            ShowSubmitSupplyTypeMenu));
+
+        // 4. Talent recruitment (opens dedicated recruitment window)
+        buttons.Add(new BottomButtonSpec(
+            "LastAutumn_KingdomRadioRecruitTalent".Translate(),
+            OpenRecruitmentDialog));
+
+        // 5. Conditional: Explain auditor's cause of death (submenu)
+        QuestPart_WinterTax activeAudit = WinterTax.FindAuditorAwaitingExplanation();
+        if (activeAudit != null)
+        {
+            buttons.Add(new BottomButtonSpec(
+                "LastAutumn_KingdomRadioExplainAuditorDeath".Translate(),
+                () => ShowExplainAuditorDeathMenu(activeAudit),
+                isUrgent: true));
+        }
+
+        // 6. End communications
+        buttons.Add(new BottomButtonSpec(
+            "LastAutumn_KingdomRadioEnd".Translate(),
+            () => Close()));
+
+        const float gap = 10f;
+        float buttonWidth = (rect.width - gap * (buttons.Count - 1)) / buttons.Count;
+        Text.Font = GameFont.Small;
+
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            BottomButtonSpec spec = buttons[i];
+            Rect btnRect = new Rect(rect.x + i * (buttonWidth + gap), rect.y, buttonWidth, rect.height);
+            bool disabled = !spec.DisabledReason.NullOrEmpty();
+
+            if (disabled)
+                GUI.color = ButtonDisabledColor;
+
+            bool clicked = Widgets.ButtonText(btnRect, spec.Label);
+            GUI.color = Color.white;
+
+            if (spec.IsUrgent && !disabled)
+            {
+                GUI.color = UrgentButtonBorderColor;
+                Widgets.DrawBox(btnRect, 2);
+                GUI.color = Color.white;
+            }
+
+            if (disabled)
+                TooltipHandler.TipRegion(btnRect, spec.DisabledReason);
+
+            if (clicked && deferredAction == null)
+            {
+                if (disabled)
+                {
+                    SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                    string reason = spec.DisabledReason;
+                    deferredAction = () =>
+                    {
+                        InvalidateActiveOptions();
+                        AddSeparatorIfNeeded();
+                        AddText(reason, TextTone.Warning);
+                    };
+                }
+                else
+                {
+                    SoundDefOf.Click.PlayOneShotOnCamera();
+                    Action action = spec.OnClick;
+                    deferredAction = action;
+                }
+            }
+        }
+    }
+
+    private void PrintInitialStatus()
+    {
+        string raw = CompKingdomRadio.BuildStatusText(map);
+        string[] lines = raw.Split(new[] { '\n' }, StringSplitOptions.None);
+        bool separatorInserted = false;
+
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string trimmed = lines[i].Trim();
+            if (trimmed.Length == 0)
+            {
+                if (!separatorInserted && entries.Count > 0)
+                {
+                    AddSeparator();
+                    separatorInserted = true;
+                }
+                continue;
+            }
+
+            AddText(trimmed, !separatorInserted ? TextTone.Prompt : TextTone.Normal);
+        }
+    }
+
+    private void ShowExchangeMenu(LastAutumnCampaign campaign)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+        AddText("LastAutumn_KingdomRadioExchangeSupplies".Translate(), TextTone.Prompt);
+        AddText("LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution), TextTone.Muted);
+
+        AddOffer(LastAutumnDefs.LastAutumn_PrefabricatedMaterial, amount: 100, cost: 10);
+        AddOffer(LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef(), amount: 1, cost: 200);
+        AddOffer(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler, amount: 1, cost: 100);
+
+        void AddOffer(ThingDef supply, int amount, int cost)
+        {
+            if (supply == null)
+                return;
+
+            string label = "LastAutumn_KingdomRadioExchangeOffer".Translate(cost, amount, supply.label);
+            string disabled = campaign.KingdomContribution < cost
+                ? (string)"LastAutumn_KingdomRadioInsufficientContribution".Translate()
+                : null;
+
+            AddOption(groupId, label, () =>
+            {
+                bool ok = CompKingdomRadio.TryExchangeSupplies(map, campaign, supply, amount, cost, out string feedback);
+                AddText(feedback, ok ? TextTone.Success : TextTone.Error);
+                if (CompKingdomRadio.CheckCanContactKingdom())
+                    ShowExchangeMenu(campaign);
+            }, disabled);
+        }
+    }
+
+    private void HandleAcceptQuest(LastAutumnCampaign campaign)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        InvalidateActiveOptions();
+        AddSeparatorIfNeeded();
+        AddText("LastAutumn_KingdomRadioAcceptQuest".Translate(), TextTone.Prompt);
+
+        if (campaign.KingdomQuestCooldownRemaining > 0)
+        {
+            AddText("LastAutumn_KingdomRadioCooldown".Translate(
+                campaign.KingdomQuestCooldownRemaining.ToStringTicksToPeriod()), TextTone.Warning);
+            return;
+        }
+
+        Quest quest = campaign.RequestKingdomQuest(map, radioComp.parent.def.modContentPack);
+        if (quest == null)
+        {
+            AddText("LastAutumn_KingdomRadioNoQuest".Translate(), TextTone.Warning);
+            return;
+        }
+
+        AddText("LastAutumn_KingdomRadioQuestReceived".Translate(quest.name), TextTone.Success);
+    }
+
+    private void ShowSubmitSupplyTypeMenu()
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+        AddText("LastAutumn_KingdomRadioChooseSupply".Translate(), TextTone.Prompt);
+
+        AddOption(groupId, "LastAutumn_KingdomRadioSubmitSilver".Translate(),
+            () => ShowSubmitSupplyAmountMenu(ThingDefOf.Silver, CompKingdomRadio.SilverUnitsPerPoint));
+        AddOption(groupId, "LastAutumn_KingdomRadioSubmitMeals".Translate(),
+            () => ShowSubmitSupplyAmountMenu(ThingDefOf.MealSurvivalPack, CompKingdomRadio.MealSurvivalPackUnitsPerPoint));
+
+        if (LastAutumnDefs.RK_Food_Hardtack != null)
+        {
+            AddOption(groupId, "LastAutumn_KingdomRadioSubmitHardtack".Translate(),
+                () => ShowSubmitSupplyAmountMenu(LastAutumnDefs.RK_Food_Hardtack, CompKingdomRadio.HardtackUnitsPerPoint));
+        }
+    }
+
+    private void ShowSubmitSupplyAmountMenu(ThingDef supply, int unitsPerPoint)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        OrbitalQuestDelivery.FindCargo(map, supply, int.MaxValue, out int available);
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+
+        string prompt = "LastAutumn_KingdomRadioChooseAmount".Translate(supply.label, available);
+        AddMultilineText(prompt, TextTone.Prompt, TextTone.Muted);
+
+        foreach (int points in CompKingdomRadio.ContributionTiers)
+        {
+            int amount = points * unitsPerPoint;
+            string label = "LastAutumn_KingdomRadioSupplyOffer".Translate(amount, points);
+            string disabled = available < amount
+                ? (string)"LastAutumn_KingdomRadioInsufficientSupply".Translate()
+                : null;
+
+            AddOption(groupId, label, () =>
+            {
+                bool ok = CompKingdomRadio.TrySubmitSupplies(map, supply, amount, points, out string feedback);
+                AddText(feedback, ok ? TextTone.Success : TextTone.Error);
+                if (CompKingdomRadio.CheckCanContactKingdom())
+                    ShowSubmitSupplyAmountMenu(supply, unitsPerPoint);
+            }, disabled);
+        }
+
+        AddOption(groupId, "LastAutumn_KingdomRadioBack".Translate(), ShowSubmitSupplyTypeMenu);
+    }
+
+    private void OpenRecruitmentDialog()
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        Close(doCloseSound: false);
+        Find.WindowStack.Add(new Dialog_KingdomRecruitment(map, radioComp.OpenComms));
+    }
+
+    private void ShowExplainAuditorDeathMenu(QuestPart_WinterTax audit)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        if (audit == null || !audit.ShouldShowRadioExplanationOption)
+        {
+            InvalidateActiveOptions();
+            return;
+        }
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+
+        string prompt = "LastAutumn_WinterTaxRadioExplainPrompt".Translate(
+            WinterTax.AuditorName(audit.Auditor),
+            audit.ResponseTicksRemaining.ToStringTicksToPeriod());
+        AddMultilineText(prompt, TextTone.Warning, TextTone.Muted);
+
+        AddOption(groupId, "LastAutumn_WinterTaxRadioRefuseExplain".Translate(), () =>
+        {
+            if (!CompKingdomRadio.CheckCanContactKingdom() || !audit.ShouldShowRadioExplanationOption)
+                return;
+
+            string auditorName = WinterTax.AuditorName(audit.Auditor);
+            audit.RefuseToExplainDeath(map);
+            if (!audit.ShouldShowRadioExplanationOption)
+                AddText("LastAutumn_KingdomRadioAuditorRefused".Translate(auditorName), TextTone.Warning);
+        });
+
+        AddOption(groupId, "LastAutumn_WinterTaxRadioFakeDeath".Translate(),
+            () => ShowFakeAuditorDeathMenu(audit));
+    }
+
+    private void ShowFakeAuditorDeathMenu(QuestPart_WinterTax audit)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        if (audit == null || !audit.ShouldShowRadioExplanationOption)
+        {
+            InvalidateActiveOptions();
+            return;
+        }
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+
+        string prompt = "LastAutumn_WinterTaxRadioFakePrompt".Translate(
+            WinterTax.AuditorName(audit.Auditor),
+            audit.ResponseTicksRemaining.ToStringTicksToPeriod());
+        AddMultilineText(prompt, TextTone.Warning, TextTone.Muted);
+
+        AddOption(groupId, "LastAutumn_WinterTaxRadioClaimRoofCollapse".Translate(), () =>
+        {
+            if (!CompKingdomRadio.CheckCanContactKingdom() || !audit.ShouldShowRadioExplanationOption)
+                return;
+
+            string auditorName = WinterTax.AuditorName(audit.Auditor);
+            audit.FabricateDeathCause(map, ClaimedDeathCause.RoofCollapse);
+            if (!audit.ShouldShowRadioExplanationOption)
+            {
+                string causeLabel = "LastAutumn_WinterTaxDeathCauseRoofCollapse".Translate();
+                AddText("LastAutumn_KingdomRadioAuditorReported".Translate(auditorName, causeLabel), TextTone.Success);
+            }
+        });
+
+        AddOption(groupId, "LastAutumn_WinterTaxRadioClaimHypothermia".Translate(), () =>
+        {
+            if (!CompKingdomRadio.CheckCanContactKingdom() || !audit.ShouldShowRadioExplanationOption)
+                return;
+
+            string auditorName = WinterTax.AuditorName(audit.Auditor);
+            audit.FabricateDeathCause(map, ClaimedDeathCause.Hypothermia);
+            if (!audit.ShouldShowRadioExplanationOption)
+            {
+                string causeLabel = "LastAutumn_WinterTaxDeathCauseHypothermia".Translate();
+                AddText("LastAutumn_KingdomRadioAuditorReported".Translate(auditorName, causeLabel), TextTone.Success);
+            }
+        });
+
+        AddOption(groupId, "LastAutumn_KingdomRadioBack".Translate(),
+            () => ShowExplainAuditorDeathMenu(audit));
+    }
+
+    private int BeginOptionGroup()
+    {
+        activeOptionGroupId = ++nextOptionGroupId;
+        return activeOptionGroupId;
+    }
+
+    private void InvalidateActiveOptions()
+    {
+        activeOptionGroupId = 0;
+    }
+
+    private void AddSeparatorIfNeeded()
+    {
+        if (entries.Count == 0 || entries[entries.Count - 1].Kind == EntryKind.Separator)
+            return;
+
+        AddSeparator();
+    }
+
+    private void AddSeparator()
+    {
+        AppendEntry(new TerminalEntry { Kind = EntryKind.Separator });
+    }
+
+    private void AddText(string text, TextTone tone = TextTone.Normal)
+    {
+        if (text.NullOrEmpty())
+            return;
+
+        AppendEntry(new TerminalEntry
+        {
+            Kind = EntryKind.Text,
+            Tone = tone,
+            Text = text
+        });
+    }
+
+    private void AddMultilineText(string text, TextTone firstLineTone, TextTone subsequentLineTone)
+    {
+        if (text.NullOrEmpty())
+            return;
+
+        string[] lines = text.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string trimmed = lines[i].Trim();
+            if (trimmed.Length == 0)
+                continue;
+
+            AddText(trimmed, i == 0 ? firstLineTone : subsequentLineTone);
+        }
+    }
+
+    private void AddOption(int groupId, string label, Action onClick, string disabledReason = null)
+    {
+        AppendEntry(new TerminalEntry
+        {
+            Kind = EntryKind.Option,
+            GroupId = groupId,
+            Text = label,
+            OnClick = onClick,
+            DisabledReason = disabledReason
+        });
+    }
+
+    private void AppendEntry(TerminalEntry entry)
+    {
+        entries.Add(entry);
+        if (entries.Count > MaxEntries)
+            entries.RemoveRange(0, entries.Count - MaxEntries);
+
+        scrollToBottomPending = true;
+    }
+
+    private float MeasureEntriesHeight(float contentWidth)
+    {
+        float height = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            TerminalEntry entry = entries[i];
+            switch (entry.Kind)
+            {
+                case EntryKind.Separator:
+                    height += SeparatorHeight + EntryGap;
+                    break;
+
+                case EntryKind.Text:
+                {
+                    string display = FormatTextLine(entry.Text);
+                    height += Mathf.Max(22f, Text.CalcHeight(display, contentWidth)) + EntryGap;
+                    break;
+                }
+
+                case EntryKind.Option:
+                {
+                    bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
+                    string display = FormatOptionLine(entry, isLatest);
+                    float textWidth = Mathf.Max(40f, contentWidth - 16f);
+                    float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
+                    height += textHeight + OptionVerticalPad * 2f + EntryGap;
+                    break;
+                }
+            }
+        }
+        return height;
+    }
+
+    private static string FormatTextLine(string text) => ">> " + text;
+
+    private static string FormatOptionLine(TerminalEntry entry, bool isLatest)
+    {
+        string prefix = !isLatest && entry.WasChosen ? ">> ✓ " : ">> ";
+        if (!entry.DisabledReason.NullOrEmpty())
+            return prefix + entry.Text + " (" + entry.DisabledReason + ")";
+        return prefix + entry.Text;
+    }
+
+    private static Color GetToneColor(TextTone tone) => tone switch
+    {
+        TextTone.Prompt => TextPromptColor,
+        TextTone.Muted => TextMutedColor,
+        TextTone.Success => TextSuccessColor,
+        TextTone.Warning => TextWarningColor,
+        TextTone.Error => TextErrorColor,
+        _ => TextNormalColor
+    };
+
+    private static void DrawDashedSeparator(Rect rect)
+    {
+        const float dashWidth = 10f;
+        const float dashGap = 7f;
+        const float lineHeight = 1.5f;
+        float y = rect.y + (rect.height - lineHeight) * 0.5f;
+
+        for (float x = rect.x; x < rect.xMax; x += dashWidth + dashGap)
+        {
+            float w = Mathf.Min(dashWidth, rect.xMax - x);
+            Widgets.DrawBoxSolid(new Rect(x, y, w, lineHeight), SeparatorColor);
+        }
+    }
+}

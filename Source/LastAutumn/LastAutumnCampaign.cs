@@ -75,10 +75,10 @@ public sealed class LastAutumnCampaign : GameComponent
     public float ChangeConcealment(float delta) =>
         Current.Game?.GetComponent<LastAutumnConcealment>()?.ChangeConcealment(delta) ?? 0f;
 
-    internal void RequestKingdomQuest(Map map, ModContentPack radioMod)
+    internal Quest RequestKingdomQuest(Map map, ModContentPack radioMod)
     {
         if (KingdomQuestCooldownRemaining > 0)
-            return;
+            return null;
 
         float points = StorytellerUtility.DefaultThreatPointsNow(map);
         var slate = new Slate();
@@ -93,7 +93,7 @@ public sealed class LastAutumnCampaign : GameComponent
         if (quest == null)
         {
             Messages.Message("LastAutumn_KingdomRadioNoQuest".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
+            return null;
         }
 
         if (!quest.initiallyAccepted && !quest.PartsListForReading.Exists(part => part.PreventsAutoAccept)
@@ -102,6 +102,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Find.QuestManager.Add(quest);
         nextKingdomQuestTick = Find.TickManager.TicksGame + 72 * GenDate.TicksPerHour;
         QuestUtility.SendLetterQuestAvailable(quest);
+        return quest;
     }
 
     internal static bool KingdomIsHostile => FindKingdom()?.HostileTo(Faction.OfPlayer) == true;

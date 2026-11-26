@@ -89,6 +89,10 @@
   <LastAutumn_KingdomRadioAcceptQuest>Accept a quest</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioCooldown>Available again in {0}</LastAutumn_KingdomRadioCooldown>
   <LastAutumn_KingdomRadioNoQuest>The Ratkin Kingdom has no quests available right now.</LastAutumn_KingdomRadioNoQuest>
+  <LastAutumn_KingdomRadioQuestReceived>Quest received from the Ratkin Kingdom: {0}</LastAutumn_KingdomRadioQuestReceived>
+  <LastAutumn_KingdomRadioAuditorRefused>Transmitted refusal to explain Auditor {0}'s fate.</LastAutumn_KingdomRadioAuditorRefused>
+  <LastAutumn_KingdomRadioAuditorReported>Reported Auditor {0}'s cause of death as "{1}".</LastAutumn_KingdomRadioAuditorReported>
+  <LastAutumn_KingdomRadioOptionExpired>Previous option (inactive; only the latest printed options can be clicked)</LastAutumn_KingdomRadioOptionExpired>
   <LastAutumn_KingdomRadioRecruitTalent>Talent recruitment</LastAutumn_KingdomRadioRecruitTalent>
   <LastAutumn_KingdomRadioNoMap>No suitable colony map is available.</LastAutumn_KingdomRadioNoMap>
   <LastAutumn_RecruitGenerationFailed>Failed to generate eligible ratkin candidates.</LastAutumn_RecruitGenerationFailed>

@@ -89,6 +89,10 @@
   <LastAutumn_KingdomRadioAcceptQuest>领取任务</LastAutumn_KingdomRadioAcceptQuest>
   <LastAutumn_KingdomRadioCooldown>距下次领取还有 {0}</LastAutumn_KingdomRadioCooldown>
   <LastAutumn_KingdomRadioNoQuest>鼠族王国目前没有可领取的任务。</LastAutumn_KingdomRadioNoQuest>
+  <LastAutumn_KingdomRadioQuestReceived>已接收鼠族王国任务：{0}</LastAutumn_KingdomRadioQuestReceived>
+  <LastAutumn_KingdomRadioAuditorRefused>已向王都回复拒绝解释审计官 {0} 的死因。</LastAutumn_KingdomRadioAuditorRefused>
+  <LastAutumn_KingdomRadioAuditorReported>已向王都上报审计官 {0} 的死因为“{1}”。</LastAutumn_KingdomRadioAuditorReported>
+  <LastAutumn_KingdomRadioOptionExpired>历史选项（已失效，仅可与最新打印的选项交互）</LastAutumn_KingdomRadioOptionExpired>
   <LastAutumn_KingdomRadioRecruitTalent>人才征募</LastAutumn_KingdomRadioRecruitTalent>
   <LastAutumn_KingdomRadioNoMap>找不到可用的殖民地地图。</LastAutumn_KingdomRadioNoMap>
   <LastAutumn_RecruitGenerationFailed>未能生成符合条件的鼠族候选人。</LastAutumn_RecruitGenerationFailed>
