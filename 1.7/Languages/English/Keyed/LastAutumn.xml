@@ -302,4 +302,54 @@
   <LastAutumn_DeserterSearchersLeaving>Having failed to find {0}, the Provost Corps has ended its search and is leaving.</LastAutumn_DeserterSearchersLeaving>
   <LastAutumn_DeserterSpotted>{0} spotted {1}! The Provost Corps is moving in to subdue and take {1} away!</LastAutumn_DeserterSpotted>
   <LastAutumn_DeserterKidnapped>The Provost Corps has captured {0} and carried them away from the colony.</LastAutumn_DeserterKidnapped>
+  <LastAutumn_SpecialComms_SubjectMale>he</LastAutumn_SpecialComms_SubjectMale>
+  <LastAutumn_SpecialComms_SubjectFemale>she</LastAutumn_SpecialComms_SubjectFemale>
+  <LastAutumn_SpecialComms_SubjectMaleCap>He</LastAutumn_SpecialComms_SubjectMaleCap>
+  <LastAutumn_SpecialComms_SubjectFemaleCap>She</LastAutumn_SpecialComms_SubjectFemaleCap>
+  <LastAutumn_SpecialComms_ObjectiveMale>him</LastAutumn_SpecialComms_ObjectiveMale>
+  <LastAutumn_SpecialComms_ObjectiveFemale>her</LastAutumn_SpecialComms_ObjectiveFemale>
+  <LastAutumn_SpecialComms_StaticInterference>!@#$%...&amp;*</LastAutumn_SpecialComms_StaticInterference>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro1>You've heard about Project 144, haven't you? The Provost Corps turned the place upside down, and the only one they couldn't find was {0}.</LastAutumn_SpecialComms_DeserterCompleted_Intro1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro2>The Provost Corps is already preparing to close the case as missing—nothing to do if they can't find a trace.</LastAutumn_SpecialComms_DeserterCompleted_Intro2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro3>Per procedure, I have to double-check with you one more time.</LastAutumn_SpecialComms_DeserterCompleted_Intro3>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro4>Is the fugitive {0} at Colony 143?</LastAutumn_SpecialComms_DeserterCompleted_Intro4>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro5>Don't do anything stupid. &lt;i&gt;They're listening.&lt;/i&gt;</LastAutumn_SpecialComms_DeserterCompleted_Intro5>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt1>The Provost Corps already searched here. No.</LastAutumn_SpecialComms_DeserterCompleted_Opt1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1>Copy that. "No such person found; consistent with Provost Corps inspection"—I'll file and submit it as such.</LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2>Less trouble for everyone that way.</LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2>{0} is at Colony 143. We took {1} in.</LastAutumn_SpecialComms_DeserterCompleted_Opt2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1>Sorry, must've been electromagnetic interference—I &lt;b&gt;didn't catch a single word&lt;/b&gt; of that.</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2>Let me ask one more time: &lt;i&gt;Is the fugitive {0} at Colony 143?&lt;/i&gt;</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3>Whatever you say, I am required to report it truthfully to the Academy of Engineering.</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2a>Must've been interference just now. We've never seen {0}.</LastAutumn_SpecialComms_DeserterCompleted_Opt2a>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b>Repeat: {0} is indeed at Colony 143. We took {1} in.</LastAutumn_SpecialComms_DeserterCompleted_Opt2b>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1>...</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2>So? You expect me to write a blatant violation straight onto the report and hand it upstairs?</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3>...</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4>I'm filing and submitting this as "No such person found; consistent with Provost Corps inspection."</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5>You'd better pray the Provost Corps never audits this transmission.</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6>Otherwise you can wait to become the next Project 144.</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6>
+  <LastAutumn_SpecialComms_DeserterFailed_Intro1>I received a report from the Provost Corps saying you sheltered a deserter from Project 144.</LastAutumn_SpecialComms_DeserterFailed_Intro1>
+  <LastAutumn_SpecialComms_DeserterFailed_Intro2>The higher-ups at the Academy of Engineering are asking why you took {0} in.</LastAutumn_SpecialComms_DeserterFailed_Intro2>
+  <LastAutumn_SpecialComms_DeserterFailed_Intro3>You do have a reason for openly defying orders, right? Even a made-up one will do.</LastAutumn_SpecialComms_DeserterFailed_Intro3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt1>The site is short-handed—no reason to turn away skilled labor.</LastAutumn_SpecialComms_DeserterFailed_Opt1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1>Copy that. "Tight schedule, labor shortage"—filing and submitting now.</LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2>Don't cross the capital again. You saw how Project 144 ended up.</LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2>{0} claimed to be a wanderer—we didn't know {1} was a fugitive.</LastAutumn_SpecialComms_DeserterFailed_Opt2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1>{0} broadcast a distress call on a public radio channel. That excuse only fools people who don't read the attachments.</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2>I'll polish it into "Tight schedule, labor shortage" for the report. At least that way, if the higher-ups want someone to blame, they can blame their own resource allocation.</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3>Next time, think of a plausible excuse ahead of time.</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3>Project 144 was massacred by the Provost Corps. We only saved an innocent survivor.</LastAutumn_SpecialComms_DeserterFailed_Opt3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1>&lt;i&gt;Are you insane?!&lt;/i&gt; Don't say that on an Academy channel.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2>I was Project 144's liaison too. They really were... uh... assigned impossibly high quotas.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3>Insubordination was, in a sense—a foreseeable outcome.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4>Anyway, I'll polish this into "Tight schedule, labor shortage" for the report. At least that way, if the higher-ups want someone to blame, they can blame their own resource allocation.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5>Think twice before you speak next time.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5>
+  <LastAutumn_SpecialComms_DeserterExpired_Intro1>A couple days ago, we intercepted a distress signal on a public band from a self-proclaimed "survivor" of Project 144.</LastAutumn_SpecialComms_DeserterExpired_Intro1>
+  <LastAutumn_SpecialComms_DeserterExpired_Intro2>Per procedure, I need to verify with you: Did Project 143 take that deserter in?</LastAutumn_SpecialComms_DeserterExpired_Intro2>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1>No, we ignored that transmission.</LastAutumn_SpecialComms_DeserterExpired_Opt1>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1>Understood. Marking as "No contact, case closed."</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>The Provost Corps has been tearing the area around Project 144 apart these past two days.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>Good thing you said no, otherwise upstairs would have buried me in paperwork again.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>As for {0}... probably froze to death. In this weather, there aren't any settlements near Project 144.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>
 </LanguageData>

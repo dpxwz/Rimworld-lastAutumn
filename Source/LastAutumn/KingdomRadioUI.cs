@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -472,7 +473,156 @@ public sealed class Dialog_KingdomRadio : Window
         if (entries.Count > 0)
             AddSeparator();
 
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        PendingKingdomSpecialComms specialComms = campaign?.ActiveSpecialComms;
+        if (specialComms != null)
+        {
+            PresentSpecialComms(campaign, specialComms, isOpening: true);
+            return;
+        }
+
         AddText(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
+    }
+
+    private void PresentSpecialComms(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms, bool isOpening)
+    {
+        if (comms == null)
+            return;
+
+        if (isOpening)
+            AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+
+        switch (comms.Kind)
+        {
+            case KingdomSpecialCommsKind.DeserterCompleted:
+                if (comms.ResumeNodeId == PendingKingdomSpecialComms.DeserterCompletedRetryNodeId)
+                    ShowDeserterCompletedRetry(campaign, comms, isResume: true);
+                else
+                    ShowDeserterCompletedStart(campaign, comms);
+                break;
+
+            case KingdomSpecialCommsKind.DeserterFailed:
+                ShowDeserterFailedStart(campaign, comms);
+                break;
+
+            case KingdomSpecialCommsKind.DeserterExpired:
+                ShowDeserterExpiredStart(campaign, comms);
+                break;
+        }
+    }
+
+    private void ShowDeserterCompletedStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
+    {
+        string name = comms.SubjectName;
+        string obj = comms.ObjectivePronoun;
+
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro1".Translate(name), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro2".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro3".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro4".Translate(name), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro5".Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt1".Translate(), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2".Translate(), TextTone.Normal);
+        });
+
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt2".Translate(name, obj), () =>
+        {
+            comms.ResumeNodeId = PendingKingdomSpecialComms.DeserterCompletedRetryNodeId;
+            ShowDeserterCompletedRetry(campaign, comms, isResume: false);
+        });
+    }
+
+    private void ShowDeserterCompletedRetry(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms, bool isResume)
+    {
+        string name = comms.SubjectName;
+        string obj = comms.ObjectivePronoun;
+
+        if (!isResume)
+            AddText("LastAutumn_SpecialComms_StaticInterference".Translate(), TextTone.Warning);
+
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2".Translate(name), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3".Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt2a".Translate(name), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2".Translate(), TextTone.Normal);
+        });
+
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt2b".Translate(name, obj), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6".Translate(), TextTone.Normal);
+        });
+    }
+
+    private void ShowDeserterFailedStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
+    {
+        string name = comms.SubjectName;
+        string subj = comms.SubjectPronoun;
+        string subjCap = comms.SubjectPronounCap;
+
+        AddText("LastAutumn_SpecialComms_DeserterFailed_Intro1".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterFailed_Intro2".Translate(name), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterFailed_Intro3".Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterFailed_Opt1".Translate(), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2".Translate(), TextTone.Normal);
+        });
+
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterFailed_Opt2".Translate(subjCap, subj), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1".Translate(subjCap), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3".Translate(), TextTone.Normal);
+        });
+
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterFailed_Opt3".Translate(), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_StaticInterference".Translate(), TextTone.Warning);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5".Translate(), TextTone.Normal);
+        });
+    }
+
+    private void ShowDeserterExpiredStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
+    {
+        string name = comms.SubjectName;
+
+        AddText("LastAutumn_SpecialComms_DeserterExpired_Intro1".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DeserterExpired_Intro2".Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SpecialComms_DeserterExpired_Opt1".Translate(), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4".Translate(name), TextTone.Normal);
+        });
     }
 
     private void ShowExchangeMenu(LastAutumnCampaign campaign)
@@ -923,12 +1073,12 @@ public sealed class Dialog_KingdomRadio : Window
                 return SeparatorRevealCharCost;
 
             case EntryKind.Text:
-                return Mathf.Max(1, FormatTextLine(entry.Text).Length);
+                return Mathf.Max(1, CountVisibleChars(FormatTextLine(entry.Text)));
 
             case EntryKind.Option:
             {
                 bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
-                return Mathf.Max(1, FormatOptionLine(entry, isLatest).Length);
+                return Mathf.Max(1, CountVisibleChars(FormatOptionLine(entry, isLatest)));
             }
 
             default:
@@ -936,18 +1086,124 @@ public sealed class Dialog_KingdomRadio : Window
         }
     }
 
+    private static int CountVisibleChars(string fullText)
+    {
+        if (fullText.NullOrEmpty())
+            return 0;
+
+        int count = 0;
+        for (int i = 0; i < fullText.Length; i++)
+        {
+            if (TryReadRichTextTag(fullText, i, out int tagEnd, out _, out _))
+            {
+                i = tagEnd;
+                continue;
+            }
+
+            if (char.IsHighSurrogate(fullText[i]) && i + 1 < fullText.Length)
+                i++;
+            count++;
+        }
+
+        return count;
+    }
+
     private static string SliceRevealText(string fullText, int charCount)
     {
         if (fullText.NullOrEmpty() || charCount <= 0)
             return string.Empty;
 
-        if (charCount >= fullText.Length)
-            return fullText;
+        int visible = 0;
+        var sb = new StringBuilder(fullText.Length);
+        var openTags = new Stack<string>();
 
-        if (char.IsHighSurrogate(fullText[charCount - 1]) && charCount < fullText.Length)
-            charCount++;
+        for (int i = 0; i < fullText.Length; i++)
+        {
+            if (TryReadRichTextTag(fullText, i, out int tagEnd, out bool isClosing, out string closingTag))
+            {
+                sb.Append(fullText, i, tagEnd - i + 1);
+                if (isClosing)
+                {
+                    if (openTags.Count > 0)
+                        openTags.Pop();
+                }
+                else if (closingTag != null)
+                {
+                    openTags.Push(closingTag);
+                }
 
-        return fullText.Substring(0, charCount);
+                i = tagEnd;
+                continue;
+            }
+
+            if (visible >= charCount)
+                break;
+
+            sb.Append(fullText[i]);
+            if (char.IsHighSurrogate(fullText[i]) && i + 1 < fullText.Length)
+                sb.Append(fullText[++i]);
+            visible++;
+        }
+
+        while (openTags.Count > 0)
+            sb.Append(openTags.Pop());
+
+        return sb.ToString();
+    }
+
+    private static bool TryReadRichTextTag(string text, int startIndex, out int endIndex, out bool isClosing,
+        out string closingTag)
+    {
+        endIndex = -1;
+        isClosing = false;
+        closingTag = null;
+
+        if (text[startIndex] != '<')
+            return false;
+
+        int closeBracket = text.IndexOf('>', startIndex + 1);
+        if (closeBracket < 0 || closeBracket - startIndex > 24)
+            return false;
+
+        string inner = text.Substring(startIndex + 1, closeBracket - startIndex - 1);
+        if (inner == "b")
+        {
+            endIndex = closeBracket;
+            closingTag = "</b>";
+            return true;
+        }
+        if (inner == "/b")
+        {
+            endIndex = closeBracket;
+            isClosing = true;
+            return true;
+        }
+        if (inner == "i")
+        {
+            endIndex = closeBracket;
+            closingTag = "</i>";
+            return true;
+        }
+        if (inner == "/i")
+        {
+            endIndex = closeBracket;
+            isClosing = true;
+            return true;
+        }
+        if (inner.StartsWith("color=", StringComparison.Ordinal))
+        {
+            endIndex = closeBracket;
+            closingTag = "</color>";
+            return true;
+        }
+        if (inner == "/color")
+        {
+            endIndex = closeBracket;
+            isClosing = true;
+            return true;
+        }
+
+        return false;
     }
 
     private float MeasureEntriesHeight(float contentWidth)

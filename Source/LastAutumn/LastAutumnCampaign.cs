@@ -41,6 +41,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool winterTaxIssued;
     private bool project141Issued;
     private bool project141Pending;
+    private List<PendingKingdomSpecialComms> pendingSpecialComms = new List<PendingKingdomSpecialComms>();
 
     public LastAutumnCampaign(Game game)
     {
@@ -61,6 +62,20 @@ public sealed class LastAutumnCampaign : GameComponent
     internal KingdomRecruitOffer ActiveBasicOffer => activeBasicOffer;
     internal KingdomRecruitOffer ActiveAdvancedOffer => activeAdvancedOffer;
     internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
+    internal PendingKingdomSpecialComms ActiveSpecialComms =>
+        pendingSpecialComms.Count > 0 ? pendingSpecialComms[0] : null;
+    internal void EnqueueSpecialComms(KingdomSpecialCommsKind kind, string subjectName, Gender subjectGender)
+    {
+        if (kind == KingdomSpecialCommsKind.None)
+            return;
+
+        pendingSpecialComms.Add(new PendingKingdomSpecialComms(kind, subjectName, subjectGender));
+    }
+    internal void CompleteSpecialComms(PendingKingdomSpecialComms comms)
+    {
+        if (comms != null)
+            pendingSpecialComms.Remove(comms);
+    }
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal bool WeatherProbeUnlocked => weatherProbeUnlocked;
     internal void UnlockWeatherProbe() => weatherProbeUnlocked = true;
@@ -176,6 +191,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref winterTaxIssued, "winterTaxIssued");
         Scribe_Values.Look(ref project141Issued, "project141Issued");
         Scribe_Values.Look(ref project141Pending, "project141Pending");
+        Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -195,6 +211,8 @@ public sealed class LastAutumnCampaign : GameComponent
             recentKingdomQuests.RemoveAll(def => def == null);
             pendingRecruitArrivals ??= new List<PendingRecruitArrival>();
             pendingRecruitArrivals.RemoveAll(a => a == null);
+            pendingSpecialComms ??= new List<PendingKingdomSpecialComms>();
+            pendingSpecialComms.RemoveAll(c => c == null || c.Kind == KingdomSpecialCommsKind.None);
             tower?.SyncChapterValues();
         }
     }

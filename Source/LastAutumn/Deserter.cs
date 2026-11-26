@@ -85,6 +85,8 @@ public sealed class QuestNode_Deserter : QuestNode
         followUp.mapParent = map.Parent;
         followUp.kingdom = kingdom;
         followUp.joiner = joiner;
+        followUp.joinerName = joinerName;
+        followUp.joinerGender = joiner.gender;
         followUp.raidPoints = slate.Get("points", 0f);
         followUp.delayTicks = Rand.RangeInclusive(MinFollowUpDelayTicks, MaxFollowUpDelayTicks);
         followUp.searcherCount = Rand.RangeInclusive(MinSearcherCount, MaxSearcherCount);
@@ -159,11 +161,19 @@ public sealed class QuestPart_DeserterFollowUp : QuestPartActivable
     internal MapParent mapParent;
     internal Faction kingdom;
     internal Pawn joiner;
+    internal string joinerName;
+    internal Gender joinerGender = Gender.Female;
     internal float raidPoints;
     internal int delayTicks = QuestNode_Deserter.MinFollowUpDelayTicks;
     internal int searcherCount = QuestNode_Deserter.MinSearcherCount;
     internal int searchDurationTicks = QuestNode_Deserter.MinSearchDurationTicks;
     private bool triggered;
+    private bool expiredCommsQueued;
+
+    private string ResolvedJoinerName =>
+        !string.IsNullOrEmpty(joinerName) ? joinerName : (joiner?.Name?.ToStringShort ?? joiner?.LabelShort ?? "");
+
+    private Gender ResolvedJoinerGender => joiner?.gender ?? joinerGender;
 
     public override IEnumerable<Faction> InvolvedFactions
     {
@@ -267,17 +277,29 @@ public sealed class QuestPart_DeserterFollowUp : QuestPartActivable
         }
 
         int duration = searchDurationTicks > 0 ? searchDurationTicks : QuestNode_Deserter.MinSearchDurationTicks;
-        var lordJob = new LordJob_DeserterSearch(searchFaction, searchers[0], joiner, duration, quest);
+        var lordJob = new LordJob_DeserterSearch(searchFaction, searchers[0], joiner, duration, quest,
+            ResolvedJoinerName, ResolvedJoinerGender);
         LordMaker.MakeNewLord(searchFaction, lordJob, map, searchers);
 
-        string joinerName = joiner?.Name?.ToStringShort ?? joiner?.LabelShort ?? "";
+        string resolvedName = ResolvedJoinerName;
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_DeserterSearchersLetterLabel".Translate(),
-            "LastAutumn_DeserterSearchersLetterText".Translate(joinerName),
+            "LastAutumn_DeserterSearchersLetterText".Translate(resolvedName),
             LetterDefOf.ThreatSmall,
             new LookTargets(searchers),
             relatedFaction: searchFaction,
             quest: quest);
+    }
+
+    public override void Cleanup()
+    {
+        base.Cleanup();
+        if (!expiredCommsQueued && quest?.State == QuestState.EndedOfferExpired && !quest.EverAccepted)
+        {
+            expiredCommsQueued = true;
+            Current.Game?.GetComponent<LastAutumnCampaign>()?.EnqueueSpecialComms(
+                KingdomSpecialCommsKind.DeserterExpired, ResolvedJoinerName, ResolvedJoinerGender);
+        }
     }
 
     public override void ExposeData()
@@ -286,11 +308,14 @@ public sealed class QuestPart_DeserterFollowUp : QuestPartActivable
         Scribe_References.Look(ref mapParent, "mapParent");
         Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_References.Look(ref joiner, "joiner");
+        Scribe_Values.Look(ref joinerName, "joinerName");
+        Scribe_Values.Look(ref joinerGender, "joinerGender", Gender.Female);
         Scribe_Values.Look(ref raidPoints, "raidPoints");
         Scribe_Values.Look(ref delayTicks, "delayTicks", QuestNode_Deserter.MinFollowUpDelayTicks);
         Scribe_Values.Look(ref searcherCount, "searcherCount", QuestNode_Deserter.MinSearcherCount);
         Scribe_Values.Look(ref searchDurationTicks, "searchDurationTicks", QuestNode_Deserter.MinSearchDurationTicks);
         Scribe_Values.Look(ref triggered, "triggered");
+        Scribe_Values.Look(ref expiredCommsQueued, "expiredCommsQueued");
     }
 }
 
@@ -304,24 +329,38 @@ public sealed class LordJob_DeserterSearch : LordJob
     private Faction faction;
     private Pawn speaker;
     private Pawn joiner;
+    private string joinerName;
+    private Gender joinerGender = Gender.Female;
     private int searchDurationTicks = QuestNode_Deserter.MinSearchDurationTicks;
     private Quest quest;
     private bool bribed;
     private bool joinerSpotted;
     private bool joinerKidnapped;
+    private bool anySearcherExitedMap;
+    private bool specialCommsQueued;
 
     public LordJob_DeserterSearch()
     {
     }
 
-    public LordJob_DeserterSearch(Faction faction, Pawn speaker, Pawn joiner, int searchDurationTicks, Quest quest = null)
+    public LordJob_DeserterSearch(Faction faction, Pawn speaker, Pawn joiner, int searchDurationTicks,
+        Quest quest = null, string joinerName = null, Gender joinerGender = Gender.Female)
     {
         this.faction = faction;
         this.speaker = speaker;
         this.joiner = joiner;
+        this.joinerName = !string.IsNullOrEmpty(joinerName)
+            ? joinerName
+            : (joiner?.Name?.ToStringShort ?? joiner?.LabelShort ?? "");
+        this.joinerGender = joiner?.gender ?? joinerGender;
         this.searchDurationTicks = searchDurationTicks > 0 ? searchDurationTicks : QuestNode_Deserter.MinSearchDurationTicks;
         this.quest = quest;
     }
+
+    private string ResolvedJoinerName =>
+        !string.IsNullOrEmpty(joinerName) ? joinerName : (joiner?.Name?.ToStringShort ?? joiner?.LabelShort ?? "");
+
+    private Gender ResolvedJoinerGender => joiner?.gender ?? joinerGender;
 
     internal Pawn Joiner => joiner;
     internal bool Bribed => bribed;
@@ -455,11 +494,22 @@ public sealed class LordJob_DeserterSearch : LordJob
             return;
 
         joinerKidnapped = true;
-        string joinerName = joiner?.Name?.ToStringShort ?? joiner?.LabelShort ?? "";
-        Messages.Message("LastAutumn_DeserterKidnapped".Translate(joinerName), MessageTypeDefOf.NegativeEvent);
+        string resolvedName = ResolvedJoinerName;
+        Messages.Message("LastAutumn_DeserterKidnapped".Translate(resolvedName), MessageTypeDefOf.NegativeEvent);
         lord?.ReceiveMemo(LeaveMemo);
         if (quest?.State == QuestState.Ongoing)
             quest.End(QuestEndOutcome.Fail, sendLetter: false);
+        QueueSpecialCommsOnce(KingdomSpecialCommsKind.DeserterFailed);
+    }
+
+    private void QueueSpecialCommsOnce(KingdomSpecialCommsKind kind)
+    {
+        if (specialCommsQueued)
+            return;
+
+        specialCommsQueued = true;
+        Current.Game?.GetComponent<LastAutumnCampaign>()?.EnqueueSpecialComms(
+            kind, ResolvedJoinerName, ResolvedJoinerGender);
     }
 
     private void NotifySearchTimedOut()
@@ -563,13 +613,19 @@ public sealed class LordJob_DeserterSearch : LordJob
     public override void Notify_PawnLost(Pawn p, PawnLostCondition condition)
     {
         base.Notify_PawnLost(p, condition);
-        if (condition == PawnLostCondition.ExitedMap && joiner != null && p?.carryTracker?.CarriedThing == joiner)
-            NotifyJoinerKidnapped();
+        if (condition == PawnLostCondition.ExitedMap)
+        {
+            anySearcherExitedMap = true;
+            if (joiner != null && p?.carryTracker?.CarriedThing == joiner)
+                NotifyJoinerKidnapped();
+        }
 
         if (lord?.ownedPawns != null && !lord.ownedPawns.Exists(member => member != p && member.Spawned && !member.Dead))
         {
             if (quest?.State == QuestState.Ongoing)
                 quest.End(joinerKidnapped ? QuestEndOutcome.Fail : QuestEndOutcome.Success, sendLetter: false);
+            if (!joinerKidnapped && !joinerSpotted && anySearcherExitedMap)
+                QueueSpecialCommsOnce(KingdomSpecialCommsKind.DeserterCompleted);
         }
     }
 
@@ -579,11 +635,15 @@ public sealed class LordJob_DeserterSearch : LordJob
         Scribe_References.Look(ref faction, "faction");
         Scribe_References.Look(ref speaker, "speaker");
         Scribe_References.Look(ref joiner, "joiner");
+        Scribe_Values.Look(ref joinerName, "joinerName");
+        Scribe_Values.Look(ref joinerGender, "joinerGender", Gender.Female);
         Scribe_Values.Look(ref searchDurationTicks, "searchDurationTicks", QuestNode_Deserter.MinSearchDurationTicks);
         Scribe_References.Look(ref quest, "quest");
         Scribe_Values.Look(ref bribed, "bribed");
         Scribe_Values.Look(ref joinerSpotted, "joinerSpotted");
         Scribe_Values.Look(ref joinerKidnapped, "joinerKidnapped");
+        Scribe_Values.Look(ref anySearcherExitedMap, "anySearcherExitedMap");
+        Scribe_Values.Look(ref specialCommsQueued, "specialCommsQueued");
     }
 }
 

@@ -302,4 +302,54 @@
   <LastAutumn_DeserterSearchersLeaving>督军队未能搜出{0}，已结束搜寻并开始离开殖民地。</LastAutumn_DeserterSearchersLeaving>
   <LastAutumn_DeserterSpotted>{0}发现了{1}！督军队正试图将{1}击倒并带走！</LastAutumn_DeserterSpotted>
   <LastAutumn_DeserterKidnapped>督军队已将{0}抓获并带离了殖民地。</LastAutumn_DeserterKidnapped>
+  <LastAutumn_SpecialComms_SubjectMale>他</LastAutumn_SpecialComms_SubjectMale>
+  <LastAutumn_SpecialComms_SubjectFemale>她</LastAutumn_SpecialComms_SubjectFemale>
+  <LastAutumn_SpecialComms_SubjectMaleCap>他</LastAutumn_SpecialComms_SubjectMaleCap>
+  <LastAutumn_SpecialComms_SubjectFemaleCap>她</LastAutumn_SpecialComms_SubjectFemaleCap>
+  <LastAutumn_SpecialComms_ObjectiveMale>他</LastAutumn_SpecialComms_ObjectiveMale>
+  <LastAutumn_SpecialComms_ObjectiveFemale>她</LastAutumn_SpecialComms_ObjectiveFemale>
+  <LastAutumn_SpecialComms_StaticInterference>！@#￥%……&amp;*</LastAutumn_SpecialComms_StaticInterference>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro1>144工程的事你也听说了吧，督军队把那都翻个底朝天了，唯独找不到{0}</LastAutumn_SpecialComms_DeserterCompleted_Intro1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro2>督军队那边已经打算按失踪结案了，找不到也没办法</LastAutumn_SpecialComms_DeserterCompleted_Intro2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro3>根据流程，我需要再和你复核确认一遍</LastAutumn_SpecialComms_DeserterCompleted_Intro3>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro4>在逃人员{0}在143号殖民地吗？</LastAutumn_SpecialComms_DeserterCompleted_Intro4>
+  <LastAutumn_SpecialComms_DeserterCompleted_Intro5>别干傻事，&lt;i&gt;他们在听&lt;/i&gt;</LastAutumn_SpecialComms_DeserterCompleted_Intro5>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt1>督军队已经查过了，没有</LastAutumn_SpecialComms_DeserterCompleted_Opt1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1>收到，“查无此人，和督军队搜查结果一致”——我就按这个归档并上报</LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2>多一事不如少一事</LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2>{0}在143号殖民地，我们收留了{1}</LastAutumn_SpecialComms_DeserterCompleted_Opt2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1>抱歉，刚好像有电磁干扰，我刚才&lt;b&gt;什么都没有听清&lt;/b&gt;</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2>我再问一遍，&lt;i&gt;在逃人员{0}在143号殖民地吗？&lt;/i&gt;</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3>不管你说了什么，我都必须如实上报工程院</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2a>刚刚确实电磁干扰了，我们没见过{0}</LastAutumn_SpecialComms_DeserterCompleted_Opt2a>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b>重复，{0}确实在143号殖民地，我们收留了{1}</LastAutumn_SpecialComms_DeserterCompleted_Opt2b>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1>……</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2>所以？你打算让我明晃晃的把违规记录写在报告上交上去？</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3>……</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4>我会按“查无此人，和督军队搜查结果一致”——归档并上报</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5>你最好祈祷督军队不会来抽查这段通讯</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5>
+  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6>不然你等着变成下一个144工程吧</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6>
+  <LastAutumn_SpecialComms_DeserterFailed_Intro1>我收到督军队报告，说你们收留了144工程的逃兵</LastAutumn_SpecialComms_DeserterFailed_Intro1>
+  <LastAutumn_SpecialComms_DeserterFailed_Intro2>现在工程院上头问话，问你们收留{0}的原因</LastAutumn_SpecialComms_DeserterFailed_Intro2>
+  <LastAutumn_SpecialComms_DeserterFailed_Intro3>你应该有个公然抗命的理由吧？现编的也行</LastAutumn_SpecialComms_DeserterFailed_Intro3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt1>工地人手不足，没理由拒绝专业劳动力</LastAutumn_SpecialComms_DeserterFailed_Opt1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1>收到，“工期紧张，人手短缺”——归档并上报</LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2>下次可别和王都作对了，你也看到144工程的下场了</LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2>{0}自称流民，我们不知道{1}是逃犯</LastAutumn_SpecialComms_DeserterFailed_Opt2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1>{0}是在公共无线电频道上发求救信息的，你这说辞也就骗骗不看附件的人</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2>我帮你润色成“工期紧张，人手短缺”上报吧，这样起码上头想怪也只能怪他们自己资源分配不足</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3>下次记得提前想点说得过去的借口</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3>144工程是被督军队屠杀的，我们只是救了个无辜的幸存者</LastAutumn_SpecialComms_DeserterFailed_Opt3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1>&lt;i&gt;你疯了吗？！&lt;/i&gt;这话别在工程院的频道说</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2>144工程也是我负责联络的，他们确实被……呃……赋予了非常高的指标</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3>抗命行为也确实是某种意义上——可预见的结果</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4>总之，我会帮你润色成“工期紧张，人手短缺”上报，这样起码上头想怪也只能怪他们自己资源分配不足</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4>
+  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5>下次记得三思而后行</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5>
+  <LastAutumn_SpecialComms_DeserterExpired_Intro1>前两天，我们在公共频段上截获了自称来自144号工程的“幸存者”的求救信号</LastAutumn_SpecialComms_DeserterExpired_Intro1>
+  <LastAutumn_SpecialComms_DeserterExpired_Intro2>根据流程，我需要和你复核一遍：143工程有接纳那名逃兵吗？</LastAutumn_SpecialComms_DeserterExpired_Intro2>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1>没有，我们忽视了那条消息</LastAutumn_SpecialComms_DeserterExpired_Opt1>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1>明白，标记为“未接触，已闭环”</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>督军队这两天把144工程附近翻了个底朝天</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>得亏你说没有，不然上头又得让我填一堆报告</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>
+  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>至于{0}……八成冻死了吧，这天气，144工程附近也没有定居点</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>
 </LanguageData>
