@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_StrandedPackAnimals</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+        <activeCampaignChapters>1~3</activeCampaignChapters>
+      </li>
+    </modExtensions>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_StrandedPackAnimals" />
+        <li Class="QuestNode_LeaveOnCleanup">
+          <pawns>$animals</pawns>
+          <sendStandardLetter>false</sendStandardLetter>
+          <inSignalRemovePawn>animals.RanWild</inSignalRemovePawn>
+        </li>
+        <li Class="QuestNode_ReleaseParalyzedAnimals">
+          <pawns>$animals</pawns>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>animals.ChangedFaction</inSignal>
+          <node Class="QuestNode_Filter_FactionNonPlayer">
+            <node Class="QuestNode_End">
+              <outcome>Fail</outcome>
+              <sendStandardLetter>true</sendStandardLetter>
+            </node>
+          </node>
+        </li>
+        <li Class="QuestNode_DropPods">
+          <contents>$animals</contents>
+          <joinPlayer>true</joinPlayer>
+          <useTradeDropSpot>true</useTradeDropSpot>
+          <customLetterLabel>$arrivalLabel</customLetterLabel>
+          <customLetterText>$arrivalText</customLetterText>
+        </li>
+        <li Class="QuestNode_ShuttleDelay">
+          <delayTicks>$stayTicks</delayTicks>
+          <lodgers>$animals</lodgers>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_SubScript">
+                <def>Util_TransportShip_Pickup</def>
+                <parms>
+                  <owningFaction>$kingdom</owningFaction>
+                  <requiredPawns>$animals</requiredPawns>
+                  <leaveDelayTicks>180000</leaveDelayTicks>
+                  <leaveImmediatelyWhenSatisfied>true</leaveImmediatelyWhenSatisfied>
+                  <sendAwayIfAllDespawned>$animals</sendAwayIfAllDespawned>
+                  <overrideMass>$shuttleMass</overrideMass>
+                </parms>
+              </li>
+              <li Class="QuestNode_Letter">
+                <label>$pickupLabel</label>
+                <text>$pickupText</text>
+                <lookTargets>$pickupShipThing</lookTargets>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

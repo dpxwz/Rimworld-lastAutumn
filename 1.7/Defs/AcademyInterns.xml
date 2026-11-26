@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="LastAutumn_RefugeePawnKindBase">
+    <defName>LastAutumn_AcademyIntern</defName>
+    <label>academy intern</label>
+    <minGenerationAge>18</minGenerationAge>
+    <maxGenerationAge>24</maxGenerationAge>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinStory</li>
+        </categories>
+        <exclude>
+          <li>RatkinNoble</li>
+        </exclude>
+      </li>
+    </backstoryFiltersOverride>
+    <apparelMoney>
+      <min>500</min>
+      <max>1100</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>RK_Worker</li>
+      <li>RK_Apparel_CommonClothes</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0.35</apparelAllowHeadgearChance>
+  </PawnKindDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_AcademyInterns</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+        <activeCampaignChapters>1~2</activeCampaignChapters>
+      </li>
+    </modExtensions>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_AcademyInterns" />
+        <li Class="QuestNode_LeaveOnCleanup">
+          <pawns>$lodgers</pawns>
+          <sendStandardLetter>false</sendStandardLetter>
+          <inSignalRemovePawn>lodgers.RanWild</inSignalRemovePawn>
+        </li>
+        <li Class="QuestNode_SetAllApparelLocked">
+          <pawns>$lodgers</pawns>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>lodgers.ChangedFaction</inSignal>
+          <node Class="QuestNode_Filter_FactionNonPlayer">
+            <node Class="QuestNode_End">
+              <outcome>Fail</outcome>
+              <sendStandardLetter>true</sendStandardLetter>
+            </node>
+          </node>
+        </li>
+        <li Class="QuestNode_DropPods">
+          <contents>$lodgers</contents>
+          <joinPlayer>true</joinPlayer>
+          <useTradeDropSpot>true</useTradeDropSpot>
+          <customLetterLabel>$arrivalLabel</customLetterLabel>
+          <customLetterText>$arrivalText</customLetterText>
+        </li>
+        <li Class="QuestNode_ShuttleDelay">
+          <delayTicks>$stayTicks</delayTicks>
+          <lodgers>$lodgers</lodgers>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_SubScript">
+                <def>Util_TransportShip_Pickup</def>
+                <parms>
+                  <owningFaction>$kingdom</owningFaction>
+                  <requiredPawns>$lodgers</requiredPawns>
+                  <leaveDelayTicks>180000</leaveDelayTicks>
+                  <leaveImmediatelyWhenSatisfied>true</leaveImmediatelyWhenSatisfied>
+                  <sendAwayIfAllDespawned>$lodgers</sendAwayIfAllDespawned>
+                </parms>
+              </li>
+              <li Class="QuestNode_Letter">
+                <label>$pickupLabel</label>
+                <text>$pickupText</text>
+                <lookTargets>$pickupShipThing</lookTargets>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

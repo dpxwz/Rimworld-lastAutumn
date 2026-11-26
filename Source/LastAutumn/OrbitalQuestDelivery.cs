@@ -7,6 +7,12 @@ using Verse;
 
 namespace LastAutumn;
 
+internal interface IOrbitalQuestDelivery
+{
+    string SubmitButtonLabel { get; }
+    void Submit(Map map);
+}
+
 [StaticConstructorOnStartup]
 [HarmonyPatch(typeof(MainTabWindow_Quests), "DoDescription")]
 internal static class OrbitalQuestDelivery
@@ -18,6 +24,10 @@ internal static class OrbitalQuestDelivery
 
     internal static List<Thing> FindCargo(Map map, ThingDef cargoDef, int required, out int available) =>
         FindCargo(TradeUtility.AllLaunchableThingsForTrade(map), stack => stack.def == cargoDef, required, out available);
+
+    internal static List<Thing> FindCargo(Map map, ThingDef cargoDef, int required, out int available, Predicate<Thing> extraFilter) =>
+        FindCargo(ThingsInPoweredBeaconRange(map),
+            stack => stack.def == cargoDef && (extraFilter == null || extraFilter(stack)), required, out available);
 
     internal static List<Thing> FindCargo(Map map, ThingCategoryDef category, int required, out int available) =>
         FindCargo(ThingsInPoweredBeaconRange(map), stack => stack.def.category == ThingCategory.Item &&
@@ -110,10 +120,26 @@ internal static class OrbitalQuestDelivery
             if (Widgets.ButtonText(button, "LastAutumn_SupplyRecoverySubmit".Translate()))
                 recovery.SubmitCargo(Find.CurrentMap);
         }
+        else if (FindGenericDeliveryPart(___selected) is IOrbitalQuestDelivery genericDelivery)
+        {
+            if (Widgets.ButtonText(button, genericDelivery.SubmitButtonLabel))
+                genericDelivery.Submit(Find.CurrentMap);
+        }
         else
         {
             return;
         }
         curY += button.height + 10f;
+    }
+
+    private static IOrbitalQuestDelivery FindGenericDeliveryPart(Quest quest)
+    {
+        List<QuestPart> parts = quest.PartsListForReading;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (parts[i] is IOrbitalQuestDelivery delivery)
+                return delivery;
+        }
+        return null;
     }
 }

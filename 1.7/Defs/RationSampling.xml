@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_RationSampling</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+        <activeCampaignChapters>1~3</activeCampaignChapters>
+      </li>
+    </modExtensions>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3~5</expireDaysRange>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_RationSampling" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

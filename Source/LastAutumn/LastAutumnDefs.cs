@@ -70,12 +70,18 @@ public static class LastAutumnDefs
     public static PawnKindDef RatkinRefugeeNoble;
     public static PawnKindDef RatkinRefugeeCivilian;
     public static PawnKindDef LastAutumn_RatkinAuditor;
+    public static PawnKindDef LastAutumn_SafetyInspector;
+    public static PawnKindDef LastAutumn_AcademyIntern;
+    public static PawnKindDef Ratkin_KingHamster;
     public static QuestScriptDef LastAutumn_Refugees;
     public static ThoughtDef LastAutumn_RefusedRefugees;
     public static ThoughtDef LastAutumn_OnlyShelteredChildren;
     public static PawnKindDef RatkinMerchant;
     public static PawnKindDef RatkinSoldier;
     public static ThingDef RK_Food_Hardtack;
+    public static ThingDef RK_Muffler;
+    public static ThingDef RK_WoolenHat;
+    public static ThingDef MealSimple;
     public static ThingDef RawRice;
 
     static LastAutumnDefs()

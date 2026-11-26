@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_BeaconDeliveryMapRequired>Switch to the map containing your orbital trade beacons and the requested supplies.</LastAutumn_BeaconDeliveryMapRequired>
+
+  <!-- 1. Winter gear requisition -->
+  <LastAutumn_WinterGearRequisitionName>Neighboring site winter gear requisition</LastAutumn_WinterGearRequisitionName>
+  <LastAutumn_WinterGearRequisitionDescription>Temperatures at nearby Site 142 have dropped far faster than the Royal Academy of Engineering predicted, leaving its crew critically short on winter gear. Logistics is apportioning an emergency cold-weather apparel quota across neighboring outposts.\n\nIf you accept, place {1} {0} within range of powered orbital trade beacons and submit them from the Quests tab within {2} days. Any material and quality are acceptable.\n\nNote: Tainted apparel worn by corpses will not be accepted.</LastAutumn_WinterGearRequisitionDescription>
+  <LastAutumn_WinterGearRequisitionSubmit>Submit {0} ({1})</LastAutumn_WinterGearRequisitionSubmit>
+  <LastAutumn_WinterGearRequisitionInsufficient>There are not enough untainted {0} within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_WinterGearRequisitionInsufficient>
+
+  <!-- 2. Fuel calorific sampling -->
+  <LastAutumn_FuelCalorificSamplingName>Fuel calorific sampling</LastAutumn_FuelCalorificSamplingName>
+  <LastAutumn_FuelCalorificSamplingDescription>The Ratkin Kingdom's Ministry of Works has issued an urgent directive requesting a timber sample to "assay wasteland wood moisture and calorific value" for updated cold-weather boiler manuals. Judging by the volume and delivery address, some nobleman's estate in the capital is simply running short on firewood.\n\nIf you accept, place {0} wood within range of powered orbital trade beacons and submit it from the Quests tab within {1} days.</LastAutumn_FuelCalorificSamplingDescription>
+  <LastAutumn_FuelCalorificSamplingSubmit>Submit wood ({1})</LastAutumn_FuelCalorificSamplingSubmit>
+  <LastAutumn_FuelCalorificSamplingInsufficient>There is not enough wood within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_FuelCalorificSamplingInsufficient>
+
+  <!-- 3. Field ration sampling -->
+  <LastAutumn_RationSamplingName>Field ration sampling</LastAutumn_RationSamplingName>
+  <LastAutumn_RationSamplingDescription>The Royal Academy of Engineering's logistics auditors are reviewing field meal standards across the wasteland sites and want a batch of "daily site ration samples" to verify nutritional compliance. Whether the samples end up in a laboratory or on an auditor's lunch tray is best left unasked.\n\nIf you accept, place {0} simple meals within range of powered orbital trade beacons and submit them from the Quests tab within {1} days.\n\nNote: Rotting meals will not be accepted.</LastAutumn_RationSamplingDescription>
+  <LastAutumn_RationSamplingSubmit>Submit simple meals ({1})</LastAutumn_RationSamplingSubmit>
+  <LastAutumn_RationSamplingInsufficient>There are not enough fresh simple meals within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_RationSamplingInsufficient>
+
+  <!-- 4. Site labor support -->
+  <LastAutumn_SiteLaborSupportName>Neighboring site labor support</LastAutumn_SiteLaborSupportName>
+  <LastAutumn_SiteLaborSupportIncidentCrane>its steam crane has seized solid in the freezing wind, halting construction</LastAutumn_SiteLaborSupportIncidentCrane>
+  <LastAutumn_SiteLaborSupportIncidentLedger>scaffolding rework and hopelessly tangled site ledgers have thrown the crew into chaos</LastAutumn_SiteLaborSupportIncidentLedger>
+  <LastAutumn_SiteLaborSupportDescription>Trouble has broken out at nearby Site {0}: {1}. The Royal Academy of Engineering is borrowing extra hands from neighboring colonies for temporary relief work.\n\nIf you accept, the Ratkin Kingdom will send a shuttle shortly. You may board as many healthy adult colonists as you wish (at least 1), then launch the shuttle when ready. They will return to your colony after {2} days.\n\nOnce your colonists return, you will receive your chosen reward plus Kingdom contribution equal to the sum of the lent colonists' Construction levels × 1.5 (rounded to the nearest integer).</LastAutumn_SiteLaborSupportDescription>
+  <LastAutumn_SiteLaborSupportShuttleLabel>Support shuttle arrived</LastAutumn_SiteLaborSupportShuttleLabel>
+  <LastAutumn_SiteLaborSupportShuttleText>A Ratkin Kingdom shuttle has landed to pick up your support crew for Site {0}. Board any number of healthy adult colonists (at least 1), then click "Send shuttle" when ready. They will return in {1} days.</LastAutumn_SiteLaborSupportShuttleText>
+  <LastAutumn_SiteLaborSupportReturnLabel>Lent colonists returned</LastAutumn_SiteLaborSupportReturnLabel>
+  <LastAutumn_SiteLaborSupportReturnText>{PAWNS} have returned after finishing their temporary support assignment at Site {0}.</LastAutumn_SiteLaborSupportReturnText>
+  <LastAutumn_SiteLaborSupportPendingContribution>Total Construction level of lent colonists: {0} (will grant Kingdom contribution +{1} upon return)</LastAutumn_SiteLaborSupportPendingContribution>
+  <LastAutumn_SiteLaborContributionRewardFormula>Kingdom contribution +(sum of sent colonists' Construction × 1.5)</LastAutumn_SiteLaborContributionRewardFormula>
+
+  <!-- 5. Formalistic safety inspector -->
+  <LastAutumn_SafetyInspectorName>Formalistic safety inspector</LastAutumn_SafetyInspectorName>
+  <LastAutumn_SafetyInspectorDescription>The Royal Academy of Engineering is dispatching safety inspector {0} to Project 143 for a {1}-day "workplace safety and cold-snap readiness inspection." In practice, this bureaucrat has no intention of lifting a finger—just expecting food, warmth, and a quiet bed before stamping the clipboard.\n\nIf you accept, {0} will arrive by drop pod. Keep {0} fed, warm, and comfortable for {1} days until a Ratkin Kingdom shuttle arrives for pickup.\n\nBeware: {0} will not do any work. If {0} dies, goes missing, or stays below {2}% mood for too long, the quest will fail.</LastAutumn_SafetyInspectorDescription>
+  <LastAutumn_SafetyInspectorArrivalLabel>Safety inspector arrived</LastAutumn_SafetyInspectorArrivalLabel>
+  <LastAutumn_SafetyInspectorArrivalText>Academy safety inspector {0} has arrived at your colony. Keep {0} safe and maintain mood at or above {2}% for the next {1} days until the pickup shuttle arrives.</LastAutumn_SafetyInspectorArrivalText>
+  <LastAutumn_SafetyInspectorPickupLabel>Inspector pickup shuttle arrived</LastAutumn_SafetyInspectorPickupLabel>
+  <LastAutumn_SafetyInspectorPickupText>The Ratkin Kingdom's shuttle has arrived. Board inspector {0} within three days; the shuttle will depart as soon as the inspector is aboard.</LastAutumn_SafetyInspectorPickupText>
+  <LastAutumn_SafetyInspectorMoodFailLabel>Inspector unhappy: {0}</LastAutumn_SafetyInspectorMoodFailLabel>
+  <LastAutumn_SafetyInspectorMoodFailText>Safety inspector {0} remained below {1}% mood for too long and angrily cut short the inspection. You have failed this quest.</LastAutumn_SafetyInspectorMoodFailText>
+
+  <!-- 6. Academy interns -->
+  <LastAutumn_AcademyInternsName>Academy intern placement</LastAutumn_AcademyInternsName>
+  <LastAutumn_AcademyInternsDescription>A cohort of well-connected recent graduates from the Royal Academy of Engineering needs "wasteland field experience" on their resumes before taking cushy capital posts. The Academy is parking {0} of these interns at your site for {1} days.\n\nIf you accept, {0} low-skill ratkin interns will arrive by drop pod. They are hopeless at skilled trades, though they can handle basic hauling and chores. After {1} days, a Ratkin Kingdom shuttle will arrive to pick everyone up.\n\nBeware: These interns have powerful families in the capital. If any intern dies, is arrested, or goes missing, the quest will fail.</LastAutumn_AcademyInternsDescription>
+  <LastAutumn_AcademyInternsArrivalLabel>Academy interns arrived</LastAutumn_AcademyInternsArrivalLabel>
+  <LastAutumn_AcademyInternsArrivalText>{0} Academy interns have arrived at your colony. You may assign them to basic chores, but keep every one of them safe for the next {1} days.</LastAutumn_AcademyInternsArrivalText>
+  <LastAutumn_AcademyInternsPickupLabel>Intern pickup shuttle arrived</LastAutumn_AcademyInternsPickupLabel>
+  <LastAutumn_AcademyInternsPickupText>The Ratkin Kingdom's shuttle has arrived. Board all interns within three days; the shuttle will depart as soon as everyone is aboard.</LastAutumn_AcademyInternsPickupText>
+
+  <!-- 7. Stranded pack animals -->
+  <LastAutumn_StrandedPackAnimalsName>Stranded pack animals</LastAutumn_StrandedPackAnimalsName>
+  <LastAutumn_StrandedPackAnimalsDescription>A Royal logistics convoy was forced to reroute around a sudden blizzard, leaving {0} {1} unable to push on with the column. Academy logistics is asking your colony to board the pack animals for {2} days until a shuttle can extract them.\n\nIf you accept, {0} {1} will arrive by drop pod. Simply keep them fed and penned for {2} days, then load them onto the pickup shuttle.\n\nBeware: If any animal dies, runs wild, or goes missing, the quest will fail.</LastAutumn_StrandedPackAnimalsDescription>
+  <LastAutumn_StrandedPackAnimalsArrivalLabel>Stranded pack animals arrived</LastAutumn_StrandedPackAnimalsArrivalLabel>
+  <LastAutumn_StrandedPackAnimalsArrivalText>The {0} {1} entrusted to your care by the Royal logistics convoy have arrived. Keep them fed and safe for the next {2} days until the pickup shuttle arrives.</LastAutumn_StrandedPackAnimalsArrivalText>
+  <LastAutumn_StrandedPackAnimalsPickupLabel>Animal pickup shuttle arrived</LastAutumn_StrandedPackAnimalsPickupLabel>
+  <LastAutumn_StrandedPackAnimalsPickupText>The Ratkin Kingdom's shuttle has arrived. Have your colonists load all {0} aboard within three days; the shuttle will depart once all animals are aboard.</LastAutumn_StrandedPackAnimalsPickupText>
+
+  <!-- 8. Propaganda monument -->
+  <LastAutumn_PropagandaMonumentName>Vanity propaganda monument</LastAutumn_PropagandaMonumentName>
+  <LastAutumn_PropagandaMonumentDescription>The Ratkin Kingdom's Ministry of Propaganda has ordered a commemorative monument erected at the "Royal Cold-Climate Agricultural Research Station" so photographers can shoot inspiring frontier portraits to calm nerves back in the capital.\n\nIf you accept, the Kingdom will drop a monument marker along with any non-buildable decorative pieces. The small monument measures {0} and requires roughly these resources (total value {1}):\n\n{2}\n\nComplete construction within {3} days of accepting the quest to claim your rewards.</LastAutumn_PropagandaMonumentDescription>
+  <LastAutumn_PropagandaMonumentMarkerCopyLabel>New monument marker arrived</LastAutumn_PropagandaMonumentMarkerCopyLabel>
+  <LastAutumn_PropagandaMonumentMarkerCopyText>Because the previous monument marker was destroyed, the Ratkin Kingdom has dropped a replacement copy.</LastAutumn_PropagandaMonumentMarkerCopyText>
+  <LastAutumn_PropagandaMonumentTimeoutLabel>Monument deadline expired</LastAutumn_PropagandaMonumentTimeoutLabel>
+  <LastAutumn_PropagandaMonumentTimeoutText>You failed to finish the Ministry of Propaganda's monument before the deadline expired. The quest has failed.</LastAutumn_PropagandaMonumentTimeoutText>
+</LanguageData>

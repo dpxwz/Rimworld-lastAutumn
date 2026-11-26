@@ -44,13 +44,47 @@ internal static class KingdomQuestRewards
         new CurvePoint(8f, 2200f)
     };
 
-    internal static float CalculateDeliveryRewardValue(Map map, ThingDef deliveredDef, int count,
-        float minFactor, float maxFactor, float riskMultiplier = 1f)
+    // Matches vanilla Script_PawnLend.xml colonist-days to reward value curve.
+    private static readonly SimpleCurve PawnLendDaysToRewardCurve = new()
     {
-        float marketValue = count * deliveredDef.BaseMarketValue;
+        new CurvePoint(5f, 500f),
+        new CurvePoint(50f, 1500f),
+        new CurvePoint(200f, 4000f)
+    };
+
+    internal static float CalculateDeliveryRewardValue(Map map, ThingDef deliveredDef, int count,
+        float minFactor, float maxFactor, float riskMultiplier = 1f, float minRewardValue = 0f)
+    {
+        float unitValue = deliveredDef.MadeFromStuff
+            ? StatDefOf.MarketValue.Worker.GetValue(StatRequest.For(deliveredDef, GenStuff.DefaultStuffFor(deliveredDef)))
+            : deliveredDef.BaseMarketValue;
+        float marketValue = count * unitValue;
         float wealth = map?.wealthWatcher?.WealthTotal ?? 0f;
         float wealthFactor = WealthRewardValueFactorCurve.Evaluate(wealth);
-        return marketValue * wealthFactor * Rand.Range(minFactor, maxFactor) * riskMultiplier;
+        float value = marketValue * wealthFactor * Rand.Range(minFactor, maxFactor) * riskMultiplier;
+        return Math.Max(value, minRewardValue);
+    }
+
+    internal static float CalculatePawnLendRewardValue(int estimatedColonistCount, int days)
+    {
+        float colonistDays = Math.Max(1, estimatedColonistCount) * Math.Max(1, days);
+        return PawnLendDaysToRewardCurve.Evaluate(colonistDays) * Rand.Range(0.9f, 1.1f);
+    }
+
+    internal static float CalculateHospitalityRewardValue(Map map, Slate slate, int guestCount, int days,
+        float perGuestDayValue, float pointsScale = 0.2f, float minRewardValue = 400f)
+    {
+        float careValue = perGuestDayValue * guestCount * days;
+        float progressionValue = pointsScale * PointsToRewardValueCurve.Evaluate(ResolveThreatPoints(map, slate));
+        float value = (careValue + progressionValue) * Rand.Range(0.85f, 1.15f);
+        return Math.Max(value, minRewardValue);
+    }
+
+    internal static float CalculateMonumentRewardValue(float requiredResourcesMarketValue, float minRewardValue = 450f)
+    {
+        // Matches vanilla BuildMonumentWorker (1.8-1.9x required resource market value).
+        float value = requiredResourcesMarketValue * Rand.Range(1.8f, 1.9f);
+        return Math.Max(value, minRewardValue);
     }
 
     internal static float CalculatePaperworkRewardValue(Map map, Slate slate, int fileCount, float workPerFile)
