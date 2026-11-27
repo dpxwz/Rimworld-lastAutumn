@@ -430,4 +430,11 @@
   <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
   <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established. (Placeholder greeting)</LastAutumn_RebelRadioGreetingPlaceholder>
   <LastAutumn_RebelRadioWipButton>In development</LastAutumn_RebelRadioWipButton>
+  <LastAutumn_RebelSpecialComms_Intro_Line1>Hello?</LastAutumn_RebelSpecialComms_Intro_Line1>
+  <LastAutumn_RebelSpecialComms_Intro_Line2>Mhm, looks like the package arrived safe and sound.</LastAutumn_RebelSpecialComms_Intro_Line2>
+  <LastAutumn_RebelSpecialComms_Intro_Line3>Contacting you through the Kingdom's radio isn't impossible, just way too much trouble.</LastAutumn_RebelSpecialComms_Intro_Line3>
+  <LastAutumn_RebelSpecialComms_Intro_Line4>Now that you've agreed to work with us, let's use this machine from here on out.</LastAutumn_RebelSpecialComms_Intro_Line4>
+  <LastAutumn_RebelSpecialComms_Intro_Line5>By the way, this thing runs on an encrypted link too.</LastAutumn_RebelSpecialComms_Intro_Line5>
+  <LastAutumn_RebelSpecialComms_Intro_Line6>Report it to the Provost Corps and they still won't catch a thing.</LastAutumn_RebelSpecialComms_Intro_Line6>
+  <LastAutumn_RebelSpecialComms_Intro_Line7>Well then, pleasure doing business with you~</LastAutumn_RebelSpecialComms_Intro_Line7>
 </LanguageData>

@@ -1,0 +1,58 @@
+using Verse;
+
+namespace LastAutumn;
+
+public enum RebelSpecialCommsKind
+{
+    None = 0,
+    IntroRebelRadio = 1
+}
+
+public sealed class PendingRebelSpecialComms : IExposable
+{
+    public const string StartNodeId = "start";
+
+    private RebelSpecialCommsKind kind;
+    private string resumeNodeId = StartNodeId;
+    private int resumeLineIndex;
+
+    public PendingRebelSpecialComms()
+    {
+    }
+
+    public PendingRebelSpecialComms(RebelSpecialCommsKind kind)
+    {
+        this.kind = kind;
+        resumeNodeId = StartNodeId;
+        resumeLineIndex = 0;
+    }
+
+    public RebelSpecialCommsKind Kind => kind;
+
+    public string ResumeNodeId
+    {
+        get => string.IsNullOrEmpty(resumeNodeId) ? StartNodeId : resumeNodeId;
+        set
+        {
+            string normalized = string.IsNullOrEmpty(value) ? StartNodeId : value;
+            if (resumeNodeId != normalized)
+            {
+                resumeNodeId = normalized;
+                resumeLineIndex = 0;
+            }
+        }
+    }
+
+    public int ResumeLineIndex
+    {
+        get => resumeLineIndex < 0 ? 0 : resumeLineIndex;
+        set => resumeLineIndex = value < 0 ? 0 : value;
+    }
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref kind, "kind", RebelSpecialCommsKind.None);
+        Scribe_Values.Look(ref resumeNodeId, "resumeNodeId", StartNodeId);
+        Scribe_Values.Look(ref resumeLineIndex, "resumeLineIndex", 0);
+    }
+}

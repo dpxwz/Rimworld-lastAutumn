@@ -51,6 +51,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private RebelContactChoice rebelContactChoice;
     private int rebelDeliveryTick = -1;
     private bool rebelDeliveryIssued;
+    private List<PendingRebelSpecialComms> pendingRebelSpecialComms = new List<PendingRebelSpecialComms>();
+    private bool introRebelRadioCommsScheduled;
 
     public LastAutumnCampaign(Game game)
     {
@@ -73,6 +75,32 @@ public sealed class LastAutumnCampaign : GameComponent
     internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
     internal PendingKingdomSpecialComms ActiveSpecialComms =>
         pendingSpecialComms.Count > 0 ? pendingSpecialComms[0] : null;
+    internal PendingRebelSpecialComms ActiveRebelSpecialComms =>
+        pendingRebelSpecialComms.Count > 0 ? pendingRebelSpecialComms[0] : null;
+    internal PendingRebelSpecialComms GetOrScheduleActiveRebelSpecialComms()
+    {
+        if (!introRebelRadioCommsScheduled)
+        {
+            introRebelRadioCommsScheduled = true;
+            pendingRebelSpecialComms.Insert(0, new PendingRebelSpecialComms(RebelSpecialCommsKind.IntroRebelRadio));
+        }
+
+        return ActiveRebelSpecialComms;
+    }
+    internal void EnqueueRebelSpecialComms(RebelSpecialCommsKind kind)
+    {
+        if (kind == RebelSpecialCommsKind.None)
+            return;
+
+        pendingRebelSpecialComms.Add(new PendingRebelSpecialComms(kind));
+    }
+    internal void CompleteRebelSpecialComms(PendingRebelSpecialComms comms)
+    {
+        if (comms == null)
+            return;
+
+        pendingRebelSpecialComms.Remove(comms);
+    }
     internal RebelContactChoice RebelContactDecision => rebelContactChoice;
     internal void SetRebelContactChoice(RebelContactChoice choice)
     {
@@ -240,6 +268,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref rebelContactChoice, "rebelContactChoice", RebelContactChoice.None);
         Scribe_Values.Look(ref rebelDeliveryTick, "rebelDeliveryTick", -1);
         Scribe_Values.Look(ref rebelDeliveryIssued, "rebelDeliveryIssued");
+        Scribe_Collections.Look(ref pendingRebelSpecialComms, "pendingRebelSpecialComms", LookMode.Deep);
+        Scribe_Values.Look(ref introRebelRadioCommsScheduled, "introRebelRadioCommsScheduled");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -261,6 +291,8 @@ public sealed class LastAutumnCampaign : GameComponent
             pendingRecruitArrivals.RemoveAll(a => a == null);
             pendingSpecialComms ??= new List<PendingKingdomSpecialComms>();
             pendingSpecialComms.RemoveAll(c => c == null || c.Kind == KingdomSpecialCommsKind.None);
+            pendingRebelSpecialComms ??= new List<PendingRebelSpecialComms>();
+            pendingRebelSpecialComms.RemoveAll(c => c == null || c.Kind == RebelSpecialCommsKind.None);
             tower?.SyncChapterValues();
         }
     }

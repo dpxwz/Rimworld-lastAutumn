@@ -20,7 +20,19 @@ public sealed class Dialog_RebelRadio : Window
     {
         public TextTone Tone;
         public string Text;
+        public Action OnRevealComplete;
     }
+
+    private static readonly string[] IntroRebelRadioLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_Intro_Line1",
+        "LastAutumn_RebelSpecialComms_Intro_Line2",
+        "LastAutumn_RebelSpecialComms_Intro_Line3",
+        "LastAutumn_RebelSpecialComms_Intro_Line4",
+        "LastAutumn_RebelSpecialComms_Intro_Line5",
+        "LastAutumn_RebelSpecialComms_Intro_Line6",
+        "LastAutumn_RebelSpecialComms_Intro_Line7"
+    };
 
     private const int PlaceholderButtonCount = 5;
     private const float HeaderHeight = 32f;
@@ -58,7 +70,57 @@ public sealed class Dialog_RebelRadio : Window
         soundClose = SoundDefOf.CommsWindow_Close;
 
         lastRevealUpdateTime = Time.realtimeSinceStartup;
+        PrintInitialContent();
+    }
+
+    private void PrintInitialContent()
+    {
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        PendingRebelSpecialComms specialComms = campaign?.GetOrScheduleActiveRebelSpecialComms();
+        if (specialComms != null)
+        {
+            PresentSpecialComms(campaign, specialComms);
+            return;
+        }
+
         AddText("LastAutumn_RebelRadioGreetingPlaceholder".Translate(), TextTone.Prompt);
+    }
+
+    private void PresentSpecialComms(LastAutumnCampaign campaign, PendingRebelSpecialComms comms)
+    {
+        if (comms == null)
+            return;
+
+        switch (comms.Kind)
+        {
+            case RebelSpecialCommsKind.IntroRebelRadio:
+                AddResumableCommsLines(campaign, comms, IntroRebelRadioLineKeys, TextTone.Normal);
+                break;
+        }
+    }
+
+    private void AddResumableCommsLines(LastAutumnCampaign campaign, PendingRebelSpecialComms comms,
+        string[] lineKeys, TextTone tone)
+    {
+        int startIndex = comms.ResumeLineIndex;
+        if (startIndex >= lineKeys.Length)
+        {
+            campaign.CompleteRebelSpecialComms(comms);
+            return;
+        }
+
+        for (int i = startIndex; i < lineKeys.Length; i++)
+        {
+            int nextIndex = i + 1;
+            bool isLast = nextIndex >= lineKeys.Length;
+            AddText(lineKeys[i].Translate(), tone, () =>
+            {
+                if (comms.ResumeLineIndex < nextIndex)
+                    comms.ResumeLineIndex = nextIndex;
+                if (isLast)
+                    campaign.CompleteRebelSpecialComms(comms);
+            });
+        }
     }
 
     public override Vector2 InitialSize => new Vector2(
@@ -154,7 +216,7 @@ public sealed class Dialog_RebelRadio : Window
             Event.current.type == EventType.MouseDown && Event.current.button == 0 &&
             skipRect.Contains(Event.current.mousePosition))
         {
-            CompletePendingReveal();
+            CompletePendingReveal(notifyRevealCallbacks: true);
             Event.current.Use();
         }
 
@@ -188,7 +250,7 @@ public sealed class Dialog_RebelRadio : Window
         }
     }
 
-    private void AddText(string text, TextTone tone = TextTone.Normal)
+    private void AddText(string text, TextTone tone = TextTone.Normal, Action onRevealComplete = null)
     {
         if (text.NullOrEmpty())
             return;
@@ -197,7 +259,8 @@ public sealed class Dialog_RebelRadio : Window
         entries.Add(new TerminalEntry
         {
             Tone = tone,
-            Text = text
+            Text = text,
+            OnRevealComplete = onRevealComplete
         });
 
         if (wasIdle)
@@ -209,12 +272,28 @@ public sealed class Dialog_RebelRadio : Window
         scrollToBottomPending = true;
     }
 
-    private void CompletePendingReveal()
+    private void CompletePendingReveal(bool notifyRevealCallbacks = false)
     {
+        if (notifyRevealCallbacks)
+        {
+            for (int i = revealEntryIndex; i < entries.Count; i++)
+                FireRevealComplete(entries[i]);
+        }
+
         revealEntryIndex = entries.Count;
         revealCharProgress = 0f;
         lastRevealUpdateTime = Time.realtimeSinceStartup;
         scrollToBottomPending = true;
+    }
+
+    private static void FireRevealComplete(TerminalEntry entry)
+    {
+        if (entry?.OnRevealComplete == null)
+            return;
+
+        Action callback = entry.OnRevealComplete;
+        entry.OnRevealComplete = null;
+        callback();
     }
 
     private void AdvanceTypewriter()
@@ -243,6 +322,7 @@ public sealed class Dialog_RebelRadio : Window
                 budget -= remaining;
                 revealEntryIndex++;
                 revealCharProgress = 0f;
+                FireRevealComplete(current);
             }
             else
             {
