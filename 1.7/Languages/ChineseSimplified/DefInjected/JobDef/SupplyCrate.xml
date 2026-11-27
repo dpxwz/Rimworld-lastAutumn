@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_PickSupplyCrateLock.reportString>正在撬开TargetA的锁。</LastAutumn_PickSupplyCrateLock.reportString>
+  <LastAutumn_OpenSupplyCrate.reportString>正在打开TargetA。</LastAutumn_OpenSupplyCrate.reportString>
+  <LastAutumn_CloseSupplyCrate.reportString>正在关闭TargetA。</LastAutumn_CloseSupplyCrate.reportString>
+</LanguageData>

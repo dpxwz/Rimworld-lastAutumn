@@ -87,6 +87,11 @@ public static class LastAutumnDefs
     public static ThingDef RawRice;
     public static ThingDef LastAutumn_RatkinVodka;
     public static ThingDef LastAutumn_RatkinVodkaWort;
+    public static ThingDef LastAutumn_Lockpick;
+    public static ThingDef LastAutumn_SupplyCrate;
+    public static JobDef LastAutumn_PickSupplyCrateLock;
+    public static JobDef LastAutumn_OpenSupplyCrate;
+    public static JobDef LastAutumn_CloseSupplyCrate;
 
     static LastAutumnDefs()
     {
