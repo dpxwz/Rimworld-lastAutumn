@@ -46,4 +46,15 @@
     <researchViewX>2</researchViewX>
     <researchViewY>0</researchViewY>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_SteamGeneratorResearch</defName>
+    <label>steam generator</label>
+    <description>Develop small and large generators that convert heat from the heating network into electrical power.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>3</researchViewY>
+  </ResearchProjectDef>
 </Defs>

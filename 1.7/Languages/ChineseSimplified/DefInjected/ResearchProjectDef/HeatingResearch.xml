@@ -6,4 +6,6 @@
   <LastAutumn_AdvancedHeatingFacilities.description>研究供暖设备和热量输送方式的改进。</LastAutumn_AdvancedHeatingFacilities.description>
   <LastAutumn_SteamHubResearch.label>蒸汽枢纽</LastAutumn_SteamHubResearch.label>
   <LastAutumn_SteamHubResearch.description>研发能为供暖管网供热的小型热源。</LastAutumn_SteamHubResearch.description>
+  <LastAutumn_SteamGeneratorResearch.label>蒸汽发电机</LastAutumn_SteamGeneratorResearch.label>
+  <LastAutumn_SteamGeneratorResearch.description>研发利用供暖管网热量发电的小型和大型蒸汽发电机。</LastAutumn_SteamGeneratorResearch.description>
 </LanguageData>

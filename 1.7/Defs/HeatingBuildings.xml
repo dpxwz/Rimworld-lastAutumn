@@ -463,14 +463,13 @@
     </modExtensions>
   </ThingDef>
 
-  <!-- Steam generator construction costs, durability, and research prerequisites are placeholders; heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
+  <!-- Steam generator construction costs and durability are placeholders; heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
   <ThingDef Name="LastAutumn_SteamGeneratorBase" ParentName="BuildingBase" Abstract="True">
     <description>Converts heat from a heating pipe network into electrical power. Unaffected by the Ice Age power output penalty.</description>
     <thingClass>LastAutumn.Building_SteamGenerator</thingClass>
     <designationCategory>Power</designationCategory>
     <researchPrerequisites>
-      <li>Electricity</li>
-      <li>LastAutumn_BasicHeatingFacilities</li>
+      <li>LastAutumn_SteamGeneratorResearch</li>
     </researchPrerequisites>
     <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
