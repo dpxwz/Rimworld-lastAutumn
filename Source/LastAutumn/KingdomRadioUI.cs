@@ -26,7 +26,8 @@ public sealed class Dialog_KingdomRadio : Window
         Success,
         Warning,
         Error,
-        Purple
+        Purple,
+        Red
     }
 
     private sealed class TerminalEntry
@@ -78,8 +79,9 @@ public sealed class Dialog_KingdomRadio : Window
     private static readonly Color TextWarningColor = new Color(0.98f, 0.78f, 0.36f);
     private static readonly Color TextErrorColor = new Color(0.96f, 0.44f, 0.42f);
     private static readonly Color TextPurpleColor = new Color(0.78f, 0.52f, 0.98f);
+    private static readonly Color TextRedColor = new Color(0.96f, 0.32f, 0.32f);
 
-    // Interactive latest printed options: bright terminal blue (or purple for special purple comms).
+    // Interactive latest printed options: bright terminal blue (or purple/red for special comms).
     private static readonly Color ActiveOptionColor = new Color(0.36f, 0.72f, 1.00f);
     private static readonly Color ActiveOptionHoverColor = new Color(0.64f, 0.87f, 1.00f);
     private static readonly Color ActiveOptionHoverBgColor = new Color(0.16f, 0.42f, 0.72f, 0.28f);
@@ -92,6 +94,13 @@ public sealed class Dialog_KingdomRadio : Window
     private static readonly Color PurpleOptionAccentColor = new Color(0.80f, 0.54f, 1.00f, 0.95f);
     private static readonly Color PurpleExpiredOptionColor = new Color(0.46f, 0.38f, 0.54f);
     private static readonly Color PurpleExpiredChosenOptionColor = new Color(0.62f, 0.46f, 0.76f);
+
+    private static readonly Color RedOptionColor = new Color(0.98f, 0.38f, 0.38f);
+    private static readonly Color RedOptionHoverColor = new Color(1.00f, 0.66f, 0.66f);
+    private static readonly Color RedOptionHoverBgColor = new Color(0.72f, 0.16f, 0.18f, 0.30f);
+    private static readonly Color RedOptionAccentColor = new Color(0.98f, 0.38f, 0.38f, 0.95f);
+    private static readonly Color RedExpiredOptionColor = new Color(0.54f, 0.34f, 0.34f);
+    private static readonly Color RedExpiredChosenOptionColor = new Color(0.78f, 0.42f, 0.42f);
 
     // Older printed options: dimmed and strictly non-interactive.
     private static readonly Color ExpiredOptionColor = new Color(0.40f, 0.45f, 0.50f);
@@ -272,19 +281,28 @@ public sealed class Dialog_KingdomRadio : Window
                     Rect rowRect = new Rect(0f, curY, contentWidth, rowHeight);
 
                     bool isPurple = entry.Tone == TextTone.Purple;
+                    bool isRed = entry.Tone == TextTone.Red;
                     bool hovered = isClickable && Mouse.IsOver(rowRect);
                     if (hovered)
                     {
-                        Widgets.DrawBoxSolid(rowRect, isPurple ? PurpleOptionHoverBgColor : ActiveOptionHoverBgColor);
-                        Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y + 2f, 3f, rowRect.height - 4f),
-                            isPurple ? PurpleOptionAccentColor : ActiveOptionAccentColor);
+                        Color hoverBg = isPurple
+                            ? PurpleOptionHoverBgColor
+                            : (isRed ? RedOptionHoverBgColor : ActiveOptionHoverBgColor);
+                        Color accent = isPurple
+                            ? PurpleOptionAccentColor
+                            : (isRed ? RedOptionAccentColor : ActiveOptionAccentColor);
+                        Widgets.DrawBoxSolid(rowRect, hoverBg);
+                        Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y + 2f, 3f, rowRect.height - 4f), accent);
                     }
 
                     if (isClickable)
                     {
-                        GUI.color = isPurple
-                            ? (hovered ? PurpleOptionHoverColor : PurpleOptionColor)
-                            : (hovered ? ActiveOptionHoverColor : ActiveOptionColor);
+                        if (isPurple)
+                            GUI.color = hovered ? PurpleOptionHoverColor : PurpleOptionColor;
+                        else if (isRed)
+                            GUI.color = hovered ? RedOptionHoverColor : RedOptionColor;
+                        else
+                            GUI.color = hovered ? ActiveOptionHoverColor : ActiveOptionColor;
                     }
                     else if (isLatest)
                     {
@@ -292,9 +310,12 @@ public sealed class Dialog_KingdomRadio : Window
                     }
                     else
                     {
-                        GUI.color = isPurple
-                            ? (entry.WasChosen ? PurpleExpiredChosenOptionColor : PurpleExpiredOptionColor)
-                            : (entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor);
+                        if (isPurple)
+                            GUI.color = entry.WasChosen ? PurpleExpiredChosenOptionColor : PurpleExpiredOptionColor;
+                        else if (isRed)
+                            GUI.color = entry.WasChosen ? RedExpiredChosenOptionColor : RedExpiredOptionColor;
+                        else
+                            GUI.color = entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor;
                     }
 
                     Rect labelRect = new Rect(rowRect.x + textPadLeft, rowRect.y + OptionVerticalPad, textWidth, textHeight);
@@ -537,6 +558,13 @@ public sealed class Dialog_KingdomRadio : Window
                     AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 ShowDeserterExpiredStart(campaign, comms);
                 break;
+
+            case KingdomSpecialCommsKind.RebelContact:
+                if (comms.ResumeNodeId == PendingKingdomSpecialComms.RebelContactOfferNodeId)
+                    ShowRebelContactOffer(campaign, comms);
+                else
+                    ShowRebelContactStart(campaign, comms);
+                break;
         }
     }
 
@@ -743,6 +771,75 @@ public sealed class Dialog_KingdomRadio : Window
             AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3".Translate(), TextTone.Normal);
             AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4".Translate(name), TextTone.Normal);
         });
+    }
+
+    private void ShowRebelContactStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
+    {
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro1".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro2".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro3".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro4".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro5".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro6".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro7".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro8".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro9".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro10".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro11".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Intro12".Translate(), TextTone.Red);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SpecialComms_RebelContact_OptCut".Translate(), () =>
+        {
+            campaign.SetRebelContactChoice(RebelContactChoice.CutOff);
+            campaign.CompleteSpecialComms(comms);
+            Close();
+        }, tone: TextTone.Red);
+
+        AddOption(groupId, "LastAutumn_SpecialComms_RebelContact_OptListen".Translate(), () =>
+        {
+            comms.ResumeNodeId = PendingKingdomSpecialComms.RebelContactOfferNodeId;
+            ShowRebelContactOffer(campaign, comms);
+        }, tone: TextTone.Red);
+    }
+
+    private void ShowRebelContactOffer(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
+    {
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer1".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer2".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer3".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer4".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer5".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer6".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer7".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer8".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer9".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer10".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer11".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer12".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer13".Translate(), TextTone.Red);
+        AddText("LastAutumn_SpecialComms_RebelContact_Offer14".Translate(), TextTone.Red);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SpecialComms_RebelContact_OptAccept".Translate(), () =>
+        {
+            campaign.SetRebelContactChoice(RebelContactChoice.Accepted);
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_RebelContact_Accept1".Translate(), TextTone.Red);
+            AddText("LastAutumn_SpecialComms_RebelContact_Accept2".Translate(), TextTone.Red);
+            AddText("LastAutumn_SpecialComms_RebelContact_Accept3".Translate(), TextTone.Red);
+        }, tone: TextTone.Red);
+
+        AddOption(groupId, "LastAutumn_SpecialComms_RebelContact_OptDecline".Translate(), () =>
+        {
+            campaign.SetRebelContactChoice(RebelContactChoice.Declined);
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_RebelContact_Decline1".Translate(), TextTone.Red);
+            AddText("LastAutumn_SpecialComms_RebelContact_Decline2".Translate(), TextTone.Red);
+            AddText("LastAutumn_SpecialComms_RebelContact_Decline3".Translate(), TextTone.Red);
+            AddText("LastAutumn_SpecialComms_RebelContact_Decline4".Translate(), TextTone.Red);
+            AddText("LastAutumn_SpecialComms_RebelContact_Decline5".Translate(), TextTone.Red);
+        }, tone: TextTone.Red);
     }
 
     private void ShowExchangeMenu(LastAutumnCampaign campaign)
@@ -1406,6 +1503,7 @@ public sealed class Dialog_KingdomRadio : Window
         TextTone.Warning => TextWarningColor,
         TextTone.Error => TextErrorColor,
         TextTone.Purple => TextPurpleColor,
+        TextTone.Red => TextRedColor,
         _ => TextNormalColor
     };
 

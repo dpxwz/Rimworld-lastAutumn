@@ -14,6 +14,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
+    private const int RebelContactDelayTicks = 3 * GenDate.TicksPerDay;
 
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
@@ -44,6 +45,9 @@ public sealed class LastAutumnCampaign : GameComponent
     private List<PendingKingdomSpecialComms> pendingSpecialComms = new List<PendingKingdomSpecialComms>();
     private bool introHazelnutCommsScheduled;
     private bool introMetaHintsCommsScheduled;
+    private int rebelContactCommsTick = -1;
+    private bool rebelContactCommsScheduled;
+    private RebelContactChoice rebelContactChoice;
 
     public LastAutumnCampaign(Game game)
     {
@@ -66,12 +70,21 @@ public sealed class LastAutumnCampaign : GameComponent
     internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
     internal PendingKingdomSpecialComms ActiveSpecialComms =>
         pendingSpecialComms.Count > 0 ? pendingSpecialComms[0] : null;
+    internal RebelContactChoice RebelContactDecision => rebelContactChoice;
+    internal void SetRebelContactChoice(RebelContactChoice choice) => rebelContactChoice = choice;
     internal PendingKingdomSpecialComms GetOrScheduleActiveSpecialComms()
     {
         if (!introHazelnutCommsScheduled)
         {
             introHazelnutCommsScheduled = true;
             pendingSpecialComms.Insert(0, new PendingKingdomSpecialComms(KingdomSpecialCommsKind.IntroHazelnut));
+        }
+
+        if (!rebelContactCommsScheduled && rebelContactCommsTick >= 0 &&
+            Find.TickManager.TicksGame >= rebelContactCommsTick)
+        {
+            rebelContactCommsScheduled = true;
+            pendingSpecialComms.Add(new PendingKingdomSpecialComms(KingdomSpecialCommsKind.RebelContact));
         }
 
         return ActiveSpecialComms;
@@ -214,6 +227,9 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
         Scribe_Values.Look(ref introMetaHintsCommsScheduled, "introMetaHintsCommsScheduled");
+        Scribe_Values.Look(ref rebelContactCommsTick, "rebelContactCommsTick", -1);
+        Scribe_Values.Look(ref rebelContactCommsScheduled, "rebelContactCommsScheduled");
+        Scribe_Values.Look(ref rebelContactChoice, "rebelContactChoice", RebelContactChoice.None);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -275,6 +291,15 @@ public sealed class LastAutumnCampaign : GameComponent
             winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
         if (currentChapter?.number >= 4 && !winterTaxIssued)
             winterTaxIssued = true;
+        if (!rebelContactCommsScheduled && rebelContactCommsTick < 0 && currentChapter?.number >= 3)
+        {
+            if (currentChapter.number == 3 && !winterTaxIssued && winterTaxTick >= 0)
+                rebelContactCommsTick = Math.Max(0, winterTaxTick - WinterTaxDelayTicks + RebelContactDelayTicks);
+            else if (currentChapter.number == 3 && !winterTaxIssued)
+                rebelContactCommsTick = Find.TickManager.TicksGame + RebelContactDelayTicks;
+            else
+                rebelContactCommsTick = Find.TickManager.TicksGame;
+        }
 
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
         weatherDetectionPending = !weatherDetectionIssued && ScenPart_LastAutumn.IsEnabled;
@@ -521,6 +546,8 @@ public sealed class LastAutumnCampaign : GameComponent
             deserterQuestTick = Find.TickManager.TicksGame + DeserterQuestDelayTicks;
         if (next.number == 3 && !winterTaxIssued)
             winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
+        if (next.number == 3 && !rebelContactCommsScheduled && rebelContactCommsTick < 0)
+            rebelContactCommsTick = Find.TickManager.TicksGame + RebelContactDelayTicks;
         if (next.number >= 4 && !winterTaxIssued)
             winterTaxIssued = true;
         if (next.number == 4 && !project141Issued)

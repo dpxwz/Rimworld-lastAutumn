@@ -9,7 +9,16 @@ public enum KingdomSpecialCommsKind
     DeserterFailed = 2,
     DeserterExpired = 3,
     IntroHazelnut = 4,
-    IntroMetaHints = 5
+    IntroMetaHints = 5,
+    RebelContact = 6
+}
+
+public enum RebelContactChoice
+{
+    None = 0,
+    CutOff = 1,
+    Accepted = 2,
+    Declined = 3
 }
 
 public sealed class PendingKingdomSpecialComms : IExposable
@@ -17,6 +26,7 @@ public sealed class PendingKingdomSpecialComms : IExposable
     public const string StartNodeId = "start";
     public const string DeserterCompletedRetryNodeId = "deserter_completed_retry";
     public const string IntroMetaHintsDetailNodeId = "intro_meta_hints_detail";
+    public const string RebelContactOfferNodeId = "rebel_contact_offer";
 
     private KingdomSpecialCommsKind kind;
     private string subjectName;
