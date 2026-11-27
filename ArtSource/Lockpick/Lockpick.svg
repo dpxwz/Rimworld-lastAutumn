@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Folding lockpick</title>
+  <g transform="translate(64 69) rotate(-38)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Two leaves open from the same pin. -->
+    <g id="rake" transform="rotate(-27)">
+      <path d="M-5-5 Q4-9 13-4 L19-2 42-2 46-6 Q48-8 50-6
+               L52-4 56-8 Q58-10 61-8 L65-5 Q64-1 60 1
+               L54 3 19 4 12 7 0 8Z"
+            fill="#909994" stroke="#252829" stroke-width="3"/>
+      <path d="M16-1 42-1 47-5 50-4 45 0 40 1 20 2Z" fill="#c4c9c0"/>
+    </g>
+    <g id="hook">
+      <path d="M-4-6 Q5-9 13-6 L23-3 53-3 Q58-3 61-8
+               L64-15 Q65-17 67-15 Q70-7 65 0 Q62 5 55 5
+               L23 5 15 8 3 9 -5 5Z"
+            fill="#a8b2ae" stroke="#252829" stroke-width="3.3"/>
+      <path d="M17-4 24-2 53-2 Q59-2 62-7 L65-13
+               Q65-6 62-2 Q59 1 54 1 L24 1Z" fill="#d5d9cf"/>
+      <path d="M25 3 55 2 Q60 2 63 0 Q60 4 55 4 L24 4Z" fill="#707b79"/>
+    </g>
+    <!-- A dark liner peeks out along the underside of the walnut scale. -->
+    <g id="grip">
+      <path d="M-62-6 Q-60-11-54-12 L-12-11 Q-5-14 2-12
+               Q12-10 12 0 Q13 9 4 12 L-50 15 Q-60 16-63 10
+               Q-66 4-62-6Z"
+            fill="#69706b" stroke="#242523" stroke-width="3.7"/>
+      <path d="M-62-5 Q-61-11-54-12 L-12-11 Q-5-14 2-12
+               Q10-10 10-2 Q10 6 3 9 L-52 11 Q-60 12-63 6Z"
+            fill="#896447" stroke="#302c26" stroke-width="2.3"/>
+      <path d="M-60-5 Q-60-9-54-10 L-15-9 -19-6 -51-7
+               Q-57-7-60-2Z" fill="#b18c64"/>
+      <path d="M-61 4 Q-57 8-51 7 L-35 5 -15 5 -12 8 -51 10
+               Q-58 11-61 7Z" fill="#654933"/>
+      <path d="M-48-1 Q-40-3-31-2 L-24-3 M-39 3 Q-34 1-28 1"
+            fill="none" stroke="#705037" stroke-width="1.4"/>
+      <circle cx="-54" cy="0" r="2.8" fill="#a78e62" stroke="#403930" stroke-width="1.6"/>
+    </g>
+    <g id="pivot">
+      <path d="M-13-10 Q-5-14 2-12 Q10-10 10-2 Q10 6 3 9
+               L-12 9 Q-8 0-13-10Z"
+            fill="#a18b60" stroke="#37352d" stroke-width="2.2"/>
+      <path d="M-10-9 Q-4-12 2-10 L6-8 Q-2-9-9-5Z" fill="#c5b188"/>
+      <path d="M-10 6 2 5 Q6 4 8 1 Q7 6 2 7 L-10 8Z" fill="#77694d"/>
+      <circle cx="0" cy="-1" r="4.4" fill="#c2b48e" stroke="#494638" stroke-width="1.9"/>
+      <path d="m-2-0.1 4-2" fill="none" stroke="#615a45" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>
