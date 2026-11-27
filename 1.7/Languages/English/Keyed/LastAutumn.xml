@@ -429,6 +429,9 @@
   <LastAutumn_RebelRadioOpenDesc>Open communications with the Ratkin Rebel Army.</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
   <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established. (Placeholder greeting)</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioAcceptQuest>Accept a quest</LastAutumn_RebelRadioAcceptQuest>
+  <LastAutumn_RebelRadioQueryingQuests>...Hold on, checking.</LastAutumn_RebelRadioQueryingQuests>
+  <LastAutumn_RebelRadioNoQuest>...Nothing worthwhile on the board right now.</LastAutumn_RebelRadioNoQuest>
   <LastAutumn_RebelRadioWipButton>In development</LastAutumn_RebelRadioWipButton>
   <LastAutumn_RebelSpecialComms_Intro_Line1>Hello?</LastAutumn_RebelSpecialComms_Intro_Line1>
   <LastAutumn_RebelSpecialComms_Intro_Line2>Mhm, looks like the package arrived safe and sound.</LastAutumn_RebelSpecialComms_Intro_Line2>

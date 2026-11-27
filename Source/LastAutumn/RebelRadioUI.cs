@@ -34,7 +34,7 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_RebelSpecialComms_Intro_Line7"
     };
 
-    private const int PlaceholderButtonCount = 5;
+    private const int ActionButtonCount = 5;
     private const float HeaderHeight = 32f;
     private const float ButtonBarHeight = 52f;
     private const float TerminalPadding = 14f;
@@ -225,13 +225,20 @@ public sealed class Dialog_RebelRadio : Window
 
     private void DrawBottomButtons(Rect rect)
     {
-        int totalButtons = PlaceholderButtonCount + 1;
+        int totalButtons = ActionButtonCount + 1;
         const float gap = 10f;
         float buttonWidth = (rect.width - gap * (totalButtons - 1)) / totalButtons;
         Text.Font = GameFont.Small;
 
+        Rect acceptQuestRect = new Rect(rect.x, rect.y, buttonWidth, rect.height);
+        if (Widgets.ButtonText(acceptQuestRect, "LastAutumn_RebelRadioAcceptQuest".Translate()))
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            HandleAcceptQuest();
+        }
+
         string wipLabel = "LastAutumn_RebelRadioWipButton".Translate();
-        for (int i = 0; i < PlaceholderButtonCount; i++)
+        for (int i = 1; i < ActionButtonCount; i++)
         {
             Rect btnRect = new Rect(rect.x + i * (buttonWidth + gap), rect.y, buttonWidth, rect.height);
             // Placeholder button: intentionally has no effect when clicked.
@@ -239,7 +246,7 @@ public sealed class Dialog_RebelRadio : Window
         }
 
         Rect closeRect = new Rect(
-            rect.x + PlaceholderButtonCount * (buttonWidth + gap),
+            rect.x + ActionButtonCount * (buttonWidth + gap),
             rect.y,
             buttonWidth,
             rect.height);
@@ -248,6 +255,29 @@ public sealed class Dialog_RebelRadio : Window
             SoundDefOf.Click.PlayOneShotOnCamera();
             Close();
         }
+    }
+
+    private void HandleAcceptQuest()
+    {
+        CompletePendingReveal(notifyRevealCallbacks: true);
+        AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
+
+        if (!HasRegisteredRebelQuest())
+            AddText("LastAutumn_RebelRadioNoQuest".Translate(), TextTone.Normal);
+    }
+
+    private bool HasRegisteredRebelQuest()
+    {
+        ModContentPack radioMod = radioComp?.parent?.def?.modContentPack;
+        List<QuestScriptDef> allQuests = DefDatabase<QuestScriptDef>.AllDefsListForReading;
+        for (int i = 0; i < allQuests.Count; i++)
+        {
+            QuestScriptDef def = allQuests[i];
+            if (def.modContentPack == radioMod && def.HasModExtension<RebelQuest>())
+                return true;
+        }
+
+        return false;
     }
 
     private void AddText(string text, TextTone tone = TextTone.Normal, Action onRevealComplete = null)
