@@ -425,4 +425,9 @@
   <LastAutumn_SpecialComms_RebelContact_Decline3>相信我</LastAutumn_SpecialComms_RebelContact_Decline3>
   <LastAutumn_SpecialComms_RebelContact_Decline4>替王国打工的没几个会有好下场</LastAutumn_SpecialComms_RebelContact_Decline4>
   <LastAutumn_SpecialComms_RebelContact_Decline5>你会看到的</LastAutumn_SpecialComms_RebelContact_Decline5>
+  <LastAutumn_RebelRadioOpen>联系起义军</LastAutumn_RebelRadioOpen>
+  <LastAutumn_RebelRadioOpenDesc>打开与鼠族起义军的通讯界面。</LastAutumn_RebelRadioOpenDesc>
+  <LastAutumn_RebelRadioTitle>起义军通讯</LastAutumn_RebelRadioTitle>
+  <LastAutumn_RebelRadioGreetingPlaceholder>……加密频道已接通。（占位符问候语）</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioWipButton>开发中</LastAutumn_RebelRadioWipButton>
 </LanguageData>

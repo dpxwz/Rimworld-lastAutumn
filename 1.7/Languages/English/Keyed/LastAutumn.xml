@@ -425,4 +425,9 @@
   <LastAutumn_SpecialComms_RebelContact_Decline3>Trust me.</LastAutumn_SpecialComms_RebelContact_Decline3>
   <LastAutumn_SpecialComms_RebelContact_Decline4>Very few who work for the Kingdom come to a good end.</LastAutumn_SpecialComms_RebelContact_Decline4>
   <LastAutumn_SpecialComms_RebelContact_Decline5>You'll see.</LastAutumn_SpecialComms_RebelContact_Decline5>
+  <LastAutumn_RebelRadioOpen>Contact the Rebel Army</LastAutumn_RebelRadioOpen>
+  <LastAutumn_RebelRadioOpenDesc>Open communications with the Ratkin Rebel Army.</LastAutumn_RebelRadioOpenDesc>
+  <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
+  <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established. (Placeholder greeting)</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioWipButton>In development</LastAutumn_RebelRadioWipButton>
 </LanguageData>

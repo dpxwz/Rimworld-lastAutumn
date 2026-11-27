@@ -15,6 +15,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
     private const int RebelContactDelayTicks = 3 * GenDate.TicksPerDay;
+    private const int RebelDeliveryDelayTicks = GenDate.TicksPerDay;
 
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
@@ -48,6 +49,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private int rebelContactCommsTick = -1;
     private bool rebelContactCommsScheduled;
     private RebelContactChoice rebelContactChoice;
+    private int rebelDeliveryTick = -1;
+    private bool rebelDeliveryIssued;
 
     public LastAutumnCampaign(Game game)
     {
@@ -71,7 +74,12 @@ public sealed class LastAutumnCampaign : GameComponent
     internal PendingKingdomSpecialComms ActiveSpecialComms =>
         pendingSpecialComms.Count > 0 ? pendingSpecialComms[0] : null;
     internal RebelContactChoice RebelContactDecision => rebelContactChoice;
-    internal void SetRebelContactChoice(RebelContactChoice choice) => rebelContactChoice = choice;
+    internal void SetRebelContactChoice(RebelContactChoice choice)
+    {
+        rebelContactChoice = choice;
+        if (choice == RebelContactChoice.Accepted && !rebelDeliveryIssued && rebelDeliveryTick < 0)
+            rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
+    }
     internal PendingKingdomSpecialComms GetOrScheduleActiveSpecialComms()
     {
         if (!introHazelnutCommsScheduled)
@@ -230,6 +238,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref rebelContactCommsTick, "rebelContactCommsTick", -1);
         Scribe_Values.Look(ref rebelContactCommsScheduled, "rebelContactCommsScheduled");
         Scribe_Values.Look(ref rebelContactChoice, "rebelContactChoice", RebelContactChoice.None);
+        Scribe_Values.Look(ref rebelDeliveryTick, "rebelDeliveryTick", -1);
+        Scribe_Values.Look(ref rebelDeliveryIssued, "rebelDeliveryIssued");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -301,6 +311,9 @@ public sealed class LastAutumnCampaign : GameComponent
                 rebelContactCommsTick = Find.TickManager.TicksGame;
         }
 
+        if (rebelContactChoice == RebelContactChoice.Accepted && !rebelDeliveryIssued && rebelDeliveryTick < 0)
+            rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
+
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
         weatherDetectionPending = !weatherDetectionIssued && ScenPart_LastAutumn.IsEnabled;
         if (!project141Issued && currentChapter?.number == 3 && tower?.Spawned == true &&
@@ -317,7 +330,29 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueDeserterQuest();
         TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
+        TryTriggerRebelDelivery();
         KingdomRecruitmentUtility.ProcessPendingArrivals(this);
+    }
+
+    private void TryTriggerRebelDelivery()
+    {
+        if (rebelDeliveryIssued || rebelContactChoice != RebelContactChoice.Accepted ||
+            rebelDeliveryTick < 0 || Find.TickManager.TicksGame < rebelDeliveryTick)
+        {
+            return;
+        }
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        IncidentDef incidentDef = LastAutumnDefs.LastAutumn_RebelDelivery;
+        if (map == null || incidentDef?.Worker is not IncidentWorker_RebelDelivery worker)
+            return;
+
+        IncidentParms parms = StorytellerUtility.DefaultParmsNow(incidentDef.category, map);
+        parms.forced = true;
+        parms.bypassStorytellerSettings = true;
+
+        if (worker.TryDeliverFromCampaign(parms))
+            rebelDeliveryIssued = true;
     }
 
     private void TryIssueProject141Recovery()

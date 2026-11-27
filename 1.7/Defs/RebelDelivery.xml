@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>LastAutumn_RebelDelivery</defName>
+    <label>rebel delivery</label>
+    <workerClass>LastAutumn.IncidentWorker_RebelDelivery</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <letterDef>PositiveEvent</letterDef>
+    <letterLabel>Rebel delivery</letterLabel>
+    <letterText>A drop pod from the Ratkin Rebel Army has landed at your colony, carrying a rebel communications radio. Install it to establish direct contact with the rebels.</letterText>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+</Defs>

@@ -29,6 +29,7 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_OperateCoalDrill;
     public static ThingDef LastAutumn_ReportFile;
     public static ThingDef LastAutumn_WeatherProbe;
+    public static ThingDef LastAutumn_RebelRadio;
     public static JobDef LastAutumn_ProcessReport;
     public static JobDef LastAutumn_TalkToSurveyor;
     public static JobDef LastAutumn_TalkToDeserterSearcher;
@@ -65,6 +66,7 @@ public static class LastAutumnDefs
     public static WorldObjectDef LastAutumn_WinterClothingStation;
     public static SitePartDef LastAutumn_LostConvoy;
     public static IncidentDef LastAutumn_LostSurveyors;
+    public static IncidentDef LastAutumn_RebelDelivery;
     public static FactionDef Rakinia;
     public static PawnKindDef RatkinColonist;
     public static PawnKindDef RatkinRefugeeNoble;
