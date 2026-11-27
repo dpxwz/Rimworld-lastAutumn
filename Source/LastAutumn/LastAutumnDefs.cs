@@ -85,6 +85,8 @@ public static class LastAutumnDefs
     public static ThingDef RK_WoolenHat;
     public static ThingDef MealSimple;
     public static ThingDef RawRice;
+    public static ThingDef LastAutumn_RatkinVodka;
+    public static ThingDef LastAutumn_RatkinVodkaWort;
 
     static LastAutumnDefs()
     {
