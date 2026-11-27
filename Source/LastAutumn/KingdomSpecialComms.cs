@@ -7,29 +7,35 @@ public enum KingdomSpecialCommsKind
     None = 0,
     DeserterCompleted = 1,
     DeserterFailed = 2,
-    DeserterExpired = 3
+    DeserterExpired = 3,
+    IntroHazelnut = 4,
+    IntroMetaHints = 5
 }
 
 public sealed class PendingKingdomSpecialComms : IExposable
 {
     public const string StartNodeId = "start";
     public const string DeserterCompletedRetryNodeId = "deserter_completed_retry";
+    public const string IntroMetaHintsDetailNodeId = "intro_meta_hints_detail";
 
     private KingdomSpecialCommsKind kind;
     private string subjectName;
     private Gender subjectGender = Gender.Female;
     private string resumeNodeId = StartNodeId;
+    private int resumeLineIndex;
 
     public PendingKingdomSpecialComms()
     {
     }
 
-    public PendingKingdomSpecialComms(KingdomSpecialCommsKind kind, string subjectName, Gender subjectGender)
+    public PendingKingdomSpecialComms(KingdomSpecialCommsKind kind, string subjectName = null,
+        Gender subjectGender = Gender.Female)
     {
         this.kind = kind;
         this.subjectName = subjectName;
         this.subjectGender = subjectGender;
         resumeNodeId = StartNodeId;
+        resumeLineIndex = 0;
     }
 
     public KingdomSpecialCommsKind Kind => kind;
@@ -38,7 +44,21 @@ public sealed class PendingKingdomSpecialComms : IExposable
     public string ResumeNodeId
     {
         get => string.IsNullOrEmpty(resumeNodeId) ? StartNodeId : resumeNodeId;
-        set => resumeNodeId = string.IsNullOrEmpty(value) ? StartNodeId : value;
+        set
+        {
+            string normalized = string.IsNullOrEmpty(value) ? StartNodeId : value;
+            if (resumeNodeId != normalized)
+            {
+                resumeNodeId = normalized;
+                resumeLineIndex = 0;
+            }
+        }
+    }
+
+    public int ResumeLineIndex
+    {
+        get => resumeLineIndex < 0 ? 0 : resumeLineIndex;
+        set => resumeLineIndex = value < 0 ? 0 : value;
     }
 
     public string SubjectPronoun =>
@@ -62,5 +82,6 @@ public sealed class PendingKingdomSpecialComms : IExposable
         Scribe_Values.Look(ref subjectName, "subjectName");
         Scribe_Values.Look(ref subjectGender, "subjectGender", Gender.Female);
         Scribe_Values.Look(ref resumeNodeId, "resumeNodeId", StartNodeId);
+        Scribe_Values.Look(ref resumeLineIndex, "resumeLineIndex", 0);
     }
 }

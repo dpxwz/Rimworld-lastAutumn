@@ -42,6 +42,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool project141Issued;
     private bool project141Pending;
     private List<PendingKingdomSpecialComms> pendingSpecialComms = new List<PendingKingdomSpecialComms>();
+    private bool introHazelnutCommsScheduled;
+    private bool introMetaHintsCommsScheduled;
 
     public LastAutumnCampaign(Game game)
     {
@@ -64,7 +66,18 @@ public sealed class LastAutumnCampaign : GameComponent
     internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
     internal PendingKingdomSpecialComms ActiveSpecialComms =>
         pendingSpecialComms.Count > 0 ? pendingSpecialComms[0] : null;
-    internal void EnqueueSpecialComms(KingdomSpecialCommsKind kind, string subjectName, Gender subjectGender)
+    internal PendingKingdomSpecialComms GetOrScheduleActiveSpecialComms()
+    {
+        if (!introHazelnutCommsScheduled)
+        {
+            introHazelnutCommsScheduled = true;
+            pendingSpecialComms.Insert(0, new PendingKingdomSpecialComms(KingdomSpecialCommsKind.IntroHazelnut));
+        }
+
+        return ActiveSpecialComms;
+    }
+    internal void EnqueueSpecialComms(KingdomSpecialCommsKind kind, string subjectName = null,
+        Gender subjectGender = Gender.Female)
     {
         if (kind == KingdomSpecialCommsKind.None)
             return;
@@ -73,8 +86,15 @@ public sealed class LastAutumnCampaign : GameComponent
     }
     internal void CompleteSpecialComms(PendingKingdomSpecialComms comms)
     {
-        if (comms != null)
-            pendingSpecialComms.Remove(comms);
+        if (comms == null)
+            return;
+
+        bool removed = pendingSpecialComms.Remove(comms);
+        if (removed && comms.Kind == KingdomSpecialCommsKind.IntroHazelnut && !introMetaHintsCommsScheduled)
+        {
+            introMetaHintsCommsScheduled = true;
+            pendingSpecialComms.Insert(0, new PendingKingdomSpecialComms(KingdomSpecialCommsKind.IntroMetaHints));
+        }
     }
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal bool WeatherProbeUnlocked => weatherProbeUnlocked;
@@ -192,6 +212,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref project141Issued, "project141Issued");
         Scribe_Values.Look(ref project141Pending, "project141Pending");
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
+        Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
+        Scribe_Values.Look(ref introMetaHintsCommsScheduled, "introMetaHintsCommsScheduled");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {

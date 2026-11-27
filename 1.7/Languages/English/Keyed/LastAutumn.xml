@@ -352,4 +352,39 @@
   <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>The Provost Corps has been tearing the area around Project 144 apart these past two days.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>
   <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>Good thing you said no, otherwise upstairs would have buried me in paperwork again.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>
   <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>As for {0}... probably froze to death. In this weather, there aren't any settlements near Project 144.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>
+  <LastAutumn_SpecialComms_IntroHazelnut_Line1>Hello? Do you copy?</LastAutumn_SpecialComms_IntroHazelnut_Line1>
+  <LastAutumn_SpecialComms_IntroHazelnut_Line2>Looks like you do.</LastAutumn_SpecialComms_IntroHazelnut_Line2>
+  <LastAutumn_SpecialComms_IntroHazelnut_Line3>This is Communications Officer Hazelnut of Capital Relay Station 7. I handle daily comms and directive relays between Projects 140–149 and the capital—on duty 24 hours a day, so just ask if you need anything.</LastAutumn_SpecialComms_IntroHazelnut_Line3>
+  <LastAutumn_SpecialComms_IntroHazelnut_Line4>That said, I'm only the messenger. If the higher-ups turn a request down, don't blame me.</LastAutumn_SpecialComms_IntroHazelnut_Line4>
+  <LastAutumn_SpecialComms_IntroHazelnut_Line5>That is all. Over and out.</LastAutumn_SpecialComms_IntroHazelnut_Line5>
+  <LastAutumn_SpecialComms_IntroMetaHints_Intro1>Hey.</LastAutumn_SpecialComms_IntroMetaHints_Intro1>
+  <LastAutumn_SpecialComms_IntroMetaHints_Intro2>First time playing "The Last Autumn"?</LastAutumn_SpecialComms_IntroMetaHints_Intro2>
+  <LastAutumn_SpecialComms_IntroMetaHints_Intro3>Want a few tips?</LastAutumn_SpecialComms_IntroMetaHints_Intro3>
+  <LastAutumn_SpecialComms_IntroMetaHints_Opt1>No thanks</LastAutumn_SpecialComms_IntroMetaHints_Opt1>
+  <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>Nice. I like someone with confidence.</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>
+  <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>I'll be watching you.</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>
+  <LastAutumn_SpecialComms_IntroMetaHints_Opt2>Tell me more</LastAutumn_SpecialComms_IntroMetaHints_Opt2>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail1>Alright, first—see that Concealment value in the bottom-right corner?</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail2>If you didn't notice it, feel free to close the radio and look right now. Every special transmission saves its progress.</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>Concealment recovers on its own, while higher Energy Tower output drains it faster.</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail4>Various special events can affect Concealment too, of course.</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail5>Higher Concealment means weaker raids. At 100% Concealment, raids only roll minimum points; at 50%, raid strength is 100%; at 0%, raid strength is 200%.</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail6>This multiplies with the threat scale in your storyteller settings.</LastAutumn_SpecialComms_IntroMetaHints_Detail6>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail7>By the way, the raid point cap has been unlocked to 20,000 points.</LastAutumn_SpecialComms_IntroMetaHints_Detail7>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail8>Clever as you are, you're probably thinking: if I never upgrade the Energy Tower and keep output at 0, won't Concealment stay at 100% forever?</LastAutumn_SpecialComms_IntroMetaHints_Detail8>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail9>Actually, yes.</LastAutumn_SpecialComms_IntroMetaHints_Detail9>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail10>The weather won't wait for you, though. See the "Ice Age" condition in the bottom-right?</LastAutumn_SpecialComms_IntroMetaHints_Detail10>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail11>Every 2 days, global temperature drops by 1 degree, max sunlight drops by 0.8%, and all generators lose 0.8% power output.</LastAutumn_SpecialComms_IntroMetaHints_Detail11>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail12>This continues for 200 days before stabilizing.</LastAutumn_SpecialComms_IntroMetaHints_Detail12>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail13>The steam generators added by this mod are unaffected by that power output penalty.</LastAutumn_SpecialComms_IntroMetaHints_Detail13>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail14>Also, every heat-producing building—campfires, heaters, or whatever else you pulled from any other mod—</LastAutumn_SpecialComms_IntroMetaHints_Detail14>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail15>all take a 0.25× heat output multiplier.</LastAutumn_SpecialComms_IntroMetaHints_Detail15>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail16>If you stall forever without upgrading the Energy Tower, you'll freeze to death sooner or later.</LastAutumn_SpecialComms_IntroMetaHints_Detail16>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail17>And if you brought some wildly overpowered mod from who-knows-where and still survived without touching the Energy Tower...</LastAutumn_SpecialComms_IntroMetaHints_Detail17>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail18>well, what can I say—you win this round.</LastAutumn_SpecialComms_IntroMetaHints_Detail18>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail19>By the way, each Energy Tower upgrade you finish advances you into a new Chapter.</LastAutumn_SpecialComms_IntroMetaHints_Detail19>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail20>Events, story beats, and random quests unlock or retire as Chapters progress.</LastAutumn_SpecialComms_IntroMetaHints_Detail20>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail21>That's enough for now.</LastAutumn_SpecialComms_IntroMetaHints_Detail21>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail22>Have fun.</LastAutumn_SpecialComms_IntroMetaHints_Detail22>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail23>I'll always be watching you.</LastAutumn_SpecialComms_IntroMetaHints_Detail23>
 </LanguageData>
