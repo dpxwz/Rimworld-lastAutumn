@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>LastAutumn_HandWarmer</defName>
+    <label>hand warmer</label>
+    <description>A single-use pouch that keeps the user comfortable in temperatures 30°C colder for 12 hours. Using another pouch refreshes the duration.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/HandWarmer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>80</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Use {0_label}</useLabel>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="CompProperties_UseEffectAddHediff">
+        <hediffDef>LastAutumn_HandWarmerWarmth</hediffDef>
+        <allowRepeatedUse>true</allowRepeatedUse>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>LastAutumn_HandWarmerWarmth</defName>
+    <label>hand warmer warmth</label>
+    <description>A hand warmer lowers the minimum comfortable temperature by 30°C while it gives off heat.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>0.5</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_HandWarmerResearch</defName>
+    <label>hand warmer</label>
+    <description>Learn to make hand warmers at a crafting spot or machining table.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>3</researchViewY>
+  </ResearchProjectDef>
+
+  <RecipeDef>
+    <defName>LastAutumn_MakeHandWarmer</defName>
+    <label>make hand warmer</label>
+    <description>Make a hand warmer from steel, coal, and cloth.</description>
+    <jobString>Making a hand warmer.</jobString>
+    <workAmount>1200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs><li>Steel</li></thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>LastAutumn_Coal</li></thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>Cloth</li></thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>LastAutumn_Coal</li>
+        <li>Cloth</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <LastAutumn_HandWarmer>1</LastAutumn_HandWarmer>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <researchPrerequisite>LastAutumn_HandWarmerResearch</researchPrerequisite>
+  </RecipeDef>
+</Defs>
