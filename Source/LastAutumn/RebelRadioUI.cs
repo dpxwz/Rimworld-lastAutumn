@@ -10,6 +10,12 @@ namespace LastAutumn;
 
 public sealed class Dialog_RebelRadio : Window
 {
+    private enum EntryKind
+    {
+        Text,
+        Option
+    }
+
     private enum TextTone
     {
         Normal,
@@ -18,8 +24,12 @@ public sealed class Dialog_RebelRadio : Window
 
     private sealed class TerminalEntry
     {
+        public EntryKind Kind;
         public TextTone Tone;
         public string Text;
+        public int GroupId;
+        public Action OnClick;
+        public bool WasChosen;
         public Action OnRevealComplete;
     }
 
@@ -34,23 +44,57 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_RebelSpecialComms_Intro_Line7"
     };
 
+    private static readonly string[] SwitchThePrinceOfferLineKeys =
+    {
+        "LastAutumn_SwitchThePrince_Offer_Line1",
+        "LastAutumn_SwitchThePrince_Offer_Line2",
+        "LastAutumn_SwitchThePrince_Offer_Line3",
+        "LastAutumn_SwitchThePrince_Offer_Line4",
+        "LastAutumn_SwitchThePrince_Offer_Line5",
+        "LastAutumn_SwitchThePrince_Offer_Line6",
+        "LastAutumn_SwitchThePrince_Offer_Line7",
+        "LastAutumn_SwitchThePrince_Offer_Line8"
+    };
+
+    private static readonly string[] SwitchThePrinceAcceptLineKeys =
+    {
+        "LastAutumn_SwitchThePrince_Accept_Line1",
+        "LastAutumn_SwitchThePrince_Accept_Line2"
+    };
+
+    private static readonly string[] SwitchThePrinceDeclineLineKeys =
+    {
+        "LastAutumn_SwitchThePrince_Decline_Line1",
+        "LastAutumn_SwitchThePrince_Decline_Line2",
+        "LastAutumn_SwitchThePrince_Decline_Line3"
+    };
+
     private const int ActionButtonCount = 5;
     private const float HeaderHeight = 32f;
     private const float ButtonBarHeight = 52f;
     private const float TerminalPadding = 14f;
     private const float EntryGap = 4f;
+    private const float OptionVerticalPad = 4f;
     private const float TypewriterCharsPerSecond = 120f;
 
     private static readonly Color TerminalBgColor = new Color(0.055f, 0.072f, 0.082f, 0.96f);
     private static readonly Color TerminalBorderColor = new Color(0.32f, 0.40f, 0.44f, 0.90f);
     private static readonly Color TextNormalColor = new Color(0.86f, 0.91f, 0.90f);
     private static readonly Color TextPromptColor = new Color(0.95f, 0.98f, 1.00f);
+    private static readonly Color ActiveOptionColor = new Color(0.36f, 0.72f, 1.00f);
+    private static readonly Color ActiveOptionHoverColor = new Color(0.64f, 0.87f, 1.00f);
+    private static readonly Color ActiveOptionHoverBgColor = new Color(0.16f, 0.42f, 0.72f, 0.28f);
+    private static readonly Color ActiveOptionAccentColor = new Color(0.36f, 0.72f, 1.00f, 0.95f);
+    private static readonly Color ExpiredOptionColor = new Color(0.40f, 0.45f, 0.50f);
+    private static readonly Color ExpiredChosenOptionColor = new Color(0.46f, 0.63f, 0.78f);
 
     private readonly CompRebelRadio radioComp;
     private readonly List<TerminalEntry> entries = new List<TerminalEntry>();
 
     private Vector2 scrollPosition;
     private bool scrollToBottomPending;
+    private int nextOptionGroupId = 1;
+    private int activeOptionGroupId;
     private int revealEntryIndex;
     private float revealCharProgress;
     private float lastRevealUpdateTime;
@@ -147,8 +191,11 @@ public sealed class Dialog_RebelRadio : Window
         float terminalHeight = buttonBarRect.y - terminalTop - 12f;
         Rect terminalRect = new Rect(inRect.x, terminalTop, inRect.width, Mathf.Max(120f, terminalHeight));
 
-        DrawTerminal(terminalRect);
-        DrawBottomButtons(buttonBarRect);
+        Action deferredAction = DrawTerminal(terminalRect);
+        DrawBottomButtons(buttonBarRect, ref deferredAction);
+
+        if (deferredAction != null)
+            deferredAction();
 
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = GameFont.Small;
@@ -165,7 +212,7 @@ public sealed class Dialog_RebelRadio : Window
         Text.Anchor = TextAnchor.UpperLeft;
     }
 
-    private void DrawTerminal(Rect outerRect)
+    private Action DrawTerminal(Rect outerRect)
     {
         Widgets.DrawBoxSolidWithOutline(outerRect, TerminalBgColor, TerminalBorderColor, 2);
 
@@ -191,28 +238,78 @@ public sealed class Dialog_RebelRadio : Window
         Rect contentRect = new Rect(0f, 0f, contentWidth, Mathf.Max(viewRect.height, totalHeight));
         Widgets.BeginScrollView(viewRect, ref scrollPosition, contentRect);
 
+        Action deferredOptionClick = null;
         float curY = 0f;
         int visibleCount = GetVisibleEntryCount();
         for (int i = 0; i < visibleCount; i++)
         {
             TerminalEntry entry = entries[i];
             bool isCurrentReveal = i == revealEntryIndex;
-            string fullDisplay = FormatTextLine(entry.Text);
-            string display = isCurrentReveal
-                ? SliceRevealText(fullDisplay, (int)revealCharProgress)
-                : fullDisplay;
-            float h = Mathf.Max(22f, Text.CalcHeight(display, contentWidth));
-            Rect lineRect = new Rect(0f, curY, contentWidth, h);
-            GUI.color = entry.Tone == TextTone.Prompt ? TextPromptColor : TextNormalColor;
-            Widgets.Label(lineRect, display);
-            GUI.color = Color.white;
-            curY += h + EntryGap;
+
+            if (entry.Kind == EntryKind.Option)
+            {
+                bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
+                string fullDisplay = FormatOptionLine(entry, isLatest);
+                string display = isCurrentReveal
+                    ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                    : fullDisplay;
+                float textPadLeft = 10f;
+                float textWidth = Mathf.Max(40f, contentWidth - textPadLeft - 6f);
+                float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
+                float rowHeight = textHeight + OptionVerticalPad * 2f;
+                Rect rowRect = new Rect(0f, curY, contentWidth, rowHeight);
+
+                bool hovered = isLatest && Mouse.IsOver(rowRect);
+                if (hovered)
+                {
+                    Widgets.DrawBoxSolid(rowRect, ActiveOptionHoverBgColor);
+                    Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y + 2f, 3f, rowRect.height - 4f), ActiveOptionAccentColor);
+                }
+
+                if (isLatest)
+                    GUI.color = hovered ? ActiveOptionHoverColor : ActiveOptionColor;
+                else
+                    GUI.color = entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor;
+
+                Rect labelRect = new Rect(rowRect.x + textPadLeft, rowRect.y + OptionVerticalPad, textWidth, textHeight);
+                Widgets.Label(labelRect, display);
+                GUI.color = Color.white;
+
+                if (isLatest)
+                {
+                    if (Widgets.ButtonInvisible(rowRect) && deferredOptionClick == null)
+                    {
+                        TerminalEntry clickedEntry = entry;
+                        int expectedGroup = activeOptionGroupId;
+                        deferredOptionClick = () => ExecuteOption(clickedEntry, expectedGroup);
+                    }
+                }
+                else
+                {
+                    TooltipHandler.TipRegion(rowRect, "LastAutumn_KingdomRadioOptionExpired".Translate());
+                }
+
+                curY += rowHeight + EntryGap;
+            }
+            else
+            {
+                string fullDisplay = FormatTextLine(entry.Text);
+                string display = isCurrentReveal
+                    ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                    : fullDisplay;
+                float h = Mathf.Max(22f, Text.CalcHeight(display, contentWidth));
+                Rect lineRect = new Rect(0f, curY, contentWidth, h);
+                GUI.color = entry.Tone == TextTone.Prompt ? TextPromptColor : TextNormalColor;
+                Widgets.Label(lineRect, display);
+                GUI.color = Color.white;
+                curY += h + EntryGap;
+            }
         }
 
         Widgets.EndScrollView();
 
         Rect skipRect = new Rect(viewRect.x, viewRect.y, contentWidth, viewRect.height);
-        if (IsRevealing &&
+        if (IsRevealing && deferredOptionClick == null &&
             Event.current.type == EventType.MouseDown && Event.current.button == 0 &&
             skipRect.Contains(Event.current.mousePosition))
         {
@@ -221,9 +318,25 @@ public sealed class Dialog_RebelRadio : Window
         }
 
         GUI.color = Color.white;
+        return deferredOptionClick;
     }
 
-    private void DrawBottomButtons(Rect rect)
+    private void ExecuteOption(TerminalEntry clickedEntry, int expectedGroup)
+    {
+        if (clickedEntry == null || expectedGroup == 0 || activeOptionGroupId != expectedGroup ||
+            clickedEntry.GroupId != expectedGroup)
+        {
+            return;
+        }
+
+        CompletePendingReveal(notifyRevealCallbacks: true);
+        clickedEntry.WasChosen = true;
+        activeOptionGroupId = 0;
+        SoundDefOf.Click.PlayOneShotOnCamera();
+        clickedEntry.OnClick?.Invoke();
+    }
+
+    private void DrawBottomButtons(Rect rect, ref Action deferredAction)
     {
         int totalButtons = ActionButtonCount + 1;
         const float gap = 10f;
@@ -234,7 +347,8 @@ public sealed class Dialog_RebelRadio : Window
         if (Widgets.ButtonText(acceptQuestRect, "LastAutumn_RebelRadioAcceptQuest".Translate()))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
-            HandleAcceptQuest();
+            if (deferredAction == null)
+                deferredAction = HandleAcceptQuest;
         }
 
         string wipLabel = "LastAutumn_RebelRadioWipButton".Translate();
@@ -260,24 +374,67 @@ public sealed class Dialog_RebelRadio : Window
     private void HandleAcceptQuest()
     {
         CompletePendingReveal(notifyRevealCallbacks: true);
-        AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
+        activeOptionGroupId = 0;
 
-        if (!HasRegisteredRebelQuest())
-            AddText("LastAutumn_RebelRadioNoQuest".Translate(), TextTone.Normal);
-    }
-
-    private bool HasRegisteredRebelQuest()
-    {
-        ModContentPack radioMod = radioComp?.parent?.def?.modContentPack;
-        List<QuestScriptDef> allQuests = DefDatabase<QuestScriptDef>.AllDefsListForReading;
-        for (int i = 0; i < allQuests.Count; i++)
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        if (campaign != null && campaign.CanOfferSwitchThePrinceQuest())
         {
-            QuestScriptDef def = allQuests[i];
-            if (def.modContentPack == radioMod && def.HasModExtension<RebelQuest>())
-                return true;
+            PresentSwitchThePrinceOffer(campaign);
+            return;
         }
 
-        return false;
+        AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
+        AddText("LastAutumn_RebelRadioNoQuest".Translate(), TextTone.Normal);
+    }
+
+    private void PresentSwitchThePrinceOffer(LastAutumnCampaign campaign)
+    {
+        for (int i = 0; i < SwitchThePrinceOfferLineKeys.Length; i++)
+            AddText(SwitchThePrinceOfferLineKeys[i].Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SwitchThePrince_OptAccept".Translate(), () =>
+        {
+            for (int i = 0; i < SwitchThePrinceAcceptLineKeys.Length; i++)
+                AddText(SwitchThePrinceAcceptLineKeys[i].Translate(), TextTone.Normal);
+
+            campaign.TryStartSwitchThePrinceQuest(radioComp?.parent?.Map);
+        });
+        AddOption(groupId, "LastAutumn_SwitchThePrince_OptDecline".Translate(), () =>
+        {
+            for (int i = 0; i < SwitchThePrinceDeclineLineKeys.Length; i++)
+                AddText(SwitchThePrinceDeclineLineKeys[i].Translate(), TextTone.Normal);
+        });
+    }
+
+    private int BeginOptionGroup()
+    {
+        activeOptionGroupId = nextOptionGroupId++;
+        return activeOptionGroupId;
+    }
+
+    private void AddOption(int groupId, string label, Action onClick)
+    {
+        if (label.NullOrEmpty())
+            return;
+
+        bool wasIdle = !IsRevealing;
+        entries.Add(new TerminalEntry
+        {
+            Kind = EntryKind.Option,
+            Tone = TextTone.Normal,
+            Text = label,
+            GroupId = groupId,
+            OnClick = onClick
+        });
+
+        if (wasIdle)
+        {
+            revealCharProgress = 0f;
+            lastRevealUpdateTime = Time.realtimeSinceStartup;
+        }
+
+        scrollToBottomPending = true;
     }
 
     private void AddText(string text, TextTone tone = TextTone.Normal, Action onRevealComplete = null)
@@ -288,6 +445,7 @@ public sealed class Dialog_RebelRadio : Window
         bool wasIdle = !IsRevealing;
         entries.Add(new TerminalEntry
         {
+            Kind = EntryKind.Text,
             Tone = tone,
             Text = text,
             OnRevealComplete = onRevealComplete
@@ -345,7 +503,10 @@ public sealed class Dialog_RebelRadio : Window
         while (revealEntryIndex < entries.Count && budget > 0f)
         {
             TerminalEntry current = entries[revealEntryIndex];
-            float targetCost = Mathf.Max(1, CountVisibleChars(FormatTextLine(current.Text)));
+            string fullText = current.Kind == EntryKind.Option
+                ? FormatOptionLine(current, current.GroupId == activeOptionGroupId && activeOptionGroupId != 0)
+                : FormatTextLine(current.Text);
+            float targetCost = Mathf.Max(1, CountVisibleChars(fullText));
             float remaining = targetCost - revealCharProgress;
             if (budget >= remaining)
             {
@@ -376,16 +537,37 @@ public sealed class Dialog_RebelRadio : Window
         {
             TerminalEntry entry = entries[i];
             bool isCurrentReveal = i == revealEntryIndex;
-            string fullDisplay = FormatTextLine(entry.Text);
-            string display = isCurrentReveal
-                ? SliceRevealText(fullDisplay, (int)revealCharProgress)
-                : fullDisplay;
-            height += Mathf.Max(22f, Text.CalcHeight(display, contentWidth)) + EntryGap;
+
+            if (entry.Kind == EntryKind.Option)
+            {
+                bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
+                string fullDisplay = FormatOptionLine(entry, isLatest);
+                string display = isCurrentReveal
+                    ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                    : fullDisplay;
+                float textWidth = Mathf.Max(40f, contentWidth - 16f);
+                float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
+                height += textHeight + OptionVerticalPad * 2f + EntryGap;
+            }
+            else
+            {
+                string fullDisplay = FormatTextLine(entry.Text);
+                string display = isCurrentReveal
+                    ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                    : fullDisplay;
+                height += Mathf.Max(22f, Text.CalcHeight(display, contentWidth)) + EntryGap;
+            }
         }
         return height;
     }
 
     private static string FormatTextLine(string text) => ">> " + text;
+
+    private static string FormatOptionLine(TerminalEntry entry, bool isLatest)
+    {
+        string prefix = isLatest ? ">> " : (entry.WasChosen ? "[x] " : "    ");
+        return prefix + entry.Text;
+    }
 
     private static int CountVisibleChars(string fullText)
     {

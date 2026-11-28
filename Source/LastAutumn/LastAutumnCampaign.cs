@@ -53,6 +53,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool rebelDeliveryIssued;
     private List<PendingRebelSpecialComms> pendingRebelSpecialComms = new List<PendingRebelSpecialComms>();
     private bool introRebelRadioCommsScheduled;
+    private bool switchThePrinceIssued;
 
     public LastAutumnCampaign(Game game)
     {
@@ -100,6 +101,41 @@ public sealed class LastAutumnCampaign : GameComponent
             return;
 
         pendingRebelSpecialComms.Remove(comms);
+    }
+    internal bool SwitchThePrinceIssued => switchThePrinceIssued;
+    internal bool CanOfferSwitchThePrinceQuest() =>
+        !switchThePrinceIssued && LastAutumnDefs.LastAutumn_SwitchThePrince != null;
+    internal Quest TryStartSwitchThePrinceQuest(Map preferredMap = null)
+    {
+        if (!CanOfferSwitchThePrinceQuest())
+            return null;
+
+        Map map = preferredMap ?? tower?.Map ?? Find.AnyPlayerHomeMap;
+        if (map == null)
+            return null;
+
+        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_SwitchThePrince;
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return null;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
+        if (quest == null)
+            return null;
+
+        if (!quest.initiallyAccepted && !quest.PartsListForReading.Exists(part => part.PreventsAutoAccept) &&
+            QuestUtility.CanAcceptQuest(quest))
+        {
+            quest.SetInitiallyAccepted();
+        }
+
+        Find.QuestManager.Add(quest);
+        switchThePrinceIssued = true;
+        if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
+            QuestUtility.SendLetterQuestAvailable(quest);
+        return quest;
     }
     internal RebelContactChoice RebelContactDecision => rebelContactChoice;
     internal void SetRebelContactChoice(RebelContactChoice choice)
@@ -270,6 +306,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref rebelDeliveryIssued, "rebelDeliveryIssued");
         Scribe_Collections.Look(ref pendingRebelSpecialComms, "pendingRebelSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introRebelRadioCommsScheduled, "introRebelRadioCommsScheduled");
+        Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -316,6 +353,9 @@ public sealed class LastAutumnCampaign : GameComponent
 
             if (needsWinterTaxSchedule && quest.root == LastAutumnDefs.LastAutumn_WinterTax && !IsDebugTriggeredQuest(quest))
                 winterTaxIssued = true;
+
+            if (!switchThePrinceIssued && quest.root == LastAutumnDefs.LastAutumn_SwitchThePrince && !IsDebugTriggeredQuest(quest))
+                switchThePrinceIssued = true;
 
             if (quest.root == LastAutumnDefs.LastAutumn_MineralProspecting &&
                 quest.GetFirstPartOfType<QuestPart_Choice>() == null &&

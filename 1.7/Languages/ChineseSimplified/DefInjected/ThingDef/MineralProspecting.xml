@@ -4,4 +4,6 @@
   <LastAutumn_EnergyTowerBlueprintFrame.description>皇家工程院绘制的蓝图，记录了能量塔的框架结构。</LastAutumn_EnergyTowerBlueprintFrame.description>
   <LastAutumn_EnergyTowerBlueprintBoiler.label>能量塔蓝图-锅炉</LastAutumn_EnergyTowerBlueprintBoiler.label>
   <LastAutumn_EnergyTowerBlueprintBoiler.description>皇家工程院绘制的蓝图，记录了能量塔的锅炉结构。</LastAutumn_EnergyTowerBlueprintBoiler.description>
+  <LastAutumn_EnergyTowerBlueprintCore.label>能量塔升级蓝图-核心</LastAutumn_EnergyTowerBlueprintCore.label>
+  <LastAutumn_EnergyTowerBlueprintCore.description>皇家工程院绘制的蓝图，记录了能量塔炉芯的核心结构。</LastAutumn_EnergyTowerBlueprintCore.description>
 </LanguageData>

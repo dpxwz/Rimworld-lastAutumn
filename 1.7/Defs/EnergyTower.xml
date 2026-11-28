@@ -147,7 +147,7 @@
     </graphicData>
     <costList>
       <LastAutumn_PrefabricatedMaterial>2000</LastAutumn_PrefabricatedMaterial>
-      <LastAutumn_EnergyTowerBlueprintBoiler>1</LastAutumn_EnergyTowerBlueprintBoiler>
+      <LastAutumn_EnergyTowerBlueprintCore>1</LastAutumn_EnergyTowerBlueprintCore>
       <ComponentSpacer>20</ComponentSpacer>
       <LastAutumn_EnergyTowerCore>1</LastAutumn_EnergyTowerCore>
     </costList>

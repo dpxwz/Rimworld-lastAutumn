@@ -50,4 +50,10 @@
     <label>energy tower blueprint - boiler</label>
     <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's boiler.</description>
   </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
+    <defName>LastAutumn_EnergyTowerBlueprintCore</defName>
+    <label>energy tower blueprint - core</label>
+    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's furnace core.</description>
+  </ThingDef>
 </Defs>

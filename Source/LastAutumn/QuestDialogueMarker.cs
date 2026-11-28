@@ -24,6 +24,7 @@ internal static class QuestDialogueMarker
             LordJob_InteractiveVisitors visit => visit.CanTalkTo(__instance),
             LordJob_DeserterSearch search => search.CanTalkTo(__instance),
             LordJob_WinterTaxAuditor audit => audit.CanTalkTo(__instance),
+            LordJob_TransferStationGuard station => station.CanTalkTo(__instance),
             _ => false
         };
     }

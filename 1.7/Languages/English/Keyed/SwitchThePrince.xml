@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SwitchThePrinceName>The Bait and Switch</LastAutumn_SwitchThePrinceName>
+  <LastAutumn_SwitchThePrinceDescription>The Ratkin Rebel Army intercepted Ratkin Kingdom communications pointing to a Kingdom supply transfer station near {0}. They have high confidence that an energy tower core blueprint is stored there, and ask that you also steal a Kingdom personnel roster while you are inside.\n\nThe station is guarded by patrolling Ratkin Kingdom soldiers. You can sneak past them to pick the supply crates, present a forged rerouting order to trick the officer in charge, or assault the garrison directly. However, getting caught tampering, letting guards spot an opened crate, or allowing any guard to reach the working communications radio or flee the map will severely damage Kingdom goodwill and trigger recurring reinforcements once hostile.\n\nThis quest offers no additional reward. Acquiring the energy tower blueprint - core on site completes the quest, while the personnel roster is an optional objective. Note: reforming caravans is disabled here regardless of safety; you must leave by walking to the map edge.</LastAutumn_SwitchThePrinceDescription>
+
+  <LastAutumn_SwitchThePrince_Offer_Line1>...A job? Come to think of it, I actually do have one.</LastAutumn_SwitchThePrince_Offer_Line1>
+  <LastAutumn_SwitchThePrince_Offer_Line2>We recently intercepted a series of transmissions all pointing to a location near Project 143.</LastAutumn_SwitchThePrince_Offer_Line2>
+  <LastAutumn_SwitchThePrince_Offer_Line3>It looks like the Kingdom has set up a supply transfer station there.</LastAutumn_SwitchThePrince_Offer_Line3>
+  <LastAutumn_SwitchThePrince_Offer_Line4>And from what we intercepted, we're pretty confident it holds the energy tower upgrade blueprint you need.</LastAutumn_SwitchThePrince_Offer_Line4>
+  <LastAutumn_SwitchThePrince_Offer_Line5>Of course, we don't give away intel for free.</LastAutumn_SwitchThePrince_Offer_Line5>
+  <LastAutumn_SwitchThePrince_Offer_Line6>That transfer station also holds a Kingdom personnel roster we want.</LastAutumn_SwitchThePrince_Offer_Line6>
+  <LastAutumn_SwitchThePrince_Offer_Line7>If you promise to grab the personnel roster while you're there, we'll share the coordinates with you.</LastAutumn_SwitchThePrince_Offer_Line7>
+  <LastAutumn_SwitchThePrince_Offer_Line8>What do you say?</LastAutumn_SwitchThePrince_Offer_Line8>
+  <LastAutumn_SwitchThePrince_OptAccept>Sounds good, deal</LastAutumn_SwitchThePrince_OptAccept>
+  <LastAutumn_SwitchThePrince_Accept_Line1>OK, syncing the coordinates over now.</LastAutumn_SwitchThePrince_Accept_Line1>
+  <LastAutumn_SwitchThePrince_Accept_Line2>Don't forget the personnel roster we asked for.</LastAutumn_SwitchThePrince_Accept_Line2>
+  <LastAutumn_SwitchThePrince_OptDecline>We don't have the bandwidth for this right now</LastAutumn_SwitchThePrince_OptDecline>
+  <LastAutumn_SwitchThePrince_Decline_Line1>That's a shame.</LastAutumn_SwitchThePrince_Decline_Line1>
+  <LastAutumn_SwitchThePrince_Decline_Line2>The intel isn't going anywhere, though you'd better decide before the Kingdom decides to pack up and move.</LastAutumn_SwitchThePrince_Decline_Line2>
+  <LastAutumn_SwitchThePrince_Decline_Line3>Opportunity doesn't wait.</LastAutumn_SwitchThePrince_Decline_Line3>
+
+  <LastAutumn_SabotageOutpostRadio>Sabotage communications radio</LastAutumn_SabotageOutpostRadio>
+  <LastAutumn_CannotSabotageRadioNoConstruction>incapable of construction</LastAutumn_CannotSabotageRadioNoConstruction>
+  <LastAutumn_OutpostRadioStatusOperational>Status: Operational</LastAutumn_OutpostRadioStatusOperational>
+  <LastAutumn_OutpostRadioStatusBroken>Status: Sabotaged (cannot transmit)</LastAutumn_OutpostRadioStatusBroken>
+  <LastAutumn_OutpostRadioSabotageProgress>Sabotage progress: {0}</LastAutumn_OutpostRadioSabotageProgress>
+  <LastAutumn_OutpostRadioSabotaged>The Kingdom communications radio has been sabotaged and can no longer call for support.</LastAutumn_OutpostRadioSabotaged>
+
+  <LastAutumn_StationOfficerTalk>Talk to {0}</LastAutumn_StationOfficerTalk>
+  <LastAutumn_StationOfficerDialogueTitle>Transfer Station Officer</LastAutumn_StationOfficerDialogueTitle>
+  <LastAutumn_StationOfficerDialogue>{0} oversees cargo handoffs at this Kingdom supply transfer station. If you carry a forged rerouting order, you can try to claim the shipment for Project 143.</LastAutumn_StationOfficerDialogue>
+  <LastAutumn_StationOfficerPresentOrder>Present forged rerouting order (claim the Academy rerouted this shipment to Project 143)</LastAutumn_StationOfficerPresentOrder>
+  <LastAutumn_StationOfficerMissingOrder>Must be carrying a forged rerouting order.</LastAutumn_StationOfficerMissingOrder>
+  <LastAutumn_StationOfficerCheckingRadio>{0} accepted the rerouting order and is heading to the Kingdom communications radio to verify it with headquarters.</LastAutumn_StationOfficerCheckingRadio>
+  <LastAutumn_StationOfficerRadioBrokenGrant>{0} remarks that the communications radio is broken and cannot verify the order, deciding to hand the supplies over instead and heading to the target crate.</LastAutumn_StationOfficerRadioBrokenGrant>
+  <LastAutumn_StationOfficerOpenedBlueprintCrate>{0} unlocked and opened the supply crate containing the energy tower blueprint - core.</LastAutumn_StationOfficerOpenedBlueprintCrate>
+  <LastAutumn_StationOfficerOrderRejectedLabel>Rerouting order rejected</LastAutumn_StationOfficerOrderRejectedLabel>
+  <LastAutumn_StationOfficerOrderRejectedText>After checking with headquarters over the Kingdom communications radio, {0} confirmed no such order exists and rejected the document! Ratkin Kingdom goodwill dropped by {1}.</LastAutumn_StationOfficerOrderRejectedText>
+
+  <LastAutumn_TransferStationCaughtTamperingMsg>Warning: {0} spotted {1} tampering or attacking property! Ratkin Kingdom goodwill dropped by {2}.</LastAutumn_TransferStationCaughtTamperingMsg>
+  <LastAutumn_TransferStationOpenCrateSpottedLabel>Opened supply crate discovered</LastAutumn_TransferStationOpenCrateSpottedLabel>
+  <LastAutumn_TransferStationOpenCrateSpottedText>Warning: {0} spotted an opened supply crate! Ratkin Kingdom goodwill dropped by {1}. Unless already hostile, the guards will immediately attempt to subdue and abduct your colonists on site!</LastAutumn_TransferStationOpenCrateSpottedText>
+  <LastAutumn_StationGuardFallbackName>A Kingdom soldier</LastAutumn_StationGuardFallbackName>
+  <LastAutumn_TransferStationSupportCalledLabel>Kingdom comms: {0} called for reinforcements</LastAutumn_TransferStationSupportCalledLabel>
+  <LastAutumn_TransferStationSupportCalledText>{0} reached the Kingdom communications radio and called for reinforcements! Ratkin Kingdom goodwill has immediately plummeted to -100, and reinforcement waves will keep arriving until you leave the map.</LastAutumn_TransferStationSupportCalledText>
+  <LastAutumn_TransferStationGuardEscapedLabel>Kingdom comms: {0} escaped and called for support</LastAutumn_TransferStationGuardEscapedLabel>
+  <LastAutumn_TransferStationGuardEscapedText>{0} escaped the map and alerted the Kingdom! Ratkin Kingdom goodwill has immediately plummeted to -100, and reinforcement waves will keep arriving until you leave the map.</LastAutumn_TransferStationGuardEscapedText>
+
+  <LastAutumn_TransferStationColonistKidnapped>{0} has been abducted off the map by Kingdom soldiers and is now missing!</LastAutumn_TransferStationColonistKidnapped>
+  <LastAutumn_SwitchThePrinceAllKidnappedLabel>Quest failed: All colonists missing</LastAutumn_SwitchThePrinceAllKidnappedLabel>
+  <LastAutumn_SwitchThePrinceAllKidnappedText>Every colonist at the supply transfer station was subdued and abducted by Kingdom soldiers. All of them are now missing, and the quest has failed.</LastAutumn_SwitchThePrinceAllKidnappedText>
+  <LastAutumn_SwitchThePrinceBlueprintLostLabel>Quest failed: Blueprint lost</LastAutumn_SwitchThePrinceBlueprintLostLabel>
+  <LastAutumn_SwitchThePrinceBlueprintLostText>The energy tower blueprint - core at the supply transfer station has been destroyed or lost. The quest has failed.</LastAutumn_SwitchThePrinceBlueprintLostText>
+
+  <LastAutumn_TransferStationReinforcementsInbound>Warning: The Ratkin Kingdom is now hostile. Reinforcement waves will arrive every 6 hours until you leave the map!</LastAutumn_TransferStationReinforcementsInbound>
+  <LastAutumn_TransferStationReinforcementLabel>Kingdom reinforcements arrived</LastAutumn_TransferStationReinforcementLabel>
+  <LastAutumn_TransferStationReinforcementText>A reinforcement wave dispatched by {0} has arrived at the transfer station and is immediately attacking!</LastAutumn_TransferStationReinforcementText>
+  <LastAutumn_TransferStationReinforcementCountdown>Next Kingdom reinforcement wave in: {0}</LastAutumn_TransferStationReinforcementCountdown>
+</LanguageData>

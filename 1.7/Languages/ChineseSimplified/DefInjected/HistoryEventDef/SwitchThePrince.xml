@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_TransferStationCaughtTampering.label>在王国物资中转站进行破坏或偷窃被发现</LastAutumn_TransferStationCaughtTampering.label>
+  <LastAutumn_TransferStationOpenCrateSpotted.label>王国物资中转站物资箱被盗开</LastAutumn_TransferStationOpenCrateSpotted.label>
+  <LastAutumn_TransferStationForgedOrderRejected.label>向王国物资中转站出示伪造改道令</LastAutumn_TransferStationForgedOrderRejected.label>
+  <LastAutumn_TransferStationCalledSupport.label>王国物资中转站呼叫支援</LastAutumn_TransferStationCalledSupport.label>
+  <LastAutumn_TransferStationGuardEscaped.label>王国物资中转站守军逃脱上报遇袭</LastAutumn_TransferStationGuardEscaped.label>
+</LanguageData>

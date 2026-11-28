@@ -111,6 +111,17 @@ public sealed class Building_SupplyCrate : Building
         return true;
     }
 
+    internal void UnlockAndOpenByAuthorized(IntVec3? dropCell = null)
+    {
+        if (state == SupplyCrateState.Open && lootDropped)
+            return;
+
+        workDone = lockpickWork;
+        SetState(SupplyCrateState.Open);
+        DropLoot(dropCell ?? Position);
+        QuestUtility.SendQuestTargetSignals(questTags, "Unlocked");
+    }
+
     private void CompleteUnlock(Pawn worker)
     {
         workDone = lockpickWork;
