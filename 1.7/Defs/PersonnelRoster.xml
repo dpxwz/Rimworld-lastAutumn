@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>LastAutumn_PersonnelRoster</defName>
+    <label>personnel roster</label>
+    <description>A single sheet clamped to a worn clipboard. Names are penciled in rows, but the handwriting is too cramped to make out.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/PersonnelRoster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Personnel roster</title>
+  <g transform="rotate(12 64 64)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Pressboard, with a dark exposed edge along the bottom. -->
+    <path d="M32 14 93 14 Q98 14 98 19 L100 108 Q100 112 96 113 L35 115 Q30 115 30 111 L28 20 Q28 15 32 14Z"
+          fill="#584332" stroke="#282520" stroke-width="3.4"/>
+    <path d="M32 16 93 16 Q96 16 96 19 L97 106 Q97 109 94 109 L34 111 Q32 111 32 108 L30 20 Q30 17 32 16Z"
+          fill="#90704e"/>
+    <path d="M32 17 91 17 M32 24 33 64" fill="none" stroke="#b18e64" stroke-width="1.6"/>
+    <!-- One sheet, with the lower corner turned up. -->
+    <path d="M36 26 92 24 94 94 84 105 37 107Z" fill="#654e39"/>
+    <path d="M35 23 90 22 92 92 Q87 99 81 102 L36 104Z" fill="#ded6bc" stroke="#665d4b" stroke-width="1.35"/>
+    <path d="M36 24 89 23 89 26 37 28Z" fill="#eee6ce"/>
+    <path d="M80 102 Q83 98 82 92 Q87 93 92 92 Q88 98 80 102Z" fill="#b0a68a" stroke="#736b58" stroke-width="1"/>
+    <!-- Printed heading, followed by short, uneven pen strokes in two columns. -->
+    <g fill="none">
+      <path d="M42 37 56 36.5 M60 36.5 67 36" stroke="#504c41" stroke-width="2.7"/>
+      <path d="M42 41 83 40" stroke="#9f9781" stroke-width="1.1"/>
+      <path d="M46 47q2-2 3-.2t4-.7l5 .2 m4-.6 4-.5
+               M46 56l3-1.6q1 2 4 .5l3-.2 m3 .1 4-1
+               M46 65q2-2 3-.5t4-.5l6-.3 m3-.4 5-.4
+               M46 74l3-1.3 2 .6 4-1.3 m3 .5 4-.5
+               M47 83q2-1.8 3-.4t3-.4l5-.3"
+            stroke="#777365" stroke-width="1.9"/>
+      <path d="M73 46l3 .3 5-1.1 M73 55l4-1 3 .3 M73 64l4 .1 6-1 M74 73l6-.8 M74 82l3-.2"
+            stroke="#8b8572" stroke-width="1.65"/>
+      <path d="M42 47h.4 M42 56h.4 M42 65h.4 M42.5 74h.4 M43 83h.4"
+            stroke="#746e5d" stroke-width="2"/>
+    </g>
+    <!-- Faded rectangular clerk's stamp. -->
+    <g transform="rotate(-9 54 93)" fill="none" stroke="#a07662">
+      <path d="M44 90h18v6H44Z" stroke-width="1.35"/>
+      <path d="M47 93h4m3 0h5" stroke-width="1.25"/>
+    </g>
+    <!-- Steel spring clip. The punched hole shows through to the background. -->
+    <path d="M48 21 51 17 55 16 Q56 8 63 8 Q70 8 71 16 L76 17 78 21 78 27 48 28Z
+             M60.5 14a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0Z"
+          fill="#8b9290" fill-rule="evenodd" stroke="#303331" stroke-width="2.6"/>
+    <path d="M51 19.5 55 18.5 M57 13q2-4 6-4" fill="none" stroke="#c8cbc0" stroke-width="1.7"/>
+    <path d="M47 21 79 20.5 79 26 47.5 27Z" fill="#646b69" stroke="#333735" stroke-width="1.8"/>
+    <path d="M49 22.5 77 22" fill="none" stroke="#b8bcb1" stroke-width="1.6"/>
+  </g>
+</svg>
