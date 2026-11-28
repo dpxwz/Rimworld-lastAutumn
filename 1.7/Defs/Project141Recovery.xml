@@ -59,6 +59,11 @@
     <label>damaged energy tower</label>
     <description>The boiler is cold and the tower has fallen silent. Its engineering archive may still hold a usable blueprint.</description>
     <thingClass>LastAutumn.Building_DamagedEnergyTower</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <uiOrder>3280</uiOrder>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_DevEnergyTower</li>
+    </placeWorkers>
     <graphicData>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Damaged</texPath>
       <graphicClass>Graphic_Single</graphicClass>

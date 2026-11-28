@@ -2,6 +2,16 @@
 <LanguageData>
   <LastAutumn_EnergyTower.label>能量塔</LastAutumn_EnergyTower.label>
   <LastAutumn_EnergyTower.description>最后的秋天的核心建设工程。</LastAutumn_EnergyTower.description>
+  <LastAutumn_EnergyTowerFoundation.label>能量塔（基座）</LastAutumn_EnergyTowerFoundation.label>
+  <LastAutumn_EnergyTowerFoundation.description>用于测试的固定阶段能量塔。</LastAutumn_EnergyTowerFoundation.description>
+  <LastAutumn_EnergyTowerRig.label>能量塔（施工井架）</LastAutumn_EnergyTowerRig.label>
+  <LastAutumn_EnergyTowerRig.description>用于测试的固定阶段能量塔。</LastAutumn_EnergyTowerRig.description>
+  <LastAutumn_EnergyTowerBoiler.label>能量塔（锅炉）</LastAutumn_EnergyTowerBoiler.label>
+  <LastAutumn_EnergyTowerBoiler.description>用于测试的固定阶段能量塔。</LastAutumn_EnergyTowerBoiler.description>
+  <LastAutumn_EnergyTowerFurnaceCore.label>能量塔（炉芯）</LastAutumn_EnergyTowerFurnaceCore.label>
+  <LastAutumn_EnergyTowerFurnaceCore.description>用于测试的固定阶段能量塔。</LastAutumn_EnergyTowerFurnaceCore.description>
+  <LastAutumn_EnergyTowerComplete.label>能量塔（完工塔体）</LastAutumn_EnergyTowerComplete.label>
+  <LastAutumn_EnergyTowerComplete.description>用于测试的固定阶段能量塔。</LastAutumn_EnergyTowerComplete.description>
   <LastAutumn_EnergyTowerCore.label>能量塔核心</LastAutumn_EnergyTowerCore.label>
   <LastAutumn_EnergyTowerCore.description>用于建造能量塔炉芯的核心部件。</LastAutumn_EnergyTowerCore.description>
   <LastAutumn_EnergyTowerUpgradeRig.label>能量塔升级（施工井架）</LastAutumn_EnergyTowerUpgradeRig.label>

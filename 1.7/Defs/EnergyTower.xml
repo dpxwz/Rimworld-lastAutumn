@@ -7,9 +7,7 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
-  <ThingDef ParentName="BuildingBase">
-    <defName>LastAutumn_EnergyTower</defName>
-    <label>energy tower</label>
+  <ThingDef ParentName="BuildingBase" Name="LastAutumn_EnergyTowerBase" Abstract="True">
     <description>The central construction project of The Last Autumn.</description>
     <thingClass>LastAutumn.Building_EnergyTower</thingClass>
     <graphicData>
@@ -61,6 +59,82 @@
         <baseEfficiency>1</baseEfficiency>
       </li>
     </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_EnergyTowerBase">
+    <defName>LastAutumn_EnergyTower</defName>
+    <label>energy tower</label>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_EnergyTowerBase" Name="LastAutumn_DevEnergyTower" Abstract="True">
+    <description>An energy tower placed at a fixed stage for testing.</description>
+    <designationCategory>Temperature</designationCategory>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_DevEnergyTower</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_DevEnergyTower">
+    <defName>LastAutumn_EnergyTowerFoundation</defName>
+    <label>energy tower (foundation)</label>
+    <uiOrder>3230</uiOrder>
+    <modExtensions>
+      <li Class="LastAutumn.EnergyTowerStage">
+        <chapter>LastAutumn_Chapter1</chapter>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_DevEnergyTower">
+    <defName>LastAutumn_EnergyTowerRig</defName>
+    <label>energy tower (construction rig)</label>
+    <uiOrder>3240</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="LastAutumn.EnergyTowerStage">
+        <chapter>LastAutumn_Chapter2</chapter>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_DevEnergyTower">
+    <defName>LastAutumn_EnergyTowerBoiler</defName>
+    <label>energy tower (boiler)</label>
+    <uiOrder>3250</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Boiler</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="LastAutumn.EnergyTowerStage">
+        <chapter>LastAutumn_Chapter3</chapter>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_DevEnergyTower">
+    <defName>LastAutumn_EnergyTowerFurnaceCore</defName>
+    <label>energy tower (furnace core)</label>
+    <uiOrder>3260</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="LastAutumn.EnergyTowerStage">
+        <chapter>LastAutumn_Chapter4</chapter>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_DevEnergyTower">
+    <defName>LastAutumn_EnergyTowerComplete</defName>
+    <label>energy tower (completed tower)</label>
+    <uiOrder>3270</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Complete</texPath>
+    </graphicData>
+    <modExtensions>
+      <li Class="LastAutumn.EnergyTowerStage">
+        <chapter>LastAutumn_Chapter5</chapter>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="ResourceBase">

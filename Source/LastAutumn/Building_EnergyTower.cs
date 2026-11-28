@@ -15,7 +15,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     public CompTowerCoal CoalComp => coalComp ??= GetComp<CompTowerCoal>();
 
-    public ChapterDef Chapter
+    public ChapterDef Chapter => def.GetModExtension<EnergyTowerStage>()?.chapter ?? CampaignChapter;
+
+    private ChapterDef CampaignChapter
     {
         get
         {
@@ -197,7 +199,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
                 CoalEfficiency.ToStringPercent("F0"));
         }
         LastAutumnConcealment concealment = Current.Game?.GetComponent<LastAutumnConcealment>();
-        if (concealment?.Enabled == true)
+        if (concealment?.Enabled == true && CampaignChapter != null)
         {
             status += "\n" + "LastAutumn_TowerConcealmentStatus".Translate(
                 concealment.Concealment.ToStringPercent("F1"),
@@ -214,7 +216,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
         foreach (Gizmo gizmo in base.GetGizmos())
             yield return gizmo;
 
-        ChapterDef next = Chapter?.nextChapter;
+        ChapterDef next = CampaignChapter?.nextChapter;
         if (next == null || Faction != Faction.OfPlayer || !Spawned)
             yield break;
 
@@ -297,6 +299,21 @@ public sealed class Building_EnergyTower : Building_HeatSource
             Find.Selector.Select(project);
         }
     }
+}
+
+public sealed class EnergyTowerStage : DefModExtension
+{
+    public ChapterDef chapter;
+}
+
+public sealed class PlaceWorker_DevEnergyTower : PlaceWorker
+{
+    // Vanilla shows every build designator in god mode before consulting place workers.
+    public override bool IsBuildDesignatorVisible(BuildableDef def) => false;
+
+    public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot,
+        Map map, Thing thingToIgnore = null, Thing thing = null) =>
+        Prefs.DevMode && DebugSettings.godMode;
 }
 
 public sealed class Building_EnergyTowerUpgrade : Building

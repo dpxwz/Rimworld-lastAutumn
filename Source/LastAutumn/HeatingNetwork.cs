@@ -177,7 +177,7 @@ public sealed class HeatingNetwork : MapComponent
         public readonly HashSet<Building_HeatingNode> Nodes = new();
         public readonly List<Building_HeatSource> Sources = new();
         public readonly List<Building_HeatConsumer> Consumers = new();
-        public Building_EnergyTower Tower;
+        public readonly List<Building_EnergyTower> Towers = new();
         public int PipeCount;
         public float FixedSupply;
         public float ActualSupply;
@@ -194,27 +194,21 @@ public sealed class HeatingNetwork : MapComponent
             return supply;
         }
 
-        public float ReadFixedRatedCapacity()
+        public float ReadRatedCapacity()
         {
             float capacity = 0f;
             foreach (Building_HeatSource source in Sources)
-            {
-                if (source is not Building_EnergyTower)
-                    capacity += Mathf.Max(0f, source.MaxHeatOutputPerSecond);
-            }
+                capacity += Mathf.Max(0f, source.MaxHeatOutputPerSecond);
             return capacity;
         }
 
-        public float ReadAvailableSupply()
+        public float ReadAvailableTowerSupply()
         {
-            float supply = ReadFixedSupply();
-            if (Tower != null)
-                supply += Mathf.Max(0f, Tower.AvailableHeatOutputPerSecond);
+            float supply = 0f;
+            foreach (Building_EnergyTower tower in Towers)
+                supply += Mathf.Max(0f, tower.AvailableHeatOutputPerSecond);
             return supply;
         }
-
-        public float ReadRatedCapacity() =>
-            ReadFixedRatedCapacity() + Mathf.Max(0f, Tower?.MaxHeatOutputPerSecond ?? 0f);
     }
 
     private readonly List<Building_HeatingNode>[] cellNodes;
@@ -513,7 +507,8 @@ public sealed class HeatingNetwork : MapComponent
             }
 
             NetworkSnapshot snapshot = ComputeSnapshot(network);
-            Building_HeatingNode anchor = network.Tower ?? (Building_HeatingNode)(network.Sources.Count > 0 ? network.Sources[0] : network.Consumers[0]);
+            Building_HeatingNode anchor = network.Towers.Count > 0 ? network.Towers[0]
+                : network.Sources.Count > 0 ? network.Sources[0] : network.Consumers[0];
             entries.Add(new NetworkOverviewEntry(
                 snapshot,
                 new List<Building_HeatSource>(network.Sources),
@@ -662,10 +657,11 @@ public sealed class HeatingNetwork : MapComponent
         {
             network.FixedSupply = network.ReadFixedSupply();
             network.Demand = 0f;
-            network.Tower?.ResetCurrentOutput();
 
             if (network.Consumers.Count == 0)
             {
+                foreach (Building_EnergyTower energyTower in network.Towers)
+                    energyTower.ResetCurrentOutput();
                 network.ActualSupply = network.FixedSupply;
                 continue;
             }
@@ -680,13 +676,12 @@ public sealed class HeatingNetwork : MapComponent
                 activeConsumers.Add(consumer);
             }
 
-            float towerOutput = 0f;
-            if (network.Tower != null)
+            network.ActualSupply = network.FixedSupply;
+            foreach (Building_EnergyTower energyTower in network.Towers)
             {
-                float needed = Mathf.Max(0f, network.Demand - network.FixedSupply);
-                towerOutput = network.Tower.ConsumeCoalForHeatDemand(needed);
+                float needed = Mathf.Max(0f, network.Demand - network.ActualSupply);
+                network.ActualSupply += energyTower.ConsumeCoalForHeatDemand(needed);
             }
-            network.ActualSupply = network.FixedSupply + towerOutput;
 
             if (network.Demand > 0f)
             {
@@ -811,7 +806,7 @@ public sealed class HeatingNetwork : MapComponent
     private NetworkSnapshot ComputeSnapshot(PipeNetwork network)
     {
         float fixedSupply = network.ReadFixedSupply();
-        float towerAvailable = network.Tower != null ? Mathf.Max(0f, network.Tower.AvailableHeatOutputPerSecond) : 0f;
+        float towerAvailable = network.ReadAvailableTowerSupply();
         float availableSupply = fixedSupply + towerAvailable;
         float ratedCapacity = network.ReadRatedCapacity();
 
@@ -1071,17 +1066,13 @@ public sealed class HeatingNetwork : MapComponent
                     nodeNetworks[node] = network;
                     if (node is Building_HeatSource source)
                     {
+                        network.Sources.Add(source);
                         if (source is Building_EnergyTower energyTower)
                         {
                             if (energyTower == tower)
-                            {
-                                network.Sources.Add(energyTower);
-                                network.Tower = energyTower;
-                            }
-                        }
-                        else
-                        {
-                            network.Sources.Add(source);
+                                network.Towers.Insert(0, energyTower);
+                            else
+                                network.Towers.Add(energyTower);
                         }
                     }
                     else if (node is Building_HeatConsumer consumer)
