@@ -518,6 +518,90 @@ public sealed class Dialog_KingdomRadio : Window
         }
 
         AddText(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
+        AppendRoyalHearingOptions(campaign);
+    }
+
+    private void AppendRoyalHearingOptions(LastAutumnCampaign campaign)
+    {
+        if (campaign == null)
+            return;
+
+        if (campaign.CanShowApplyBoilerBlueprintOption)
+        {
+            int groupId = BeginOptionGroup();
+            AddOption(groupId, "LastAutumn_RoyalHearing_OptApplyBlueprint".Translate(),
+                () => HandleApplyBoilerBlueprint(campaign));
+            return;
+        }
+
+        if (campaign.CanShowRoyalHearingDepartmentOptions)
+        {
+            int groupId = BeginOptionGroup();
+            if (!campaign.RoyalHearingInteriorIssued)
+            {
+                AddOption(groupId, "LastAutumn_RoyalHearing_OptContactInterior".Translate(),
+                    () => HandleContactRoyalHearingDepartment(campaign, RoyalHearingDepartment.Interior));
+            }
+            if (!campaign.RoyalHearingInspectorateIssued)
+            {
+                AddOption(groupId, "LastAutumn_RoyalHearing_OptContactInspectorate".Translate(),
+                    () => HandleContactRoyalHearingDepartment(campaign, RoyalHearingDepartment.Inspectorate));
+            }
+            if (!campaign.RoyalHearingEngineeringIssued)
+            {
+                AddOption(groupId, "LastAutumn_RoyalHearing_OptContactEngineering".Translate(),
+                    () => HandleContactRoyalHearingDepartment(campaign, RoyalHearingDepartment.Engineering));
+            }
+        }
+    }
+
+    private void HandleApplyBoilerBlueprint(LastAutumnCampaign campaign)
+    {
+        if (campaign == null || !CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        campaign.MarkRoyalHearingAppliedForBlueprint();
+        AddText("LastAutumn_RoyalHearing_ApplyReply1".Translate(), TextTone.Normal);
+        AddText("LastAutumn_RoyalHearing_ApplyReply2".Translate(), TextTone.Normal);
+        AddText("LastAutumn_RoyalHearing_ApplyReply3".Translate(), TextTone.Normal);
+        AddText("LastAutumn_RoyalHearing_ApplyReply4".Translate(), TextTone.Normal);
+        AddText("LastAutumn_RoyalHearing_ApplyReply5".Translate(), TextTone.Normal);
+        AddText("LastAutumn_RoyalHearing_ApplyReply6".Translate(), TextTone.Normal);
+
+        AppendRoyalHearingOptions(campaign);
+    }
+
+    private void HandleContactRoyalHearingDepartment(LastAutumnCampaign campaign, RoyalHearingDepartment department)
+    {
+        if (campaign == null || !CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        Quest quest = campaign.TryStartRoyalHearingSubQuest(department, map);
+        if (quest == null)
+        {
+            AddText("LastAutumn_KingdomRadioNoQuest".Translate(), TextTone.Warning);
+        }
+        else
+        {
+            string replyKey = department switch
+            {
+                RoyalHearingDepartment.Interior => "LastAutumn_RoyalHearing_InteriorChannelReply",
+                RoyalHearingDepartment.Inspectorate => "LastAutumn_RoyalHearing_InspectorateChannelReply",
+                RoyalHearingDepartment.Engineering => "LastAutumn_RoyalHearing_EngineeringChannelReply",
+                _ => null
+            };
+            if (!string.IsNullOrEmpty(replyKey))
+                AddText(replyKey.Translate(), TextTone.Normal);
+            AddText("LastAutumn_KingdomRadioQuestReceived".Translate(quest.name), TextTone.Success);
+        }
+
+        AppendRoyalHearingOptions(campaign);
     }
 
     private void PresentSpecialComms(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms, bool isOpening)

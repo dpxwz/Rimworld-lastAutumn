@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_RoyalHearingThreeSeals</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_RoyalHearingThreeSeals" />
+  </QuestScriptDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_RoyalHearingInterior</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_RoyalHearingInterior" />
+  </QuestScriptDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_RoyalHearingInspectorate</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_RoyalHearingInspectorate" />
+  </QuestScriptDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_RoyalHearingEngineering</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_RoyalHearingEngineering" />
+  </QuestScriptDef>
+</Defs>

@@ -246,7 +246,9 @@ public sealed class JobDriver_UpgradeEnergyTower : JobDriver_ConstructFinishFram
                 if (speed > 0f)
                 {
                     float ticksWorked = EnergyTowerConstruction.AddWork(frame, limit, speed, delta);
-                    if (frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore)
+                    if (frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler)
+                        Current.Game.GetComponent<LastAutumnCampaign>().NotifyBoilerProgress(frame);
+                    else if (frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore)
                         Current.Game.GetComponent<LastAutumnCampaign>().NotifyCoreProgress(frame);
                     pawn.skills?.Learn(SkillDefOf.Construction, 0.25f * ticksWorked);
                 }

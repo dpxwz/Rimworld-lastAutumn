@@ -29,6 +29,11 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_PersonnelRoster;
     public static ThingDef LastAutumn_ForgedReroutingOrder;
     public static ThingDef LastAutumn_SteamHub;
+    public static ThingDef LastAutumn_OverloadedSteamHub;
+    public static QuestScriptDef LastAutumn_RoyalHearingThreeSeals;
+    public static QuestScriptDef LastAutumn_RoyalHearingInterior;
+    public static QuestScriptDef LastAutumn_RoyalHearingInspectorate;
+    public static QuestScriptDef LastAutumn_RoyalHearingEngineering;
     public static ThingDef LastAutumn_CastRadiatorSmall;
     public static ThingDef LastAutumn_HeatingPipe;
     public static ThingDef LastAutumn_OutpostKingdomRadio;

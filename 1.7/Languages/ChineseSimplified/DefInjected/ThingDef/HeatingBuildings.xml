@@ -26,6 +26,8 @@
   <LastAutumn_AdvancedWallRadiatorLong.description>沿长边紧贴墙面安装。用供暖管道接通热源后为房间升温。</LastAutumn_AdvancedWallRadiatorLong.description>
   <LastAutumn_SteamHub.label>蒸汽枢纽</LastAutumn_SteamHub.label>
   <LastAutumn_SteamHub.description>小型热源。接入供暖管道后可向暖气片供热。</LastAutumn_SteamHub.description>
+  <LastAutumn_OverloadedSteamHub.label>过载蒸汽枢纽</LastAutumn_OverloadedSteamHub.label>
+  <LastAutumn_OverloadedSteamHub.description>皇家工程院提供的实验型过载蒸汽枢纽。煤矿消耗量与供热量均为普通蒸汽枢纽的三倍，仅能通过工程院任务提供的纪念碑蓝图建造，且运行时有概率自发性起火。</LastAutumn_OverloadedSteamHub.description>
   <LastAutumn_SteamGeneratorSmall.label>小型蒸汽发电机（1×1）</LastAutumn_SteamGeneratorSmall.label>
   <LastAutumn_SteamGeneratorSmall.description>接入供暖管道，消耗热量以产出电力。不受“冰气时代”导致的发电量降低影响。</LastAutumn_SteamGeneratorSmall.description>
   <LastAutumn_SteamGeneratorLarge.label>大型蒸汽发电机（2×2）</LastAutumn_SteamGeneratorLarge.label>

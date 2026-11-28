@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Overloaded steam hub -->
+  <LastAutumn_OverloadedSteamHubSpontaneousFire>The overloaded steam hub has spontaneously caught fire from overheating!</LastAutumn_OverloadedSteamHubSpontaneousFire>
+  <LastAutumn_OverloadedSteamHubRequiresBlueprint>The overloaded steam hub can only be built using the monument blueprint provided by the Royal Academy of Engineering.</LastAutumn_OverloadedSteamHubRequiresBlueprint>
+  <LastAutumn_OverloadedSteamHubOnlyOneAllowed>Another overloaded steam hub or its construction blueprint already exists on this map.</LastAutumn_OverloadedSteamHubOnlyOneAllowed>
+
+  <!-- Kingdom radio: Royal Hearing options and dialogue -->
+  <LastAutumn_RoyalHearing_OptApplyBlueprint>Apply for Energy Tower upgrade blueprint</LastAutumn_RoyalHearing_OptApplyBlueprint>
+  <LastAutumn_RoyalHearing_OptContactInterior>Contact Ministry of the Interior</LastAutumn_RoyalHearing_OptContactInterior>
+  <LastAutumn_RoyalHearing_OptContactInspectorate>Contact the Inspectorate</LastAutumn_RoyalHearing_OptContactInspectorate>
+  <LastAutumn_RoyalHearing_OptContactEngineering>Contact Academy of Engineering</LastAutumn_RoyalHearing_OptContactEngineering>
+
+  <LastAutumn_RoyalHearing_ApplyReply1>An upgrade blueprint? ...Ah, the energy tower boiler blueprint, right.</LastAutumn_RoyalHearing_ApplyReply1>
+  <LastAutumn_RoyalHearing_ApplyReply2>Hiss—</LastAutumn_RoyalHearing_ApplyReply2>
+  <LastAutumn_RoyalHearing_ApplyReply3>It can be approved, but every ministry in the capital is fighting for credit and dodging blame right now.</LastAutumn_RoyalHearing_ApplyReply3>
+  <LastAutumn_RoyalHearing_ApplyReply4>The boiler blueprint requires joint signatures from the Academy of Engineering, the Inspectorate, and the Finance Ministry before the quartermasters will release it.</LastAutumn_RoyalHearing_ApplyReply4>
+  <LastAutumn_RoyalHearing_ApplyReply5>So you'll have to negotiate with all three departments yourself.</LastAutumn_RoyalHearing_ApplyReply5>
+  <LastAutumn_RoyalHearing_ApplyReply6>Hold on, I'll sync their communications channels over to you.</LastAutumn_RoyalHearing_ApplyReply6>
+
+  <LastAutumn_RoyalHearing_InteriorChannelReply>Connected to the Ministry of the Interior channel. They demand a free donation of sculptures meeting their standards in exchange for their seal.</LastAutumn_RoyalHearing_InteriorChannelReply>
+  <LastAutumn_RoyalHearing_InspectorateChannelReply>Connected to the Inspectorate channel. They demand a free donation of weapons meeting their standards in exchange for their seal.</LastAutumn_RoyalHearing_InspectorateChannelReply>
+  <LastAutumn_RoyalHearing_EngineeringChannelReply>Connected to the Academy of Engineering channel. They have dispatched a monument blueprint containing an overloaded steam hub for a live burn-in test.</LastAutumn_RoyalHearing_EngineeringChannelReply>
+
+  <!-- Parent quest: Royal Hearing: Three Seals -->
+  <LastAutumn_RoyalHearingThreeSealsName>Royal Hearing: Three Seals</LastAutumn_RoyalHearingThreeSealsName>
+  <LastAutumn_RoyalHearingThreeSealsDescription>Boiler construction on the Energy Tower has reached 25%, but without the official boiler upgrade blueprint, work will stall halfway.\n\nOpen the Kingdom communications radio to apply for the Energy Tower upgrade blueprint, then contact the Ministry of the Interior, the Inspectorate, and the Academy of Engineering to obtain all three seals.\n\nOnce all three sub-quests are complete, the Ratkin Kingdom will drop-pod the Energy Tower Upgrade Blueprint (Boiler) along with {0} Kingdom contribution.</LastAutumn_RoyalHearingThreeSealsDescription>
+  <LastAutumn_RoyalHearingThreeSealsAwaitingApplication>Current step: Open the Kingdom communications radio and select "Apply for Energy Tower upgrade blueprint".</LastAutumn_RoyalHearingThreeSealsAwaitingApplication>
+  <LastAutumn_RoyalHearingThreeSealsChannelsSynced>Current step: Department channels synced. Contact each department via the Kingdom radio and fulfill their demands.</LastAutumn_RoyalHearingThreeSealsChannelsSynced>
+  <LastAutumn_RoyalHearingThreeSealsProgress>{0}\n\nSeals:\n- Ministry of the Interior: {1}\n- Inspectorate: {2}\n- Academy of Engineering: {3}</LastAutumn_RoyalHearingThreeSealsProgress>
+  <LastAutumn_RoyalHearingSealObtained>Seal obtained</LastAutumn_RoyalHearingSealObtained>
+  <LastAutumn_RoyalHearingSealInProgress>In progress</LastAutumn_RoyalHearingSealInProgress>
+  <LastAutumn_RoyalHearingSealNotContacted>Not yet contacted</LastAutumn_RoyalHearingSealNotContacted>
+
+  <LastAutumn_RoyalHearingFinalRewardLabel>Three Seals Obtained: Boiler Blueprint Dispatched</LastAutumn_RoyalHearingFinalRewardLabel>
+  <LastAutumn_RoyalHearingFinalRewardText>All three seals from the Ministry of the Interior, the Inspectorate, and the Royal Academy of Engineering have been verified!\n\nThe Ratkin Kingdom has drop-podded the Energy Tower Upgrade Blueprint (Boiler) to your colony and awarded you {0} Kingdom contribution.</LastAutumn_RoyalHearingFinalRewardText>
+
+  <!-- Sub-quest 1: Ministry of the Interior -->
+  <LastAutumn_RoyalHearingInteriorName>Royal Hearing: Ministry of the Interior</LastAutumn_RoyalHearingInteriorName>
+  <LastAutumn_RoyalHearingInteriorDescription>The Ministry of the Interior will stamp your boiler blueprint requisition in exchange for a free shipment of sculptures.\n\nPlace uninstalled sculptures of at least Normal quality within range of a powered orbital trade beacon, then open the submission dialog from the quest tab to donate them for free. Partial batches are allowed until total market value reaches {0}.</LastAutumn_RoyalHearingInteriorDescription>
+  <LastAutumn_RoyalHearingDepartmentInterior>Ministry of the Interior</LastAutumn_RoyalHearingDepartmentInterior>
+  <LastAutumn_RoyalHearingInteriorDialogTitle>Royal Hearing: Ministry of the Interior — Free Sculpture Donation</LastAutumn_RoyalHearingInteriorDialogTitle>
+  <LastAutumn_RoyalHearingInteriorDialogHint>Free donation (no silver paid). Partial batches allowed. Only uninstalled sculptures of Normal quality or better within powered orbital trade beacon range are shown.</LastAutumn_RoyalHearingInteriorDialogHint>
+  <LastAutumn_RoyalHearingInteriorProgress>Sculptures donated: {0} / {1} (remaining: {2})</LastAutumn_RoyalHearingInteriorProgress>
+  <LastAutumn_RoyalHearingInteriorSubmitButton>Donate sculptures (orbital beacon)</LastAutumn_RoyalHearingInteriorSubmitButton>
+
+  <!-- Sub-quest 2: Inspectorate -->
+  <LastAutumn_RoyalHearingInspectorateName>Royal Hearing: The Inspectorate</LastAutumn_RoyalHearingInspectorateName>
+  <LastAutumn_RoyalHearingInspectorateDescription>The Inspectorate will sign off on your boiler blueprint requisition in exchange for a free shipment of weapons.\n\nPlace weapons of at least Normal quality within range of a powered orbital trade beacon, then open the submission dialog from the quest tab to donate them for free. Partial batches are allowed until total market value reaches {0}.</LastAutumn_RoyalHearingInspectorateDescription>
+  <LastAutumn_RoyalHearingDepartmentInspectorate>The Inspectorate</LastAutumn_RoyalHearingDepartmentInspectorate>
+  <LastAutumn_RoyalHearingInspectorateDialogTitle>Royal Hearing: The Inspectorate — Free Weapon Donation</LastAutumn_RoyalHearingInspectorateDialogTitle>
+  <LastAutumn_RoyalHearingInspectorateDialogHint>Free donation (no silver paid). Partial batches allowed. Only weapons of Normal quality or better within powered orbital trade beacon range are shown.</LastAutumn_RoyalHearingInspectorateDialogHint>
+  <LastAutumn_RoyalHearingInspectorateProgress>Weapons donated: {0} / {1} (remaining: {2})</LastAutumn_RoyalHearingInspectorateProgress>
+  <LastAutumn_RoyalHearingInspectorateSubmitButton>Donate weapons (orbital beacon)</LastAutumn_RoyalHearingInspectorateSubmitButton>
+
+  <!-- Shared orbital donation UI text -->
+  <LastAutumn_RoyalHearingDonationBeaconCountDesc>Available quantity within range of powered orbital trade beacons.</LastAutumn_RoyalHearingDonationBeaconCountDesc>
+  <LastAutumn_RoyalHearingDonationHeaderProgress>Already donated: {0} / {1}  |  Selected: {2}  |  Projected total: {3} / {1}</LastAutumn_RoyalHearingDonationHeaderProgress>
+  <LastAutumn_RoyalHearingDonationNoMatchingItems>No qualifying items are currently within range of a powered orbital trade beacon.\nEnsure items are at least Normal quality and placed inside powered orbital trade beacon range (sculptures must be uninstalled).</LastAutumn_RoyalHearingDonationNoMatchingItems>
+  <LastAutumn_RoyalHearingDonationNoPoweredBeacon>No powered orbital trade beacon was found on this map.\nBuild and power an orbital trade beacon and place qualifying items within its range.</LastAutumn_RoyalHearingDonationNoPoweredBeacon>
+  <LastAutumn_RoyalHearingDonationConfirmWithValue>Donate for free ({0})</LastAutumn_RoyalHearingDonationConfirmWithValue>
+  <LastAutumn_RoyalHearingDonationConfirmEmpty>Donate for free</LastAutumn_RoyalHearingDonationConfirmEmpty>
+  <LastAutumn_RoyalHearingDonationSelectSomething>Select at least one item to donate first.</LastAutumn_RoyalHearingDonationSelectSomething>
+  <LastAutumn_RoyalHearingDonationPartial>Donated {1} item(s) worth {2} to {0}. Progress: {3} / {4} ({5} remaining).</LastAutumn_RoyalHearingDonationPartial>
+  <LastAutumn_RoyalHearingDonationCompleted>Donated items worth {1} to {0} (total {2}). Seal obtained!</LastAutumn_RoyalHearingDonationCompleted>
+
+  <!-- Sub-quest 3: Academy of Engineering -->
+  <LastAutumn_RoyalHearingEngineeringName>Royal Hearing: Academy of Engineering</LastAutumn_RoyalHearingEngineeringName>
+  <LastAutumn_RoyalHearingEngineeringDescription>The Royal Academy of Engineering has attached a high-risk field trial to its approval. A monument blueprint containing an experimental "overloaded steam hub" has been drop-podded to your colony.\n\nPlace the monument blueprint, construct the overloaded steam hub, and keep it fueled and running for {0} hours.\n\nNotes:\n- Operating time is only recorded while the overloaded steam hub is switched on and fueled with coal.\n- It consumes three times the coal and produces three times the heat of a standard steam hub, and may spontaneously catch fire while running.\n- If the overloaded steam hub is destroyed for any reason before the test completes, the Academy will drop-pod a replacement monument blueprint.</LastAutumn_RoyalHearingEngineeringDescription>
+  <LastAutumn_RoyalHearingEngineeringProgress>Overloaded steam hub runtime: {0} / {1} hours ({2})</LastAutumn_RoyalHearingEngineeringProgress>
+  <LastAutumn_RoyalHearingEngineeringInspect>Academy trial runtime: {0} / {1} hours ({2})</LastAutumn_RoyalHearingEngineeringInspect>
+  <LastAutumn_RoyalHearingEngineeringStatusAwaitingBuild>Awaiting construction</LastAutumn_RoyalHearingEngineeringStatusAwaitingBuild>
+  <LastAutumn_RoyalHearingEngineeringStatusPausedOff>Paused: switched off</LastAutumn_RoyalHearingEngineeringStatusPausedOff>
+  <LastAutumn_RoyalHearingEngineeringStatusPausedNoCoal>Paused: out of coal</LastAutumn_RoyalHearingEngineeringStatusPausedNoCoal>
+  <LastAutumn_RoyalHearingEngineeringStatusRunning>Running</LastAutumn_RoyalHearingEngineeringStatusRunning>
+  <LastAutumn_RoyalHearingEngineeringHubDestroyedLabel>Academy Replacement Blueprint Dispatched</LastAutumn_RoyalHearingEngineeringHubDestroyedLabel>
+  <LastAutumn_RoyalHearingEngineeringHubDestroyedText>Your overloaded steam hub was destroyed before completing its trial run. Unsurprised, the Royal Academy of Engineering has drop-podded a replacement monument blueprint so you can rebuild it and continue testing.</LastAutumn_RoyalHearingEngineeringHubDestroyedText>
+  <LastAutumn_RoyalHearingEngineeringMarkerLostLabel>Academy Replacement Blueprint Dispatched</LastAutumn_RoyalHearingEngineeringMarkerLostLabel>
+  <LastAutumn_RoyalHearingEngineeringMarkerLostText>The overloaded steam hub monument blueprint was lost. The Royal Academy of Engineering has drop-podded a replacement monument blueprint.</LastAutumn_RoyalHearingEngineeringMarkerLostText>
+</LanguageData>

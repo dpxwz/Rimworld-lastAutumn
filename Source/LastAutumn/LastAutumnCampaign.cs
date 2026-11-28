@@ -54,6 +54,16 @@ public sealed class LastAutumnCampaign : GameComponent
     private List<PendingRebelSpecialComms> pendingRebelSpecialComms = new List<PendingRebelSpecialComms>();
     private bool introRebelRadioCommsScheduled;
     private bool switchThePrinceIssued;
+    private bool royalHearingUnlocked;
+    private bool royalHearingPending;
+    private bool royalHearingAppliedForBlueprint;
+    private bool royalHearingInteriorIssued;
+    private bool royalHearingInspectorateIssued;
+    private bool royalHearingEngineeringIssued;
+    private bool royalHearingInteriorCompleted;
+    private bool royalHearingInspectorateCompleted;
+    private bool royalHearingEngineeringCompleted;
+    private bool royalHearingFinalRewardGranted;
 
     public LastAutumnCampaign(Game game)
     {
@@ -136,6 +146,165 @@ public sealed class LastAutumnCampaign : GameComponent
         if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
             QuestUtility.SendLetterQuestAvailable(quest);
         return quest;
+    }
+    internal bool RoyalHearingUnlocked => royalHearingUnlocked;
+    internal bool RoyalHearingAppliedForBlueprint => royalHearingAppliedForBlueprint;
+    internal bool RoyalHearingInteriorIssued => royalHearingInteriorIssued;
+    internal bool RoyalHearingInspectorateIssued => royalHearingInspectorateIssued;
+    internal bool RoyalHearingEngineeringIssued => royalHearingEngineeringIssued;
+    internal bool RoyalHearingInteriorCompleted => royalHearingInteriorCompleted;
+    internal bool RoyalHearingInspectorateCompleted => royalHearingInspectorateCompleted;
+    internal bool RoyalHearingEngineeringCompleted => royalHearingEngineeringCompleted;
+    internal bool CanShowApplyBoilerBlueprintOption =>
+        royalHearingUnlocked && !royalHearingAppliedForBlueprint && !royalHearingFinalRewardGranted;
+    internal bool CanShowRoyalHearingDepartmentOptions =>
+        royalHearingUnlocked && royalHearingAppliedForBlueprint && !royalHearingFinalRewardGranted &&
+        (!royalHearingInteriorIssued || !royalHearingInspectorateIssued || !royalHearingEngineeringIssued);
+
+    internal void UnlockRoyalHearingFromQuest()
+    {
+        royalHearingUnlocked = true;
+        royalHearingPending = false;
+    }
+
+    internal void MarkRoyalHearingAppliedForBlueprint()
+    {
+        royalHearingUnlocked = true;
+        royalHearingAppliedForBlueprint = true;
+    }
+
+    internal Quest TryStartRoyalHearingSubQuest(RoyalHearingDepartment department, Map preferredMap = null)
+    {
+        QuestScriptDef questDef;
+        switch (department)
+        {
+            case RoyalHearingDepartment.Interior:
+                if (royalHearingInteriorIssued)
+                    return null;
+                questDef = LastAutumnDefs.LastAutumn_RoyalHearingInterior;
+                break;
+
+            case RoyalHearingDepartment.Inspectorate:
+                if (royalHearingInspectorateIssued)
+                    return null;
+                questDef = LastAutumnDefs.LastAutumn_RoyalHearingInspectorate;
+                break;
+
+            case RoyalHearingDepartment.Engineering:
+                if (royalHearingEngineeringIssued)
+                    return null;
+                questDef = LastAutumnDefs.LastAutumn_RoyalHearingEngineering;
+                break;
+
+            default:
+                return null;
+        }
+
+        Map map = preferredMap ?? tower?.Map ?? Find.AnyPlayerHomeMap;
+        if (map == null || questDef == null)
+            return null;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return null;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
+        if (quest == null)
+            return null;
+
+        if (!quest.initiallyAccepted && !quest.PartsListForReading.Exists(part => part.PreventsAutoAccept) &&
+            QuestUtility.CanAcceptQuest(quest))
+        {
+            quest.SetInitiallyAccepted();
+        }
+
+        Find.QuestManager.Add(quest);
+        switch (department)
+        {
+            case RoyalHearingDepartment.Interior:
+                royalHearingInteriorIssued = true;
+                break;
+            case RoyalHearingDepartment.Inspectorate:
+                royalHearingInspectorateIssued = true;
+                break;
+            case RoyalHearingDepartment.Engineering:
+                royalHearingEngineeringIssued = true;
+                break;
+        }
+
+        if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
+            QuestUtility.SendLetterQuestAvailable(quest);
+        return quest;
+    }
+
+    internal void NotifyRoyalHearingDepartmentCompleted(RoyalHearingDepartment department, Map preferredMap = null)
+    {
+        switch (department)
+        {
+            case RoyalHearingDepartment.Interior:
+                royalHearingInteriorIssued = true;
+                royalHearingInteriorCompleted = true;
+                break;
+            case RoyalHearingDepartment.Inspectorate:
+                royalHearingInspectorateIssued = true;
+                royalHearingInspectorateCompleted = true;
+                break;
+            case RoyalHearingDepartment.Engineering:
+                royalHearingEngineeringIssued = true;
+                royalHearingEngineeringCompleted = true;
+                break;
+            default:
+                return;
+        }
+
+        if (!royalHearingInteriorCompleted || !royalHearingInspectorateCompleted ||
+            !royalHearingEngineeringCompleted || royalHearingFinalRewardGranted)
+        {
+            return;
+        }
+
+        royalHearingFinalRewardGranted = true;
+        AddKingdomContribution(RoyalHearingUtility.FinalContributionReward);
+
+        Map map = preferredMap ?? tower?.Map ?? Find.AnyPlayerHomeMap;
+        Thing blueprint = LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler != null
+            ? ThingMaker.MakeThing(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler)
+            : null;
+
+        TargetInfo lookTarget = TargetInfo.Invalid;
+        if (map != null && blueprint != null)
+        {
+            if (RoyalHearingUtility.DropThing(map, blueprint, out IntVec3 landingCell))
+                lookTarget = new TargetInfo(landingCell, map);
+            else
+                blueprint.Destroy();
+        }
+
+        Quest parentQuest = null;
+        if (Find.QuestManager != null)
+        {
+            List<Quest> quests = Find.QuestManager.QuestsListForReading;
+            for (int i = 0; i < quests.Count; i++)
+            {
+                Quest q = quests[i];
+                if (q != null && q.root == LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals &&
+                    (q.State == QuestState.Ongoing || q.State == QuestState.NotYetAccepted))
+                {
+                    parentQuest = q;
+                    q.End(QuestEndOutcome.Success, sendLetter: false);
+                }
+            }
+        }
+
+        Find.LetterStack?.ReceiveLetter(
+            "LastAutumn_RoyalHearingFinalRewardLabel".Translate(),
+            "LastAutumn_RoyalHearingFinalRewardText".Translate(RoyalHearingUtility.FinalContributionReward),
+            LetterDefOf.PositiveEvent,
+            lookTarget.IsValid ? new LookTargets(lookTarget) : LookTargets.Invalid,
+            relatedFaction: FindKingdom(),
+            quest: parentQuest);
     }
     internal RebelContactChoice RebelContactDecision => rebelContactChoice;
     internal void SetRebelContactChoice(RebelContactChoice choice)
@@ -307,6 +476,15 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref pendingRebelSpecialComms, "pendingRebelSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introRebelRadioCommsScheduled, "introRebelRadioCommsScheduled");
         Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
+        Scribe_Values.Look(ref royalHearingUnlocked, "royalHearingUnlocked");
+        Scribe_Values.Look(ref royalHearingAppliedForBlueprint, "royalHearingAppliedForBlueprint");
+        Scribe_Values.Look(ref royalHearingInteriorIssued, "royalHearingInteriorIssued");
+        Scribe_Values.Look(ref royalHearingInspectorateIssued, "royalHearingInspectorateIssued");
+        Scribe_Values.Look(ref royalHearingEngineeringIssued, "royalHearingEngineeringIssued");
+        Scribe_Values.Look(ref royalHearingInteriorCompleted, "royalHearingInteriorCompleted");
+        Scribe_Values.Look(ref royalHearingInspectorateCompleted, "royalHearingInspectorateCompleted");
+        Scribe_Values.Look(ref royalHearingEngineeringCompleted, "royalHearingEngineeringCompleted");
+        Scribe_Values.Look(ref royalHearingFinalRewardGranted, "royalHearingFinalRewardGranted");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -357,6 +535,30 @@ public sealed class LastAutumnCampaign : GameComponent
             if (!switchThePrinceIssued && quest.root == LastAutumnDefs.LastAutumn_SwitchThePrince && !IsDebugTriggeredQuest(quest))
                 switchThePrinceIssued = true;
 
+            if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals)
+                royalHearingUnlocked = true;
+
+            if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingInterior)
+            {
+                royalHearingInteriorIssued = true;
+                if (quest.State == QuestState.EndedSuccess)
+                    royalHearingInteriorCompleted = true;
+            }
+
+            if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingInspectorate)
+            {
+                royalHearingInspectorateIssued = true;
+                if (quest.State == QuestState.EndedSuccess)
+                    royalHearingInspectorateCompleted = true;
+            }
+
+            if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingEngineering)
+            {
+                royalHearingEngineeringIssued = true;
+                if (quest.State == QuestState.EndedSuccess)
+                    royalHearingEngineeringCompleted = true;
+            }
+
             if (quest.root == LastAutumnDefs.LastAutumn_MineralProspecting &&
                 quest.GetFirstPartOfType<QuestPart_Choice>() == null &&
                 quest.GetFirstPartOfType<QuestPart_MineralProspecting>() is QuestPart_MineralProspecting objective)
@@ -388,6 +590,9 @@ public sealed class LastAutumnCampaign : GameComponent
 
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
         weatherDetectionPending = !weatherDetectionIssued && ScenPart_LastAutumn.IsEnabled;
+        if (!royalHearingUnlocked && currentChapter?.number == 2 && tower?.Spawned == true &&
+            tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler) is Frame boilerFrame)
+            NotifyBoilerProgress(boilerFrame);
         if (!project141Issued && currentChapter?.number == 3 && tower?.Spawned == true &&
             tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore) is Frame frame)
             NotifyCoreProgress(frame);
@@ -400,6 +605,7 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueMineralProspecting();
         TryIssueWeatherDetection();
         TryIssueDeserterQuest();
+        TryIssueRoyalHearingThreeSeals();
         TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
         TryTriggerRebelDelivery();
@@ -440,6 +646,47 @@ public sealed class LastAutumnCampaign : GameComponent
         project141Issued = true;
         project141Pending = false;
         QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    internal void NotifyBoilerProgress(Frame frame)
+    {
+        if (!royalHearingUnlocked && currentChapter?.number == 2 && tower?.Spawned == true &&
+            frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler && frame.PercentComplete >= 0.25f &&
+            frame.Map == tower.Map && frame.Position == tower.Position && frame.Faction == tower.Faction)
+            royalHearingPending = true;
+    }
+
+    private void TryIssueRoyalHearingThreeSeals()
+    {
+        if (!royalHearingPending || royalHearingUnlocked)
+            return;
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals;
+        if (map == null || questDef == null)
+            return;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
+        if (quest == null)
+            return;
+
+        if (!quest.initiallyAccepted && !quest.PartsListForReading.Exists(part => part.PreventsAutoAccept) &&
+            QuestUtility.CanAcceptQuest(quest))
+        {
+            quest.SetInitiallyAccepted();
+        }
+
+        Find.QuestManager.Add(quest);
+        royalHearingUnlocked = true;
+        royalHearingPending = false;
+        if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
+            QuestUtility.SendLetterQuestAvailable(quest);
     }
 
     internal void NotifyCoreProgress(Frame frame)

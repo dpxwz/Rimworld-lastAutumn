@@ -463,6 +463,74 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Overloaded steam hub: 3x coal consumption and 3x heat output of standard steam hub, same build cost/work, only buildable via Engineering Academy monument blueprint; Flammability and spontaneous fire MTB are placeholders. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_OverloadedSteamHub</defName>
+    <label>overloaded steam hub</label>
+    <description>An experimental overloaded steam hub from the Royal Academy of Engineering. Produces three times the heat and consumes three times the coal of a standard steam hub, can only be constructed from the Academy's monument blueprint, and may spontaneously catch fire while operating.</description>
+    <thingClass>LastAutumn.Building_OverloadedSteamHub</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_OverloadedSteamHub</li>
+    </placeWorkers>
+    <uiOrder>3225</uiOrder>
+    <size>(2, 2)</size>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <constructEffect>ConstructMetal</constructEffect>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamHub/SteamHub</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.25, 3.25)</drawSize>
+      <drawOffset>(0, 0, 0.9375)</drawOffset>
+      <color>(255, 175, 150)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+    </costList>
+    <building>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable">
+        <commandTexture>UI/Commands/DesirePower</commandTexture>
+        <commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey>
+        <commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey>
+      </li>
+      <li Class="LastAutumn.CompProperties_CoalRefuelable">
+        <fuelConsumptionRate>15</fuelConsumptionRate>
+        <fuelCapacity>100</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>0.75</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <hideGizmosIfNotPlayerFaction>true</hideGizmosIfNotPlayerFaction>
+        <fuelIconPath>Things/Item/LastAutumn/Coal</fuelIconPath>
+        <fuelLabel>coal</fuelLabel>
+        <fuelGizmoLabel>Coal</fuelGizmoLabel>
+        <outOfFuelMessage>Out of coal</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>LastAutumn_Coal</li>
+          </thingDefs>
+        </fuelFilter>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.SteamHubProperties">
+        <heatOutputPerSecond>750</heatOutputPerSecond>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- Steam generator construction costs and durability are placeholders; heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
   <ThingDef Name="LastAutumn_SteamGeneratorBase" ParentName="BuildingBase" Abstract="True">
     <description>Converts heat from a heating pipe network into electrical power. Unaffected by the Ice Age power output penalty.</description>
