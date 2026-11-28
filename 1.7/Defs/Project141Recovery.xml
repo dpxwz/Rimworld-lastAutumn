@@ -23,11 +23,11 @@
     <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
     <gravShipsCanLandOn>true</gravShipsCanLandOn>
   </SitePartDef>
-  <MapGeneratorDef>
+  <MapGeneratorDef ParentName="MapCommonBase">
     <defName>LastAutumn_Project141Map</defName>
     <genSteps>
+      <li>RocksFromGrid_NoMinerals</li>
       <li>LastAutumn_Project141Layout</li>
-      <li>Fog</li>
     </genSteps>
   </MapGeneratorDef>
   <GenStepDef>
