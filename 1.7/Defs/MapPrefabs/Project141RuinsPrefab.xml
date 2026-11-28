@@ -575,6 +575,31 @@
       <ChunkSlagSteel>
         <position>(13, 0, 26)</position>
       </ChunkSlagSteel>
+      <!-- Fixed salvage supplies placed on the NE warehouse shelves (placeholder quantities). -->
+      <Steel>
+        <positions>
+          <li>(28, 0, 34)</li>
+          <li>(28, 0, 35)</li>
+          <li>(28, 0, 36)</li>
+          <li>(28, 0, 37)</li>
+        </positions>
+        <stackCountRange>75~75</stackCountRange>
+      </Steel>
+      <LastAutumn_PrefabricatedMaterial>
+        <positions>
+          <li>(30, 0, 34)</li>
+          <li>(30, 0, 35)</li>
+          <li>(30, 0, 36)</li>
+        </positions>
+        <stackCountRange>50~50</stackCountRange>
+      </LastAutumn_PrefabricatedMaterial>
+      <MealSurvivalPack>
+        <positions>
+          <li>(33, 0, 34)</li>
+          <li>(33, 0, 35)</li>
+        </positions>
+        <stackCountRange>10~10</stackCountRange>
+      </MealSurvivalPack>
     </things>
     <!-- Only constructed floors; unpainted cells inherit the world tile's natural biome terrain. -->
     <terrain>
