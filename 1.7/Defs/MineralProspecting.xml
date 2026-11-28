@@ -56,4 +56,10 @@
     <label>energy tower blueprint - core</label>
     <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's furnace core.</description>
   </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
+    <defName>LastAutumn_EnergyTowerBlueprintComplete</defName>
+    <label>energy tower upgrade blueprint - complete</label>
+    <description>A blueprint from the Royal Academy of Engineering detailing the complete energy tower.</description>
+  </ThingDef>
 </Defs>

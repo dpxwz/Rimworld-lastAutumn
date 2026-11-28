@@ -236,7 +236,11 @@
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Complete</texPath>
     </graphicData>
     <costList>
-      <Steel>100</Steel>
+      <LastAutumn_PrefabricatedMaterial>5000</LastAutumn_PrefabricatedMaterial>
+      <ComponentSpacer>80</ComponentSpacer>
+      <Gold>200</Gold>
+      <LastAutumn_EnergyTowerCore>2</LastAutumn_EnergyTowerCore>
+      <LastAutumn_EnergyTowerBlueprintComplete>1</LastAutumn_EnergyTowerBlueprintComplete>
     </costList>
     <statBases>
       <WorkToBuild>60000</WorkToBuild>
