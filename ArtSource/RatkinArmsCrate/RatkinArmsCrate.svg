@@ -1,43 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
-  <title>Ratkin arms crate, closed</title>
-  <g id="front-board">
-    <path d="M7 96 H153 V120 L148 125 H12 L7 120 Z" fill="#79593e" stroke="#24221e" stroke-width="3.8"/>
-    <path d="M9 99 H151 V104 H9 Z" fill="#5e4935"/>
-    <path d="M10 107 H150 V116 L145 120 H14 L10 117 Z" fill="#896648"/>
-    <path d="M32 112 Q44 111 56 113 L64 113 M99 118 L113 117 122 117" fill="none" stroke="#614a36" stroke-width="1.5"/>
-    <path d="M35 116 L47 117 51 116 M108 108 L120 107" fill="none" stroke="#a37d55" stroke-width="1.3"/>
-    <g id="corner-shoes" fill="#545852" stroke="#333632" stroke-width="2">
-      <path d="M8 103 H17 V116 H28 V123 H13 L8 119 Z M152 103 H143 V116 H132 V123 H148 L152 119 Z"/>
-    </g>
-    <path d="M10 105 V116 M19 118 H25 M145 105 V115 M134 118 H139" fill="none" stroke="#96978a" stroke-width="1.6"/>
-    <path d="M69 109 Q69 107 72 107 H89 Q91 107 91 109 V117 H69 Z" fill="#423c31"/>
-    <path d="M69 111 V115 Q69 117 72 117 H88 Q91 117 91 114 V111" fill="none" stroke="#302f29" stroke-width="4.5"/>
-    <path d="M69 110 V113 Q69 115 72 115 H88 Q91 115 91 112 V110" fill="none" stroke="#989789" stroke-width="2.4"/>
+  <title>Ratkin explosives crate, closed</title>
+  <g id="ground-shadow">
+    <path d="M7 119 L26 73 151 73 157 83 139 130 15 131 Z" fill="#25221d" opacity=".16"/>
+    <path d="M8 121 L25 80 153 78 136 127 13 127 Z" fill="#24221d" opacity=".30"/>
   </g>
-  <g id="plank-lid">
-    <path d="M10 44 H150 L154 48 V101 L151 105 H9 L6 101 V48 Z" fill="#ae8b61" stroke="#24221e" stroke-width="3.8"/>
-    <path d="M9 47 H151 V50 H9 Z" fill="#ceb18a"/>
-    <path d="M8 66 H152 V84 H8 Z" fill="#a58257"/>
-    <path d="M8 85 H152 V99 H8 Z" fill="#b09065"/>
-    <path d="M8 100 H152 L150 103 H10 Z" fill="#70543b"/>
-    <path d="M9 65 H61 L67 64 H150 M9 84 H111 L117 83 H151" fill="none" stroke="#755a3f" stroke-width="1.8"/>
-    <path d="M38 66 H63 M90 85 H111 M125 65 H145" stroke="#c4a67c" stroke-width="1.1"/>
-    <g fill="none" stroke="#896a49" stroke-width="1.4">
-      <path d="M35 55 Q44 55 47 53 T58 52 M109 77 Q117 75 126 76 M34 96 Q41 96 48 93 L59 92"/>
-      <path d="M38 74 Q43 70 50 73 Q45 76 38 74 Z"/>
-    </g>
-    <g id="iron-bands" fill="#677067" stroke="#373d36" stroke-width="2.1">
-      <path d="M17 45 H29 V103 H17 Z M131 45 H143 V103 H131 Z"/>
-    </g>
-    <path d="M19 47 V98 M133 47 V98" stroke="#9ca293" stroke-width="1.9"/>
-    <path d="M26 47 H28 V102 H26 Z M140 47 H142 V102 H140 Z" fill="#515a51"/>
-    <g fill="#323832">
-      <circle cx="23" cy="52" r="2"/><circle cx="137" cy="52" r="2"/>
-      <circle cx="23" cy="93" r="2"/><circle cx="137" cy="93" r="2"/>
-    </g>
+  <g id="right-wall">
+    <path d="M132 92 L151 45 V76 L133 123 131 125 Z" fill="#63503c" stroke="#292721" stroke-width="3.2"/>
+    <path d="M135 101 L148 68 V73 L135 108 Z" fill="#493c2e"/>
+    <path d="M145 62 L149 52 V76 L145 86 Z" fill="#464b43"/>
+    <path d="M134 112 L138 102 V111 L134 121 Z" fill="#474b42"/>
   </g>
-  <!-- Rakinia, caravan and player faction use RK_icon. Pilgrims use SettlementTemporary. -->
-  <g id="ratkin-stamp" fill="#383838" fill-rule="evenodd" transform="translate(50 49) scale(.91)">
+  <g id="front" transform="matrix(1 .018 0 1 4.44 89.56)">
+    <path d="M1 0 H128 V29 L125 33 H4 L1 30 Z" fill="#916d48" stroke="#29251f" stroke-width="3.5"/>
+    <path d="M3 2 H126 V8 H3 Z" fill="#665039"/>
+    <path d="M3 9 H126 V17 H3 Z" fill="#a07a51"/>
+    <path d="M3 18 H126" stroke="#624932" stroke-width="1.8"/>
+    <path d="M31 19 H50 M91 19 H100" stroke="#ba9569" stroke-width="1.1"/>
+    <path d="M26 25 Q36 23 42 25 L50 25 M86 12 Q92 10 101 11" fill="none" stroke="#74563a" stroke-width="1.3"/>
+    <path d="M3 29 L125 29 124 32 H5 Z" fill="#73553b"/>
+    <g id="corner-shoes" fill="#596057" stroke="#393b33" stroke-width="1.6">
+      <path d="M2 19 H9 V25 H19 V32 H5 L2 29 Z M126 19 H119 V25 H109 V32 H124 L126 29 Z"/>
+    </g>
+    <path d="M4 20 H8 M10 26 H17 M111 26 H118" stroke="#929486" stroke-width="1.5"/>
+    <g fill="#3a3d35">
+      <circle cx="7" cy="28" r="1.4"/><circle cx="121" cy="28" r="1.4"/>
+    </g>
+    <path d="M49 12 H78 V23 L75 25 H52 L49 22 Z" fill="#695035"/>
+    <path d="M51 11 H57 V17 H51 Z M71 11 H77 V17 H71 Z" fill="#6e7568" stroke="#343830" stroke-width="1.6"/>
+    <path d="M54 15 V19 L56 21 H72 L74 19 V15" fill="none" stroke="#353831" stroke-width="4.5"/>
+    <path d="M54 15 V18 L56 20 H72 L74 18 V15" fill="none" stroke="#a3a797" stroke-width="2.4"/>
+  </g>
+  <g id="closed-lid" transform="matrix(1 .018 -.32 .82 23 42)">
+    <path d="M0 1 H128 V59 H0 Z" fill="#b99366" stroke="#282720" stroke-width="3.5"/>
+    <path d="M2 3 H126 V6 H2 Z" fill="#d6b78c"/>
+    <path d="M2 21 H126 V39 H2 Z" fill="#b08960"/>
+    <path d="M2 41 H126 V55 H2 Z" fill="#bd996e"/>
+    <path d="M1 20 H78 L85 19.5 H127 M1 40 H40 L48 39 H127" fill="none" stroke="#826243" stroke-width="1.45"/>
+    <path d="M23 21 H53 M82 40 H99" stroke="#d5b384" stroke-width="1"/>
+    <g fill="none" stroke="#977450" stroke-width="1.25">
+      <path d="M28 11 Q34 12 40 10 L47 9 M86 31 Q94 28 101 29 M28 50 Q37 47 45 48 L51 48"/>
+      <path d="M89 49 Q95 45 101 48 Q96 51 89 49 Z"/>
+    </g>
+    <g id="ratkin-stamp" fill="#383633" fill-rule="evenodd" transform="translate(39 4) scale(.96)">
     <path d="M23 17.2 C21.8 7.8 28.8 3.6 36.9 5.3
              C43.8 6.4 48.9 9.5 48.9 16.6 Q49.1 22.1 44 26.6
              L44.2 28.3 Q47.4 32.5 47 38.8 C46.6 47.8 37.2 53.9 23.8 48.3
@@ -56,15 +60,18 @@
              C23.4 38.6 16.9 37.1 16.9 32.2Z
              M20.1 32.1 C20 34.8 23.8 34.7 23.9 31.7 C24 29.2 20.4 29.8 20.1 32.1Z"/>
   </g>
-  <g id="pilgrim-stamp" transform="translate(101 65) rotate(4 9 10)" fill="#414141">
-    <path fill-rule="evenodd" d="M2 0 H16 Q18 0 18 2 V7 L12 11 18 15 V20 Q18 22 16 22 H2 Q0 22 0 20 V15 L6 11 0 7 V2 Q0 0 2 0 Z
-             M2.4 2.1 H15.6 V6 L8.9 11 15.6 16 V19.9 H2.4 V16 L9.1 11 2.4 6 Z"/>
+    <path d="M43 20 H85 M41 40 H82" stroke="#856647" stroke-width=".72"/>
+    <path d="M1 55 H127 V59 H1 Z" fill="#7c5d40"/>
+    <g id="lid-straps" fill="#727b6e" stroke="#3b4238" stroke-width="1.8">
+      <path d="M12 1 H22 V58 H12 Z M106 1 H116 V58 H106 Z"/>
+    </g>
+    <path d="M14 3 V54 M108 3 V54" stroke="#a6ad9b" stroke-width="1.8"/>
+    <path d="M20 3 V54 M114 3 V54" stroke="#5c6359" stroke-width="1.8"/>
+    <g fill="#3b4038"><circle cx="17" cy="8" r="1.65"/><circle cx="111" cy="8" r="1.65"/>
+      <circle cx="17" cy="48" r="1.65"/><circle cx="111" cy="48" r="1.65"/></g>
   </g>
-  <!-- Narrow interruptions in the ink where the boards meet. -->
-  <path d="M57 65 H91 M103 84 H117" stroke="#795e43" stroke-width=".8"/>
-  <g id="closed-catches" fill="#868a7b" stroke="#353a33" stroke-width="1.7">
-    <path d="M18 99 H28 V106 L26 110 H20 L18 106 Z M132 99 H142 V106 L140 110 H134 L132 106 Z"/>
-    <path d="M20 101 H26 M134 101 H140" stroke="#bfc1af"/>
-    <path d="M22 106 H24 M136 106 H138" stroke="#454a42"/>
+  <g id="clasps" transform="matrix(1 .018 0 1 4.44 89.56)" fill="#7b8173" stroke="#373b32" stroke-width="1.6">
+    <path d="M12 -2 H22 V6 L19 10 H15 L12 7 Z M106 -2 H116 V6 L113 10 H109 L106 7 Z"/>
+    <path d="M14 0 H20 M108 0 H114" stroke="#b3b9a5"/>
   </g>
 </svg>
