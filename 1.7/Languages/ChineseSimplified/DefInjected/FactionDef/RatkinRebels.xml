@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RatkinRebelArmy.label>鼠族起义军</LastAutumn_RatkinRebelArmy.label>
+  <LastAutumn_RatkinRebelArmy.fixedName>鼠族起义军</LastAutumn_RatkinRebelArmy.fixedName>
+  <LastAutumn_RatkinRebelArmy.description>由反抗鼠族王国贵族统治的逃兵、工人与异见者组成的地下革命武装。他们依托隐秘据点行动，不公开建立定居点，也不会主动参与常规外交，但一旦与你交恶，仍会派出武装力量发动袭击。</LastAutumn_RatkinRebelArmy.description>
+  <LastAutumn_RatkinRebelArmy.pawnSingular>起义军士兵</LastAutumn_RatkinRebelArmy.pawnSingular>
+  <LastAutumn_RatkinRebelArmy.pawnsPlural>起义军士兵</LastAutumn_RatkinRebelArmy.pawnsPlural>
+  <LastAutumn_RatkinRebelArmy.leaderTitle>指挥官</LastAutumn_RatkinRebelArmy.leaderTitle>
+</LanguageData>
