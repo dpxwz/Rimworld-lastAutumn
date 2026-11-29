@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Ratkin arms crate, closed</title>
+  <g id="front-board">
+    <path d="M7 96 H153 V120 L148 125 H12 L7 120 Z" fill="#79593e" stroke="#24221e" stroke-width="3.8"/>
+    <path d="M9 99 H151 V104 H9 Z" fill="#5e4935"/>
+    <path d="M10 107 H150 V116 L145 120 H14 L10 117 Z" fill="#896648"/>
+    <path d="M32 112 Q44 111 56 113 L64 113 M99 118 L113 117 122 117" fill="none" stroke="#614a36" stroke-width="1.5"/>
+    <path d="M35 116 L47 117 51 116 M108 108 L120 107" fill="none" stroke="#a37d55" stroke-width="1.3"/>
+    <g id="corner-shoes" fill="#545852" stroke="#333632" stroke-width="2">
+      <path d="M8 103 H17 V116 H28 V123 H13 L8 119 Z M152 103 H143 V116 H132 V123 H148 L152 119 Z"/>
+    </g>
+    <path d="M10 105 V116 M19 118 H25 M145 105 V115 M134 118 H139" fill="none" stroke="#96978a" stroke-width="1.6"/>
+    <path d="M69 109 Q69 107 72 107 H89 Q91 107 91 109 V117 H69 Z" fill="#423c31"/>
+    <path d="M69 111 V115 Q69 117 72 117 H88 Q91 117 91 114 V111" fill="none" stroke="#302f29" stroke-width="4.5"/>
+    <path d="M69 110 V113 Q69 115 72 115 H88 Q91 115 91 112 V110" fill="none" stroke="#989789" stroke-width="2.4"/>
+  </g>
+  <g id="plank-lid">
+    <path d="M10 44 H150 L154 48 V101 L151 105 H9 L6 101 V48 Z" fill="#ae8b61" stroke="#24221e" stroke-width="3.8"/>
+    <path d="M9 47 H151 V50 H9 Z" fill="#ceb18a"/>
+    <path d="M8 66 H152 V84 H8 Z" fill="#a58257"/>
+    <path d="M8 85 H152 V99 H8 Z" fill="#b09065"/>
+    <path d="M8 100 H152 L150 103 H10 Z" fill="#70543b"/>
+    <path d="M9 65 H61 L67 64 H150 M9 84 H111 L117 83 H151" fill="none" stroke="#755a3f" stroke-width="1.8"/>
+    <path d="M38 66 H63 M90 85 H111 M125 65 H145" stroke="#c4a67c" stroke-width="1.1"/>
+    <g fill="none" stroke="#896a49" stroke-width="1.4">
+      <path d="M35 55 Q44 55 47 53 T58 52 M109 77 Q117 75 126 76 M34 96 Q41 96 48 93 L59 92"/>
+      <path d="M38 74 Q43 70 50 73 Q45 76 38 74 Z"/>
+    </g>
+    <g id="iron-bands" fill="#677067" stroke="#373d36" stroke-width="2.1">
+      <path d="M17 45 H29 V103 H17 Z M131 45 H143 V103 H131 Z"/>
+    </g>
+    <path d="M19 47 V98 M133 47 V98" stroke="#9ca293" stroke-width="1.9"/>
+    <path d="M26 47 H28 V102 H26 Z M140 47 H142 V102 H140 Z" fill="#515a51"/>
+    <g fill="#323832">
+      <circle cx="23" cy="52" r="2"/><circle cx="137" cy="52" r="2"/>
+      <circle cx="23" cy="93" r="2"/><circle cx="137" cy="93" r="2"/>
+    </g>
+  </g>
+  <!-- Rakinia, caravan and player faction use RK_icon. Pilgrims use SettlementTemporary. -->
+  <g id="ratkin-stamp" fill="#383838" fill-rule="evenodd" transform="translate(50 49) scale(.91)">
+    <path d="M23 17.2 C21.8 7.8 28.8 3.6 36.9 5.3
+             C43.8 6.4 48.9 9.5 48.9 16.6 Q49.1 22.1 44 26.6
+             L44.2 28.3 Q47.4 32.5 47 38.8 C46.6 47.8 37.2 53.9 23.8 48.3
+             C12.4 50.1 6.6 49.5 4.3 42 Q1.7 35.9 4.6 30.1
+             C8.1 22.5 15.6 17.8 23 17.2Z
+             M27.6 17.9 Q28.3 19.8 25.6 20 C18.5 20.7 13.4 24.7 9 31.2
+             Q5.3 36.3 7.8 40 C10.5 44.8 14.5 46.1 22.5 44.7
+             Q24.3 43.5 27.4 45 C33.5 47.8 40.7 46.2 42.3 41.1
+             Q44.1 35.7 41.6 30.2 L39.4 29.4 38.2 27.8
+             C35.2 28.2 31.5 25.3 30.2 22.8 C28 17.2 30.3 12 35.1 11.1
+             C39.6 10 43.2 12.9 43 17.7 C41.9 13.7 39.6 12.3 36.6 12.8
+             C32.6 13 30.2 16.1 31.2 20.6 C32.1 24.9 36.2 25.5 40.1 24.1
+             C43.2 23 46.5 17.2 44.6 14 C42.2 9.3 36.7 8.3 32.3 10.2
+             Q26.4 12.4 27.6 17.9Z"/>
+    <path d="M16.9 32.2 C16.5 28 20.3 26.2 24 26.8 C27.6 27.2 28.5 31.8 26.3 34.7
+             C23.4 38.6 16.9 37.1 16.9 32.2Z
+             M20.1 32.1 C20 34.8 23.8 34.7 23.9 31.7 C24 29.2 20.4 29.8 20.1 32.1Z"/>
+  </g>
+  <g id="pilgrim-stamp" transform="translate(101 65) rotate(4 9 10)" fill="#414141">
+    <path fill-rule="evenodd" d="M2 0 H16 Q18 0 18 2 V7 L12 11 18 15 V20 Q18 22 16 22 H2 Q0 22 0 20 V15 L6 11 0 7 V2 Q0 0 2 0 Z
+             M2.4 2.1 H15.6 V6 L8.9 11 15.6 16 V19.9 H2.4 V16 L9.1 11 2.4 6 Z"/>
+  </g>
+  <!-- Narrow interruptions in the ink where the boards meet. -->
+  <path d="M57 65 H91 M103 84 H117" stroke="#795e43" stroke-width=".8"/>
+  <g id="closed-catches" fill="#868a7b" stroke="#353a33" stroke-width="1.7">
+    <path d="M18 99 H28 V106 L26 110 H20 L18 106 Z M132 99 H142 V106 L140 110 H134 L132 106 Z"/>
+    <path d="M20 101 H26 M134 101 H140" stroke="#bfc1af"/>
+    <path d="M22 106 H24 M136 106 H138" stroke="#454a42"/>
+  </g>
+</svg>
