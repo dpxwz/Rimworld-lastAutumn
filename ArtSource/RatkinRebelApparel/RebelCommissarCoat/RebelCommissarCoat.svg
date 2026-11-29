@@ -32,52 +32,43 @@
     </linearGradient>
   </defs>
 
-  <g transform="translate(128 128) scale(1.40) translate(-128 -161)">
-    <!-- Flush recessed inner collar shadow tucked neatly behind fur collar -->
-    <path d="M101 94 Q128 89 155 94 Q146 108 128 108 Q110 108 101 94 Z" fill="#1c2027" stroke="#1a1617" stroke-width="3.2"/>
-    <!-- Crimson inner coat split -->
-    <path d="M111 198 L145 198 L147 228 Q128 234 109 228 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="3.6"/>
-    <!-- Sleeves -->
-    <path d="M98 112 C84 122 76 140 74 159 C81 164 90 163 96 157 L102 130 Z" fill="#2c313b" stroke="#1a1617" stroke-width="4"/>
-    <path d="M158 112 C172 122 180 140 182 159 C175 164 166 163 160 157 L154 130 Z" fill="#2c313b" stroke="#1a1617" stroke-width="4"/>
-    <path d="M75 148 Q85 152 96 149 L95 158 Q84 162 74 158 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="2.1"/>
-    <path d="M160 149 Q171 152 181 148 L182 158 Q172 162 161 158 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="2.1"/>
-    <!-- Rounded bell-hem greatcoat -->
-    <path d="M104 94 C97 101 94 114 92 132 L89 158 C80 181 72 201 75 215 C81 226 101 232 120 230 L128 208 L136 230 C155 232 175 226 181 215 C184 201 176 181 167 158 L164 132 C162 114 159 101 152 94 Q128 103 104 94 Z"
-          fill="url(#commCoatI)" stroke="#1a1617" stroke-width="4.4"/>
-    <path d="M109 170 C107 190 107 209 109 224 C115 224 119 222 122 212 L121 170 Z" fill="#636e80" opacity="0.26"/>
-    <path d="M78 213 C86 223 102 227 119 225 M137 225 C154 227 170 223 178 213" fill="none" stroke="url(#goldBrassI)" stroke-width="2.1"/>
-    <path d="M120 116 L136 116 L134 156 L122 156 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="2"/>
-    <g stroke="url(#goldBrassI)" stroke-width="2.3">
-      <path d="M113 128 L143 128"/><path d="M112 139 L144 139"/><path d="M113 150 L143 150"/>
+  <g transform="translate(128 128) scale(1.46) translate(-128 -160)">
+    <path d="M105 93 Q128 88 151 93 Q144 106 128 106 Q112 106 105 93 Z" fill="#1c2027" stroke="#1a1617" stroke-width="3"/>
+    <path d="M114 198 L142 198 L144 226 Q128 232 112 226 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="3.4"/>
+    <path d="M107 93 C102 101 100 116 99 134 L96 159 C90 181 85 199 87 213 C91 224 107 229 122 228 L128 208 L134 228 C149 229 165 224 169 213 C171 199 166 181 160 159 L157 134 C156 116 154 101 149 93 Q128 102 107 93 Z"
+          fill="url(#commCoatI)" stroke="#1a1617" stroke-width="4.2"/>
+    <path d="M112 170 C110 189 110 207 112 222 C117 222 120 220 123 211 L122 170 Z" fill="#636e80" opacity="0.26"/>
+    <path d="M90 212 C96 221 108 224 122 223 M134 223 C148 224 160 221 166 212" fill="none" stroke="url(#goldBrassI)" stroke-width="2"/>
+    <path d="M121 116 L135 116 L133 155 L123 155 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="1.9"/>
+    <g stroke="url(#goldBrassI)" stroke-width="2.1">
+      <path d="M115 128 L141 128"/><path d="M114 139 L142 139"/><path d="M115 150 L141 150"/>
     </g>
-    <g fill="url(#goldBrassI)" stroke="#1a1617" stroke-width="1.1">
-      <circle cx="113" cy="128" r="2.6"/><circle cx="143" cy="128" r="2.6"/>
-      <circle cx="112" cy="139" r="2.6"/><circle cx="144" cy="139" r="2.6"/>
-      <circle cx="113" cy="150" r="2.6"/><circle cx="143" cy="150" r="2.6"/>
+    <g fill="url(#goldBrassI)" stroke="#1a1617" stroke-width="1">
+      <circle cx="115" cy="128" r="2.3"/><circle cx="141" cy="128" r="2.3"/>
+      <circle cx="114" cy="139" r="2.3"/><circle cx="142" cy="139" r="2.3"/>
+      <circle cx="115" cy="150" r="2.3"/><circle cx="141" cy="150" r="2.3"/>
     </g>
-    <!-- Belt & map case -->
-    <path d="M148 106 L104 156 L112 160 L154 113 Z" fill="url(#oxbloodI)" stroke="#1a1617" stroke-width="2.1"/>
-    <path d="M89 154 Q128 162 167 154 L169 166 Q128 174 87 166 Z" fill="url(#oxbloodI)" stroke="#1a1617" stroke-width="2.9"/>
-    <rect x="119" y="155" width="18" height="15" rx="2.5" fill="url(#goldBrassI)" stroke="#1a1617" stroke-width="2.3"/>
-    <rect x="123.5" y="159" width="9" height="7" rx="1" fill="#3a1f1c"/>
-    <path d="M149 166 L171 163 L175 191 Q163 197 150 193 Z" fill="url(#oxbloodI)" stroke="#1a1617" stroke-width="2.5"/>
-    <path d="M149 166 L171 163 L173 176 L161 182 L150 177 Z" fill="#7c473d" stroke="#1a1617" stroke-width="2"/>
-    <path d="M97 166 L106 167 L102 193 L92 190 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="2.1"/>
-    <path d="M93 190 L91 198 M97 191 L96 200 M101 192 L101 199" stroke="url(#goldBrassI)" stroke-width="1.9"/>
-    <!-- Cape wings -->
-    <path d="M95 104 C82 114 70 135 66 158 C76 164 89 161 97 151 L106 116 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="3"/>
-    <path d="M161 104 C174 114 186 135 190 158 C180 164 167 161 159 151 L150 116 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="3"/>
-    <path d="M100 100 C85 108 71 128 65 152 C76 157 88 153 96 142 L108 113 Z" fill="url(#commCapeI)" stroke="#1a1617" stroke-width="3.6"/>
-    <path d="M156 100 C171 108 185 128 191 152 C180 157 168 153 160 142 L148 113 Z" fill="url(#commCapeI)" stroke="#1a1617" stroke-width="3.6"/>
-    <path d="M68 149 C78 153 88 149 95 140 M188 149 C178 153 168 149 161 140" fill="none" stroke="url(#goldBrassI)" stroke-width="1.9"/>
+    <path d="M146 105 L108 155 L114 159 L151 112 Z" fill="url(#oxbloodI)" stroke="#1a1617" stroke-width="2"/>
+    <path d="M95 153 Q128 161 161 153 L162 165 Q128 172 94 165 Z" fill="url(#oxbloodI)" stroke="#1a1617" stroke-width="2.7"/>
+    <rect x="120" y="154.5" width="16" height="14" rx="2.2" fill="url(#goldBrassI)" stroke="#1a1617" stroke-width="2.1"/>
+    <rect x="124" y="158" width="8" height="7" rx="1" fill="#3a1f1c"/>
+    <path d="M145 165 L163 163 L166 188 Q156 193 146 190 Z" fill="url(#oxbloodI)" stroke="#1a1617" stroke-width="2.2"/>
+    <path d="M145 165 L163 163 L165 174 L155 179 L146 175 Z" fill="#7c473d" stroke="#1a1617" stroke-width="1.8"/>
+    <path d="M101 165 L109 166 L106 190 L97 187 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="1.9"/>
+    <path d="M98 187 L96 195 M101.5 188 L101 196 M105 189 L105 195" stroke="url(#goldBrassI)" stroke-width="1.7"/>
+    <!-- Petite cape -->
+    <path d="M101 103 C92 114 87 132 86 151 C93 155 101 151 106 141 L111 114 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="2.6"/>
+    <path d="M155 103 C164 114 169 132 170 151 C163 155 155 151 150 141 L145 114 Z" fill="url(#commCrimsonI)" stroke="#1a1617" stroke-width="2.6"/>
+    <path d="M104 100 C94 110 87 127 85 145 C93 148 101 144 106 135 L112 112 Z" fill="url(#commCapeI)" stroke="#1a1617" stroke-width="3.2"/>
+    <path d="M152 100 C162 110 169 127 171 145 C163 148 155 144 150 135 L144 112 Z" fill="url(#commCapeI)" stroke="#1a1617" stroke-width="3.2"/>
+    <path d="M88 143 C94 145 100 142 105 134 M168 143 C162 145 156 142 151 134" fill="none" stroke="url(#goldBrassI)" stroke-width="1.7"/>
     <!-- Fur collar & clasp -->
-    <path d="M100 94 C94 98 92 106 96 112 C93 116 98 122 105 121 C108 126 116 127 121 123 C125 127 131 127 135 123 C140 127 148 126 151 121 C158 122 163 116 160 112 C164 106 162 98 156 94 C146 101 110 101 100 94 Z"
-          fill="url(#furCollarI)" stroke="#1a1617" stroke-width="3.5"/>
-    <path d="M102 110 Q107 116 113 113 M117 114 Q123 119 128 116 M128 116 Q134 119 139 114 M143 113 Q149 116 154 110"
-          fill="none" stroke="#8f8981" stroke-width="1.7"/>
-    <path d="M114 118 Q128 126 142 118" fill="none" stroke="url(#goldBrassI)" stroke-width="2.5"/>
-    <circle cx="128" cy="118" r="6.2" fill="url(#goldBrassI)" stroke="#1a1617" stroke-width="2.2"/>
-    <circle cx="128" cy="118" r="2.7" fill="#9a2f35" stroke="#1a1617" stroke-width="1"/>
+    <path d="M104 93 C99 97 97 104 100 110 C98 114 102 120 109 119 C112 123 118 124 123 121 C126 124 130 124 133 121 C138 124 144 123 147 119 C154 120 158 114 156 110 C159 104 157 97 152 93 C143 99 113 99 104 93 Z"
+          fill="url(#furCollarI)" stroke="#1a1617" stroke-width="3.2"/>
+    <path d="M106 108 Q111 114 116 111 M119 112 Q124 116 128 114 M128 114 Q133 116 137 112 M140 111 Q145 114 150 108"
+          fill="none" stroke="#8f8981" stroke-width="1.5"/>
+    <path d="M116 116 Q128 123 140 116" fill="none" stroke="url(#goldBrassI)" stroke-width="2.3"/>
+    <circle cx="128" cy="116" r="5.6" fill="url(#goldBrassI)" stroke="#1a1617" stroke-width="2.1"/>
+    <circle cx="128" cy="116" r="2.4" fill="#9a2f35" stroke="#1a1617" stroke-width="0.9"/>
   </g>
 </svg>

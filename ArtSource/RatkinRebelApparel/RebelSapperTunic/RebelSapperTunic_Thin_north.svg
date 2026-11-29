@@ -31,50 +31,44 @@
     </linearGradient>
   </defs>
 
-  <!-- Rounded bell-shaped pleated work skirt -->
-  <path d="M90 165 C81 184 74 201 77 214 C86 229 170 229 179 214 C182 201 175 184 166 165 Z"
-        fill="url(#skirtCharcoalN)" stroke="#1a1617" stroke-width="4.8"/>
-  <path d="M94 182 L88 219 M110 183 L107 224 M128 183 L128 225 M146 183 L149 224 M162 182 L168 219" stroke="#201d1e" stroke-width="2.1"/>
-  <path d="M96 186 L92 218 L104 222 L106 186 Z" fill="#645d5d" opacity="0.22"/>
-  <path d="M80 211 C96 225 160 225 176 211" fill="none" stroke="#9e3438" stroke-width="3"/>
+  <!-- Slim Ratkin pleated work skirt -->
+  <path d="M96 165 C90 184 86 200 88 212 C95 227 161 227 168 212 C170 200 166 184 160 165 Z"
+        fill="url(#skirtCharcoalN)" stroke="#1a1617" stroke-width="4.4"/>
+  <path d="M100 183 L96 218 M113 184 L111 222 M128 184 L128 223 M143 184 L145 222 M156 183 L160 218" stroke="#201d1e" stroke-width="2"/>
+  <path d="M102 187 L99 216 L109 220 L111 187 Z" fill="#645d5d" opacity="0.22"/>
+  <path d="M91 210 C103 223 153 223 165 210" fill="none" stroke="#9e3438" stroke-width="2.8"/>
 
-  <!-- Sleeves -->
-  <path d="M102 106 C87 113 79 131 77 152 C83 158 92 158 98 152 L105 125 Z" fill="url(#khakiTunicN)" stroke="#1a1617" stroke-width="4.4"/>
-  <path d="M154 106 C169 113 177 131 179 152 C173 158 164 158 158 152 L151 125 Z" fill="url(#khakiTunicN)" stroke="#1a1617" stroke-width="4.4"/>
-  <path d="M78 141 Q88 145 98 142 L97 153 Q87 157 77 152 Z" fill="url(#leatherSN)" stroke="#1a1617" stroke-width="2.3"/>
-  <path d="M158 142 Q168 145 178 141 L179 152 Q169 157 159 153 Z" fill="url(#leatherSN)" stroke="#1a1617" stroke-width="2.3"/>
-
-  <!-- Khaki tunic back -->
-  <path d="M104 94 C98 101 94 114 93 132 L89 162 C85 176 82 187 84 195 C98 206 158 206 172 195 C174 187 171 176 167 162 L163 132 C162 114 158 101 152 94 Q128 101 104 94 Z"
-        fill="url(#khakiTunicN)" stroke="#1a1617" stroke-width="4.4"/>
-  <path d="M128 112 L128 201" stroke="#524b35" stroke-width="1.8" opacity="0.7"/>
+  <!-- Sleek, sleeveless khaki tunic back -->
+  <path d="M107 93 C102 101 100 115 99 134 L96 162 C93 176 91 186 92 194 C103 204 153 204 164 194 C165 186 163 176 160 162 L157 134 C156 115 154 101 149 93 Q128 100 107 93 Z"
+        fill="url(#khakiTunicN)" stroke="#1a1617" stroke-width="4.2"/>
+  <path d="M128 112 L128 200" stroke="#524b35" stroke-width="1.7" opacity="0.7"/>
 
   <!-- Dark turtleneck -->
-  <path d="M106 91 C106 101 114 107 128 107 C142 107 150 101 150 91 Q128 96 106 91 Z"
-        fill="#353338" stroke="#1a1617" stroke-width="3.2"/>
+  <path d="M108 90 C108 99 115 106 128 106 C141 106 148 99 148 90 Q128 95 108 90 Z"
+        fill="#353338" stroke="#1a1617" stroke-width="3"/>
 
-  <!-- Crossed leather X-suspenders + brass D-ring -->
-  <path d="M103 102 L113 103 L154 156 L144 158 Z" fill="url(#leatherSN)" stroke="#1a1617" stroke-width="2.4"/>
-  <path d="M153 102 L143 103 L102 156 L112 158 Z" fill="url(#leatherSN)" stroke="#1a1617" stroke-width="2.4"/>
-  <circle cx="128" cy="130" r="6.5" fill="none" stroke="url(#brassSN)" stroke-width="3.2"/>
-  <circle cx="128" cy="130" r="6.5" fill="none" stroke="#1a1617" stroke-width="1.1"/>
+  <!-- Crossed leather X-suspenders + brass ring -->
+  <path d="M106 101 L115 102 L151 154 L142 156 Z" fill="url(#leatherSN)" stroke="#1a1617" stroke-width="2.2"/>
+  <path d="M150 101 L141 102 L105 154 L114 156 Z" fill="url(#leatherSN)" stroke="#1a1617" stroke-width="2.2"/>
+  <circle cx="128" cy="129" r="6" fill="none" stroke="url(#brassSN)" stroke-width="3"/>
+  <circle cx="128" cy="129" r="6" fill="none" stroke="#1a1617" stroke-width="1"/>
 
   <!-- Waist belt -->
-  <path d="M89 154 Q128 161 167 154 L169 165 Q128 172 87 165 Z" fill="#4f3323" stroke="#1a1617" stroke-width="3"/>
+  <path d="M95 153 Q128 160 161 153 L162 164 Q128 171 94 164 Z" fill="#4f3323" stroke="#1a1617" stroke-width="2.8"/>
 
-  <!-- Horizontal Canvas Tool & Fuse Roll -->
+  <!-- Compact Horizontal Canvas Tool & Fuse Roll -->
   <g stroke="#1a1617">
-    <path d="M96 154 C91 157 91 174 96 177 Q128 183 160 177 C165 174 165 157 160 154 Q128 160 96 154 Z"
-          fill="url(#rollCanvas)" stroke-width="3.4"/>
-    <path d="M100 162 Q128 167 156 162" fill="none" stroke="#bab29b" stroke-width="1.4" opacity="0.6"/>
-    <rect x="108" y="153" width="7" height="27" rx="1.5" fill="url(#leatherSN)" stroke-width="2"/>
-    <rect x="141" y="153" width="7" height="27" rx="1.5" fill="url(#leatherSN)" stroke-width="2"/>
-    <rect x="107" y="162" width="9" height="6" rx="1" fill="url(#brassSN)" stroke-width="1.4"/>
-    <rect x="140" y="162" width="9" height="6" rx="1" fill="url(#brassSN)" stroke-width="1.4"/>
+    <path d="M101 153 C96 156 96 172 101 175 Q128 181 155 175 C160 172 160 156 155 153 Q128 159 101 153 Z"
+          fill="url(#rollCanvas)" stroke-width="3.2"/>
+    <path d="M104 161 Q128 166 152 161" fill="none" stroke="#bab29b" stroke-width="1.3" opacity="0.6"/>
+    <rect x="110" y="152" width="6.5" height="25" rx="1.4" fill="url(#leatherSN)" stroke-width="1.9"/>
+    <rect x="139.5" y="152" width="6.5" height="25" rx="1.4" fill="url(#leatherSN)" stroke-width="1.9"/>
+    <rect x="109" y="161" width="8.5" height="5.5" rx="1" fill="url(#brassSN)" stroke-width="1.3"/>
+    <rect x="138.5" y="161" width="8.5" height="5.5" rx="1" fill="url(#brassSN)" stroke-width="1.3"/>
   </g>
 
-  <!-- Crimson neckerchief draped back flap -->
-  <path d="M102 99 C104 114 114 124 128 128 C142 124 152 114 154 99 C143 105 113 105 102 99 Z"
-        fill="url(#kerchiefRedN)" stroke="#1a1617" stroke-width="3.2"/>
-  <path d="M109 107 Q128 114 147 107" fill="none" stroke="#d86767" stroke-width="1.3" opacity="0.58"/>
+  <!-- Crimson neckerchief back flap -->
+  <path d="M104 98 C106 113 115 122 128 126 C141 122 150 113 152 98 C142 104 114 104 104 98 Z"
+        fill="url(#kerchiefRedN)" stroke="#1a1617" stroke-width="3"/>
+  <path d="M111 106 Q128 112 145 106" fill="none" stroke="#d86767" stroke-width="1.2" opacity="0.58"/>
 </svg>

@@ -32,94 +32,86 @@
     </linearGradient>
   </defs>
 
-  <!-- Rounded Ratkin bell-shaped pleated dark work skirt -->
-  <path d="M90 165
-           C81 184 74 201 77 214
-           C86 229 170 229 179 214
-           C182 201 175 184 166 165 Z"
-        fill="url(#skirtCharcoal)" stroke="#1a1617" stroke-width="4.8"/>
-  <!-- Skirt pleat shading & crimson hem stripe -->
-  <path d="M94 182 L88 219 M110 183 L107 224 M128 183 L128 225 M146 183 L149 224 M162 182 L168 219"
-        stroke="#201d1e" stroke-width="2.1"/>
-  <path d="M96 186 L92 218 L104 222 L106 186 Z M150 186 L152 222 L164 218 L160 186 Z" fill="#686060" opacity="0.25"/>
-  <path d="M80 211 C96 225 160 225 176 211" fill="none" stroke="#9e3438" stroke-width="3"/>
+  <!-- Slim Ratkin pleated dark work skirt -->
+  <path d="M96 165
+           C90 184 86 200 88 212
+           C95 227 161 227 168 212
+           C170 200 166 184 160 165 Z"
+        fill="url(#skirtCharcoal)" stroke="#1a1617" stroke-width="4.4"/>
+  <path d="M100 183 L96 218 M113 184 L111 222 M128 184 L128 223 M143 184 L145 222 M156 183 L160 218"
+        stroke="#201d1e" stroke-width="2"/>
+  <path d="M102 187 L99 216 L109 220 L111 187 Z M145 187 L147 220 L157 216 L154 187 Z" fill="#686060" opacity="0.24"/>
+  <path d="M91 210 C103 223 153 223 165 210" fill="none" stroke="#9e3438" stroke-width="2.8"/>
 
-  <!-- Sleeves + leather forearm guards -->
-  <path d="M102 106 C87 113 79 131 77 152 C83 158 92 158 98 152 L105 125 Z" fill="url(#khakiTunic)" stroke="#1a1617" stroke-width="4.4"/>
-  <path d="M154 106 C169 113 177 131 179 152 C173 158 164 158 158 152 L151 125 Z" fill="url(#khakiTunic)" stroke="#1a1617" stroke-width="4.4"/>
-  <path d="M97 113 C88 121 84 131 82 140" fill="none" stroke="#bfb48e" stroke-width="2" opacity="0.45"/>
-  <path d="M78 141 Q88 145 98 142 L97 153 Q87 157 77 152 Z" fill="url(#apronLeather)" stroke="#1a1617" stroke-width="2.3"/>
-  <path d="M158 142 Q168 145 178 141 L179 152 Q169 157 159 153 Z" fill="url(#apronLeather)" stroke="#1a1617" stroke-width="2.3"/>
-
-  <!-- Main khaki-ochre canvas sapper tunic (softly draped lower split hem) -->
-  <path d="M104 94
-           C98 101 94 114 93 132
-           L89 162
-           C85 176 82 187 84 195
-           C95 202 110 205 124 203
-           L128 192 L132 203
-           C146 205 161 202 172 195
-           C174 187 171 176 167 162
-           L163 132
-           C162 114 158 101 152 94
-           Q128 103 104 94 Z"
-        fill="url(#khakiTunic)" stroke="#1a1617" stroke-width="4.4"/>
+  <!-- Sleek, sleeveless khaki-ochre canvas sapper tunic -->
+  <path d="M107 93
+           C102 101 100 115 99 134
+           L96 162
+           C93 176 91 186 92 194
+           C101 201 113 203 124 202
+           L128 191 L132 202
+           C143 203 155 201 164 194
+           C165 186 163 176 160 162
+           L157 134
+           C156 115 154 101 149 93
+           Q128 102 107 93 Z"
+        fill="url(#khakiTunic)" stroke="#1a1617" stroke-width="4.2"/>
   <!-- Tunic shading & upper-left highlights -->
-  <path d="M93 162 L85 194 C94 199 102 201 107 201 L108 164 Z" fill="#504933" opacity="0.38"/>
-  <path d="M163 162 L171 194 C162 199 154 201 149 201 L148 164 Z" fill="#49422e" opacity="0.46"/>
-  <path d="M103 116 C101 132 100 145 103 153 L112 146 L112 124 Z" fill="#beb38c" opacity="0.35"/>
-  <path d="M90 165 Q128 175 166 165 L167 171 Q128 180 89 171 Z" fill="#3b3524" opacity="0.36"/>
+  <path d="M99 162 L93 193 C100 198 106 200 110 200 L111 164 Z" fill="#504933" opacity="0.38"/>
+  <path d="M157 162 L163 193 C156 198 150 200 146 200 L145 164 Z" fill="#49422e" opacity="0.45"/>
+  <path d="M106 116 C104 131 103 144 106 151 L113 145 L113 123 Z" fill="#beb38c" opacity="0.35"/>
+  <path d="M96 164 Q128 173 160 164 L161 170 Q128 178 95 170 Z" fill="#3b3524" opacity="0.35"/>
 
   <!-- Dark knit turtleneck collar -->
-  <path d="M106 91 C106 102 114 109 128 109 C142 109 150 102 150 91 Q128 97 106 91 Z"
-        fill="url(#knitDark)" stroke="#1a1617" stroke-width="3.4"/>
-  <path d="M113 96 L113 105 M121 98 L121 107 M128 99 L128 107 M135 98 L135 107 M143 96 L143 105"
-        stroke="#5a5760" stroke-width="1.2" opacity="0.6"/>
+  <path d="M108 90 C108 100 115 107 128 107 C141 107 148 100 148 90 Q128 96 108 90 Z"
+        fill="url(#knitDark)" stroke="#1a1617" stroke-width="3.2"/>
+  <path d="M115 95 L115 103 M122 97 L122 105 M128 98 L128 105 M134 97 L134 105 M141 95 L141 103"
+        stroke="#5a5760" stroke-width="1.1" opacity="0.6"/>
 
-  <!-- Riveted Leather Sapper Bib / Reinforced Chest Rig -->
-  <path d="M103 102 L113 104 L115 130 L105 129 Z" fill="url(#apronLeather)" stroke="#1a1617" stroke-width="2.2"/>
-  <path d="M153 102 L143 104 L141 130 L151 129 Z" fill="url(#apronLeather)" stroke="#1a1617" stroke-width="2.2"/>
-  <path d="M103 124 Q128 128 153 124 L156 156 Q128 162 100 156 Z"
-        fill="url(#apronLeather)" stroke="#1a1617" stroke-width="3"/>
-  <path d="M106 128 Q128 132 150 128" fill="none" stroke="#a37557" stroke-width="1.4" opacity="0.68"/>
-  <path d="M113 132 H143 V150 Q128 154 113 150 Z" fill="#563726" stroke="#1a1617" stroke-width="2"/>
-  <path d="M113 132 H143 L141 140 Q128 143 115 140 Z" fill="#7a533a" stroke="#1a1617" stroke-width="1.8"/>
-  <g fill="url(#brassS)" stroke="#231a12" stroke-width="1">
-    <circle cx="108" cy="128" r="2.1"/><circle cx="148" cy="128" r="2.1"/>
-    <circle cx="128" cy="140" r="2.2"/>
-    <circle cx="107" cy="151" r="1.9"/><circle cx="149" cy="151" r="1.9"/>
+  <!-- Riveted Leather Sapper Bib / Chest Rig -->
+  <path d="M106 101 L115 103 L116 129 L107 128 Z" fill="url(#apronLeather)" stroke="#1a1617" stroke-width="2.1"/>
+  <path d="M150 101 L141 103 L140 129 L149 128 Z" fill="url(#apronLeather)" stroke="#1a1617" stroke-width="2.1"/>
+  <path d="M106 123 Q128 127 150 123 L152 155 Q128 161 104 155 Z"
+        fill="url(#apronLeather)" stroke="#1a1617" stroke-width="2.8"/>
+  <path d="M109 127 Q128 130 147 127" fill="none" stroke="#a37557" stroke-width="1.3" opacity="0.68"/>
+  <path d="M115 131 H141 V149 Q128 153 115 149 Z" fill="#563726" stroke="#1a1617" stroke-width="1.9"/>
+  <path d="M115 131 H141 L139 139 Q128 142 117 139 Z" fill="#7a533a" stroke="#1a1617" stroke-width="1.7"/>
+  <g fill="url(#brassS)" stroke="#231a12" stroke-width="0.95">
+    <circle cx="110" cy="127" r="1.9"/><circle cx="146" cy="127" r="1.9"/>
+    <circle cx="128" cy="139" r="2"/>
+    <circle cx="109" cy="150" r="1.8"/><circle cx="147" cy="150" r="1.8"/>
   </g>
 
   <!-- Leather utility waist belt + buckle -->
-  <path d="M89 154 Q128 162 167 154 L169 165 Q128 173 87 165 Z" fill="#4f3323" stroke="#1a1617" stroke-width="3"/>
-  <rect x="121" y="156" width="14" height="13" rx="2" fill="url(#brassS)" stroke="#1a1617" stroke-width="2.2"/>
-  <rect x="124.5" y="159" width="7" height="7" rx="1" fill="#3a2518"/>
+  <path d="M95 153 Q128 160 161 153 L162 164 Q128 171 94 164 Z" fill="#4f3323" stroke="#1a1617" stroke-width="2.8"/>
+  <rect x="121.5" y="155" width="13" height="12.5" rx="2" fill="url(#brassS)" stroke="#1a1617" stroke-width="2.1"/>
+  <rect x="125" y="158" width="6" height="6.5" rx="1" fill="#3a2518"/>
 
-  <!-- Left hip: Explosives / Signal-Flare Holster Pouch -->
+  <!-- Left hip: Compact Explosives / Signal-Flare Holster Pouch -->
   <g stroke="#1a1617">
-    <rect x="90" y="157" width="5.5" height="15" rx="1.5" fill="#bc3d3d" stroke-width="1.8"/>
-    <rect x="95.5" y="156" width="5.5" height="16" rx="1.5" fill="#d44d4a" stroke-width="1.8"/>
-    <rect x="101" y="158" width="5.5" height="14" rx="1.5" fill="#a23235" stroke-width="1.8"/>
-    <path d="M92.5 157 Q91 153 94 151 M98 156 Q99 152 102 151" fill="none" stroke="#e2d8c2" stroke-width="1.4"/>
-    <path d="M87 167 L109 170 L106 193 Q95 196 84 190 Z" fill="url(#apronLeather)" stroke-width="2.5"/>
-    <path d="M88 175 L108 178" stroke="#362216" stroke-width="2"/>
-    <circle cx="97" cy="184" r="1.8" fill="url(#brassS)" stroke-width="1"/>
+    <rect x="96" y="157" width="4.8" height="14" rx="1.3" fill="#bc3d3d" stroke-width="1.6"/>
+    <rect x="100.8" y="156" width="4.8" height="15" rx="1.3" fill="#d44d4a" stroke-width="1.6"/>
+    <rect x="105.6" y="158" width="4.8" height="13" rx="1.3" fill="#a23235" stroke-width="1.6"/>
+    <path d="M98.5 157 Q97 153 100 151 M103 156 Q104 152 107 151" fill="none" stroke="#e2d8c2" stroke-width="1.3"/>
+    <path d="M93 166 L112 169 L110 190 Q100 193 91 188 Z" fill="url(#apronLeather)" stroke-width="2.3"/>
+    <path d="M94 174 L111 177" stroke="#362216" stroke-width="1.8"/>
+    <circle cx="102" cy="182" r="1.6" fill="url(#brassS)" stroke-width="0.9"/>
   </g>
 
-  <!-- Right hip: Leather tool pouch + brass spanner wrench -->
+  <!-- Right hip: Compact tool pouch + brass spanner wrench -->
   <g stroke="#1a1617">
-    <path d="M148 170 L169 166 L172 190 Q161 195 150 192 Z" fill="url(#apronLeather)" stroke-width="2.5"/>
-    <path d="M148 170 L169 166 L170 176 Q160 180 149 177 Z" fill="#7a533b" stroke-width="2"/>
-    <path d="M141 164 L145 186" stroke="url(#brassS)" stroke-width="4.2"/>
-    <path d="M141 164 L145 186" stroke="#1a1617" stroke-width="1.5" fill="none"/>
-    <circle cx="145.5" cy="188" r="4.2" fill="url(#brassS)" stroke-width="1.8"/>
-    <circle cx="145.5" cy="188" r="1.6" fill="#3e393a" stroke="none"/>
+    <path d="M145 169 L163 166 L165 188 Q156 193 147 190 Z" fill="url(#apronLeather)" stroke-width="2.3"/>
+    <path d="M145 169 L163 166 L164 175 Q155 179 146 176 Z" fill="#7a533b" stroke-width="1.8"/>
+    <path d="M139 163 L142 184" stroke="url(#brassS)" stroke-width="3.8"/>
+    <path d="M139 163 L142 184" stroke="#1a1617" stroke-width="1.4" fill="none"/>
+    <circle cx="142.5" cy="186" r="3.8" fill="url(#brassS)" stroke-width="1.7"/>
+    <circle cx="142.5" cy="186" r="1.4" fill="#3e393a" stroke="none"/>
   </g>
 
   <!-- Crimson Insurgent Neckerchief -->
-  <path d="M102 99 C103 111 113 119 128 122 C143 119 153 111 154 99 C143 106 113 106 102 99 Z"
-        fill="url(#kerchiefRed)" stroke="#1a1617" stroke-width="3.2"/>
-  <path d="M117 115 L139 115 L133 133 Q128 137 123 133 Z" fill="url(#kerchiefRed)" stroke="#1a1617" stroke-width="2.6"/>
-  <ellipse cx="128" cy="117" rx="6.5" ry="4.5" fill="#b84042" stroke="#1a1617" stroke-width="2.4"/>
-  <path d="M110 106 Q128 112 146 106" fill="none" stroke="#dc6c6c" stroke-width="1.4" opacity="0.62"/>
+  <path d="M104 98 C105 110 114 117 128 120 C142 117 151 110 152 98 C142 104 114 104 104 98 Z"
+        fill="url(#kerchiefRed)" stroke="#1a1617" stroke-width="3"/>
+  <path d="M118 114 L138 114 L133 130 Q128 134 123 130 Z" fill="url(#kerchiefRed)" stroke="#1a1617" stroke-width="2.4"/>
+  <ellipse cx="128" cy="116" rx="6" ry="4.2" fill="#b84042" stroke="#1a1617" stroke-width="2.2"/>
+  <path d="M112 105 Q128 110 144 105" fill="none" stroke="#dc6c6c" stroke-width="1.3" opacity="0.62"/>
 </svg>

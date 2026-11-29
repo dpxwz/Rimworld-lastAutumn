@@ -31,71 +31,67 @@
     </linearGradient>
   </defs>
 
-  <!-- Organic rounded bell-curved Ratkin East anthracite commissar greatcoat -->
-  <path d="M119 95
-           C112 103 105 120 98 142
-           L84 174
-           C74 191 66 203 69 213
-           C76 225 117 233 147 226
-           C154 222 154 211 152 195
-           C151 178 151 161 151 150
-           C151 129 153 110 150 96
-           Q135 103 119 95 Z"
-        fill="url(#commCoatE)" stroke="#1a1617" stroke-width="4.8"/>
+  <!-- Sleek, sleeveless forward-leaning Ratkin East anthracite commissar coat -->
+  <path d="M120 94
+           C113 103 107 119 101 141
+           L89 173
+           C81 189 75 201 78 211
+           C83 222 117 229 140 222
+           C146 219 146 208 145 193
+           C145 177 145 161 145 150
+           C146 129 149 109 148 95
+           Q134 102 120 94 Z"
+        fill="url(#commCoatE)" stroke="#1a1617" stroke-width="4.4"/>
 
   <!-- Crimson lining flashing at trailing bottom corner -->
-  <path d="M72 214 C81 222 93 226 105 228 L100 217 Z" fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="2"/>
+  <path d="M81 212 C88 220 98 223 108 225 L104 215 Z" fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="1.9"/>
   <!-- Coat folds & highlight -->
-  <path d="M97 166 C87 186 77 202 75 214 C85 221 97 225 106 226 C109 207 111 186 114 167 Z" fill="#181c23" opacity="0.52"/>
-  <path d="M118 171 C115 190 113 207 114 222 C120 223 125 223 127 218 L129 172 Z" fill="#606b7d" opacity="0.24"/>
+  <path d="M100 165 C91 185 84 200 83 212 C91 219 100 222 108 223 C110 206 112 185 114 166 Z" fill="#181c23" opacity="0.5"/>
+  <path d="M118 170 C115 189 114 205 115 219 C120 220 124 220 126 215 L128 171 Z" fill="#606b7d" opacity="0.24"/>
   <!-- Gold hem piping -->
-  <path d="M72 211 C86 223 120 228 147 222" fill="none" stroke="url(#goldBrassE)" stroke-width="2.1"/>
+  <path d="M81 209 C92 220 119 225 140 219" fill="none" stroke="url(#goldBrassE)" stroke-width="2"/>
 
   <!-- Front crimson plastron & gold hussar frog clasps -->
-  <path d="M144 120 L151 120 L152 155 L145 155 Z" fill="url(#commCrimsonE)"/>
-  <g stroke="url(#goldBrassE)" stroke-width="2.2">
-    <path d="M137 129 L151 129"/><path d="M138 140 L151 140"/><path d="M138 150 L151 150"/>
+  <path d="M139 119 L146 119 L146 154 L140 154 Z" fill="url(#commCrimsonE)"/>
+  <g stroke="url(#goldBrassE)" stroke-width="2">
+    <path d="M133 128 L146 128"/><path d="M134 139 L146 139"/><path d="M134 149 L146 149"/>
   </g>
-  <g fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="1.1">
-    <circle cx="137" cy="129" r="2.3"/><circle cx="138" cy="140" r="2.3"/><circle cx="138" cy="150" r="2.3"/>
+  <g fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="1">
+    <circle cx="133" cy="128" r="2.1"/><circle cx="134" cy="139" r="2.1"/><circle cx="134" cy="149" r="2.1"/>
   </g>
 
   <!-- Oxblood officer belt & buckle -->
-  <path d="M92 151 Q124 163 153 158 L153 169 Q123 174 89 162 Z" fill="url(#oxbloodE)" stroke="#1a1617" stroke-width="3"/>
-  <rect x="143" y="159" width="9" height="11" rx="1.8" fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="2"/>
+  <path d="M95 150 Q122 161 147 156 L147 167 Q121 171 93 160 Z" fill="url(#oxbloodE)" stroke="#1a1617" stroke-width="2.8"/>
+  <rect x="138" y="157.5" width="8.5" height="10" rx="1.6" fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="1.9"/>
 
-  <!-- Officer dispatch map case on hip -->
+  <!-- Compact officer dispatch map case on hip -->
   <g stroke="#1a1617">
-    <path d="M107 162 L129 165 L125 191 Q113 195 102 189 Z" fill="url(#oxbloodE)" stroke-width="2.6"/>
-    <path d="M107 162 L129 165 L127 177 L115 182 L105 175 Z" fill="#7c473d" stroke-width="2.1"/>
-    <circle cx="115.5" cy="181" r="2.1" fill="url(#goldBrassE)" stroke-width="1"/>
+    <path d="M107 161 L126 164 L123 188 Q113 192 103 186 Z" fill="url(#oxbloodE)" stroke-width="2.4"/>
+    <path d="M107 161 L126 164 L125 175 L114 179 L105 173 Z" fill="#7c473d" stroke-width="1.9"/>
+    <circle cx="114.5" cy="178" r="1.9" fill="url(#goldBrassE)" stroke-width="0.9"/>
   </g>
 
-  <!-- Sleeve cuff peeking under cape -->
-  <path d="M111 146 Q122 150 133 147 L132 157 Q121 161 110 156 Z" fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="2.4"/>
-  <path d="M112 149 Q122 153 132 150" fill="none" stroke="url(#goldBrassE)" stroke-width="1.5"/>
+  <!-- Close-draped petite Officer Half-Cape over shoulder (no sleeve!) -->
+  <path d="M117 103 C102 114 91 133 84 155 C98 164 119 163 133 151 L138 116 Z"
+        fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="3.1"/>
+  <path d="M119 99 C103 109 90 129 82 149 C97 158 119 157 133 145 C137 133 139 119 139 107 Z"
+        fill="url(#commCapeE)" stroke="#1a1617" stroke-width="3.6"/>
+  <path d="M116 113 C107 128 100 141 95 151" fill="none" stroke="#181c23" stroke-width="1.9" opacity="0.7"/>
+  <path d="M125 115 C121 126 116 137 111 145" fill="none" stroke="#626d80" stroke-width="1.8" opacity="0.35"/>
+  <path d="M85 147 C100 154 118 153 132 143" fill="none" stroke="url(#goldBrassE)" stroke-width="1.8"/>
 
-  <!-- Sweeping Officer Half-Cape over shoulder -->
-  <path d="M116 104 C98 116 83 136 74 161 C91 171 118 171 136 157 L142 118 Z"
-        fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="3.4"/>
-  <path d="M119 100 C99 111 82 132 71 155 C89 165 117 164 136 151 C141 137 143 121 143 108 Z"
-        fill="url(#commCapeE)" stroke="#1a1617" stroke-width="4"/>
-  <path d="M115 114 C104 131 95 145 88 157" fill="none" stroke="#181c23" stroke-width="2.1" opacity="0.72"/>
-  <path d="M126 116 C121 129 116 141 110 150" fill="none" stroke="#626d80" stroke-width="2" opacity="0.35"/>
-  <path d="M75 152 C93 161 117 160 134 148" fill="none" stroke="url(#goldBrassE)" stroke-width="2"/>
-
-  <!-- Fluffier Plush Frost-Grey Winter Fur Collar -->
-  <path d="M115 92
-           C109 97 108 106 113 112
-           C112 119 120 124 128 121
-           C133 126 142 126 148 122
-           C155 122 160 116 158 109
-           C161 102 158 95 151 93
-           C140 99 124 98 115 92 Z"
-        fill="url(#furCollarE)" stroke="#1a1617" stroke-width="3.6"/>
-  <path d="M118 110 Q126 116 135 113 M138 113 Q146 117 154 111" fill="none" stroke="#8f8981" stroke-width="1.8"/>
-  <path d="M119 101 Q136 107 153 101" fill="none" stroke="#faf6ef" stroke-width="1.5" opacity="0.75"/>
+  <!-- Compact Plush Frost-Grey Winter Fur Collar -->
+  <path d="M116 92
+           C111 97 110 105 115 111
+           C114 117 121 121 128 119
+           C133 123 141 123 146 119
+           C152 119 156 114 154 108
+           C157 102 154 95 148 93
+           C138 98 124 97 116 92 Z"
+        fill="url(#furCollarE)" stroke="#1a1617" stroke-width="3.4"/>
+  <path d="M119 109 Q126 114 134 112 M137 112 Q144 115 150 110" fill="none" stroke="#8f8981" stroke-width="1.6"/>
+  <path d="M120 100 Q135 106 149 100" fill="none" stroke="#faf6ef" stroke-width="1.4" opacity="0.75"/>
   <!-- Brass throat clasp -->
-  <circle cx="151" cy="117" r="4.8" fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="2"/>
-  <circle cx="151" cy="117" r="2" fill="#9a2f35" stroke="none"/>
+  <circle cx="147" cy="115" r="4.4" fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="1.9"/>
+  <circle cx="147" cy="115" r="1.8" fill="#9a2f35" stroke="none"/>
 </svg>

@@ -209,26 +209,26 @@ def build_review_sheet() -> None:
             tint,
         ))
 
-    # Add NewRatkinPlus & RKU reference rows if present
+    # Add NewRatkinPlus & RKU sleeveless military reference rows if present
     if RK_TEX_ROOT.exists():
         rows_spec.append((
-            "[参考] NewRatkinPlus - RK_BattleSuit",
+            "[参考] NewRatkinPlus - RK_OrderUniform",
             {
-                "south": RK_TEX_ROOT / "Apparel" / "RK_BattleSuit_Thin_south.png",
-                "north": RK_TEX_ROOT / "Apparel" / "RK_BattleSuit_Thin_north.png",
-                "east": RK_TEX_ROOT / "Apparel" / "RK_BattleSuit_Thin_east.png",
-                "icon": RK_TEX_ROOT / "Apparel" / "RK_BattleSuit.png",
+                "south": RK_TEX_ROOT / "Apparel" / "RK_OrderUniform_Thin_south.png",
+                "north": RK_TEX_ROOT / "Apparel" / "RK_OrderUniform_Thin_north.png",
+                "east": RK_TEX_ROOT / "Apparel" / "RK_OrderUniform_Thin_east.png",
+                "icon": RK_TEX_ROOT / "Apparel" / "RK_OrderUniform.png",
             },
             (130, 96, 70),
         ))
     if RKU_ARMOR_ROOT.exists():
         rows_spec.append((
-            "[参考] Mod 3613814532 - GuerrillaCaptain",
+            "[参考] Mod 3613814532 - RatkinScout",
             {
-                "south": RKU_ARMOR_ROOT / "Captain" / "Uniform" / "GuerrillaCaptain_Clothing_Thin_south.png",
-                "north": RKU_ARMOR_ROOT / "Captain" / "Uniform" / "GuerrillaCaptain_Clothing_Thin_north.png",
-                "east": RKU_ARMOR_ROOT / "Captain" / "Uniform" / "GuerrillaCaptain_Clothing_Thin_east.png",
-                "icon": RKU_ARMOR_ROOT / "Captain" / "Uniform" / "GuerrillaCaptain_Clothing.png",
+                "south": RKU_ARMOR_ROOT / "Scout" / "Uniform" / "RatkinScout_Thin_south.png",
+                "north": RKU_ARMOR_ROOT / "Scout" / "Uniform" / "RatkinScout_Thin_north.png",
+                "east": RKU_ARMOR_ROOT / "Scout" / "Uniform" / "RatkinScout_Thin_east.png",
+                "icon": RKU_ARMOR_ROOT / "Scout" / "Uniform" / "RatkinScout.png",
             },
             (105, 76, 56),
         ))
