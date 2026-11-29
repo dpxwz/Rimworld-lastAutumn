@@ -114,7 +114,7 @@ public sealed class LastAutumnCampaign : GameComponent
     }
     internal bool SwitchThePrinceIssued => switchThePrinceIssued;
     internal bool CanOfferSwitchThePrinceQuest() =>
-        !switchThePrinceIssued && LastAutumnDefs.LastAutumn_SwitchThePrince != null;
+        currentChapter?.number >= 3 && !switchThePrinceIssued && LastAutumnDefs.LastAutumn_SwitchThePrince != null;
     internal Quest TryStartSwitchThePrinceQuest(Map preferredMap = null)
     {
         if (!CanOfferSwitchThePrinceQuest())
@@ -468,7 +468,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
         Scribe_Values.Look(ref introMetaHintsCommsScheduled, "introMetaHintsCommsScheduled");
-        Scribe_Values.Look(ref rebelContactCommsTick, "rebelContactCommsTick", -1);
+        Scribe_Values.Look(ref rebelContactCommsTick, "chapter2RebelContactTick", -1);
         Scribe_Values.Look(ref rebelContactCommsScheduled, "rebelContactCommsScheduled");
         Scribe_Values.Look(ref rebelContactChoice, "rebelContactChoice", RebelContactChoice.None);
         Scribe_Values.Look(ref rebelDeliveryTick, "rebelDeliveryTick", -1);
@@ -575,14 +575,12 @@ public sealed class LastAutumnCampaign : GameComponent
             winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
         if (currentChapter?.number >= 4 && !winterTaxIssued)
             winterTaxIssued = true;
-        if (!rebelContactCommsScheduled && rebelContactCommsTick < 0 && currentChapter?.number >= 3)
+        if (!rebelContactCommsScheduled && rebelContactCommsTick < 0 && currentChapter?.number >= 2)
         {
-            if (currentChapter.number == 3 && !winterTaxIssued && winterTaxTick >= 0)
-                rebelContactCommsTick = Math.Max(0, winterTaxTick - WinterTaxDelayTicks + RebelContactDelayTicks);
-            else if (currentChapter.number == 3 && !winterTaxIssued)
-                rebelContactCommsTick = Find.TickManager.TicksGame + RebelContactDelayTicks;
-            else
-                rebelContactCommsTick = Find.TickManager.TicksGame;
+            // The deserter deadline in older saves was also counted from the start of Chapter 2.
+            rebelContactCommsTick = deserterQuestTick >= 0
+                ? Math.Max(0, deserterQuestTick - DeserterQuestDelayTicks + RebelContactDelayTicks)
+                : Find.TickManager.TicksGame;
         }
 
         if (rebelContactChoice == RebelContactChoice.Accepted && !rebelDeliveryIssued && rebelDeliveryTick < 0)
@@ -897,11 +895,13 @@ public sealed class LastAutumnCampaign : GameComponent
 
         currentChapter = next;
         if (next.number == 2)
+        {
             deserterQuestTick = Find.TickManager.TicksGame + DeserterQuestDelayTicks;
+            if (!rebelContactCommsScheduled && rebelContactCommsTick < 0)
+                rebelContactCommsTick = Find.TickManager.TicksGame + RebelContactDelayTicks;
+        }
         if (next.number == 3 && !winterTaxIssued)
             winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
-        if (next.number == 3 && !rebelContactCommsScheduled && rebelContactCommsTick < 0)
-            rebelContactCommsTick = Find.TickManager.TicksGame + RebelContactDelayTicks;
         if (next.number >= 4 && !winterTaxIssued)
             winterTaxIssued = true;
         if (next.number == 4 && !project141Issued)
