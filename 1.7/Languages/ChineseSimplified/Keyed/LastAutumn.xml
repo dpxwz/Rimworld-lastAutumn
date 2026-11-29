@@ -285,7 +285,7 @@
   <LastAutumn_Ch1Intro_Act4_Heading>第1章</LastAutumn_Ch1Intro_Act4_Heading>
   <LastAutumn_Ch1Intro_Act4_Subtitle>破土</LastAutumn_Ch1Intro_Act4_Subtitle>
   <LastAutumn_DeserterName>逃兵</LastAutumn_DeserterName>
-  <LastAutumn_DeserterDescription>{0} 向我们发来通讯，称自己是 144 号工程的幸存者。这座同属皇家工程院的能量塔工地因长期承受无理摊派而工期一再延误，首席工程师最终选择公然抗命，并袭击工程院物流车队夺走了预制材料蓝图。\n\n作为报复，皇室派出督军队清洗了整座工地。{0} 趁看守疏忽逃了出来，请求我们为{1}提供庇护并加入殖民地。\n\n警告：如果我们接纳 {0}，鼠族王国的督军队很快就会追查到这里！</LastAutumn_DeserterDescription>
+  <LastAutumn_DeserterDescription>{0} 向我们发来通讯，称自己是 144 号工程的幸存者。这座同属皇家工程院的能量塔工地因长期承受无理摊派而工期一再延误，首席工程师最终选择公然抗命，并袭击工程院物流车队夺走了预制材料蓝图。\n\n作为报复，皇室派出督军队清洗了整座工地。{0} 趁看守疏忽逃了出来，请求我们为{1}提供庇护并加入殖民地。如果我们同意，{0}将交出携带的预制材料蓝图作为回报。\n\n警告：如果我们接纳 {0}，鼠族王国的督军队很快就会追查到这里！</LastAutumn_DeserterDescription>
   <LastAutumn_Deserter_ObjectiveMale>他</LastAutumn_Deserter_ObjectiveMale>
   <LastAutumn_Deserter_ObjectiveFemale>她</LastAutumn_Deserter_ObjectiveFemale>
   <LastAutumn_DeserterSearchersLetterLabel>王国的督军队</LastAutumn_DeserterSearchersLetterLabel>
