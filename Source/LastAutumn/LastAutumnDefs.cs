@@ -41,6 +41,7 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_TalkToStationOfficer;
     public static QuestScriptDef LastAutumn_SwitchThePrince;
     public static QuestScriptDef LastAutumn_GhostParcel;
+    public static QuestScriptDef LastAutumn_GrayAccomplice;
     public static WorldObjectDef LastAutumn_TransferStationSite;
     public static SitePartDef LastAutumn_TransferStation;
     public static DutyDef LastAutumn_StationPatrol;
@@ -61,6 +62,7 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_ProcessReport;
     public static JobDef LastAutumn_TalkToSurveyor;
     public static JobDef LastAutumn_TalkToDeserterSearcher;
+    public static JobDef LastAutumn_TalkToGrayAccompliceSearcher;
     public static JobDef LastAutumn_TalkToGhostParcelSearcher;
     public static JobDef LastAutumn_TalkToGhostParcelCourier;
     public static JobDef LastAutumn_ConfiscateContrabandCrate;
@@ -68,6 +70,7 @@ public static class LastAutumnDefs
     public static DutyDef LastAutumn_SearchForDeserter;
     public static DutyDef LastAutumn_SearchForContraband;
     public static DutyDef LastAutumn_CaptureDeserter;
+    public static DutyDef LastAutumn_CaptureGrayAccomplice;
     public static DutyDef LastAutumn_AuditWinterTax;
     public static HistoryEventDef LastAutumn_OverduePaperwork;
     public static HistoryEventDef LastAutumn_OverdueCoverProject;

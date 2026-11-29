@@ -23,6 +23,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
     private const int RebelContactDelayTicks = 3 * GenDate.TicksPerDay;
     private const int RebelDeliveryDelayTicks = GenDate.TicksPerDay;
+    private const int GrayAccompliceDelayTicks = GenDate.TicksPerDay;
 
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
@@ -63,6 +64,9 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool ghostParcelIssued;
     private bool ghostParcelCompleted;
     private GhostParcelOutcome ghostParcelOutcome;
+    private int grayAccompliceTick = -1;
+    private bool grayAccompliceIssued;
+    private bool grayAccompliceResolved;
     private bool switchThePrinceIssued;
     private bool royalHearingUnlocked;
     private bool royalHearingPending;
@@ -125,6 +129,8 @@ public sealed class LastAutumnCampaign : GameComponent
     internal bool GhostParcelIssued => ghostParcelIssued;
     internal bool GhostParcelCompleted => ghostParcelCompleted;
     internal GhostParcelOutcome GhostParcelResult => ghostParcelOutcome;
+    internal bool GrayAccompliceIssued => grayAccompliceIssued;
+    internal bool GrayAccompliceResolved => grayAccompliceResolved;
     internal bool SwitchThePrinceIssued => switchThePrinceIssued;
 
     // All rebel quests unlock strictly in linear order plus each quest's extra conditions.
@@ -140,6 +146,14 @@ public sealed class LastAutumnCampaign : GameComponent
         if (!ghostParcelCompleted)
             return RebelQuestOfferKind.None;
 
+        if (!grayAccompliceResolved)
+        {
+            if (grayAccompliceIssued && !HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_GrayAccomplice))
+                grayAccompliceResolved = true;
+            else
+                return RebelQuestOfferKind.None;
+        }
+
         if (!switchThePrinceIssued)
         {
             return currentChapter?.number >= 3 && LastAutumnDefs.LastAutumn_SwitchThePrince != null
@@ -148,6 +162,25 @@ public sealed class LastAutumnCampaign : GameComponent
         }
 
         return RebelQuestOfferKind.None;
+    }
+
+    private bool HasActiveNonDebugQuest(QuestScriptDef questDef)
+    {
+        if (questDef == null || Find.QuestManager == null)
+            return false;
+
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest != null && quest.root == questDef && !IsDebugTriggeredQuest(quest) &&
+                (quest.State == QuestState.Ongoing || quest.State == QuestState.NotYetAccepted))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     internal bool CanOfferGhostParcelQuest() =>
@@ -174,6 +207,8 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             ghostParcelIssued = true;
             ghostParcelCompleted = true;
+            if (!grayAccompliceIssued && !grayAccompliceResolved && grayAccompliceTick < 0)
+                grayAccompliceTick = Find.TickManager.TicksGame + GrayAccompliceDelayTicks;
         }
 
         RebelSpecialCommsKind commsKind = outcome switch
@@ -183,6 +218,15 @@ public sealed class LastAutumnCampaign : GameComponent
             _ => RebelSpecialCommsKind.GhostParcelIncomplete
         };
         EnqueueRebelSpecialComms(commsKind);
+    }
+
+    internal void NotifyGrayAccompliceResolved(Quest quest)
+    {
+        if (!IsDebugTriggeredQuest(quest) || grayAccompliceIssued)
+        {
+            grayAccompliceIssued = true;
+            grayAccompliceResolved = true;
+        }
     }
 
     internal Quest TryStartSwitchThePrinceQuest(Map preferredMap = null)
@@ -579,6 +623,9 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref ghostParcelIssued, "ghostParcelIssued");
         Scribe_Values.Look(ref ghostParcelCompleted, "ghostParcelCompleted");
         Scribe_Values.Look(ref ghostParcelOutcome, "ghostParcelOutcome", GhostParcelOutcome.None);
+        Scribe_Values.Look(ref grayAccompliceTick, "grayAccompliceTick", -1);
+        Scribe_Values.Look(ref grayAccompliceIssued, "grayAccompliceIssued");
+        Scribe_Values.Look(ref grayAccompliceResolved, "grayAccompliceResolved");
         Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
         Scribe_Values.Look(ref royalHearingUnlocked, "royalHearingUnlocked");
         Scribe_Values.Look(ref royalHearingAppliedForBlueprint, "royalHearingAppliedForBlueprint");
@@ -643,6 +690,13 @@ public sealed class LastAutumnCampaign : GameComponent
                     ghostParcelCompleted = true;
             }
 
+            if (quest.root == LastAutumnDefs.LastAutumn_GrayAccomplice && !IsDebugTriggeredQuest(quest))
+            {
+                grayAccompliceIssued = true;
+                if (quest.State != QuestState.Ongoing && quest.State != QuestState.NotYetAccepted)
+                    grayAccompliceResolved = true;
+            }
+
             if (!switchThePrinceIssued && quest.root == LastAutumnDefs.LastAutumn_SwitchThePrince && !IsDebugTriggeredQuest(quest))
                 switchThePrinceIssued = true;
 
@@ -697,6 +751,16 @@ public sealed class LastAutumnCampaign : GameComponent
         if (rebelContactChoice == RebelContactChoice.Accepted && !rebelDeliveryIssued && rebelDeliveryTick < 0)
             rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
 
+        if (switchThePrinceIssued && !grayAccompliceIssued)
+        {
+            grayAccompliceIssued = true;
+            grayAccompliceResolved = true;
+        }
+        else if (ghostParcelCompleted && !grayAccompliceIssued && !grayAccompliceResolved && grayAccompliceTick < 0)
+        {
+            grayAccompliceTick = Find.TickManager.TicksGame;
+        }
+
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
         weatherDetectionPending = !weatherDetectionIssued && ScenPart_LastAutumn.IsEnabled;
         if (!royalHearingUnlocked && currentChapter?.number == 2 && tower?.Spawned == true &&
@@ -718,7 +782,37 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
         TryTriggerRebelDelivery();
+        TryIssueGrayAccompliceQuest();
         KingdomRecruitmentUtility.ProcessPendingArrivals(this);
+    }
+
+    private void TryIssueGrayAccompliceQuest()
+    {
+        if (grayAccompliceIssued || grayAccompliceResolved || !ghostParcelCompleted ||
+            grayAccompliceTick < 0 || Find.TickManager.TicksGame < grayAccompliceTick)
+        {
+            return;
+        }
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_GrayAccomplice;
+        if (map == null || questDef == null)
+            return;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
+        if (quest?.GetFirstPartOfType<QuestPart_GrayAccomplice>() == null)
+            return;
+
+        Find.QuestManager.Add(quest);
+        grayAccompliceIssued = true;
+        if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
+            QuestUtility.SendLetterQuestAvailable(quest);
     }
 
     private void TryTriggerRebelDelivery()

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_GrayAccomplice</defName>
+    <modExtensions>
+      <li Class="LastAutumn.RebelQuest" />
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <expireDaysRange>2</expireDaysRange>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_GrayAccomplice" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <DutyDef>
+    <defName>LastAutumn_CaptureGrayAccomplice</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_CaptureGrayAccomplice" />
+        <li Class="JobGiver_ExitMapBest">
+          <defaultLocomotion>Jog</defaultLocomotion>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>LastAutumn_TalkToGrayAccompliceSearcher</defName>
+    <driverClass>LastAutumn.JobDriver_TalkToGrayAccompliceSearcher</driverClass>
+    <reportString>approaching TargetA to talk.</reportString>
+  </JobDef>
+</Defs>

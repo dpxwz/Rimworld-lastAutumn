@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_GrayAccompliceName>灰色共犯</LastAutumn_GrayAccompliceName>
+  <LastAutumn_GrayAccompliceDescription>鼠族起义军的一名地下情报员 {0} 位置暴露，在逃脱王国追捕的途中身受重伤，正流血不止并伴有伤口感染。起义军紧急请求 143 工程暂时收留 {0}，为其提供 {1} 天的疗伤与藏身时间，等风头过去后再由起义军接走。\n\n接受后，{0} 将作为临时成员加入殖民地，你需要尽快为其止血并治疗感染。接下来的 {1} 天内，王国督军队将在不同时间先后两次前来搜查殖民地，每次停留 12 小时；一旦 {0} 被督军队发现，对方就会试图将其击倒并带走。\n\n若 {1} 天后 {0} 仍然存活，对方将自行撤离，起义军也会同步空投谢礼：如果届时你尚未解锁“预制材料”，将空投预制材料科技蓝图；否则将空投 {2} 个高级零部件。</LastAutumn_GrayAccompliceDescription>
+
+  <LastAutumn_GrayAccompliceArrivalLabel>地下情报员抵达</LastAutumn_GrayAccompliceArrivalLabel>
+  <LastAutumn_GrayAccompliceArrivalText>身受重伤的起义军地下情报员 {0} 已经蹒跚抵达殖民地，并作为临时成员加入我们。{0} 身上有多处流血伤口，已经出现失血与伤口感染，必须尽快救治。\n\n请保护 {0} 平安度过接下来的 {1} 天，并提防随时可能前来搜查的王国督军队。</LastAutumn_GrayAccompliceArrivalText>
+
+  <LastAutumn_GrayAccompliceExpiryInfo>地下情报员将在 {0} 后撤离</LastAutumn_GrayAccompliceExpiryInfo>
+  <LastAutumn_GrayAccompliceExpiryInfoTip>起义军地下情报员预计将于 {0} 离开殖民地。</LastAutumn_GrayAccompliceExpiryInfoTip>
+
+  <LastAutumn_GrayAccompliceSearchersLetterLabel>王国的督军队</LastAutumn_GrayAccompliceSearchersLetterLabel>
+  <LastAutumn_GrayAccompliceSearchersLetterText>王国的督军队来了，他们称正在追捕一名在附近失踪的起义军地下情报员 {0}，要求立即搜查殖民地。\n\n督军队将在殖民地停留 12 小时。一旦发现 {0}，他们会立即试图将其击倒并带离殖民地。你必须在此期间藏好 {0}——或者，也可以试着用一点白银“打点”一下带队的督军官……</LastAutumn_GrayAccompliceSearchersLetterText>
+  <LastAutumn_GrayAccompliceSearchersSecondLetterLabel>督军队复查</LastAutumn_GrayAccompliceSearchersSecondLetterLabel>
+  <LastAutumn_GrayAccompliceSearchersSecondLetterText>又一批王国督军队抵达了殖民地！他们宣称封锁线内仍未找到起义军地下情报员 {0} 的下落，决定对 143 工程进行第二轮彻查。\n\n这批督军队同样会停留 12 小时。务必确保 {0} 不被他们发现，或设法贿赂带队的督军官将其打发走。</LastAutumn_GrayAccompliceSearchersSecondLetterText>
+
+  <LastAutumn_GrayAccompliceRaidLetterLabel>{0}的追捕部队</LastAutumn_GrayAccompliceRaidLetterLabel>
+  <LastAutumn_GrayAccompliceRaidLetterText>{0}的督军队循着地下情报员 {1} 的行踪追到了殖民地。鉴于双方已经敌对，他们决定直接强攻殖民地！</LastAutumn_GrayAccompliceRaidLetterText>
+
+  <LastAutumn_GrayAccompliceSearcherDialogue>{0}正带领王国的督军队搜查殖民地，寻找潜逃的起义军地下情报员 {1}。</LastAutumn_GrayAccompliceSearcherDialogue>
+  <LastAutumn_GrayAccompliceSpotted>{0}发现了 {1}！督军队正试图将 {1} 击倒并带走！</LastAutumn_GrayAccompliceSpotted>
+  <LastAutumn_GrayAccompliceKidnapped>督军队已将起义军地下情报员 {0} 抓获并带离了殖民地。</LastAutumn_GrayAccompliceKidnapped>
+  <LastAutumn_GrayAccompliceSearchersLeaving>督军队未能搜出 {0}，已结束本轮搜查并开始离开殖民地。</LastAutumn_GrayAccompliceSearchersLeaving>
+
+  <LastAutumn_GrayAccompliceSuccessLabel>地下情报员安全撤离</LastAutumn_GrayAccompliceSuccessLabel>
+  <LastAutumn_GrayAccompliceSuccessText>风头已经过去，起义军地下情报员 {0} 感谢你在危难之际伸出援手，现已启程离开殖民地返回地下联络网。\n\n起义军信守承诺，已向殖民地空投了谢礼：{1}。</LastAutumn_GrayAccompliceSuccessText>
+
+  <LastAutumn_GrayAccompliceFailDiedLabel>地下情报员身亡</LastAutumn_GrayAccompliceFailDiedLabel>
+  <LastAutumn_GrayAccompliceFailDiedText>起义军地下情报员 {0} 未能挺过来，已经在庇护期间死亡。任务“灰色共犯”失败。</LastAutumn_GrayAccompliceFailDiedText>
+  <LastAutumn_GrayAccompliceFailKidnappedLabel>地下情报员被捕</LastAutumn_GrayAccompliceFailKidnappedLabel>
+  <LastAutumn_GrayAccompliceFailKidnappedText>起义军地下情报员 {0} 已被王国督军队抓获并带离了殖民地。任务“灰色共犯”失败。</LastAutumn_GrayAccompliceFailKidnappedText>
+  <LastAutumn_GrayAccompliceFailLostLabel>庇护中断</LastAutumn_GrayAccompliceFailLostLabel>
+  <LastAutumn_GrayAccompliceFailArrestedText>你逮捕了请求庇护的起义军地下情报员 {0}。任务“灰色共犯”失败。</LastAutumn_GrayAccompliceFailArrestedText>
+  <LastAutumn_GrayAccompliceFailViolatedText>你对起义军地下情报员 {0} 实施了违规手术，对方决定立刻离开。任务“灰色共犯”失败。</LastAutumn_GrayAccompliceFailViolatedText>
+  <LastAutumn_GrayAccompliceFailLeftText>起义军地下情报员 {0} 已经不在殖民地的庇护之下。任务“灰色共犯”失败。</LastAutumn_GrayAccompliceFailLeftText>
+</LanguageData>
