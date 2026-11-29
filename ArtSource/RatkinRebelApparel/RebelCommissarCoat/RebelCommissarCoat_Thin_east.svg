@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ratkin Rebel Commissar Coat - Thin East</title>
+  <defs>
+    <linearGradient id="commCoatE" x1="0.7" y1="0.05" x2="0.15" y2="0.95">
+      <stop offset="0%" stop-color="#4c5563"/>
+      <stop offset="52%" stop-color="#343a44"/>
+      <stop offset="100%" stop-color="#20242c"/>
+    </linearGradient>
+    <linearGradient id="commCapeE" x1="0.7" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#434b59"/>
+      <stop offset="55%" stop-color="#2b303a"/>
+      <stop offset="100%" stop-color="#1b1f27"/>
+    </linearGradient>
+    <linearGradient id="commCrimsonE" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#b83e43"/>
+      <stop offset="55%" stop-color="#8b282e"/>
+      <stop offset="100%" stop-color="#5c171d"/>
+    </linearGradient>
+    <linearGradient id="furCollarE" x1="0.6" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#eee9e1"/>
+      <stop offset="60%" stop-color="#c9c2b8"/>
+      <stop offset="100%" stop-color="#9a938a"/>
+    </linearGradient>
+    <linearGradient id="oxbloodE" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6e3f35"/>
+      <stop offset="100%" stop-color="#361c18"/>
+    </linearGradient>
+    <linearGradient id="goldBrassE" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9e097"/>
+      <stop offset="100%" stop-color="#916c2b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Organic rounded bell-curved Ratkin East anthracite commissar greatcoat -->
+  <path d="M119 95
+           C112 103 105 120 98 142
+           L84 174
+           C74 191 66 203 69 213
+           C76 225 117 233 147 226
+           C154 222 154 211 152 195
+           C151 178 151 161 151 150
+           C151 129 153 110 150 96
+           Q135 103 119 95 Z"
+        fill="url(#commCoatE)" stroke="#1a1617" stroke-width="4.8"/>
+
+  <!-- Crimson lining flashing at trailing bottom corner -->
+  <path d="M72 214 C81 222 93 226 105 228 L100 217 Z" fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="2"/>
+  <!-- Coat folds & highlight -->
+  <path d="M97 166 C87 186 77 202 75 214 C85 221 97 225 106 226 C109 207 111 186 114 167 Z" fill="#181c23" opacity="0.52"/>
+  <path d="M118 171 C115 190 113 207 114 222 C120 223 125 223 127 218 L129 172 Z" fill="#606b7d" opacity="0.24"/>
+  <!-- Gold hem piping -->
+  <path d="M72 211 C86 223 120 228 147 222" fill="none" stroke="url(#goldBrassE)" stroke-width="2.1"/>
+
+  <!-- Front crimson plastron & gold hussar frog clasps -->
+  <path d="M144 120 L151 120 L152 155 L145 155 Z" fill="url(#commCrimsonE)"/>
+  <g stroke="url(#goldBrassE)" stroke-width="2.2">
+    <path d="M137 129 L151 129"/><path d="M138 140 L151 140"/><path d="M138 150 L151 150"/>
+  </g>
+  <g fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="1.1">
+    <circle cx="137" cy="129" r="2.3"/><circle cx="138" cy="140" r="2.3"/><circle cx="138" cy="150" r="2.3"/>
+  </g>
+
+  <!-- Oxblood officer belt & buckle -->
+  <path d="M92 151 Q124 163 153 158 L153 169 Q123 174 89 162 Z" fill="url(#oxbloodE)" stroke="#1a1617" stroke-width="3"/>
+  <rect x="143" y="159" width="9" height="11" rx="1.8" fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="2"/>
+
+  <!-- Officer dispatch map case on hip -->
+  <g stroke="#1a1617">
+    <path d="M107 162 L129 165 L125 191 Q113 195 102 189 Z" fill="url(#oxbloodE)" stroke-width="2.6"/>
+    <path d="M107 162 L129 165 L127 177 L115 182 L105 175 Z" fill="#7c473d" stroke-width="2.1"/>
+    <circle cx="115.5" cy="181" r="2.1" fill="url(#goldBrassE)" stroke-width="1"/>
+  </g>
+
+  <!-- Sleeve cuff peeking under cape -->
+  <path d="M111 146 Q122 150 133 147 L132 157 Q121 161 110 156 Z" fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="2.4"/>
+  <path d="M112 149 Q122 153 132 150" fill="none" stroke="url(#goldBrassE)" stroke-width="1.5"/>
+
+  <!-- Sweeping Officer Half-Cape over shoulder -->
+  <path d="M116 104 C98 116 83 136 74 161 C91 171 118 171 136 157 L142 118 Z"
+        fill="url(#commCrimsonE)" stroke="#1a1617" stroke-width="3.4"/>
+  <path d="M119 100 C99 111 82 132 71 155 C89 165 117 164 136 151 C141 137 143 121 143 108 Z"
+        fill="url(#commCapeE)" stroke="#1a1617" stroke-width="4"/>
+  <path d="M115 114 C104 131 95 145 88 157" fill="none" stroke="#181c23" stroke-width="2.1" opacity="0.72"/>
+  <path d="M126 116 C121 129 116 141 110 150" fill="none" stroke="#626d80" stroke-width="2" opacity="0.35"/>
+  <path d="M75 152 C93 161 117 160 134 148" fill="none" stroke="url(#goldBrassE)" stroke-width="2"/>
+
+  <!-- Fluffier Plush Frost-Grey Winter Fur Collar -->
+  <path d="M115 92
+           C109 97 108 106 113 112
+           C112 119 120 124 128 121
+           C133 126 142 126 148 122
+           C155 122 160 116 158 109
+           C161 102 158 95 151 93
+           C140 99 124 98 115 92 Z"
+        fill="url(#furCollarE)" stroke="#1a1617" stroke-width="3.6"/>
+  <path d="M118 110 Q126 116 135 113 M138 113 Q146 117 154 111" fill="none" stroke="#8f8981" stroke-width="1.8"/>
+  <path d="M119 101 Q136 107 153 101" fill="none" stroke="#faf6ef" stroke-width="1.5" opacity="0.75"/>
+  <!-- Brass throat clasp -->
+  <circle cx="151" cy="117" r="4.8" fill="url(#goldBrassE)" stroke="#1a1617" stroke-width="2"/>
+  <circle cx="151" cy="117" r="2" fill="#9a2f35" stroke="none"/>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ratkin Rebel Winter Coat - Icon</title>
+  <defs>
+    <linearGradient id="coatWoolI" x1="0.2" y1="0.05" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#666e66"/>
+      <stop offset="48%" stop-color="#4c534d"/>
+      <stop offset="100%" stop-color="#343935"/>
+    </linearGradient>
+    <linearGradient id="scarfRedI" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#c04b4c"/>
+      <stop offset="52%" stop-color="#963135"/>
+      <stop offset="100%" stop-color="#691f24"/>
+    </linearGradient>
+    <linearGradient id="leatherI" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#825d41"/>
+      <stop offset="55%" stop-color="#5e402c"/>
+      <stop offset="100%" stop-color="#3f291c"/>
+    </linearGradient>
+    <linearGradient id="brassI" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2d78c"/>
+      <stop offset="55%" stop-color="#c89e4b"/>
+      <stop offset="100%" stop-color="#87652a"/>
+    </linearGradient>
+    <linearGradient id="shearlingI" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eae3d7"/>
+      <stop offset="100%" stop-color="#b7afa2"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(128 128) scale(1.44) translate(-128 -160)">
+    <!-- Flush recessed inner collar shadow (no protruding dome) -->
+    <path d="M103 94 Q128 89 153 94 Q146 108 128 108 Q110 108 103 94 Z" fill="#232624" stroke="#1a1617" stroke-width="3.2"/>
+    <path d="M113 204 L143 204 L145 225 Q128 231 111 225 Z" fill="#222623" stroke="#1a1617" stroke-width="3.4"/>
+
+    <!-- Sleeves -->
+    <path d="M101 107 C86 115 78 134 75 155 C81 161 91 161 98 155 L105 125 Z" fill="#4b524b" stroke="#1a1617" stroke-width="4.2"/>
+    <path d="M155 107 C170 115 178 134 181 155 C175 161 165 161 158 155 L151 125 Z" fill="#4b524b" stroke="#1a1617" stroke-width="4.2"/>
+    <path d="M76 147 Q86 151 97 148 L96 156 Q86 160 75 155 Z" fill="url(#shearlingI)" stroke="#1a1617" stroke-width="2.2"/>
+    <path d="M159 148 Q170 151 180 147 L181 155 Q170 160 160 156 Z" fill="url(#shearlingI)" stroke="#1a1617" stroke-width="2.2"/>
+    <path d="M157 124 Q167 126 175 122 L178 134 Q168 138 158 135 Z" fill="url(#scarfRedI)" stroke="#1a1617" stroke-width="2.1"/>
+    <path d="M161 129.5 L174 129" stroke="#e9c878" stroke-width="1.6"/>
+
+    <!-- Rounded bell-shaped coat -->
+    <path d="M104 94 C98 100 94 114 93 132 L89 158 C81 180 73 200 76 213 C81 224 102 229 123 228 L128 213 L133 228 C154 229 175 224 180 213 C183 200 175 180 167 158 L163 132 C162 114 158 100 152 94 Q128 104 104 94 Z"
+          fill="url(#coatWoolI)" stroke="#1a1617" stroke-width="4.4"/>
+    <path d="M93 163 C86 184 80 202 82 216 C90 222 98 225 104 225 C103 205 104 184 106 165 Z" fill="#2b302c" opacity="0.46"/>
+    <path d="M163 163 C170 184 176 202 174 216 C166 222 158 225 152 225 C153 205 152 184 150 165 Z" fill="#262b28" opacity="0.52"/>
+    <path d="M108 171 C106 190 105 207 108 220 C114 221 119 221 121 214 C120 198 119 183 120 170 Z" fill="#768076" opacity="0.28"/>
+    <path d="M79 211 C88 221 105 224 123 223 M133 223 C151 224 168 221 177 211" fill="none" stroke="#923135" stroke-width="2.4"/>
+    <path d="M128 118 L128 213" stroke="#222623" stroke-width="2.2"/>
+    <g fill="url(#brassI)" stroke="#231c15" stroke-width="1.2">
+      <circle cx="118" cy="133" r="3"/><circle cx="138" cy="133" r="3"/>
+      <circle cx="117" cy="147" r="3"/><circle cx="139" cy="147" r="3"/>
+      <circle cx="116" cy="177" r="2.7"/><circle cx="140" cy="177" r="2.7"/>
+    </g>
+    <path d="M149 189 L164 187 L166 205 L151 208 Z" fill="#60594e" stroke="#282420" stroke-width="1.7"/>
+    <path d="M101 103 L149 156 L142 161 L96 111 Z" fill="url(#leatherI)" stroke="#1a1617" stroke-width="2.2"/>
+    <path d="M89 153 Q128 161 167 153 L169 165 Q128 173 87 165 Z" fill="url(#leatherI)" stroke="#1a1617" stroke-width="2.9"/>
+    <rect x="120" y="155" width="16" height="14" rx="2.5" fill="url(#brassI)" stroke="#1a1617" stroke-width="2.3"/>
+    <rect x="124" y="158.5" width="8" height="7" rx="1" fill="#412b1d"/>
+    <g stroke="#1a1617" stroke-width="2.3">
+      <path d="M88 162 L106 165 L104 185 Q95 188 86 183 Z" fill="url(#leatherI)"/>
+      <path d="M88 162 L106 165 L105 174 Q96 177 87 172 Z" fill="#725038"/>
+      <path d="M150 165 L168 162 L170 183 Q161 188 152 185 Z" fill="url(#leatherI)"/>
+      <path d="M150 165 L168 162 L169 172 Q160 177 151 174 Z" fill="#725038"/>
+    </g>
+    <path d="M102 93 C98 102 104 114 114 117 L142 117 C152 114 158 102 154 93 Q128 102 102 93 Z" fill="url(#shearlingI)" stroke="#1a1617" stroke-width="3"/>
+    <path d="M132 116 L147 115 C150 132 151 150 148 167 Q140 170 132 167 C132 151 133 133 132 116 Z" fill="url(#scarfRedI)" stroke="#1a1617" stroke-width="3"/>
+    <path d="M134 167 L133 174 M139 168 L139 175 M144 167 L145 174" stroke="#691f24" stroke-width="2.1"/>
+    <path d="M100 98 C99 112 108 122 128 123 C148 122 157 112 156 98 C147 105 109 105 100 98 Z" fill="url(#scarfRedI)" stroke="#1a1617" stroke-width="3.4"/>
+    <path d="M106 109 Q128 117 150 109" fill="none" stroke="#5e1b1f" stroke-width="1.9"/>
+    <path d="M108 104 Q128 111 148 104" fill="none" stroke="#d86868" stroke-width="1.4" opacity="0.65"/>
+  </g>
+</svg>

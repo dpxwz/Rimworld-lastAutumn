@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ratkin Rebel Winter Coat - Thin North</title>
+  <defs>
+    <linearGradient id="coatWoolN" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#5e655e"/>
+      <stop offset="50%" stop-color="#484e48"/>
+      <stop offset="100%" stop-color="#323733"/>
+    </linearGradient>
+    <linearGradient id="scarfRedN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b84546"/>
+      <stop offset="55%" stop-color="#8e2e32"/>
+      <stop offset="100%" stop-color="#641d22"/>
+    </linearGradient>
+    <linearGradient id="packCanvas" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#8b8269"/>
+      <stop offset="55%" stop-color="#6e6550"/>
+      <stop offset="100%" stop-color="#4e4737"/>
+    </linearGradient>
+    <linearGradient id="leatherN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7e593f"/>
+      <stop offset="60%" stop-color="#5b3d2a"/>
+      <stop offset="100%" stop-color="#3d281b"/>
+    </linearGradient>
+    <linearGradient id="brassN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d58a"/>
+      <stop offset="100%" stop-color="#967231"/>
+    </linearGradient>
+    <linearGradient id="shearlingN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3dcd0"/>
+      <stop offset="100%" stop-color="#b2aaa0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sleeves -->
+  <path d="M101 107 C86 115 78 134 75 155 C81 161 91 161 98 155 L105 125 Z" fill="#464c46" stroke="#1a1617" stroke-width="4.6"/>
+  <path d="M155 107 C170 115 178 134 181 155 C175 161 165 161 158 155 L151 125 Z" fill="#464c46" stroke="#1a1617" stroke-width="4.6"/>
+  <path d="M76 147 Q86 151 97 148 L96 156 Q86 160 75 155 Z" fill="url(#shearlingN)" stroke="#1a1617" stroke-width="2.4"/>
+  <path d="M159 148 Q170 151 180 147 L181 155 Q170 160 160 156 Z" fill="url(#shearlingN)" stroke="#1a1617" stroke-width="2.4"/>
+  <!-- Crimson armband on left sleeve (viewer's left in north view) -->
+  <path d="M81 122 Q89 126 99 124 L98 135 Q88 138 78 134 Z" fill="url(#scarfRedN)" stroke="#1a1617" stroke-width="2.3"/>
+  <path d="M82 129 L95 129.5" stroke="#e9c878" stroke-width="1.8"/>
+
+  <!-- Rounded bell-shaped greatcoat back -->
+  <path d="M104 94
+           C98 100 94 114 93 132
+           L89 158
+           C81 180 73 200 76 213
+           C86 229 170 229 180 213
+           C183 200 175 180 167 158
+           L163 132
+           C162 114 158 100 152 94
+           Q128 101 104 94 Z"
+        fill="url(#coatWoolN)" stroke="#1a1617" stroke-width="4.8"/>
+
+  <!-- Back pleats & highlights -->
+  <path d="M92 163 C85 185 80 203 82 216 C92 222 102 225 107 225 C106 205 106 184 108 165 Z" fill="#2a2f2b" opacity="0.48"/>
+  <path d="M164 163 C171 185 176 203 174 216 C164 222 154 225 149 225 C150 205 150 184 148 165 Z" fill="#262b28" opacity="0.54"/>
+  <path d="M111 185 C110 201 110 214 112 222 C117 223 122 223 124 222 L124 186 Z" fill="#6f786f" opacity="0.22"/>
+  <path d="M128 182 L128 225" stroke="#222623" stroke-width="2.4"/>
+  <path d="M79 211 C94 224 162 224 177 211" fill="none" stroke="#8d2f33" stroke-width="2.5"/>
+
+  <!-- Shoulder rain capelet -->
+  <path d="M100 101 C93 112 90 124 91 135 Q128 145 165 135 C166 124 163 112 156 101 Z"
+        fill="#545b54" stroke="#1a1617" stroke-width="3"/>
+  <path d="M94 131 Q128 140 162 131" fill="none" stroke="#2e332f" stroke-width="1.8"/>
+
+  <!-- Waist belt -->
+  <path d="M89 154 Q128 161 167 154 L169 165 Q128 172 87 165 Z" fill="url(#leatherN)" stroke="#1a1617" stroke-width="3"/>
+
+  <!-- Rebel Canvas Field Rucksack -->
+  <g stroke="#1a1617">
+    <path d="M106 106 L112 128 M150 106 L144 128" stroke="#4f3524" stroke-width="5.5"/>
+    <path d="M106 106 L112 128 M150 106 L144 128" stroke="#7c583e" stroke-width="2.5"/>
+    <path d="M103 130 C103 123 112 120 128 120 C144 120 153 123 153 130 L156 168 C156 175 144 178 128 178 C112 178 100 175 100 168 Z"
+          fill="url(#packCanvas)" stroke-width="3.6"/>
+    <path d="M103 130 C103 123 114 120 128 120 C142 120 153 123 153 130 L152 146 Q128 153 104 146 Z"
+          fill="#857c64" stroke-width="2.8"/>
+    <path d="M100 170 Q128 175 156 170 C160 175 160 183 155 186 Q128 192 101 186 C96 183 96 175 100 170 Z"
+          fill="#665047" stroke-width="3"/>
+    <path d="M103 176 Q128 181 153 176" fill="none" stroke="#8a7064" stroke-width="1.3" opacity="0.6"/>
+    <path d="M113 122 L111 186 L117 187 L119 122 Z" fill="url(#leatherN)" stroke-width="2"/>
+    <path d="M143 122 L145 186 L139 187 L137 122 Z" fill="url(#leatherN)" stroke-width="2"/>
+    <rect x="110.5" y="148" width="8" height="7" rx="1.2" fill="url(#brassN)" stroke-width="1.6"/>
+    <rect x="137.5" y="148" width="8" height="7" rx="1.2" fill="url(#brassN)" stroke-width="1.6"/>
+  </g>
+
+  <!-- Shearling collar + Crimson scarf -->
+  <path d="M102 93 C100 102 107 110 128 111 C149 110 156 102 154 93 Q128 99 102 93 Z"
+        fill="url(#shearlingN)" stroke="#1a1617" stroke-width="3.2"/>
+  <path d="M101 98 C100 110 110 119 128 120 C146 119 156 110 155 98 C144 104 112 104 101 98 Z"
+        fill="url(#scarfRedN)" stroke="#1a1617" stroke-width="3.4"/>
+  <path d="M105 112 L117 116 L112 134 L99 131 Z" fill="url(#scarfRedN)" stroke="#1a1617" stroke-width="2.6"/>
+  <path d="M101 131 L100 136 M106 132 L105 137 M110 133 L109 138" stroke="#641d22" stroke-width="2"/>
+</svg>

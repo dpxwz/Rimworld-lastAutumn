@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ratkin Rebel Commissar Coat - Thin North</title>
+  <defs>
+    <linearGradient id="commCoatN" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#474f5c"/>
+      <stop offset="50%" stop-color="#313741"/>
+      <stop offset="100%" stop-color="#1f232b"/>
+    </linearGradient>
+    <linearGradient id="commCapeN" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#404754"/>
+      <stop offset="55%" stop-color="#292e38"/>
+      <stop offset="100%" stop-color="#1a1e25"/>
+    </linearGradient>
+    <linearGradient id="commCrimsonN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b43c41"/>
+      <stop offset="100%" stop-color="#5e181e"/>
+    </linearGradient>
+    <linearGradient id="furCollarN" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ebe6de"/>
+      <stop offset="60%" stop-color="#c6bfb5"/>
+      <stop offset="100%" stop-color="#989188"/>
+    </linearGradient>
+    <linearGradient id="goldBrassN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9e097"/>
+      <stop offset="100%" stop-color="#946f2c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sleeves -->
+  <path d="M98 112 C84 122 76 140 74 159 C81 164 90 163 96 157 L102 130 Z" fill="#2b3039" stroke="#1a1617" stroke-width="4.4"/>
+  <path d="M158 112 C172 122 180 140 182 159 C175 164 166 163 160 157 L154 130 Z" fill="#2b3039" stroke="#1a1617" stroke-width="4.4"/>
+  <path d="M75 148 Q85 152 96 149 L95 158 Q84 162 74 158 Z" fill="url(#commCrimsonN)" stroke="#1a1617" stroke-width="2.2"/>
+  <path d="M160 149 Q171 152 181 148 L182 158 Q172 162 161 158 Z" fill="url(#commCrimsonN)" stroke="#1a1617" stroke-width="2.2"/>
+
+  <!-- Rounded bell-shaped anthracite greatcoat back -->
+  <path d="M104 94
+           C97 101 94 114 92 132
+           L89 158
+           C80 181 72 201 75 215
+           C85 232 171 232 181 215
+           C184 201 176 181 167 158
+           L164 132
+           C162 114 159 101 152 94
+           Q128 101 104 94 Z"
+        fill="url(#commCoatN)" stroke="#1a1617" stroke-width="4.8"/>
+
+  <!-- Back pleats, highlight & crimson center vent -->
+  <path d="M92 165 C85 188 79 206 81 218 C91 225 101 228 107 228 C106 207 106 186 108 166 Z" fill="#181c23" opacity="0.54"/>
+  <path d="M164 165 C171 188 177 206 175 218 C165 225 155 228 149 228 C150 207 150 186 148 166 Z" fill="#161920" opacity="0.58"/>
+  <path d="M111 176 C110 195 110 212 112 223 L123 224 L123 176 Z" fill="#5b6678" opacity="0.22"/>
+  <path d="M123 200 L128 227 L133 200 Z" fill="url(#commCrimsonN)"/>
+  <path d="M128 166 L128 228" stroke="#15181e" stroke-width="2.2"/>
+  <path d="M78 213 C94 227 162 227 178 213" fill="none" stroke="url(#goldBrassN)" stroke-width="2.1"/>
+
+  <!-- Officer back half-belt -->
+  <path d="M92 156 Q128 163 164 156 L166 167 Q128 174 90 167 Z" fill="#4d2924" stroke="#1a1617" stroke-width="2.8"/>
+  <circle cx="107" cy="164" r="3" fill="url(#goldBrassN)" stroke="#1a1617" stroke-width="1.3"/>
+  <circle cx="149" cy="164" r="3" fill="url(#goldBrassN)" stroke="#1a1617" stroke-width="1.3"/>
+
+  <!-- Sweeping Officer Back Half-Cape -->
+  <path d="M96 103 C80 116 69 138 66 163 C86 176 170 176 190 163 C187 138 176 116 160 103 Z"
+        fill="url(#commCrimsonN)" stroke="#1a1617" stroke-width="3.6"/>
+  <path d="M98 100 C82 112 70 133 65 156 C88 170 168 170 191 156 C186 133 174 112 158 100 Z"
+        fill="url(#commCapeN)" stroke="#1a1617" stroke-width="4.2"/>
+  <!-- Drape folds & highlights -->
+  <path d="M107 115 C101 133 96 149 94 163 M128 117 L128 166 M149 115 C155 133 160 149 162 163"
+        fill="none" stroke="#181c23" stroke-width="2.2" opacity="0.72"/>
+  <path d="M100 118 C92 132 87 146 84 155" fill="none" stroke="#5d687b" stroke-width="2.2" opacity="0.34"/>
+  <path d="M68 152 C92 166 164 166 188 152" fill="none" stroke="url(#goldBrassN)" stroke-width="2.1"/>
+  <!-- Embroidered Rebel Chevron -->
+  <path d="M117 136 L128 146 L139 136" fill="none" stroke="url(#commCrimsonN)" stroke-width="4"/>
+  <path d="M117 136 L128 146 L139 136" fill="none" stroke="url(#goldBrassN)" stroke-width="1.5"/>
+
+  <!-- Plush Frost-Grey Fur Collar -->
+  <path d="M100 94
+           C94 98 92 106 96 112
+           C94 117 100 122 107 121
+           C112 125 119 126 124 123
+           C126 126 130 126 132 123
+           C137 126 144 125 149 121
+           C156 122 162 117 160 112
+           C164 106 162 98 156 94
+           C145 100 111 100 100 94 Z"
+        fill="url(#furCollarN)" stroke="#1a1617" stroke-width="3.6"/>
+  <path d="M104 110 Q111 116 118 113 M121 114 Q128 118 135 114 M138 113 Q145 116 152 110"
+        fill="none" stroke="#8f8981" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ratkin Rebel Winter Coat - Thin East</title>
+  <defs>
+    <linearGradient id="coatWoolE" x1="0.7" y1="0.05" x2="0.15" y2="0.95">
+      <stop offset="0%" stop-color="#646c64"/>
+      <stop offset="50%" stop-color="#4b524c"/>
+      <stop offset="100%" stop-color="#333834"/>
+    </linearGradient>
+    <linearGradient id="scarfRedE" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#be494a"/>
+      <stop offset="55%" stop-color="#943135"/>
+      <stop offset="100%" stop-color="#681f24"/>
+    </linearGradient>
+    <linearGradient id="packCanvasE" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b8269"/>
+      <stop offset="100%" stop-color="#524b3a"/>
+    </linearGradient>
+    <linearGradient id="leatherE" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#805b40"/>
+      <stop offset="60%" stop-color="#5c3e2b"/>
+      <stop offset="100%" stop-color="#3e291b"/>
+    </linearGradient>
+    <linearGradient id="brassE" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d58a"/>
+      <stop offset="100%" stop-color="#926f2f"/>
+    </linearGradient>
+    <linearGradient id="shearlingE" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e1d5"/>
+      <stop offset="100%" stop-color="#b4aca0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Compact field pack on back (left side) -->
+  <g stroke="#1a1617">
+    <path d="M107 119 C95 117 85 123 81 135 L74 162 C72 170 79 177 89 177 L102 175 Z"
+          fill="url(#packCanvasE)" stroke-width="3.8"/>
+    <path d="M106 121 C96 119 88 124 85 133 L82 145 Q93 149 104 146 Z" fill="#867d65" stroke-width="2.4"/>
+    <circle cx="80" cy="175" r="9.5" fill="#685249" stroke-width="3"/>
+    <circle cx="80" cy="175" r="4.5" fill="#4f3d35" stroke-width="1.5"/>
+    <path d="M89 124 L84 166" stroke="url(#leatherE)" stroke-width="4.5"/>
+    <path d="M89 124 L84 166" stroke="#1a1617" stroke-width="1.4" opacity="0.6"/>
+  </g>
+
+  <!-- Organic bell-curved Ratkin East coat silhouette (rounded front & trailing hem corners) -->
+  <path d="M119 95
+           C112 103 105 120 98 142
+           L86 173
+           C76 190 67 202 70 212
+           C76 223 116 232 146 224
+           C153 221 153 211 152 197
+           C151 180 150 163 150 152
+           C150 130 152 110 150 96
+           Q135 103 119 95 Z"
+        fill="url(#coatWoolE)" stroke="#1a1617" stroke-width="4.8"/>
+
+  <!-- Cloth fold shading & volume highlights -->
+  <path d="M98 164 C88 184 78 200 76 213 C86 220 97 224 106 225 C109 207 111 185 114 166 Z" fill="#2a2f2b" opacity="0.5"/>
+  <path d="M132 166 C133 187 132 206 131 223 C139 224 146 222 149 218 C149 201 148 183 148 165 Z" fill="#252a26" opacity="0.35"/>
+  <path d="M117 170 C114 189 112 206 113 221 C119 222 124 222 126 217 L128 171 Z" fill="#747e74" opacity="0.24"/>
+  <path d="M141 124 L145 154 L146 212" fill="none" stroke="#7a847a" stroke-width="2" opacity="0.35"/>
+  <!-- Hem crimson piping -->
+  <path d="M73 209 C86 221 119 227 146 220" fill="none" stroke="#923135" stroke-width="2.5"/>
+
+  <!-- Front brass buttons -->
+  <g fill="url(#brassE)" stroke="#231c15" stroke-width="1.2">
+    <circle cx="145" cy="134" r="2.7"/>
+    <circle cx="146" cy="148" r="2.7"/>
+    <circle cx="146" cy="178" r="2.5"/>
+  </g>
+
+  <!-- Leather waist belt -->
+  <path d="M93 151 Q124 162 152 157 L152 168 Q123 173 90 162 Z" fill="url(#leatherE)" stroke="#1a1617" stroke-width="3"/>
+  <rect x="142" y="158" width="9" height="11" rx="2" fill="url(#brassE)" stroke="#1a1617" stroke-width="2"/>
+
+  <!-- Side hip ammo pouch -->
+  <path d="M107 161 L126 164 L123 186 Q113 189 103 184 Z" fill="url(#leatherE)" stroke="#1a1617" stroke-width="2.6"/>
+  <path d="M106 161 L126 164 L125 174 Q115 177 105 172 Z" fill="#725038" stroke="#1a1617" stroke-width="2.2"/>
+  <circle cx="115" cy="173" r="2" fill="url(#brassE)" stroke="#1a1617" stroke-width="1"/>
+
+  <!-- Forward-leaning sleeve with crimson armband & shearling cuff -->
+  <path d="M123 111 C114 119 107 137 109 156 C116 161 127 160 132 152 C133 136 135 121 134 112 Z"
+        fill="#555c55" stroke="#1a1617" stroke-width="3.6"/>
+  <path d="M113 127 Q122 131 132 128 L131 139 Q121 142 111 138 Z" fill="url(#scarfRedE)" stroke="#1a1617" stroke-width="2.2"/>
+  <path d="M114 133.5 L129 134" stroke="#e9c878" stroke-width="1.6"/>
+  <path d="M109 149 Q120 153 132 149 L131 156 Q120 160 109 156 Z" fill="url(#shearlingE)" stroke="#1a1617" stroke-width="2.2"/>
+
+  <!-- Shearling collar + Crimson scarf with natural curved hanging tail -->
+  <path d="M116 93 C114 102 124 111 144 111 C153 110 155 101 151 94 Q134 99 116 93 Z"
+        fill="url(#shearlingE)" stroke="#1a1617" stroke-width="3"/>
+  <path d="M144 114 L155 116 C159 130 159 146 155 162 Q149 164 143 160 C145 145 145 130 144 114 Z"
+        fill="url(#scarfRedE)" stroke="#1a1617" stroke-width="3"/>
+  <path d="M145 161 L144 168 M149 162 L149 169 M153 162 L154 169" stroke="#681f24" stroke-width="2"/>
+  <path d="M114 99 C112 111 124 121 147 121 C157 120 160 109 153 99 C143 105 123 104 114 99 Z"
+        fill="url(#scarfRedE)" stroke="#1a1617" stroke-width="3.6"/>
+  <path d="M119 109 Q137 115 154 111" fill="none" stroke="#601c20" stroke-width="1.9"/>
+  <path d="M121 104 Q138 109 152 105" fill="none" stroke="#d86868" stroke-width="1.3" opacity="0.65"/>
+</svg>
