@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_GhostParcel</defName>
+    <modExtensions>
+      <li Class="LastAutumn.RebelQuest" />
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_GhostParcel" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <DutyDef>
+    <defName>LastAutumn_SearchForContraband</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_ConfiscateContraband" />
+        <li Class="LastAutumn.JobGiver_SearchForDeserter" />
+        <li Class="JobGiver_WanderAnywhere" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>LastAutumn_ConfiscateContrabandCrate</defName>
+    <driverClass>LastAutumn.JobDriver_ConfiscateContrabandCrate</driverClass>
+    <reportString>confiscating TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_TalkToGhostParcelSearcher</defName>
+    <driverClass>LastAutumn.JobDriver_TalkToGhostParcelSearcher</driverClass>
+    <reportString>approaching TargetA to talk.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_TalkToGhostParcelCourier</defName>
+    <driverClass>LastAutumn.JobDriver_TalkToGhostParcelCourier</driverClass>
+    <reportString>approaching TargetA to talk.</reportString>
+  </JobDef>
+</Defs>

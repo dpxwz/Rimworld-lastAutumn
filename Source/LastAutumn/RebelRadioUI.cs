@@ -44,6 +44,59 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_RebelSpecialComms_Intro_Line7"
     };
 
+    private static readonly string[] GhostParcelOfferLineKeys =
+    {
+        "LastAutumn_GhostParcel_Offer_Line1",
+        "LastAutumn_GhostParcel_Offer_Line2",
+        "LastAutumn_GhostParcel_Offer_Line3",
+        "LastAutumn_GhostParcel_Offer_Line4",
+        "LastAutumn_GhostParcel_Offer_Line5",
+        "LastAutumn_GhostParcel_Offer_Line6",
+        "LastAutumn_GhostParcel_Offer_Line7",
+        "LastAutumn_GhostParcel_Offer_Line8"
+    };
+
+    private static readonly string[] GhostParcelAcceptLineKeys =
+    {
+        "LastAutumn_GhostParcel_Accept_Line1",
+        "LastAutumn_GhostParcel_Accept_Line2"
+    };
+
+    private static readonly string[] GhostParcelDeclineLineKeys =
+    {
+        "LastAutumn_GhostParcel_Decline_Line1",
+        "LastAutumn_GhostParcel_Decline_Line2"
+    };
+
+    private static readonly string[] GhostParcelIntactLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1",
+        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2",
+        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line3",
+        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line4",
+        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line5",
+        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line6",
+        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line7"
+    };
+
+    private static readonly string[] GhostParcelOpenedLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line1",
+        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line2",
+        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line3",
+        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line4",
+        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line5",
+        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line6"
+    };
+
+    private static readonly string[] GhostParcelIncompleteLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line1",
+        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line2",
+        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line3",
+        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4"
+    };
+
     private static readonly string[] SwitchThePrinceOfferLineKeys =
     {
         "LastAutumn_SwitchThePrince_Offer_Line1",
@@ -139,6 +192,18 @@ public sealed class Dialog_RebelRadio : Window
         {
             case RebelSpecialCommsKind.IntroRebelRadio:
                 AddResumableCommsLines(campaign, comms, IntroRebelRadioLineKeys, TextTone.Normal);
+                break;
+
+            case RebelSpecialCommsKind.GhostParcelIntact:
+                AddResumableCommsLines(campaign, comms, GhostParcelIntactLineKeys, TextTone.Normal);
+                break;
+
+            case RebelSpecialCommsKind.GhostParcelOpened:
+                AddResumableCommsLines(campaign, comms, GhostParcelOpenedLineKeys, TextTone.Normal);
+                break;
+
+            case RebelSpecialCommsKind.GhostParcelIncomplete:
+                AddResumableCommsLines(campaign, comms, GhostParcelIncompleteLineKeys, TextTone.Normal);
                 break;
         }
     }
@@ -377,14 +442,39 @@ public sealed class Dialog_RebelRadio : Window
         activeOptionGroupId = 0;
 
         LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
-        if (campaign != null && campaign.CanOfferSwitchThePrinceQuest())
+        switch (campaign?.GetNextOfferableRebelQuest() ?? RebelQuestOfferKind.None)
         {
-            PresentSwitchThePrinceOffer(campaign);
-            return;
+            case RebelQuestOfferKind.GhostParcel:
+                PresentGhostParcelOffer(campaign);
+                return;
+
+            case RebelQuestOfferKind.SwitchThePrince:
+                PresentSwitchThePrinceOffer(campaign);
+                return;
         }
 
         AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
         AddText("LastAutumn_RebelRadioNoQuest".Translate(), TextTone.Normal);
+    }
+
+    private void PresentGhostParcelOffer(LastAutumnCampaign campaign)
+    {
+        for (int i = 0; i < GhostParcelOfferLineKeys.Length; i++)
+            AddText(GhostParcelOfferLineKeys[i].Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_GhostParcel_OptAccept".Translate(), () =>
+        {
+            for (int i = 0; i < GhostParcelAcceptLineKeys.Length; i++)
+                AddText(GhostParcelAcceptLineKeys[i].Translate(), TextTone.Normal);
+
+            campaign.TryStartGhostParcelQuest(radioComp?.parent?.Map);
+        });
+        AddOption(groupId, "LastAutumn_GhostParcel_OptDecline".Translate(), () =>
+        {
+            for (int i = 0; i < GhostParcelDeclineLineKeys.Length; i++)
+                AddText(GhostParcelDeclineLineKeys[i].Translate(), TextTone.Normal);
+        });
     }
 
     private void PresentSwitchThePrinceOffer(LastAutumnCampaign campaign)

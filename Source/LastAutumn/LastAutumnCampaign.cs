@@ -9,6 +9,13 @@ using Verse.AI;
 
 namespace LastAutumn;
 
+internal enum RebelQuestOfferKind
+{
+    None = 0,
+    GhostParcel = 1,
+    SwitchThePrince = 2
+}
+
 public sealed class LastAutumnCampaign : GameComponent
 {
     private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
@@ -53,6 +60,9 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool rebelDeliveryIssued;
     private List<PendingRebelSpecialComms> pendingRebelSpecialComms = new List<PendingRebelSpecialComms>();
     private bool introRebelRadioCommsScheduled;
+    private bool ghostParcelIssued;
+    private bool ghostParcelCompleted;
+    private GhostParcelOutcome ghostParcelOutcome;
     private bool switchThePrinceIssued;
     private bool royalHearingUnlocked;
     private bool royalHearingPending;
@@ -112,19 +122,89 @@ public sealed class LastAutumnCampaign : GameComponent
 
         pendingRebelSpecialComms.Remove(comms);
     }
+    internal bool GhostParcelIssued => ghostParcelIssued;
+    internal bool GhostParcelCompleted => ghostParcelCompleted;
+    internal GhostParcelOutcome GhostParcelResult => ghostParcelOutcome;
     internal bool SwitchThePrinceIssued => switchThePrinceIssued;
+
+    // All rebel quests unlock strictly in linear order plus each quest's extra conditions.
+    internal RebelQuestOfferKind GetNextOfferableRebelQuest()
+    {
+        if (!ghostParcelIssued)
+        {
+            return LastAutumnDefs.LastAutumn_GhostParcel != null
+                ? RebelQuestOfferKind.GhostParcel
+                : RebelQuestOfferKind.None;
+        }
+
+        if (!ghostParcelCompleted)
+            return RebelQuestOfferKind.None;
+
+        if (!switchThePrinceIssued)
+        {
+            return currentChapter?.number >= 3 && LastAutumnDefs.LastAutumn_SwitchThePrince != null
+                ? RebelQuestOfferKind.SwitchThePrince
+                : RebelQuestOfferKind.None;
+        }
+
+        return RebelQuestOfferKind.None;
+    }
+
+    internal bool CanOfferGhostParcelQuest() =>
+        GetNextOfferableRebelQuest() == RebelQuestOfferKind.GhostParcel;
+
     internal bool CanOfferSwitchThePrinceQuest() =>
-        currentChapter?.number >= 3 && !switchThePrinceIssued && LastAutumnDefs.LastAutumn_SwitchThePrince != null;
+        GetNextOfferableRebelQuest() == RebelQuestOfferKind.SwitchThePrince;
+
+    internal Quest TryStartGhostParcelQuest(Map preferredMap = null)
+    {
+        if (!CanOfferGhostParcelQuest())
+            return null;
+
+        Quest quest = TryStartRebelQuest(LastAutumnDefs.LastAutumn_GhostParcel, preferredMap);
+        if (quest != null)
+            ghostParcelIssued = true;
+        return quest;
+    }
+
+    internal void NotifyGhostParcelCompleted(Quest quest, GhostParcelOutcome outcome)
+    {
+        ghostParcelOutcome = outcome;
+        if (!IsDebugTriggeredQuest(quest) || ghostParcelIssued)
+        {
+            ghostParcelIssued = true;
+            ghostParcelCompleted = true;
+        }
+
+        RebelSpecialCommsKind commsKind = outcome switch
+        {
+            GhostParcelOutcome.Intact => RebelSpecialCommsKind.GhostParcelIntact,
+            GhostParcelOutcome.Opened => RebelSpecialCommsKind.GhostParcelOpened,
+            _ => RebelSpecialCommsKind.GhostParcelIncomplete
+        };
+        EnqueueRebelSpecialComms(commsKind);
+    }
+
     internal Quest TryStartSwitchThePrinceQuest(Map preferredMap = null)
     {
         if (!CanOfferSwitchThePrinceQuest())
+            return null;
+
+        Quest quest = TryStartRebelQuest(LastAutumnDefs.LastAutumn_SwitchThePrince, preferredMap);
+        if (quest != null)
+            switchThePrinceIssued = true;
+        return quest;
+    }
+
+    private Quest TryStartRebelQuest(QuestScriptDef questDef, Map preferredMap)
+    {
+        if (questDef == null)
             return null;
 
         Map map = preferredMap ?? tower?.Map ?? Find.AnyPlayerHomeMap;
         if (map == null)
             return null;
 
-        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_SwitchThePrince;
         var slate = new Slate();
         slate.Set("map", map);
         slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
@@ -142,7 +222,6 @@ public sealed class LastAutumnCampaign : GameComponent
         }
 
         Find.QuestManager.Add(quest);
-        switchThePrinceIssued = true;
         if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
             QuestUtility.SendLetterQuestAvailable(quest);
         return quest;
@@ -439,6 +518,28 @@ public sealed class LastAutumnCampaign : GameComponent
         return kingdom;
     }
 
+    internal static Faction FindRebelFaction()
+    {
+        FactionDef def = LastAutumnDefs.LastAutumn_RatkinRebelArmy
+            ?? DefDatabase<FactionDef>.GetNamedSilentFail("LastAutumn_RatkinRebelArmy");
+        return def == null ? null : Find.World?.factionManager?.FirstFactionOfDef(def);
+    }
+
+    internal static Faction GetOrCreateRebelFaction()
+    {
+        FactionDef def = LastAutumnDefs.LastAutumn_RatkinRebelArmy
+            ?? DefDatabase<FactionDef>.GetNamedSilentFail("LastAutumn_RatkinRebelArmy");
+        if (def == null)
+            return null;
+        Faction rebels = FindRebelFaction();
+        if (rebels == null)
+        {
+            rebels = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def));
+            Find.FactionManager.Add(rebels);
+        }
+        return rebels;
+    }
+
     public override void ExposeData()
     {
         Scribe_References.Look(ref tower, "energyTower");
@@ -475,6 +576,9 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref rebelDeliveryIssued, "rebelDeliveryIssued");
         Scribe_Collections.Look(ref pendingRebelSpecialComms, "pendingRebelSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introRebelRadioCommsScheduled, "introRebelRadioCommsScheduled");
+        Scribe_Values.Look(ref ghostParcelIssued, "ghostParcelIssued");
+        Scribe_Values.Look(ref ghostParcelCompleted, "ghostParcelCompleted");
+        Scribe_Values.Look(ref ghostParcelOutcome, "ghostParcelOutcome", GhostParcelOutcome.None);
         Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
         Scribe_Values.Look(ref royalHearingUnlocked, "royalHearingUnlocked");
         Scribe_Values.Look(ref royalHearingAppliedForBlueprint, "royalHearingAppliedForBlueprint");
@@ -531,6 +635,13 @@ public sealed class LastAutumnCampaign : GameComponent
 
             if (needsWinterTaxSchedule && quest.root == LastAutumnDefs.LastAutumn_WinterTax && !IsDebugTriggeredQuest(quest))
                 winterTaxIssued = true;
+
+            if (quest.root == LastAutumnDefs.LastAutumn_GhostParcel && !IsDebugTriggeredQuest(quest))
+            {
+                ghostParcelIssued = true;
+                if (quest.State != QuestState.Ongoing && quest.State != QuestState.NotYetAccepted)
+                    ghostParcelCompleted = true;
+            }
 
             if (!switchThePrinceIssued && quest.root == LastAutumnDefs.LastAutumn_SwitchThePrince && !IsDebugTriggeredQuest(quest))
                 switchThePrinceIssued = true;

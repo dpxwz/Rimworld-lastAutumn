@@ -5,7 +5,10 @@ namespace LastAutumn;
 public enum RebelSpecialCommsKind
 {
     None = 0,
-    IntroRebelRadio = 1
+    IntroRebelRadio = 1,
+    GhostParcelIntact = 2,
+    GhostParcelOpened = 3,
+    GhostParcelIncomplete = 4
 }
 
 public sealed class PendingRebelSpecialComms : IExposable

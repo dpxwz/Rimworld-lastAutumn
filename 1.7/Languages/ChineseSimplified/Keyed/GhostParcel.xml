@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RatkinArmsCrateOpen>打开木箱</LastAutumn_RatkinArmsCrateOpen>
+  <LastAutumn_RatkinArmsCrateState_Closed>状态：已封缄</LastAutumn_RatkinArmsCrateState_Closed>
+  <LastAutumn_RatkinArmsCrateState_Open>状态：已打开（陷阱已触发）</LastAutumn_RatkinArmsCrateState_Open>
+  <LastAutumn_RatkinArmsCrateExploded>木箱在被掀开的瞬间触发了藏在里面的炸药，发生了一次剧烈爆炸！</LastAutumn_RatkinArmsCrateExploded>
+
+  <LastAutumn_GhostParcelName>幽灵包裹</LastAutumn_GhostParcelName>
+  <LastAutumn_GhostParcelDescription>鼠族起义军要求我们先替他们办一趟差事以证明 143 工程值得信任：临时保管 {0} 只“不能走正规物流的货”木箱，并在三天后将其移交给前来接货的起义军联络人。\n\n起义军反复强调绝对不能打开这些木箱。此外，王国督军队很可能很快就会闻风前来彻查——无论是摆在地上的木箱建筑，还是被卸载成物品存放的木箱，只要被督军队看到就会被当场没收带走。</LastAutumn_GhostParcelDescription>
+  <LastAutumn_GhostParcelCratesDropped>起义军空投的 {0} 只木箱已抵达殖民地。三天后起义军会派人来取回它们——记住，绝对不要打开。</LastAutumn_GhostParcelCratesDropped>
+
+  <LastAutumn_GhostParcel_Offer_Line1>……这么快就想接活了？行，刚好有件小差事适合你</LastAutumn_GhostParcel_Offer_Line1>
+  <LastAutumn_GhostParcel_Offer_Line2>不过丑话说在前头，在真正把大情报交给你之前，你们得先替我们白打几次工，证明143工程靠得住</LastAutumn_GhostParcel_Offer_Line2>
+  <LastAutumn_GhostParcel_Offer_Line3>别皱眉，我们不会亏待盟友的——实话告诉你，我们已经摸清了王国一座关键物流站的位置</LastAutumn_GhostParcel_Offer_Line3>
+  <LastAutumn_GhostParcel_Offer_Line4>等时候到了，里面的好东西自然少不了你们那份</LastAutumn_GhostParcel_Offer_Line4>
+  <LastAutumn_GhostParcel_Offer_Line5>至于眼下这次任务嘛，很简单：帮我们临时保管一批“不能走正规物流的货”</LastAutumn_GhostParcel_Offer_Line5>
+  <LastAutumn_GhostParcel_Offer_Line6>我们会空投三个木箱到你们那儿，三天后派自己人去取</LastAutumn_GhostParcel_Offer_Line6>
+  <LastAutumn_GhostParcel_Offer_Line7>唯一的要求——无论发生什么，绝对不能打开木箱</LastAutumn_GhostParcel_Offer_Line7>
+  <LastAutumn_GhostParcel_Offer_Line8>怎么样，接不接？</LastAutumn_GhostParcel_Offer_Line8>
+  <LastAutumn_GhostParcel_OptAccept>没问题，把货送过来吧</LastAutumn_GhostParcel_OptAccept>
+  <LastAutumn_GhostParcel_Accept_Line1>爽快，坐标已经发给空投组了，三个木箱马上就到</LastAutumn_GhostParcel_Accept_Line1>
+  <LastAutumn_GhostParcel_Accept_Line2>记住我的话——管好手，别打开，三天后见</LastAutumn_GhostParcel_Accept_Line2>
+  <LastAutumn_GhostParcel_OptDecline>现在不方便，改天再说</LastAutumn_GhostParcel_OptDecline>
+  <LastAutumn_GhostParcel_Decline_Line1>行吧，那这批货我先另想办法压两天</LastAutumn_GhostParcel_Decline_Line1>
+  <LastAutumn_GhostParcel_Decline_Line2>准备好了随时再联系我，这活儿给你留着</LastAutumn_GhostParcel_Decline_Line2>
+
+  <LastAutumn_GhostParcelSearchersLetterLabel>王国的督军队</LastAutumn_GhostParcelSearchersLetterLabel>
+  <LastAutumn_GhostParcelSearchersLetterText>王国的督军队来了，他们宣称接到确凿线报，称 143 工程藏匿了违规违禁物品，要求立即彻查殖民地。\n\n督军队一旦发现违规木箱（无论作为建筑摆放还是卸载为物品）就会立即上前没收带走。我们必须在督军队离开前藏好这些木箱——不过，只要能提供一点小小的“礼物”，或许督军队也愿意睁一只眼闭一只眼……</LastAutumn_GhostParcelSearchersLetterText>
+  <LastAutumn_GhostParcelRaidLetterLabel>{0}的查抄部队</LastAutumn_GhostParcelRaidLetterLabel>
+  <LastAutumn_GhostParcelRaidLetterText>{0}的督军队接到线报称 143 工程藏匿了违规物品，鉴于双方已经敌对，他们决定直接强攻殖民地！</LastAutumn_GhostParcelRaidLetterText>
+  <LastAutumn_GhostParcelSearcherDialogue>{0}正带领王国的督军队搜查殖民地，寻找线报中提到的违规木箱。</LastAutumn_GhostParcelSearcherDialogue>
+  <LastAutumn_GhostParcelCrateSpotted>{0}发现了一只违规木箱！督军队正准备将其没收并带离殖民地！</LastAutumn_GhostParcelCrateSpotted>
+  <LastAutumn_GhostParcelCrateConfiscated>督军队已将一只违规木箱没收并带离了殖民地。</LastAutumn_GhostParcelCrateConfiscated>
+  <LastAutumn_GhostParcelSearchersLeavingClean>督军队未能搜出任何违规物品，已结束搜查并开始离开殖民地。</LastAutumn_GhostParcelSearchersLeavingClean>
+  <LastAutumn_GhostParcelSearchersLeavingAfterFind>督军队结束了搜查并开始离开殖民地。</LastAutumn_GhostParcelSearchersLeavingAfterFind>
+
+  <LastAutumn_GhostParcelCourierLetterLabel>起义军联络人抵达</LastAutumn_GhostParcelCourierLetterLabel>
+  <LastAutumn_GhostParcelCourierLetterText>起义军派出的接货联络人 {0} 已经抵达殖民地，准备收回此前寄存在 143 工程的三只木箱。\n\n请在 {0} 离开前派遣殖民者与其交谈以完成木箱移交。</LastAutumn_GhostParcelCourierLetterText>
+  <LastAutumn_GhostParcelCourierTalk>与{0}交谈（移交木箱）</LastAutumn_GhostParcelCourierTalk>
+  <LastAutumn_GhostParcelCourierDialogueTitle>起义军接货联络人</LastAutumn_GhostParcelCourierDialogueTitle>
+  <LastAutumn_GhostParcelCourierDialogueIntact>{0}压低帽檐打量了四周：“上头让我来取那批‘幽灵包裹’。你们这边现在有 {1}/{2} 只木箱，封条都完好无损。现在就交接吗？”</LastAutumn_GhostParcelCourierDialogueIntact>
+  <LastAutumn_GhostParcelCourierDialogueOpened>{0}皱起眉头闻了闻空气里的火药味：“上头让我来取那批‘幽灵包裹’。你们这边有 {1}/{2} 只木箱，但其中有 {3} 只明显被人动过手脚、已经打开了……不管怎样，现在要全部交给我带回去吗？”</LastAutumn_GhostParcelCourierDialogueOpened>
+  <LastAutumn_GhostParcelCourierDialoguePartial>{0}清点了一下数量，脸色沉了下来：“上头交给你们的是 {2} 只箱子，现在殖民地里只找得到 {1} 只。确定现在就把剩下的交给我带回去复命吗？”</LastAutumn_GhostParcelCourierDialoguePartial>
+  <LastAutumn_GhostParcelCourierDialogueNone>{0}冷冷地盯着你：“上头交给你们保管的 {1} 只木箱，现在一只都找不到了。你打算就这样让我空手回去复命吗？”</LastAutumn_GhostParcelCourierDialogueNone>
+  <LastAutumn_GhostParcelCourierDeliver>移交木箱（{0}/{1}）</LastAutumn_GhostParcelCourierDeliver>
+  <LastAutumn_GhostParcelCourierReportLost>如实告知木箱已全部遗失</LastAutumn_GhostParcelCourierReportLost>
+  <LastAutumn_GhostParcelCourierWait>稍等一下</LastAutumn_GhostParcelCourierWait>
+
+  <LastAutumn_GhostParcelResolvedIntact>三只木箱已完好无损地交还给起义军联络人。对方表示总部稍后会在起义军通讯电台上联系你。</LastAutumn_GhostParcelResolvedIntact>
+  <LastAutumn_GhostParcelResolvedOpened>三只木箱已全部交还给起义军联络人，但箱子被打开过的痕迹没能瞒过对方。对方表示总部稍后会在起义军通讯电台上联系你。</LastAutumn_GhostParcelResolvedOpened>
+  <LastAutumn_GhostParcelResolvedIncomplete>你未能将全部三只木箱交还给起义军。对方冷着脸离开了，总部稍后会在起义军通讯电台上联系你。</LastAutumn_GhostParcelResolvedIncomplete>
+
+  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1>三个箱子都原封不动收回来了，干得漂亮</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1>
+  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2>既然你们通过了考验，那我也不藏着掖着了</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2>
+  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line3>其实这根本不是什么走私货——那就是个陷阱任务</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line3>
+  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line4>那三个箱子里装的全是触发式炸药，只要手贱掀开盖子，当场就会炸</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line4>
+  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line5>我们要的不是几个木箱，而是确认143工程到底值不值得信任、能不能守住规矩</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line5>
+  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line6>恭喜，你证明了自己不是那种见利忘义的蠢货</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line6>
+  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line7>放心，刚才说的那座王国关键物流站可不是画大饼——等时机成熟，下一票大的就交给你们</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line7>
+
+  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line1>三个箱子倒是都收回来了，这点我认可你们的办事能力</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line1>
+  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line2>不过……箱盖上那股硝烟味是怎么回事，我就不用明说了吧？</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line2>
+  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line3>好奇心害死猫啊，指挥官</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line3>
+  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line4>我事前清清楚楚地交代过“绝对不能打开”，里面那点小惊喜应该已经替我教训过你们的人了</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line4>
+  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line5>听好了，想做起义军的同盟，光有胆子不够，还必须严格遵守命令</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line5>
+  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line6>这次看在货都交回来的份上就算了，下不为例</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line6>
+
+  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line1>……接货的人回来了，带回来的东西比我们送过去的可少了不少</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line1>
+  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line2>连三个木箱都看不住，不管是被督军队端了，还是你们自己弄丢了，结果都没区别</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line2>
+  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line3>说实话，143工程究竟是能力不足，还是根本靠不住，我现在得打个问号了</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line3>
+  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4>我们还在观察你们——如果以后还想拿到王国物流站的情报，最好别再搞砸下一回</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4>
+</LanguageData>

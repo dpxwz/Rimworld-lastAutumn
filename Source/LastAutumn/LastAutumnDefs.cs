@@ -40,6 +40,7 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_SabotageOutpostRadio;
     public static JobDef LastAutumn_TalkToStationOfficer;
     public static QuestScriptDef LastAutumn_SwitchThePrince;
+    public static QuestScriptDef LastAutumn_GhostParcel;
     public static WorldObjectDef LastAutumn_TransferStationSite;
     public static SitePartDef LastAutumn_TransferStation;
     public static DutyDef LastAutumn_StationPatrol;
@@ -60,8 +61,12 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_ProcessReport;
     public static JobDef LastAutumn_TalkToSurveyor;
     public static JobDef LastAutumn_TalkToDeserterSearcher;
+    public static JobDef LastAutumn_TalkToGhostParcelSearcher;
+    public static JobDef LastAutumn_TalkToGhostParcelCourier;
+    public static JobDef LastAutumn_ConfiscateContrabandCrate;
     public static JobDef LastAutumn_TalkToWinterTaxAuditor;
     public static DutyDef LastAutumn_SearchForDeserter;
+    public static DutyDef LastAutumn_SearchForContraband;
     public static DutyDef LastAutumn_CaptureDeserter;
     public static DutyDef LastAutumn_AuditWinterTax;
     public static HistoryEventDef LastAutumn_OverduePaperwork;
@@ -95,7 +100,9 @@ public static class LastAutumnDefs
     public static IncidentDef LastAutumn_LostSurveyors;
     public static IncidentDef LastAutumn_RebelDelivery;
     public static FactionDef Rakinia;
+    public static FactionDef LastAutumn_RatkinRebelArmy;
     public static PawnKindDef RatkinColonist;
+    public static PawnKindDef RatkinRebel;
     public static PawnKindDef RatkinRefugeeNoble;
     public static PawnKindDef RatkinRefugeeCivilian;
     public static PawnKindDef LastAutumn_RatkinAuditor;
@@ -119,6 +126,9 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_PickSupplyCrateLock;
     public static JobDef LastAutumn_OpenSupplyCrate;
     public static JobDef LastAutumn_CloseSupplyCrate;
+    public static ThingDef LastAutumn_RatkinArmsCrate;
+    public static ThingDef LastAutumn_MinifiedRatkinArmsCrate;
+    public static JobDef LastAutumn_OpenRatkinArmsCrate;
 
     static LastAutumnDefs()
     {

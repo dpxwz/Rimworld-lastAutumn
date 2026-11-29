@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_RatkinArmsCrate</defName>
+    <label>sealed wooden crate</label>
+    <description>A heavy wooden crate stamped with an unfamiliar ratkin emblem and bound tightly with iron straps. Its contents are not listed on any Kingdom manifest.</description>
+    <thingClass>LastAutumn.Building_RatkinArmsCrate</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/RatkinArmsCrate/RatkinArmsCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <size>(1, 1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.35</staticSunShadowHeight>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <minifiedDef>LastAutumn_MinifiedRatkinArmsCrate</minifiedDef>
+    <!-- Placeholder storage category, hit points, mass, and flammability. -->
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>15</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+      <!-- Placeholder uninstall work. -->
+      <uninstallWork>200</uninstallWork>
+    </building>
+    <modExtensions>
+      <li Class="LastAutumn.RatkinArmsCrateExtension">
+        <openGraphicData>
+          <texPath>Things/Building/LastAutumn/RatkinArmsCrate/RatkinArmsCrate_Open</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(1, 1)</drawSize>
+        </openGraphicData>
+        <!-- Placeholder trap explosion and interaction values. -->
+        <explosionRadius>2.9</explosionRadius>
+        <explosionDamage>35</explosionDamage>
+        <openWorkTicks>60</openWorkTicks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MinifiedThing">
+    <defName>LastAutumn_MinifiedRatkinArmsCrate</defName>
+    <label>packed wooden crate</label>
+    <thingClass>LastAutumn.MinifiedRatkinArmsCrate</thingClass>
+    <!-- Placeholder hit points and flammability. -->
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+  </ThingDef>
+
+  <JobDef>
+    <defName>LastAutumn_OpenRatkinArmsCrate</defName>
+    <driverClass>LastAutumn.JobDriver_OpenRatkinArmsCrate</driverClass>
+    <reportString>opening TargetA.</reportString>
+  </JobDef>
+</Defs>
