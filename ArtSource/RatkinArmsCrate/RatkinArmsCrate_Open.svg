@@ -1,83 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128" stroke-linejoin="round" stroke-linecap="round">
   <title>Ratkin explosives crate, open</title>
   <defs>
-    <g id="powder-bundle">
-      <path d="M2 1 Q0 -2 4 -5 L39 -5 43 -2 46 0 46 11 41 14 4 14 Q0 12 0 9 Z" fill="#673c30" stroke="#352c26" stroke-width="2"/>
-      <path d="M4 4 H41 Q45 7 41 12 H4 Q1 10 2 7 Z" fill="#aa5540" stroke="#56362c" stroke-width="1.3"/>
-      <path d="M2 0 Q2 -3 5 -4 H40 L42 -2 V3 L40 5 H4 Q1 4 2 0 Z" fill="#c27354" stroke="#583a2d" stroke-width="1.3"/>
-      <path d="M6 -2 H36" stroke="#dfa382" stroke-width="1.6"/>
-      <path d="M5 7 H36" stroke="#c47758" stroke-width="1.4"/>
-      <ellipse cx="41" cy="8.5" rx="3.5" ry="4.8" fill="#804936" stroke="#56392d" stroke-width="1.2"/>
-      <ellipse cx="40.5" cy=".5" rx="3.6" ry="4.7" fill="#ab6248" stroke="#63402f" stroke-width="1.2"/>
-      <path d="M40 -2 Q42 -2 42 1 M41 6 Q43 7 42 9" fill="none" stroke="#d39770" stroke-width="1.1"/>
-      <path d="M17 -4 H25 Q27 0 25 4 L26 6 25 13 H17 L18 7 17 4 Q19 0 17 -4 Z" fill="#c4aa78" stroke="#705c41" stroke-width="1.1"/>
-      <path d="M18 9 H25 L24 13 H18 Z" fill="#9b8058"/>
-      <path d="M19 -2 H23" stroke="#e2c99b" stroke-width="1.3"/>
+    <g id="cartridges">
+      <path d="M1 -4 Q1 -6 4 -6 H28 Q31 -6 32 -3 L34 2 V9 Q34 12 31 12 H3 Q0 12 0 9 Z" fill="#573c33" stroke="#392e29" stroke-width="1.35"/>
+      <path d="M3 -5 H29 Q31 -5 31 -1 Q31 2 29 2 H3 Q1 2 1 -1 Q1 -4 3 -5 Z" fill="#b56e55"/>
+      <path d="M2 3 H30 Q32 3 32 7 Q32 10 30 10 H3 Q1 10 1 7 Z" fill="#a65c47"/>
+      <path d="M4 -3 H26 M4 5 H28" stroke="#cb8a6b" stroke-width="1.4"/>
+      <ellipse cx="29.8" cy="-1.5" rx="2.4" ry="3.5" fill="#91513e"/>
+      <ellipse cx="31.5" cy="6.7" rx="2.2" ry="3.5" fill="#854a3a"/>
+      <path d="M13 -5 H19 L20 2 19.5 10 H13 L13.8 3 Z" fill="#bca880"/>
+      <path d="M13 8 H19.6 V11 H13 Z" fill="#928065"/>
     </g>
   </defs>
-  <g id="ground-shadow">
-    <path d="M7 119 L26 73 151 73 157 83 139 130 15 131 Z" fill="#25221d" opacity=".16"/>
-    <path d="M8 121 L25 80 153 78 136 127 13 127 Z" fill="#24221d" opacity=".30"/>
-  </g>
-  <g id="right-wall">
-    <path d="M132 92 L151 45 V76 L133 123 131 125 Z" fill="#63503c" stroke="#292721" stroke-width="3.2"/>
-    <path d="M135 101 L148 68 V73 L135 108 Z" fill="#493c2e"/>
-    <path d="M145 62 L149 52 V76 L145 86 Z" fill="#464b43"/>
-    <path d="M134 112 L138 102 V111 L134 121 Z" fill="#474b42"/>
-  </g>
-  <g id="front" transform="matrix(1 .018 0 1 4.44 89.56)">
-    <path d="M1 0 H128 V29 L125 33 H4 L1 30 Z" fill="#916d48" stroke="#29251f" stroke-width="3.5"/>
-    <path d="M3 2 H126 V8 H3 Z" fill="#665039"/>
-    <path d="M3 9 H126 V17 H3 Z" fill="#a07a51"/>
-    <path d="M3 18 H126" stroke="#624932" stroke-width="1.8"/>
-    <path d="M31 19 H50 M91 19 H100" stroke="#ba9569" stroke-width="1.1"/>
-    <path d="M26 25 Q36 23 42 25 L50 25 M86 12 Q92 10 101 11" fill="none" stroke="#74563a" stroke-width="1.3"/>
-    <path d="M3 29 L125 29 124 32 H5 Z" fill="#73553b"/>
-    <g id="corner-shoes" fill="#596057" stroke="#393b33" stroke-width="1.6">
-      <path d="M2 19 H9 V25 H19 V32 H5 L2 29 Z M126 19 H119 V25 H109 V32 H124 L126 29 Z"/>
+  <g id="case">
+    <rect x="7" y="33" width="114" height="75" fill="#262520" stroke="#171815" stroke-width="3.4"/>
+    <path d="M8.5 82 H119.5 V106.5 H8.5 Z" fill="#887257"/>
+    <path d="M8.5 82 H119.5 V86 H8.5 Z" fill="#594c3c"/>
+    <path d="M10 88 L27 88 36 90 51 90 47 92 21 91 10 92 Z M84 101 L95 99 114 99 118 101 Z" fill="#79664e"/>
+    <path d="M9 96 H119" stroke="#66543f" stroke-width="1.15"/>
+    <path d="M9 104 H119 V107 H9 Z" fill="#625340"/>
+    <g fill="#54584f">
+      <path d="M14 84 H22 V106 H14 Z M106 84 H114 V106 H106 Z"/>
     </g>
-    <path d="M4 20 H8 M10 26 H17 M111 26 H118" stroke="#929486" stroke-width="1.5"/>
-    <g fill="#3a3d35">
-      <circle cx="7" cy="28" r="1.4"/><circle cx="121" cy="28" r="1.4"/>
-    </g>
-    <path d="M49 12 H78 V23 L75 25 H52 L49 22 Z" fill="#695035"/>
-    <path d="M51 11 H57 V17 H51 Z M71 11 H77 V17 H71 Z" fill="#6e7568" stroke="#343830" stroke-width="1.6"/>
-    <path d="M54 15 V19 L56 21 H72 L74 19 V15" fill="none" stroke="#353831" stroke-width="4.5"/>
-    <path d="M54 15 V18 L56 20 H72 L74 18 V15" fill="none" stroke="#a3a797" stroke-width="2.4"/>
+    <path d="M14 85 H16 V104 H14 Z M106 85 H108 V104 H106 Z" fill="#777b6e"/>
+    <path d="M55 88 H73 V95 L71 97 H57 L55 95 Z" fill="#594d3e"/>
+    <path d="M55 88 H58 V92 H70 V88 H73 V94 L71 96 H57 L55 94 Z" fill="#474940"/>
+    <path d="M57 92 V94 H71 V92" fill="none" stroke="#949383" stroke-width="1.4"/>
+    <path d="M17 101 H19 M109 101 H111" stroke="#353931" stroke-width="1.7"/>
   </g>
-  <g id="upright-lid" transform="matrix(1 .018 .15 1 23 42)">
-    <path d="M0 0 V-30 L3 -34 H128 L130 -31 V-1 L127 2 Z" fill="#795f43" stroke="#28261f" stroke-width="3.3"/>
-    <path d="M2 -30 L4 -33 H127 L124 -30 Z" fill="#d2af7f"/>
-    <path d="M2 -29 H125 V-1 H2 Z" fill="#a98459"/>
-    <path d="M3 -14 H124 V-2 H3 Z" fill="#99774f"/>
-    <path d="M3 -15 H125 M125 -30 V-2" stroke="#715437" stroke-width="1.7"/>
-    <path d="M2 -4 H125 V0 H2 Z" fill="#69523a"/>
-    <path d="M13 -29 H22 V-2 H13 Z M106 -29 H115 V-2 H106 Z" fill="#676e61" stroke="#3c4239" stroke-width="1.5"/>
-    <path d="M15 -27 V-8 M108 -27 V-8" stroke="#989f8b" stroke-width="1.6"/>
-    <path d="M30 -23 Q43 -22 51 -24 L66 -25 M76 -8 Q83 -11 96 -9" fill="none" stroke="#896a48" stroke-width="1.3"/>
+  <g id="raised-lid">
+    <rect x="7" y="9" width="114" height="25" fill="#8c765a" stroke="#171815" stroke-width="3.2"/>
+    <path d="M9 11 H119 V13 H9 Z" fill="#b59c7a"/>
+    <path d="M9 21 H119 V22.3 H9 Z" fill="#73634e"/>
+    <path d="M9 28 H119 V32 H9 Z" fill="#76634d"/>
+    <path d="M14 13 H22 V32 H14 Z M106 13 H114 V32 H106 Z" fill="#62685d"/>
+    <path d="M15 13 V28 M107 13 V28" stroke="#818676" stroke-width="1.25"/>
+    <path d="M35 17 L47 16 57 17 46 18 Z M77 25 L90 23 98 24 90 26 Z" fill="#806d55"/>
   </g>
-  <g id="well" transform="matrix(1 .018 -.32 .82 23 42)">
-    <path d="M0 1 H128 V59 H0 Z" fill="#bb986f" stroke="#29261f" stroke-width="3.5"/>
-    <path d="M6 6 H122 V53 H6 Z" fill="#56432e" stroke="#674e35" stroke-width="1.7"/>
-    <path d="M6 6 H122 L116 18 H11 Z" fill="#4b3c2e"/>
-    <path d="M122 7 V53 L116 45 V18 Z" fill="#7e6445"/>
-    <path d="M11 18 H116 V45 L110 52 H11 Z" fill="#695b43"/>
-    <path d="M14 23 Q40 19 71 22 M90 46 L107 43" stroke="#88795c" fill="none" stroke-width="2"/>
-    <path d="M3 3 H123 M3 5 V49" stroke="#d9ba8a" stroke-width="1.7"/>
-    <path d="M12 0 H22 V5 H12 Z M106 0 H116 V5 H106 Z" fill="#737a6c" stroke="#383c33" stroke-width="1.5"/>
+  <g id="interior">
+    <rect x="7" y="33" width="114" height="49" fill="#a38d70" stroke="#171815" stroke-width="3.2"/>
+    <rect x="12" y="37" width="104" height="41" fill="#504739"/>
+    <path d="M12 37 H116 V45 H12 Z" fill="#403a30"/>
+    <path d="M12 37 L15 41 V74 L12 77 Z M116 37 L113 41 V74 L116 77 Z" fill="#72644f"/>
+    <path d="M9 34.5 H119 M9 79 H119" stroke="#c0aa8a" stroke-width="1.35"/>
+    <path d="M14 32 H22 V36 H14 Z M106 32 H114 V36 H106 Z" fill="#636a5d" stroke="#42483f"/>
   </g>
   <g id="dynamite-pile">
-    <path d="M21 73 L33 54 96 52 130 65 116 84 63 89 25 85 Z" fill="#382f27" opacity=".8"/>
-    <use xlink:href="#powder-bundle" transform="translate(36 51) rotate(6) scale(.92)"/>
-    <use xlink:href="#powder-bundle" transform="translate(87 55) rotate(7) scale(.95)"/>
-    <use xlink:href="#powder-bundle" transform="translate(23 72) rotate(-9)"/>
-    <use xlink:href="#powder-bundle" transform="translate(77 74) rotate(-10) scale(1.06)"/>
-    <path d="M55 62 L97 66 96 76 91 80 55 72 Z" fill="#493026" opacity=".58"/>
-    <use xlink:href="#powder-bundle" transform="translate(56 58) rotate(12) scale(.95)"/>
+    <use xlink:href="#cartridges" transform="translate(24 45) rotate(4) scale(.94)"/>
+    <use xlink:href="#cartridges" transform="translate(68 45) rotate(-3) scale(1.08 .94)"/>
+    <use xlink:href="#cartridges" transform="translate(18 65) rotate(-7)"/>
+    <use xlink:href="#cartridges" transform="translate(73 62) rotate(5) scale(1.05)"/>
+    <path d="M44 54 L83 57 84 71 79 74 46 69 Z" fill="#322b25" opacity=".62"/>
+    <use xlink:href="#cartridges" transform="translate(46 54) rotate(8) scale(1.1)"/>
   </g>
-  <g id="front-rim" transform="matrix(1 .018 -.32 .82 23 42)">
-    <path d="M0 59 V54 H128 V59 Z" fill="#ad875d" stroke="#52412f" stroke-width="1.4"/>
-    <path d="M3 54 H125" stroke="#d8b584" stroke-width="1.6"/>
-    <path d="M12 54 H22 V59 H12 Z M106 54 H116 V59 H106 Z" fill="#767e6f" stroke="#393e34" stroke-width="1.3"/>
+  <g id="front-edge">
+    <path d="M9 77 H119 V81 H9 Z" fill="#9d8263"/>
+    <path d="M12 77.5 H116" stroke="#c1aa87" stroke-width="1.5"/>
+    <path d="M14 77 H22 V82 H14 Z M106 77 H114 V82 H106 Z" fill="#676e60"/>
   </g>
 </svg>
