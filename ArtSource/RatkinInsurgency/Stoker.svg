@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="256" viewBox="0 0 384 128">
+  <title>炉工起义服 · Furnace apron</title>
+  <desc>Ratkin Thin. South, east and north worn textures on three 128-unit squares.</desc>
+  <defs>
+    <g id="rivet" stroke="none"><circle r="2.2" fill="#48363a"/><circle cx="-.4" cy="-.5" r="1.35" fill="#e2b277"/></g>
+    <g id="buckle" stroke="#48383a" stroke-width="1.6">
+      <path fill="#cf9f66" d="M0 0l9 -1 1 8 -9 1z"/>
+      <path fill="#655047" stroke="none" d="M2 1.6l5 -.6 .6 4 -5 .6z"/>
+    </g>
+  </defs>
+  <g stroke="#322a30" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+    <g id="south" transform="translate(32 44) scale(.64)">
+      <!-- Short quilted work dress under a long, overlapping leather apron. -->
+      <path fill="#686064" d="M29 55q20 -7 41 0l14 37 -4 6 -23 4 -8 -2 -11 2 -22 -5 -1 -5z"/>
+      <path fill="#46424a" stroke="none" d="M32 67l8 1 -9 29 -12 -3z M63 69l5 -2 12 27 -11 3z"/>
+      <path fill="#c7af88" d="M34 12l8 -4 17 1 8 6q11 0 16 12l3 15 -7 9 -11 -1 1 11q-20 7 -42 1l2 -15 -12 -2 -3 -8q2 -16 11 -21z"/>
+      <path fill="#947b6b" stroke="none" d="M69 17q14 2 14 22l-6 8 -8 -4 -5 -14z M31 25l5 8 -7 13 -11 -4 3 -5z"/>
+      <path fill="#e2cda4" stroke="none" d="M18 31q4 -12 13 -13l-3 8 -9 9z M69 18q9 2 12 11l-9 -5z"/>
+      <path fill="#76594a" d="M32 13l6 -3 5 24 -7 5z M59 10l6 2 -6 26 -7 -3z"/>
+      <path fill="#65504d" stroke-width="1.8" d="M38 10l5 -5 13 1 6 5 -7 12 -7 -6 -4 6z"/>
+      <path fill="#ae7351" d="M34 30q12 4 27 -1 0 15 8 22l-1 9 -38 2 -2 -11q7 -8 6 -21z"/>
+      <path fill="#c58a5d" stroke="none" d="M36 33q8 3 17 1l-5 5 -12 3z"/>
+      <path fill="#885540" stroke="none" d="M58 34q1 10 7 16l-8 6 -13 1 9 -8z"/>
+      <use href="#rivet" x="37" y="34"/><use href="#rivet" x="58" y="33"/>
+      <path d="M38 44l13 -1 -1 6 -7 2 -5 -2z" fill="#926044" stroke="#77503e" stroke-width="1.1"/>
+      <path d="M39 44l11 -1" fill="none" stroke="#d09a6c" stroke-width="1.1"/>
+      <path fill="#dbc7a3" d="M15 34q8 -1 17 7l-5 11 -12 -4 -4 -6z"/>
+      <path fill="#aa9180" stroke="none" d="M13 42l15 3 -2 5 -10 -4z"/>
+      <path fill="#ddc49c" d="M69 38l14 -5q6 5 5 10l-6 8 -13 -2z"/>
+      <path fill="#ae4142" stroke-width="2" d="M69 34l14 -5 2 6 -16 7z"/>
+      <path fill="#cd5750" stroke-width="1.7" d="M82 34q10 1 9 12l-4 -4 -1 6 -5 -11z"/>
+      <path fill="#975e45" d="M30 57q18 4 37 -2 8 20 15 45l-4 5 -19 4 -5 -2 -5 -12 -6 15 -19 -2 -6 -6z"/>
+      <path fill="#704641" stroke="none" d="M52 61l13 -2q5 17 15 40l-3 4 -14 3 -9 -22z M31 64l7 -1 -8 31 -9 6z"/>
+      <path fill="#b17852" stroke-width="2" d="M30 58q10 3 27 1l6 35 -6 10 -7 -10 -7 13 -19 -2 -5 -5z"/>
+      <path fill="#c88b60" stroke="none" d="M31 65l9 1 -7 8 -9 21z"/>
+      <path fill="none" stroke="#deb081" stroke-width="1.5" stroke-dasharray="3 3" d="M27 101l13 2 9 -14m10 4 -5 -26"/>
+      <path fill="#935f49" stroke="none" d="M27 89l4 -4 -2 4 4 -1 -4 3z M36 91l3 -2 -1 3 -4 1z M30 96l5 -3 -2 3z"/>
+      <!-- Asymmetric indigo repair, riveted at two corners. -->
+      <path fill="#52656d" stroke-width="1.8" d="M60 81l13 -4 5 15 -14 5z"/>
+      <path stroke="#91a098" stroke-width="1.4" d="M62 83l4 -1m6 9 4 -1"/>
+      <path fill="none" stroke="#c7ac88" stroke-width="1.25" d="M61 85l3 -3m0 4 -3 -2m11 6 3 -3m0 4 -3 -2"/>
+      <path fill="#453a38" d="M28 53q17 6 40 -1l3 8q-23 9 -45 1z"/>
+      <use href="#buckle" x="46" y="54"/>
+      <path fill="#514844" stroke-width="2" d="M29 53l6 2 -3 14q-1 5 -6 4l-3 -5z"/>
+      <path fill="none" stroke="#ba9875" stroke-width="2" d="M27 65l-1 4q1 3 4 0l2 -8"/>
+    </g>
+    <g id="east" transform="translate(151 44) scale(.64)">
+      <path fill="#615c60" d="M37 53l35 3 3 36q-13 10 -28 10 -22 -1 -34 -12z"/>
+      <path fill="#443f46" stroke="none" d="M37 66l7 1 -16 28 -11 -6z M61 67l9 -4 1 29 -11 5z"/>
+      <path fill="#c9b18d" d="M63 10q11 -4 17 3l4 11 -7 25 -6 11q-17 4 -37 -6l8 -17q1 -16 12 -21z"/>
+      <path fill="#a38a73" stroke="none" d="M49 29l14 6 -10 18 -12 -1z M79 28l-3 21 -8 8 -2 -7z"/>
+      <path fill="#66504b" d="M63 11l8 -5 9 2 3 6 -7 7 -7 -5 -8 2z"/>
+      <path fill="#a76e4e" d="M79 28l6 2 -5 21 -7 8 -11 -2 4 -12z"/>
+      <path fill="#755747" stroke-width="2" d="M73 12l5 1 6 18 -5 1z"/>
+      <use href="#rivet" x="81" y="33"/>
+      <path fill="#9b6349" d="M46 52l26 3q1 23 6 45l-3 5 -12 4 -6 -4 -3 -9 -6 9 -15 -4 -2 -7z"/>
+      <path fill="#754a41" stroke="none" d="M62 61l7 -1 5 41 -7 4 -8 -15z"/>
+      <path fill="#b27a54" stroke-width="2" d="M63 59l9 -2q0 23 6 44l-6 5 -5 -14 -7 6 -8 -4z"/>
+      <path fill="#55686e" stroke-width="1.8" d="M56 77l9 1 -2 14 -11 -2z"/>
+      <path fill="#4d403e" d="M36 48q18 10 40 4l-2 8q-23 7 -42 -6z"/>
+      <use href="#buckle" transform="translate(71 54) scale(.6 .85)"/>
+      <path fill="#ceb58e" d="M55 18q8 -6 15 1 6 7 2 17l-6 12 -19 -5q-1 -13 8 -25z"/>
+      <path fill="#ead4ac" stroke="none" d="M57 20q8 -4 12 3l-13 3 -5 8z"/>
+      <path fill="#dac49e" d="M48 35l22 6q0 6 -7 11l-17 -6 -2 -5z"/>
+      <path fill="#ae4042" stroke-width="2" d="M49 29q8 0 23 6l-2 7 -23 -7z"/>
+      <path fill="#c4534b" stroke-width="1.8" d="M49 32q-6 1 -11 13l6 -2 -2 9q9 -7 11 -17z"/>
+      <path fill="none" stroke="#aa917e" stroke-width="2" d="M48 42l9 4 6 1"/>
+    </g>
+    <g id="north" transform="translate(288 44) scale(.64)">
+      <path fill="#635d60" d="M29 54q19 -8 39 0l16 38 -3 6 -15 3 -11 1 -7 -2 -9 2 -23 -6 -2 -4z"/>
+      <path fill="#46434b" stroke="none" d="M30 63l9 2 -12 31 -9 -3z M46 62l8 1 3 35 -10 0z M65 66l5 -2 10 30 -10 3z"/>
+      <path fill="none" stroke="#91817e" stroke-width="1.8" d="M34 71l-6 17m15 -10 -3 14m20 -19 4 17"/>
+      <path fill="#c4ab88" d="M34 13q16 -10 32 0l9 4q8 8 11 21l-5 9 -12 -1 2 12q-21 8 -43 1l1 -14 -12 3 -5 -8q2 -17 12 -24z"/>
+      <path fill="#96806f" stroke="none" d="M70 21l8 4 5 13 -9 -1z M35 32l7 6 -4 14 -9 4z M58 32l5 5 5 18 -12 2z"/>
+      <path fill="#e0c89e" stroke="none" d="M20 30q4 -10 11 -12l4 4 -8 2z M42 23l15 -6 4 3 -13 7z"/>
+      <path fill="#be8460" d="M31 14l6 -3 33 39 -4 6z"/>
+      <path fill="#9e6b50" d="M61 11l6 3 -31 42 -6 -4z"/>
+      <path fill="#533e39" stroke-width="1.8" d="M49 28l7 4 -6 9 -8 -5z"/>
+      <use href="#rivet" x="49" y="35"/>
+      <path fill="#d6bf98" d="M14 34l16 6 1 9 -6 3 -12 -5 -3 -7z M70 40l14 -6 4 5 -2 9 -12 4 -6 -5z"/>
+      <path fill="#b24644" stroke-width="2" d="M14 30l17 6 -2 7 -17 -6z"/>
+      <path fill="#c7594d" stroke-width="1.8" d="M15 34q-7 3 -6 16l5 -6 2 5 3 -12z"/>
+      <path fill="#a87051" d="M28 53l12 2 -7 17 -9 32 -6 -3 3 -21z M58 55l11 -2 13 44 -3 7 -9 3q-4 -27 -12 -52z"/>
+      <path fill="#51403c" d="M28 51q19 7 41 0l2 8q-21 8 -45 0z"/>
+      <path fill="#9b6749" stroke-width="2" d="M46 55q-9 -8 -13 -4 -2 7 10 8l-10 13 6 -1 10 -13q5 9 12 14l-1 -7 -6 -8q11 0 12 -6 -5 -3 -16 4z"/>
+      <use href="#rivet" x="48" y="56"/>
+    </g>
+  </g>
+</svg>

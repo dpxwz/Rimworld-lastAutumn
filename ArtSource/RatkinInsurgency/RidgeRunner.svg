@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="256" viewBox="0 0 384 128">
+  <title>麦穗信使斗篷 · Ridge runner</title>
+  <desc>Ratkin Thin. A split riding cape cut from an old harvest banner. South, east and north.</desc>
+  <defs>
+    <!-- Stencil of an ear of grain retained from the old banner. -->
+    <g id="grain" fill="#ece0b0" stroke="none">
+      <path d="M0 29Q5 16 11 2l1 1Q6 19 2 30z"/>
+      <path d="M3 23q-8 -2 -7 -13 7 5 7 13z M5 17Q0 13 1 5q6 4 4 12z M8 11q-3 -5 0 -12 4 6 0 12z M11 5q-2 -7 5 -13 1 8 -5 13z"/>
+      <path d="M3 23q3 -9 13 -10 -4 9 -13 10z M6 16q3 -8 12 -9 -4 8 -12 9z M9 9q3 -7 11 -9 -3 8 -11 9z"/>
+    </g>
+    <g id="clasp" stroke="#323533" stroke-width="1.8">
+      <path fill="#c69e61" d="M0 -5l5 2 1 5 -5 4 -5 -3 -1 -5z"/>
+      <path fill="#f1dab0" stroke="none" d="M-2 -2l3 -1 1 2 -3 2z"/>
+    </g>
+    <g id="pouch" stroke="#392f30" stroke-width="2.4">
+      <path fill="#925e44" d="M0 2l16 -4 4 15 -2 5 -14 4 -4 -4z"/>
+      <path fill="#b27b52" d="M-1 1l18 -4 1 9 -7 5 -10 -2z"/>
+      <path fill="#dbb77e" stroke-width="1.1" d="M9 6l4 -1 1 4 -4 1z"/>
+    </g>
+  </defs>
+  <g stroke="#2c302d" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round">
+    <g id="south" transform="translate(32 44) scale(.64)">
+      <!-- A glimpse of the dark tunic and the wine-red reverse of the cloth. -->
+      <path fill="#534c50" d="M33 39l33 1 10 53q-9 7 -26 8 -17 -1 -27 -8z"/>
+      <path fill="#706660" stroke="none" d="M42 53l9 3 -3 41 -12 -2z"/>
+      <path fill="#953f46" d="M24 39l48 -6q13 34 25 48l-11 1 -5 13 -13 -5 -11 -23 -22 31 -14 9 1 -15 -12 -7z"/>
+      <path fill="#613843" stroke="none" d="M48 50l31 -1 11 28 -10 -6 -11 13z M29 68l10 -4 -11 31 -5 6z"/>
+      <path fill="#747b51" d="M34 15q12 -8 28 -2l11 6q4 21 12 35l14 25q-10 2 -19 -1l-5 8q-10 -4 -20 -19l-8 -17 -8 26q-10 17 -20 27l-2 -11 -14 -3 8 -20q8 -18 11 -37z"/>
+      <path fill="#505f49" stroke="none" d="M33 31q0 22 -18 53l6 1 1 10 12 -18 10 -33z M66 31q9 18 15 38l13 8 -13 -1 -7 6q-11 -11 -17 -26l-5 -16z"/>
+      <path fill="#93976a" stroke="none" d="M28 28l11 -8 -3 15q-7 14 -18 31z M50 31l10 -9 8 7 4 19 -12 -11z"/>
+      <path fill="#b64b47" stroke-width="1.5" d="M8 78l11 4 7 -3 -5 10 -5 2 -12 -4z"/>
+      <path fill="#d2be88" stroke="none" d="M8 77l12 3 8 -4 -2 4 -7 4 -12 -5z M73 75l7 -6 11 2 2 4 -12 -2 -6 7z"/>
+      <use href="#grain" transform="translate(21 49) rotate(-8) scale(.79)"/>
+      <path fill="#74533e" stroke-width="1.8" d="M69 23l4 3 -14 35 -6 2z"/>
+      <use href="#pouch" transform="translate(51 61) rotate(-6)"/>
+      <!-- Wide folded hood sits below the ears. -->
+      <path fill="#606b4d" d="M31 13q17 -10 34 -1l10 9 -4 10 -14 5 -8 7 -10 -6 -13 -5 1 -9z"/>
+      <path fill="#979a6e" stroke-width="1.9" d="M31 13q15 -5 31 -2l8 6q-18 4 -28 16l-13 -7 9 -6z"/>
+      <path fill="#465848" stroke-width="1.8" d="M70 17l5 4 -5 9 -13 4 -8 7 -5 -6q11 -12 26 -18z"/>
+      <path fill="none" stroke="#c1bd8a" stroke-width="1.7" d="M33 25l9 5 9 -8"/>
+      <path fill="#b54846" stroke-width="1.8" d="M55 30q4 7 2 17l-4 -4 -4 3 2 -14z"/>
+      <use href="#clasp" x="53" y="31"/>
+    </g>
+    <g id="east" transform="translate(150 44) scale(.64)">
+      <path fill="#504a50" d="M43 34l33 4 -3 51q-14 10 -32 9l-16 -8z"/>
+      <path fill="#994248" d="M44 27l34 6q-3 32 2 47l-10 10 -12 -8 -15 7 -20 16 -4 -11 -14 -8z"/>
+      <path fill="#623943" stroke="none" d="M49 46l16 4 -3 30 -26 12z M21 84l11 -6 -7 20z"/>
+      <path fill="#757d52" d="M57 15q13 -8 24 1l2 9q-6 21 -5 41l3 11 -9 6 -7 -4 -5 4 -2 -21q-11 17 -23 26l-11 14 -3 -10 -20 -5 13 -18q16 -17 26 -36z"/>
+      <path fill="#515f49" stroke="none" d="M58 24l6 8q-9 27 -28 48l-11 14 -2 -6 -9 -3q20 -15 36 -39z M76 27l5 -3q-8 28 -5 45l3 7 -7 4 -5 -4z"/>
+      <path fill="#93986b" stroke="none" d="M47 33l11 -8q-5 19 -25 35z"/>
+      <path fill="#b94e49" stroke-width="1.5" d="M8 78l16 4 10 -6 -8 11 -6 2 -17 -4z"/>
+      <path fill="#d7c48c" stroke="none" d="M9 76l16 4 11 -7 -3 5 -9 6 -17 -5z M66 72l5 3 7 -5 1 4 -7 5 -6 -4z"/>
+      <use href="#grain" transform="translate(31 46) rotate(12) scale(.82)"/>
+      <path fill="#785840" stroke-width="1.8" d="M73 24l5 1 -16 29 -5 1z"/>
+      <use href="#pouch" transform="translate(47 57) rotate(12)"/>
+      <path fill="#657050" d="M59 13q11 -8 23 -1l3 8 -6 9 -13 3 -16 12 -8 -1 6 -10 -2 -5z"/>
+      <path fill="#92986a" stroke-width="1.9" d="M59 13q11 -5 22 0l3 5 -17 3 -14 10 -6 -3z"/>
+      <path fill="#4f6049" stroke-width="1.8" d="M50 33l16 -9 12 -2 -8 7 -19 13 -8 1z"/>
+      <path fill="none" stroke="#bab989" stroke-width="1.6" d="M50 27l9 -8 11 -3"/>
+      <path fill="#b44b47" stroke-width="1.7" d="M79 24l4 3 -5 13 -2 -6 -4 1z"/>
+      <use href="#clasp" transform="translate(79 25) scale(.73)"/>
+    </g>
+    <g id="north" transform="translate(288 44) scale(.64)">
+      <path fill="#514b50" d="M32 40h36l9 52q-9 8 -25 9 -19 0 -29 -8z"/>
+      <path fill="#9e4547" d="M31 32l42 6 21 50 -12 6 -2 13 -17 -9 -16 -18 -18 16 -6 -9 -18 -6z"/>
+      <path fill="#6d3840" stroke="none" d="M53 59l23 12 8 20 -5 12 -8 -14z M21 69l27 -8 -23 25z"/>
+      <path fill="#787e52" d="M35 15q15 -7 29 -1l12 10q3 23 13 44l9 20 -16 5 -5 12q-16 -11 -28 -31l-3 -6 -6 10 -14 10 -5 -9q-10 4 -20 1l15 -30 10 -28z"/>
+      <path fill="#526149" stroke="none" d="M32 28l8 7q-2 19 -15 39l-1 7 4 3 11 -10 8 -17z M54 33l8 3q0 25 13 49l3 11 5 -7 11 -3 -11 -17 -9 -32z"/>
+      <path fill="#93976a" stroke="none" d="M25 35l9 -8 -5 20 -16 21z M48 36l9 -1q-2 19 5 38l-10 -12z"/>
+      <path fill="#b54a46" stroke-width="1.6" d="M67 84l12 4 14 -9 4 8 -16 6 -4 8z"/>
+      <path fill="#dac68f" stroke="none" d="M65 80l13 5 14 -9 1 4 -14 10 -11 -4z M8 71l12 -1 5 -5 -2 5 -4 4 -13 1z"/>
+      <use href="#grain" transform="translate(69 51) rotate(-24) scale(.72)"/>
+      <path fill="#696f50" d="M33 12q16 -8 33 0l9 12 -8 15q-3 9 -18 18l-12 -11 -10 -19z"/>
+      <path fill="#89916a" stroke-width="1.8" d="M33 14q17 -7 31 -1l7 9q-15 -1 -27 5l-14 -2z"/>
+      <path fill="#535f49" stroke="none" d="M69 26l-5 13 -14 14 -4 -7 9 -11z"/>
+      <path fill="none" stroke="#bbb888" stroke-width="1.6" d="M32 28l8 15 8 7"/>
+      <path fill="#b44e47" stroke-width="1.6" d="M49 53l4 -2 3 10 -4 -2 -2 3z"/>
+    </g>
+  </g>
+</svg>
