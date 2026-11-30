@@ -11,11 +11,16 @@ internal readonly struct SearchSightSource
 {
     public readonly Pawn Pawn;
     public readonly float Radius;
+    public readonly float HalfAngleDegrees;
 
-    public SearchSightSource(Pawn pawn, float radius)
+    public SearchSightSource(
+        Pawn pawn,
+        float radius,
+        float halfAngleDegrees = SearchVisionOverlayUtility.DefaultVisionHalfAngleDegrees)
     {
         Pawn = pawn;
         Radius = radius;
+        HalfAngleDegrees = halfAngleDegrees;
     }
 }
 
@@ -26,6 +31,10 @@ internal interface ISearchVisionProvider
 
 internal static class SearchVisionOverlayUtility
 {
+    // Forward 120-degree vision cone (±60 degrees around pawn.Rotation).
+    internal const float DefaultVisionHalfAngleDegrees = 60f;
+    private const float AngleCosEpsilon = 1e-5f;
+
     internal static bool CanPawnSee(Pawn pawn, Map map) =>
         pawn != null &&
         pawn.Spawned &&
@@ -35,7 +44,84 @@ internal static class SearchVisionOverlayUtility
         !pawn.InMentalState &&
         pawn.Awake();
 
-    internal static void CollectLordPawns(Lord lord, Map map, float radius, List<SearchSightSource> results)
+    internal static Rot4 ResolveFacing(Pawn pawn)
+    {
+        Rot4 rot = pawn?.Rotation ?? Rot4.South;
+        return rot.IsValid ? rot : Rot4.South;
+    }
+
+    internal static float ComputeCosHalfAngle(float halfAngleDegrees)
+    {
+        if (halfAngleDegrees >= 180f)
+            return -1f;
+        if (halfAngleDegrees <= 0f)
+            return 1f;
+        if (Mathf.Approximately(halfAngleDegrees, 90f))
+            return 0f;
+        return Mathf.Cos(halfAngleDegrees * Mathf.Deg2Rad);
+    }
+
+    internal static bool IsOffsetInVisionCone(int dx, int dz, int distSq, IntVec3 facingDir, float cosHalfAngle)
+    {
+        if (dx == 0 && dz == 0)
+            return true;
+
+        if (cosHalfAngle <= -1f + AngleCosEpsilon)
+            return true;
+
+        int forward = dx * facingDir.x + dz * facingDir.z;
+        float forwardSq = (float)forward * forward;
+        float rhs = cosHalfAngle * cosHalfAngle * distSq;
+
+        if (cosHalfAngle >= 0f)
+        {
+            if (forward < 0)
+                return false;
+            if (cosHalfAngle > AngleCosEpsilon && forward == 0)
+                return false;
+            return forwardSq >= rhs - AngleCosEpsilon;
+        }
+
+        if (forward >= 0)
+            return true;
+
+        return forwardSq <= rhs + AngleCosEpsilon;
+    }
+
+    internal static bool CanPawnSeeCell(
+        Pawn pawn,
+        Map map,
+        IntVec3 targetCell,
+        float radius,
+        float halfAngleDegrees = DefaultVisionHalfAngleDegrees)
+    {
+        if (!CanPawnSee(pawn, map) || radius <= 0f || !targetCell.InBounds(map))
+            return false;
+
+        IntVec3 origin = pawn.Position;
+        if (!origin.InBounds(map))
+            return false;
+
+        int dx = targetCell.x - origin.x;
+        int dz = targetCell.z - origin.z;
+        int distSq = dx * dx + dz * dz;
+        if (distSq > radius * radius)
+            return false;
+
+        IntVec3 facingDir = ResolveFacing(pawn).FacingCell;
+        float cosHalfAngle = ComputeCosHalfAngle(halfAngleDegrees);
+        if (!IsOffsetInVisionCone(dx, dz, distSq, facingDir, cosHalfAngle))
+            return false;
+
+        return GenSight.LineOfSight(origin, targetCell, map, skipFirstCell: true);
+    }
+
+    internal static void CollectLordPawns(
+        Lord lord,
+        Map map,
+        float radius,
+        List<SearchSightSource> results,
+        float halfAngleDegrees = DefaultVisionHalfAngleDegrees)
     {
         if (lord?.ownedPawns == null || map == null || radius <= 0f || results == null)
             return;
@@ -45,7 +131,7 @@ internal static class SearchVisionOverlayUtility
         {
             Pawn pawn = pawns[i];
             if (CanPawnSee(pawn, map))
-                results.Add(new SearchSightSource(pawn, radius));
+                results.Add(new SearchSightSource(pawn, radius, halfAngleDegrees));
         }
     }
 }
@@ -177,10 +263,26 @@ public sealed class MapComponent_SearchVisionOverlay : MapComponent
             float radiusSq = radius * radius;
             int intRadius = Mathf.FloorToInt(radius);
 
+            IntVec3 facingDir = SearchVisionOverlayUtility.ResolveFacing(source.Pawn).FacingCell;
+            float cosHalfAngle = SearchVisionOverlayUtility.ComputeCosHalfAngle(source.HalfAngleDegrees);
+
             int minX = Mathf.Max(0, origin.x - intRadius);
             int maxX = Mathf.Min(mapSizeX - 1, origin.x + intRadius);
             int minZ = Mathf.Max(0, origin.z - intRadius);
             int maxZ = Mathf.Min(mapSizeZ - 1, origin.z + intRadius);
+
+            if (cosHalfAngle >= 0f)
+            {
+                if (facingDir.x > 0)
+                    minX = Mathf.Max(minX, origin.x);
+                else if (facingDir.x < 0)
+                    maxX = Mathf.Min(maxX, origin.x);
+
+                if (facingDir.z > 0)
+                    minZ = Mathf.Max(minZ, origin.z);
+                else if (facingDir.z < 0)
+                    maxZ = Mathf.Min(maxZ, origin.z);
+            }
 
             for (int z = minZ; z <= maxZ; z++)
             {
@@ -189,7 +291,11 @@ public sealed class MapComponent_SearchVisionOverlay : MapComponent
                 for (int x = minX; x <= maxX; x++)
                 {
                     int dx = x - origin.x;
-                    if (dx * dx + dzSq > radiusSq)
+                    int distSq = dx * dx + dzSq;
+                    if (distSq > radiusSq)
+                        continue;
+
+                    if (!SearchVisionOverlayUtility.IsOffsetInVisionCone(dx, dz, distSq, facingDir, cosHalfAngle))
                         continue;
 
                     int idx = indices.CellToIndex(x, z);

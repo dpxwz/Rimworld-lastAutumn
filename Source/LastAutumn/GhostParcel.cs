@@ -727,14 +727,7 @@ public sealed class LordJob_GhostParcelSearch : LordJob, ISearchVisionProvider
             for (int i = 0; i < lord.ownedPawns.Count; i++)
             {
                 Pawn searcher = lord.ownedPawns[i];
-                if (searcher == null || !searcher.Spawned || searcher.Downed || searcher.Dead ||
-                    searcher.InMentalState || !searcher.Awake())
-                {
-                    continue;
-                }
-
-                if (searcher.Position.InHorDistOf(pos, SpotRadius) &&
-                    GenSight.LineOfSight(searcher.Position, pos, Map, skipFirstCell: true))
+                if (SearchVisionOverlayUtility.CanPawnSeeCell(searcher, Map, pos, SpotRadius))
                 {
                     spottedCrates.Add(crate);
                     spottedAnyNew = true;

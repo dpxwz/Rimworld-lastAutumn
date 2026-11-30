@@ -606,17 +606,8 @@ public sealed class MapComponent_TransferStation : MapComponent
         }
     }
 
-    internal bool CanGuardSee(Pawn guard, IntVec3 targetPos)
-    {
-        if (guard == null || !guard.Spawned || guard.Map != map || guard.Downed || guard.Dead ||
-            guard.InMentalState || !guard.Awake())
-        {
-            return false;
-        }
-
-        return guard.Position.InHorDistOf(targetPos, SpotRadius) &&
-               GenSight.LineOfSight(guard.Position, targetPos, map, skipFirstCell: true);
-    }
+    internal bool CanGuardSee(Pawn guard, IntVec3 targetPos) =>
+        SearchVisionOverlayUtility.CanPawnSeeCell(guard, map, targetPos, SpotRadius);
 
     internal bool TryFindSeeingGuard(IntVec3 targetPos, out Pawn spotter)
     {

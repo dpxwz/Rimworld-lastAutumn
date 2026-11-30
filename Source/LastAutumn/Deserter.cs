@@ -469,14 +469,7 @@ public sealed class LordJob_DeserterSearch : LordJob, ISearchVisionProvider
         for (int i = 0; i < lord.ownedPawns.Count; i++)
         {
             Pawn searcher = lord.ownedPawns[i];
-            if (searcher == null || !searcher.Spawned || searcher.Downed || searcher.Dead ||
-                searcher.InMentalState || !searcher.Awake())
-            {
-                continue;
-            }
-
-            if (searcher.Position.InHorDistOf(joiner.Position, SpotRadius) &&
-                GenSight.LineOfSight(searcher.Position, joiner.Position, Map, skipFirstCell: true))
+            if (SearchVisionOverlayUtility.CanPawnSeeCell(searcher, Map, joiner.Position, SpotRadius))
             {
                 spotter = searcher;
                 return true;
