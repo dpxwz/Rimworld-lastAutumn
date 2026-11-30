@@ -319,7 +319,7 @@ public sealed class QuestPart_DeserterFollowUp : QuestPartActivable
     }
 }
 
-public sealed class LordJob_DeserterSearch : LordJob
+public sealed class LordJob_DeserterSearch : LordJob, ISearchVisionProvider
 {
     internal const int BribeCost = 1000;
     internal const float SpotRadius = 12f;
@@ -444,6 +444,17 @@ public sealed class LordJob_DeserterSearch : LordJob
         graph.AddTransition(becameHostile);
 
         return graph;
+    }
+
+    void ISearchVisionProvider.CollectActiveSightSources(Map map, List<SearchSightSource> results)
+    {
+        if (bribed || joinerSpotted || joiner == null || joiner.Dead ||
+            lord?.CurLordToil is not LordToil_SearchForDeserter)
+        {
+            return;
+        }
+
+        SearchVisionOverlayUtility.CollectLordPawns(lord, map, SpotRadius, results);
     }
 
     internal bool TrySpotJoiner(out Pawn spotter)

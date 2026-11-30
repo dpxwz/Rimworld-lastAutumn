@@ -574,7 +574,7 @@ public sealed class QuestPart_GhostParcel : QuestPartActivable
     }
 }
 
-public sealed class LordJob_GhostParcelSearch : LordJob
+public sealed class LordJob_GhostParcelSearch : LordJob, ISearchVisionProvider
 {
     internal const int BribeCost = 1000;
     internal const float SpotRadius = 12f;
@@ -689,6 +689,14 @@ public sealed class LordJob_GhostParcelSearch : LordJob
     {
         Building_RatkinArmsCrate carried = Building_RatkinArmsCrate.Unwrap(pawn?.carryTracker?.CarriedThing);
         return carried != null && IsTrackedCrate(carried);
+    }
+
+    void ISearchVisionProvider.CollectActiveSightSources(Map map, List<SearchSightSource> results)
+    {
+        if (bribed || lord?.CurLordToil is not LordToil_SearchForContraband)
+            return;
+
+        SearchVisionOverlayUtility.CollectLordPawns(lord, map, SpotRadius, results);
     }
 
     internal bool TrySpotNewCrates()

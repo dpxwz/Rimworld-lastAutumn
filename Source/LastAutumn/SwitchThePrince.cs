@@ -1038,7 +1038,7 @@ public sealed class MapComponent_TransferStation : MapComponent
     }
 }
 
-public sealed class LordJob_TransferStationGuard : LordJob
+public sealed class LordJob_TransferStationGuard : LordJob, ISearchVisionProvider
 {
     internal const string KidnapMemo = "LastAutumn_StationKidnap";
     internal const string CallSupportMemo = "LastAutumn_StationCallSupport";
@@ -1069,6 +1069,27 @@ public sealed class LordJob_TransferStationGuard : LordJob
 
     internal MapComponent_TransferStation StationComp =>
         Map?.GetComponent<MapComponent_TransferStation>();
+
+    void ISearchVisionProvider.CollectActiveSightSources(Map map, List<SearchSightSource> results)
+    {
+        if (lord?.CurLordToil is not LordToil_StationPatrol)
+            return;
+
+        MapComponent_TransferStation comp = StationComp;
+        if (comp == null || !comp.IsTransferStationMap || comp.IsKingdomHostile || comp.CombatStarted)
+            return;
+
+        IReadOnlyList<Pawn> stationGuards = comp.Guards;
+        if (stationGuards == null)
+            return;
+
+        for (int i = 0; i < stationGuards.Count; i++)
+        {
+            Pawn guard = stationGuards[i];
+            if (SearchVisionOverlayUtility.CanPawnSee(guard, map))
+                results.Add(new SearchSightSource(guard, MapComponent_TransferStation.SpotRadius));
+        }
+    }
 
     internal bool CanTalkTo(Pawn target) =>
         StationComp?.CanTalkToOfficer(target) == true;

@@ -774,7 +774,7 @@ public sealed class QuestPart_GrayAccomplice : QuestPartActivable
     }
 }
 
-public sealed class LordJob_GrayAccompliceSearch : LordJob
+public sealed class LordJob_GrayAccompliceSearch : LordJob, ISearchVisionProvider
 {
     internal const int BribeCost = 1000;
     internal const float SpotRadius = 12f;
@@ -898,6 +898,17 @@ public sealed class LordJob_GrayAccompliceSearch : LordJob
         graph.AddTransition(becameHostile);
 
         return graph;
+    }
+
+    void ISearchVisionProvider.CollectActiveSightSources(Map map, List<SearchSightSource> results)
+    {
+        if (bribed || agentSpotted || agent == null || agent.Dead ||
+            lord?.CurLordToil is not LordToil_SearchForGrayAccomplice)
+        {
+            return;
+        }
+
+        SearchVisionOverlayUtility.CollectLordPawns(lord, map, SpotRadius, results);
     }
 
     internal bool TrySpotAgent(out Pawn spotter)
