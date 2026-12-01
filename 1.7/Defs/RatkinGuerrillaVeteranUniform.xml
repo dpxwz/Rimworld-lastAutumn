@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RK_ApparelMakeableBase">
+    <defName>LastAutumn_RatkinGuerrillaVeteranUniform</defName>
+    <label>Ratkin guerrilla veteran uniform</label>
+    <description>A well-used field coat worn by Ratkin guerrilla veterans, with steel shoulder guards, a burgundy collar, and stitched repairs along the hem.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaVeteranUniform/GuerrillaVeteranUniform</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_FunctionalApparel</researchPrerequisite>
+    </recipeMaker>
+    <!-- Use the standard guerrilla uniform's costs and stats as placeholders. -->
+    <costStuffCount>85</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToMake>10000</WorkToMake>
+      <Mass>3</Mass>
+      <StuffEffectMultiplierArmor>0.32</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>1.2</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+      <Insulation_Cold>8</Insulation_Cold>
+      <EquipDelay>2.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaVeteranUniform/GuerrillaVeteranUniform</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>
