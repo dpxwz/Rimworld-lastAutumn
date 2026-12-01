@@ -11,25 +11,35 @@
     <colorGenerator Class="ColorGenerator_Single">
       <color>(1, 1, 1)</color>
     </colorGenerator>
+    <techLevel>Industrial</techLevel>
     <recipeMaker>
       <researchPrerequisite>RK_Research_FunctionalApparel</researchPrerequisite>
+      <displayPriority>47276</displayPriority>
     </recipeMaker>
-    <!-- Placeholder costs and stats copied from the Ratkin winter robe. -->
-    <costStuffCount>85</costStuffCount>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <costStuffCount>90</costStuffCount>
     <stuffCategories>
       <li>Fabric</li>
       <li>Leathery</li>
     </stuffCategories>
     <statBases>
-      <MaxHitPoints>200</MaxHitPoints>
-      <WorkToMake>10000</WorkToMake>
-      <Mass>3</Mass>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>2.6</Mass>
       <StuffEffectMultiplierArmor>0.32</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>1.2</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
-      <Insulation_Cold>8</Insulation_Cold>
+      <StuffEffectMultiplierInsulation_Cold>1.65</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.10</StuffEffectMultiplierInsulation_Heat>
+      <ArmorRating_Sharp>0.06</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.04</ArmorRating_Blunt>
+      <Insulation_Cold>12</Insulation_Cold>
       <EquipDelay>2.5</EquipDelay>
     </statBases>
+    <equippedStatOffsets>
+      <HuntingStealth>0.05</HuntingStealth>
+      <CarryingCapacity>10</CarryingCapacity>
+    </equippedStatOffsets>
     <apparel>
       <bodyPartGroups>
         <li>Torso</li>
@@ -38,9 +48,16 @@
         <li>Arms</li>
         <li>Legs</li>
       </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
       <layers>
         <li>Shell</li>
       </layers>
+      <tags>
+        <li>LastAutumn_Guerrilla</li>
+      </tags>
       <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaUniform/GuerrillaUniform</wornGraphicPath>
       <useWornGraphicMask>false</useWornGraphicMask>
     </apparel>

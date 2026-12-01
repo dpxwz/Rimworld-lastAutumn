@@ -4,9 +4,14 @@
     <defName>LastAutumn_RatkinGuerrillaHelmet</defName>
     <label>Ratkin guerrilla helmet</label>
     <description>A rounded field helmet with a low nape guard and a faded burgundy strip pinned above the brow.</description>
+    <tradeTags>
+      <li>RK_TradeTag_Armor</li>
+    </tradeTags>
     <thingCategories>
       <li>RK_ArmorHeadgear</li>
     </thingCategories>
+    <smeltable>true</smeltable>
+    <techLevel>Industrial</techLevel>
     <graphicData>
       <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaHelmet/GuerrillaHelmet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -15,38 +20,69 @@
       <color>(1, 1, 1)</color>
     </colorGenerator>
     <recipeMaker>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
       <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
       <recipeUsers Inherit="false">
+        <li>RK_FueledSmithy</li>
+        <li>RK_ElectricSmithy</li>
         <li>TableMachining</li>
       </recipeUsers>
+      <defaultIngredientFilter>
+        <categories>
+          <li>Root</li>
+        </categories>
+        <disallowedThingDefs>
+          <li>Gold</li>
+          <li>Silver</li>
+        </disallowedThingDefs>
+      </defaultIngredientFilter>
+      <displayPriority>47286</displayPriority>
     </recipeMaker>
-    <!-- Placeholder costs and stats copied from the Ratkin military helmet. -->
     <costList>
-      <DevilstrandCloth>25</DevilstrandCloth>
+      <Cloth>20</Cloth>
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
-    <costStuffCount>40</costStuffCount>
+    <costStuffCount>45</costStuffCount>
     <stuffCategories>
       <li>Metallic</li>
     </stuffCategories>
     <statBases>
-      <MaxHitPoints>220</MaxHitPoints>
-      <WorkToMake>18000</WorkToMake>
-      <Mass>1</Mass>
-      <StuffEffectMultiplierArmor>0.3</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>0.25</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0.15</StuffEffectMultiplierInsulation_Heat>
-      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToMake>10000</WorkToMake>
+      <Mass>1.4</Mass>
+      <StuffEffectMultiplierArmor>0.40</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.30</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.10</StuffEffectMultiplierInsulation_Heat>
+      <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.06</ArmorRating_Heat>
+      <Insulation_Cold>14</Insulation_Cold>
       <EquipDelay>1.5</EquipDelay>
     </statBases>
+    <equippedStatOffsets>
+      <PainShockThreshold>0.05</PainShockThreshold>
+    </equippedStatOffsets>
     <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
         <li>UpperHead</li>
+        <li>Neck</li>
       </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
       <layers>
         <li>Overhead</li>
       </layers>
+      <tags>
+        <li>LastAutumn_Guerrilla</li>
+        <li>LastAutumn_GuerrillaVeteran</li>
+      </tags>
       <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaHelmet/GuerrillaHelmet</wornGraphicPath>
       <useWornGraphicMask>false</useWornGraphicMask>
     </apparel>
@@ -56,6 +92,7 @@
     <defName>LastAutumn_RatkinGuerrillaOfficerCap</defName>
     <label>Ratkin guerrilla officer cap</label>
     <description>A soft field cap with a short visor, a burgundy band, and a brass pin.</description>
+    <techLevel>Industrial</techLevel>
     <graphicData>
       <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaOfficerCap/GuerrillaOfficerCap</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -64,30 +101,47 @@
       <color>(1, 1, 1)</color>
     </colorGenerator>
     <recipeMaker>
-      <researchPrerequisite>RK_Research_FunctionalApparel</researchPrerequisite>
+      <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <displayPriority>47287</displayPriority>
     </recipeMaker>
-    <!-- Placeholder costs and stats copied from the Ratkin explorer hat. -->
+    <costList>
+      <Steel>5</Steel>
+    </costList>
     <costStuffCount>35</costStuffCount>
     <stuffCategories>
       <li>Fabric</li>
       <li>Leathery</li>
     </stuffCategories>
     <statBases>
-      <MaxHitPoints>120</MaxHitPoints>
-      <WorkToMake>4000</WorkToMake>
-      <Mass>0.35</Mass>
-      <StuffEffectMultiplierArmor>0.15</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>0.15</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0.25</StuffEffectMultiplierInsulation_Heat>
+      <MaxHitPoints>110</MaxHitPoints>
+      <WorkToMake>5500</WorkToMake>
+      <Mass>0.25</Mass>
+      <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.60</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.15</StuffEffectMultiplierInsulation_Heat>
+      <Insulation_Cold>6</Insulation_Cold>
       <EquipDelay>0.8</EquipDelay>
     </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.12</SocialImpact>
+      <NegotiationAbility>0.08</NegotiationAbility>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+    </equippedStatOffsets>
     <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
         <li>UpperHead</li>
       </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
       <layers>
         <li>Overhead</li>
       </layers>
+      <tags>
+        <li>LastAutumn_GuerrillaOfficer</li>
+      </tags>
       <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaOfficerCap/GuerrillaOfficerCap</wornGraphicPath>
       <useWornGraphicMask>false</useWornGraphicMask>
     </apparel>

@@ -4,6 +4,14 @@
     <defName>LastAutumn_RatkinGuerrillaVeteranUniform</defName>
     <label>Ratkin guerrilla veteran uniform</label>
     <description>A well-used field coat worn by Ratkin guerrilla veterans, with steel shoulder guards, a burgundy collar, and stitched repairs along the hem.</description>
+    <tradeTags>
+      <li>RK_TradeTag_Armor</li>
+    </tradeTags>
+    <thingCategories>
+      <li>RK_ApparelArmor</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <techLevel>Industrial</techLevel>
     <graphicData>
       <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaVeteranUniform/GuerrillaVeteranUniform</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -12,24 +20,41 @@
       <color>(1, 1, 1)</color>
     </colorGenerator>
     <recipeMaker>
-      <researchPrerequisite>RK_Research_FunctionalApparel</researchPrerequisite>
+      <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>47282</displayPriority>
     </recipeMaker>
-    <!-- Use the standard guerrilla uniform's costs and stats as placeholders. -->
-    <costStuffCount>85</costStuffCount>
+    <costList>
+      <Steel>45</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <costStuffCount>100</costStuffCount>
     <stuffCategories>
       <li>Fabric</li>
       <li>Leathery</li>
     </stuffCategories>
     <statBases>
-      <MaxHitPoints>200</MaxHitPoints>
-      <WorkToMake>10000</WorkToMake>
-      <Mass>3</Mass>
-      <StuffEffectMultiplierArmor>0.32</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>1.2</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
-      <Insulation_Cold>8</Insulation_Cold>
-      <EquipDelay>2.5</EquipDelay>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToMake>22000</WorkToMake>
+      <Mass>4.2</Mass>
+      <Flammability>0.7</Flammability>
+      <StuffEffectMultiplierArmor>0.34</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>1.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.05</StuffEffectMultiplierInsulation_Heat>
+      <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.08</ArmorRating_Heat>
+      <Insulation_Cold>16</Insulation_Cold>
+      <EquipDelay>3.2</EquipDelay>
     </statBases>
+    <equippedStatOffsets>
+      <PainShockThreshold>0.08</PainShockThreshold>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+      <CarryingCapacity>12</CarryingCapacity>
+      <MoveSpeed>-0.08</MoveSpeed>
+    </equippedStatOffsets>
     <apparel>
       <bodyPartGroups>
         <li>Torso</li>
@@ -38,9 +63,15 @@
         <li>Arms</li>
         <li>Legs</li>
       </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
       <layers>
         <li>Shell</li>
       </layers>
+      <tags>
+        <li>LastAutumn_GuerrillaVeteran</li>
+      </tags>
       <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaVeteranUniform/GuerrillaVeteranUniform</wornGraphicPath>
       <useWornGraphicMask>false</useWornGraphicMask>
     </apparel>
