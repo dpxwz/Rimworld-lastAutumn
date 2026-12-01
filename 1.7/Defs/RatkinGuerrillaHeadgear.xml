@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RK_HatMakeableBase">
+    <defName>LastAutumn_RatkinGuerrillaHelmet</defName>
+    <label>Ratkin guerrilla helmet</label>
+    <description>A rounded field helmet with a low nape guard and a faded burgundy strip pinned above the brow.</description>
+    <thingCategories>
+      <li>RK_ArmorHeadgear</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaHelmet/GuerrillaHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <recipeUsers Inherit="false">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <!-- Placeholder costs and stats copied from the Ratkin military helmet. -->
+    <costList>
+      <DevilstrandCloth>25</DevilstrandCloth>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <costStuffCount>40</costStuffCount>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToMake>18000</WorkToMake>
+      <Mass>1</Mass>
+      <StuffEffectMultiplierArmor>0.3</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.25</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.15</StuffEffectMultiplierInsulation_Heat>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaHelmet/GuerrillaHelmet</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="RK_HatMakeableBase">
+    <defName>LastAutumn_RatkinGuerrillaOfficerCap</defName>
+    <label>Ratkin guerrilla officer cap</label>
+    <description>A soft field cap with a short visor, a burgundy band, and a brass pin.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaOfficerCap/GuerrillaOfficerCap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_FunctionalApparel</researchPrerequisite>
+    </recipeMaker>
+    <!-- Placeholder costs and stats copied from the Ratkin explorer hat. -->
+    <costStuffCount>35</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>4000</WorkToMake>
+      <Mass>0.35</Mass>
+      <StuffEffectMultiplierArmor>0.15</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.15</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.25</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaOfficerCap/GuerrillaOfficerCap</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>
