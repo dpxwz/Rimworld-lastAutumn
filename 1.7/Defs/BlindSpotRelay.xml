@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_BlindSpotRelay</defName>
+    <modExtensions>
+      <li Class="LastAutumn.RebelQuest" />
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_BlindSpotRelay" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_BorderWeatherStationSite</defName>
+    <label>Kingdom border weather station</label>
+    <worldObjectClass>LastAutumn.Site_BorderWeatherStation</worldObjectClass>
+    <mapGenerator>LastAutumn_BorderWeatherStationMap</mapGenerator>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>LastAutumn_BorderWeatherStation</defName>
+    <label>Kingdom border weather station</label>
+    <description>A frontier weather station operated by the Ratkin Kingdom. Two Commissariat guards patrol the site around a large weather monitoring device.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ConditionCauser</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <MapGeneratorDef>
+    <defName>LastAutumn_BorderWeatherStationMap</defName>
+    <genSteps>
+      <li>LastAutumn_BorderWeatherStationLayout</li>
+      <li>Fog</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_BorderWeatherStationLayout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_BorderWeatherStation" />
+    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
+      <li>AncientDrillPlatform</li>
+      <li>AncientExcavator</li>
+      <li>AncientExplosivesCrate</li>
+      <li>AncientMiningCharge</li>
+      <li>AncientRuins_Scarlands</li>
+      <li>AncientTuneller</li>
+      <li>CratersLarge</li>
+      <li>CratersMedium</li>
+      <li>CratersSmall</li>
+      <li>FrozenRuins</li>
+      <li>GeothermalVents</li>
+      <li>Glaciers</li>
+      <li>GrasslandsElevationReduction</li>
+      <li>ScarlandsJunkClusters</li>
+      <li>ScarlandsJunkPrefabs</li>
+    </preventsGenSteps>
+  </GenStepDef>
+
+  <!-- Placeholder stats, size, and texture copied from vanilla Royalty WeatherController. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_WeatherMonitoringDevice</defName>
+    <label>weather monitoring device</label>
+    <description>A large meteorological monitoring array operated by the Ratkin Kingdom at frontier weather stations. Its antenna mast can be fitted with a covert signal relay to boost reception of Project 14x transmissions.</description>
+    <thingClass>LastAutumn.Building_WeatherMonitoringDevice</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <pathCost>50</pathCost>
+    <blockWind>true</blockWind>
+    <passability>Impassable</passability>
+    <canOverlapZones>false</canOverlapZones>
+    <fillPercent>1.0</fillPercent>
+    <size>(6,6)</size>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <drawerType>MapMeshOnly</drawerType>
+    <repairEffect>ConstructMetal</repairEffect>
+    <graphicData>
+      <texPath>Things/Building/Misc/WeatherController</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+      <shadowData>
+        <volume>(5.5,3.5,5.4)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.1, 0.8, 5.8, 4.1)</rect>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <damageMultipliers>
+      <li>
+        <damageDef>Flame</damageDef>
+        <multiplier>0</multiplier>
+      </li>
+    </damageMultipliers>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <killedLeavings>
+      <Steel>60</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+      <Plasteel>10</Plasteel>
+      <ChunkSlagSteel>4</ChunkSlagSteel>
+    </killedLeavings>
+    <comps>
+      <li Class="CompProperties_AmbientSound">
+        <sound>WeatherAffecter_Ambience</sound>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>LastAutumn_InstallSignalRelay</defName>
+    <driverClass>LastAutumn.JobDriver_InstallSignalRelay</driverClass>
+    <reportString>installing signal relay on TargetA.</reportString>
+  </JobDef>
+
+  <DutyDef>
+    <defName>LastAutumn_WeatherStationPatrol</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_WeatherStationEngageHostiles" />
+        <li Class="LastAutumn.JobGiver_WeatherStationPatrol" />
+        <li Class="JobGiver_WanderAnywhere" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_WeatherStationCombat</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+          <chaseTarget>true</chaseTarget>
+        </li>
+        <li Class="LastAutumn.JobGiver_WeatherStationEngageHostiles" />
+        <li Class="LastAutumn.JobGiver_WeatherStationHuntPlayer" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_WeatherStationFlee</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_WeatherStationFlee" />
+        <li Class="JobGiver_ExitMapBest">
+          <defaultLocomotion>Sprint</defaultLocomotion>
+          <canBash>true</canBash>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WeatherStationTrespassWarning</defName>
+    <label>trespassed at Kingdom border weather station</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WeatherStationCaughtTampering</defName>
+    <label>caught tampering with Kingdom weather monitoring device</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_WeatherStationCommissariatEscaped</defName>
+    <label>Kingdom border weather station Commissariat guard escaped to report attack</label>
+  </HistoryEventDef>
+</Defs>

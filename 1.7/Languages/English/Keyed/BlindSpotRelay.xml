@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_BlindSpotRelayName>Blind-Spot Relay</LastAutumn_BlindSpotRelayName>
+  <LastAutumn_BlindSpotRelayDescription>The Ratkin Rebel Army wants to expand its interception coverage of Project 14x communications using a Kingdom border weather station near {0}. They ask you to infiltrate the station and install a covert signal relay on its weather monitoring device.\n\nTwo Ratkin Kingdom Commissariat guards patrol the station. Every time they spot one of your colonists, they will warn them to leave immediately, and starting from the second sighting Ratkin Kingdom goodwill will drop. Being caught while interacting with the weather monitoring device incurs a heavy goodwill penalty. Attacking the Commissariat guards does not trigger normal faction goodwill loss immediately; instead, once one guard is downed or killed, the remaining guard will attempt to flee the map, and the goodwill penalty is only settled if they escape. If the Ratkin Kingdom becomes hostile during the mission, reinforcement waves will arrive every 6 hours until you leave the map.\n\nThis quest offers no additional reward. Have any colonist approach the weather monitoring device and right-click to install the signal relay to complete the mission.</LastAutumn_BlindSpotRelayDescription>
+
+  <LastAutumn_BlindSpotRelay_Offer_Line1>Actually, we do have a job we need your help with.</LastAutumn_BlindSpotRelay_Offer_Line1>
+  <LastAutumn_BlindSpotRelay_Offer_Line2>We've been monitoring Kingdom encrypted channels tied to Project 14x, but the area around Project 143 sits right in a signal blind spot.</LastAutumn_BlindSpotRelay_Offer_Line2>
+  <LastAutumn_BlindSpotRelay_Offer_Line3>The Kingdom runs a border weather station nearby, and the antenna mast on its weather monitoring device is in the exact spot we need.</LastAutumn_BlindSpotRelay_Offer_Line3>
+  <LastAutumn_BlindSpotRelay_Offer_Line4>We need you to slip in and mount a signal relay onto that weather monitoring device so we can close the gap in our listening net.</LastAutumn_BlindSpotRelay_Offer_Line4>
+  <LastAutumn_BlindSpotRelay_Offer_Line5>Same deal as before: no extra payout for this one, but once the relay is up we'll be able to feed you Kingdom movements the moment they happen.</LastAutumn_BlindSpotRelay_Offer_Line5>
+  <LastAutumn_BlindSpotRelay_Offer_Line6>Two Commissariat guards patrol the site, so keep a low profile. Ready for the coordinates?</LastAutumn_BlindSpotRelay_Offer_Line6>
+  <LastAutumn_BlindSpotRelay_OptAccept>Send them over, we'll install the relay</LastAutumn_BlindSpotRelay_OptAccept>
+  <LastAutumn_BlindSpotRelay_Accept_Line1>Copy that. Syncing the border weather station coordinates now.</LastAutumn_BlindSpotRelay_Accept_Line1>
+  <LastAutumn_BlindSpotRelay_Accept_Line2>The relay wiring instructions are in the packet—any of your colonists can mount it once they get close. Watch out for the Commissariat patrols.</LastAutumn_BlindSpotRelay_Accept_Line2>
+  <LastAutumn_BlindSpotRelay_OptDecline>We can't spare the crew right now, maybe later</LastAutumn_BlindSpotRelay_OptDecline>
+  <LastAutumn_BlindSpotRelay_Decline_Line1>Fair enough. That weather station isn't going anywhere anytime soon.</LastAutumn_BlindSpotRelay_Decline_Line1>
+  <LastAutumn_BlindSpotRelay_Decline_Line2>Call us back on the radio when you're ready to take it on.</LastAutumn_BlindSpotRelay_Decline_Line2>
+
+  <LastAutumn_InstallSignalRelay>Install signal relay</LastAutumn_InstallSignalRelay>
+  <LastAutumn_WeatherDeviceStatusUninstalled>Status: Signal relay not installed</LastAutumn_WeatherDeviceStatusUninstalled>
+  <LastAutumn_WeatherDeviceStatusInstalled>Status: Signal relay installed</LastAutumn_WeatherDeviceStatusInstalled>
+  <LastAutumn_WeatherDeviceInstallProgress>Installation progress: {0}</LastAutumn_WeatherDeviceInstallProgress>
+  <LastAutumn_WeatherDeviceRelayInstalledMsg>The signal relay has been mounted on the weather monitoring device. The Rebel Army now has a clean relay signal.</LastAutumn_WeatherDeviceRelayInstalledMsg>
+
+  <LastAutumn_BlindSpotRelaySuccessLabel>Quest completed: Blind-Spot Relay</LastAutumn_BlindSpotRelaySuccessLabel>
+  <LastAutumn_BlindSpotRelaySuccessText>You successfully installed the signal relay on the weather monitoring device at the Kingdom border weather station. The Ratkin Rebel Army confirms a strong relay feed, significantly strengthening their interception of Project 14x communications.</LastAutumn_BlindSpotRelaySuccessText>
+  <LastAutumn_BlindSpotRelayDeviceDestroyedLabel>Quest failed: Weather monitoring device destroyed</LastAutumn_BlindSpotRelayDeviceDestroyedLabel>
+  <LastAutumn_BlindSpotRelayDeviceDestroyedText>The weather monitoring device at the Kingdom border weather station was destroyed before a signal relay could be installed. The quest Blind-Spot Relay has failed.</LastAutumn_BlindSpotRelayDeviceDestroyedText>
+
+  <LastAutumn_WeatherStationGuardFallbackName>A Commissariat guard</LastAutumn_WeatherStationGuardFallbackName>
+  <LastAutumn_WeatherStationFirstSightWarning>Warning: Commissariat guard {0} spotted {1} and ordered them to leave immediately! Being spotted again will reduce Ratkin Kingdom goodwill.</LastAutumn_WeatherStationFirstSightWarning>
+  <LastAutumn_WeatherStationRepeatSightWarning>Warning: Commissariat guard {0} spotted {1} and ordered them to leave immediately! Ratkin Kingdom goodwill dropped by {2}.</LastAutumn_WeatherStationRepeatSightWarning>
+  <LastAutumn_WeatherStationTamperingSpottedMsg>Warning: Commissariat guard {0} caught {1} interacting with the weather monitoring device! Ratkin Kingdom goodwill dropped sharply by {2}!</LastAutumn_WeatherStationTamperingSpottedMsg>
+  <LastAutumn_WeatherStationTamperingSpottedLabel>Caught tampering with weather device</LastAutumn_WeatherStationTamperingSpottedLabel>
+  <LastAutumn_WeatherStationTamperingSpottedText>Warning: Commissariat guard {0} caught {1} tampering with the weather monitoring device at the Kingdom border weather station! Ratkin Kingdom goodwill dropped sharply by {2}.</LastAutumn_WeatherStationTamperingSpottedText>
+
+  <LastAutumn_WeatherStationGuardFleeingMsg>Warning: A Commissariat guard is down, and {0} is attempting to flee the map to report the attack!</LastAutumn_WeatherStationGuardFleeingMsg>
+  <LastAutumn_WeatherStationGuardEscapedLabel>Commissariat guard escaped: {0}</LastAutumn_WeatherStationGuardEscapedLabel>
+  <LastAutumn_WeatherStationGuardEscapedText>Commissariat guard {0} escaped the border weather station and reported the attack to the Ratkin Kingdom! Ratkin Kingdom goodwill dropped by {1}.</LastAutumn_WeatherStationGuardEscapedText>
+
+  <LastAutumn_WeatherStationReinforcementsInbound>Warning: The Ratkin Kingdom is now hostile. Reinforcement waves will arrive every 6 hours until you leave the map!</LastAutumn_WeatherStationReinforcementsInbound>
+  <LastAutumn_WeatherStationReinforcementLabel>Kingdom reinforcements arrived</LastAutumn_WeatherStationReinforcementLabel>
+  <LastAutumn_WeatherStationReinforcementText>A reinforcement wave dispatched by {0} has arrived at the border weather station and is immediately attacking!</LastAutumn_WeatherStationReinforcementText>
+  <LastAutumn_WeatherStationReinforcementCountdown>Next Kingdom reinforcement wave in: {0}</LastAutumn_WeatherStationReinforcementCountdown>
+</LanguageData>

@@ -13,7 +13,8 @@ internal enum RebelQuestOfferKind
 {
     None = 0,
     GhostParcel = 1,
-    SwitchThePrince = 2
+    BlindSpotRelay = 2,
+    SwitchThePrince = 3
 }
 
 public sealed class LastAutumnCampaign : GameComponent
@@ -67,6 +68,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private int grayAccompliceTick = -1;
     private bool grayAccompliceIssued;
     private bool grayAccompliceResolved;
+    private bool blindSpotRelayIssued;
+    private bool blindSpotRelayResolved;
     private bool switchThePrinceIssued;
     private bool royalHearingUnlocked;
     private bool royalHearingPending;
@@ -131,6 +134,8 @@ public sealed class LastAutumnCampaign : GameComponent
     internal GhostParcelOutcome GhostParcelResult => ghostParcelOutcome;
     internal bool GrayAccompliceIssued => grayAccompliceIssued;
     internal bool GrayAccompliceResolved => grayAccompliceResolved;
+    internal bool BlindSpotRelayIssued => blindSpotRelayIssued;
+    internal bool BlindSpotRelayResolved => blindSpotRelayResolved;
     internal bool SwitchThePrinceIssued => switchThePrinceIssued;
 
     // All rebel quests unlock strictly in linear order plus each quest's extra conditions.
@@ -150,6 +155,21 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             if (grayAccompliceIssued && !HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_GrayAccomplice))
                 grayAccompliceResolved = true;
+            else
+                return RebelQuestOfferKind.None;
+        }
+
+        if (!blindSpotRelayIssued)
+        {
+            return LastAutumnDefs.LastAutumn_BlindSpotRelay != null
+                ? RebelQuestOfferKind.BlindSpotRelay
+                : RebelQuestOfferKind.None;
+        }
+
+        if (!blindSpotRelayResolved)
+        {
+            if (!HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_BlindSpotRelay))
+                blindSpotRelayResolved = true;
             else
                 return RebelQuestOfferKind.None;
         }
@@ -185,6 +205,9 @@ public sealed class LastAutumnCampaign : GameComponent
 
     internal bool CanOfferGhostParcelQuest() =>
         GetNextOfferableRebelQuest() == RebelQuestOfferKind.GhostParcel;
+
+    internal bool CanOfferBlindSpotRelayQuest() =>
+        GetNextOfferableRebelQuest() == RebelQuestOfferKind.BlindSpotRelay;
 
     internal bool CanOfferSwitchThePrinceQuest() =>
         GetNextOfferableRebelQuest() == RebelQuestOfferKind.SwitchThePrince;
@@ -226,6 +249,26 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             grayAccompliceIssued = true;
             grayAccompliceResolved = true;
+        }
+    }
+
+    internal Quest TryStartBlindSpotRelayQuest(Map preferredMap = null)
+    {
+        if (!CanOfferBlindSpotRelayQuest())
+            return null;
+
+        Quest quest = TryStartRebelQuest(LastAutumnDefs.LastAutumn_BlindSpotRelay, preferredMap);
+        if (quest != null)
+            blindSpotRelayIssued = true;
+        return quest;
+    }
+
+    internal void NotifyBlindSpotRelayResolved(Quest quest)
+    {
+        if (!IsDebugTriggeredQuest(quest) || blindSpotRelayIssued)
+        {
+            blindSpotRelayIssued = true;
+            blindSpotRelayResolved = true;
         }
     }
 
@@ -626,6 +669,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref grayAccompliceTick, "grayAccompliceTick", -1);
         Scribe_Values.Look(ref grayAccompliceIssued, "grayAccompliceIssued");
         Scribe_Values.Look(ref grayAccompliceResolved, "grayAccompliceResolved");
+        Scribe_Values.Look(ref blindSpotRelayIssued, "blindSpotRelayIssued");
+        Scribe_Values.Look(ref blindSpotRelayResolved, "blindSpotRelayResolved");
         Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
         Scribe_Values.Look(ref royalHearingUnlocked, "royalHearingUnlocked");
         Scribe_Values.Look(ref royalHearingAppliedForBlueprint, "royalHearingAppliedForBlueprint");
@@ -697,6 +742,13 @@ public sealed class LastAutumnCampaign : GameComponent
                     grayAccompliceResolved = true;
             }
 
+            if (quest.root == LastAutumnDefs.LastAutumn_BlindSpotRelay && !IsDebugTriggeredQuest(quest))
+            {
+                blindSpotRelayIssued = true;
+                if (quest.State != QuestState.Ongoing && quest.State != QuestState.NotYetAccepted)
+                    blindSpotRelayResolved = true;
+            }
+
             if (!switchThePrinceIssued && quest.root == LastAutumnDefs.LastAutumn_SwitchThePrince && !IsDebugTriggeredQuest(quest))
                 switchThePrinceIssued = true;
 
@@ -759,6 +811,12 @@ public sealed class LastAutumnCampaign : GameComponent
         else if (ghostParcelCompleted && !grayAccompliceIssued && !grayAccompliceResolved && grayAccompliceTick < 0)
         {
             grayAccompliceTick = Find.TickManager.TicksGame;
+        }
+
+        if (switchThePrinceIssued && !blindSpotRelayIssued)
+        {
+            blindSpotRelayIssued = true;
+            blindSpotRelayResolved = true;
         }
 
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;

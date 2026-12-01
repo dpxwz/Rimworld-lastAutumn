@@ -97,6 +97,28 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4"
     };
 
+    private static readonly string[] BlindSpotRelayOfferLineKeys =
+    {
+        "LastAutumn_BlindSpotRelay_Offer_Line1",
+        "LastAutumn_BlindSpotRelay_Offer_Line2",
+        "LastAutumn_BlindSpotRelay_Offer_Line3",
+        "LastAutumn_BlindSpotRelay_Offer_Line4",
+        "LastAutumn_BlindSpotRelay_Offer_Line5",
+        "LastAutumn_BlindSpotRelay_Offer_Line6"
+    };
+
+    private static readonly string[] BlindSpotRelayAcceptLineKeys =
+    {
+        "LastAutumn_BlindSpotRelay_Accept_Line1",
+        "LastAutumn_BlindSpotRelay_Accept_Line2"
+    };
+
+    private static readonly string[] BlindSpotRelayDeclineLineKeys =
+    {
+        "LastAutumn_BlindSpotRelay_Decline_Line1",
+        "LastAutumn_BlindSpotRelay_Decline_Line2"
+    };
+
     private static readonly string[] SwitchThePrinceOfferLineKeys =
     {
         "LastAutumn_SwitchThePrince_Offer_Line1",
@@ -448,6 +470,10 @@ public sealed class Dialog_RebelRadio : Window
                 PresentGhostParcelOffer(campaign);
                 return;
 
+            case RebelQuestOfferKind.BlindSpotRelay:
+                PresentBlindSpotRelayOffer(campaign);
+                return;
+
             case RebelQuestOfferKind.SwitchThePrince:
                 PresentSwitchThePrinceOffer(campaign);
                 return;
@@ -474,6 +500,26 @@ public sealed class Dialog_RebelRadio : Window
         {
             for (int i = 0; i < GhostParcelDeclineLineKeys.Length; i++)
                 AddText(GhostParcelDeclineLineKeys[i].Translate(), TextTone.Normal);
+        });
+    }
+
+    private void PresentBlindSpotRelayOffer(LastAutumnCampaign campaign)
+    {
+        for (int i = 0; i < BlindSpotRelayOfferLineKeys.Length; i++)
+            AddText(BlindSpotRelayOfferLineKeys[i].Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_BlindSpotRelay_OptAccept".Translate(), () =>
+        {
+            for (int i = 0; i < BlindSpotRelayAcceptLineKeys.Length; i++)
+                AddText(BlindSpotRelayAcceptLineKeys[i].Translate(), TextTone.Normal);
+
+            campaign.TryStartBlindSpotRelayQuest(radioComp?.parent?.Map);
+        });
+        AddOption(groupId, "LastAutumn_BlindSpotRelay_OptDecline".Translate(), () =>
+        {
+            for (int i = 0; i < BlindSpotRelayDeclineLineKeys.Length; i++)
+                AddText(BlindSpotRelayDeclineLineKeys[i].Translate(), TextTone.Normal);
         });
     }
 

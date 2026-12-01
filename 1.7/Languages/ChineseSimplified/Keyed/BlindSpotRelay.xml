@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_BlindSpotRelayName>盲区中继</LastAutumn_BlindSpotRelayName>
+  <LastAutumn_BlindSpotRelayDescription>鼠族起义军希望借助 {0} 附近的一处王都边境气象站来扩大对 14x 工程相关通讯的监听范围。他们要求你派遣殖民者潜入该气象站，并在站内的气象检测装置上安装一套信号转发装置。\n\n气象站内固定有两名正在巡逻的鼠族王国督军队成员。每次被督军队看见，对方都会严厉警告你立刻离开，并从第二次被看见起扣除鼠族王国好感度；若殖民者在与气象检测装置互动时被发现，好感度将大幅下降。主动攻击督军队不会立即触发正常的阵营好感惩罚，但一旦有一名督军队队员死亡或倒地，其余成员会立即试图逃离地图，只有在他们成功逃脱后才会结算阵营好感下降。若任务期间鼠族王国转为敌对，增援部队将每 6 小时抵达一次直到你离开地图。\n\n此任务不提供额外奖励。派遣任意殖民者接近气象检测装置并右键选择「安装转发器」，完成安装即可达成任务目标。</LastAutumn_BlindSpotRelayDescription>
+
+  <LastAutumn_BlindSpotRelay_Offer_Line1>正好有桩活儿需要你们帮一把</LastAutumn_BlindSpotRelay_Offer_Line1>
+  <LastAutumn_BlindSpotRelay_Offer_Line2>我们一直在监听 14x 工程相关的王国加密频段，但 143 工程这一带刚好落在监听盲区里</LastAutumn_BlindSpotRelay_Offer_Line2>
+  <LastAutumn_BlindSpotRelay_Offer_Line3>王都在你们附近的边境线上修了一座气象站，里面的气象检测装置天线高度正合适</LastAutumn_BlindSpotRelay_Offer_Line3>
+  <LastAutumn_BlindSpotRelay_Offer_Line4>只需要你们派人摸进去，在气象检测装置上装一套信号转发装置，帮我们把监听网补齐就行</LastAutumn_BlindSpotRelay_Offer_Line4>
+  <LastAutumn_BlindSpotRelay_Offer_Line5>老规矩，这趟没有额外报酬——但监听网拉起来之后，王国那边的动静我们就能第一时间同步给你们</LastAutumn_BlindSpotRelay_Offer_Line5>
+  <LastAutumn_BlindSpotRelay_Offer_Line6>站点里有两名督军队在巡逻，别把动静闹太大。现在就发坐标吗？</LastAutumn_BlindSpotRelay_Offer_Line6>
+  <LastAutumn_BlindSpotRelay_OptAccept>发过来吧，我们去装转发器</LastAutumn_BlindSpotRelay_OptAccept>
+  <LastAutumn_BlindSpotRelay_Accept_Line1>收到，王都边境气象站的坐标已经发过去了</LastAutumn_BlindSpotRelay_Accept_Line1>
+  <LastAutumn_BlindSpotRelay_Accept_Line2>转发器的接线图纸已经同步给你们，随便派个手脚利索的殖民者过去装上就行，注意避开督军队的视线</LastAutumn_BlindSpotRelay_Accept_Line2>
+  <LastAutumn_BlindSpotRelay_OptDecline>现在人手抽不开，晚点再说</LastAutumn_BlindSpotRelay_OptDecline>
+  <LastAutumn_BlindSpotRelay_Decline_Line1>行，那气象站一时半会儿也搬不走</LastAutumn_BlindSpotRelay_Decline_Line1>
+  <LastAutumn_BlindSpotRelay_Decline_Line2>等你们腾出人手了再通过电台联系我</LastAutumn_BlindSpotRelay_Decline_Line2>
+
+  <LastAutumn_InstallSignalRelay>安装转发器</LastAutumn_InstallSignalRelay>
+  <LastAutumn_WeatherDeviceStatusUninstalled>状态：未安装信号转发器</LastAutumn_WeatherDeviceStatusUninstalled>
+  <LastAutumn_WeatherDeviceStatusInstalled>状态：已安装信号转发器</LastAutumn_WeatherDeviceStatusInstalled>
+  <LastAutumn_WeatherDeviceInstallProgress>安装进度：{0}</LastAutumn_WeatherDeviceInstallProgress>
+  <LastAutumn_WeatherDeviceRelayInstalledMsg>信号转发器已成功安装在气象检测装置上，起义军现已接收到稳定的中继信号。</LastAutumn_WeatherDeviceRelayInstalledMsg>
+
+  <LastAutumn_BlindSpotRelaySuccessLabel>任务完成：盲区中继</LastAutumn_BlindSpotRelaySuccessLabel>
+  <LastAutumn_BlindSpotRelaySuccessText>你已成功在王都边境气象站的气象检测装置上安装了信号转发器。起义军确认已收到稳定的中继监听信号，对 14x 工程相关通讯的监听能力得到了显著强化。</LastAutumn_BlindSpotRelaySuccessText>
+  <LastAutumn_BlindSpotRelayDeviceDestroyedLabel>任务失败：气象检测装置被毁</LastAutumn_BlindSpotRelayDeviceDestroyedLabel>
+  <LastAutumn_BlindSpotRelayDeviceDestroyedText>王都边境气象站内的气象检测装置在安装信号转发器前已被摧毁，任务「盲区中继」失败。</LastAutumn_BlindSpotRelayDeviceDestroyedText>
+
+  <LastAutumn_WeatherStationGuardFallbackName>督军队队员</LastAutumn_WeatherStationGuardFallbackName>
+  <LastAutumn_WeatherStationFirstSightWarning>警告：督军队队员{0}看见了{1}，并警告其应立即离开此地！再次被看见将导致鼠族王国好感度下降。</LastAutumn_WeatherStationFirstSightWarning>
+  <LastAutumn_WeatherStationRepeatSightWarning>警告：督军队队员{0}看见了{1}并警告其应立即离开！鼠族王国好感度下降 {2} 点。</LastAutumn_WeatherStationRepeatSightWarning>
+  <LastAutumn_WeatherStationTamperingSpottedMsg>警告：督军队队员{0}看见了{1}正在触碰气象检测装置！鼠族王国好感度大幅下降 {2} 点！</LastAutumn_WeatherStationTamperingSpottedMsg>
+  <LastAutumn_WeatherStationTamperingSpottedLabel>篡改气象检测装置被发现</LastAutumn_WeatherStationTamperingSpottedLabel>
+  <LastAutumn_WeatherStationTamperingSpottedText>警告：督军队队员 {0} 目击了 {1} 正在与王都边境气象站的气象检测装置互动！鼠族王国好感度大幅下降了 {2} 点。</LastAutumn_WeatherStationTamperingSpottedText>
+
+  <LastAutumn_WeatherStationGuardFleeingMsg>警告：一名督军队队员已失去战斗能力，{0}正在试图逃离地图上报遇袭情况！</LastAutumn_WeatherStationGuardFleeingMsg>
+  <LastAutumn_WeatherStationGuardEscapedLabel>督军队逃脱上报：{0}</LastAutumn_WeatherStationGuardEscapedLabel>
+  <LastAutumn_WeatherStationGuardEscapedText>督军队队员 {0} 成功逃离了王都边境气象站，并将遇袭情况上报给了鼠族王国！鼠族王国好感度下降了 {1} 点。</LastAutumn_WeatherStationGuardEscapedText>
+
+  <LastAutumn_WeatherStationReinforcementsInbound>警告：鼠族王国已转为敌对，增援部队将每 6 小时抵达一次，直到你离开地图！</LastAutumn_WeatherStationReinforcementsInbound>
+  <LastAutumn_WeatherStationReinforcementLabel>王国增援抵达</LastAutumn_WeatherStationReinforcementLabel>
+  <LastAutumn_WeatherStationReinforcementText>{0}派出的增援部队已抵达王都边境气象站，正立即向你的小队发起进攻！</LastAutumn_WeatherStationReinforcementText>
+  <LastAutumn_WeatherStationReinforcementCountdown>距离下一波王国增援：{0}</LastAutumn_WeatherStationReinforcementCountdown>
+</LanguageData>
