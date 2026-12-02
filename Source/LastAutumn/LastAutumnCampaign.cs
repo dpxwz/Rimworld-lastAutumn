@@ -749,8 +749,13 @@ public sealed class LastAutumnCampaign : GameComponent
                     blindSpotRelayResolved = true;
             }
 
-            if (!switchThePrinceIssued && quest.root == LastAutumnDefs.LastAutumn_SwitchThePrince && !IsDebugTriggeredQuest(quest))
-                switchThePrinceIssued = true;
+            if (quest.root == LastAutumnDefs.LastAutumn_SwitchThePrince)
+            {
+                if (!IsDebugTriggeredQuest(quest))
+                    switchThePrinceIssued = true;
+                if (quest.State is QuestState.Ongoing or QuestState.NotYetAccepted)
+                    quest.GetFirstPartOfType<QuestPart_SwitchThePrince>()?.RefreshDescription();
+            }
 
             if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals)
                 royalHearingUnlocked = true;

@@ -35,6 +35,8 @@ public sealed class Building_SupplyCrate : Building
     public float LockpickWork => lockpickWork;
     public float WorkDone => workDone;
     public float LockpickProgress => lockpickWork <= 0f ? 1f : Math.Min(1f, workDone / lockpickWork);
+    internal bool HasDroppedLoot(ThingDef thingDef) =>
+        lootDropped && loot.Exists(entry => entry?.thingDef == thingDef);
 
     private SupplyCrateExtension Extension => def.GetModExtension<SupplyCrateExtension>();
 
@@ -139,11 +141,17 @@ public sealed class Building_SupplyCrate : Building
         if (loot == null)
             return;
 
+        MapComponent_TransferStation station = Map.GetComponent<MapComponent_TransferStation>();
+        bool isBlueprintCrate = station?.BlueprintCrate == this;
         for (int i = 0; i < loot.Count; i++)
         {
             ThingDefCountClass entry = loot[i];
             if (entry?.thingDef == null || entry.count <= 0)
                 continue;
+
+            // An unopened crate from an older save still lists the former reward.
+            if (isBlueprintCrate && entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore)
+                entry.thingDef = LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler;
 
             int remaining = entry.count;
             int stackLimit = Math.Max(1, entry.thingDef.stackLimit);
@@ -153,7 +161,11 @@ public sealed class Building_SupplyCrate : Building
                 int batch = Math.Min(remaining, stackLimit);
                 Thing item = ThingMaker.MakeThing(entry.thingDef, stuff);
                 item.stackCount = batch;
-                GenPlace.TryPlaceThing(item, dropCell, Map, ThingPlaceMode.Near);
+                if (GenPlace.TryPlaceThing(item, dropCell, Map, ThingPlaceMode.Near) && isBlueprintCrate &&
+                    entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler)
+                {
+                    station.TrackBlueprint(item);
+                }
                 remaining -= batch;
             }
         }

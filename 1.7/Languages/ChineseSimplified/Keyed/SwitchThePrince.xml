@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SwitchThePrinceName>狸猫换太子</LastAutumn_SwitchThePrinceName>
-  <LastAutumn_SwitchThePrinceDescription>鼠族起义军截获了鼠族王国的通讯情报，确认在 {0} 附近存在一处王国物资中转站。起义军有相当的信心认为那里存放着能量塔升级蓝图-核心，并要求你在潜入行动中顺手偷取中转站内保存的王国人员名单。\n\n中转站由鼠族王国士兵驻守并定期巡逻。你可以设法避开视线撬开物资箱、出示伪造改道令蒙混过关，或直接强攻夺取物资；但一旦破坏或盗窃行为被巡逻士兵发现，或是守军通过站内王国通讯电台及撤离地图呼叫支援，鼠族王国的好感度都将大幅下降，敌对后更会定期派来增援部队。\n\n此任务不提供额外奖励。只要在站点内成功取得能量塔升级蓝图-核心即可完成任务，人员名单为可选目标。注意：无论站点是否安全，此处均无法直接重组远征队，只能通过走到地图边界的方式离开。</LastAutumn_SwitchThePrinceDescription>
+  <LastAutumn_SwitchThePrinceDescription>鼠族起义军截获了鼠族王国的通讯情报，确认在 {0} 附近存在一处王国物资中转站。起义军有相当的信心认为那里存放着{1}，并要求你在潜入行动中顺手偷取中转站内保存的王国人员名单。\n\n中转站由鼠族王国士兵驻守并定期巡逻。你可以设法避开视线撬开物资箱、出示伪造改道令蒙混过关，或直接强攻夺取物资；但一旦破坏或盗窃行为被巡逻士兵发现，或是守军通过站内王国通讯电台及撤离地图呼叫支援，鼠族王国的好感度都将大幅下降，敌对后更会定期派来增援部队。\n\n此任务不提供额外奖励。只要在站点内成功取得{1}即可完成任务，人员名单为可选目标。注意：无论站点是否安全，此处均无法直接重组远征队，只能通过走到地图边界的方式离开。</LastAutumn_SwitchThePrinceDescription>
 
   <LastAutumn_SwitchThePrince_Offer_Line1>……任务？说起来，还真有一个</LastAutumn_SwitchThePrince_Offer_Line1>
   <LastAutumn_SwitchThePrince_Offer_Line2>我们最近截获了一系列通讯，都指向143工程附近的一个位置</LastAutumn_SwitchThePrince_Offer_Line2>
   <LastAutumn_SwitchThePrince_Offer_Line3>王国似乎在那里建立了一个物资中转站</LastAutumn_SwitchThePrince_Offer_Line3>
-  <LastAutumn_SwitchThePrince_Offer_Line4>并且，从截获的消息来看，我们有相当的信心认为那里存有你所需要的能量塔升级蓝图</LastAutumn_SwitchThePrince_Offer_Line4>
+  <LastAutumn_SwitchThePrince_Offer_Line4>并且，从截获的消息来看，我们有相当的信心认为那里存有你所需要的能量塔蓝图-锅炉</LastAutumn_SwitchThePrince_Offer_Line4>
   <LastAutumn_SwitchThePrince_Offer_Line5>当然，我们也不会白送情报</LastAutumn_SwitchThePrince_Offer_Line5>
   <LastAutumn_SwitchThePrince_Offer_Line6>那个物资中转站中也有我们需要的王国人员名单</LastAutumn_SwitchThePrince_Offer_Line6>
   <LastAutumn_SwitchThePrince_Offer_Line7>如果你能保证能顺手偷到人员名单，我们就把位置坐标共享给你</LastAutumn_SwitchThePrince_Offer_Line7>
@@ -33,7 +33,7 @@
   <LastAutumn_StationOfficerMissingOrder>需要随身携带伪造改道令。</LastAutumn_StationOfficerMissingOrder>
   <LastAutumn_StationOfficerCheckingRadio>{0}接过了改道令，表示需要前往王国通讯电台向总部进行二次确认。</LastAutumn_StationOfficerCheckingRadio>
   <LastAutumn_StationOfficerRadioBrokenGrant>{0}表示通讯电台已经坏了没法复核，索性决定将物资交给你们，正前往对应物资箱。</LastAutumn_StationOfficerRadioBrokenGrant>
-  <LastAutumn_StationOfficerOpenedBlueprintCrate>{0}解锁并打开了存放能量塔升级蓝图-核心的物资箱。</LastAutumn_StationOfficerOpenedBlueprintCrate>
+  <LastAutumn_StationOfficerOpenedBlueprintCrate>{0}解锁并打开了存放能量塔蓝图-锅炉的物资箱。</LastAutumn_StationOfficerOpenedBlueprintCrate>
   <LastAutumn_StationOfficerOrderRejectedLabel>改道令被识破</LastAutumn_StationOfficerOrderRejectedLabel>
   <LastAutumn_StationOfficerOrderRejectedText>{0}通过王国通讯电台复核后表示上头根本没有这一命令，当场拒绝了改道令！鼠族王国好感度下降了 {1} 点。</LastAutumn_StationOfficerOrderRejectedText>
 
@@ -50,7 +50,7 @@
   <LastAutumn_SwitchThePrinceAllKidnappedLabel>任务失败：全员失踪</LastAutumn_SwitchThePrinceAllKidnappedLabel>
   <LastAutumn_SwitchThePrinceAllKidnappedText>进入物资中转站的所有殖民者都被鼠族王国守军抓获并带离了现场，全员下落不明。任务「狸猫换太子」失败。</LastAutumn_SwitchThePrinceAllKidnappedText>
   <LastAutumn_SwitchThePrinceBlueprintLostLabel>任务失败：蓝图遗失</LastAutumn_SwitchThePrinceBlueprintLostLabel>
-  <LastAutumn_SwitchThePrinceBlueprintLostText>物资中转站内的能量塔升级蓝图-核心已被摧毁或遗失，任务「狸猫换太子」失败。</LastAutumn_SwitchThePrinceBlueprintLostText>
+  <LastAutumn_SwitchThePrinceBlueprintLostText>物资中转站内的{0}已被摧毁或遗失，任务「狸猫换太子」失败。</LastAutumn_SwitchThePrinceBlueprintLostText>
 
   <LastAutumn_TransferStationReinforcementsInbound>警告：鼠族王国已转为敌对，增援部队将每 6 小时抵达一次，直到你离开地图！</LastAutumn_TransferStationReinforcementsInbound>
   <LastAutumn_TransferStationReinforcementLabel>王国增援抵达</LastAutumn_TransferStationReinforcementLabel>

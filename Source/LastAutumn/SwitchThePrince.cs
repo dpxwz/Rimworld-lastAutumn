@@ -32,8 +32,8 @@ public sealed class QuestNode_SwitchThePrince : QuestNode
         Slate slate = QuestGen.slate;
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
         slate.Set("resolvedQuestName", "LastAutumn_SwitchThePrinceName".Translate().RawText);
-        slate.Set("resolvedQuestDescription", "LastAutumn_SwitchThePrinceDescription".Translate(
-            Faction.OfPlayer.Name).RawText);
+        slate.Set("resolvedQuestDescription", QuestPart_SwitchThePrince.Describe(
+            LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler).RawText);
 
         var part = QuestGen.quest.AddPart<QuestPart_SwitchThePrince>();
         part.inSignalEnable = QuestGen.quest.InitiateSignal;
@@ -47,6 +47,15 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
     internal string siteTag;
     internal Faction kingdom;
     internal Site_TransferStation site;
+
+    internal static TaggedString Describe(ThingDef blueprintDef) =>
+        "LastAutumn_SwitchThePrinceDescription".Translate(Faction.OfPlayer.Name, blueprintDef.label);
+
+    internal void RefreshDescription()
+    {
+        ThingDef legacyDef = site?.Map?.GetComponent<MapComponent_TransferStation>()?.LegacyBlueprintDef;
+        quest.description = Describe(legacyDef ?? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler);
+    }
 
     public override IEnumerable<GlobalTargetInfo> QuestLookTargets
     {
@@ -132,7 +141,7 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
         }
     }
 
-    internal void NotifyBlueprintDestroyed()
+    internal void NotifyBlueprintDestroyed(ThingDef blueprintDef)
     {
         if (site != null)
             site.questEndedAwaitingExit = true;
@@ -141,7 +150,7 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
         {
             Find.LetterStack?.ReceiveLetter(
                 "LastAutumn_SwitchThePrinceBlueprintLostLabel".Translate(),
-                "LastAutumn_SwitchThePrinceBlueprintLostText".Translate(),
+                "LastAutumn_SwitchThePrinceBlueprintLostText".Translate(blueprintDef.label),
                 LetterDefOf.NegativeEvent,
                 site != null ? new LookTargets(site) : LookTargets.Invalid,
                 relatedFaction: kingdom,
@@ -260,6 +269,7 @@ public sealed class MapComponent_TransferStation : MapComponent
     private Faction kingdom;
     private Building_OutpostKingdomRadio outpostRadio;
     private Building_SupplyCrate blueprintCrate;
+    private Thing stationBlueprint;
     private Building_SupplyCrate rosterCrate;
     private List<Building_SupplyCrate> supplyCrates = new();
     private List<Building_SupplyCrate> authorizedCrates = new();
@@ -292,6 +302,10 @@ public sealed class MapComponent_TransferStation : MapComponent
     internal Faction Kingdom => kingdom ??= LastAutumnCampaign.GetOrCreateKingdom();
     internal Building_OutpostKingdomRadio OutpostRadio => outpostRadio;
     internal Building_SupplyCrate BlueprintCrate => blueprintCrate;
+    internal ThingDef LegacyBlueprintDef =>
+        blueprintCrate?.HasDroppedLoot(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore) == true
+            ? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore
+            : null;
     internal Pawn Officer => officer;
     internal IReadOnlyList<IntVec3> PatrolPoints => patrolPoints;
     internal IReadOnlyList<Pawn> Guards => guards;
@@ -862,17 +876,21 @@ public sealed class MapComponent_TransferStation : MapComponent
         GetQuestPart()?.NotifyBlueprintAcquired();
     }
 
-    private static bool HasBlueprintInPossession(Pawn pawn)
+    internal void TrackBlueprint(Thing blueprint) => stationBlueprint = blueprint;
+
+    private bool HasBlueprintInPossession(Pawn pawn)
     {
-        ThingDef bpDef = LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore;
-        if (pawn == null || bpDef == null)
+        if (pawn == null)
             return false;
 
-        if (pawn.carryTracker?.CarriedThing?.def == bpDef)
-            return true;
+        Thing carried = pawn.carryTracker?.CarriedThing;
+        ThingOwner inventory = pawn.inventory?.innerContainer;
+        if (stationBlueprint != null)
+            return carried == stationBlueprint || inventory?.Contains(stationBlueprint) == true;
 
-        return pawn.inventory?.innerContainer != null &&
-               pawn.inventory.innerContainer.TotalStackCountOfDef(bpDef) > 0;
+        ThingDef legacyDef = LegacyBlueprintDef;
+        return legacyDef != null &&
+               (carried?.def == legacyDef || inventory?.TotalStackCountOfDef(legacyDef) > 0);
     }
 
     public override void MapComponentTick()
@@ -895,10 +913,6 @@ public sealed class MapComponent_TransferStation : MapComponent
         if (blueprintAcquired)
             return;
 
-        ThingDef bpDef = LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore;
-        if (bpDef == null)
-            return;
-
         List<Pawn> playerPawns = map.mapPawns?.SpawnedPawnsInFaction(Faction.OfPlayer);
         if (playerPawns != null)
         {
@@ -912,14 +926,17 @@ public sealed class MapComponent_TransferStation : MapComponent
             }
         }
 
-        // If the blueprint crate is already open/dropped and the blueprint no longer exists anywhere on the map, fail the quest.
-        if (!blueprintDestroyedHandled &&
-            blueprintCrate != null &&
-            blueprintCrate.State == SupplyCrateState.Open &&
-            map.listerThings.ThingsOfDef(bpDef).Count == 0)
+        if (blueprintDestroyedHandled || blueprintCrate?.State != SupplyCrateState.Open)
+            return;
+
+        ThingDef legacyDef = LegacyBlueprintDef;
+        bool blueprintOnMap = legacyDef != null
+            ? map.listerThings.ThingsOfDef(legacyDef).Count > 0
+            : stationBlueprint?.MapHeld == map;
+        if (!blueprintOnMap)
         {
             blueprintDestroyedHandled = true;
-            GetQuestPart()?.NotifyBlueprintDestroyed();
+            GetQuestPart()?.NotifyBlueprintDestroyed(legacyDef ?? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler);
         }
     }
 
@@ -991,6 +1008,7 @@ public sealed class MapComponent_TransferStation : MapComponent
         Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_References.Look(ref outpostRadio, "outpostRadio");
         Scribe_References.Look(ref blueprintCrate, "blueprintCrate");
+        Scribe_References.Look(ref stationBlueprint, "stationBlueprint");
         Scribe_References.Look(ref rosterCrate, "rosterCrate");
         Scribe_Collections.Look(ref supplyCrates, "supplyCrates", LookMode.Reference);
         Scribe_Collections.Look(ref authorizedCrates, "authorizedCrates", LookMode.Reference);

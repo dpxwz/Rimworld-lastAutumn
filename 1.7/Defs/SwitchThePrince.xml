@@ -27,7 +27,7 @@
   <SitePartDef>
     <defName>LastAutumn_TransferStation</defName>
     <label>Kingdom supply transfer station</label>
-    <description>A fortified logistics transfer station operated by the Ratkin Kingdom. Intelligence indicates an energy tower core blueprint and a Kingdom personnel roster are stored inside.</description>
+    <description>A fortified logistics transfer station operated by the Ratkin Kingdom. Intelligence indicates an energy tower boiler blueprint and a Kingdom personnel roster are stored inside.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <considerEnteringAsAttack>false</considerEnteringAsAttack>
