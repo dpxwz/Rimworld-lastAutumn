@@ -74,6 +74,18 @@
   <LastAutumn_HeatNetComposition>管网构成：{0} 段管道，{1} 处热源，{2} 台用热设备</LastAutumn_HeatNetComposition>
   <LastAutumn_HeatNetCompositionRated>管网构成：{0} 段管道，{1} 处热源，{2} 台用热设备（额定上限 {3}／秒）</LastAutumn_HeatNetCompositionRated>
   <LastAutumn_TowerHeatOutput>当前供热量：{0} / {1}／秒</LastAutumn_TowerHeatOutput>
+  <LastAutumn_TowerHeatOutputAuto>当前供热量：{0} / {1}／秒（自动模式）</LastAutumn_TowerHeatOutputAuto>
+  <LastAutumn_TowerHeatOutputManual>当前供热量：{0} / {1}／秒（手动：目标 {2}／秒）</LastAutumn_TowerHeatOutputManual>
+  <LastAutumn_TowerHeatModeAutoButton>供热模式：自动</LastAutumn_TowerHeatModeAutoButton>
+  <LastAutumn_TowerHeatModeManualButton>供热模式：手动</LastAutumn_TowerHeatModeManualButton>
+  <LastAutumn_TowerHeatModeAutoDesc>当前为自动模式：能量塔会自动调节供热量，以尽可能满足供暖管网的热量需求。点击切换为手动模式。</LastAutumn_TowerHeatModeAutoDesc>
+  <LastAutumn_TowerHeatModeManualDesc>当前为手动模式：能量塔按手动设定的供热量（{0}／秒）固定输出并消耗对应煤矿。点击切换为自动模式。</LastAutumn_TowerHeatModeManualDesc>
+  <LastAutumn_TowerSetManualHeatButton>供热量：{0}／秒</LastAutumn_TowerSetManualHeatButton>
+  <LastAutumn_TowerSetManualHeatDesc>通过滑条或输入框手动指定能量塔的供热量。当前设定：{0}／秒，本阶段上限：{1}／秒。</LastAutumn_TowerSetManualHeatDesc>
+  <LastAutumn_SetManualHeatTitle>设定手动供热量：{0}／秒</LastAutumn_SetManualHeatTitle>
+  <LastAutumn_SetManualHeatNetworkInfo>管网当前需热：{0}／秒 · 本阶段上限：{1}／秒</LastAutumn_SetManualHeatNetworkInfo>
+  <LastAutumn_SetManualHeatCoalEstimate>预计煤矿消耗：{0}／天（效率 {1}）</LastAutumn_SetManualHeatCoalEstimate>
+  <LastAutumn_ManualHeatInputLabel>目标供热量（／秒）</LastAutumn_ManualHeatInputLabel>
   <LastAutumn_TowerCoalConsumption>煤矿消耗：{0}／天（效率 {1}）</LastAutumn_TowerCoalConsumption>
   <LastAutumn_SetTargetCoalLevel>设定目标储煤量：{0}</LastAutumn_SetTargetCoalLevel>
   <LastAutumn_TowerCoalStorageStatus>当前储煤：{0} / {1}</LastAutumn_TowerCoalStorageStatus>
@@ -98,6 +110,7 @@
   <LastAutumn_MapBadgeIdle>闲置</LastAutumn_MapBadgeIdle>
   <LastAutumn_MapBadgeSourceNoCoal>缺煤</LastAutumn_MapBadgeSourceNoCoal>
   <LastAutumn_MapBadgeSourceOffline>停机</LastAutumn_MapBadgeSourceOffline>
+  <LastAutumn_MapBadgeTowerManual>手动 {0}/{1}</LastAutumn_MapBadgeTowerManual>
   <LastAutumn_OverlayHudCutOff>热网告警：{0}／秒 · {1} 台断供，{2} 台不足</LastAutumn_OverlayHudCutOff>
   <LastAutumn_OverlayHudDeficit>热网缺口：-{0}／秒 · {1} 台设备供热不足</LastAutumn_OverlayHudDeficit>
   <LastAutumn_OverlayHudSurplus>全图热网：盈余 {0}／秒（需热 {1}／可用 {2}）</LastAutumn_OverlayHudSurplus>
@@ -133,6 +146,8 @@
   <LastAutumn_OverviewNoSources>此管网未接入任何热源</LastAutumn_OverviewNoSources>
   <LastAutumn_OverviewSourceActive>供热中</LastAutumn_OverviewSourceActive>
   <LastAutumn_OverviewSourceStandby>就绪</LastAutumn_OverviewSourceStandby>
+  <LastAutumn_OverviewSourceManual>手动供热</LastAutumn_OverviewSourceManual>
+  <LastAutumn_OverviewSourceManualOff>手动停机</LastAutumn_OverviewSourceManualOff>
   <LastAutumn_OverviewTowerOutputLine>输出 {0} · 可用 {1}／额定 {2}／秒</LastAutumn_OverviewTowerOutputLine>
   <LastAutumn_OverviewHubOutputLine>输出 {0}／额定 {1}／秒</LastAutumn_OverviewHubOutputLine>
   <LastAutumn_OverviewConsumersHeader>用热设备（{0}）· 点击定位</LastAutumn_OverviewConsumersHeader>

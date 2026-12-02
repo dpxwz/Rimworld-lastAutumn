@@ -184,14 +184,29 @@ internal static class HeatingNetworkOverlayHUD
             Color accent;
             if (!online)
             {
-                label = source.IsSourceOutOfFuelForUI
-                    ? "LastAutumn_MapBadgeSourceNoCoal".Translate()
-                    : "LastAutumn_MapBadgeSourceOffline".Translate();
-                accent = CutOffColor;
+                if (source.IsSourceSwitchedOffForUI)
+                {
+                    label = "LastAutumn_MapBadgeSourceOffline".Translate();
+                    accent = MutedColor;
+                }
+                else if (source.IsSourceOutOfFuelForUI)
+                {
+                    label = "LastAutumn_MapBadgeSourceNoCoal".Translate();
+                    accent = CutOffColor;
+                }
+                else
+                {
+                    label = "LastAutumn_MapBadgeSourceOffline".Translate();
+                    accent = CutOffColor;
+                }
             }
             else if (source is Building_EnergyTower tower)
             {
-                label = $"{HeatingNetwork.FormatHeat(tower.CurrentHeatOutputPerSecond)}/{HeatingNetwork.FormatHeat(tower.MaxHeatOutputPerSecond)}";
+                label = tower.IsManualHeatOutput
+                    ? "LastAutumn_MapBadgeTowerManual".Translate(
+                        HeatingNetwork.FormatHeat(tower.CurrentHeatOutputPerSecond),
+                        HeatingNetwork.FormatHeat(tower.MaxHeatOutputPerSecond))
+                    : $"{HeatingNetwork.FormatHeat(tower.CurrentHeatOutputPerSecond)}/{HeatingNetwork.FormatHeat(tower.MaxHeatOutputPerSecond)}";
                 accent = SourceGoldColor;
             }
             else
@@ -739,12 +754,19 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         if (source.IsSourceSwitchedOffForUI)
         {
             statusColor = MutedColor;
-            statusText = "LastAutumn_SwitchedOff".Translate();
+            statusText = source is Building_EnergyTower { IsManualHeatOutput: true }
+                ? "LastAutumn_OverviewSourceManualOff".Translate()
+                : "LastAutumn_SwitchedOff".Translate();
         }
         else if (source.IsSourceOutOfFuelForUI)
         {
             statusColor = CutOffColor;
             statusText = "LastAutumn_OutOfCoal".Translate();
+        }
+        else if (source is Building_EnergyTower { IsManualHeatOutput: true })
+        {
+            statusColor = SourceGoldColor;
+            statusText = "LastAutumn_OverviewSourceManual".Translate();
         }
         else if (source.HeatOutputPerSecond > 0.05f)
         {

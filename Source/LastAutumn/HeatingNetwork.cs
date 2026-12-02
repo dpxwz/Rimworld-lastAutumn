@@ -202,11 +202,25 @@ public sealed class HeatingNetwork : MapComponent
             return capacity;
         }
 
-        public float ReadAvailableTowerSupply()
+        public float ReadManualTowerSupply()
         {
             float supply = 0f;
             foreach (Building_EnergyTower tower in Towers)
-                supply += Mathf.Max(0f, tower.AvailableHeatOutputPerSecond);
+            {
+                if (tower.IsManualHeatOutput)
+                    supply += Mathf.Max(0f, tower.AvailableHeatOutputPerSecond);
+            }
+            return supply;
+        }
+
+        public float ReadAutoTowerAvailableSupply()
+        {
+            float supply = 0f;
+            foreach (Building_EnergyTower tower in Towers)
+            {
+                if (!tower.IsManualHeatOutput)
+                    supply += Mathf.Max(0f, tower.AvailableHeatOutputPerSecond);
+            }
             return supply;
         }
     }
@@ -658,11 +672,21 @@ public sealed class HeatingNetwork : MapComponent
             network.FixedSupply = network.ReadFixedSupply();
             network.Demand = 0f;
 
+            float actualSupply = network.FixedSupply;
+            foreach (Building_EnergyTower energyTower in network.Towers)
+            {
+                if (energyTower.IsManualHeatOutput)
+                    actualSupply += energyTower.ConsumeCoalForHeatDemand(energyTower.ManualHeatOutputPerSecond);
+            }
+
             if (network.Consumers.Count == 0)
             {
                 foreach (Building_EnergyTower energyTower in network.Towers)
-                    energyTower.ResetCurrentOutput();
-                network.ActualSupply = network.FixedSupply;
+                {
+                    if (!energyTower.IsManualHeatOutput)
+                        energyTower.ResetCurrentOutput();
+                }
+                network.ActualSupply = actualSupply;
                 continue;
             }
 
@@ -676,12 +700,15 @@ public sealed class HeatingNetwork : MapComponent
                 activeConsumers.Add(consumer);
             }
 
-            network.ActualSupply = network.FixedSupply;
             foreach (Building_EnergyTower energyTower in network.Towers)
             {
-                float needed = Mathf.Max(0f, network.Demand - network.ActualSupply);
-                network.ActualSupply += energyTower.ConsumeCoalForHeatDemand(needed);
+                if (energyTower.IsManualHeatOutput)
+                    continue;
+                float needed = Mathf.Max(0f, network.Demand - actualSupply);
+                actualSupply += energyTower.ConsumeCoalForHeatDemand(needed);
             }
+
+            network.ActualSupply = actualSupply;
 
             if (network.Demand > 0f)
             {
@@ -805,9 +832,9 @@ public sealed class HeatingNetwork : MapComponent
 
     private NetworkSnapshot ComputeSnapshot(PipeNetwork network)
     {
-        float fixedSupply = network.ReadFixedSupply();
-        float towerAvailable = network.ReadAvailableTowerSupply();
-        float availableSupply = fixedSupply + towerAvailable;
+        float fixedSupply = network.ReadFixedSupply() + network.ReadManualTowerSupply();
+        float autoTowerAvailable = network.ReadAutoTowerAvailableSupply();
+        float availableSupply = fixedSupply + autoTowerAvailable;
         float ratedCapacity = network.ReadRatedCapacity();
 
         int activeSources = 0;
@@ -834,7 +861,7 @@ public sealed class HeatingNetwork : MapComponent
                 inactiveConsumerCount++;
         }
 
-        float currentSupply = fixedSupply + Mathf.Min(towerAvailable, Mathf.Max(0f, currentDemand - fixedSupply));
+        float currentSupply = fixedSupply + Mathf.Min(autoTowerAvailable, Mathf.Max(0f, currentDemand - fixedSupply));
 
         NetworkHealthState health;
         float fraction;

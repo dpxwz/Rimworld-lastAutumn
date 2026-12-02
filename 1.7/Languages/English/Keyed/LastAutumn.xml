@@ -74,6 +74,18 @@
   <LastAutumn_HeatNetComposition>Network: {0} pipes, {1} heat sources, {2} consumers</LastAutumn_HeatNetComposition>
   <LastAutumn_HeatNetCompositionRated>Network: {0} pipes, {1} heat sources, {2} consumers ({3}/s rated max)</LastAutumn_HeatNetCompositionRated>
   <LastAutumn_TowerHeatOutput>Heat output: {0} / {1}/s</LastAutumn_TowerHeatOutput>
+  <LastAutumn_TowerHeatOutputAuto>Heat output: {0} / {1}/s (Auto)</LastAutumn_TowerHeatOutputAuto>
+  <LastAutumn_TowerHeatOutputManual>Heat output: {0} / {1}/s (Manual: target {2}/s)</LastAutumn_TowerHeatOutputManual>
+  <LastAutumn_TowerHeatModeAutoButton>Heat mode: Auto</LastAutumn_TowerHeatModeAutoButton>
+  <LastAutumn_TowerHeatModeManualButton>Heat mode: Manual</LastAutumn_TowerHeatModeManualButton>
+  <LastAutumn_TowerHeatModeAutoDesc>Currently in Auto mode: the energy tower automatically adjusts its heat output to meet heating network demand as much as possible. Click to switch to Manual mode.</LastAutumn_TowerHeatModeAutoDesc>
+  <LastAutumn_TowerHeatModeManualDesc>Currently in Manual mode: the energy tower outputs a fixed amount of heat ({0}/s) and consumes coal accordingly. Click to switch to Auto mode.</LastAutumn_TowerHeatModeManualDesc>
+  <LastAutumn_TowerSetManualHeatButton>Heat output: {0}/s</LastAutumn_TowerSetManualHeatButton>
+  <LastAutumn_TowerSetManualHeatDesc>Manually set the energy tower's heat output using a slider or text input. Current target: {0}/s, stage maximum: {1}/s.</LastAutumn_TowerSetManualHeatDesc>
+  <LastAutumn_SetManualHeatTitle>Set manual heat output: {0}/s</LastAutumn_SetManualHeatTitle>
+  <LastAutumn_SetManualHeatNetworkInfo>Network demand: {0}/s · Stage max: {1}/s</LastAutumn_SetManualHeatNetworkInfo>
+  <LastAutumn_SetManualHeatCoalEstimate>Est. coal use: {0}/day (efficiency {1})</LastAutumn_SetManualHeatCoalEstimate>
+  <LastAutumn_ManualHeatInputLabel>Target heat (/s)</LastAutumn_ManualHeatInputLabel>
   <LastAutumn_TowerCoalConsumption>Coal consumption: {0}/day (efficiency {1})</LastAutumn_TowerCoalConsumption>
   <LastAutumn_SetTargetCoalLevel>Set target coal level: {0}</LastAutumn_SetTargetCoalLevel>
   <LastAutumn_TowerCoalStorageStatus>Stored coal: {0} / {1}</LastAutumn_TowerCoalStorageStatus>
@@ -98,6 +110,7 @@
   <LastAutumn_MapBadgeIdle>IDLE</LastAutumn_MapBadgeIdle>
   <LastAutumn_MapBadgeSourceNoCoal>NO COAL</LastAutumn_MapBadgeSourceNoCoal>
   <LastAutumn_MapBadgeSourceOffline>OFFLINE</LastAutumn_MapBadgeSourceOffline>
+  <LastAutumn_MapBadgeTowerManual>MAN {0}/{1}</LastAutumn_MapBadgeTowerManual>
   <LastAutumn_OverlayHudCutOff>Heat alert: {0}/s · {1} cut off, {2} low</LastAutumn_OverlayHudCutOff>
   <LastAutumn_OverlayHudDeficit>Heat deficit: -{0}/s · {1} under-supplied</LastAutumn_OverlayHudDeficit>
   <LastAutumn_OverlayHudSurplus>Heat grid: {0}/s ({1} demand / {2} avail.)</LastAutumn_OverlayHudSurplus>
@@ -133,6 +146,8 @@
   <LastAutumn_OverviewNoSources>No heat sources connected to this network</LastAutumn_OverviewNoSources>
   <LastAutumn_OverviewSourceActive>Heating</LastAutumn_OverviewSourceActive>
   <LastAutumn_OverviewSourceStandby>Ready</LastAutumn_OverviewSourceStandby>
+  <LastAutumn_OverviewSourceManual>Manual</LastAutumn_OverviewSourceManual>
+  <LastAutumn_OverviewSourceManualOff>Manual off</LastAutumn_OverviewSourceManualOff>
   <LastAutumn_OverviewTowerOutputLine>Out {0} · Avail {1} / Max {2}/s</LastAutumn_OverviewTowerOutputLine>
   <LastAutumn_OverviewHubOutputLine>Out {0} / Max {1}/s</LastAutumn_OverviewHubOutputLine>
   <LastAutumn_OverviewConsumersHeader>Heat consumers ({0}) · Click to jump</LastAutumn_OverviewConsumersHeader>

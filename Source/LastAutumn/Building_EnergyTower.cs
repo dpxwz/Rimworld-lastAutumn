@@ -6,12 +6,21 @@ using Verse;
 
 namespace LastAutumn;
 
+public enum EnergyTowerHeatOutputMode
+{
+    Auto = 0,
+    Manual = 1
+}
+
 public sealed class Building_EnergyTower : Building_HeatSource
 {
     private CompTowerCoal coalComp;
     private float efficiencyUpgradeMultiplier = 1f;
     private float currentHeatOutputPerSecond;
     private bool hasUnmetDemand;
+    private EnergyTowerHeatOutputMode heatOutputMode = EnergyTowerHeatOutputMode.Auto;
+    private float manualHeatOutputPerSecond;
+    private bool manualHeatOutputInitialized;
 
     public CompTowerCoal CoalComp => coalComp ??= GetComp<CompTowerCoal>();
 
@@ -29,7 +38,13 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
     public override float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
-    public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal ? MaxHeatOutputPerSecond : 0f;
+    public EnergyTowerHeatOutputMode HeatOutputMode => ConnectsToHeatingNetwork ? heatOutputMode : EnergyTowerHeatOutputMode.Auto;
+    public bool IsManualHeatOutput => ConnectsToHeatingNetwork && heatOutputMode == EnergyTowerHeatOutputMode.Manual;
+    public float ManualHeatOutputPerSecond => ConnectsToHeatingNetwork ? Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond) : 0f;
+    public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal
+        ? (IsManualHeatOutput ? ManualHeatOutputPerSecond : MaxHeatOutputPerSecond)
+        : 0f;
+    public override bool IsSourceSwitchedOffForUI => IsManualHeatOutput && ManualHeatOutputPerSecond <= 0.05f;
     public override bool IsSourceOutOfFuelForUI => ConnectsToHeatingNetwork && !HasCoal;
     protected override bool ConnectsToHeatingNetwork => MaxHeatOutputPerSecond > 0f;
     public float CoalCapacity => ConnectsToHeatingNetwork ? Chapter.coalCapacity : 0f;
@@ -80,10 +95,69 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     public float CoalPerHeatSecond => (CoalComp?.BaseCoalPerHeatSecond ?? 0.001f) / CoalEfficiency;
     public float CurrentCoalConsumptionPerSecond => currentHeatOutputPerSecond * CoalPerHeatSecond;
-    public float CurrentCoalConsumptionPerDay =>
-        CurrentCoalConsumptionPerSecond * GenDate.TicksPerDay / GenTicks.TicksPerRealSecond;
+    public float CurrentCoalConsumptionPerDay => EstimateCoalConsumptionPerDay(currentHeatOutputPerSecond);
+
+    public float EstimateCoalConsumptionPerDay(float heatPerSecond) =>
+        Mathf.Max(0f, heatPerSecond) * CoalPerHeatSecond * GenDate.TicksPerDay / GenTicks.TicksPerRealSecond;
 
     public override Graphic Graphic => Chapter?.towerGraphic?.GraphicColoredFor(this) ?? base.Graphic;
+
+    public void SetHeatOutputMode(EnergyTowerHeatOutputMode mode)
+    {
+        if (!ConnectsToHeatingNetwork)
+        {
+            heatOutputMode = EnergyTowerHeatOutputMode.Auto;
+            return;
+        }
+
+        if (heatOutputMode == mode)
+            return;
+
+        heatOutputMode = mode;
+        if (heatOutputMode == EnergyTowerHeatOutputMode.Manual)
+        {
+            if (!manualHeatOutputInitialized)
+            {
+                manualHeatOutputPerSecond = Mathf.Clamp(Mathf.Round(currentHeatOutputPerSecond), 0f, MaxHeatOutputPerSecond);
+                manualHeatOutputInitialized = true;
+            }
+            else
+            {
+                manualHeatOutputPerSecond = Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond);
+            }
+
+            if (manualHeatOutputPerSecond <= 0f)
+                ResetCurrentOutput();
+        }
+
+        RefreshHeatingNetworkOverlay();
+    }
+
+    public void ToggleHeatOutputMode()
+    {
+        SetHeatOutputMode(IsManualHeatOutput ? EnergyTowerHeatOutputMode.Auto : EnergyTowerHeatOutputMode.Manual);
+    }
+
+    public void SetManualHeatOutput(float heatPerSecond)
+    {
+        if (!ConnectsToHeatingNetwork)
+            return;
+
+        manualHeatOutputPerSecond = Mathf.Clamp(heatPerSecond, 0f, MaxHeatOutputPerSecond);
+        manualHeatOutputInitialized = true;
+        if (IsManualHeatOutput && manualHeatOutputPerSecond <= 0f)
+            ResetCurrentOutput();
+
+        RefreshHeatingNetworkOverlay();
+    }
+
+    private void RefreshHeatingNetworkOverlay()
+    {
+        if (!Spawned || Map == null)
+            return;
+
+        Map.GetComponent<HeatingNetwork>()?.RefreshOverlayMeshes(SectionLayer_HeatingOverlay.ShouldShowOverlay(Map));
+    }
 
     public void SetEfficiencyUpgradeMultiplier(float multiplier)
     {
@@ -108,12 +182,24 @@ public sealed class Building_EnergyTower : Building_HeatSource
         Scribe_Values.Look(ref efficiencyUpgradeMultiplier, "efficiencyUpgradeMultiplier", 1f);
         Scribe_Values.Look(ref currentHeatOutputPerSecond, "currentHeatOutputPerSecond", 0f);
         Scribe_Values.Look(ref hasUnmetDemand, "hasUnmetDemand", false);
+        Scribe_Values.Look(ref heatOutputMode, "heatOutputMode", EnergyTowerHeatOutputMode.Auto);
+        Scribe_Values.Look(ref manualHeatOutputPerSecond, "manualHeatOutputPerSecond", 0f);
+        Scribe_Values.Look(ref manualHeatOutputInitialized, "manualHeatOutputInitialized", false);
     }
 
     internal void SyncChapterValues()
     {
         if (!ConnectsToHeatingNetwork)
+        {
             ResetCurrentOutput();
+            heatOutputMode = EnergyTowerHeatOutputMode.Auto;
+            manualHeatOutputPerSecond = 0f;
+            manualHeatOutputInitialized = false;
+        }
+        else
+        {
+            manualHeatOutputPerSecond = Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond);
+        }
 
         CompTowerCoal coal = CoalComp;
         coal?.SetFuelCapacity(CoalCapacity);
@@ -191,9 +277,14 @@ public sealed class Building_EnergyTower : Building_HeatSource
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
         if (ConnectsToHeatingNetwork)
         {
-            status += "\n" + "LastAutumn_TowerHeatOutput".Translate(
-                CurrentHeatOutputPerSecond.ToString("0.#"),
-                MaxHeatOutputPerSecond.ToString("0.#"));
+            status += "\n" + (IsManualHeatOutput
+                ? "LastAutumn_TowerHeatOutputManual".Translate(
+                    CurrentHeatOutputPerSecond.ToString("0.#"),
+                    MaxHeatOutputPerSecond.ToString("0.#"),
+                    ManualHeatOutputPerSecond.ToString("0.#"))
+                : "LastAutumn_TowerHeatOutputAuto".Translate(
+                    CurrentHeatOutputPerSecond.ToString("0.#"),
+                    MaxHeatOutputPerSecond.ToString("0.#")));
             status += "\n" + "LastAutumn_TowerCoalConsumption".Translate(
                 CurrentCoalConsumptionPerDay.ToString("0.#"),
                 CoalEfficiency.ToStringPercent("F0"));
@@ -215,6 +306,34 @@ public sealed class Building_EnergyTower : Building_HeatSource
     {
         foreach (Gizmo gizmo in base.GetGizmos())
             yield return gizmo;
+
+        if (Spawned && Faction == Faction.OfPlayer && ConnectsToHeatingNetwork)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = (IsManualHeatOutput
+                    ? "LastAutumn_TowerHeatModeManualButton"
+                    : "LastAutumn_TowerHeatModeAutoButton").Translate(),
+                defaultDesc = IsManualHeatOutput
+                    ? "LastAutumn_TowerHeatModeManualDesc".Translate(ManualHeatOutputPerSecond.ToString("0.#"))
+                    : "LastAutumn_TowerHeatModeAutoDesc".Translate(),
+                icon = ContentFinder<Texture2D>.Get("UI/Commands/Vent"),
+                action = ToggleHeatOutputMode
+            };
+
+            if (IsManualHeatOutput)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "LastAutumn_TowerSetManualHeatButton".Translate(ManualHeatOutputPerSecond.ToString("0.#")),
+                    defaultDesc = "LastAutumn_TowerSetManualHeatDesc".Translate(
+                        ManualHeatOutputPerSecond.ToString("0.#"),
+                        MaxHeatOutputPerSecond.ToString("0.#")),
+                    icon = ContentFinder<Texture2D>.Get("Things/Item/LastAutumn/EnergyTowerCore"),
+                    action = () => Find.WindowStack.Add(new Dialog_SetTowerManualHeatOutput(this))
+                };
+            }
+        }
 
         ChapterDef next = CampaignChapter?.nextChapter;
         if (next == null || Faction != Faction.OfPlayer || !Spawned)
@@ -298,6 +417,110 @@ public sealed class Building_EnergyTower : Building_HeatSource
             Find.Selector.ClearSelection();
             Find.Selector.Select(project);
         }
+    }
+}
+
+public sealed class Dialog_SetTowerManualHeatOutput : Window
+{
+    private readonly Building_EnergyTower tower;
+    private int targetValue;
+    private string inputBuffer;
+
+    public Dialog_SetTowerManualHeatOutput(Building_EnergyTower tower)
+    {
+        this.tower = tower;
+        int maxOutput = Mathf.Max(1, Mathf.RoundToInt(tower.MaxHeatOutputPerSecond));
+        targetValue = Mathf.Clamp(Mathf.RoundToInt(tower.ManualHeatOutputPerSecond), 0, maxOutput);
+        inputBuffer = targetValue.ToString();
+        doCloseX = true;
+        absorbInputAroundWindow = true;
+        closeOnClickedOutside = true;
+    }
+
+    public override Vector2 InitialSize => new Vector2(380f, 224f);
+
+    public override void DoWindowContents(Rect inRect)
+    {
+        if (tower == null || tower.Destroyed || !tower.Spawned || tower.MaxHeatOutputPerSecond <= 0f)
+        {
+            Close();
+            return;
+        }
+
+        int maxOutput = Mathf.Max(1, Mathf.RoundToInt(tower.MaxHeatOutputPerSecond));
+        targetValue = Mathf.Clamp(targetValue, 0, maxOutput);
+
+        if (Event.current.type == EventType.KeyDown &&
+            (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter))
+        {
+            ApplyAndClose();
+            Event.current.Use();
+            return;
+        }
+
+        float networkDemand = 0f;
+        HeatingNetwork network = tower.Map?.GetComponent<HeatingNetwork>();
+        if (network != null && network.TryGetNetworkSnapshot(tower, out NetworkSnapshot snapshot))
+            networkDemand = snapshot.CurrentDemand;
+
+        float estimatedCoalPerDay = tower.EstimateCoalConsumptionPerDay(targetValue);
+        float curY = inRect.y;
+
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Rect titleRect = new Rect(inRect.x, curY, inRect.width, 26f);
+        Widgets.Label(titleRect, "LastAutumn_SetManualHeatTitle".Translate(targetValue));
+        curY += 26f;
+
+        GUI.color = ColoredText.SubtleGrayColor;
+        Rect demandRect = new Rect(inRect.x, curY, inRect.width, 20f);
+        Widgets.Label(demandRect, "LastAutumn_SetManualHeatNetworkInfo".Translate(
+            HeatingNetwork.FormatHeat(networkDemand),
+            maxOutput));
+        curY += 20f;
+
+        Rect coalRect = new Rect(inRect.x, curY, inRect.width, 20f);
+        Widgets.Label(coalRect, "LastAutumn_SetManualHeatCoalEstimate".Translate(
+            estimatedCoalPerDay.ToString("0.#"),
+            tower.CoalEfficiency.ToStringPercent("F0")));
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
+        curY += 26f;
+
+        Rect sliderRect = new Rect(inRect.x, curY, inRect.width, 28f);
+        int slid = Mathf.RoundToInt(Widgets.HorizontalSlider(sliderRect, targetValue, 0f, maxOutput,
+            middleAlignment: true, leftAlignedLabel: "0", rightAlignedLabel: maxOutput.ToString(), roundTo: 1f));
+        if (slid != targetValue)
+        {
+            targetValue = slid;
+            inputBuffer = targetValue.ToString();
+        }
+        curY += 34f;
+
+        Rect inputRow = new Rect(inRect.x, curY, inRect.width, 26f);
+        Rect labelRect = new Rect(inputRow.x, inputRow.y, inputRow.width * 0.55f, inputRow.height);
+        Rect fieldRect = new Rect(labelRect.xMax + 8f, inputRow.y, inputRow.width * 0.45f - 8f, inputRow.height);
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(labelRect, "LastAutumn_ManualHeatInputLabel".Translate());
+        Text.Anchor = TextAnchor.UpperLeft;
+        Widgets.TextFieldNumeric(fieldRect, ref targetValue, ref inputBuffer, 0f, maxOutput);
+
+        float buttonWidth = (inRect.width - 10f) * 0.5f;
+        Rect cancelRect = new Rect(inRect.x, inRect.yMax - 30f, buttonWidth, 30f);
+        Rect okRect = new Rect(cancelRect.xMax + 10f, inRect.yMax - 30f, buttonWidth, 30f);
+        if (Widgets.ButtonText(cancelRect, "CancelButton".Translate()))
+            Close();
+        if (Widgets.ButtonText(okRect, "OK".Translate()))
+            ApplyAndClose();
+    }
+
+    private void ApplyAndClose()
+    {
+        if (int.TryParse(inputBuffer, out int parsed))
+            targetValue = parsed;
+
+        tower.SetManualHeatOutput(Mathf.Clamp(targetValue, 0f, tower.MaxHeatOutputPerSecond));
+        Close();
     }
 }
 
