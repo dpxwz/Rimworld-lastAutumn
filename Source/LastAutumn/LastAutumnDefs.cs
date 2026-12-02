@@ -43,6 +43,13 @@ public static class LastAutumnDefs
     public static QuestScriptDef LastAutumn_GhostParcel;
     public static QuestScriptDef LastAutumn_GrayAccomplice;
     public static QuestScriptDef LastAutumn_BlindSpotRelay;
+    public static QuestScriptDef LastAutumn_WhoIsTheMole;
+    public static QuestScriptDef LastAutumn_AcademyInterns;
+    public static JobDef LastAutumn_MoleRecordChannel;
+    public static JobDef LastAutumn_MoleMapPipes;
+    public static JobDef LastAutumn_MoleInspectResearch;
+    public static JobDef LastAutumn_MoleSabotageWeapon;
+    public static HistoryEventDef LastAutumn_MoleEscapedWithIntel;
     public static WorldObjectDef LastAutumn_TransferStationSite;
     public static SitePartDef LastAutumn_TransferStation;
     public static WorldObjectDef LastAutumn_BorderWeatherStationSite;

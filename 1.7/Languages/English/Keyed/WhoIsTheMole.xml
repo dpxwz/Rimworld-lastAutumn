@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhoIsTheMoleName>Who Is the Mole?</LastAutumn_WhoIsTheMoleName>
+
+  <LastAutumn_WhoIsTheMoleAlertLetterLabel>Urgent Rebel Transmission</LastAutumn_WhoIsTheMoleAlertLetterLabel>
+  <LastAutumn_WhoIsTheMoleAlertLetterText>Your rebel communications radio has just received an urgent priority hail from Rebel HQ. They appear to have critical intelligence regarding the Academy interns who recently arrived—open the rebel communications radio as soon as possible.</LastAutumn_WhoIsTheMoleAlertLetterText>
+
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line1>Urgent news, Commander—our informant in the capital just sent an emergency cable.</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line1>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line2>Among the four Academy interns sent to Project 143 for their "field rotation", one of them is a Kingdom mole.</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line2>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line3>Our source couldn't confirm which one before going dark, only that they were planted to spy on you and gather proof of your contact with the Rebel Army.</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line3>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line4>Watch all four interns closely. A spy won't sit still—they may sneak over to record your rebel radio channels, map your heating pipes, inspect your research progress, or sabotage weapons in storage.</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line4>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5>Once you identify the mole, you can arrest or kill them outright. Don't worry about the contract—the Kingdom can't admit to planting a spy, so nothing that happens to the mole will fail the quest, and the shuttle will depart automatically once the other three interns board.</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6>Just don't let the mole leave normally—if they get back to the capital with evidence of our liaison, the Kingdom's goodwill toward you will plummet.</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6>
+
+  <LastAutumn_WhoIsTheMoleIntelAppendix>[Rebel Intelligence] The Rebel Army believes one of the 4 interns is a Kingdom mole. Watch closely for suspicious behavior (recording radio channels, mapping heating pipes, checking research progress, or sabotaging weapons).\n\nYou may arrest or kill the mole—nothing that happens to the mole will fail the quest, and the pickup shuttle will automatically depart once the other 3 interns are aboard. However, if the mole leaves normally, the Kingdom will uncover evidence of your contact with the Rebel Army (Kingdom goodwill -{0}).</LastAutumn_WhoIsTheMoleIntelAppendix>
+
+  <LastAutumn_WhoIsTheMoleEscapedLabel>Mole Escaped with Intel</LastAutumn_WhoIsTheMoleEscapedLabel>
+  <LastAutumn_WhoIsTheMoleEscapedShuttleText>The Kingdom mole posing as an Academy intern, {0}, departed safely aboard the pickup shuttle with evidence of your contact with the Rebel Army! Ratkin Kingdom goodwill has decreased by {1}.</LastAutumn_WhoIsTheMoleEscapedShuttleText>
+  <LastAutumn_WhoIsTheMoleEscapedMapText>The Kingdom mole posing as an Academy intern, {0}, has left the colony with evidence of your contact with the Rebel Army! Ratkin Kingdom goodwill has decreased by {1}.</LastAutumn_WhoIsTheMoleEscapedMapText>
+</LanguageData>

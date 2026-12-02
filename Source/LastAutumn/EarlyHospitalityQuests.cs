@@ -140,7 +140,7 @@ public sealed class QuestNode_AcademyInterns : QuestNode
         }
     }
 
-    private static void ClampInternSkills(Pawn pawn)
+    internal static void ClampInternSkills(Pawn pawn)
     {
         if (pawn?.skills?.skills == null)
             return;

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_WhoIsTheMole</defName>
+    <modExtensions>
+      <li Class="LastAutumn.RebelQuest" />
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_WhoIsTheMole" />
+        <li Class="QuestNode_LeaveOnCleanup">
+          <pawns>$innocents</pawns>
+          <sendStandardLetter>false</sendStandardLetter>
+          <inSignalRemovePawn>innocents.RanWild</inSignalRemovePawn>
+        </li>
+        <li Class="QuestNode_SetAllApparelLocked">
+          <pawns>$lodgers</pawns>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>innocents.ChangedFaction</inSignal>
+          <node Class="QuestNode_Filter_FactionNonPlayer">
+            <node Class="QuestNode_End">
+              <outcome>Fail</outcome>
+              <sendStandardLetter>true</sendStandardLetter>
+            </node>
+          </node>
+        </li>
+        <li Class="QuestNode_DropPods">
+          <contents>$lodgers</contents>
+          <joinPlayer>true</joinPlayer>
+          <useTradeDropSpot>true</useTradeDropSpot>
+          <customLetterLabel>$arrivalLabel</customLetterLabel>
+          <customLetterText>$arrivalText</customLetterText>
+        </li>
+        <li Class="QuestNode_ShuttleDelay">
+          <delayTicks>$stayTicks</delayTicks>
+          <lodgers>$lodgers</lodgers>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_SubScript">
+                <def>Util_TransportShip_Pickup</def>
+                <parms>
+                  <owningFaction>$kingdom</owningFaction>
+                  <requiredPawns>$lodgers</requiredPawns>
+                  <leaveDelayTicks>180000</leaveDelayTicks>
+                  <leaveImmediatelyWhenSatisfied>true</leaveImmediatelyWhenSatisfied>
+                  <sendAwayIfAllDespawned>$innocents</sendAwayIfAllDespawned>
+                </parms>
+              </li>
+              <li Class="QuestNode_Letter">
+                <label>$pickupLabel</label>
+                <text>$pickupText</text>
+                <lookTargets>$pickupShipThing</lookTargets>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="LastAutumn.QuestNode_WhoIsTheMoleFinalize" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <JobDef>
+    <defName>LastAutumn_MoleRecordChannel</defName>
+    <driverClass>LastAutumn.JobDriver_MoleRecordChannel</driverClass>
+    <reportString>recording radio channels at TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_MoleMapPipes</defName>
+    <driverClass>LastAutumn.JobDriver_MoleMapPipes</driverClass>
+    <reportString>mapping heating pipes.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_MoleInspectResearch</defName>
+    <driverClass>LastAutumn.JobDriver_MoleInspectResearch</driverClass>
+    <reportString>checking research progress at TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_MoleSabotageWeapon</defName>
+    <driverClass>LastAutumn.JobDriver_MoleSabotageWeapon</driverClass>
+    <reportString>sabotaging TargetA.</reportString>
+  </JobDef>
+
+  <ThinkTreeDef>
+    <defName>LastAutumn_MoleEspionageSubtree</defName>
+    <insertTag>Humanlike_PreMain</insertTag>
+    <insertPriority>50</insertPriority>
+    <thinkRoot Class="ThinkNode_ConditionalColonist">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_MoleEspionage" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_MoleEscapedWithIntel</defName>
+    <label>Kingdom mole uncovered evidence of rebel liaison</label>
+  </HistoryEventDef>
+</Defs>

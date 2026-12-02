@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhoIsTheMoleName>谁是内鬼？</LastAutumn_WhoIsTheMoleName>
+
+  <LastAutumn_WhoIsTheMoleAlertLetterLabel>起义军紧急通讯</LastAutumn_WhoIsTheMoleAlertLetterLabel>
+  <LastAutumn_WhoIsTheMoleAlertLetterText>起义军通讯电台刚刚收到了来自起义军总部的紧急呼叫信号。对方似乎有关于刚抵达殖民地的工程院实习生的重要情报，请尽快打开起义军通讯电台查看。</LastAutumn_WhoIsTheMoleAlertLetterText>
+
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line1>紧急情况，指挥官——我们安插在王都的线人刚发来一条加急密报</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line1>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line2>刚刚派到 143 工程“镀金”的那四名工程院实习生里，混进了一名王国内鬼</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line2>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line3>线人没来得及弄清具体是谁，但对方此行的目的非常明确：暗中监视你们，搜集你们与起义军联络的证据</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line3>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line4>盯紧这四个实习生的日常动向。真内鬼肯定按捺不住——他们可能会偷偷靠近起义军电台记录频道、绘制供暖管道地图、检查科研进度，甚至潜入储藏区破坏你们的武器</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line4>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5>一旦揪出内鬼，你可以直接逮捕或者就地处决。放心，王国绝不敢为了一个秘密探子撕破脸，不管内鬼出了什么事，这份实习委托都会照常进行，穿梭机接走其余三人后就会直接起飞</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6>但千万别放着内鬼照常离开——要是让对方把证据带回王都，王国对你们的态度可就没法收场了</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6>
+
+  <LastAutumn_WhoIsTheMoleIntelAppendix>【起义军密报】起义军认为这 4 名实习生中混进了一名王国内鬼。请密切观察他们的异常举动（记录频道、绘制管道地图、检查科研进度或破坏武器）。\n\n你可以选择逮捕或直接杀死内鬼——无论内鬼发生什么都不会导致任务失败，穿梭机抵达后只要其余 3 名实习生登机就会自动起飞。但如果放任内鬼照常离开，王国将发现你与起义军联络的证据（王国好感度 -{0}）。</LastAutumn_WhoIsTheMoleIntelAppendix>
+
+  <LastAutumn_WhoIsTheMoleEscapedLabel>内鬼带走了情报</LastAutumn_WhoIsTheMoleEscapedLabel>
+  <LastAutumn_WhoIsTheMoleEscapedShuttleText>混在工程院实习生中的王国内鬼 {0} 已乘坐穿梭机照常离开，并将你与起义军暗中联络的证据带回了王都！鼠族王国的好感度下降了 {1} 点。</LastAutumn_WhoIsTheMoleEscapedShuttleText>
+  <LastAutumn_WhoIsTheMoleEscapedMapText>混在工程院实习生中的王国内鬼 {0} 已经离开殖民地，并将你与起义军暗中联络的证据带回了王都！鼠族王国的好感度下降了 {1} 点。</LastAutumn_WhoIsTheMoleEscapedMapText>
+</LanguageData>

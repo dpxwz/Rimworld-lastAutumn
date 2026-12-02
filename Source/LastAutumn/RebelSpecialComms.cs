@@ -8,7 +8,8 @@ public enum RebelSpecialCommsKind
     IntroRebelRadio = 1,
     GhostParcelIntact = 2,
     GhostParcelOpened = 3,
-    GhostParcelIncomplete = 4
+    GhostParcelIncomplete = 4,
+    WhoIsTheMoleAlert = 5
 }
 
 public sealed class PendingRebelSpecialComms : IExposable

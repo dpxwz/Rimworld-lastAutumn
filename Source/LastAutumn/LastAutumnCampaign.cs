@@ -25,6 +25,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int RebelContactDelayTicks = 3 * GenDate.TicksPerDay;
     private const int RebelDeliveryDelayTicks = GenDate.TicksPerDay;
     private const int GrayAccompliceDelayTicks = GenDate.TicksPerDay;
+    private const int WhoIsTheMoleRollIntervalTicks = GenDate.TicksPerDay;
+    private const float WhoIsTheMoleDailyChance = 0.15f;
 
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
@@ -71,6 +73,9 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool blindSpotRelayIssued;
     private bool blindSpotRelayResolved;
     private bool switchThePrinceIssued;
+    private bool whoIsTheMoleTriggered;
+    private bool whoIsTheMoleRetired;
+    private int whoIsTheMoleNextRollTick = -1;
     private bool royalHearingUnlocked;
     private bool royalHearingPending;
     private bool royalHearingAppliedForBlueprint;
@@ -127,7 +132,16 @@ public sealed class LastAutumnCampaign : GameComponent
         if (comms == null)
             return;
 
-        pendingRebelSpecialComms.Remove(comms);
+        bool removed = pendingRebelSpecialComms.Remove(comms);
+        if (removed && comms.Kind == RebelSpecialCommsKind.WhoIsTheMoleAlert)
+            WhoIsTheMoleUtility.NotifyAllActiveQuestsIntelDelivered();
+    }
+    internal void RemovePendingRebelSpecialComms(RebelSpecialCommsKind kind)
+    {
+        if (kind == RebelSpecialCommsKind.None)
+            return;
+
+        pendingRebelSpecialComms.RemoveAll(c => c == null || c.Kind == kind);
     }
     internal bool GhostParcelIssued => ghostParcelIssued;
     internal bool GhostParcelCompleted => ghostParcelCompleted;
@@ -154,9 +168,14 @@ public sealed class LastAutumnCampaign : GameComponent
         if (!grayAccompliceResolved)
         {
             if (grayAccompliceIssued && !HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_GrayAccomplice))
+            {
                 grayAccompliceResolved = true;
+                EnsureWhoIsTheMoleScheduled();
+            }
             else
+            {
                 return RebelQuestOfferKind.None;
+            }
         }
 
         if (!blindSpotRelayIssued)
@@ -249,7 +268,24 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             grayAccompliceIssued = true;
             grayAccompliceResolved = true;
+            EnsureWhoIsTheMoleScheduled();
         }
+    }
+
+    private void EnsureWhoIsTheMoleScheduled()
+    {
+        if (whoIsTheMoleTriggered || whoIsTheMoleRetired || !grayAccompliceResolved)
+            return;
+
+        if (currentChapter?.number >= 4)
+        {
+            whoIsTheMoleRetired = true;
+            whoIsTheMoleNextRollTick = -1;
+            return;
+        }
+
+        if (whoIsTheMoleNextRollTick < 0)
+            whoIsTheMoleNextRollTick = Find.TickManager.TicksGame + WhoIsTheMoleRollIntervalTicks;
     }
 
     internal Quest TryStartBlindSpotRelayQuest(Map preferredMap = null)
@@ -672,6 +708,9 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref blindSpotRelayIssued, "blindSpotRelayIssued");
         Scribe_Values.Look(ref blindSpotRelayResolved, "blindSpotRelayResolved");
         Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
+        Scribe_Values.Look(ref whoIsTheMoleTriggered, "whoIsTheMoleTriggered");
+        Scribe_Values.Look(ref whoIsTheMoleRetired, "whoIsTheMoleRetired");
+        Scribe_Values.Look(ref whoIsTheMoleNextRollTick, "whoIsTheMoleNextRollTick", -1);
         Scribe_Values.Look(ref royalHearingUnlocked, "royalHearingUnlocked");
         Scribe_Values.Look(ref royalHearingAppliedForBlueprint, "royalHearingAppliedForBlueprint");
         Scribe_Values.Look(ref royalHearingInteriorIssued, "royalHearingInteriorIssued");
@@ -757,6 +796,13 @@ public sealed class LastAutumnCampaign : GameComponent
                     quest.GetFirstPartOfType<QuestPart_SwitchThePrince>()?.RefreshDescription();
             }
 
+            if (quest.root == LastAutumnDefs.LastAutumn_WhoIsTheMole && !IsDebugTriggeredQuest(quest))
+            {
+                whoIsTheMoleTriggered = true;
+                whoIsTheMoleRetired = true;
+                whoIsTheMoleNextRollTick = -1;
+            }
+
             if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals)
                 royalHearingUnlocked = true;
 
@@ -824,6 +870,16 @@ public sealed class LastAutumnCampaign : GameComponent
             blindSpotRelayResolved = true;
         }
 
+        if (currentChapter?.number >= 4)
+        {
+            whoIsTheMoleRetired = true;
+            whoIsTheMoleNextRollTick = -1;
+        }
+        else if (grayAccompliceResolved)
+        {
+            EnsureWhoIsTheMoleScheduled();
+        }
+
         mineralProspectingPending = !mineralProspectingIssued && ScenPart_LastAutumn.IsEnabled;
         weatherDetectionPending = !weatherDetectionIssued && ScenPart_LastAutumn.IsEnabled;
         if (!royalHearingUnlocked && currentChapter?.number == 2 && tower?.Spawned == true &&
@@ -846,7 +902,60 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueProject141Recovery();
         TryTriggerRebelDelivery();
         TryIssueGrayAccompliceQuest();
+        TryRollWhoIsTheMoleQuest();
         KingdomRecruitmentUtility.ProcessPendingArrivals(this);
+    }
+
+    private void TryRollWhoIsTheMoleQuest()
+    {
+        if (whoIsTheMoleTriggered || whoIsTheMoleRetired || !grayAccompliceResolved)
+            return;
+
+        if (currentChapter?.number >= 4)
+        {
+            whoIsTheMoleRetired = true;
+            whoIsTheMoleNextRollTick = -1;
+            return;
+        }
+
+        if (whoIsTheMoleNextRollTick < 0)
+        {
+            whoIsTheMoleNextRollTick = Find.TickManager.TicksGame + WhoIsTheMoleRollIntervalTicks;
+            return;
+        }
+
+        if (Find.TickManager.TicksGame < whoIsTheMoleNextRollTick)
+            return;
+
+        whoIsTheMoleNextRollTick = Find.TickManager.TicksGame + WhoIsTheMoleRollIntervalTicks;
+
+        if (KingdomIsHostile || HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_AcademyInterns))
+            return;
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        QuestScriptDef questDef = LastAutumnDefs.LastAutumn_WhoIsTheMole;
+        if (map == null || questDef == null)
+            return;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        if (!Rand.Chance(WhoIsTheMoleDailyChance))
+            return;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
+        if (quest?.GetFirstPartOfType<QuestPart_WhoIsTheMole>() == null)
+            return;
+
+        Find.QuestManager.Add(quest);
+        whoIsTheMoleTriggered = true;
+        whoIsTheMoleRetired = true;
+        whoIsTheMoleNextRollTick = -1;
+        if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
+            QuestUtility.SendLetterQuestAvailable(quest);
     }
 
     private void TryIssueGrayAccompliceQuest()
@@ -1172,6 +1281,11 @@ public sealed class LastAutumnCampaign : GameComponent
             winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
         if (next.number >= 4 && !winterTaxIssued)
             winterTaxIssued = true;
+        if (next.number >= 4)
+        {
+            whoIsTheMoleRetired = true;
+            whoIsTheMoleNextRollTick = -1;
+        }
         if (next.number == 4 && !project141Issued)
             project141Pending = true;
 

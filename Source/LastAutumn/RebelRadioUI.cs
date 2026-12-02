@@ -97,6 +97,16 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4"
     };
 
+    private static readonly string[] WhoIsTheMoleAlertLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line1",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line2",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line3",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line4",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6"
+    };
+
     private static readonly string[] BlindSpotRelayOfferLineKeys =
     {
         "LastAutumn_BlindSpotRelay_Offer_Line1",
@@ -226,6 +236,10 @@ public sealed class Dialog_RebelRadio : Window
 
             case RebelSpecialCommsKind.GhostParcelIncomplete:
                 AddResumableCommsLines(campaign, comms, GhostParcelIncompleteLineKeys, TextTone.Normal);
+                break;
+
+            case RebelSpecialCommsKind.WhoIsTheMoleAlert:
+                AddResumableCommsLines(campaign, comms, WhoIsTheMoleAlertLineKeys, TextTone.Normal);
                 break;
         }
     }
