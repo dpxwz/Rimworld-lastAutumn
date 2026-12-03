@@ -690,6 +690,7 @@ public sealed class LastAutumnCampaign : GameComponent
             kingdom = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def));
             Find.FactionManager.Add(kingdom);
         }
+        PermanentEnemyFactions.EnforceAllHostileRelations();
         return kingdom;
     }
 
@@ -713,6 +714,7 @@ public sealed class LastAutumnCampaign : GameComponent
             Find.FactionManager.Add(rebels);
         }
         EnsureRebelGoodwillEnabled(rebels);
+        PermanentEnemyFactions.EnforceAllHostileRelations();
         return rebels;
     }
 
@@ -841,6 +843,7 @@ public sealed class LastAutumnCampaign : GameComponent
 
     public override void FinalizeInit()
     {
+        PermanentEnemyFactions.EnforceAllHostileRelations();
         bool needsDeserterSchedule = currentChapter?.number >= 2 && deserterQuestTick < 0 && !deserterQuestIssued;
         bool needsWinterTaxSchedule = currentChapter?.number == 3 && winterTaxTick < 0 && !winterTaxIssued;
         foreach (Quest quest in Find.QuestManager.QuestsListForReading)

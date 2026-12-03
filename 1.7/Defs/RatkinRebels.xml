@@ -117,6 +117,13 @@
         <Sanguophage MayRequire="Ludeon.RimWorld.Biotech">0</Sanguophage>
       </xenotypeChances>
     </xenotypeSet>
+    <modExtensions>
+      <li Class="LastAutumn.PermanentEnemyFactions">
+        <factions>
+          <li>Rakinia</li>
+        </factions>
+      </li>
+    </modExtensions>
   </FactionDef>
 
   <PawnKindDef ParentName="RKCombatantBase">
