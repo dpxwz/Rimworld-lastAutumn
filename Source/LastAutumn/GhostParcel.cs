@@ -21,6 +21,7 @@ public enum GhostParcelOutcome
 public sealed class QuestNode_GhostParcel : QuestNode
 {
     internal const int CrateCount = 3;
+    internal const int FailGoodwillPenalty = 20;
     internal const int SearchersDelayTicks = GenDate.TicksPerDay;
     internal const int CourierDelayTicks = 3 * GenDate.TicksPerDay;
     internal const int MinSearchDurationTicks = 6 * GenDate.TicksPerHour;
@@ -76,6 +77,7 @@ public sealed class QuestPart_GhostParcel : QuestPartActivable
     private bool courierTriggered;
     private Pawn courier;
     private bool resolved;
+    private bool failGoodwillPenaltyApplied;
     private GhostParcelOutcome outcome;
 
     public override IEnumerable<Faction> InvolvedFactions
@@ -526,6 +528,9 @@ public sealed class QuestPart_GhostParcel : QuestPartActivable
         resolved = true;
         outcome = resolvedOutcome;
 
+        if (resolvedOutcome == GhostParcelOutcome.Incomplete)
+            ApplyFailureGoodwillPenaltyOnce(lookTargetPawn);
+
         Current.Game?.GetComponent<LastAutumnCampaign>()?.NotifyGhostParcelCompleted(quest, resolvedOutcome);
 
         string msgKey = resolvedOutcome switch
@@ -551,6 +556,31 @@ public sealed class QuestPart_GhostParcel : QuestPartActivable
         Disable();
     }
 
+    private void ApplyFailureGoodwillPenaltyOnce(Pawn lookTargetPawn = null)
+    {
+        if (failGoodwillPenaltyApplied)
+            return;
+
+        failGoodwillPenaltyApplied = true;
+        HistoryEventDef reason = LastAutumnDefs.LastAutumn_GhostParcelFailed
+            ?? DefDatabase<HistoryEventDef>.GetNamedSilentFail("LastAutumn_GhostParcelFailed");
+        GlobalTargetInfo? look = lookTargetPawn?.Spawned == true
+            ? (GlobalTargetInfo?)new GlobalTargetInfo(lookTargetPawn)
+            : null;
+        LastAutumnCampaign.TryAffectRebelGoodwill(
+            -QuestNode_GhostParcel.FailGoodwillPenalty,
+            reason,
+            look,
+            rebels);
+    }
+
+    public override void Cleanup()
+    {
+        base.Cleanup();
+        if (quest != null && quest.State == QuestState.EndedFailed)
+            ApplyFailureGoodwillPenaltyOnce(courier);
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -567,6 +597,7 @@ public sealed class QuestPart_GhostParcel : QuestPartActivable
         Scribe_Values.Look(ref courierTriggered, "courierTriggered");
         Scribe_References.Look(ref courier, "courier");
         Scribe_Values.Look(ref resolved, "resolved");
+        Scribe_Values.Look(ref failGoodwillPenaltyApplied, "failGoodwillPenaltyApplied");
         Scribe_Values.Look(ref outcome, "outcome", GhostParcelOutcome.None);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)

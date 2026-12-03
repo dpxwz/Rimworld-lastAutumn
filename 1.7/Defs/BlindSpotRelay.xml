@@ -188,4 +188,9 @@
     <defName>LastAutumn_WeatherStationCommissariatEscaped</defName>
     <label>Kingdom border weather station Commissariat guard escaped to report attack</label>
   </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_BlindSpotRelayFailed</defName>
+    <label>failed to install rebel signal relay</label>
+  </HistoryEventDef>
 </Defs>

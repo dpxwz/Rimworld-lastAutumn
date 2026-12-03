@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_BlindSpotRelayName>盲区中继</LastAutumn_BlindSpotRelayName>
-  <LastAutumn_BlindSpotRelayDescription>鼠族起义军希望借助 {0} 附近的一处王都边境气象站来扩大对 14x 工程相关通讯的监听范围。他们要求你派遣殖民者潜入该气象站，并在站内的气象检测装置上安装一套信号转发装置。\n\n气象站内固定有两名正在巡逻的鼠族王国督军队成员。每次被督军队看见，对方都会严厉警告你立刻离开，并从第二次被看见起扣除鼠族王国好感度；若殖民者在与气象检测装置互动时被发现，好感度将大幅下降。主动攻击督军队不会立即触发正常的阵营好感惩罚，但一旦有一名督军队队员死亡或倒地，其余成员会立即试图逃离地图，只有在他们成功逃脱后才会结算阵营好感下降。若任务期间鼠族王国转为敌对，增援部队将每 6 小时抵达一次直到你离开地图。\n\n此任务不提供额外奖励。派遣任意殖民者接近气象检测装置并右键选择「安装转发器」，完成安装即可达成任务目标。</LastAutumn_BlindSpotRelayDescription>
+  <LastAutumn_BlindSpotRelayDescription>鼠族起义军希望借助 {0} 附近的一处王都边境气象站来扩大对 14x 工程相关通讯的监听范围。他们要求你派遣殖民者潜入该气象站，并在站内的气象检测装置上安装一套信号转发装置。\n\n气象站内固定有两名正在巡逻的鼠族王国督军队成员。每次被督军队看见，对方都会严厉警告你立刻离开，并从第二次被看见起扣除鼠族王国好感度；若殖民者在与气象检测装置互动时被发现，好感度将大幅下降。主动攻击督军队不会立即触发正常的阵营好感惩罚，但一旦有一名督军队队员死亡或倒地，其余成员会立即试图逃离地图，只有在他们成功逃脱后才会结算阵营好感下降。若任务期间鼠族王国转为敌对，增援部队将每 6 小时抵达一次直到你离开地图。\n\n此任务不提供额外奖励。派遣任意殖民者接近气象检测装置并右键选择「安装转发器」，完成安装即可达成任务目标。注意：该站点仅可进入一次；若在完成安装前离开地图，站点将被移除且任务直接失败。</LastAutumn_BlindSpotRelayDescription>
 
   <LastAutumn_BlindSpotRelay_Offer_Line1>正好有桩活儿需要你们帮一把</LastAutumn_BlindSpotRelay_Offer_Line1>
   <LastAutumn_BlindSpotRelay_Offer_Line2>我们一直在监听 14x 工程相关的王国加密频段，但 143 工程这一带刚好落在监听盲区里</LastAutumn_BlindSpotRelay_Offer_Line2>
@@ -26,6 +26,8 @@
   <LastAutumn_BlindSpotRelaySuccessText>你已成功在王都边境气象站的气象检测装置上安装了信号转发器。起义军确认已收到稳定的中继监听信号，对 14x 工程相关通讯的监听能力得到了显著强化。</LastAutumn_BlindSpotRelaySuccessText>
   <LastAutumn_BlindSpotRelayDeviceDestroyedLabel>任务失败：气象检测装置被毁</LastAutumn_BlindSpotRelayDeviceDestroyedLabel>
   <LastAutumn_BlindSpotRelayDeviceDestroyedText>王都边境气象站内的气象检测装置在安装信号转发器前已被摧毁，任务「盲区中继」失败。</LastAutumn_BlindSpotRelayDeviceDestroyedText>
+  <LastAutumn_BlindSpotRelayAbandonedLabel>任务失败：撤离边境气象站</LastAutumn_BlindSpotRelayAbandonedLabel>
+  <LastAutumn_BlindSpotRelayAbandonedText>你在完成信号转发器安装前离开了王都边境气象站，该站点已被封锁移除，任务「盲区中继」失败。</LastAutumn_BlindSpotRelayAbandonedText>
 
   <LastAutumn_WeatherStationGuardFallbackName>督军队队员</LastAutumn_WeatherStationGuardFallbackName>
   <LastAutumn_WeatherStationFirstSightWarning>警告：督军队队员{0}看见了{1}，并警告其应立即离开此地！再次被看见将导致鼠族王国好感度下降。</LastAutumn_WeatherStationFirstSightWarning>

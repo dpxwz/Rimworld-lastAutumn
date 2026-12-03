@@ -45,4 +45,9 @@
     <driverClass>LastAutumn.JobDriver_TalkToGhostParcelCourier</driverClass>
     <reportString>approaching TargetA to talk.</reportString>
   </JobDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_GhostParcelFailed</defName>
+    <label>failed to deliver rebel parcel crates</label>
+  </HistoryEventDef>
 </Defs>

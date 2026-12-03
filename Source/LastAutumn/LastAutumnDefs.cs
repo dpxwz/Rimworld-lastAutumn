@@ -71,6 +71,10 @@ public static class LastAutumnDefs
     public static HistoryEventDef LastAutumn_WeatherStationTrespassWarning;
     public static HistoryEventDef LastAutumn_WeatherStationCaughtTampering;
     public static HistoryEventDef LastAutumn_WeatherStationCommissariatEscaped;
+    public static HistoryEventDef LastAutumn_GhostParcelFailed;
+    public static HistoryEventDef LastAutumn_GrayAccompliceFailed;
+    public static HistoryEventDef LastAutumn_GrayAccompliceExpired;
+    public static HistoryEventDef LastAutumn_BlindSpotRelayFailed;
     public static ThingDef LastAutumn_ManualCoalDrill;
     public static ThingDef LastAutumn_GearedCoalDrill;
     public static JobDef LastAutumn_OperateCoalDrill;

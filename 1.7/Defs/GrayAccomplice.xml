@@ -35,4 +35,14 @@
     <driverClass>LastAutumn.JobDriver_TalkToGrayAccompliceSearcher</driverClass>
     <reportString>approaching TargetA to talk.</reportString>
   </JobDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_GrayAccompliceFailed</defName>
+    <label>failed to shelter rebel intelligence agent</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_GrayAccompliceExpired</defName>
+    <label>ignored rebel shelter request</label>
+  </HistoryEventDef>
 </Defs>

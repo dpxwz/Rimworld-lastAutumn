@@ -19,6 +19,8 @@ public sealed class IncidentWorker_RebelDelivery : IncidentWorker, IDebugForceEx
         if (parms?.target is not Map map || LastAutumnDefs.LastAutumn_RebelRadio == null)
             return false;
 
+        LastAutumnCampaign.GetOrCreateRebelFaction();
+
         IntVec3 landingCell = DropCellFinder.TradeDropSpot(map);
         if (!landingCell.IsValid)
             landingCell = DropCellFinder.RandomDropSpot(map);

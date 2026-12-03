@@ -21,6 +21,7 @@ public sealed class QuestNode_GrayAccomplice : QuestNode
     internal const int MinSearcherCount = 2;
     internal const int MaxSearcherCount = 3;
     internal const int FallbackComponentSpacerCount = 10;
+    internal const int FailGoodwillPenalty = 20;
 
     private const int MinWoundCount = 4;
     private const int MaxWoundCount = 6;
@@ -341,6 +342,7 @@ public sealed class QuestPart_GrayAccomplice : QuestPartActivable
     private bool secondBatchTriggered;
     private bool resolved;
     private bool campaignNotified;
+    private bool failGoodwillPenaltyApplied;
 
     private string ResolvedAgentName =>
         !string.IsNullOrEmpty(agentName) ? agentName : (agent?.Name?.ToStringShort ?? agent?.LabelShort ?? "");
@@ -660,10 +662,33 @@ public sealed class QuestPart_GrayAccomplice : QuestPartActivable
             relatedFaction: rebels ?? LastAutumnCampaign.FindRebelFaction(),
             quest: quest);
 
+        ApplyFailureGoodwillPenaltyOnce(expiredWithoutAccept: false);
         NotifyCampaignResolvedOnce();
         if (quest?.State == QuestState.Ongoing)
             quest.End(QuestEndOutcome.Fail, sendLetter: false);
         Disable();
+    }
+
+    private void ApplyFailureGoodwillPenaltyOnce(bool expiredWithoutAccept)
+    {
+        if (failGoodwillPenaltyApplied)
+            return;
+
+        failGoodwillPenaltyApplied = true;
+        HistoryEventDef reason = expiredWithoutAccept
+            ? (LastAutumnDefs.LastAutumn_GrayAccompliceExpired
+                ?? DefDatabase<HistoryEventDef>.GetNamedSilentFail("LastAutumn_GrayAccompliceExpired")
+                ?? LastAutumnDefs.LastAutumn_GrayAccompliceFailed)
+            : (LastAutumnDefs.LastAutumn_GrayAccompliceFailed
+                ?? DefDatabase<HistoryEventDef>.GetNamedSilentFail("LastAutumn_GrayAccompliceFailed"));
+        GlobalTargetInfo? look = agent != null && !agent.Destroyed && agent.Spawned
+            ? (GlobalTargetInfo?)new GlobalTargetInfo(agent)
+            : null;
+        LastAutumnCampaign.TryAffectRebelGoodwill(
+            -QuestNode_GrayAccomplice.FailGoodwillPenalty,
+            reason,
+            look,
+            rebels);
     }
 
     internal static bool ShouldGrantPrefabricatedMaterialBlueprint(out ThingDef techprintDef)
@@ -742,6 +767,9 @@ public sealed class QuestPart_GrayAccomplice : QuestPartActivable
         }
 
         // Always mark resolved when the quest ends (including offer expiry or failure) so subsequent rebel quests unlock.
+        if (quest != null && (quest.State == QuestState.EndedOfferExpired || quest.State == QuestState.EndedFailed))
+            ApplyFailureGoodwillPenaltyOnce(expiredWithoutAccept: quest.State == QuestState.EndedOfferExpired);
+
         if (quest != null && quest.State != QuestState.Ongoing && quest.State != QuestState.NotYetAccepted)
             NotifyCampaignResolvedOnce();
     }
@@ -771,6 +799,7 @@ public sealed class QuestPart_GrayAccomplice : QuestPartActivable
         Scribe_Values.Look(ref secondBatchTriggered, "secondBatchTriggered");
         Scribe_Values.Look(ref resolved, "resolved");
         Scribe_Values.Look(ref campaignNotified, "campaignNotified");
+        Scribe_Values.Look(ref failGoodwillPenaltyApplied, "failGoodwillPenaltyApplied");
     }
 }
 

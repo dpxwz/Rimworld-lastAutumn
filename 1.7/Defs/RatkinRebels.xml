@@ -19,6 +19,7 @@
     <canRequestTraders>false</canRequestTraders>
     <canRequestMilitaryAid>false</canRequestMilitaryAid>
     <canRequestOrbitalTrader>false</canRequestOrbitalTrader>
+    <hideGiftingInHostilityText>true</hideGiftingInHostilityText>
     <naturalEnemy>false</naturalEnemy>
     <permanentEnemy>false</permanentEnemy>
     <mustStartOneEnemy>false</mustStartOneEnemy>

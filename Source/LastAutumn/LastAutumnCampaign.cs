@@ -514,8 +514,12 @@ public sealed class LastAutumnCampaign : GameComponent
     internal void SetRebelContactChoice(RebelContactChoice choice)
     {
         rebelContactChoice = choice;
-        if (choice == RebelContactChoice.Accepted && !rebelDeliveryIssued && rebelDeliveryTick < 0)
-            rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
+        if (choice == RebelContactChoice.Accepted)
+        {
+            GetOrCreateRebelFaction();
+            if (!rebelDeliveryIssued && rebelDeliveryTick < 0)
+                rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
+        }
     }
     internal PendingKingdomSpecialComms GetOrScheduleActiveSpecialComms()
     {
@@ -667,7 +671,42 @@ public sealed class LastAutumnCampaign : GameComponent
             rebels = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def));
             Find.FactionManager.Add(rebels);
         }
+        EnsureRebelGoodwillEnabled(rebels);
         return rebels;
+    }
+
+    internal static void EnsureRebelGoodwillEnabled(Faction rebels)
+    {
+        if (rebels == null || rebels.IsPlayer)
+            return;
+
+        // Keep def.hidden=true during worldgen so RimWorld never spawns world-map settlements,
+        // then unhide the runtime instance once the player engages with the rebels so native goodwill works.
+        if (rebels.Hidden)
+            rebels.hidden = false;
+
+        if (Faction.OfPlayer != null && rebels.RelationWith(Faction.OfPlayer, allowNull: true) == null)
+            rebels.TryMakeInitialRelationsWith(Faction.OfPlayer);
+    }
+
+    internal static bool TryAffectRebelGoodwill(
+        int delta,
+        HistoryEventDef reason,
+        GlobalTargetInfo? lookTarget = null,
+        Faction preferredRebels = null)
+    {
+        Faction rebels = preferredRebels ?? GetOrCreateRebelFaction();
+        if (rebels == null || rebels.IsPlayer || Faction.OfPlayer == null)
+            return false;
+
+        EnsureRebelGoodwillEnabled(rebels);
+        return Faction.OfPlayer.TryAffectGoodwillWith(
+            rebels,
+            delta,
+            canSendMessage: true,
+            canSendHostilityLetter: true,
+            reason: reason,
+            lookTarget: lookTarget);
     }
 
     public override void ExposeData()
@@ -863,6 +902,13 @@ public sealed class LastAutumnCampaign : GameComponent
 
         if (rebelContactChoice == RebelContactChoice.Accepted && !rebelDeliveryIssued && rebelDeliveryTick < 0)
             rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
+
+        if (rebelContactChoice == RebelContactChoice.Accepted || rebelDeliveryIssued ||
+            ghostParcelIssued || grayAccompliceIssued || blindSpotRelayIssued ||
+            switchThePrinceIssued || whoIsTheMoleTriggered)
+        {
+            EnsureRebelGoodwillEnabled(FindRebelFaction());
+        }
 
         if (switchThePrinceIssued && !grayAccompliceIssued)
         {

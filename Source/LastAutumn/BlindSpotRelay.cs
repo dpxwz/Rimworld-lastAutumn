@@ -13,6 +13,8 @@ namespace LastAutumn;
 
 public sealed class QuestNode_BlindSpotRelay : QuestNode
 {
+    internal const int FailGoodwillPenalty = 20;
+
     protected override bool TestRunInt(Slate slate) =>
         ScenPart_LastAutumn.IsEnabled &&
         LastAutumnDefs.Rakinia != null &&
@@ -45,6 +47,7 @@ public sealed class QuestPart_BlindSpotRelay : QuestPartActivable
     internal Site_BorderWeatherStation site;
 
     private bool campaignNotified;
+    private bool failGoodwillPenaltyApplied;
 
     public override IEnumerable<GlobalTargetInfo> QuestLookTargets
     {
@@ -99,6 +102,7 @@ public sealed class QuestPart_BlindSpotRelay : QuestPartActivable
             threatPoints: 0f,
             worldObjectDef: LastAutumnDefs.LastAutumn_BorderWeatherStationSite);
         site.doorsAlwaysOpenForPlayerPawns = true;
+        site.forceRemoveWorldObjectWhenMapRemoved = true;
         site.linkedQuest = quest;
         QuestUtility.AddQuestTag(ref site.questTags, siteTag);
         Find.WorldObjects.Add(site);
@@ -134,6 +138,7 @@ public sealed class QuestPart_BlindSpotRelay : QuestPartActivable
 
         if (quest?.State == QuestState.Ongoing)
         {
+            ApplyFailureGoodwillPenaltyOnce();
             Find.LetterStack?.ReceiveLetter(
                 "LastAutumn_BlindSpotRelayDeviceDestroyedLabel".Translate(),
                 "LastAutumn_BlindSpotRelayDeviceDestroyedText".Translate(),
@@ -143,6 +148,45 @@ public sealed class QuestPart_BlindSpotRelay : QuestPartActivable
                 quest: quest);
             quest.End(QuestEndOutcome.Fail, sendLetter: false);
         }
+    }
+
+    internal void NotifyAbandonedMap()
+    {
+        if (site != null)
+            site.questEndedAwaitingExit = true;
+
+        NotifyCampaignResolvedOnce();
+
+        if (quest?.State == QuestState.Ongoing)
+        {
+            ApplyFailureGoodwillPenaltyOnce();
+            Find.LetterStack?.ReceiveLetter(
+                "LastAutumn_BlindSpotRelayAbandonedLabel".Translate(),
+                "LastAutumn_BlindSpotRelayAbandonedText".Translate(),
+                LetterDefOf.NegativeEvent,
+                site?.Spawned == true ? new LookTargets(site) : LookTargets.Invalid,
+                relatedFaction: rebels ?? LastAutumnCampaign.FindRebelFaction(),
+                quest: quest);
+            quest.End(QuestEndOutcome.Fail, sendLetter: false);
+        }
+    }
+
+    private void ApplyFailureGoodwillPenaltyOnce()
+    {
+        if (failGoodwillPenaltyApplied)
+            return;
+
+        failGoodwillPenaltyApplied = true;
+        HistoryEventDef reason = LastAutumnDefs.LastAutumn_BlindSpotRelayFailed
+            ?? DefDatabase<HistoryEventDef>.GetNamedSilentFail("LastAutumn_BlindSpotRelayFailed");
+        GlobalTargetInfo? look = site?.Spawned == true
+            ? (GlobalTargetInfo?)new GlobalTargetInfo(site)
+            : null;
+        LastAutumnCampaign.TryAffectRebelGoodwill(
+            -QuestNode_BlindSpotRelay.FailGoodwillPenalty,
+            reason,
+            look,
+            rebels);
     }
 
     private void NotifyCampaignResolvedOnce()
@@ -157,6 +201,9 @@ public sealed class QuestPart_BlindSpotRelay : QuestPartActivable
     public override void Cleanup()
     {
         base.Cleanup();
+        if (quest != null && quest.State == QuestState.EndedFailed)
+            ApplyFailureGoodwillPenaltyOnce();
+
         if (quest != null && quest.State != QuestState.Ongoing && quest.State != QuestState.NotYetAccepted)
             NotifyCampaignResolvedOnce();
 
@@ -177,8 +224,12 @@ public sealed class QuestPart_BlindSpotRelay : QuestPartActivable
         Scribe_References.Look(ref rebels, "rebels");
         Scribe_References.Look(ref site, "site");
         Scribe_Values.Look(ref campaignNotified, "campaignNotified");
+        Scribe_Values.Look(ref failGoodwillPenaltyApplied, "failGoodwillPenaltyApplied");
         if (Scribe.mode == LoadSaveMode.PostLoadInit && site != null)
+        {
             site.linkedQuest = quest;
+            site.forceRemoveWorldObjectWhenMapRemoved = true;
+        }
     }
 }
 
@@ -224,14 +275,17 @@ public sealed class Site_BorderWeatherStation : Site
             return false;
         }
 
-        QuestPart_BlindSpotRelay questPart = FindQuestPart();
-        bool ended = questEndedAwaitingExit ||
-                     questPart == null ||
-                     questPart.quest == null ||
-                     questPart.quest.State != QuestState.Ongoing;
-
-        alsoRemoveWorldObject = ended;
+        // The border weather station can only be entered once; leaving always removes the site.
+        alsoRemoveWorldObject = true;
         return true;
+    }
+
+    public override void Notify_MyMapRemoved(Map map)
+    {
+        base.Notify_MyMapRemoved(map);
+        QuestPart_BlindSpotRelay questPart = FindQuestPart();
+        if (!questEndedAwaitingExit && questPart?.quest?.State == QuestState.Ongoing)
+            questPart.NotifyAbandonedMap();
     }
 
     public override string GetInspectString()
