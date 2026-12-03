@@ -703,6 +703,9 @@ public sealed class MapComponent_TransferStation : MapComponent
     internal bool CanGuardSee(Pawn guard, IntVec3 targetPos) =>
         SearchVisionOverlayUtility.CanPawnSeeCell(guard, map, targetPos, SpotRadius);
 
+    internal bool CanGuardSeePawn(Pawn guard, Pawn target) =>
+        SearchVisionOverlayUtility.CanPawnSeePawn(guard, map, target, SpotRadius);
+
     internal bool TryFindSeeingGuard(IntVec3 targetPos, out Pawn spotter)
     {
         spotter = null;
@@ -710,6 +713,22 @@ public sealed class MapComponent_TransferStation : MapComponent
         {
             Pawn guard = guards[i];
             if (CanGuardSee(guard, targetPos))
+            {
+                spotter = guard;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    internal bool TryFindSeeingGuardForPawn(Pawn target, out Pawn spotter)
+    {
+        spotter = null;
+        for (int i = 0; i < guards.Count; i++)
+        {
+            Pawn guard = guards[i];
+            if (CanGuardSeePawn(guard, target))
             {
                 spotter = guard;
                 return true;
@@ -781,7 +800,7 @@ public sealed class MapComponent_TransferStation : MapComponent
             if (!IsPerformingIllegalAction(colonist, ticks))
                 continue;
 
-            if (TryFindSeeingGuard(colonist.Position, out Pawn spotter))
+            if (TryFindSeeingGuardForPawn(colonist, out Pawn spotter))
             {
                 lastIllegalActionWarnTick = ticks;
                 string spotterName = spotter.Name?.ToStringShort ?? spotter.LabelShort ?? "";

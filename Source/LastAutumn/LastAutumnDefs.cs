@@ -23,6 +23,12 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_PrefabricatedMaterial;
     [MayRequireRoyalty]
     public static ResearchProjectDef LastAutumn_PrefabricatedMaterialResearch;
+    [MayRequireRoyalty]
+    public static ResearchProjectDef LastAutumn_GuerrillaExperimentalUniforms;
+    public static ThingDef LastAutumn_RatkinGuerrillaStealthCoat;
+    public static AbilityDef LastAutumn_CicadaShell;
+    public static HediffDef LastAutumn_CicadaShellCloak;
+    public static ThingDef LastAutumn_StealthDecoy;
     public static ThingDef LastAutumn_EnergyTowerBlueprintFrame;
     public static ThingDef LastAutumn_EnergyTowerBlueprintBoiler;
     public static ThingDef LastAutumn_EnergyTowerBlueprintCore;
@@ -192,4 +198,12 @@ public static class LastAutumnDefs
     internal static ThingDef ResolvePrefabricatedMaterialTechprintDef() =>
         ResolvePrefabricatedMaterialResearch()?.Techprint
         ?? DefDatabase<ThingDef>.GetNamedSilentFail("Techprint_LastAutumn_PrefabricatedMaterialResearch");
+
+    internal static ResearchProjectDef ResolveGuerrillaExperimentalUniformsResearch() =>
+        LastAutumn_GuerrillaExperimentalUniforms
+        ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("LastAutumn_GuerrillaExperimentalUniforms");
+
+    internal static ThingDef ResolveGuerrillaExperimentalUniformsTechprintDef() =>
+        ResolveGuerrillaExperimentalUniformsResearch()?.Techprint
+        ?? DefDatabase<ThingDef>.GetNamedSilentFail("Techprint_LastAutumn_GuerrillaExperimentalUniforms");
 }

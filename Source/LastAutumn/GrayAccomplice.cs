@@ -952,7 +952,7 @@ public sealed class LordJob_GrayAccompliceSearch : LordJob, ISearchVisionProvide
         for (int i = 0; i < lord.ownedPawns.Count; i++)
         {
             Pawn searcher = lord.ownedPawns[i];
-            if (SearchVisionOverlayUtility.CanPawnSeeCell(searcher, Map, agent.Position, SpotRadius))
+            if (SearchVisionOverlayUtility.CanPawnSeePawn(searcher, Map, agent, SpotRadius))
             {
                 spotter = searcher;
                 return true;

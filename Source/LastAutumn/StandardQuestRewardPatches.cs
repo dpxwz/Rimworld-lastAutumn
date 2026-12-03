@@ -38,16 +38,24 @@ internal static class StandardQuestRewardPatches
     [HarmonyPatch(typeof(TechprintUtility), nameof(TechprintUtility.GetResearchProjectsNeedingTechprintsNow))]
     private static void FilterRewardTechprints(ref IEnumerable<ResearchProjectDef> __result)
     {
-        if (generatingStandardRewards && LastAutumnDefs.ResolvePrefabricatedMaterialResearch() is ResearchProjectDef project)
-            __result = ExcludeProject(__result, project);
+        ResearchProjectDef prefabProject = generatingStandardRewards
+            ? LastAutumnDefs.ResolvePrefabricatedMaterialResearch()
+            : null;
+        ResearchProjectDef experimentalUniformsProject =
+            LastAutumnDefs.ResolveGuerrillaExperimentalUniformsResearch();
+
+        if (prefabProject != null || experimentalUniformsProject != null)
+            __result = ExcludeProjects(__result, prefabProject, experimentalUniformsProject);
     }
 
-    private static IEnumerable<ResearchProjectDef> ExcludeProject(IEnumerable<ResearchProjectDef> projects,
-        ResearchProjectDef excludedProject)
+    private static IEnumerable<ResearchProjectDef> ExcludeProjects(
+        IEnumerable<ResearchProjectDef> projects,
+        ResearchProjectDef excludedProjectA,
+        ResearchProjectDef excludedProjectB)
     {
         foreach (ResearchProjectDef project in projects)
         {
-            if (project != excludedProject)
+            if (project != excludedProjectA && project != excludedProjectB)
                 yield return project;
         }
     }

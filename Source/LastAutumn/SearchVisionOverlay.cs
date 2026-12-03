@@ -33,7 +33,48 @@ internal static class SearchVisionOverlayUtility
 {
     // Forward 120-degree vision cone (±60 degrees around pawn.Rotation).
     internal const float DefaultVisionHalfAngleDegrees = 60f;
+    internal const float StealthCoatSpotRadius = 6f;
     private const float AngleCosEpsilon = 1e-5f;
+
+    internal static bool IsWearingStealthCoat(Pawn pawn)
+    {
+        ThingDef stealthCoatDef = LastAutumnDefs.LastAutumn_RatkinGuerrillaStealthCoat;
+        List<Apparel> worn = pawn?.apparel?.WornApparel;
+        if (stealthCoatDef == null || worn == null)
+            return false;
+
+        for (int i = 0; i < worn.Count; i++)
+        {
+            if (worn[i]?.def == stealthCoatDef)
+                return true;
+        }
+
+        return false;
+    }
+
+    internal static float ResolveSpotRadiusForPawn(Pawn targetPawn, float defaultRadius)
+    {
+        if (defaultRadius <= 0f)
+            return 0f;
+
+        return IsWearingStealthCoat(targetPawn)
+            ? Mathf.Min(defaultRadius, StealthCoatSpotRadius)
+            : defaultRadius;
+    }
+
+    internal static bool CanPawnSeePawn(
+        Pawn viewer,
+        Map map,
+        Pawn target,
+        float defaultRadius,
+        float halfAngleDegrees = DefaultVisionHalfAngleDegrees)
+    {
+        if (target == null || !target.Spawned || target.Map != map || target.IsPsychologicallyInvisible())
+            return false;
+
+        float effectiveRadius = ResolveSpotRadiusForPawn(target, defaultRadius);
+        return CanPawnSeeCell(viewer, map, target.Position, effectiveRadius, halfAngleDegrees);
+    }
 
     internal static bool CanPawnSee(Pawn pawn, Map map) =>
         pawn != null &&

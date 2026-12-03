@@ -389,6 +389,9 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
     internal bool CanGuardSee(Pawn guard, IntVec3 targetPos) =>
         SearchVisionOverlayUtility.CanPawnSeeCell(guard, map, targetPos, SpotRadius);
 
+    internal bool CanGuardSeePawn(Pawn guard, Pawn target) =>
+        SearchVisionOverlayUtility.CanPawnSeePawn(guard, map, target, SpotRadius);
+
     internal bool TryFindSeeingGuard(IntVec3 targetPos, out Pawn spotter)
     {
         spotter = null;
@@ -396,6 +399,22 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
         {
             Pawn guard = guards[i];
             if (CanGuardSee(guard, targetPos))
+            {
+                spotter = guard;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    internal bool TryFindSeeingGuardForPawn(Pawn target, out Pawn spotter)
+    {
+        spotter = null;
+        for (int i = 0; i < guards.Count; i++)
+        {
+            Pawn guard = guards[i];
+            if (CanGuardSeePawn(guard, target))
             {
                 spotter = guard;
                 return true;
@@ -429,7 +448,7 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
             if (!IsInteractingWithWeatherDevice(colonist))
                 continue;
 
-            if (!TryFindSeeingGuard(colonist.Position, out Pawn spotter))
+            if (!TryFindSeeingGuardForPawn(colonist, out Pawn spotter))
                 continue;
 
             currentlySeenColonistIds.Add(colonist.thingIDNumber);
@@ -454,7 +473,7 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
                 continue;
 
             int id = colonist.thingIDNumber;
-            if (!TryFindSeeingGuard(colonist.Position, out Pawn spotter))
+            if (!TryFindSeeingGuardForPawn(colonist, out Pawn spotter))
             {
                 currentlySeenColonistIds.Remove(id);
                 continue;

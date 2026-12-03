@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Royalty generates Techprint_LastAutumn_GuerrillaExperimentalUniforms for this project. -->
+  <!-- Unobtainable via normal traders/quests: excluded by placeholder faction tag, zero commonality, and StandardQuestRewardPatches. -->
+  <ResearchProjectDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>LastAutumn_GuerrillaExperimentalUniforms</defName>
+    <label>guerrilla experimental uniforms</label>
+    <description>Decode experimental Ratkin guerrilla infiltration blueprints to fabricate high-tech stealth outerwear capable of optical cloaking and decoy projection.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>2000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>2</researchViewY>
+    <techprintCount>1</techprintCount>
+    <techprintCommonality>0</techprintCommonality>
+    <techprintMarketValue>1500</techprintMarketValue>
+    <heldByFactionCategoryTags>
+      <li>LastAutumn_UnobtainableTechprint</li>
+    </heldByFactionCategoryTags>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="RK_ApparelMakeableBase">
+    <defName>LastAutumn_RatkinGuerrillaStealthCoat</defName>
+    <label>guerrilla stealth coat</label>
+    <description>An experimental hooded trench coat engineered for Ratkin guerrilla infiltrators. Multi-layered thermal insulation and plasteel-weave lining provide dependable armor and extreme cold protection without hindering mobility, while optical-baffle fibers halve the range at which Kingdom search patrols can spot the wearer (6 tiles instead of 12) and power the Cicada Shell escape module.</description>
+    <tradeTags Inherit="False">
+      <li>LastAutumn_GuerrillaExperimental</li>
+    </tradeTags>
+    <thingCategories>
+      <li>RK_ApparelArmor</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaStealthCoat/GuerrillaStealthCoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker Inherit="False">
+      <researchPrerequisite MayRequire="Ludeon.RimWorld.Royalty">LastAutumn_GuerrillaExperimentalUniforms</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <displayPriority>47284</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Plasteel>50</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <costStuffCount>110</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToMake>38000</WorkToMake>
+      <Mass>3.8</Mass>
+      <Flammability>0.3</Flammability>
+      <StuffEffectMultiplierArmor>0.38</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>2.00</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.25</StuffEffectMultiplierInsulation_Heat>
+      <ArmorRating_Sharp>0.38</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.25</ArmorRating_Heat>
+      <Insulation_Cold>26</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <EquipDelay>2.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <HuntingStealth>0.35</HuntingStealth>
+      <MoveSpeed>0.15</MoveSpeed>
+      <CarryingCapacity>15</CarryingCapacity>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_GuerrillaStealth</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaStealthCoat/GuerrillaStealthCoat</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+      <abilities>
+        <li>LastAutumn_CicadaShell</li>
+      </abilities>
+    </apparel>
+  </ThingDef>
+
+  <AbilityDef>
+    <defName>LastAutumn_CicadaShell</defName>
+    <label>cicada shell</label>
+    <description>Instantly teleport to a visible location within 12 tiles, gaining 5 seconds of invisibility and increased movement speed, while leaving behind a decoy illusion at the original position for 10 seconds to draw enemy attention.</description>
+    <iconPath>UI/Abilities/Invisibility</iconPath>
+    <cooldownTicksRange>7500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <showPsycastEffects>false</showPsycastEffects>
+    <writeCombatLog>false</writeCombatLog>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <label>cicada shell</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0</warmupTime>
+      <range>12</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="LastAutumn.CompProperties_AbilityCicadaShell">
+        <invisibilityHediff>LastAutumn_CicadaShellCloak</invisibilityHediff>
+        <invisibilityDurationTicks>300</invisibilityDurationTicks>
+        <decoyThingDef>LastAutumn_StealthDecoy</decoyThingDef>
+        <decoyDurationTicks>600</decoyDurationTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>LastAutumn_CicadaShellCloak</defName>
+    <label>cicada shell</label>
+    <description>Optical camouflage and kinetic boost triggered by the guerrilla stealth coat. Renders the wearer invisible and increases movement speed for 5 seconds.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility">
+        <visibleToPlayer>true</visibleToPlayer>
+      </li>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.4</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>LastAutumn_StealthDecoy</defName>
+    <label>decoy</label>
+    <thingClass>LastAutumn.StealthDecoy</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <category>Building</category>
+  </ThingDef>
+</Defs>

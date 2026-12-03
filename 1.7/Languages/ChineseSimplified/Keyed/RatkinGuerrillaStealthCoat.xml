@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CicadaShellInvalidCell>无法使用金蝉脱壳：目标位置不可用。</LastAutumn_CicadaShellInvalidCell>
+  <LastAutumn_CicadaShellBlockedCell>无法使用金蝉脱壳：目标位置被阻挡或已被占用。</LastAutumn_CicadaShellBlockedCell>
+  <LastAutumn_CicadaShellNoLineOfSight>无法使用金蝉脱壳：目标位置不在视线范围内。</LastAutumn_CicadaShellNoLineOfSight>
+</LanguageData>
