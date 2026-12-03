@@ -94,11 +94,9 @@
     <maxConcealment>0.5</maxConcealment>
     <entryCutscene>LastAutumn_Chapter5Intro</entryCutscene>
     <randomIncidents>
-      <add>
-        <li>LastAutumn_Whiteout</li>
-      </add>
       <remove>
         <li>LastAutumn_RefugeesArrive</li>
+        <li>LastAutumn_Whiteout</li>
       </remove>
     </randomIncidents>
     <towerGraphic>
