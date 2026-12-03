@@ -195,7 +195,7 @@ public sealed class LastAutumnCampaign : GameComponent
                 return RebelQuestOfferKind.None;
         }
 
-        if (!switchThePrinceIssued)
+        if (!switchThePrinceIssued && !IsProject141RecoveryCompleted())
         {
             return currentChapter?.number >= 3 && LastAutumnDefs.LastAutumn_SwitchThePrince != null
                 ? RebelQuestOfferKind.SwitchThePrince
@@ -203,6 +203,23 @@ public sealed class LastAutumnCampaign : GameComponent
         }
 
         return RebelQuestOfferKind.None;
+    }
+
+    internal bool IsProject141RecoveryCompleted()
+    {
+        QuestScriptDef project141Def = LastAutumnDefs.LastAutumn_Project141Recovery;
+        if (project141Def == null || Find.QuestManager == null)
+            return false;
+
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest != null && quest.root == project141Def && quest.State == QuestState.EndedSuccess)
+                return true;
+        }
+
+        return false;
     }
 
     private bool HasActiveNonDebugQuest(QuestScriptDef questDef)
