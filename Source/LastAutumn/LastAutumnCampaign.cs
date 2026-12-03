@@ -22,6 +22,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
+    private const int SnowpiercerDelayTicks = 7 * GenDate.TicksPerDay;
     private const int RebelContactDelayTicks = 3 * GenDate.TicksPerDay;
     private const int RebelDeliveryDelayTicks = GenDate.TicksPerDay;
     private const int GrayAccompliceDelayTicks = GenDate.TicksPerDay;
@@ -55,6 +56,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool winterTaxIssued;
     private bool project141Issued;
     private bool project141Pending;
+    private int snowpiercerTick = -1;
+    private bool snowpiercerIssued;
     private List<PendingKingdomSpecialComms> pendingSpecialComms = new List<PendingKingdomSpecialComms>();
     private bool introHazelnutCommsScheduled;
     private bool introMetaHintsCommsScheduled;
@@ -219,6 +222,23 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             Quest quest = quests[i];
             if (quest != null && quest.root == project141Def && quest.State == QuestState.EndedSuccess)
+                return true;
+        }
+
+        return false;
+    }
+
+    internal bool IsBlindSpotRelaySucceeded()
+    {
+        QuestScriptDef blindSpotDef = LastAutumnDefs.LastAutumn_BlindSpotRelay;
+        if (blindSpotDef == null || Find.QuestManager == null)
+            return false;
+
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest != null && quest.root == blindSpotDef && quest.State == QuestState.EndedSuccess)
                 return true;
         }
 
@@ -757,6 +777,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref winterTaxIssued, "winterTaxIssued");
         Scribe_Values.Look(ref project141Issued, "project141Issued");
         Scribe_Values.Look(ref project141Pending, "project141Pending");
+        Scribe_Values.Look(ref snowpiercerTick, "snowpiercerTick", -1);
+        Scribe_Values.Look(ref snowpiercerIssued, "snowpiercerIssued");
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
         Scribe_Values.Look(ref introMetaHintsCommsScheduled, "introMetaHintsCommsScheduled");
@@ -873,6 +895,14 @@ public sealed class LastAutumnCampaign : GameComponent
                 whoIsTheMoleNextRollTick = -1;
             }
 
+            if ((quest.root == LastAutumnDefs.LastAutumn_Snowpiercer ||
+                 quest.root == LastAutumnDefs.LastAutumn_SnowpiercerRebel ||
+                 quest.root == LastAutumnDefs.LastAutumn_SnowpiercerIntercept) &&
+                !IsDebugTriggeredQuest(quest))
+            {
+                snowpiercerIssued = true;
+            }
+
             if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals)
                 royalHearingUnlocked = true;
 
@@ -967,6 +997,8 @@ public sealed class LastAutumnCampaign : GameComponent
             NotifyCoreProgress(frame);
         if (!project141Issued && currentChapter?.number >= 4)
             project141Pending = true;
+        if (!snowpiercerIssued && snowpiercerTick < 0 && currentChapter?.number >= 4)
+            snowpiercerTick = Find.TickManager.TicksGame + SnowpiercerDelayTicks;
     }
 
     public override void GameComponentTick()
@@ -977,6 +1009,7 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueRoyalHearingThreeSeals();
         TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
+        TryIssueSnowpiercerQuest();
         TryTriggerRebelDelivery();
         TryIssueGrayAccompliceQuest();
         TryRollWhoIsTheMoleQuest();
@@ -1103,6 +1136,41 @@ public sealed class LastAutumnCampaign : GameComponent
         project141Issued = true;
         project141Pending = false;
         QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    private void TryIssueSnowpiercerQuest()
+    {
+        if (snowpiercerIssued || snowpiercerTick < 0 || Find.TickManager.TicksGame < snowpiercerTick)
+            return;
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        if (map == null)
+            return;
+
+        QuestScriptDef questDef;
+        if (!KingdomIsHostile)
+            questDef = LastAutumnDefs.LastAutumn_Snowpiercer;
+        else if (!RebelsAreHostile && IsBlindSpotRelaySucceeded())
+            questDef = LastAutumnDefs.LastAutumn_SnowpiercerRebel;
+        else
+            questDef = LastAutumnDefs.LastAutumn_SnowpiercerIntercept;
+
+        if (questDef == null)
+            return;
+
+        var slate = new Slate();
+        slate.Set("map", map);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(questDef, slate);
+        if (quest?.GetFirstPartOfType<QuestPart_Snowpiercer>() == null)
+            return;
+
+        snowpiercerIssued = true;
+        if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
+            QuestUtility.SendLetterQuestAvailable(quest);
     }
 
     internal void NotifyBoilerProgress(Frame frame)
@@ -1370,6 +1438,8 @@ public sealed class LastAutumnCampaign : GameComponent
         }
         if (next.number == 4 && !project141Issued)
             project141Pending = true;
+        if (next.number == 4 && !snowpiercerIssued && snowpiercerTick < 0)
+            snowpiercerTick = Find.TickManager.TicksGame + SnowpiercerDelayTicks;
 
         Current.Game?.GetComponent<LastAutumnConcealment>()?.OnChapterEntered(next, previous == null);
         next.fixedIncidents?.ApplyTo(fixedIncidentPool);

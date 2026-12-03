@@ -26,6 +26,8 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_EnergyTowerBlueprintFrame;
     public static ThingDef LastAutumn_EnergyTowerBlueprintBoiler;
     public static ThingDef LastAutumn_EnergyTowerBlueprintCore;
+    public static ThingDef LastAutumn_EnergyTowerBlueprintComplete;
+    public static ThingDef LastAutumn_EnergyTowerCore;
     public static ThingDef LastAutumn_PersonnelRoster;
     public static ThingDef LastAutumn_ForgedReroutingOrder;
     public static ThingDef LastAutumn_SteamHub;
@@ -154,6 +156,19 @@ public static class LastAutumnDefs
     public static ThingDef MealSimple;
     public static ThingDef RawRice;
     public static ThingDef LastAutumn_HandWarmer;
+    public static HediffDef LastAutumn_HandWarmerWarmth;
+    public static QuestScriptDef LastAutumn_Snowpiercer;
+    public static QuestScriptDef LastAutumn_SnowpiercerRebel;
+    public static QuestScriptDef LastAutumn_SnowpiercerIntercept;
+    public static PawnKindDef LastAutumn_SnowpiercerEngineer;
+    public static PawnKindDef LastAutumn_SnowpiercerWorker;
+    public static WorldObjectDef LastAutumn_SnowpiercerSite;
+    public static SitePartDef LastAutumn_SnowpiercerPart;
+    public static WorldObjectDef LastAutumn_SnowpiercerDecoySite;
+    public static SitePartDef LastAutumn_SnowpiercerDecoyPart;
+    public static JobDef LastAutumn_RescueTrainPassenger;
+    public static DutyDef LastAutumn_SnowpiercerShelter;
+    public static DutyDef LastAutumn_SnowpiercerDefendTrain;
     public static ThingDef LastAutumn_RatkinVodka;
     public static ThingDef LastAutumn_RatkinVodkaWort;
     public static ThingDef LastAutumn_Lockpick;

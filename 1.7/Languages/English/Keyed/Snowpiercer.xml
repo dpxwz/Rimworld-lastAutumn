@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Quest titles & descriptions -->
+  <LastAutumn_SnowpiercerName>Snowpiercer</LastAutumn_SnowpiercerName>
+  <LastAutumn_SnowpiercerDescription>An urgent directive has arrived from the Royal Academy of Engineering: an Academy transport train carrying vital components and personnel is trapped in a severe blizzard near {0}.\n\nThe Academy orders you to send a rescue team to extract the Ratkin engineer aboard, and authorizes you to keep the train's complete energy tower upgrade blueprint and two energy tower cores. Four Ratkin railway workers are also stranded aboard. The Academy only requires the engineer's safe return, though any ideoligion with a charity precept will view failing to rescue and board all four workers as a refusal of charity.\n\nExtreme weather warning: The train site is locked in a continuous whiteout (-50°C outdoor temperature offset and howling winds). Reforming a caravan is impossible there—your team can only leave on foot via the map edges, and the site can only be entered once before the blizzard buries it.\n\nOnce on the map, right-click the stranded engineer or workers to rescue them as temporary colonists. Twelve hours after your team leaves the train map, a Ratkin Kingdom shuttle will land at your colony and depart automatically after 72 hours (or earlier once the engineer is aboard). If the engineer dies anywhere or fails to board the shuttle before takeoff, the quest fails immediately.</LastAutumn_SnowpiercerDescription>
+
+  <LastAutumn_SnowpiercerRebelName>Snowpiercer (Rebel Variant)</LastAutumn_SnowpiercerRebelName>
+  <LastAutumn_SnowpiercerRebelDescription>Using their expanded monitoring network, the Ratkin Rebel Army intercepted an Academy distress signal: a Royal Academy of Engineering train is trapped in a blizzard near {0}. The rebels believe it carries crucial energy tower materials and have forwarded the exact coordinates.\n\nThere is no additional quest reward—the complete energy tower upgrade blueprint and two energy tower cores aboard are yours to take. Intercepted chatter indicates Ratkin Kingdom soldiers are guarding the train.\n\nExtreme weather warning: The train site is locked in a continuous whiteout (-50°C outdoor temperature offset and howling winds). Reforming a caravan is impossible there—you can only exit on foot via the map edges, and the site can only be entered once. Recover the blueprint and both energy tower cores and leave the map to complete the quest.</LastAutumn_SnowpiercerRebelDescription>
+
+  <LastAutumn_SnowpiercerInterceptName>Snowpiercer (Self-Intercept Variant)</LastAutumn_SnowpiercerInterceptName>
+  <LastAutumn_SnowpiercerInterceptDescription>{0} intercepted fragmented Academy distress broadcasts indicating that an engineering train carrying a complete energy tower upgrade blueprint and two energy tower cores is stranded in a blizzard nearby, likely guarded by Kingdom soldiers.\n\nWithout a proper listening network, your radio operators could only narrow the signal down to three candidate locations on the world map—only one holds the real train, while the other two are false signals.\n\nExtreme weather warning: All three sites are locked in a continuous whiteout (-50°C outdoor temperature offset and howling winds). Reforming a caravan is impossible at any of them—you must exit on foot via the map edges, and each site can only be entered once. Find the real train, recover the blueprint and both cores, and exit the map to complete the quest.</LastAutumn_SnowpiercerInterceptDescription>
+
+  <!-- World map labels for Variant B disguised real site -->
+  <LastAutumn_SnowpiercerSuspectedSiteLabel>suspected stranded train signal</LastAutumn_SnowpiercerSuspectedSiteLabel>
+  <LastAutumn_SnowpiercerSuspectedSiteDesc>An approximate coordinate triangulated from intercepted Academy distress transmissions inside a raging whiteout. The train may or may not be at this location.</LastAutumn_SnowpiercerSuspectedSiteDesc>
+
+  <!-- Right-click rescue options & messages -->
+  <LastAutumn_RescueEngineerOption>Rescue engineer: {0}</LastAutumn_RescueEngineerOption>
+  <LastAutumn_RescueWorkerOption>Rescue worker: {0}</LastAutumn_RescueWorkerOption>
+  <LastAutumn_RescuedEngineerMsg>Rescued Academy engineer {0}! They have joined as a temporary colonist—escort them safely out of the blizzard.</LastAutumn_RescuedEngineerMsg>
+  <LastAutumn_RescuedWorkerMsg>Rescued railway worker {0}! They have joined as a temporary colonist.</LastAutumn_RescuedWorkerMsg>
+  <LastAutumn_EngineerTitle>Academy engineer</LastAutumn_EngineerTitle>
+  <LastAutumn_WorkerTitle>railway worker</LastAutumn_WorkerTitle>
+
+  <!-- Map arrival messages -->
+  <LastAutumn_SnowpiercerDecoyArrivedLabel>False signal coordinate</LastAutumn_SnowpiercerDecoyArrivedLabel>
+  <LastAutumn_SnowpiercerDecoyArrivedText>Your expedition pushed through the whiteout to the marked coordinate, only to find buried rail fragments and empty snowdrifts. There is no stranded train here—this signal was a false lead.\n\nExit on foot via the map edge and check the remaining coordinates.</LastAutumn_SnowpiercerDecoyArrivedText>
+  <LastAutumn_SnowpiercerRealFoundMsg>Found the stranded Academy train in the whiteout!</LastAutumn_SnowpiercerRealFoundMsg>
+
+  <!-- Shuttle countdown & arrival -->
+  <LastAutumn_SnowpiercerShuttleScheduledLabel>Kingdom shuttle inbound</LastAutumn_SnowpiercerShuttleScheduledLabel>
+  <LastAutumn_SnowpiercerShuttleScheduledText>Your rescue team has evacuated Academy engineer {0} from the snowfield. A Ratkin Kingdom extraction shuttle will arrive at your colony in 12 hours and depart automatically 72 hours after landing.\n\nYou may send the shuttle early once the engineer is aboard. To fulfill charity precepts, make sure all four railway workers board as well.</LastAutumn_SnowpiercerShuttleScheduledText>
+  <LastAutumn_SnowpiercerShuttleArrivedLabel>Ratkin Kingdom shuttle arrived</LastAutumn_SnowpiercerShuttleArrivedLabel>
+  <LastAutumn_SnowpiercerShuttleArrivedText>A Ratkin Kingdom shuttle has landed at your colony to extract Academy engineer {0} and any rescued railway workers.\n\nIt will take off automatically in 72 hours, or you may launch it early once the engineer is aboard. Make sure the engineer is inside before departure.</LastAutumn_SnowpiercerShuttleArrivedText>
+
+  <!-- Quest description dynamic status lines -->
+  <LastAutumn_SnowpiercerStatusShuttleCountdown>Ratkin Kingdom pickup shuttle arrives in: {0}</LastAutumn_SnowpiercerStatusShuttleCountdown>
+  <LastAutumn_SnowpiercerStatusShuttleWaiting>Ratkin Kingdom pickup shuttle is waiting at the colony (can depart early once engineer {0} is aboard; board all workers to fulfill charity).</LastAutumn_SnowpiercerStatusShuttleWaiting>
+
+  <!-- Outcomes -->
+  <LastAutumn_SnowpiercerSuccessAllWorkersLabel>Quest completed: Snowpiercer</LastAutumn_SnowpiercerSuccessAllWorkersLabel>
+  <LastAutumn_SnowpiercerSuccessAllWorkersText>The Ratkin Kingdom shuttle has departed safely with Academy engineer {0} and all {1} railway workers aboard. You keep the energy tower blueprint and cores recovered from the train.</LastAutumn_SnowpiercerSuccessAllWorkersText>
+  <LastAutumn_SnowpiercerSuccessPartialWorkersLabel>Quest completed: Snowpiercer</LastAutumn_SnowpiercerSuccessPartialWorkersLabel>
+  <LastAutumn_SnowpiercerSuccessPartialWorkersText>The Ratkin Kingdom shuttle has departed with Academy engineer {0} safely aboard. You keep the energy tower blueprint and cores recovered from the train.\n\nOnly {1} of {2} railway workers boarded the shuttle. Ideoligions that value charity will consider leaving workers behind a refusal of charity.</LastAutumn_SnowpiercerSuccessPartialWorkersText>
+
+  <LastAutumn_SnowpiercerFailEngineerDeadLabel>Quest failed: Engineer died</LastAutumn_SnowpiercerFailEngineerDeadLabel>
+  <LastAutumn_SnowpiercerFailEngineerDeadText>Academy engineer {0} has died. The Ratkin Kingdom immediately aborted the extraction and recalled its shuttle. Quest "Snowpiercer" has failed.</LastAutumn_SnowpiercerFailEngineerDeadText>
+  <LastAutumn_SnowpiercerFailEngineerAbandonedLabel>Quest failed: Engineer left behind</LastAutumn_SnowpiercerFailEngineerAbandonedLabel>
+  <LastAutumn_SnowpiercerFailEngineerAbandonedText>Your expedition left the train site without evacuating Academy engineer {0}, and the whiteout swallowed the wreck. Quest "Snowpiercer" has failed.</LastAutumn_SnowpiercerFailEngineerAbandonedText>
+  <LastAutumn_SnowpiercerFailShuttleMissedLabel>Quest failed: Engineer missed shuttle</LastAutumn_SnowpiercerFailShuttleMissedLabel>
+  <LastAutumn_SnowpiercerFailShuttleMissedText>The Ratkin Kingdom extraction shuttle departed without Academy engineer {0} aboard. Quest "Snowpiercer" has failed.</LastAutumn_SnowpiercerFailShuttleMissedText>
+  <LastAutumn_SnowpiercerFailShuttleDestroyedLabel>Quest failed: Shuttle destroyed</LastAutumn_SnowpiercerFailShuttleDestroyedLabel>
+  <LastAutumn_SnowpiercerFailShuttleDestroyedText>The Ratkin Kingdom extraction shuttle was destroyed. Quest "Snowpiercer" has failed.</LastAutumn_SnowpiercerFailShuttleDestroyedText>
+  <LastAutumn_SnowpiercerFailHostileLabel>Quest failed: Hostile to Kingdom</LastAutumn_SnowpiercerFailHostileLabel>
+  <LastAutumn_SnowpiercerFailHostileText>Because you became hostile with the Ratkin Kingdom, the Academy aborted the extraction and recalled its shuttle. Quest "Snowpiercer" has failed.</LastAutumn_SnowpiercerFailHostileText>
+
+  <!-- Variant A / B outcomes -->
+  <LastAutumn_SnowpiercerLootSuccessLabel>Quest completed: Snowpiercer</LastAutumn_SnowpiercerLootSuccessLabel>
+  <LastAutumn_SnowpiercerLootSuccessText>Your expedition recovered the complete energy tower upgrade blueprint and both energy tower cores from the stranded Academy train and evacuated the snowfield.</LastAutumn_SnowpiercerLootSuccessText>
+  <LastAutumn_SnowpiercerLootFailLabel>Quest failed: Key supplies left behind</LastAutumn_SnowpiercerLootFailLabel>
+  <LastAutumn_SnowpiercerLootFailText>Your expedition left the train site without recovering both energy tower cores and the complete energy tower upgrade blueprint, and the whiteout buried the train. Quest "Snowpiercer" has failed.</LastAutumn_SnowpiercerLootFailText>
+</LanguageData>

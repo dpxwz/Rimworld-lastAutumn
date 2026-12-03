@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Normal version: Kingdom rescue order -->
+  <QuestScriptDef>
+    <defName>LastAutumn_Snowpiercer</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_Snowpiercer">
+          <variant>KingdomRescue</variant>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Variant A: Rebel intercepted communications -->
+  <QuestScriptDef>
+    <defName>LastAutumn_SnowpiercerRebel</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_Snowpiercer">
+          <variant>RebelIntel</variant>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Variant B: Project 143 self-intercepted communications (1 real site + 2 decoys) -->
+  <QuestScriptDef>
+    <defName>LastAutumn_SnowpiercerIntercept</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_Snowpiercer">
+          <variant>SelfIntercept</variant>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Distinct quest-only PawnKinds for the stranded Ratkin Engineer and Workers -->
+  <PawnKindDef ParentName="LastAutumn_RefugeePawnKindBase">
+    <defName>LastAutumn_SnowpiercerEngineer</defName>
+    <label>ratkin academy engineer</label>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinNoble</li>
+          <li>RatkinStory</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <apparelRequired>
+      <li>RK_ResearchGown</li>
+      <li>RK_WinterRobe</li>
+      <li>RK_ResearchGlasses</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>1200</min>
+      <max>2400</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>RK_Noble</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0.0</apparelAllowHeadgearChance>
+    <apparelColor>(230,242,255)</apparelColor>
+    <skills>
+      <li>
+        <skill>Intellectual</skill>
+        <range>10~16</range>
+      </li>
+      <li>
+        <skill>Construction</skill>
+        <range>8~14</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="LastAutumn_RefugeePawnKindBase">
+    <defName>LastAutumn_SnowpiercerWorker</defName>
+    <label>ratkin railway worker</label>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinStory</li>
+        </categories>
+        <exclude>
+          <li>RatkinNoble</li>
+        </exclude>
+      </li>
+    </backstoryFiltersOverride>
+    <apparelRequired>
+      <li>RK_WorkerWear</li>
+      <li>RK_Muffler</li>
+      <li>RK_WoolenHat</li>
+      <li>Apparel_Parka</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>600</min>
+      <max>1400</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>RK_Worker</li>
+      <li>RK_Servant</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>1.0</apparelAllowHeadgearChance>
+    <apparelColor>(165,112,72)</apparelColor>
+    <skills>
+      <li>
+        <skill>Construction</skill>
+        <range>4~8</range>
+      </li>
+      <li>
+        <skill>Mining</skill>
+        <range>4~8</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- Real train site -->
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_SnowpiercerSite</defName>
+    <label>stranded Academy train</label>
+    <worldObjectClass>LastAutumn.Site_Snowpiercer</worldObjectClass>
+    <mapGenerator>LastAutumn_SnowpiercerMap</mapGenerator>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>LastAutumn_SnowpiercerPart</defName>
+    <label>stranded Academy train</label>
+    <description>A Royal Academy of Engineering transport train immobilized in a fierce whiteout. An energy tower upgrade blueprint and two energy tower cores are aboard.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <MapGeneratorDef>
+    <defName>LastAutumn_SnowpiercerMap</defName>
+    <genSteps>
+      <li>LastAutumn_SnowpiercerLayout</li>
+      <li>Fog</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_SnowpiercerLayout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_Snowpiercer" />
+    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
+      <li>AncientDrillPlatform</li>
+      <li>AncientExcavator</li>
+      <li>AncientExplosivesCrate</li>
+      <li>AncientMiningCharge</li>
+      <li>AncientRuins_Scarlands</li>
+      <li>AncientTuneller</li>
+      <li>CratersLarge</li>
+      <li>CratersMedium</li>
+      <li>CratersSmall</li>
+      <li>FrozenRuins</li>
+      <li>GeothermalVents</li>
+      <li>Glaciers</li>
+      <li>GrasslandsElevationReduction</li>
+      <li>ScarlandsJunkClusters</li>
+      <li>ScarlandsJunkPrefabs</li>
+    </preventsGenSteps>
+  </GenStepDef>
+
+  <!-- Variant B decoy site -->
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_SnowpiercerDecoySite</defName>
+    <label>suspected stranded train signal</label>
+    <worldObjectClass>LastAutumn.Site_SnowpiercerDecoy</worldObjectClass>
+    <mapGenerator>LastAutumn_SnowpiercerDecoyMap</mapGenerator>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>LastAutumn_SnowpiercerDecoyPart</defName>
+    <label>suspected stranded train signal</label>
+    <description>An approximate coordinate triangulated from intercepted Academy distress transmissions inside a raging whiteout. The train may or may not be at this location.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <MapGeneratorDef>
+    <defName>LastAutumn_SnowpiercerDecoyMap</defName>
+    <genSteps>
+      <li>LastAutumn_SnowpiercerDecoyLayout</li>
+      <li>Fog</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_SnowpiercerDecoyLayout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_SnowpiercerDecoy" />
+    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
+      <li>AncientDrillPlatform</li>
+      <li>AncientExcavator</li>
+      <li>AncientExplosivesCrate</li>
+      <li>AncientMiningCharge</li>
+      <li>AncientRuins_Scarlands</li>
+      <li>AncientTuneller</li>
+      <li>CratersLarge</li>
+      <li>CratersMedium</li>
+      <li>CratersSmall</li>
+      <li>FrozenRuins</li>
+      <li>GeothermalVents</li>
+      <li>Glaciers</li>
+      <li>GrasslandsElevationReduction</li>
+      <li>ScarlandsJunkClusters</li>
+      <li>ScarlandsJunkPrefabs</li>
+    </preventsGenSteps>
+  </GenStepDef>
+
+  <!-- Job & Duties -->
+  <JobDef>
+    <defName>LastAutumn_RescueTrainPassenger</defName>
+    <driverClass>LastAutumn.JobDriver_RescueTrainPassenger</driverClass>
+    <reportString>rescuing TargetA.</reportString>
+  </JobDef>
+
+  <DutyDef>
+    <defName>LastAutumn_SnowpiercerShelter</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>4</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_SnowpiercerDefendTrain</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>55</targetAcquireRadius>
+          <targetKeepRadius>65</targetKeepRadius>
+          <chaseTarget>true</chaseTarget>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>10</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+</Defs>

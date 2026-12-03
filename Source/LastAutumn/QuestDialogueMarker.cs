@@ -28,6 +28,7 @@ internal static class QuestDialogueMarker
             LordJob_GhostParcelCourier parcelCourier => parcelCourier.CanTalkTo(__instance),
             LordJob_WinterTaxAuditor audit => audit.CanTalkTo(__instance),
             LordJob_TransferStationGuard station => station.CanTalkTo(__instance),
+            LordJob_SnowpiercerPassengers => SnowpiercerUtility.FindActiveQuestPartForUnrescuedPassenger(__instance) != null,
             _ => false
         };
     }

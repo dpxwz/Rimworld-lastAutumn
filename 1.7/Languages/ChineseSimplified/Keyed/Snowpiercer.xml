@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Quest titles & descriptions -->
+  <LastAutumn_SnowpiercerName>雪国列车</LastAutumn_SnowpiercerName>
+  <LastAutumn_SnowpiercerDescription>皇家工程院发来紧急指令：一列载有关键工程物资与人员的工程院列车因极端暴雪被困在 {0} 附近的雪原中。\n\n工程院命令你立刻派出救援队救出车上的鼠族工程师，并允许你带走列车上的「能量塔升级蓝图-完整」与两枚「能量塔核心」作为回报。现场还有 4 名随车鼠族工人等待救援；工程院只在乎工程师的安危，但若你拥有仁善相关文化戒律，未能救出并让全部工人安全登机将被视作一次仁善退却。\n\n极端天气警告：列车所在区域正处于持续「白幕」暴雪之下（室外额外降温 50°C 并伴随狂风）。该地区无法重组远行队，只能通过步行至地图边缘的方式撤离，且仅可进入一次——全员离开后该地点将被大雪吞没并移除。\n\n进入地图后，右键点击车内的工程师或工人选择「解救工程师/工人」即可令其作为临时殖民者随队撤离。全员离开任务地图 12 小时后，一艘鼠族王国穿梭机将降落在你的殖民地并停留 72 小时（工程师登机后可提前手动起飞）。若工程师在任何地点死亡、或未能随穿梭机起飞，任务将立即失败。</LastAutumn_SnowpiercerDescription>
+
+  <LastAutumn_SnowpiercerRebelName>雪国列车（起义军差分）</LastAutumn_SnowpiercerRebelName>
+  <LastAutumn_SnowpiercerRebelDescription>鼠族起义军通过扩建后的监听网截获了皇家工程院的求救通讯：一列工程院运输列车因极端暴雪被困在 {0} 附近。起义军判断车上装有极度关键的能量塔建造物资，并已将准确坐标发送给你。\n\n此任务没有额外奖励，列车上的物资（「能量塔升级蓝图-完整」与两枚「能量塔核心」）归你所有。但根据截获情报，车旁仍有鼠族王国士兵在风雪中警戒驻守。\n\n极端天气警告：列车所在区域正处于持续「白幕」暴雪之下（室外额外降温 50°C 并伴随狂风）。该地区无法重组远行队，只能通过步行至地图边缘的方式撤离，且仅可进入一次——带走蓝图与全部能量塔核心并离开地图即可完成任务。</LastAutumn_SnowpiercerRebelDescription>
+
+  <LastAutumn_SnowpiercerInterceptName>雪国列车（截获通讯差分）</LastAutumn_SnowpiercerInterceptName>
+  <LastAutumn_SnowpiercerInterceptDescription>{0} 自行截获了皇家工程院的断续求救通讯，研判一列装载有重要能量塔物资（「能量塔升级蓝图-完整」与两枚「能量塔核心」）的工程院列车正被困在附近的暴雪中，车旁可能仍有王国武装人员驻守。\n\n由于缺乏完整的情报网，你无法精确定位列车位置，只能在世界地图上标出 3 处疑似信号坐标——其中只有 1 处是真正的被困列车，另外 2 处为干扰信号。\n\n极端天气警告：所有疑似区域均处于持续「白幕」暴雪之下（室外额外降温 50°C 并伴随狂风）。这些区域均无法重组远行队，只能通过步行至地图边缘的方式撤离，且每个地点仅可进入一次。找到真正的列车，带走蓝图与全部能量塔核心并离开地图即可完成任务。</LastAutumn_SnowpiercerInterceptDescription>
+
+  <!-- World map labels for Variant B disguised real site -->
+  <LastAutumn_SnowpiercerSuspectedSiteLabel>疑似受困列车信号</LastAutumn_SnowpiercerSuspectedSiteLabel>
+  <LastAutumn_SnowpiercerSuspectedSiteDesc>根据截获的断续工程院求救通讯三角定位出的疑似坐标，当地正被猛烈白幕暴雪覆盖。真正的被困列车可能位于此处，也可能是一处错误信号。</LastAutumn_SnowpiercerSuspectedSiteDesc>
+
+  <!-- Right-click rescue options & messages -->
+  <LastAutumn_RescueEngineerOption>解救工程师：{0}</LastAutumn_RescueEngineerOption>
+  <LastAutumn_RescueWorkerOption>解救工人：{0}</LastAutumn_RescueWorkerOption>
+  <LastAutumn_RescuedEngineerMsg>已解救工程院工程师 {0}！其已作为临时殖民者加入队伍，请尽快将其护送离开暴雪区域。</LastAutumn_RescuedEngineerMsg>
+  <LastAutumn_RescuedWorkerMsg>已解救列车工人 {0}！其已作为临时殖民者加入队伍。</LastAutumn_RescuedWorkerMsg>
+  <LastAutumn_EngineerTitle>工程院工程师</LastAutumn_EngineerTitle>
+  <LastAutumn_WorkerTitle>列车工人</LastAutumn_WorkerTitle>
+
+  <!-- Map arrival messages -->
+  <LastAutumn_SnowpiercerDecoyArrivedLabel>错误信号坐标</LastAutumn_SnowpiercerDecoyArrivedLabel>
+  <LastAutumn_SnowpiercerDecoyArrivedText>你的小队顶着白幕暴雪抵达了此处坐标，但漫天风雪中只有几段被掩埋的废弃铁轨与残骸，并没有被困列车的踪影——这是一处错误的干扰信号。\n\n请尽快步行至地图边缘撤离并排查其他信号坐标。</LastAutumn_SnowpiercerDecoyArrivedText>
+  <LastAutumn_SnowpiercerRealFoundMsg>已在白幕中发现被困的工程院列车！</LastAutumn_SnowpiercerRealFoundMsg>
+
+  <!-- Shuttle countdown & arrival -->
+  <LastAutumn_SnowpiercerShuttleScheduledLabel>王国穿梭机即将抵达</LastAutumn_SnowpiercerShuttleScheduledLabel>
+  <LastAutumn_SnowpiercerShuttleScheduledText>救援队已带着工程院工程师 {0} 撤离了列车雪原。一艘鼠族王国接应穿梭机将于 12 小时后降落在你的殖民地，并在停留 72 小时后自动起飞。\n\n只要工程师登机即可随时手动下令穿梭机提前起飞；若想满足仁善戒律，请一并将全部 4 名列车工人送上穿梭机。</LastAutumn_SnowpiercerShuttleScheduledText>
+  <LastAutumn_SnowpiercerShuttleArrivedLabel>鼠族王国穿梭机已降落</LastAutumn_SnowpiercerShuttleArrivedLabel>
+  <LastAutumn_SnowpiercerShuttleArrivedText>鼠族王国的接应穿梭机已降落在殖民地，准备接回工程院工程师 {0} 与随车工人。\n\n穿梭机将在 72 小时后自动起飞；一旦工程师登机，你也可以随时手动指令其提前起飞。请确保起飞时工程师已登机。</LastAutumn_SnowpiercerShuttleArrivedText>
+
+  <!-- Quest description dynamic status lines -->
+  <LastAutumn_SnowpiercerStatusShuttleCountdown>鼠族王国接应穿梭机抵达倒计时：{0}</LastAutumn_SnowpiercerStatusShuttleCountdown>
+  <LastAutumn_SnowpiercerStatusShuttleWaiting>鼠族王国接应穿梭机已降落（工程师 {0} 登机后可提前起飞，剩余工人需一并登机以满足仁善戒律）。</LastAutumn_SnowpiercerStatusShuttleWaiting>
+
+  <!-- Outcomes -->
+  <LastAutumn_SnowpiercerSuccessAllWorkersLabel>任务完成：雪国列车</LastAutumn_SnowpiercerSuccessAllWorkersLabel>
+  <LastAutumn_SnowpiercerSuccessAllWorkersText>鼠族王国穿梭机已顺利起飞，工程院工程师 {0} 与全部 {1} 名列车工人均已安全撤离。你保留了列车上的能量塔蓝图与能量塔核心。</LastAutumn_SnowpiercerSuccessAllWorkersText>
+  <LastAutumn_SnowpiercerSuccessPartialWorkersLabel>任务完成：雪国列车</LastAutumn_SnowpiercerSuccessPartialWorkersLabel>
+  <LastAutumn_SnowpiercerSuccessPartialWorkersText>鼠族王国穿梭机已顺利起飞，工程院工程师 {0} 已安全返回鼠族王国。你保留了列车上的能量塔蓝图与能量塔核心。\n\n本次共有 {1}/{2} 名列车工人随穿梭机撤离。未能救出全部工人将被拥有仁善戒律的文化视作一次仁善退却。</LastAutumn_SnowpiercerSuccessPartialWorkersText>
+
+  <LastAutumn_SnowpiercerFailEngineerDeadLabel>任务失败：工程师遇难</LastAutumn_SnowpiercerFailEngineerDeadLabel>
+  <LastAutumn_SnowpiercerFailEngineerDeadText>工程院工程师 {0} 已经死亡。鼠族王国立即取消了接应行动，穿梭机已撤离，「雪国列车」任务失败。</LastAutumn_SnowpiercerFailEngineerDeadText>
+  <LastAutumn_SnowpiercerFailEngineerAbandonedLabel>任务失败：未能救出工程师</LastAutumn_SnowpiercerFailEngineerAbandonedLabel>
+  <LastAutumn_SnowpiercerFailEngineerAbandonedText>你的小队在未能带出工程院工程师 {0} 的情况下离开了列车区域，暴雪迅速吞没了列车残骸。任务「雪国列车」失败。</LastAutumn_SnowpiercerFailEngineerAbandonedText>
+  <LastAutumn_SnowpiercerFailShuttleMissedLabel>任务失败：工程师未登机</LastAutumn_SnowpiercerFailShuttleMissedLabel>
+  <LastAutumn_SnowpiercerFailShuttleMissedText>鼠族王国接应穿梭机起飞时，工程院工程师 {0} 并未在机舱内。接应任务「雪国列车」失败。</LastAutumn_SnowpiercerFailShuttleMissedText>
+  <LastAutumn_SnowpiercerFailShuttleDestroyedLabel>任务失败：穿梭机被毁</LastAutumn_SnowpiercerFailShuttleDestroyedLabel>
+  <LastAutumn_SnowpiercerFailShuttleDestroyedText>鼠族王国的接应穿梭机已被摧毁，任务「雪国列车」失败。</LastAutumn_SnowpiercerFailShuttleDestroyedText>
+  <LastAutumn_SnowpiercerFailHostileLabel>任务失败：与鼠族王国交恶</LastAutumn_SnowpiercerFailHostileLabel>
+  <LastAutumn_SnowpiercerFailHostileText>由于你与鼠族王国转为敌对状态，工程院中止了此次救援接应，穿梭机已撤离。任务「雪国列车」失败。</LastAutumn_SnowpiercerFailHostileText>
+
+  <!-- Variant A / B outcomes -->
+  <LastAutumn_SnowpiercerLootSuccessLabel>任务完成：雪国列车</LastAutumn_SnowpiercerLootSuccessLabel>
+  <LastAutumn_SnowpiercerLootSuccessText>你的小队成功从暴雪中的工程院列车回收了「能量塔升级蓝图-完整」与两枚「能量塔核心」并安全撤离了雪原。</LastAutumn_SnowpiercerLootSuccessText>
+  <LastAutumn_SnowpiercerLootFailLabel>任务失败：遗落关键物资</LastAutumn_SnowpiercerLootFailLabel>
+  <LastAutumn_SnowpiercerLootFailText>你的小队在未能全部带走「能量塔升级蓝图-完整」与两枚「能量塔核心」的情况下离开了列车区域，暴雪迅速掩埋了列车残骸。任务「雪国列车」失败。</LastAutumn_SnowpiercerLootFailText>
+</LanguageData>
