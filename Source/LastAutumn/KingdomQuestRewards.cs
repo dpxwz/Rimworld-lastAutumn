@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.QuestGen;
+using UnityEngine;
 using Verse;
 using Verse.Grammar;
 
@@ -21,6 +22,14 @@ internal static class KingdomQuestRewards
         new CurvePoint(0f, 1.15f),
         new CurvePoint(50000f, 1f),
         new CurvePoint(300000f, 0.85f)
+    };
+
+    // Matches vanilla QuestNode_TradeRequest_GetRequestedThing.ValueWantedFactorFromWealthCurve.
+    private static readonly SimpleCurve ValueWantedFactorFromWealthCurve = new()
+    {
+        new CurvePoint(0f, 0.3f),
+        new CurvePoint(50000f, 1f),
+        new CurvePoint(300000f, 2f)
     };
 
     // Matches vanilla Util_GetDefaultRewardValueFromPoints.
@@ -51,6 +60,20 @@ internal static class KingdomQuestRewards
         new CurvePoint(50f, 1500f),
         new CurvePoint(200f, 4000f)
     };
+
+    internal static int CalculateWealthScaledItemCount(Map map, ThingDef itemDef,
+        float minBaseValue, float maxBaseValue, int minCount, int maxCount, int step = 1)
+    {
+        float unitValue = itemDef.MadeFromStuff
+            ? StatDefOf.MarketValue.Worker.GetValue(StatRequest.For(itemDef, GenStuff.DefaultStuffFor(itemDef)))
+            : itemDef.BaseMarketValue;
+        float wealth = map?.wealthWatcher?.WealthTotal ?? 0f;
+        float targetValue = Rand.Range(minBaseValue, maxBaseValue) * ValueWantedFactorFromWealthCurve.Evaluate(wealth);
+        int raw = Mathf.RoundToInt(targetValue / Mathf.Max(1f, unitValue));
+        if (step > 1)
+            raw = Mathf.RoundToInt(raw / (float)step) * step;
+        return Mathf.Clamp(raw, minCount, maxCount);
+    }
 
     internal static float CalculateDeliveryRewardValue(Map map, ThingDef deliveredDef, int count,
         float minFactor, float maxFactor, float riskMultiplier = 1f, float minRewardValue = 0f)
@@ -202,7 +225,7 @@ internal static class KingdomQuestRewards
         return completedSignal;
     }
 
-    private static float ResolveThreatPoints(Map map, Slate slate)
+    internal static float ResolveThreatPoints(Map map, Slate slate)
     {
         float points = slate?.Get("points", 0f) ?? 0f;
         if (points > 0f)

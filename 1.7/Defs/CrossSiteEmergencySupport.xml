@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_CrossSiteEmergencySupport</defName>
+    <modExtensions>
+      <li Class="LastAutumn.KingdomQuest">
+        <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
+        <activeCampaignChapters>4~4</activeCampaignChapters>
+      </li>
+    </modExtensions>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_End">
+          <inSignal>map.MapRemoved</inSignal>
+          <outcome>Fail</outcome>
+          <signalListenMode>NotYetAcceptedOnly</signalListenMode>
+        </li>
+        <li Class="LastAutumn.QuestNode_CrossSiteEmergencySupport" />
+        <li Class="QuestNode_ShuttleDelay">
+          <delayTicks>3500</delayTicks>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_SubScript">
+                <def>Util_TransportShip_Pickup</def>
+                <parms>
+                  <owningFaction>$kingdom</owningFaction>
+                  <leaveDelayTicks>120000</leaveDelayTicks>
+                  <leaveImmediatelyWhenSatisfied>false</leaveImmediatelyWhenSatisfied>
+                  <acceptColonists>true</acceptColonists>
+                  <acceptChildren>false</acceptChildren>
+                  <onlyAcceptColonists>true</onlyAcceptColonists>
+                  <onlyAcceptHealthy>true</onlyAcceptHealthy>
+                  <requireColonistCount>1</requireColonistCount>
+                  <minAge>$minAge</minAge>
+                </parms>
+              </li>
+              <li Class="QuestNode_Letter">
+                <label>$shuttleLabel</label>
+                <text>$shuttleText</text>
+                <lookTargets>$pickupShipThing</lookTargets>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>ColonistsReturned</inSignal>
+          <node Class="QuestNode_Letter">
+            <label>$returnLabel</label>
+            <text>$returnText</text>
+            <letterDef>PositiveEvent</letterDef>
+          </node>
+        </li>
+        <li Class="LastAutumn.QuestNode_CrossSiteEmergencySupportLink" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

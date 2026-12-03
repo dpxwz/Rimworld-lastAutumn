@@ -129,6 +129,7 @@ public static class LastAutumnDefs
     public static PawnKindDef LastAutumn_RatkinAuditor;
     public static PawnKindDef LastAutumn_SafetyInspector;
     public static PawnKindDef LastAutumn_AcademyIntern;
+    public static PawnKindDef LastAutumn_RatkinAgitator;
     public static PawnKindDef Ratkin_KingHamster;
     public static QuestScriptDef LastAutumn_Refugees;
     public static ThoughtDef LastAutumn_RefusedRefugees;
@@ -140,6 +141,7 @@ public static class LastAutumnDefs
     public static ThingDef RK_WoolenHat;
     public static ThingDef MealSimple;
     public static ThingDef RawRice;
+    public static ThingDef LastAutumn_HandWarmer;
     public static ThingDef LastAutumn_RatkinVodka;
     public static ThingDef LastAutumn_RatkinVodkaWort;
     public static ThingDef LastAutumn_Lockpick;

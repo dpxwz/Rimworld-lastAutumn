@@ -43,6 +43,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private KingdomRecruitOffer activeBasicOffer;
     private KingdomRecruitOffer activeAdvancedOffer;
     private List<PendingRecruitArrival> pendingRecruitArrivals = new List<PendingRecruitArrival>();
+    private List<PendingBoilerSparesReturn> pendingBoilerSparesReturns = new List<PendingBoilerSparesReturn>();
     private bool mineralProspectingIssued;
     private bool mineralProspectingPending;
     private bool weatherDetectionIssued;
@@ -106,6 +107,7 @@ public sealed class LastAutumnCampaign : GameComponent
     internal KingdomRecruitOffer ActiveBasicOffer => activeBasicOffer;
     internal KingdomRecruitOffer ActiveAdvancedOffer => activeAdvancedOffer;
     internal List<PendingRecruitArrival> PendingRecruitArrivals => pendingRecruitArrivals;
+    internal List<PendingBoilerSparesReturn> PendingBoilerSparesReturns => pendingBoilerSparesReturns;
     internal PendingKingdomSpecialComms ActiveSpecialComms =>
         pendingSpecialComms.Count > 0 ? pendingSpecialComms[0] : null;
     internal PendingRebelSpecialComms ActiveRebelSpecialComms =>
@@ -567,6 +569,11 @@ public sealed class LastAutumnCampaign : GameComponent
         if (arrival != null)
             pendingRecruitArrivals.Add(arrival);
     }
+    internal void AddPendingBoilerSparesReturn(PendingBoilerSparesReturn pending)
+    {
+        if (pending != null)
+            pendingBoilerSparesReturns.Add(pending);
+    }
     internal void MarkDebugTriggeredQuest(int questId) => debugTriggeredQuestIds.Add(questId);
     internal bool IsDebugTriggeredQuest(Quest quest) => quest != null && debugTriggeredQuestIds.Contains(quest.id);
     public float Concealment => Current.Game?.GetComponent<LastAutumnConcealment>()?.Concealment ?? 0f;
@@ -680,6 +687,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Deep.Look(ref activeBasicOffer, "activeBasicOffer");
         Scribe_Deep.Look(ref activeAdvancedOffer, "activeAdvancedOffer");
         Scribe_Collections.Look(ref pendingRecruitArrivals, "pendingRecruitArrivals", LookMode.Deep);
+        Scribe_Collections.Look(ref pendingBoilerSparesReturns, "pendingBoilerSparesReturns", LookMode.Deep);
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
         Scribe_Values.Look(ref weatherDetectionIssued, "weatherDetectionIssued");
         Scribe_Values.Look(ref weatherProbeUnlocked, "weatherProbeUnlocked");
@@ -739,6 +747,8 @@ public sealed class LastAutumnCampaign : GameComponent
             recentKingdomQuests.RemoveAll(def => def == null);
             pendingRecruitArrivals ??= new List<PendingRecruitArrival>();
             pendingRecruitArrivals.RemoveAll(a => a == null);
+            pendingBoilerSparesReturns ??= new List<PendingBoilerSparesReturn>();
+            pendingBoilerSparesReturns.RemoveAll(r => r == null);
             pendingSpecialComms ??= new List<PendingKingdomSpecialComms>();
             pendingSpecialComms.RemoveAll(c => c == null || c.Kind == KingdomSpecialCommsKind.None);
             pendingRebelSpecialComms ??= new List<PendingRebelSpecialComms>();
@@ -904,6 +914,7 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueGrayAccompliceQuest();
         TryRollWhoIsTheMoleQuest();
         KingdomRecruitmentUtility.ProcessPendingArrivals(this);
+        BoilerSparesReturnUtility.ProcessPendingReturns(this);
     }
 
     private void TryRollWhoIsTheMoleQuest()
