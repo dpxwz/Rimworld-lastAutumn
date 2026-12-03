@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SettingsTitle>最后的秋天</LastAutumn_SettingsTitle>
+  <LastAutumn_SettingsWhiteoutHeader>白幕天气画面特效</LastAutumn_SettingsWhiteoutHeader>
+  <LastAutumn_SettingsWhiteoutIntensity>白幕视觉强度：{0}</LastAutumn_SettingsWhiteoutIntensity>
+  <LastAutumn_SettingsWhiteoutIntensityDesc>调节室外白幕浓雾、横向暴风雪丝与屏幕边缘霜雾的整体不透明度。</LastAutumn_SettingsWhiteoutIntensityDesc>
+  <LastAutumn_SettingsScreenFrost>屏幕边缘结霜暗角</LastAutumn_SettingsScreenFrost>
+  <LastAutumn_SettingsScreenFrostDesc>在白幕期间于屏幕四角与边缘绘制柔和冰霜与前景风雪丝，镜头拉近时自动淡出。</LastAutumn_SettingsScreenFrostDesc>
+  <LastAutumn_SettingsGustShake>强阵风镜头微颤</LastAutumn_SettingsGustShake>
+  <LastAutumn_SettingsGustShakeDesc>在狂风阵风峰值期间触发极轻微的镜头微颤（同时遵循原版屏幕震动强度设置）。</LastAutumn_SettingsGustShakeDesc>
+  <LastAutumn_SettingsSnowWall>白幕“雪墙横扫”入场与退散演出</LastAutumn_SettingsSnowWall>
+  <LastAutumn_SettingsSnowWallDesc>白幕初临与即将散去时，一道翻涌的雪墙将横向横扫整个地图。</LastAutumn_SettingsSnowWallDesc>
+  <LastAutumn_SettingsThermalClearing>能量塔与蒸汽枢纽热浪破雾</LastAutumn_SettingsThermalClearing>
+  <LastAutumn_SettingsThermalClearingDesc>运转中的能量塔、蒸汽枢纽与室外火源会驱散周围一圈白幕浓雾，并泛起冷暖对比的暖色热晕。</LastAutumn_SettingsThermalClearingDesc>
+  <LastAutumn_SettingsWhiteoutParticles>室外地吹雪与受风小人白气</LastAutumn_SettingsWhiteoutParticles>
+  <LastAutumn_SettingsWhiteoutParticlesDesc>在室外生成贴地横扫的吹雪带，并让暴露在狂风中的小人呼出白气、甩出碎雪花。</LastAutumn_SettingsWhiteoutParticlesDesc>
+  <LastAutumn_SettingsResetDefaults>恢复默认设置</LastAutumn_SettingsResetDefaults>
+  <LastAutumn_DevReplayWhiteoutArrival>重播白幕雪墙入场</LastAutumn_DevReplayWhiteoutArrival>
+  <LastAutumn_DevTriggerWhiteoutGust>触发白幕强阵风峰值</LastAutumn_DevTriggerWhiteoutGust>
+</LanguageData>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>LastAutumn_Fleck_Snowdrift</defName>
+    <graphicData>
+      <texPath>Things/Mote/LastAutumn/SnowdriftFleck</texPath>
+      <drawSize>(2.6, 1.15)</drawSize>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.22</fadeInTime>
+    <solidTime>0.65</solidTime>
+    <fadeOutTime>0.65</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>LastAutumn_Fleck_FrostBreath</defName>
+    <graphicData>
+      <texPath>Things/Mote/LastAutumn/FrostBreathFleck</texPath>
+      <drawSize>(0.65, 0.65)</drawSize>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.16</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+  </FleckDef>
+</Defs>

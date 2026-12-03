@@ -1,0 +1,652 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace LastAutumn;
+
+public sealed class MapComponent_WhiteoutVisuals : MapComponent
+{
+    private const int MaxHeatZones = 12;
+    private const int ArrivalSweepTicks = 360;
+    private const int RetreatSweepTicks = 300;
+    private const int HeatRefreshInterval = 30;
+    private const int ForcedGustDurationTicks = 720;
+
+    private bool arrivalSweepComplete;
+    private bool arrivalSweepActive;
+    private int arrivalSweepElapsed;
+    private int forcedGustTicksLeft;
+
+    private float animTime;
+    private float currentGust = 0.25f;
+    private float smoothedWallActive;
+    private float wallFrontX = -9999f;
+    private float wallDirection = 1f;
+
+    private Vector2 veilPan0;
+    private Vector2 veilPan1;
+    private Vector2 streakPan0;
+    private Vector2 streakPan1;
+    private Vector2 screenStreakPan;
+
+    private int lastHeatRefreshTick = -9999;
+    private readonly Vector4[] heatZones = new Vector4[MaxHeatZones];
+    private readonly List<HeatZoneCandidate> heatCandidates = new();
+
+    private readonly struct HeatZoneCandidate
+    {
+        public readonly Vector4 Data;
+        public readonly int Priority;
+        public readonly float DistSqToCamera;
+
+        public HeatZoneCandidate(Vector4 data, int priority, float distSqToCamera)
+        {
+            Data = data;
+            Priority = priority;
+            DistSqToCamera = distSqToCamera;
+        }
+    }
+
+    public MapComponent_WhiteoutVisuals(Map map) : base(map)
+    {
+    }
+
+    public float CurrentGust => currentGust;
+    public float AnimTime => animTime;
+    public bool IsArrivalSweepActive => arrivalSweepActive;
+    public Vector2 VeilPan0 => veilPan0;
+    public Vector2 VeilPan1 => veilPan1;
+    public Vector2 StreakPan0 => streakPan0;
+    public Vector2 StreakPan1 => streakPan1;
+    public Vector2 ScreenStreakPan => screenStreakPan;
+    public Vector4 SnowWallVector => new(wallFrontX, 24f, smoothedWallActive, wallDirection);
+    public Vector4[] HeatZones => heatZones;
+
+    public float EffectiveVisualAlpha(float weatherLerpFactor, bool isCurrentWeather)
+    {
+        if (!isCurrentWeather)
+            return Mathf.Clamp01(weatherLerpFactor);
+
+        if (arrivalSweepActive)
+            return Mathf.Clamp01(arrivalSweepElapsed / 20f);
+
+        // Once the snow wall has swept in, keep full whiteout strength instead of waiting 3000 ticks for vanilla weather fade
+        return arrivalSweepComplete ? 1f : Mathf.Clamp01(weatherLerpFactor);
+    }
+
+    public float ScreenFrostSweepFactor()
+    {
+        if (smoothedWallActive <= 0.001f || Find.CameraDriver == null)
+            return 1f;
+
+        float camX = Find.CameraDriver.MapPosition.x;
+        float signedDist = wallDirection >= 0f ? (camX - wallFrontX) : (wallFrontX - camX);
+        float swept = Mathf.InverseLerp(-18f, 22f, signedDist);
+        return Mathf.Lerp(1f, swept, smoothedWallActive);
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref arrivalSweepComplete, "whiteoutArrivalSweepComplete", false);
+        Scribe_Values.Look(ref arrivalSweepActive, "whiteoutArrivalSweepActive", false);
+        Scribe_Values.Look(ref arrivalSweepElapsed, "whiteoutArrivalSweepElapsed", 0);
+    }
+
+    public void StartArrivalSweep()
+    {
+        if (!LastAutumnMod.Settings.whiteoutSnowWallTransition)
+        {
+            arrivalSweepActive = false;
+            arrivalSweepComplete = true;
+            smoothedWallActive = 0f;
+            wallFrontX = -9999f;
+            wallDirection = 1f;
+            return;
+        }
+
+        arrivalSweepComplete = false;
+        arrivalSweepActive = true;
+        arrivalSweepElapsed = 0;
+        smoothedWallActive = 1f;
+        wallDirection = 1f;
+        wallFrontX = map.Size.x + 26f;
+    }
+
+    public void ResetForWhiteoutEnd()
+    {
+        arrivalSweepComplete = false;
+        arrivalSweepActive = false;
+        arrivalSweepElapsed = 0;
+        forcedGustTicksLeft = 0;
+        smoothedWallActive = 0f;
+        wallFrontX = -9999f;
+        wallDirection = 1f;
+    }
+
+    public void TriggerForcedGustSurge()
+    {
+        forcedGustTicksLeft = ForcedGustDurationTicks;
+    }
+
+    internal void TickVisuals(float weatherLerpFactor, bool isCurrentWeather)
+    {
+        float dt = (1f / 60f) * Mathf.Clamp(Find.TickManager.TickRateMultiplier, 0.25f, 4f);
+        animTime += dt;
+
+        UpdateGustState();
+        UpdateSnowWallState();
+        UpdatePanOffsets(dt);
+        RefreshHeatZonesIfNeeded();
+
+        float effectiveLerp = EffectiveVisualAlpha(weatherLerpFactor, isCurrentWeather);
+        if (effectiveLerp > 0.10f)
+        {
+            ApplyPeakGustCameraShake(effectiveLerp);
+            SpawnViewportParticles(effectiveLerp);
+        }
+    }
+
+    private void UpdateGustState()
+    {
+        // Multi-harmonic organic wind cycle: ~60% bleak steady lull (0.15..0.38), periodic howling surges (0.78..1.0)
+        float slowSwell = 0.5f + 0.5f * Mathf.Sin(animTime * 0.145f);
+        float mediumGust = 0.5f + 0.5f * Mathf.Sin(animTime * 0.34f + 1.37f);
+        float fastFlutter = 0.5f + 0.5f * Mathf.Sin(animTime * 1.08f + 0.61f);
+
+        float surgeEnvelope = Mathf.Pow(slowSwell * 0.65f + mediumGust * 0.35f, 2.15f);
+        float targetGust = Mathf.Clamp01(0.16f + surgeEnvelope * 0.72f + fastFlutter * 0.12f);
+
+        if (arrivalSweepActive)
+            targetGust = Mathf.Max(targetGust, 0.88f);
+
+        if (forcedGustTicksLeft > 0)
+        {
+            forcedGustTicksLeft--;
+            float fade = Mathf.Clamp01(forcedGustTicksLeft / 90f);
+            targetGust = Mathf.Max(targetGust, Mathf.Lerp(0.35f, 1f, fade));
+        }
+
+        currentGust = Mathf.Lerp(currentGust, targetGust, 0.08f);
+    }
+
+    private void UpdateSnowWallState()
+    {
+        if (!LastAutumnMod.Settings.whiteoutSnowWallTransition)
+        {
+            arrivalSweepActive = false;
+            arrivalSweepComplete = true;
+            smoothedWallActive = 0f;
+            wallFrontX = -9999f;
+            wallDirection = 1f;
+            return;
+        }
+
+        float mapWidth = map.Size.x;
+
+        if (arrivalSweepActive)
+        {
+            arrivalSweepElapsed++;
+            float t = Mathf.Clamp01((float)arrivalSweepElapsed / ArrivalSweepTicks);
+            // Smooth acceleration at start, steady sweeping front across the map
+            float eased = t * t * (3f - 2f * t);
+            wallFrontX = Mathf.Lerp(mapWidth + 28f, -38f, eased);
+            wallDirection = 1f;
+            smoothedWallActive = t < 0.86f ? 1f : Mathf.InverseLerp(1f, 0.86f, t);
+
+            if (arrivalSweepElapsed >= ArrivalSweepTicks)
+            {
+                arrivalSweepActive = false;
+                arrivalSweepComplete = true;
+                smoothedWallActive = 0f;
+                wallFrontX = -9999f;
+            }
+            return;
+        }
+
+        // Check if GameCondition_Whiteout is approaching its natural end to play the retreat sweep
+        GameCondition_Whiteout condition = map.gameConditionManager?.GetActiveCondition<GameCondition_Whiteout>();
+        if (condition != null && !condition.Permanent && condition.TicksLeft > 0 && condition.TicksLeft <= RetreatSweepTicks)
+        {
+            float t = 1f - Mathf.Clamp01((float)condition.TicksLeft / RetreatSweepTicks);
+            float eased = t * t * (3f - 2f * t);
+            wallFrontX = Mathf.Lerp(mapWidth + 32f, -38f, eased);
+            wallDirection = -1f;
+            smoothedWallActive = t < 0.12f ? Mathf.InverseLerp(0f, 0.12f, t) : 1f;
+            return;
+        }
+
+        // Fallback steady state
+        if (!arrivalSweepComplete)
+            arrivalSweepComplete = true;
+
+        smoothedWallActive = Mathf.MoveTowards(smoothedWallActive, 0f, 0.05f);
+        if (smoothedWallActive <= 0.001f)
+            wallFrontX = -9999f;
+    }
+
+    private void UpdatePanOffsets(float dt)
+    {
+        // Wind blows strongly East -> West with a slight southern slant (-X, -Z),
+        // so positive UV offsets slide the texture smoothly toward -X, -Z in world space.
+        float gustSpeedMult = Mathf.Lerp(0.85f, 1.85f, currentGust);
+
+        veilPan0 += new Vector2(0.165f, 0.032f) * (dt * gustSpeedMult);
+        veilPan1 += new Vector2(0.095f, 0.015f) * (dt * gustSpeedMult);
+
+        streakPan0 += new Vector2(0.58f, 0.095f) * (dt * gustSpeedMult);
+        streakPan1 += new Vector2(0.92f, 0.165f) * (dt * gustSpeedMult);
+
+        screenStreakPan += new Vector2(1.35f, 0.22f) * (dt * gustSpeedMult);
+
+        veilPan0 = WrapOffset(veilPan0);
+        veilPan1 = WrapOffset(veilPan1);
+        streakPan0 = WrapOffset(streakPan0);
+        streakPan1 = WrapOffset(streakPan1);
+        screenStreakPan = WrapOffset(screenStreakPan);
+    }
+
+    private static Vector2 WrapOffset(Vector2 v) =>
+        new(v.x - Mathf.Floor(v.x), v.y - Mathf.Floor(v.y));
+
+    private void RefreshHeatZonesIfNeeded()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now - lastHeatRefreshTick < HeatRefreshInterval && lastHeatRefreshTick >= 0)
+            return;
+        lastHeatRefreshTick = now;
+
+        for (int i = 0; i < MaxHeatZones; i++)
+            heatZones[i] = Vector4.zero;
+
+        if (!LastAutumnMod.Settings.whiteoutThermalFogClearing)
+            return;
+
+        heatCandidates.Clear();
+
+        Vector3 camPos = Find.CurrentMap == map && Find.CameraDriver != null
+            ? Find.CameraDriver.MapPosition.ToVector3Shifted()
+            : map.Center.ToVector3Shifted();
+
+        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+        for (int i = 0; i < buildings.Count; i++)
+        {
+            Building b = buildings[i];
+            if (b == null || !b.Spawned || b.Destroyed)
+                continue;
+
+            if (b is Building_EnergyTower tower)
+            {
+                float maxHeat = tower.MaxHeatOutputPerSecond;
+                float available = tower.AvailableHeatOutputPerSecond;
+                if (maxHeat > 0.1f && available > 0.1f)
+                {
+                    float load = Mathf.Clamp01(Mathf.Max(tower.CurrentHeatOutputPerSecond, available * 0.35f) / maxHeat);
+                    float radius = Mathf.Lerp(12.5f, 21f, load);
+                    float intensity = Mathf.Lerp(0.80f, 1.0f, load);
+                    AddHeatCandidate(tower.TrueCenter(), radius, intensity, priority: 0, camPos);
+                }
+                continue;
+            }
+
+            if (b is Building_SteamHub hub)
+            {
+                if (hub.IsActive)
+                {
+                    bool overloaded = hub is Building_OverloadedSteamHub;
+                    float radius = overloaded ? 12.5f : 9.8f;
+                    float intensity = overloaded ? 1.0f : 0.90f;
+                    AddHeatCandidate(hub.TrueCenter(), radius, intensity, priority: 1, camPos);
+                }
+                continue;
+            }
+
+            // Secondary outdoor campfires / fueled heat pushers fill any remaining slots
+            if (b.Position.UsesOutdoorTemperature(map))
+            {
+                CompHeatPusher heatPusher = b.GetComp<CompHeatPusher>();
+                if (heatPusher != null && heatPusher.Props.heatPerSecond > 4f && heatPusher.ShouldPushHeatNow)
+                {
+                    float radius = Mathf.Clamp(3.8f + heatPusher.Props.heatPerSecond * 0.12f, 4.5f, 7.5f);
+                    AddHeatCandidate(b.TrueCenter(), radius, intensity: 0.65f, priority: 2, camPos);
+                }
+            }
+        }
+
+        heatCandidates.Sort((a, b) =>
+        {
+            int cmp = a.Priority.CompareTo(b.Priority);
+            return cmp != 0 ? cmp : a.DistSqToCamera.CompareTo(b.DistSqToCamera);
+        });
+
+        int count = Math.Min(MaxHeatZones, heatCandidates.Count);
+        for (int i = 0; i < count; i++)
+            heatZones[i] = heatCandidates[i].Data;
+    }
+
+    private void AddHeatCandidate(Vector3 center, float radius, float intensity, int priority, Vector3 camPos)
+    {
+        float dx = center.x - camPos.x;
+        float dz = center.z - camPos.z;
+        heatCandidates.Add(new HeatZoneCandidate(
+            new Vector4(center.x, center.z, radius, intensity),
+            priority,
+            dx * dx + dz * dz));
+    }
+
+    private void ApplyPeakGustCameraShake(float weatherLerpFactor)
+    {
+        if (!LastAutumnMod.Settings.whiteoutGustCameraShake ||
+            Find.CurrentMap != map ||
+            Find.TickManager.Paused ||
+            Find.CameraDriver?.shaker == null)
+        {
+            return;
+        }
+
+        float threshold = arrivalSweepActive ? 0.55f : 0.72f;
+        if (currentGust <= threshold)
+            return;
+
+        float peak = Mathf.InverseLerp(threshold, 1f, currentGust);
+        float orthoSize = Find.Camera != null ? Find.Camera.orthographicSize : 24f;
+        float zoomScale = Mathf.Lerp(0.35f, 1f, Mathf.InverseLerp(12f, 38f, orthoSize));
+        float shakeMag = (arrivalSweepActive ? 0.022f : 0.015f) * peak * zoomScale * weatherLerpFactor;
+        if (shakeMag > 0.001f)
+            Find.CameraDriver.shaker.SetMinShake(shakeMag);
+    }
+
+    private void SpawnViewportParticles(float weatherLerpFactor)
+    {
+        if (!LastAutumnMod.Settings.whiteoutParticleEffects ||
+            Find.CurrentMap != map ||
+            Find.CameraDriver == null ||
+            Find.TickManager.Paused)
+        {
+            return;
+        }
+
+        FleckDef driftDef = LastAutumnDefs.LastAutumn_Fleck_Snowdrift;
+        FleckDef breathDef = LastAutumnDefs.LastAutumn_Fleck_FrostBreath;
+        if (driftDef == null && breathDef == null)
+            return;
+
+        CellRect viewRect = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);
+        viewRect.ClipInsideMap(map);
+        if (viewRect.IsEmpty)
+            return;
+
+        int tick = Find.TickManager.TicksGame;
+        float intensity = LastAutumnMod.Settings.whiteoutVisualIntensity;
+
+        // 1. Ground-blowing snowdrift bands outdoors (accelerated during gusts & along snow-wall crest)
+        if (driftDef != null && tick % 4 == 0)
+        {
+            int attempts = Mathf.RoundToInt(Mathf.Lerp(2f, 7f, currentGust) * Mathf.Clamp(intensity, 0.4f, 1.25f));
+            if (arrivalSweepActive)
+                attempts += 5;
+
+            for (int i = 0; i < attempts; i++)
+            {
+                IntVec3 cell;
+                if (arrivalSweepActive && i < 4 && wallFrontX > 0f && wallFrontX < map.Size.x)
+                {
+                    int x = Mathf.Clamp(Mathf.RoundToInt(wallFrontX + Rand.Range(-8f, 10f)), viewRect.minX, viewRect.maxX);
+                    int z = Rand.RangeInclusive(viewRect.minZ, viewRect.maxZ);
+                    cell = new IntVec3(x, 0, z);
+                }
+                else
+                {
+                    cell = viewRect.RandomCell;
+                }
+
+                if (!IsCellBehindSnowWall(cell) || !IsCellExposedOutdoors(cell) || IsInsideActiveHeatCore(cell))
+                    continue;
+
+                SpawnSnowdriftAt(cell, driftDef, weatherLerpFactor);
+            }
+        }
+
+        // 2. Exposed outdoor pawns: visible icy breath / wind-swept snow spray downwind
+        if (breathDef != null && tick % 18 == 0)
+        {
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn pawn = pawns[i];
+                if (pawn == null || !pawn.Spawned || pawn.Dead || !viewRect.Contains(pawn.Position))
+                    continue;
+
+                if (pawn.health?.hediffSet?.HasHediff(LastAutumnDefs.LastAutumn_HowlingWind) != true)
+                    continue;
+
+                if (!IsCellBehindSnowWall(pawn.Position) || !Rand.Chance(0.45f))
+                    continue;
+
+                SpawnPawnFrostBreath(pawn, breathDef);
+            }
+        }
+    }
+
+    private bool IsCellBehindSnowWall(IntVec3 cell)
+    {
+        if (smoothedWallActive <= 0.05f)
+            return true;
+
+        float front = wallFrontX + cell.z * 0.16f;
+        return wallDirection >= 0f ? cell.x >= front - 6f : cell.x <= front + 6f;
+    }
+
+    private bool IsCellExposedOutdoors(IntVec3 cell)
+    {
+        if (!cell.InBounds(map) || cell.Fogged(map))
+            return false;
+
+        Room room = cell.GetRoom(map);
+        return room != null ? room.UsesOutdoorTemperature : !cell.Roofed(map);
+    }
+
+    private bool IsInsideActiveHeatCore(IntVec3 cell)
+    {
+        if (!LastAutumnMod.Settings.whiteoutThermalFogClearing)
+            return false;
+
+        for (int i = 0; i < MaxHeatZones; i++)
+        {
+            Vector4 h = heatZones[i];
+            if (h.z <= 0.1f || h.w <= 0.01f)
+                break;
+
+            float coreRadius = h.z * 0.52f;
+            float dx = cell.x + 0.5f - h.x;
+            float dz = cell.z + 0.5f - h.y;
+            if (dx * dx + dz * dz < coreRadius * coreRadius)
+                return true;
+        }
+        return false;
+    }
+
+    private void SpawnSnowdriftAt(IntVec3 cell, FleckDef def, float weatherLerpFactor)
+    {
+        Vector3 pos = cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.45f, 0.45f), 0f, Rand.Range(-0.45f, 0.45f));
+        float scale = Rand.Range(1.05f, 2.25f) * Mathf.Lerp(0.85f, 1.30f, currentGust);
+        FleckCreationData data = FleckMaker.GetDataStatic(pos, map, def, scale);
+        // Velocity angle: RimWorld uses 0° = +Z (North), 90° = +X (East), 270° = -X (West)
+        data.velocityAngle = Rand.Range(254f, 266f);
+        data.velocitySpeed = Rand.Range(7.5f, 12.5f) * Mathf.Lerp(0.85f, 1.35f, currentGust);
+        data.rotation = Rand.Range(5f, 14f);
+        data.rotationRate = Rand.Range(-4f, 4f);
+        float alpha = Rand.Range(0.22f, 0.44f) * Mathf.Lerp(0.75f, 1.25f, currentGust) * weatherLerpFactor;
+        data.instanceColor = new Color(0.88f, 0.94f, 1f, Mathf.Clamp(alpha, 0.12f, 0.55f));
+        map.flecks.CreateFleck(data);
+    }
+
+    private void SpawnPawnFrostBreath(Pawn pawn, FleckDef def)
+    {
+        Vector3 pos = pawn.DrawPos + new Vector3(Rand.Range(-0.14f, 0.14f), 0f, Rand.Range(0.18f, 0.36f));
+        FleckCreationData data = FleckMaker.GetDataStatic(pos, map, def, Rand.Range(0.60f, 1.05f));
+        data.velocityAngle = Rand.Range(248f, 272f);
+        data.velocitySpeed = Rand.Range(3.2f, 6.2f) * Mathf.Lerp(0.85f, 1.30f, currentGust);
+        data.rotation = Rand.Range(0f, 360f);
+        data.rotationRate = Rand.Range(-70f, 70f);
+        data.instanceColor = new Color(0.86f, 0.94f, 1f, Rand.Range(0.32f, 0.56f));
+        map.flecks.CreateFleck(data);
+    }
+}
+
+[StaticConstructorOnStartup]
+public sealed class WeatherOverlay_Whiteout : SkyOverlay
+{
+    private const int MaxHeatZones = 12;
+
+    private static readonly int ColorId = Shader.PropertyToID("_Color");
+    private static readonly int WarmColorId = Shader.PropertyToID("_WarmColor");
+    private static readonly int Pan0Id = Shader.PropertyToID("_Pan0");
+    private static readonly int Pan1Id = Shader.PropertyToID("_Pan1");
+    private static readonly int GustParamsId = Shader.PropertyToID("_GustParams");
+    private static readonly int SnowWallId = Shader.PropertyToID("_SnowWall");
+    private static readonly int FrostParamsId = Shader.PropertyToID("_FrostParams");
+    private static readonly int StreakPanId = Shader.PropertyToID("_StreakPan");
+    private static readonly int MainTex2Id = Shader.PropertyToID("_MainTex2");
+    private static readonly int StreakTexId = Shader.PropertyToID("_StreakTex");
+    private static readonly int[] HeatZoneIds = BuildHeatZoneIds();
+
+    private static readonly Material VeilMat;
+    private static readonly Material StreaksMat;
+    private static readonly Material ScreenFrostMat;
+
+    private Color overlayColor = Color.white;
+    private float currentLerpFactor = 1f;
+
+    static WeatherOverlay_Whiteout()
+    {
+        Texture2D mistTex = ContentFinder<Texture2D>.Get("Weather/LastAutumn/WhiteoutMist", reportFailure: true);
+        Texture2D streaksTex = ContentFinder<Texture2D>.Get("Weather/LastAutumn/WhiteoutStreaks", reportFailure: true);
+        Texture2D frostTex = ContentFinder<Texture2D>.Get("Weather/LastAutumn/ScreenFrost", reportFailure: true);
+
+        Shader veilShader = ShaderDatabase.LoadShader("LastAutumn_WhiteoutVeil");
+        Shader streaksShader = ShaderDatabase.LoadShader("LastAutumn_WhiteoutStreaks");
+        Shader screenShader = ShaderDatabase.LoadShader("LastAutumn_WhiteoutScreen");
+
+        VeilMat = new Material(veilShader) { mainTexture = mistTex };
+        VeilMat.SetTexture(MainTex2Id, mistTex);
+        VeilMat.SetColor(WarmColorId, new Color(1f, 0.66f, 0.30f, 1f));
+
+        StreaksMat = new Material(streaksShader) { mainTexture = streaksTex };
+        StreaksMat.SetTexture(MainTex2Id, streaksTex);
+
+        ScreenFrostMat = new Material(screenShader) { mainTexture = frostTex };
+        ScreenFrostMat.SetTexture(StreakTexId, streaksTex);
+    }
+
+    private static int[] BuildHeatZoneIds()
+    {
+        var ids = new int[MaxHeatZones];
+        for (int i = 0; i < MaxHeatZones; i++)
+            ids[i] = Shader.PropertyToID("_Heat" + i);
+        return ids;
+    }
+
+    public override void SetOverlayColor(Color color)
+    {
+        overlayColor = color;
+    }
+
+    public override void TickOverlay(Map map, float lerpFactor)
+    {
+        currentLerpFactor = Mathf.Clamp01(lerpFactor);
+        if (map == null)
+            return;
+
+        bool isCurrentWeather = map.weatherManager?.curWeather == LastAutumnDefs.LastAutumn_Whiteout;
+        map.GetComponent<MapComponent_WhiteoutVisuals>()?.TickVisuals(currentLerpFactor, isCurrentWeather);
+    }
+
+    public override void DrawOverlay(Map map)
+    {
+        if (map == null)
+            return;
+
+        MapComponent_WhiteoutVisuals state = map.GetComponent<MapComponent_WhiteoutVisuals>();
+        if (state == null)
+            return;
+
+        LastAutumnSettings settings = LastAutumnMod.Settings;
+        float userIntensity = Mathf.Clamp(settings.whiteoutVisualIntensity, 0.25f, 1.30f);
+
+        bool isCurrentWeather = map.weatherManager?.curWeather == LastAutumnDefs.LastAutumn_Whiteout;
+        float effectiveLerp = state.EffectiveVisualAlpha(currentLerpFactor, isCurrentWeather);
+        if (effectiveLerp <= 0.001f)
+            return;
+
+        // Keep whiteout visibly icy-pale even during late Ice Age (low sky glow), without harsh pure-white glare
+        float sunGlow = GenCelestial.CurCelestialSunGlow(map);
+        float lum = 0.56f + 0.34f * sunGlow;
+
+        float orthoSize = Find.Camera != null ? Find.Camera.orthographicSize : 24f;
+        float zoomOutFactor = Mathf.InverseLerp(12f, 44f, orthoSize);
+        float veilZoomScale = Mathf.Lerp(0.76f, 1.06f, zoomOutFactor);
+
+        float gust = state.CurrentGust;
+        float heatEnabled = settings.whiteoutThermalFogClearing ? 1f : 0f;
+        Vector4 snowWall = state.SnowWallVector;
+
+        // 1. Outdoor Whiteout Veil (stencil-masked by IndoorMask so enclosed rooms remain crisp!)
+        Color veilTint = new(
+            Mathf.Lerp(overlayColor.r, 0.85f, 0.45f) * lum,
+            Mathf.Lerp(overlayColor.g, 0.91f, 0.45f) * lum,
+            Mathf.Lerp(overlayColor.b, 0.97f, 0.45f) * lum,
+            0.54f * effectiveLerp);
+        VeilMat.SetColor(ColorId, veilTint);
+        VeilMat.SetVector(Pan0Id, new Vector4(state.VeilPan0.x, state.VeilPan0.y, 0.028f, 0.038f));
+        VeilMat.SetVector(Pan1Id, new Vector4(state.VeilPan1.x, state.VeilPan1.y, 0.016f, 0.021f));
+        VeilMat.SetVector(GustParamsId, new Vector4(gust, state.AnimTime, userIntensity * veilZoomScale, heatEnabled));
+        VeilMat.SetVector(SnowWallId, snowWall);
+
+        Vector4[] heatZones = state.HeatZones;
+        for (int i = 0; i < MaxHeatZones; i++)
+            VeilMat.SetVector(HeatZoneIds[i], heatZones[i]);
+
+        float baseAlt = AltitudeLayer.Weather.AltitudeFor();
+        DrawWorldOverlay(map, VeilMat, baseAlt + 0.008f);
+
+        // 2. High-Speed Horizontal Wind-Sheared Snow Streaks (outdoors only)
+        Color streakTint = new(
+            0.90f * Mathf.Lerp(0.70f, 1f, sunGlow),
+            0.95f * Mathf.Lerp(0.74f, 1f, sunGlow),
+            1.00f * Mathf.Lerp(0.78f, 1f, sunGlow),
+            0.46f * effectiveLerp);
+        StreaksMat.SetColor(ColorId, streakTint);
+        StreaksMat.SetVector(Pan0Id, new Vector4(state.StreakPan0.x, state.StreakPan0.y, 0.052f, 0.068f));
+        StreaksMat.SetVector(Pan1Id, new Vector4(state.StreakPan1.x, state.StreakPan1.y, 0.088f, 0.112f));
+        StreaksMat.SetVector(GustParamsId, new Vector4(gust, state.AnimTime, userIntensity, heatEnabled));
+        StreaksMat.SetVector(SnowWallId, snowWall);
+        StreaksMat.SetVector(HeatZoneIds[0], heatZones[0]);
+
+        DrawWorldOverlay(map, StreaksMat, baseAlt + 0.016f);
+
+        // 3. Screen-Space Breathing Frost Vignette + Subtle Foreground Wind Streaks
+        if (settings.whiteoutScreenFrost && Find.CurrentMap == map)
+        {
+            float sweepFactor = state.ScreenFrostSweepFactor();
+            float frostZoomAlpha = Mathf.Lerp(0.22f, 0.88f, zoomOutFactor);
+            float frostGustPulse = Mathf.Lerp(0.78f, 1.15f, gust);
+            float frostOpacity = frostZoomAlpha * frostGustPulse * userIntensity * sweepFactor;
+            float fgStreakOpacity = Mathf.Lerp(0.10f, 0.28f, zoomOutFactor) * userIntensity * sweepFactor;
+
+            Color screenTint = new(
+                0.86f * Mathf.Lerp(0.72f, 1f, sunGlow),
+                0.93f * Mathf.Lerp(0.78f, 1f, sunGlow),
+                1.00f * Mathf.Lerp(0.84f, 1f, sunGlow),
+                0.82f * effectiveLerp);
+
+            ScreenFrostMat.SetColor(ColorId, screenTint);
+            ScreenFrostMat.SetVector(FrostParamsId, new Vector4(frostOpacity, gust, gust * zoomOutFactor, fgStreakOpacity));
+            ScreenFrostMat.SetVector(StreakPanId, new Vector4(state.ScreenStreakPan.x, state.ScreenStreakPan.y, 1.35f, 1.05f));
+
+            DrawScreenOverlay(ScreenFrostMat, baseAlt + 0.042f);
+        }
+    }
+}

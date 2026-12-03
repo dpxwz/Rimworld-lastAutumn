@@ -1,5 +1,6 @@
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace LastAutumn;
@@ -39,10 +40,25 @@ public sealed class IncidentWorker_Whiteout : IncidentWorker_MakeGameCondition, 
 public sealed class GameCondition_Whiteout : GameCondition
 {
     private const int ExposureCheckInterval = 30;
+    private static readonly SkyColorSet GustPeakSkyColors = new(
+        new Color(0.62f, 0.71f, 0.80f),
+        new Color(0.86f, 0.90f, 0.94f),
+        new Color(0.82f, 0.88f, 0.95f),
+        0.42f);
+
     private bool watchingPawns;
 
     public override float TemperatureOffset() => def.temperatureOffset;
     public override WeatherDef ForcedWeather() => def.weatherDef;
+
+    public override SkyTarget? SkyTarget(Map map) =>
+        new SkyTarget(1f, GustPeakSkyColors, 1f, 1f);
+
+    public override float SkyTargetLerpFactor(Map map)
+    {
+        float gust = map?.GetComponent<MapComponent_WhiteoutVisuals>()?.CurrentGust ?? 0f;
+        return Mathf.Clamp01(gust * 0.35f) * GameConditionUtility.LerpInOutValue(this, 600f);
+    }
 
     public override void Init()
     {
@@ -50,6 +66,7 @@ public sealed class GameCondition_Whiteout : GameCondition
         if (SingleMap != null)
         {
             SingleMap.weatherManager.TransitionTo(ForcedWeather());
+            SingleMap.GetComponent<MapComponent_WhiteoutVisuals>()?.StartArrivalSweep();
             WatchPawns();
         }
     }
@@ -111,6 +128,7 @@ public sealed class GameCondition_Whiteout : GameCondition
         for (int i = pawns.Count - 1; i >= 0; i--)
             SetExposure(pawns[i], false);
 
+        SingleMap.GetComponent<MapComponent_WhiteoutVisuals>()?.ResetForWhiteoutEnd();
         if (SingleMap.weatherManager.curWeather == ForcedWeather())
             SingleMap.weatherDecider.StartNextWeather();
     }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SettingsTitle>The Last Autumn</LastAutumn_SettingsTitle>
+  <LastAutumn_SettingsWhiteoutHeader>Whiteout Weather Visuals</LastAutumn_SettingsWhiteoutHeader>
+  <LastAutumn_SettingsWhiteoutIntensity>Whiteout visual intensity: {0}</LastAutumn_SettingsWhiteoutIntensity>
+  <LastAutumn_SettingsWhiteoutIntensityDesc>Scales the opacity of the outdoor whiteout veil, horizontal blizzard streaks, and screen frost edge.</LastAutumn_SettingsWhiteoutIntensityDesc>
+  <LastAutumn_SettingsScreenFrost>Screen-edge frost vignette</LastAutumn_SettingsScreenFrost>
+  <LastAutumn_SettingsScreenFrostDesc>Draws an icy rime border around the viewport edges during whiteout. Automatically fades when zooming in.</LastAutumn_SettingsScreenFrostDesc>
+  <LastAutumn_SettingsGustShake>Peak gust camera micro-shake</LastAutumn_SettingsGustShake>
+  <LastAutumn_SettingsGustShakeDesc>Adds a very subtle camera tremor during howling whiteout wind gusts (also respects RimWorld's screen shake setting).</LastAutumn_SettingsGustShakeDesc>
+  <LastAutumn_SettingsSnowWall>Snow-wall arrival and retreat sweep</LastAutumn_SettingsSnowWall>
+  <LastAutumn_SettingsSnowWallDesc>Plays a billowing snow wall sweeping across the map when a whiteout arrives or lifts.</LastAutumn_SettingsSnowWallDesc>
+  <LastAutumn_SettingsThermalClearing>Heat-source fog clearing (Energy Tower / Steam Hubs)</LastAutumn_SettingsThermalClearing>
+  <LastAutumn_SettingsThermalClearingDesc>Active energy towers, steam hubs, and outdoor fires carve warm clearings into the surrounding whiteout veil.</LastAutumn_SettingsThermalClearingDesc>
+  <LastAutumn_SettingsWhiteoutParticles>Ground snowdrifts and outdoor pawn frost breath</LastAutumn_SettingsWhiteoutParticles>
+  <LastAutumn_SettingsWhiteoutParticlesDesc>Spawns wind-blown ground snowdrifts outdoors and visible frost breath / snow spray on exposed pawns.</LastAutumn_SettingsWhiteoutParticlesDesc>
+  <LastAutumn_SettingsResetDefaults>Reset defaults</LastAutumn_SettingsResetDefaults>
+  <LastAutumn_DevReplayWhiteoutArrival>Replay whiteout snow-wall arrival</LastAutumn_DevReplayWhiteoutArrival>
+  <LastAutumn_DevTriggerWhiteoutGust>Trigger whiteout peak gust</LastAutumn_DevTriggerWhiteoutGust>
+</LanguageData>

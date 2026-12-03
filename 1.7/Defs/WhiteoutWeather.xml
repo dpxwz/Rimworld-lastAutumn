@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Placeholder weather parameters from the vanilla Blizzard. -->
   <WeatherDef>
     <defName>LastAutumn_Whiteout</defName>
     <label>whiteout</label>
-    <description>Snow reduces the accuracy of ranged weapons, extinguishes fire, and slows people down.</description>
+    <description>Blowing snow swallows the horizon. Deep snow slows movement, ruins ranged accuracy, and extinguishes outdoor fire.</description>
+    <isBad>true</isBad>
     <temperatureRange>-999~-0.5</temperatureRange>
-    <snowRate>1.5</snowRate>
-    <windSpeedFactor>1.5</windSpeedFactor>
-    <windSpeedOffset>1.25</windSpeedOffset>
-    <accuracyMultiplier>0.7</accuracyMultiplier>
+    <snowRate>2.4</snowRate>
+    <windSpeedFactor>2.2</windSpeedFactor>
+    <windSpeedOffset>1.8</windSpeedOffset>
+    <accuracyMultiplier>0.45</accuracyMultiplier>
     <canOccurAsRandomForcedEvent>false</canOccurAsRandomForcedEvent>
-    <favorability>Neutral</favorability>
-    <perceivePriority>1</perceivePriority>
+    <favorability>VeryBad</favorability>
+    <perceivePriority>3</perceivePriority>
     <rainRate>1</rainRate>
     <moveSpeedMultiplier>0.7</moveSpeedMultiplier>
+    <preventSkygaze>true</preventSkygaze>
     <preventsShuttleLaunch>true</preventsShuttleLaunch>
     <commonalityRainfallFactor>
       <points>
         <li>(0, 0)</li>
-        <li>(300,0.5)</li>
+        <li>(300, 0.5)</li>
         <li>(1300, 1)</li>
       </points>
     </commonalityRainfallFactor>
@@ -28,31 +29,32 @@
     </ambientSounds>
     <overlayClasses>
       <li>WeatherOverlay_SnowBlizzard</li>
+      <li>LastAutumn.WeatherOverlay_Whiteout</li>
     </overlayClasses>
-    <!-- Colors are Overcast -->
+    <!-- Desaturated glacial pale palette designed to stay readable without blinding white glare -->
     <skyColorsDay>
-      <sky>(0.8,0.8,0.8)</sky>
-      <shadow>(0.92,0.92,0.92)</shadow>
-      <overlay>(0.7,0.7,0.7)</overlay>
-      <saturation>0.9</saturation>
+      <sky>(0.76,0.82,0.88)</sky>
+      <shadow>(0.88,0.91,0.94)</shadow>
+      <overlay>(0.86,0.91,0.96)</overlay>
+      <saturation>0.55</saturation>
     </skyColorsDay>
     <skyColorsDusk>
-      <sky>(1,1,1)</sky>
-      <shadow>(0.92,0.92,0.92)</shadow>
-      <overlay>(0.6,0.6,0.6)</overlay>
-      <saturation>0.9</saturation>
+      <sky>(0.68,0.75,0.84)</sky>
+      <shadow>(0.86,0.89,0.93)</shadow>
+      <overlay>(0.78,0.84,0.90)</overlay>
+      <saturation>0.52</saturation>
     </skyColorsDusk>
     <skyColorsNightEdge>
-      <sky>(0.35,0.40,0.45)</sky>
-      <shadow>(0.92,0.92,0.92)</shadow>
-      <overlay>(0.5,0.5,0.5)</overlay>
-      <saturation>0.9</saturation>
+      <sky>(0.36,0.44,0.54)</sky>
+      <shadow>(0.84,0.87,0.91)</shadow>
+      <overlay>(0.60,0.68,0.76)</overlay>
+      <saturation>0.54</saturation>
     </skyColorsNightEdge>
     <skyColorsNightMid>
-      <sky>(0.35,0.40,0.45)</sky>
-      <shadow>(0.92,0.92,0.92)</shadow>
-      <overlay>(0.5,0.5,0.5)</overlay>
-      <saturation>0.9</saturation>
+      <sky>(0.34,0.42,0.52)</sky>
+      <shadow>(0.84,0.87,0.91)</shadow>
+      <overlay>(0.58,0.66,0.75)</overlay>
+      <saturation>0.54</saturation>
     </skyColorsNightMid>
   </WeatherDef>
 </Defs>

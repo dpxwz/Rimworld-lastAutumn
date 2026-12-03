@@ -106,6 +106,9 @@ public static class LastAutumnDefs
     public static ChapterDef LastAutumn_Chapter1;
     public static ChapterDef LastAutumn_Chapter5;
     public static HediffDef LastAutumn_HowlingWind;
+    public static WeatherDef LastAutumn_Whiteout;
+    public static FleckDef LastAutumn_Fleck_Snowdrift;
+    public static FleckDef LastAutumn_Fleck_FrostBreath;
     public static GameConditionDef LastAutumn_IceAge;
     public static GameConditionDef LastAutumn_Concealment;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;

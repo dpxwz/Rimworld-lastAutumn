@@ -53,6 +53,42 @@ internal static class LastAutumnDebugActions
                 action = () => TriggerIncidentBypassingPreconditions(localDef)
             };
         }
+
+        yield return new DebugActionNode("LastAutumn_ReplayWhiteoutArrival")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 5,
+            labelGetter = () => "LastAutumn_DevReplayWhiteoutArrival".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = ReplayWhiteoutArrivalSweep
+        };
+
+        yield return new DebugActionNode("LastAutumn_TriggerWhiteoutGust")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 6,
+            labelGetter = () => "LastAutumn_DevTriggerWhiteoutGust".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerWhiteoutGustSurge
+        };
+    }
+
+    private static void ReplayWhiteoutArrivalSweep()
+    {
+        Map map = ResolveTargetMap();
+        if (map == null)
+            return;
+
+        if (map.weatherManager.curWeather != LastAutumnDefs.LastAutumn_Whiteout)
+            map.weatherManager.TransitionTo(LastAutumnDefs.LastAutumn_Whiteout);
+
+        map.GetComponent<MapComponent_WhiteoutVisuals>()?.StartArrivalSweep();
+    }
+
+    private static void TriggerWhiteoutGustSurge()
+    {
+        Map map = ResolveTargetMap();
+        map?.GetComponent<MapComponent_WhiteoutVisuals>()?.TriggerForcedGustSurge();
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)
