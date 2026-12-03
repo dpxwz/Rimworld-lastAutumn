@@ -66,11 +66,11 @@
     </preventsGenSteps>
   </GenStepDef>
 
-  <!-- Destroyable, sabotagable Kingdom communications radio for transfer station encounters. -->
+  <!-- Destroyable, hackable Kingdom communications radio for transfer station encounters. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_OutpostKingdomRadio</defName>
     <label>kingdom communications radio</label>
-    <description>A Kingdom relay communications radio installed at a logistics outpost. Colonists cannot operate it, but someone skilled in construction can sabotage it—or it can be destroyed outright.</description>
+    <description>A Kingdom relay communications radio installed at a logistics outpost. Colonists cannot operate it normally, but someone capable of hacking can compromise its transmissions—or it can be destroyed outright.</description>
     <thingClass>LastAutumn.Building_OutpostKingdomRadio</thingClass>
     <graphicData>
       <texPath>Things/Building/LastAutumn/FieldRadio/FieldRadio</texPath>
@@ -85,6 +85,7 @@
     <destroyable>true</destroyable>
     <useHitPoints>true</useHitPoints>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <tickerType>Normal</tickerType>
     <!-- Placeholder hit points and flammability. -->
     <statBases>
       <MaxHitPoints>150</MaxHitPoints>
@@ -95,13 +96,18 @@
       <claimable>false</claimable>
       <neverBuildable>true</neverBuildable>
     </building>
+    <comps>
+      <li Class="CompProperties_Hackable">
+        <!-- Placeholder hack defence matching vanilla AncientTerminal pattern. -->
+        <defence>450</defence>
+        <effectHacking>HackingTerminal</effectHacking>
+        <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+        <notHackedInspectString>Status: Operational (hack to spoof verification and jam distress calls)</notHackedInspectString>
+        <hackedInspectString>Status: Hacked (spoofs order verification and blocks distress calls)</hackedInspectString>
+        <hackedMessage>{HACKER_labelShort} has hacked the Kingdom communications radio. It will now spoof order verification and block distress calls.</hackedMessage>
+      </li>
+    </comps>
   </ThingDef>
-
-  <JobDef>
-    <defName>LastAutumn_SabotageOutpostRadio</defName>
-    <driverClass>LastAutumn.JobDriver_SabotageOutpostRadio</driverClass>
-    <reportString>sabotaging TargetA.</reportString>
-  </JobDef>
 
   <JobDef>
     <defName>LastAutumn_TalkToStationOfficer</defName>

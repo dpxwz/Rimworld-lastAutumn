@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_OutpostKingdomRadio.label>王国通讯电台</LastAutumn_OutpostKingdomRadio.label>
-  <LastAutumn_OutpostKingdomRadio.description>部署在鼠族王国物资中转站的通讯电台。殖民者无法操作它，但具备建筑能力的殖民者可以将其弄坏，或者直接摧毁它。</LastAutumn_OutpostKingdomRadio.description>
+  <LastAutumn_OutpostKingdomRadio.description>部署在鼠族王国物资中转站的通讯电台。殖民者无法正常操作它，但具备破解能力的殖民者可以破解并劫持其通讯，或者直接摧毁它。</LastAutumn_OutpostKingdomRadio.description>
+  <LastAutumn_OutpostKingdomRadio.comps.0.notHackedInspectString>状态：正常运作（可破解以伪造复核并拦截求援）</LastAutumn_OutpostKingdomRadio.comps.0.notHackedInspectString>
+  <LastAutumn_OutpostKingdomRadio.comps.0.hackedInspectString>状态：已被破解（将伪造改道令复核并拦截求援通讯）</LastAutumn_OutpostKingdomRadio.comps.0.hackedInspectString>
+  <LastAutumn_OutpostKingdomRadio.comps.0.hackedMessage>{HACKER_labelShort}已成功破解王国通讯电台。它现在会伪造改道令确认指令，并拦截守军的求援通讯。</LastAutumn_OutpostKingdomRadio.comps.0.hackedMessage>
 </LanguageData>

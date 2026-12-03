@@ -360,6 +360,7 @@ public sealed class MapComponent_TransferStation : MapComponent
     private StationOfficerTaskMode officerTaskMode;
     private int officerVerifyTicks;
     private bool supportCalled;
+    private bool radioSupportBlocked;
     private bool combatStarted;
     private int lastIllegalActionWarnTick = -1000;
     private int nextReinforcementTick = -1;
@@ -389,9 +390,12 @@ public sealed class MapComponent_TransferStation : MapComponent
     internal Pawn Officer => officer;
     internal IReadOnlyList<IntVec3> PatrolPoints => patrolPoints;
     internal IReadOnlyList<Pawn> Guards => guards;
+    internal bool IsRadioIntact => outpostRadio != null && outpostRadio.IsIntact;
+    internal bool IsRadioHacked => outpostRadio != null && outpostRadio.IsIntact && outpostRadio.IsHacked;
     internal bool IsRadioFunctional => outpostRadio != null && outpostRadio.IsFunctional;
     internal bool IsKingdomHostile => Kingdom != null && Kingdom.HostileTo(Faction.OfPlayer);
     internal bool SupportCalled => supportCalled;
+    internal bool RadioSupportBlocked => radioSupportBlocked;
     internal bool CombatStarted => combatStarted;
     internal bool ReroutingOrderConsumed => reroutingOrderConsumed;
     internal StationOfficerTaskMode OfficerTaskMode => officerTaskMode;
@@ -519,7 +523,7 @@ public sealed class MapComponent_TransferStation : MapComponent
         reroutingOrderConsumed = true;
         string officerName = activeOfficer.Name?.ToStringShort ?? activeOfficer.LabelShort ?? "";
 
-        if (IsRadioFunctional)
+        if (IsRadioIntact)
         {
             officerTaskMode = StationOfficerTaskMode.VerifyRadio;
             officerVerifyTicks = 0;
@@ -543,7 +547,7 @@ public sealed class MapComponent_TransferStation : MapComponent
             return;
 
         string officerName = activeOfficer.Name?.ToStringShort ?? activeOfficer.LabelShort ?? "";
-        if (!IsRadioFunctional)
+        if (!IsRadioIntact)
         {
             officerTaskMode = StationOfficerTaskMode.UnlockBlueprintCrate;
             officerVerifyTicks = 0;
@@ -557,8 +561,17 @@ public sealed class MapComponent_TransferStation : MapComponent
         if (officerVerifyTicks < OfficerRadioVerifyDurationTicks)
             return;
 
-        officerTaskMode = StationOfficerTaskMode.None;
         officerVerifyTicks = 0;
+        if (IsRadioHacked)
+        {
+            officerTaskMode = StationOfficerTaskMode.UnlockBlueprintCrate;
+            Messages.Message("LastAutumn_StationOfficerRadioHackedGrant".Translate(officerName),
+                new LookTargets(activeOfficer, blueprintCrate), MessageTypeDefOf.PositiveEvent);
+            activeOfficer.jobs?.EndCurrentJob(JobCondition.InterruptForced);
+            return;
+        }
+
+        officerTaskMode = StationOfficerTaskMode.None;
 
         Faction fac = Kingdom;
         if (fac != null)
@@ -620,7 +633,10 @@ public sealed class MapComponent_TransferStation : MapComponent
         if (guardLord == null)
             return;
 
-        if (IsRadioFunctional && !IsKingdomHostile && !supportCalled)
+        if (guardLord.IsCombatHostileToPlayer)
+            return;
+
+        if (IsRadioIntact && !radioSupportBlocked && !IsKingdomHostile && !supportCalled)
         {
             guardLord.TransitionToCallSupport();
         }
@@ -628,6 +644,28 @@ public sealed class MapComponent_TransferStation : MapComponent
         {
             guardLord.TransitionToCombat();
         }
+    }
+
+    internal void NotifyRadioSupportBlockedByHack(Pawn caller)
+    {
+        if (radioSupportBlocked || supportCalled)
+            return;
+
+        radioSupportBlocked = true;
+        combatStarted = true;
+        officerTaskMode = StationOfficerTaskMode.None;
+
+        string callerName = caller?.Name?.ToStringShort ?? caller?.LabelShort ?? "LastAutumn_StationGuardFallbackName".Translate().RawText;
+        LookTargets look = caller?.Spawned == true
+            ? (outpostRadio?.Spawned == true ? new LookTargets(caller, outpostRadio) : new LookTargets(caller))
+            : (outpostRadio?.Spawned == true ? new LookTargets(outpostRadio) : LookTargets.Invalid);
+
+        Messages.Message(
+            "LastAutumn_TransferStationRadioHackedBlockedSupport".Translate(callerName),
+            look,
+            MessageTypeDefOf.PositiveEvent);
+
+        FindGuardLordJob()?.TransitionToCombat();
     }
 
     internal void TransitionGuardsToCombat()
@@ -785,7 +823,7 @@ public sealed class MapComponent_TransferStation : MapComponent
             }
         }
 
-        // 2. Ongoing lockpicking / unauthorized crate interaction / sabotaging radio / attacking buildings -> every 60 ticks.
+        // 2. Ongoing lockpicking / unauthorized crate interaction / hacking radio / attacking buildings -> every 60 ticks.
         int ticks = Find.TickManager.TicksGame;
         if (ticks - lastIllegalActionWarnTick < IllegalActionWarnIntervalTicks)
             return;
@@ -839,7 +877,7 @@ public sealed class MapComponent_TransferStation : MapComponent
         if (curJob != null)
         {
             JobDef def = curJob.def;
-            if (def == LastAutumnDefs.LastAutumn_SabotageOutpostRadio)
+            if (def == JobDefOf.Hack && curJob.targetA.Thing is Building_OutpostKingdomRadio)
                 return true;
 
             if (def == LastAutumnDefs.LastAutumn_PickSupplyCrateLock)
@@ -1342,6 +1380,7 @@ public sealed class MapComponent_TransferStation : MapComponent
         Scribe_Values.Look(ref officerTaskMode, "officerTaskMode", StationOfficerTaskMode.None);
         Scribe_Values.Look(ref officerVerifyTicks, "officerVerifyTicks", 0);
         Scribe_Values.Look(ref supportCalled, "supportCalled", false);
+        Scribe_Values.Look(ref radioSupportBlocked, "radioSupportBlocked", false);
         Scribe_Values.Look(ref combatStarted, "combatStarted", false);
         Scribe_Values.Look(ref lastIllegalActionWarnTick, "lastIllegalActionWarnTick", -1000);
         Scribe_Values.Look(ref nextReinforcementTick, "nextReinforcementTick", -1);
@@ -1650,13 +1689,14 @@ public sealed class LordToil_StationCallSupport : LordToil
         if (comp == null)
             return;
 
-        if (comp.SupportCalled || comp.IsKingdomHostile || !comp.IsRadioFunctional)
+        if (comp.SupportCalled || comp.RadioSupportBlocked || comp.IsKingdomHostile || !comp.IsRadioIntact)
         {
             comp.TransitionGuardsToCombat();
             return;
         }
 
         Building_OutpostKingdomRadio radio = comp.OutpostRadio;
+        bool anyCanReach = false;
         for (int i = 0; i < lord.ownedPawns.Count; i++)
         {
             Pawn guard = lord.ownedPawns[i];
@@ -1665,10 +1705,19 @@ public sealed class LordToil_StationCallSupport : LordToil
 
             if (guard.Position.AdjacentTo8WayOrInside(radio.Position))
             {
-                comp.TriggerKingdomSupport(guard, viaRadio: true);
+                if (radio.IsHacked)
+                    comp.NotifyRadioSupportBlockedByHack(guard);
+                else
+                    comp.TriggerKingdomSupport(guard, viaRadio: true);
                 return;
             }
+
+            if (guard.CanReach(radio, PathEndMode.Touch, Danger.Deadly, canBashDoors: true))
+                anyCanReach = true;
         }
+
+        if (!anyCanReach)
+            comp.TransitionGuardsToCombat();
     }
 }
 
@@ -1763,7 +1812,7 @@ public sealed class JobGiver_StationOfficerTask : ThinkNode_JobGiver
         if (comp.OfficerTaskMode == StationOfficerTaskMode.VerifyRadio)
         {
             Building_OutpostKingdomRadio radio = comp.OutpostRadio;
-            if (radio == null || !radio.IsFunctional)
+            if (radio == null || !radio.IsIntact)
             {
                 comp.TickOfficerVerification(pawn, 0);
                 return null;
@@ -1773,6 +1822,8 @@ public sealed class JobGiver_StationOfficerTask : ThinkNode_JobGiver
             {
                 pawn.rotationTracker?.FaceTarget(radio);
                 comp.TickOfficerVerification(pawn, 30);
+                if (comp.OfficerTaskMode != StationOfficerTaskMode.VerifyRadio)
+                    return null;
                 Job wait = JobMaker.MakeJob(JobDefOf.Wait, 30);
                 wait.checkOverrideOnExpire = true;
                 return wait;
@@ -1938,12 +1989,15 @@ public sealed class JobGiver_RunToOutpostRadio : ThinkNode_JobGiver
     {
         MapComponent_TransferStation comp = pawn?.Map?.GetComponent<MapComponent_TransferStation>();
         Building_OutpostKingdomRadio radio = comp?.OutpostRadio;
-        if (radio == null || !radio.IsFunctional)
+        if (radio == null || !radio.IsIntact || comp.RadioSupportBlocked || comp.SupportCalled)
             return null;
 
         if (pawn.Position.AdjacentTo8WayOrInside(radio.Position))
         {
-            comp.TriggerKingdomSupport(pawn, viaRadio: true);
+            if (radio.IsHacked)
+                comp.NotifyRadioSupportBlockedByHack(pawn);
+            else
+                comp.TriggerKingdomSupport(pawn, viaRadio: true);
             return null;
         }
 

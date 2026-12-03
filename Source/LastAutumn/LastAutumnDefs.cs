@@ -45,7 +45,6 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_CastRadiatorSmall;
     public static ThingDef LastAutumn_HeatingPipe;
     public static ThingDef LastAutumn_OutpostKingdomRadio;
-    public static JobDef LastAutumn_SabotageOutpostRadio;
     public static JobDef LastAutumn_TalkToStationOfficer;
     public static QuestScriptDef LastAutumn_SwitchThePrince;
     public static QuestScriptDef LastAutumn_GhostParcel;

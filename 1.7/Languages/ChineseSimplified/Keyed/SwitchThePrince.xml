@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SwitchThePrinceName>狸猫换太子</LastAutumn_SwitchThePrinceName>
-  <LastAutumn_SwitchThePrinceDescription>鼠族起义军截获了鼠族王国的通讯情报，确认在 {0} 附近存在一处王国物资中转站。起义军有相当的信心认为那里存放着{1}，并要求你在潜入行动中顺手偷取中转站内保存的王国人员名单。\n\n中转站由鼠族王国士兵驻守并定期巡逻。你可以设法避开视线撬开物资箱、出示伪造改道令蒙混过关，或直接强攻夺取物资；但一旦破坏或盗窃行为被巡逻士兵发现，或是守军通过站内王国通讯电台及撤离地图呼叫支援，鼠族王国的好感度都将大幅下降，敌对后更会定期派来增援部队。\n\n此任务不提供额外奖励。只要在站点内成功取得{1}即可完成任务，人员名单为可选目标。注意：无论站点是否安全，此处均无法直接重组远征队，只能通过走到地图边界的方式离开。</LastAutumn_SwitchThePrinceDescription>
+  <LastAutumn_SwitchThePrinceDescription>鼠族起义军截获了鼠族王国的通讯情报，确认在 {0} 附近存在一处王国物资中转站。起义军有相当的信心认为那里存放着{1}，并要求你在潜入行动中顺手偷取中转站内保存的王国人员名单。\n\n中转站由鼠族王国士兵驻守并定期巡逻。你可以设法避开视线撬开物资箱、破解站内通讯电台并出示伪造改道令蒙混过关，或直接强攻夺取物资；但一旦破解、破坏或盗窃行为被巡逻士兵发现，或是守军通过未被破解的王国通讯电台及撤离地图呼叫支援，鼠族王国的好感度都将大幅下降，敌对后更会定期派来增援部队。\n\n此任务不提供额外奖励。只要在站点内成功取得{1}即可完成任务，人员名单为可选目标。注意：无论站点是否安全，此处均无法直接重组远征队，只能通过走到地图边界的方式离开。</LastAutumn_SwitchThePrinceDescription>
 
   <LastAutumn_SwitchThePrince_Offer_Line1>……任务？说起来，还真有一个</LastAutumn_SwitchThePrince_Offer_Line1>
   <LastAutumn_SwitchThePrince_Offer_Line2>我们最近截获了一系列通讯，都指向143工程附近的一个位置</LastAutumn_SwitchThePrince_Offer_Line2>
@@ -19,28 +19,23 @@
   <LastAutumn_SwitchThePrince_Decline_Line2>反正情报一直在这，你们最好在王国决定挪窝前下定决心</LastAutumn_SwitchThePrince_Decline_Line2>
   <LastAutumn_SwitchThePrince_Decline_Line3>机会不等人</LastAutumn_SwitchThePrince_Decline_Line3>
 
-  <LastAutumn_SabotageOutpostRadio>弄坏通讯电台</LastAutumn_SabotageOutpostRadio>
-  <LastAutumn_CannotSabotageRadioNoConstruction>无法执行建筑工作</LastAutumn_CannotSabotageRadioNoConstruction>
-  <LastAutumn_OutpostRadioStatusOperational>状态：正常运作</LastAutumn_OutpostRadioStatusOperational>
-  <LastAutumn_OutpostRadioStatusBroken>状态：已被破坏（无法通讯）</LastAutumn_OutpostRadioStatusBroken>
-  <LastAutumn_OutpostRadioSabotageProgress>破坏进度：{0}</LastAutumn_OutpostRadioSabotageProgress>
-  <LastAutumn_OutpostRadioSabotaged>王国通讯电台已被弄坏，现已无法对外联络。</LastAutumn_OutpostRadioSabotaged>
-
   <LastAutumn_StationOfficerTalk>与{0}交谈</LastAutumn_StationOfficerTalk>
   <LastAutumn_StationOfficerDialogueTitle>物资中转站守军负责人</LastAutumn_StationOfficerDialogueTitle>
   <LastAutumn_StationOfficerDialogue>{0}正负责看管这处王国物资中转站的货物交接。如果你持有伪造改道令，可以尝试借机接管目标物资。</LastAutumn_StationOfficerDialogue>
   <LastAutumn_StationOfficerPresentOrder>出示伪造改道令（宣称工程院已将这批物资改送143号工程）</LastAutumn_StationOfficerPresentOrder>
   <LastAutumn_StationOfficerMissingOrder>需要随身携带伪造改道令。</LastAutumn_StationOfficerMissingOrder>
   <LastAutumn_StationOfficerCheckingRadio>{0}接过了改道令，表示需要前往王国通讯电台向总部进行二次确认。</LastAutumn_StationOfficerCheckingRadio>
-  <LastAutumn_StationOfficerRadioBrokenGrant>{0}表示通讯电台已经坏了没法复核，索性决定将物资交给你们，正前往对应物资箱。</LastAutumn_StationOfficerRadioBrokenGrant>
+  <LastAutumn_StationOfficerRadioBrokenGrant>{0}发现通讯电台已被摧毁无法复核，索性决定将物资交给你们，正前往对应物资箱。</LastAutumn_StationOfficerRadioBrokenGrant>
+  <LastAutumn_StationOfficerRadioHackedGrant>{0}通过通讯电台向总部复核了改道令，已被破解的电台传回了伪造的确认指令。{0}信以为真，正前往为你开启对应物资箱。</LastAutumn_StationOfficerRadioHackedGrant>
   <LastAutumn_StationOfficerOpenedBlueprintCrate>{0}解锁并打开了存放能量塔蓝图-锅炉的物资箱。</LastAutumn_StationOfficerOpenedBlueprintCrate>
   <LastAutumn_StationOfficerOrderRejectedLabel>改道令被识破</LastAutumn_StationOfficerOrderRejectedLabel>
   <LastAutumn_StationOfficerOrderRejectedText>{0}通过王国通讯电台复核后表示上头根本没有这一命令，当场拒绝了改道令！鼠族王国好感度下降了 {1} 点。</LastAutumn_StationOfficerOrderRejectedText>
 
-  <LastAutumn_TransferStationCaughtTamperingMsg>警告：{0}看到了{1}的破坏或偷窃行为！鼠族王国好感度下降 {2} 点。</LastAutumn_TransferStationCaughtTamperingMsg>
+  <LastAutumn_TransferStationCaughtTamperingMsg>警告：{0}看到了{1}的破解、破坏或偷窃行为！鼠族王国好感度下降 {2} 点。</LastAutumn_TransferStationCaughtTamperingMsg>
   <LastAutumn_TransferStationOpenCrateSpottedLabel>物资箱被发现开启</LastAutumn_TransferStationOpenCrateSpottedLabel>
   <LastAutumn_TransferStationOpenCrateSpottedText>警告：{0}发现了处于开启状态的物资箱！鼠族王国好感度大幅下降 {1} 点。若尚未敌对，守军将立即试图制服并带走在场的殖民者！</LastAutumn_TransferStationOpenCrateSpottedText>
   <LastAutumn_StationGuardFallbackName>王国士兵</LastAutumn_StationGuardFallbackName>
+  <LastAutumn_TransferStationRadioHackedBlockedSupport>{0}冲到王国通讯电台试图呼叫支援，但电台已被破解，求援信号被彻底拦截！守军被迫转入就地交战。</LastAutumn_TransferStationRadioHackedBlockedSupport>
   <LastAutumn_TransferStationSupportCalledLabel>王国通讯：{0}呼叫了支援</LastAutumn_TransferStationSupportCalledLabel>
   <LastAutumn_TransferStationSupportCalledText>{0}成功抵达王国通讯电台并呼叫了王国支援！鼠族王国好感度已立刻降至 -100，增援部队将持续赶来直到你离开地图。</LastAutumn_TransferStationSupportCalledText>
   <LastAutumn_TransferStationGuardEscapedLabel>王国通讯：{0}逃脱并呼叫了支援</LastAutumn_TransferStationGuardEscapedLabel>
