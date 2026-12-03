@@ -204,6 +204,12 @@ public sealed class Dialog_RebelRadio : Window
 
     private void PrintInitialContent()
     {
+        if (LastAutumnCampaign.RebelsAreHostile)
+        {
+            AddText("LastAutumn_RebelRadioHostileDisconnected".Translate(), TextTone.Prompt);
+            return;
+        }
+
         LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
         PendingRebelSpecialComms specialComms = campaign?.GetOrScheduleActiveRebelSpecialComms();
         if (specialComms != null)
@@ -424,8 +430,8 @@ public sealed class Dialog_RebelRadio : Window
 
     private void ExecuteOption(TerminalEntry clickedEntry, int expectedGroup)
     {
-        if (clickedEntry == null || expectedGroup == 0 || activeOptionGroupId != expectedGroup ||
-            clickedEntry.GroupId != expectedGroup)
+        if (LastAutumnCampaign.RebelsAreHostile || clickedEntry == null || expectedGroup == 0 ||
+            activeOptionGroupId != expectedGroup || clickedEntry.GroupId != expectedGroup)
         {
             return;
         }
@@ -445,7 +451,8 @@ public sealed class Dialog_RebelRadio : Window
         Text.Font = GameFont.Small;
 
         Rect acceptQuestRect = new Rect(rect.x, rect.y, buttonWidth, rect.height);
-        if (Widgets.ButtonText(acceptQuestRect, "LastAutumn_RebelRadioAcceptQuest".Translate()))
+        if (Widgets.ButtonText(acceptQuestRect, "LastAutumn_RebelRadioAcceptQuest".Translate()) &&
+            !LastAutumnCampaign.RebelsAreHostile)
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
             if (deferredAction == null)
@@ -474,6 +481,9 @@ public sealed class Dialog_RebelRadio : Window
 
     private void HandleAcceptQuest()
     {
+        if (LastAutumnCampaign.RebelsAreHostile)
+            return;
+
         CompletePendingReveal(notifyRevealCallbacks: true);
         activeOptionGroupId = 0;
 

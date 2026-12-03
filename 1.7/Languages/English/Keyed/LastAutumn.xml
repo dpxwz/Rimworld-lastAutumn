@@ -460,6 +460,7 @@
   <LastAutumn_RebelRadioOpenDesc>Open communications with the Ratkin Rebel Army.</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
   <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established. (Placeholder greeting)</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioHostileDisconnected>Unable to establish communications.</LastAutumn_RebelRadioHostileDisconnected>
   <LastAutumn_RebelRadioAcceptQuest>Accept a quest</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>...Hold on, checking.</LastAutumn_RebelRadioQueryingQuests>
   <LastAutumn_RebelRadioNoQuest>...Nothing worthwhile on the board right now.</LastAutumn_RebelRadioNoQuest>

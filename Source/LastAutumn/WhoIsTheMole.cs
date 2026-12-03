@@ -202,7 +202,7 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
             }
         }
 
-        if (arrivalRecorded && !radioAlertSent &&
+        if (arrivalRecorded && !radioAlertSent && !LastAutumnCampaign.RebelsAreHostile &&
             Find.TickManager.TicksGame - arrivalTick >= QuestNode_WhoIsTheMole.RebelAlertDelayTicks)
         {
             SendRebelRadioAlert();

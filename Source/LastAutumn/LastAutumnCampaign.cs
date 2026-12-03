@@ -157,6 +157,9 @@ public sealed class LastAutumnCampaign : GameComponent
     // All rebel quests unlock strictly in linear order plus each quest's extra conditions.
     internal RebelQuestOfferKind GetNextOfferableRebelQuest()
     {
+        if (RebelsAreHostile)
+            return RebelQuestOfferKind.None;
+
         if (!ghostParcelIssued)
         {
             return LastAutumnDefs.LastAutumn_GhostParcel != null
@@ -340,7 +343,7 @@ public sealed class LastAutumnCampaign : GameComponent
 
     private Quest TryStartRebelQuest(QuestScriptDef questDef, Map preferredMap)
     {
-        if (questDef == null)
+        if (questDef == null || RebelsAreHostile || RebelQuest.BlockedByHostility(questDef))
             return null;
 
         Map map = preferredMap ?? tower?.Map ?? Find.AnyPlayerHomeMap;
@@ -648,6 +651,7 @@ public sealed class LastAutumnCampaign : GameComponent
     }
 
     internal static bool KingdomIsHostile => FindKingdom()?.HostileTo(Faction.OfPlayer) == true;
+    internal static bool RebelsAreHostile => FindRebelFaction()?.HostileTo(Faction.OfPlayer) == true;
 
     internal static Faction FindKingdom()
     {
@@ -1003,7 +1007,9 @@ public sealed class LastAutumnCampaign : GameComponent
 
         whoIsTheMoleNextRollTick = Find.TickManager.TicksGame + WhoIsTheMoleRollIntervalTicks;
 
-        if (KingdomIsHostile || HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_AcademyInterns))
+        if (KingdomIsHostile || RebelsAreHostile ||
+            RebelQuest.BlockedByHostility(LastAutumnDefs.LastAutumn_WhoIsTheMole) ||
+            HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_AcademyInterns))
             return;
 
         Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
@@ -1035,7 +1041,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private void TryIssueGrayAccompliceQuest()
     {
         if (grayAccompliceIssued || grayAccompliceResolved || !ghostParcelCompleted ||
-            grayAccompliceTick < 0 || Find.TickManager.TicksGame < grayAccompliceTick)
+            grayAccompliceTick < 0 || Find.TickManager.TicksGame < grayAccompliceTick ||
+            RebelsAreHostile || RebelQuest.BlockedByHostility(LastAutumnDefs.LastAutumn_GrayAccomplice))
         {
             return;
         }
@@ -1064,7 +1071,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private void TryTriggerRebelDelivery()
     {
         if (rebelDeliveryIssued || rebelContactChoice != RebelContactChoice.Accepted ||
-            rebelDeliveryTick < 0 || Find.TickManager.TicksGame < rebelDeliveryTick)
+            rebelDeliveryTick < 0 || Find.TickManager.TicksGame < rebelDeliveryTick ||
+            RebelsAreHostile)
         {
             return;
         }

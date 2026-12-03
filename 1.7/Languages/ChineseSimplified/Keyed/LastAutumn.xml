@@ -460,6 +460,7 @@
   <LastAutumn_RebelRadioOpenDesc>打开与鼠族起义军的通讯界面。</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>起义军通讯</LastAutumn_RebelRadioTitle>
   <LastAutumn_RebelRadioGreetingPlaceholder>……加密频道已接通。（占位符问候语）</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioHostileDisconnected>通讯无法接通</LastAutumn_RebelRadioHostileDisconnected>
   <LastAutumn_RebelRadioAcceptQuest>领取任务</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>……稍等，查询中</LastAutumn_RebelRadioQueryingQuests>
   <LastAutumn_RebelRadioNoQuest>……目前没有什么有价值的任务</LastAutumn_RebelRadioNoQuest>
