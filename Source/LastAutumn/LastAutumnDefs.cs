@@ -68,6 +68,8 @@ public static class LastAutumnDefs
     public static HistoryEventDef LastAutumn_TransferStationForgedOrderRejected;
     public static HistoryEventDef LastAutumn_TransferStationCalledSupport;
     public static HistoryEventDef LastAutumn_TransferStationGuardEscaped;
+    public static HistoryEventDef LastAutumn_SwitchThePrinceRosterDelivered;
+    public static HistoryEventDef LastAutumn_SwitchThePrinceRosterMissing;
     public static HistoryEventDef LastAutumn_WeatherStationTrespassWarning;
     public static HistoryEventDef LastAutumn_WeatherStationCaughtTampering;
     public static HistoryEventDef LastAutumn_WeatherStationCommissariatEscaped;

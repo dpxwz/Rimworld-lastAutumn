@@ -184,4 +184,14 @@
     <defName>LastAutumn_TransferStationGuardEscaped</defName>
     <label>Kingdom transfer station guard escaped to report attack</label>
   </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_SwitchThePrinceRosterDelivered</defName>
+    <label>delivered Kingdom personnel roster to the rebels</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_SwitchThePrinceRosterMissing</defName>
+    <label>left transfer station without Kingdom personnel roster</label>
+  </HistoryEventDef>
 </Defs>

@@ -51,6 +51,10 @@
   <LastAutumn_SwitchThePrinceAllKidnappedText>进入物资中转站的所有殖民者都被鼠族王国守军抓获并带离了现场，全员下落不明。任务「狸猫换太子」失败。</LastAutumn_SwitchThePrinceAllKidnappedText>
   <LastAutumn_SwitchThePrinceBlueprintLostLabel>任务失败：蓝图遗失</LastAutumn_SwitchThePrinceBlueprintLostLabel>
   <LastAutumn_SwitchThePrinceBlueprintLostText>物资中转站内的{0}已被摧毁或遗失，任务「狸猫换太子」失败。</LastAutumn_SwitchThePrinceBlueprintLostText>
+  <LastAutumn_SwitchThePrinceRosterDeliveredLabel>起义军已收到人员名单</LastAutumn_SwitchThePrinceRosterDeliveredLabel>
+  <LastAutumn_SwitchThePrinceRosterDeliveredText>你的远行队在撤离王国物资中转站时带出了起义军要求窃取的王国人员名单。潜伏在附近的起义军联络人已第一时间将其取走。\n\n鼠族起义军对 143 工程的守信十分满意，鼠族起义军好感度提升 {0} 点。</LastAutumn_SwitchThePrinceRosterDeliveredText>
+  <LastAutumn_SwitchThePrinceRosterMissingLabel>未能带出人员名单</LastAutumn_SwitchThePrinceRosterMissingLabel>
+  <LastAutumn_SwitchThePrinceRosterMissingText>你的远行队在离开王国物资中转站时并未携带起义军所要求的王国人员名单。起义军对此感到非常不满，认为 143 工程没有履行先前的约定。\n\n鼠族起义军好感度下降 {0} 点。</LastAutumn_SwitchThePrinceRosterMissingText>
 
   <LastAutumn_TransferStationReinforcementsInbound>警告：鼠族王国已转为敌对，增援部队将每 6 小时抵达一次，直到你离开地图！</LastAutumn_TransferStationReinforcementsInbound>
   <LastAutumn_TransferStationReinforcementLabel>王国增援抵达</LastAutumn_TransferStationReinforcementLabel>

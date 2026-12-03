@@ -5,4 +5,6 @@
   <LastAutumn_TransferStationForgedOrderRejected.label>向王国物资中转站出示伪造改道令</LastAutumn_TransferStationForgedOrderRejected.label>
   <LastAutumn_TransferStationCalledSupport.label>王国物资中转站呼叫支援</LastAutumn_TransferStationCalledSupport.label>
   <LastAutumn_TransferStationGuardEscaped.label>王国物资中转站守军逃脱上报遇袭</LastAutumn_TransferStationGuardEscaped.label>
+  <LastAutumn_SwitchThePrinceRosterDelivered.label>向起义军移交王国人员名单</LastAutumn_SwitchThePrinceRosterDelivered.label>
+  <LastAutumn_SwitchThePrinceRosterMissing.label>离开物资中转站时未带出王国人员名单</LastAutumn_SwitchThePrinceRosterMissing.label>
 </LanguageData>

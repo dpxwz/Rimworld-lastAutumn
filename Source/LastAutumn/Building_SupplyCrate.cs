@@ -143,6 +143,7 @@ public sealed class Building_SupplyCrate : Building
 
         MapComponent_TransferStation station = Map.GetComponent<MapComponent_TransferStation>();
         bool isBlueprintCrate = station?.BlueprintCrate == this;
+        bool isRosterCrate = station?.RosterCrate == this;
         for (int i = 0; i < loot.Count; i++)
         {
             ThingDefCountClass entry = loot[i];
@@ -161,10 +162,12 @@ public sealed class Building_SupplyCrate : Building
                 int batch = Math.Min(remaining, stackLimit);
                 Thing item = ThingMaker.MakeThing(entry.thingDef, stuff);
                 item.stackCount = batch;
-                if (GenPlace.TryPlaceThing(item, dropCell, Map, ThingPlaceMode.Near) && isBlueprintCrate &&
-                    entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler)
+                if (GenPlace.TryPlaceThing(item, dropCell, Map, ThingPlaceMode.Near))
                 {
-                    station.TrackBlueprint(item);
+                    if (isBlueprintCrate && entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler)
+                        station.TrackBlueprint(item);
+                    else if (isRosterCrate && entry.thingDef == LastAutumnDefs.LastAutumn_PersonnelRoster)
+                        station.TrackRoster(item);
                 }
                 remaining -= batch;
             }

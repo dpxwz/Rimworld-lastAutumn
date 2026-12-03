@@ -21,6 +21,9 @@ public enum StationOfficerTaskMode
 
 public sealed class QuestNode_SwitchThePrince : QuestNode
 {
+    internal const int RosterDeliveredGoodwillReward = 20;
+    internal const int RosterMissingGoodwillPenalty = 10;
+
     protected override bool TestRunInt(Slate slate) =>
         ScenPart_LastAutumn.IsEnabled &&
         LastAutumnDefs.Rakinia != null &&
@@ -31,6 +34,7 @@ public sealed class QuestNode_SwitchThePrince : QuestNode
     {
         Slate slate = QuestGen.slate;
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        Faction rebels = LastAutumnCampaign.GetOrCreateRebelFaction();
         slate.Set("resolvedQuestName", "LastAutumn_SwitchThePrinceName".Translate().RawText);
         slate.Set("resolvedQuestDescription", QuestPart_SwitchThePrince.Describe(
             LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler).RawText);
@@ -39,6 +43,7 @@ public sealed class QuestNode_SwitchThePrince : QuestNode
         part.inSignalEnable = QuestGen.quest.InitiateSignal;
         part.siteTag = QuestGenUtility.HardcodedTargetQuestTagWithQuestID("site");
         part.kingdom = kingdom;
+        part.rebels = rebels;
     }
 }
 
@@ -46,7 +51,10 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
 {
     internal string siteTag;
     internal Faction kingdom;
+    internal Faction rebels;
     internal Site_TransferStation site;
+
+    private bool rosterSettled;
 
     internal static TaggedString Describe(ThingDef blueprintDef) =>
         "LastAutumn_SwitchThePrinceDescription".Translate(Faction.OfPlayer.Name, blueprintDef.label);
@@ -72,6 +80,8 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
         {
             if (kingdom != null)
                 yield return kingdom;
+            if (rebels != null)
+                yield return rebels;
         }
     }
 
@@ -159,6 +169,59 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
         }
     }
 
+    internal void HandleStationMapExited(MapComponent_TransferStation comp, bool siteClosing)
+    {
+        if (rosterSettled || comp == null)
+            return;
+
+        if (comp.TryConsumeExtractedRoster(out GlobalTargetInfo? lookTarget))
+        {
+            SettleRosterOutcome(delivered: true, lookTarget);
+            return;
+        }
+
+        if (siteClosing)
+            SettleRosterOutcome(delivered: false, comp.FindExitedCaravanTarget());
+    }
+
+    private void SettleRosterOutcome(bool delivered, GlobalTargetInfo? lookTarget)
+    {
+        if (rosterSettled)
+            return;
+
+        rosterSettled = true;
+        Faction resolvedRebels = rebels ?? LastAutumnCampaign.GetOrCreateRebelFaction();
+        int goodwillDelta = delivered
+            ? QuestNode_SwitchThePrince.RosterDeliveredGoodwillReward
+            : -QuestNode_SwitchThePrince.RosterMissingGoodwillPenalty;
+        HistoryEventDef reason = delivered
+            ? (LastAutumnDefs.LastAutumn_SwitchThePrinceRosterDelivered
+                ?? DefDatabase<HistoryEventDef>.GetNamedSilentFail("LastAutumn_SwitchThePrinceRosterDelivered"))
+            : (LastAutumnDefs.LastAutumn_SwitchThePrinceRosterMissing
+                ?? DefDatabase<HistoryEventDef>.GetNamedSilentFail("LastAutumn_SwitchThePrinceRosterMissing"));
+
+        LastAutumnCampaign.TryAffectRebelGoodwill(goodwillDelta, reason, lookTarget, resolvedRebels);
+
+        string label = (delivered
+            ? "LastAutumn_SwitchThePrinceRosterDeliveredLabel".Translate()
+            : "LastAutumn_SwitchThePrinceRosterMissingLabel".Translate()).RawText;
+        string text = (delivered
+            ? "LastAutumn_SwitchThePrinceRosterDeliveredText".Translate(QuestNode_SwitchThePrince.RosterDeliveredGoodwillReward)
+            : "LastAutumn_SwitchThePrinceRosterMissingText".Translate(QuestNode_SwitchThePrince.RosterMissingGoodwillPenalty)).RawText;
+        LookTargets letterLook = lookTarget.HasValue && lookTarget.Value.IsValid
+            ? new LookTargets(lookTarget.Value)
+            : LookTargets.Invalid;
+
+        Find.LetterStack?.ReceiveLetter(
+            label,
+            text,
+            delivered ? LetterDefOf.PositiveEvent : LetterDefOf.NegativeEvent,
+            letterLook,
+            relatedFaction: resolvedRebels,
+            quest: quest);
+        Find.WindowStack?.Add(new Dialog_MessageBox(text, "OK".Translate(), title: label));
+    }
+
     public override void Cleanup()
     {
         base.Cleanup();
@@ -176,7 +239,9 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
         base.ExposeData();
         Scribe_Values.Look(ref siteTag, "siteTag");
         Scribe_References.Look(ref kingdom, "kingdom");
+        Scribe_References.Look(ref rebels, "rebels");
         Scribe_References.Look(ref site, "site");
+        Scribe_Values.Look(ref rosterSettled, "rosterSettled");
         if (Scribe.mode == LoadSaveMode.PostLoadInit && site != null)
             site.linkedQuest = quest;
     }
@@ -236,6 +301,18 @@ public sealed class Site_TransferStation : Site
         return true;
     }
 
+    public override void Notify_MyMapRemoved(Map map)
+    {
+        base.Notify_MyMapRemoved(map);
+        MapComponent_TransferStation comp = map?.GetComponent<MapComponent_TransferStation>();
+        QuestPart_SwitchThePrince questPart = FindQuestPart();
+        bool siteClosing = questEndedAwaitingExit ||
+                           questPart == null ||
+                           questPart.quest == null ||
+                           questPart.quest.State != QuestState.Ongoing;
+        questPart?.HandleStationMapExited(comp, siteClosing);
+    }
+
     public override string GetInspectString()
     {
         string baseText = base.GetInspectString();
@@ -271,6 +348,7 @@ public sealed class MapComponent_TransferStation : MapComponent
     private Building_SupplyCrate blueprintCrate;
     private Thing stationBlueprint;
     private Building_SupplyCrate rosterCrate;
+    private Thing stationRoster;
     private List<Building_SupplyCrate> supplyCrates = new();
     private List<Building_SupplyCrate> authorizedCrates = new();
     private List<Building_SupplyCrate> spottedOpenCrates = new();
@@ -291,6 +369,7 @@ public sealed class MapComponent_TransferStation : MapComponent
     private bool allKidnappedHandled;
     private bool anyColonistExitedSafely;
     private List<Pawn> kidnappedColonists = new();
+    private List<Pawn> exitedPlayerPawns = new();
 
     private readonly Dictionary<int, int> recentBuildingAttackTicks = new();
 
@@ -302,6 +381,7 @@ public sealed class MapComponent_TransferStation : MapComponent
     internal Faction Kingdom => kingdom ??= LastAutumnCampaign.GetOrCreateKingdom();
     internal Building_OutpostKingdomRadio OutpostRadio => outpostRadio;
     internal Building_SupplyCrate BlueprintCrate => blueprintCrate;
+    internal Building_SupplyCrate RosterCrate => rosterCrate;
     internal ThingDef LegacyBlueprintDef =>
         blueprintCrate?.HasDroppedLoot(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore) == true
             ? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore
@@ -826,8 +906,14 @@ public sealed class MapComponent_TransferStation : MapComponent
         if (HasBlueprintInPossession(pawn))
             MarkBlueprintAcquired();
 
-        if (pawn.IsFreeColonist && !IsCarriedByGuard(pawn))
-            anyColonistExitedSafely = true;
+        if (!IsCarriedByGuard(pawn))
+        {
+            if (!exitedPlayerPawns.Contains(pawn))
+                exitedPlayerPawns.Add(pawn);
+
+            if (pawn.IsFreeColonist)
+                anyColonistExitedSafely = true;
+        }
     }
 
     internal bool IsCarriedByGuard(Pawn target)
@@ -877,6 +963,222 @@ public sealed class MapComponent_TransferStation : MapComponent
     }
 
     internal void TrackBlueprint(Thing blueprint) => stationBlueprint = blueprint;
+
+    internal void TrackRoster(Thing roster) => stationRoster = roster;
+
+    internal GlobalTargetInfo? FindExitedCaravanTarget()
+    {
+        for (int i = 0; i < exitedPlayerPawns.Count; i++)
+        {
+            Caravan caravan = exitedPlayerPawns[i]?.GetCaravan();
+            if (caravan != null && !caravan.Destroyed)
+                return new GlobalTargetInfo(caravan);
+        }
+
+        if (map?.Parent != null && !map.Parent.Destroyed)
+            return new GlobalTargetInfo(map.Parent);
+
+        return null;
+    }
+
+    internal bool TryConsumeExtractedRoster(out GlobalTargetInfo? lookTarget)
+    {
+        lookTarget = null;
+        ThingDef rosterDef = LastAutumnDefs.LastAutumn_PersonnelRoster;
+        if (rosterDef == null)
+            return false;
+
+        // 1. Direct tracked roster item (covers caravans, drop pods, shuttles, or pawns leaving the map).
+        if (stationRoster != null && !stationRoster.Destroyed &&
+            IsHeldByPlayerOffStationMap(stationRoster, map, out GlobalTargetInfo? trackedTarget))
+        {
+            ConsumeSingleThing(stationRoster);
+            lookTarget = trackedTarget;
+            return true;
+        }
+
+        // 2. Exited player pawns (colonists, pack animals, mechs) and their caravans.
+        var checkedCaravans = new HashSet<Caravan>();
+        for (int i = 0; i < exitedPlayerPawns.Count; i++)
+        {
+            Pawn pawn = exitedPlayerPawns[i];
+            if (pawn == null || pawn.Destroyed)
+                continue;
+
+            Caravan caravan = pawn.GetCaravan();
+            if (caravan != null && !caravan.Destroyed && checkedCaravans.Add(caravan))
+            {
+                if (TryConsumeRosterFromCaravan(caravan, rosterDef))
+                {
+                    lookTarget = new GlobalTargetInfo(caravan);
+                    return true;
+                }
+            }
+
+            if (pawn.MapHeld != map && TryConsumeRosterFromPawn(pawn, rosterDef))
+            {
+                lookTarget = caravan != null && !caravan.Destroyed
+                    ? (GlobalTargetInfo?)new GlobalTargetInfo(caravan)
+                    : (pawn.Spawned ? (GlobalTargetInfo?)new GlobalTargetInfo(pawn) : null);
+                return true;
+            }
+        }
+
+        // 3. Fallback: player caravans on or adjacent to the transfer station tile.
+        List<Caravan> caravans = Find.WorldObjects?.Caravans;
+        if (caravans != null && map != null && Find.WorldGrid != null)
+        {
+            PlanetTile siteTile = map.Tile;
+            for (int i = 0; i < caravans.Count; i++)
+            {
+                Caravan caravan = caravans[i];
+                if (caravan == null || caravan.Destroyed || !caravan.IsPlayerControlled || !checkedCaravans.Add(caravan))
+                    continue;
+
+                bool nearSite = caravan.Tile == siteTile || Find.WorldGrid.IsNeighbor(siteTile, caravan.Tile);
+                if (nearSite && TryConsumeRosterFromCaravan(caravan, rosterDef))
+                {
+                    lookTarget = new GlobalTargetInfo(caravan);
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsHeldByPlayerOffStationMap(Thing thing, Map stationMap, out GlobalTargetInfo? lookTarget)
+    {
+        lookTarget = null;
+        if (thing == null || thing.Destroyed)
+            return false;
+
+        if (thing.MapHeld == stationMap && stationMap != null)
+            return false;
+
+        IThingHolder root = thing.ParentHolder;
+        while (root?.ParentHolder != null)
+            root = root.ParentHolder;
+        if (root is Caravan caravan && !caravan.Destroyed && caravan.IsPlayerControlled)
+        {
+            lookTarget = new GlobalTargetInfo(caravan);
+            return true;
+        }
+
+        if (root is TravellingTransporters transporters && !transporters.Destroyed &&
+            transporters.Faction == Faction.OfPlayer)
+        {
+            lookTarget = new GlobalTargetInfo(transporters);
+            return true;
+        }
+
+        if (root is Map otherMap && otherMap != stationMap && otherMap.IsPlayerHome)
+        {
+            lookTarget = thing.Spawned
+                ? new GlobalTargetInfo(thing)
+                : new GlobalTargetInfo(otherMap.Center, otherMap);
+            return true;
+        }
+
+        if (thing.ParentHolder is Pawn_InventoryTracker inv &&
+            inv.pawn != null && inv.pawn.Faction == Faction.OfPlayer &&
+            inv.pawn.MapHeld != stationMap &&
+            (inv.pawn.IsCaravanMember() || inv.pawn.MapHeld != null))
+        {
+            Caravan pawnCaravan = inv.pawn.GetCaravan();
+            lookTarget = pawnCaravan != null && !pawnCaravan.Destroyed
+                ? (GlobalTargetInfo?)new GlobalTargetInfo(pawnCaravan)
+                : (inv.pawn.Spawned ? (GlobalTargetInfo?)new GlobalTargetInfo(inv.pawn) : null);
+            return true;
+        }
+
+        if (thing.ParentHolder is Pawn_CarryTracker carry &&
+            carry.pawn != null && carry.pawn.Faction == Faction.OfPlayer &&
+            carry.pawn.MapHeld != stationMap)
+        {
+            Caravan pawnCaravan = carry.pawn.GetCaravan();
+            lookTarget = pawnCaravan != null && !pawnCaravan.Destroyed
+                ? (GlobalTargetInfo?)new GlobalTargetInfo(pawnCaravan)
+                : (carry.pawn.Spawned ? (GlobalTargetInfo?)new GlobalTargetInfo(carry.pawn) : null);
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryConsumeRosterFromCaravan(Caravan caravan, ThingDef rosterDef)
+    {
+        if (caravan == null || caravan.Destroyed || rosterDef == null)
+            return false;
+
+        List<Thing> items = CaravanInventoryUtility.AllInventoryItems(caravan);
+        for (int i = 0; i < items.Count; i++)
+        {
+            Thing item = items[i];
+            if (item != null && !item.Destroyed && item.def == rosterDef)
+            {
+                ConsumeSingleThing(item);
+                return true;
+            }
+        }
+
+        List<Pawn> pawns = caravan.PawnsListForReading;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            if (TryConsumeRosterFromPawn(pawns[i], rosterDef))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryConsumeRosterFromPawn(Pawn pawn, ThingDef rosterDef)
+    {
+        if (pawn == null || pawn.Destroyed || rosterDef == null)
+            return false;
+
+        Thing carried = pawn.carryTracker?.CarriedThing;
+        if (carried != null && !carried.Destroyed && carried.def == rosterDef)
+        {
+            ConsumeSingleThing(carried);
+            return true;
+        }
+
+        ThingOwner inventory = pawn.inventory?.innerContainer;
+        if (inventory != null)
+        {
+            for (int i = 0; i < inventory.Count; i++)
+            {
+                Thing item = inventory[i];
+                if (item != null && !item.Destroyed && item.def == rosterDef)
+                {
+                    ConsumeSingleThing(item);
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static void ConsumeSingleThing(Thing thing)
+    {
+        if (thing == null || thing.Destroyed)
+            return;
+
+        if (thing.holdingOwner != null)
+        {
+            Thing taken = thing.holdingOwner.Take(thing, 1);
+            if (taken != null && !taken.Destroyed)
+                taken.Destroy(DestroyMode.Vanish);
+        }
+        else
+        {
+            Thing split = thing.SplitOff(1);
+            if (split != null && !split.Destroyed)
+                split.Destroy(DestroyMode.Vanish);
+        }
+    }
 
     private bool HasBlueprintInPossession(Pawn pawn)
     {
@@ -1010,6 +1312,7 @@ public sealed class MapComponent_TransferStation : MapComponent
         Scribe_References.Look(ref blueprintCrate, "blueprintCrate");
         Scribe_References.Look(ref stationBlueprint, "stationBlueprint");
         Scribe_References.Look(ref rosterCrate, "rosterCrate");
+        Scribe_References.Look(ref stationRoster, "stationRoster");
         Scribe_Collections.Look(ref supplyCrates, "supplyCrates", LookMode.Reference);
         Scribe_Collections.Look(ref authorizedCrates, "authorizedCrates", LookMode.Reference);
         Scribe_Collections.Look(ref spottedOpenCrates, "spottedOpenCrates", LookMode.Reference);
@@ -1029,6 +1332,7 @@ public sealed class MapComponent_TransferStation : MapComponent
         Scribe_Values.Look(ref allKidnappedHandled, "allKidnappedHandled", false);
         Scribe_Values.Look(ref anyColonistExitedSafely, "anyColonistExitedSafely", false);
         Scribe_Collections.Look(ref kidnappedColonists, "kidnappedColonists", LookMode.Reference);
+        Scribe_Collections.Look(ref exitedPlayerPawns, "exitedPlayerPawns", LookMode.Reference);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -1043,6 +1347,8 @@ public sealed class MapComponent_TransferStation : MapComponent
             patrolPoints ??= new List<IntVec3>();
             kidnappedColonists ??= new List<Pawn>();
             kidnappedColonists.RemoveAll(p => p == null);
+            exitedPlayerPawns ??= new List<Pawn>();
+            exitedPlayerPawns.RemoveAll(p => p == null);
         }
     }
 }

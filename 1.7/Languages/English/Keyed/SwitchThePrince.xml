@@ -51,6 +51,10 @@
   <LastAutumn_SwitchThePrinceAllKidnappedText>Every colonist at the supply transfer station was subdued and abducted by Kingdom soldiers. All of them are now missing, and the quest has failed.</LastAutumn_SwitchThePrinceAllKidnappedText>
   <LastAutumn_SwitchThePrinceBlueprintLostLabel>Quest failed: Blueprint lost</LastAutumn_SwitchThePrinceBlueprintLostLabel>
   <LastAutumn_SwitchThePrinceBlueprintLostText>The {0} at the supply transfer station has been destroyed or lost. The quest has failed.</LastAutumn_SwitchThePrinceBlueprintLostText>
+  <LastAutumn_SwitchThePrinceRosterDeliveredLabel>Rebels received personnel roster</LastAutumn_SwitchThePrinceRosterDeliveredLabel>
+  <LastAutumn_SwitchThePrinceRosterDeliveredText>Your caravan brought out the Kingdom personnel roster requested by the Ratkin Rebel Army, and their nearby couriers have already collected it from your team.\n\nThe Ratkin Rebel Army appreciates Project 143 keeping its end of the bargain. Ratkin Rebel Army goodwill increased by {0}.</LastAutumn_SwitchThePrinceRosterDeliveredText>
+  <LastAutumn_SwitchThePrinceRosterMissingLabel>Left without personnel roster</LastAutumn_SwitchThePrinceRosterMissingLabel>
+  <LastAutumn_SwitchThePrinceRosterMissingText>Your caravan left the Kingdom supply transfer station without the Kingdom personnel roster the rebels asked for. The Ratkin Rebel Army is displeased that Project 143 failed to uphold the deal.\n\nRatkin Rebel Army goodwill dropped by {0}.</LastAutumn_SwitchThePrinceRosterMissingText>
 
   <LastAutumn_TransferStationReinforcementsInbound>Warning: The Ratkin Kingdom is now hostile. Reinforcement waves will arrive every 6 hours until you leave the map!</LastAutumn_TransferStationReinforcementsInbound>
   <LastAutumn_TransferStationReinforcementLabel>Kingdom reinforcements arrived</LastAutumn_TransferStationReinforcementLabel>
