@@ -33,6 +33,8 @@ public sealed class RadiatorProperties : DefModExtension
 public sealed class Building_Radiator : Building_HeatConsumer
 {
     private OverlayHandle? switchedOffOverlay;
+    private float lastHeatSupplyFraction;
+    private int lastHeatSuppliedTick = -9999;
 
     private RadiatorProperties Properties => def.GetModExtension<RadiatorProperties>();
     private CompTempControl TemperatureControl => GetComp<CompTempControl>();
@@ -42,6 +44,9 @@ public sealed class Building_Radiator : Building_HeatConsumer
     public bool IsSwitchedOn => Flickable == null || Flickable.SwitchIsOn;
     public float HeatRequiredPerSecond => Properties.heatRequiredPerSecond;
     private float StandbyHeatRequiredPerSecond => HeatRequiredPerSecond * TemperatureControl.Props.lowPowerConsumptionFactor;
+    internal bool IsHotAndSupplied => Spawned && IsSwitchedOn && HasWallSupport &&
+        lastHeatSupplyFraction > 0.05f && Find.TickManager.TicksGame - lastHeatSuppliedTick <= 120;
+    internal bool IsActivelyHeating => IsHotAndSupplied && NeedsHeat();
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -102,7 +107,13 @@ public sealed class Building_Radiator : Building_HeatConsumer
 
     internal override void ReceiveHeat(float supplyFraction)
     {
-        if (!IsSwitchedOn || !NeedsHeat() || supplyFraction <= 0f)
+        if (!IsSwitchedOn || supplyFraction <= 0f)
+            return;
+
+        lastHeatSupplyFraction = supplyFraction;
+        lastHeatSuppliedTick = Find.TickManager.TicksGame;
+
+        if (!NeedsHeat())
             return;
 
         CompTempControl control = TemperatureControl;

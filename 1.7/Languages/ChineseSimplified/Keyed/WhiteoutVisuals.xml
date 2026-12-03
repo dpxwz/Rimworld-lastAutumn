@@ -14,6 +14,8 @@
   <LastAutumn_SettingsThermalClearingDesc>运转中的能量塔、蒸汽枢纽与室外火源会驱散周围一圈白幕浓雾，并泛起冷暖对比的暖色热晕。</LastAutumn_SettingsThermalClearingDesc>
   <LastAutumn_SettingsWhiteoutParticles>室外地吹雪与受风小人白气</LastAutumn_SettingsWhiteoutParticles>
   <LastAutumn_SettingsWhiteoutParticlesDesc>在室外生成贴地横扫的吹雪带，并让暴露在狂风中的小人呼出白气、甩出碎雪花。</LastAutumn_SettingsWhiteoutParticlesDesc>
+  <LastAutumn_SettingsIndoorSteam>室内蒸汽与寒雾氛围</LastAutumn_SettingsIndoorSteam>
+  <LastAutumn_SettingsIndoorSteamDesc>白幕期间在封闭室内缓缓弥漫柔和薄雾：供暖房间与暖气片周围泛起微暖蒸汽，失温严寒房间则转为冷青寒雾，且严格裁剪在室内墙体之内。</LastAutumn_SettingsIndoorSteamDesc>
   <LastAutumn_SettingsResetDefaults>恢复默认设置</LastAutumn_SettingsResetDefaults>
   <LastAutumn_DevReplayWhiteoutArrival>重播白幕雪墙入场</LastAutumn_DevReplayWhiteoutArrival>
   <LastAutumn_DevTriggerWhiteoutGust>触发白幕强阵风峰值</LastAutumn_DevTriggerWhiteoutGust>

@@ -109,6 +109,9 @@ public static class LastAutumnDefs
     public static WeatherDef LastAutumn_Whiteout;
     public static FleckDef LastAutumn_Fleck_Snowdrift;
     public static FleckDef LastAutumn_Fleck_FrostBreath;
+    public static FleckDef LastAutumn_Fleck_IndoorSteam;
+    public static FleckDef LastAutumn_Fleck_IndoorSteamLarge;
+    public static FleckDef LastAutumn_Fleck_RadiatorSteam;
     public static GameConditionDef LastAutumn_IceAge;
     public static GameConditionDef LastAutumn_Concealment;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;

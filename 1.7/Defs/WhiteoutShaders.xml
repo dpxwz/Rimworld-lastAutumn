@@ -74,4 +74,25 @@
       </textureWrapOverrides>
     </shaderProgram>
   </ShaderDef>
+
+  <!-- Indoor-only Mote shader clipped strictly to enclosed rooms via IndoorMask stencil bit 2 -->
+  <ShaderDef>
+    <defName>LastAutumn_IndoorSteamMote</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Mote.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Mote.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <stencilEnabled>true</stencilEnabled>
+      <stencilCompare>Equal</stencilCompare>
+      <stencilRef>2</stencilRef>
+      <stencilReadMask>2</stencilReadMask>
+      <renderQueue>3174</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderTypeDef>
+    <defName>LastAutumn_IndoorSteamMote</defName>
+    <shaderPath>Map/LastAutumn_IndoorSteamMote</shaderPath>
+  </ShaderTypeDef>
 </Defs>

@@ -11,6 +11,7 @@ public sealed class LastAutumnSettings : ModSettings
     public bool whiteoutSnowWallTransition = true;
     public bool whiteoutThermalFogClearing = true;
     public bool whiteoutParticleEffects = true;
+    public bool whiteoutIndoorSteam = true;
 
     public override void ExposeData()
     {
@@ -21,6 +22,7 @@ public sealed class LastAutumnSettings : ModSettings
         Scribe_Values.Look(ref whiteoutSnowWallTransition, "whiteoutSnowWallTransition", true);
         Scribe_Values.Look(ref whiteoutThermalFogClearing, "whiteoutThermalFogClearing", true);
         Scribe_Values.Look(ref whiteoutParticleEffects, "whiteoutParticleEffects", true);
+        Scribe_Values.Look(ref whiteoutIndoorSteam, "whiteoutIndoorSteam", true);
     }
 
     public void ResetDefaults()
@@ -31,6 +33,7 @@ public sealed class LastAutumnSettings : ModSettings
         whiteoutSnowWallTransition = true;
         whiteoutThermalFogClearing = true;
         whiteoutParticleEffects = true;
+        whiteoutIndoorSteam = true;
     }
 }
 
@@ -87,6 +90,11 @@ public sealed class LastAutumnMod : Mod
             "LastAutumn_SettingsWhiteoutParticles".Translate(),
             ref Settings.whiteoutParticleEffects,
             "LastAutumn_SettingsWhiteoutParticlesDesc".Translate());
+
+        listing.CheckboxLabeled(
+            "LastAutumn_SettingsIndoorSteam".Translate(),
+            ref Settings.whiteoutIndoorSteam,
+            "LastAutumn_SettingsIndoorSteamDesc".Translate());
 
         listing.Gap(12f);
         if (listing.ButtonText("LastAutumn_SettingsResetDefaults".Translate(), widthPct: 0.35f))

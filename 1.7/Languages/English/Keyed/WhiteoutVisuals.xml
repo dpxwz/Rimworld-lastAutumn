@@ -14,6 +14,8 @@
   <LastAutumn_SettingsThermalClearingDesc>Active energy towers, steam hubs, and outdoor fires carve warm clearings into the surrounding whiteout veil.</LastAutumn_SettingsThermalClearingDesc>
   <LastAutumn_SettingsWhiteoutParticles>Ground snowdrifts and outdoor pawn frost breath</LastAutumn_SettingsWhiteoutParticles>
   <LastAutumn_SettingsWhiteoutParticlesDesc>Spawns wind-blown ground snowdrifts outdoors and visible frost breath / snow spray on exposed pawns.</LastAutumn_SettingsWhiteoutParticlesDesc>
+  <LastAutumn_SettingsIndoorSteam>Indoor steam and chill mist haze</LastAutumn_SettingsIndoorSteam>
+  <LastAutumn_SettingsIndoorSteamDesc>During whiteout, drifts soft warm steam haze across heated rooms (and active radiators), shifting to cool icy mist in unheated freezing rooms. Clipped strictly to enclosed interiors.</LastAutumn_SettingsIndoorSteamDesc>
   <LastAutumn_SettingsResetDefaults>Reset defaults</LastAutumn_SettingsResetDefaults>
   <LastAutumn_DevReplayWhiteoutArrival>Replay whiteout snow-wall arrival</LastAutumn_DevReplayWhiteoutArrival>
   <LastAutumn_DevTriggerWhiteoutGust>Trigger whiteout peak gust</LastAutumn_DevTriggerWhiteoutGust>

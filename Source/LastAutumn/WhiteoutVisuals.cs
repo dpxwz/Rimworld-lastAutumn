@@ -146,6 +146,7 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         {
             ApplyPeakGustCameraShake(effectiveLerp);
             SpawnViewportParticles(effectiveLerp);
+            SpawnIndoorSteamParticles(effectiveLerp);
         }
     }
 
@@ -492,6 +493,164 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         data.rotation = Rand.Range(0f, 360f);
         data.rotationRate = Rand.Range(-70f, 70f);
         data.instanceColor = new Color(0.86f, 0.94f, 1f, Rand.Range(0.32f, 0.56f));
+        map.flecks.CreateFleck(data);
+    }
+
+    private void SpawnIndoorSteamParticles(float weatherLerpFactor)
+    {
+        if (!LastAutumnMod.Settings.whiteoutIndoorSteam ||
+            Find.CurrentMap != map ||
+            Find.CameraDriver == null ||
+            Find.TickManager.Paused)
+        {
+            return;
+        }
+
+        FleckDef steamDef = LastAutumnDefs.LastAutumn_Fleck_IndoorSteam;
+        FleckDef largeSteamDef = LastAutumnDefs.LastAutumn_Fleck_IndoorSteamLarge;
+        FleckDef radiatorSteamDef = LastAutumnDefs.LastAutumn_Fleck_RadiatorSteam;
+        if (steamDef == null && radiatorSteamDef == null)
+            return;
+
+        CellRect viewRect = Find.CameraDriver.CurrentViewRect.ExpandedBy(3);
+        viewRect.ClipInsideMap(map);
+        if (viewRect.IsEmpty)
+            return;
+
+        int tick = Find.TickManager.TicksGame;
+        float intensity = Mathf.Clamp(LastAutumnMod.Settings.whiteoutVisualIntensity, 0.25f, 1.30f);
+        float orthoSize = Find.Camera != null ? Find.Camera.orthographicSize : 24f;
+        // Soften slightly when zoomed all the way in so indoor micro-building stays crisp
+        float zoomAlphaScale = Mathf.Lerp(0.72f, 1.05f, Mathf.InverseLerp(11f, 32f, orthoSize));
+
+        // 1. Slow breathing ambient indoor steam / chill-mist haze (clipped strictly to enclosed rooms via IndoorMask stencil)
+        if (steamDef != null && tick % 20 == 0)
+        {
+            int attempts = Mathf.RoundToInt(Mathf.Lerp(4f, 7f, Mathf.InverseLerp(14f, 44f, orthoSize)));
+            int spawned = 0;
+            for (int i = 0; i < attempts && spawned < 2; i++)
+            {
+                IntVec3 cell = viewRect.RandomCell;
+                if (!cell.InBounds(map) || cell.Fogged(map) || !IsCellBehindSnowWall(cell))
+                    continue;
+
+                Room room = cell.GetRoom(map);
+                if (room == null || room.UsesOutdoorTemperature || room.CellCount < 6)
+                    continue;
+
+                SpawnAmbientIndoorSteamAt(cell, room, steamDef, largeSteamDef, weatherLerpFactor * intensity * zoomAlphaScale);
+                spawned++;
+            }
+        }
+
+        // 2. Gentle warm rising steam wisps around active radiators & indoor heat sources
+        if (radiatorSteamDef != null && tick % 32 == 0)
+        {
+            List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+            int spawned = 0;
+            for (int i = 0; i < buildings.Count && spawned < 5; i++)
+            {
+                Building b = buildings[i];
+                if (b == null || !b.Spawned || b.Destroyed || !viewRect.Contains(b.Position))
+                    continue;
+
+                if (!IsCellBehindSnowWall(b.Position))
+                    continue;
+
+                Room room = b.Position.GetRoom(map);
+                if (room == null || room.UsesOutdoorTemperature)
+                    continue;
+
+                if (b is Building_Radiator radiator)
+                {
+                    if (!radiator.IsHotAndSupplied)
+                        continue;
+
+                    float chance = radiator.IsActivelyHeating ? 0.55f : 0.22f;
+                    if (!Rand.Chance(chance))
+                        continue;
+
+                    SpawnRadiatorSteamAt(radiator.TrueCenter(), radiator.IsActivelyHeating, radiatorSteamDef, weatherLerpFactor * intensity * zoomAlphaScale);
+                    spawned++;
+                    continue;
+                }
+
+                // Also let indoor campfires / braziers / heaters emit a subtle cozy vapor wisp
+                CompHeatPusher heatPusher = b.GetComp<CompHeatPusher>();
+                if (heatPusher != null && heatPusher.Props.heatPerSecond >= 6f && heatPusher.ShouldPushHeatNow && Rand.Chance(0.28f))
+                {
+                    SpawnRadiatorSteamAt(b.TrueCenter(), activelyHeating: true, radiatorSteamDef, weatherLerpFactor * intensity * zoomAlphaScale);
+                    spawned++;
+                }
+            }
+        }
+    }
+
+    private void SpawnAmbientIndoorSteamAt(IntVec3 cell, Room room, FleckDef regularDef, FleckDef largeDef, float alphaScale)
+    {
+        float temp = room.Temperature;
+        bool useLarge = largeDef != null && room.CellCount >= 60 && Rand.Chance(0.32f);
+        FleckDef chosenDef = useLarge ? largeDef : regularDef;
+
+        float roomSizeFactor = Mathf.InverseLerp(6f, 80f, room.CellCount);
+        float scale = useLarge
+            ? Rand.Range(0.90f, 1.42f)
+            : Rand.Range(0.75f, 1.25f) * Mathf.Lerp(0.82f, 1.18f, roomSizeFactor);
+
+        Vector3 pos = cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.4f, 0.4f));
+        FleckCreationData data = FleckMaker.GetDataStatic(pos, map, chosenDef, scale);
+
+        // Warm heated rooms: cozy ivory-amber steam drifting gently upward;
+        // Transitional rooms (0..8°C): pale damp mist;
+        // Freezing rooms (<= 0°C): cool glacial cyan chill-mist.
+        Color tint;
+        float baseAlpha;
+        if (temp >= 6f)
+        {
+            float warmth = Mathf.InverseLerp(6f, 20f, temp);
+            tint = Color.Lerp(new Color(0.93f, 0.94f, 0.94f), new Color(1.00f, 0.93f, 0.82f), warmth);
+            baseAlpha = Rand.Range(0.13f, 0.22f) * Mathf.Lerp(0.90f, 1.12f, warmth);
+            // Warm steam rises lazily northward/upward with gentle swirl
+            data.velocityAngle = Rand.Chance(0.65f) ? Rand.Range(-55f, 55f) : Rand.Range(0f, 360f);
+            data.velocitySpeed = Rand.Range(0.08f, 0.17f);
+        }
+        else if (temp > 0f)
+        {
+            float t = temp / 6f;
+            tint = Color.Lerp(new Color(0.76f, 0.89f, 0.99f), new Color(0.93f, 0.94f, 0.94f), t);
+            baseAlpha = Rand.Range(0.12f, 0.20f);
+            data.velocityAngle = Rand.Range(0f, 360f);
+            data.velocitySpeed = Rand.Range(0.07f, 0.13f);
+        }
+        else
+        {
+            float freeze = Mathf.InverseLerp(0f, -25f, temp);
+            tint = Color.Lerp(new Color(0.76f, 0.89f, 0.99f), new Color(0.62f, 0.83f, 1.00f), freeze);
+            baseAlpha = Rand.Range(0.15f, 0.25f) * Mathf.Lerp(0.95f, 1.22f, freeze);
+            data.velocityAngle = Rand.Range(0f, 360f);
+            data.velocitySpeed = Rand.Range(0.06f, 0.12f);
+        }
+
+        if (useLarge)
+            baseAlpha *= 0.82f;
+
+        data.rotation = Rand.Range(0f, 360f);
+        data.rotationRate = Rand.Range(-2.5f, 2.5f);
+        data.instanceColor = new Color(tint.r, tint.g, tint.b, Mathf.Clamp(baseAlpha * alphaScale, 0.06f, 0.32f));
+        map.flecks.CreateFleck(data);
+    }
+
+    private void SpawnRadiatorSteamAt(Vector3 center, bool activelyHeating, FleckDef def, float alphaScale)
+    {
+        Vector3 pos = center + new Vector3(Rand.Range(-0.35f, 0.35f), 0f, Rand.Range(-0.20f, 0.35f));
+        float scale = Rand.Range(0.78f, 1.28f) * (activelyHeating ? 1.05f : 0.82f);
+        FleckCreationData data = FleckMaker.GetDataStatic(pos, map, def, scale);
+        data.velocityAngle = Rand.Range(-42f, 42f);
+        data.velocitySpeed = Rand.Range(0.16f, 0.34f) * (activelyHeating ? 1.15f : 0.80f);
+        data.rotation = Rand.Range(0f, 360f);
+        data.rotationRate = Rand.Range(-8f, 8f);
+        float baseAlpha = activelyHeating ? Rand.Range(0.18f, 0.28f) : Rand.Range(0.11f, 0.18f);
+        data.instanceColor = new Color(1.00f, 0.94f, 0.84f, Mathf.Clamp(baseAlpha * alphaScale, 0.06f, 0.34f));
         map.flecks.CreateFleck(data);
     }
 }

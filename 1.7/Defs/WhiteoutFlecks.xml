@@ -25,4 +25,90 @@
     <solidTime>0.16</solidTime>
     <fadeOutTime>0.55</fadeOutTime>
   </FleckDef>
+
+  <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
+    <defName>LastAutumn_Fleck_IndoorSteam</defName>
+    <randomGraphics>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamI</texPath>
+        <drawSize>(8.5, 8.5)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamII</texPath>
+        <drawSize>(8.5, 8.5)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamIII</texPath>
+        <drawSize>(9.0, 9.0)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamIV</texPath>
+        <drawSize>(9.5, 9.5)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+    </randomGraphics>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>10</fadeInTime>
+    <solidTime>4</solidTime>
+    <fadeOutTime>12</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
+    <defName>LastAutumn_Fleck_IndoorSteamLarge</defName>
+    <randomGraphics>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamIII</texPath>
+        <drawSize>(16, 16)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamIV</texPath>
+        <drawSize>(18, 18)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+    </randomGraphics>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>20</fadeInTime>
+    <solidTime>8</solidTime>
+    <fadeOutTime>22</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
+    <defName>LastAutumn_Fleck_RadiatorSteam</defName>
+    <randomGraphics>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamI</texPath>
+        <drawSize>(3.4, 3.4)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>LastAutumn_IndoorSteamMote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamII</texPath>
+        <drawSize>(3.4, 3.4)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+    </randomGraphics>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>1.8</fadeInTime>
+    <solidTime>1.2</solidTime>
+    <fadeOutTime>3.2</fadeOutTime>
+  </FleckDef>
 </Defs>
