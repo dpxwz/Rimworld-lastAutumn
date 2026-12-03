@@ -35,7 +35,7 @@ public sealed class QuestNode_CoverProject : QuestNode
     }
 }
 
-public sealed class QuestPart_CoverProject : QuestPart
+public sealed class QuestPart_CoverProject : QuestPart_SingleOrbitalCountDelivery
 {
     internal const int RiceRequired = 500;
     internal const int DeliveryDays = 20;
@@ -43,41 +43,25 @@ public sealed class QuestPart_CoverProject : QuestPart
     internal const int Contribution = 10;
     private const int GoodwillPenalty = 15;
 
-    internal Faction kingdom;
     internal string completedSignal;
 
     public override bool PreventsAutoAccept => true;
+    protected override int TargetCount => RiceRequired;
+    protected override int DeliveryDeadlineTicks => DeadlineTicks;
+    protected override string ItemLabel => LastAutumnDefs.RawRice?.label ?? string.Empty;
+    public override string SubmitButtonLabel => "LastAutumn_CoverProjectSubmit".Translate(RemainingCount);
+    public override string DialogTitle => "LastAutumn_CoverProjectName".Translate();
 
-    public override IEnumerable<Faction> InvolvedFactions
+    protected override bool MatchesItem(Thing item) => item.def == LastAutumnDefs.RawRice;
+
+    protected override void CompleteDelivery(int batchCount, IntVec3 lastDonatedCell, Map map)
     {
-        get { if (kingdom != null) yield return kingdom; }
-    }
-
-    internal void SubmitRice(Map map)
-    {
-        if (quest.State != QuestState.Ongoing || quest.TicksSinceAccepted >= DeadlineTicks)
-            return;
-
-        if (map == null)
-        {
-            Messages.Message("LastAutumn_CoverProjectMapRequired".Translate(),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        var rice = OrbitalQuestDelivery.FindCargo(map, LastAutumnDefs.RawRice, RiceRequired, out int available);
-        if (available < RiceRequired)
-        {
-            Messages.Message("LastAutumn_CoverProjectInsufficientRice".Translate(available, RiceRequired),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        OrbitalQuestDelivery.TransferCargo(rice, RiceRequired);
         if (!string.IsNullOrEmpty(completedSignal))
             Find.SignalManager.SendSignal(new Signal(completedSignal));
         else
             Current.Game.GetComponent<LastAutumnCampaign>().AddKingdomContribution(Contribution);
+
+        OrbitalCountDonationUtility.NotifyCompleted(DestinationLabel, batchCount);
         quest.End(QuestEndOutcome.Success);
     }
 
@@ -93,7 +77,6 @@ public sealed class QuestPart_CoverProject : QuestPart
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_Values.Look(ref completedSignal, "completedSignal");
     }
 }

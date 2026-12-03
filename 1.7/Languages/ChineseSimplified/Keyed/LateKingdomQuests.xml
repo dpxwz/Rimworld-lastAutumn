@@ -2,20 +2,20 @@
 <LanguageData>
   <!-- 1. 抗寒材料征收 -->
   <LastAutumn_ColdWeatherRequisitionName>抗寒材料征收</LastAutumn_ColdWeatherRequisitionName>
-  <LastAutumn_ColdWeatherRequisitionDescription>寒潮持续恶化，皇家工程院各处前线工地急缺紧急抗寒物资，连夜向 143 号工程下达了征收调令，要求尽快筹措一批{0}以解燃眉之急。\n\n如果你接受任务，请在 {2} 天内将 {1} 份{0}放入已通电的轨道贸易信标范围内，并从任务页面提交。</LastAutumn_ColdWeatherRequisitionDescription>
-  <LastAutumn_ColdWeatherRequisitionSubmit>提交{0}（{1}）</LastAutumn_ColdWeatherRequisitionSubmit>
+  <LastAutumn_ColdWeatherRequisitionDescription>寒潮持续恶化，皇家工程院各处前线工地急缺紧急抗寒物资，连夜向 143 号工程下达了征收调令，要求尽快筹措一批{0}以解燃眉之急。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 份{0}放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。</LastAutumn_ColdWeatherRequisitionDescription>
+  <LastAutumn_ColdWeatherRequisitionSubmit>提交{0}（还需 {1}）</LastAutumn_ColdWeatherRequisitionSubmit>
   <LastAutumn_ColdWeatherRequisitionInsufficient>已通电的轨道贸易信标范围内可用的{0}不足（{1}/{2}）。</LastAutumn_ColdWeatherRequisitionInsufficient>
 
   <!-- 2. 战备物资抽检 -->
   <LastAutumn_WarReserveInspectionName>战备物资抽检</LastAutumn_WarReserveInspectionName>
-  <LastAutumn_WarReserveInspectionDescription>王国总后勤署突然发来一纸加急公文，声称要对 143 号工程的战备物资储备进行“抽样核检”。明眼人都看得出来，不过是王都的战备仓库见了底，换个冠冕堂皇的名头变着法子征收罢了。\n\n如果你接受任务，请在 {2} 天内将 {1} 份{0}放入已通电的轨道贸易信标范围内，并从任务页面提交。</LastAutumn_WarReserveInspectionDescription>
-  <LastAutumn_WarReserveInspectionSubmit>提交{0}（{1}）</LastAutumn_WarReserveInspectionSubmit>
+  <LastAutumn_WarReserveInspectionDescription>王国总后勤署突然发来一纸加急公文，声称要对 143 号工程的战备物资储备进行“抽样核检”。明眼人都看得出来，不过是王都的战备仓库见了底，换个冠冕堂皇的名头变着法子征收罢了。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 份{0}放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。</LastAutumn_WarReserveInspectionDescription>
+  <LastAutumn_WarReserveInspectionSubmit>提交{0}（还需 {1}）</LastAutumn_WarReserveInspectionSubmit>
   <LastAutumn_WarReserveInspectionInsufficient>已通电的轨道贸易信标范围内可用的{0}不足（{1}/{2}）。</LastAutumn_WarReserveInspectionInsufficient>
 
   <!-- 3. 锅炉备件紧急调拨 -->
   <LastAutumn_BoilerSparesTransferName>锅炉备件紧急调拨</LastAutumn_BoilerSparesTransferName>
-  <LastAutumn_BoilerSparesTransferDescription>147 号工程的能量塔突发严重机械故障，现场的工业零部件已消耗殆尽。王都仓储路线受寒潮阻断、一时来不及调货，工程院只得拆东墙补西墙，勒令状态尚可的 143 号工程先紧急调拨一批零部件支援 147 号工程。\n\n如果你接受任务，请在 {1} 天内将 {0} 个零部件放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n任务完成后除了即刻发放的王国贡献与三选一报酬外，147 号工程将在 {2} 天后发来回礼，通过空投舱如数归还 {0} 个零部件。</LastAutumn_BoilerSparesTransferDescription>
-  <LastAutumn_BoilerSparesTransferSubmit>调拨{0}（{1} 个）</LastAutumn_BoilerSparesTransferSubmit>
+  <LastAutumn_BoilerSparesTransferDescription>147 号工程的能量塔突发严重机械故障，现场的工业零部件已消耗殆尽。王都仓储路线受寒潮阻断、一时来不及调货，工程院只得拆东墙补西墙，勒令状态尚可的 143 号工程先紧急调拨一批零部件支援 147 号工程。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 个零部件放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n任务完成后除了即刻发放的王国贡献与三选一报酬外，147 号工程将在 {2} 天后发来回礼，通过空投舱如数归还 {0} 个零部件。</LastAutumn_BoilerSparesTransferDescription>
+  <LastAutumn_BoilerSparesTransferSubmit>调拨{0}（还需 {1} 个）</LastAutumn_BoilerSparesTransferSubmit>
   <LastAutumn_BoilerSparesTransferInsufficient>已通电的轨道贸易信标范围内{0}不足（{1}/{2}）。</LastAutumn_BoilerSparesTransferInsufficient>
   <LastAutumn_BoilerSparesTransferReturnLabel>147 号工程备件回礼抵达</LastAutumn_BoilerSparesTransferReturnLabel>
   <LastAutumn_BoilerSparesTransferReturnText>147 号工程的能量塔已顺利完成抢修。按照先前的调拨承诺，对方发来了一批回礼空投舱，如数归还了你此前紧急借出的 {0} 个零部件，并附信致谢。</LastAutumn_BoilerSparesTransferReturnText>

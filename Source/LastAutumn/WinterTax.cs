@@ -1325,11 +1325,10 @@ public sealed class QuestNode_WinterTaxCoalDelivery : QuestNode
     }
 }
 
-public sealed class QuestPart_WinterTaxCoalDelivery : QuestPart
+public sealed class QuestPart_WinterTaxCoalDelivery : QuestPart_SingleOrbitalCountDelivery
 {
     internal const int DeadlineTicks = WinterTax.CoalDeliveryDays * GenDate.TicksPerDay;
 
-    internal Faction kingdom;
     internal int coalRequired = WinterTax.MinExpectedCoal;
     internal int expectedCoal = WinterTax.MinExpectedCoal;
     internal int contributionReward = 10;
@@ -1337,14 +1336,13 @@ public sealed class QuestPart_WinterTaxCoalDelivery : QuestPart
     internal int CoalRequired => coalRequired;
     internal int ContributionReward => contributionReward;
 
-    public override IEnumerable<Faction> InvolvedFactions
-    {
-        get
-        {
-            if (kingdom != null)
-                yield return kingdom;
-        }
-    }
+    protected override int TargetCount => coalRequired;
+    protected override int DeliveryDeadlineTicks => DeadlineTicks;
+    protected override string ItemLabel => LastAutumnDefs.LastAutumn_Coal?.label ?? string.Empty;
+    public override string SubmitButtonLabel => "LastAutumn_WinterTaxCoalSubmit".Translate(RemainingCount);
+    public override string DialogTitle => "LastAutumn_WinterTaxCoalDeliveryName".Translate();
+
+    protected override bool MatchesItem(Thing item) => item.def == LastAutumnDefs.LastAutumn_Coal;
 
     internal void AddRewardChoice()
     {
@@ -1355,27 +1353,8 @@ public sealed class QuestPart_WinterTaxCoalDelivery : QuestPart
         quest.AddPart(choices);
     }
 
-    internal void SubmitCoal(Map map)
+    protected override void CompleteDelivery(int batchCount, IntVec3 lastDonatedCell, Map map)
     {
-        if (quest.State != QuestState.Ongoing || quest.TicksSinceAccepted >= DeadlineTicks)
-            return;
-
-        if (map == null)
-        {
-            Messages.Message("LastAutumn_MineralProspectingMapRequired".Translate(),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        var coalStacks = OrbitalQuestDelivery.FindCargo(map, LastAutumnDefs.LastAutumn_Coal, coalRequired, out int available);
-        if (available < coalRequired)
-        {
-            Messages.Message("LastAutumn_MineralProspectingInsufficientCoal".Translate(available, coalRequired),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        OrbitalQuestDelivery.TransferCargo(coalStacks, coalRequired);
         Current.Game.GetComponent<LastAutumnCampaign>()?.AddKingdomContribution(contributionReward);
         Messages.Message("LastAutumn_WinterTaxCoalSubmittedMsg".Translate(coalRequired, contributionReward),
             MessageTypeDefOf.PositiveEvent, historical: false);
@@ -1395,7 +1374,6 @@ public sealed class QuestPart_WinterTaxCoalDelivery : QuestPart
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_Values.Look(ref coalRequired, "coalRequired", WinterTax.MinExpectedCoal);
         Scribe_Values.Look(ref expectedCoal, "expectedCoal", WinterTax.MinExpectedCoal);
         Scribe_Values.Look(ref contributionReward, "contributionReward", 10);

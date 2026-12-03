@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SupplyRecoveryName>物资回收</LastAutumn_SupplyRecoveryName>
-  <LastAutumn_SupplyRecoveryDescription>皇家工程院的一支物流车队在运送物资途中突然失联，最后的位置就在 143 号工程附近。工程院命令你派人前往调查并回收这批物资。\n\n派遣殖民者抵达失联地点后，任务页面会列出需要回收的钢材、预制材料与蓝图（如有）清单；现场散落的包装生存食品可由你自行留用。\n\n如果你接受任务，请在 {0} 天内将清单上的全部物资备齐并放入已通电的轨道贸易信标范围内（可使用殖民地库存补足），再从任务页面一次性提交。\n\n注意：接取后若逾期未交付，鼠族王国的好感度将降低 15 点。</LastAutumn_SupplyRecoveryDescription>
-  <LastAutumn_SupplyRecoveryManifest>需提交的物资总数\n{0}</LastAutumn_SupplyRecoveryManifest>
-  <LastAutumn_SupplyRecoverySubmit>按清单提交物资</LastAutumn_SupplyRecoverySubmit>
+  <LastAutumn_SupplyRecoveryDescription>皇家工程院的一支物流车队在运送物资途中突然失联，最后的位置就在 143 号工程附近。工程院命令你派人前往调查并回收这批物资。\n\n派遣殖民者抵达失联地点后，任务页面会列出需要回收的钢材、预制材料与蓝图（如有）清单；现场散落的包装生存食品可由你自行留用。\n\n如果你接受任务，请在 {0} 天内将清单上的全部物资放入已通电的轨道贸易信标范围内（可使用殖民地库存补足），并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n注意：接取后若逾期未交付，鼠族王国的好感度将降低 15 点。</LastAutumn_SupplyRecoveryDescription>
+  <LastAutumn_SupplyRecoveryManifest>回收物资清单\n{0}</LastAutumn_SupplyRecoveryManifest>
+  <LastAutumn_SupplyRecoveryManifestLine>- {0}：{1} / {2}（还需：{3}）</LastAutumn_SupplyRecoveryManifestLine>
+  <LastAutumn_SupplyRecoverySubmit>打开物资提交窗口</LastAutumn_SupplyRecoverySubmit>
+  <LastAutumn_SupplyRecoveryDialogHint>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内仍未交齐的清单物资。</LastAutumn_SupplyRecoveryDialogHint>
+  <LastAutumn_SupplyRecoveryNoMatchingItems>当前已通电的轨道贸易信标范围内没有仍需提交的清单物资。</LastAutumn_SupplyRecoveryNoMatchingItems>
   <LastAutumn_SupplyRecoveryMapRequired>请切换到存放物资并设有轨道贸易信标的地图。</LastAutumn_SupplyRecoveryMapRequired>
   <LastAutumn_SupplyRecoveryMissing>已通电的轨道贸易信标范围内物资不足。\n{0}</LastAutumn_SupplyRecoveryMissing>
 </LanguageData>

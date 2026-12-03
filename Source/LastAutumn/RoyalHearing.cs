@@ -472,6 +472,8 @@ public sealed class QuestPart_RoyalHearingDonation : QuestPart, IOrbitalQuestDel
         }
     }
 
+    public bool CanSubmit => quest != null && quest.State == QuestState.Ongoing;
+
     public string SubmitButtonLabel => department == RoyalHearingDepartment.Interior
         ? "LastAutumn_RoyalHearingInteriorSubmitButton".Translate()
         : "LastAutumn_RoyalHearingInspectorateSubmitButton".Translate();

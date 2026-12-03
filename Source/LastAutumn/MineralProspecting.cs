@@ -32,32 +32,27 @@ public sealed class QuestNode_MineralProspecting : QuestNode
     }
 }
 
-public sealed class QuestPart_MineralProspecting : QuestPart
+public sealed class QuestPart_MineralProspecting : QuestPart_SingleOrbitalCountDelivery
 {
     internal const int CoalRequired = 200;
     internal const int ContributionReward = 10;
     internal const int GoodwillReward = 10;
 
-    internal Faction kingdom;
     internal string completedSignal;
 
     internal static TaggedString TaskDescription => "LastAutumn_MineralProspectingDescription".Translate(CoalRequired);
 
     public override bool PreventsAutoAccept => true;
+    protected override int TargetCount => CoalRequired;
+    protected override string ItemLabel => LastAutumnDefs.LastAutumn_Coal?.label ?? string.Empty;
+    public override string SubmitButtonLabel => "LastAutumn_MineralProspectingSubmit".Translate(RemainingCount);
+    public override string DialogTitle => "LastAutumn_MineralProspectingName".Translate();
 
-    public override IEnumerable<Faction> InvolvedFactions
-    {
-        get
-        {
-            if (kingdom != null)
-                yield return kingdom;
-        }
-    }
+    protected override bool MatchesItem(Thing item) => item.def == LastAutumnDefs.LastAutumn_Coal;
 
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_Values.Look(ref completedSignal, "completedSignal");
     }
 
@@ -73,36 +68,21 @@ public sealed class QuestPart_MineralProspecting : QuestPart
         quest.AddPart(choices);
     }
 
-    internal void SubmitSamples(Map map)
+    protected override void CompleteDelivery(int batchCount, IntVec3 lastDonatedCell, Map map)
     {
-        if (quest.State != QuestState.Ongoing)
-            return;
-
-        if (map == null)
-        {
-            Messages.Message("LastAutumn_MineralProspectingMapRequired".Translate(),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        var samples = OrbitalQuestDelivery.FindCargo(map, LastAutumnDefs.LastAutumn_Coal, CoalRequired, out int available);
-        if (available < CoalRequired)
-        {
-            Messages.Message("LastAutumn_MineralProspectingInsufficientCoal".Translate(available, CoalRequired),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
         Thing blueprint = ThingMaker.MakeThing(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintFrame);
-        if (!GenPlace.TryPlaceThing(blueprint, samples[0].Position, map, ThingPlaceMode.Near))
+        IntVec3 anchor = lastDonatedCell.IsValid ? lastDonatedCell : DropCellFinder.TradeDropSpot(map);
+        if (!GenPlace.TryPlaceThing(blueprint, anchor, map, ThingPlaceMode.Near))
         {
-            blueprint.Destroy();
-            Messages.Message("LastAutumn_MineralProspectingNoDeliverySpace".Translate(),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
+            IntVec3 tradeSpot = DropCellFinder.TradeDropSpot(map);
+            if (!tradeSpot.IsValid || !GenPlace.TryPlaceThing(blueprint, tradeSpot, map, ThingPlaceMode.Near))
+            {
+                IntVec3 randomSpot = DropCellFinder.RandomDropSpot(map);
+                if (!randomSpot.IsValid || !GenPlace.TryPlaceThing(blueprint, randomSpot, map, ThingPlaceMode.Near))
+                    blueprint.Destroy();
+            }
         }
 
-        OrbitalQuestDelivery.TransferCargo(samples, CoalRequired);
         if (!string.IsNullOrEmpty(completedSignal))
         {
             Find.SignalManager.SendSignal(new Signal(completedSignal));
@@ -113,6 +93,8 @@ public sealed class QuestPart_MineralProspecting : QuestPart
             if (kingdom != null)
                 Faction.OfPlayer.TryAffectGoodwillWith(kingdom, GoodwillReward, reason: HistoryEventDefOf.QuestGoodwillReward);
         }
+
+        OrbitalCountDonationUtility.NotifyCompleted(DestinationLabel, batchCount);
         quest.End(QuestEndOutcome.Success);
     }
 }

@@ -4,20 +4,20 @@
 
   <!-- 1. 邻近工地劳保征调（防寒衣物） -->
   <LastAutumn_WinterGearRequisitionName>邻近工地劳保征调</LastAutumn_WinterGearRequisitionName>
-  <LastAutumn_WinterGearRequisitionDescription>隔壁 142 号工地的降温幅度远超皇家工程院的预期，当地工人的过冬衣物严重短缺。工程院后勤处急忙向周边站点摊派了一批防寒衣物配额，要求你尽快筹措支援。\n\n如果你接受任务，请在 {2} 天内将 {1} 件{0}放入已通电的轨道贸易信标范围内，并从任务页面提交。材质与品质不限。\n\n注意：沾染死人气息的衣物无法通过验收。</LastAutumn_WinterGearRequisitionDescription>
-  <LastAutumn_WinterGearRequisitionSubmit>提交{0}（{1} 件）</LastAutumn_WinterGearRequisitionSubmit>
+  <LastAutumn_WinterGearRequisitionDescription>隔壁 142 号工地的降温幅度远超皇家工程院的预期，当地工人的过冬衣物严重短缺。工程院后勤处急忙向周边站点摊派了一批防寒衣物配额，要求你尽快筹措支援。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 件{0}放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。材质与品质不限。\n\n注意：沾染死人气息的衣物无法通过验收。</LastAutumn_WinterGearRequisitionDescription>
+  <LastAutumn_WinterGearRequisitionSubmit>提交{0}（还需 {1} 件）</LastAutumn_WinterGearRequisitionSubmit>
   <LastAutumn_WinterGearRequisitionInsufficient>已通电的轨道贸易信标范围内可用的{0}不足（{1}/{2}，不含死人衣物）。</LastAutumn_WinterGearRequisitionInsufficient>
 
   <!-- 2. 燃料热值抽样 -->
   <LastAutumn_FuelCalorificSamplingName>燃料热值抽样</LastAutumn_FuelCalorificSamplingName>
-  <LastAutumn_FuelCalorificSamplingDescription>鼠族王国工部发来一份紧急公函，声称需要“化验荒土木材的含水率与燃烧热值”，以修订寒地锅炉操作规程。不过从要求的数量和交货地址来看，大概率只是王都某位老爷的官邸缺壁炉柴了。\n\n如果你接受任务，请在 {1} 天内将 {0} 单位原木放入已通电的轨道贸易信标范围内，并从任务页面提交。</LastAutumn_FuelCalorificSamplingDescription>
-  <LastAutumn_FuelCalorificSamplingSubmit>提交原木（{1} 单位）</LastAutumn_FuelCalorificSamplingSubmit>
+  <LastAutumn_FuelCalorificSamplingDescription>鼠族王国工部发来一份紧急公函，声称需要“化验荒土木材的含水率与燃烧热值”，以修订寒地锅炉操作规程。不过从要求的数量和交货地址来看，大概率只是王都某位老爷的官邸缺壁炉柴了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位原木放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。</LastAutumn_FuelCalorificSamplingDescription>
+  <LastAutumn_FuelCalorificSamplingSubmit>提交原木（还需 {1} 单位）</LastAutumn_FuelCalorificSamplingSubmit>
   <LastAutumn_FuelCalorificSamplingInsufficient>已通电的轨道贸易信标范围内原木不足（{1}/{2}）。</LastAutumn_FuelCalorificSamplingInsufficient>
 
   <!-- 3. 后勤口粮留样 -->
   <LastAutumn_RationSamplingName>后勤口粮留样</LastAutumn_RationSamplingName>
-  <LastAutumn_RationSamplingDescription>皇家工程院后勤审计组正在核查荒土各工程点的伙食标准，要求你上缴一批“工地日常口粮样本”以检验营养达标率。至于样本送回王都后究竟是进了化验室还是进了审计员的午饭盘，就不必深究了。\n\n如果你接受任务，请在 {1} 天内将 {0} 份简单食物放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n注意：已变质腐烂的食物无法通过验收。</LastAutumn_RationSamplingDescription>
-  <LastAutumn_RationSamplingSubmit>提交简单食物（{1} 份）</LastAutumn_RationSamplingSubmit>
+  <LastAutumn_RationSamplingDescription>皇家工程院后勤审计组正在核查荒土各工程点的伙食标准，要求你上缴一批“工地日常口粮样本”以检验营养达标率。至于样本送回王都后究竟是进了化验室还是进了审计员的午饭盘，就不必深究了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 份简单食物放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n注意：已变质腐烂的食物无法通过验收。</LastAutumn_RationSamplingDescription>
+  <LastAutumn_RationSamplingSubmit>提交简单食物（还需 {1} 份）</LastAutumn_RationSamplingSubmit>
   <LastAutumn_RationSamplingInsufficient>已通电的轨道贸易信标范围内新鲜的简单食物不足（{1}/{2}）。</LastAutumn_RationSamplingInsufficient>
 
   <!-- 4. 隔壁工地借调人手 -->

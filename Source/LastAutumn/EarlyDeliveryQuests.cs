@@ -146,9 +146,8 @@ public sealed class QuestNode_RationSampling : QuestNode
     }
 }
 
-public sealed class QuestPart_BeaconItemDelivery : QuestPart, IOrbitalQuestDelivery
+public sealed class QuestPart_BeaconItemDelivery : QuestPart_SingleOrbitalCountDelivery
 {
-    internal Faction kingdom;
     internal ThingDef requiredDef;
     internal int requiredCount;
     internal int deadlineTicks;
@@ -159,45 +158,41 @@ public sealed class QuestPart_BeaconItemDelivery : QuestPart, IOrbitalQuestDeliv
     internal string insufficientMessageKey;
 
     public override bool PreventsAutoAccept => true;
+    protected override int TargetCount => requiredCount;
+    protected override int DeliveryDeadlineTicks => deadlineTicks;
+    protected override string ItemLabel => requiredDef?.label ?? string.Empty;
 
-    public override IEnumerable<Faction> InvolvedFactions
+    public override string SubmitButtonLabel => submitButtonKey.Translate(ItemLabel, RemainingCount);
+    public override string DialogTitle => quest?.name ?? ItemLabel;
+
+    public override string RequirementHint
     {
-        get { if (kingdom != null) yield return kingdom; }
+        get
+        {
+            if (excludeTaintedApparel)
+                return "LastAutumn_OrbitalCountDonationHintUntainted".Translate(ItemLabel);
+            if (excludeRotten)
+                return "LastAutumn_OrbitalCountDonationHintFresh".Translate(ItemLabel);
+            return base.RequirementHint;
+        }
     }
 
-    public string SubmitButtonLabel => submitButtonKey.Translate(requiredDef?.label ?? "", requiredCount);
-
-    public void Submit(Map map)
+    public override string NoMatchingItemsHint
     {
-        if (quest.State != QuestState.Ongoing || (deadlineTicks > 0 && quest.TicksSinceAccepted >= deadlineTicks))
-            return;
-
-        if (map == null)
+        get
         {
-            Messages.Message("LastAutumn_BeaconDeliveryMapRequired".Translate(),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
+            if (excludeTaintedApparel)
+                return "LastAutumn_OrbitalCountDonationNoMatchingUntainted".Translate(ItemLabel);
+            if (excludeRotten)
+                return "LastAutumn_OrbitalCountDonationNoMatchingFresh".Translate(ItemLabel);
+            return base.NoMatchingItemsHint;
         }
-
-        if (requiredDef == null)
-            return;
-
-        List<Thing> cargo = OrbitalQuestDelivery.FindCargo(map, requiredDef, requiredCount, out int available, Matches);
-        if (available < requiredCount)
-        {
-            Messages.Message(insufficientMessageKey.Translate(requiredDef.label, available, requiredCount),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        OrbitalQuestDelivery.TransferCargo(cargo, requiredCount);
-        if (!string.IsNullOrEmpty(completedSignal))
-            Find.SignalManager.SendSignal(new Signal(completedSignal));
-        quest.End(QuestEndOutcome.Success);
     }
 
-    private bool Matches(Thing item)
+    protected override bool MatchesItem(Thing item)
     {
+        if (requiredDef == null || item.def != requiredDef)
+            return false;
         if (excludeTaintedApparel && item is Apparel { WornByCorpse: true })
             return false;
         if (excludeRotten && item.GetRotStage() != RotStage.Fresh)
@@ -205,10 +200,18 @@ public sealed class QuestPart_BeaconItemDelivery : QuestPart, IOrbitalQuestDeliv
         return true;
     }
 
+    protected override void CompleteDelivery(int batchCount, IntVec3 lastDonatedCell, Map map)
+    {
+        if (!string.IsNullOrEmpty(completedSignal))
+            Find.SignalManager.SendSignal(new Signal(completedSignal));
+
+        OrbitalCountDonationUtility.NotifyCompleted(DestinationLabel, batchCount);
+        quest.End(QuestEndOutcome.Success);
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_Defs.Look(ref requiredDef, "requiredDef");
         Scribe_Values.Look(ref requiredCount, "requiredCount");
         Scribe_Values.Look(ref deadlineTicks, "deadlineTicks");

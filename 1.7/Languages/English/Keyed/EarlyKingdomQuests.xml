@@ -4,20 +4,20 @@
 
   <!-- 1. Winter gear requisition -->
   <LastAutumn_WinterGearRequisitionName>Neighboring site winter gear requisition</LastAutumn_WinterGearRequisitionName>
-  <LastAutumn_WinterGearRequisitionDescription>Temperatures at nearby Site 142 have dropped far faster than the Royal Academy of Engineering predicted, leaving its crew critically short on winter gear. Logistics is apportioning an emergency cold-weather apparel quota across neighboring outposts.\n\nIf you accept, place {1} {0} within range of powered orbital trade beacons and submit them from the Quests tab within {2} days. Any material and quality are acceptable.\n\nNote: Tainted apparel worn by corpses will not be accepted.</LastAutumn_WinterGearRequisitionDescription>
-  <LastAutumn_WinterGearRequisitionSubmit>Submit {0} ({1})</LastAutumn_WinterGearRequisitionSubmit>
+  <LastAutumn_WinterGearRequisitionDescription>Temperatures at nearby Site 142 have dropped far faster than the Royal Academy of Engineering predicted, leaving its crew critically short on winter gear. Logistics is apportioning an emergency cold-weather apparel quota across neighboring outposts.\n\nIf you accept, place a total of {1} {0} within range of powered orbital trade beacons and open the submission dialog from the Quests tab to donate them for free within {2} days (partial batches allowed; any material and quality are acceptable).\n\nNote: Tainted apparel worn by corpses will not be accepted.</LastAutumn_WinterGearRequisitionDescription>
+  <LastAutumn_WinterGearRequisitionSubmit>Submit {0} ({1} left)</LastAutumn_WinterGearRequisitionSubmit>
   <LastAutumn_WinterGearRequisitionInsufficient>There are not enough untainted {0} within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_WinterGearRequisitionInsufficient>
 
   <!-- 2. Fuel calorific sampling -->
   <LastAutumn_FuelCalorificSamplingName>Fuel calorific sampling</LastAutumn_FuelCalorificSamplingName>
-  <LastAutumn_FuelCalorificSamplingDescription>The Ratkin Kingdom's Ministry of Works has issued an urgent directive requesting a timber sample to "assay wasteland wood moisture and calorific value" for updated cold-weather boiler manuals. Judging by the volume and delivery address, some nobleman's estate in the capital is simply running short on firewood.\n\nIf you accept, place {0} wood within range of powered orbital trade beacons and submit it from the Quests tab within {1} days.</LastAutumn_FuelCalorificSamplingDescription>
-  <LastAutumn_FuelCalorificSamplingSubmit>Submit wood ({1})</LastAutumn_FuelCalorificSamplingSubmit>
+  <LastAutumn_FuelCalorificSamplingDescription>The Ratkin Kingdom's Ministry of Works has issued an urgent directive requesting a timber sample to "assay wasteland wood moisture and calorific value" for updated cold-weather boiler manuals. Judging by the volume and delivery address, some nobleman's estate in the capital is simply running short on firewood.\n\nIf you accept, place a total of {0} wood within range of powered orbital trade beacons and open the submission dialog from the Quests tab to donate it for free within {1} days (partial batches are allowed).</LastAutumn_FuelCalorificSamplingDescription>
+  <LastAutumn_FuelCalorificSamplingSubmit>Submit wood ({1} left)</LastAutumn_FuelCalorificSamplingSubmit>
   <LastAutumn_FuelCalorificSamplingInsufficient>There is not enough wood within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_FuelCalorificSamplingInsufficient>
 
   <!-- 3. Field ration sampling -->
   <LastAutumn_RationSamplingName>Field ration sampling</LastAutumn_RationSamplingName>
-  <LastAutumn_RationSamplingDescription>The Royal Academy of Engineering's logistics auditors are reviewing field meal standards across the wasteland sites and want a batch of "daily site ration samples" to verify nutritional compliance. Whether the samples end up in a laboratory or on an auditor's lunch tray is best left unasked.\n\nIf you accept, place {0} simple meals within range of powered orbital trade beacons and submit them from the Quests tab within {1} days.\n\nNote: Rotting meals will not be accepted.</LastAutumn_RationSamplingDescription>
-  <LastAutumn_RationSamplingSubmit>Submit simple meals ({1})</LastAutumn_RationSamplingSubmit>
+  <LastAutumn_RationSamplingDescription>The Royal Academy of Engineering's logistics auditors are reviewing field meal standards across the wasteland sites and want a batch of "daily site ration samples" to verify nutritional compliance. Whether the samples end up in a laboratory or on an auditor's lunch tray is best left unasked.\n\nIf you accept, place a total of {0} simple meals within range of powered orbital trade beacons and open the submission dialog from the Quests tab to donate them for free within {1} days (partial batches are allowed).\n\nNote: Rotting meals will not be accepted.</LastAutumn_RationSamplingDescription>
+  <LastAutumn_RationSamplingSubmit>Submit simple meals ({1} left)</LastAutumn_RationSamplingSubmit>
   <LastAutumn_RationSamplingInsufficient>There are not enough fresh simple meals within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_RationSamplingInsufficient>
 
   <!-- 4. Site labor support -->

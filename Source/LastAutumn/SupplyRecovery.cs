@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
@@ -50,7 +51,7 @@ public sealed class QuestNode_SupplyRecovery : QuestNode
     }
 }
 
-public sealed class QuestPart_SupplyRecovery : QuestPartActivable
+public sealed class QuestPart_SupplyRecovery : QuestPartActivable, IOrbitalQuestDelivery, IOrbitalCountDonationQuest
 {
     internal const int DeliveryDays = 14;
     internal const int DeadlineTicks = DeliveryDays * GenDate.TicksPerDay;
@@ -60,7 +61,9 @@ public sealed class QuestPart_SupplyRecovery : QuestPartActivable
     internal Faction kingdom;
     internal string completedSignal;
     private List<ThingDefCount> manifest;
+    private Dictionary<ThingDef, int> deliveredByDef = new Dictionary<ThingDef, int>();
 
+    public Quest Quest => quest;
     public override bool PreventsAutoAccept => true;
     public override IEnumerable<Faction> InvolvedFactions
     {
@@ -68,8 +71,42 @@ public sealed class QuestPart_SupplyRecovery : QuestPartActivable
     }
     internal bool HasManifest => !manifest.NullOrEmpty();
 
-    internal string ManifestText => "LastAutumn_SupplyRecoveryManifest".Translate(
-        string.Join("\n", manifest.ConvertAll(line => $"{line.ThingDef.LabelCap} ×{line.Count}"))).Resolve();
+    public bool CanSubmit => HasManifest && quest != null && quest.State == QuestState.Ongoing;
+
+    public bool IsSubmissionOpen =>
+        HasManifest && quest != null && quest.State == QuestState.Ongoing &&
+        quest.TicksSinceAccepted < DeadlineTicks;
+
+    public string SubmitButtonLabel => "LastAutumn_SupplyRecoverySubmit".Translate();
+    public string DialogTitle => "LastAutumn_SupplyRecoveryName".Translate();
+    public string RequirementHint => "LastAutumn_SupplyRecoveryDialogHint".Translate();
+    public string NoMatchingItemsHint => "LastAutumn_SupplyRecoveryNoMatchingItems".Translate();
+    public string DestinationLabel => OrbitalCountDonationUtility.DefaultDestinationLabel(kingdom);
+
+    public override string DescriptionPart => HasManifest ? ManifestText : null;
+
+    internal string ManifestText
+    {
+        get
+        {
+            if (!HasManifest)
+                return string.Empty;
+
+            var lines = new List<string>(manifest.Count);
+            for (int i = 0; i < manifest.Count; i++)
+            {
+                ThingDefCount line = manifest[i];
+                int delivered = GetDeliveredCount(line.ThingDef);
+                int remaining = Math.Max(0, line.Count - delivered);
+                lines.Add("LastAutumn_SupplyRecoveryManifestLine".Translate(
+                    line.ThingDef.LabelCap, delivered, line.Count, remaining));
+            }
+            return "LastAutumn_SupplyRecoveryManifest".Translate(string.Join("\n", lines)).Resolve();
+        }
+    }
+
+    private int GetDeliveredCount(ThingDef def) =>
+        def != null && deliveredByDef != null && deliveredByDef.TryGetValue(def, out int count) ? count : 0;
 
     protected override void Enable(SignalArgs receivedArgs)
     {
@@ -91,35 +128,66 @@ public sealed class QuestPart_SupplyRecovery : QuestPartActivable
             LostConvoyEncounter.Ambush(map);
     }
 
-    internal void SubmitCargo(Map map)
-    {
-        if (!HasManifest || quest.State != QuestState.Ongoing || quest.TicksSinceAccepted >= DeadlineTicks)
-            return;
-        if (map == null)
-        {
-            Messages.Message("LastAutumn_SupplyRecoveryMapRequired".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
+    public void Submit(Map map) => OrbitalCountDonationUtility.OpenDialog(map, this);
 
-        var stacks = new List<List<Thing>>(manifest.Count);
-        var shortages = new List<string>();
-        foreach (ThingDefCount line in manifest)
-        {
-            stacks.Add(OrbitalQuestDelivery.FindCargo(map, line.ThingDef, line.Count, out int available));
-            if (available < line.Count)
-                shortages.Add($"{line.ThingDef.LabelCap}  {available}/{line.Count}");
-        }
-        if (shortages.Count > 0)
-        {
-            Messages.Message("LastAutumn_SupplyRecoveryMissing".Translate(string.Join("\n", shortages)),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
+    public List<OrbitalDeliveryRequirement> BuildRequirements()
+    {
+        var reqs = new List<OrbitalDeliveryRequirement>(manifest?.Count ?? 0);
+        if (manifest == null)
+            return reqs;
 
         for (int i = 0; i < manifest.Count; i++)
-            OrbitalQuestDelivery.TransferCargo(stacks[i], manifest[i].Count);
-        Find.SignalManager.SendSignal(new Signal(completedSignal));
-        quest.End(QuestEndOutcome.Success);
+        {
+            ThingDefCount line = manifest[i];
+            ThingDef targetDef = line.ThingDef;
+            if (targetDef == null)
+                continue;
+
+            int delivered = GetDeliveredCount(targetDef);
+            reqs.Add(new OrbitalDeliveryRequirement(
+                targetDef.LabelCap, line.Count, delivered, item => item.def == targetDef));
+        }
+        return reqs;
+    }
+
+    public void RecordBatchDonation(IReadOnlyList<int> donatedPerRequirement, int totalDonatedCount, IntVec3 lastDonatedCell, Map map)
+    {
+        if (totalDonatedCount <= 0 || !IsSubmissionOpen || manifest == null)
+            return;
+
+        deliveredByDef ??= new Dictionary<ThingDef, int>();
+        int reqIndex = 0;
+        for (int i = 0; i < manifest.Count; i++)
+        {
+            ThingDef def = manifest[i].ThingDef;
+            if (def == null)
+                continue;
+
+            if (reqIndex < donatedPerRequirement.Count && donatedPerRequirement[reqIndex] > 0)
+                deliveredByDef[def] = GetDeliveredCount(def) + donatedPerRequirement[reqIndex];
+            reqIndex++;
+        }
+
+        bool allComplete = true;
+        var summaryParts = new List<string>(manifest.Count);
+        for (int i = 0; i < manifest.Count; i++)
+        {
+            ThingDefCount line = manifest[i];
+            int delivered = GetDeliveredCount(line.ThingDef);
+            if (delivered < line.Count)
+                allComplete = false;
+            summaryParts.Add($"{line.ThingDef.LabelCap} {delivered}/{line.Count}");
+        }
+
+        if (allComplete)
+        {
+            Find.SignalManager.SendSignal(new Signal(completedSignal));
+            OrbitalCountDonationUtility.NotifyCompleted(DestinationLabel, totalDonatedCount);
+            quest.End(QuestEndOutcome.Success);
+            return;
+        }
+
+        OrbitalCountDonationUtility.NotifyPartial(DestinationLabel, totalDonatedCount, string.Join(" · ", summaryParts));
     }
 
     public override void Cleanup()
@@ -136,10 +204,15 @@ public sealed class QuestPart_SupplyRecovery : QuestPartActivable
         Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_Values.Look(ref completedSignal, "completedSignal");
         Scribe_Collections.Look(ref manifest, "manifest", LookMode.Deep);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && quest.State is QuestState.NotYetAccepted or QuestState.Ongoing)
+        Scribe_Collections.Look(ref deliveredByDef, "deliveredByDef", LookMode.Def, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            manifest?.RemoveAll(line => line.ThingDef == ThingDefOf.MealSurvivalPack);
-            quest.description = TaskDescription;
+            deliveredByDef ??= new Dictionary<ThingDef, int>();
+            if (quest.State is QuestState.NotYetAccepted or QuestState.Ongoing)
+            {
+                manifest?.RemoveAll(line => line.ThingDef == ThingDefOf.MealSurvivalPack);
+                quest.description = TaskDescription;
+            }
         }
     }
 }

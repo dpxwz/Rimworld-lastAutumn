@@ -35,52 +35,38 @@ public sealed class QuestNode_LocalStoneQualification : QuestNode
     }
 }
 
-public sealed class QuestPart_LocalStoneQualification : QuestPart
+public sealed class QuestPart_LocalStoneQualification : QuestPart_SingleOrbitalCountDelivery
 {
     internal const int BlocksRequired = 200;
     internal const int DeliveryDays = 10;
     internal const int DeadlineTicks = DeliveryDays * GenDate.TicksPerDay;
     internal const int Contribution = 10;
 
-    internal Faction kingdom;
     internal string completedSignal;
 
     public override bool PreventsAutoAccept => true;
+    protected override int TargetCount => BlocksRequired;
+    protected override int DeliveryDeadlineTicks => DeadlineTicks;
+    protected override string ItemLabel => ThingCategoryDefOf.StoneBlocks?.label ?? string.Empty;
+    public override string SubmitButtonLabel => "LastAutumn_LocalStoneQualificationSubmit".Translate(RemainingCount);
+    public override string DialogTitle => "LastAutumn_LocalStoneQualificationName".Translate();
+    public override string RequirementHint => "LastAutumn_LocalStoneQualificationDialogHint".Translate();
+    public override string NoMatchingItemsHint => "LastAutumn_LocalStoneQualificationNoMatchingItems".Translate();
 
-    public override IEnumerable<Faction> InvolvedFactions
+    protected override bool MatchesItem(Thing item) =>
+        ThingCategoryDefOf.StoneBlocks != null &&
+        ThingCategoryDefOf.StoneBlocks.ContainedInThisOrDescendant(item.def);
+
+    protected override void CompleteDelivery(int batchCount, IntVec3 lastDonatedCell, Map map)
     {
-        get { if (kingdom != null) yield return kingdom; }
-    }
-
-    internal void SubmitBlocks(Map map)
-    {
-        if (quest.State != QuestState.Ongoing || quest.TicksSinceAccepted >= DeadlineTicks)
-            return;
-
-        if (map == null)
-        {
-            Messages.Message("LastAutumn_LocalStoneQualificationMapRequired".Translate(),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        var blocks = OrbitalQuestDelivery.FindCargo(map, ThingCategoryDefOf.StoneBlocks, BlocksRequired, out int available);
-        if (available < BlocksRequired)
-        {
-            Messages.Message("LastAutumn_LocalStoneQualificationInsufficientBlocks".Translate(available, BlocksRequired),
-                MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        OrbitalQuestDelivery.TransferCargo(blocks, BlocksRequired);
         Find.SignalManager.SendSignal(new Signal(completedSignal));
+        OrbitalCountDonationUtility.NotifyCompleted(DestinationLabel, batchCount);
         quest.End(QuestEndOutcome.Success);
     }
 
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_References.Look(ref kingdom, "kingdom");
         Scribe_Values.Look(ref completedSignal, "completedSignal");
     }
 }

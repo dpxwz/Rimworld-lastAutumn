@@ -45,9 +45,9 @@
   <LastAutumn_WinterTaxRefusedExplainCoalFollowUp>王国按我们原先自报的份额征收冬税，要求上缴 {0} 单位煤矿。</LastAutumn_WinterTaxRefusedExplainCoalFollowUp>
 
   <LastAutumn_WinterTaxCoalDeliveryName>煤矿上缴</LastAutumn_WinterTaxCoalDeliveryName>
-  <LastAutumn_WinterTaxCoalDeliveryDesc>鼠族王国的紧急冬税征收令已正式生效，要求我们上缴 {0} 单位煤矿以支援王都供暖。按时完成将获得 {2} 点王国贡献。\n\n请在 {1} 天内将至少 {0} 单位煤矿放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n注意：若逾期未能交付，鼠族王国好感度将降低 {3} 点。</LastAutumn_WinterTaxCoalDeliveryDesc>
-  <LastAutumn_WinterTaxCoalDeliveryDescOver>鼠族王国的紧急冬税征收令已正式生效。由于我们主动超额认缴了 {0} 单位煤矿，王都对此大加赞赏，并提高了每单位煤矿的贡献回报——按时完成将获得 {2} 点王国贡献（含超额奖励）。\n\n请在 {1} 天内将至少 {0} 单位煤矿放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n注意：若逾期未能交付，鼠族王国好感度将降低 {3} 点。</LastAutumn_WinterTaxCoalDeliveryDescOver>
-  <LastAutumn_WinterTaxCoalSubmit>提交冬税煤矿（{0} 单位）</LastAutumn_WinterTaxCoalSubmit>
+  <LastAutumn_WinterTaxCoalDeliveryDesc>鼠族王国的紧急冬税征收令已正式生效，要求我们上缴 {0} 单位煤矿以支援王都供暖。按时完成将获得 {2} 点王国贡献。\n\n请在 {1} 天内将共计 {0} 单位煤矿放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n注意：若逾期未能交付，鼠族王国好感度将降低 {3} 点。</LastAutumn_WinterTaxCoalDeliveryDesc>
+  <LastAutumn_WinterTaxCoalDeliveryDescOver>鼠族王国的紧急冬税征收令已正式生效。由于我们主动超额认缴了 {0} 单位煤矿，王都对此大加赞赏，并提高了每单位煤矿的贡献回报——按时完成将获得 {2} 点王国贡献（含超额奖励）。\n\n请在 {1} 天内将共计 {0} 单位煤矿放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n注意：若逾期未能交付，鼠族王国好感度将降低 {3} 点。</LastAutumn_WinterTaxCoalDeliveryDescOver>
+  <LastAutumn_WinterTaxCoalSubmit>提交冬税煤矿（还需 {0} 单位）</LastAutumn_WinterTaxCoalSubmit>
   <LastAutumn_WinterTaxCoalSubmittedMsg>已上缴冬税煤矿 × {0}，获得 {1} 点王国贡献。</LastAutumn_WinterTaxCoalSubmittedMsg>
 
   <LastAutumn_WinterTaxDeathCauseRoofCollapse>工地意外（屋顶坍塌伤害）</LastAutumn_WinterTaxDeathCauseRoofCollapse>

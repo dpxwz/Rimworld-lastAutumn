@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_LocalStoneQualificationName>Local stone qualification</LastAutumn_LocalStoneQualificationName>
-  <LastAutumn_LocalStoneQualificationDescription>The Royal Academy of Engineering wants you to cut samples of local stone into blocks and send them back to the capital for testing and registration. Even with the world facing collapse beneath ten meters of snow within a year, the Academy still insists on every bureaucratic formality.\n\nIf you accept, place {0} stone blocks within range of powered orbital trade beacons and submit them from the Quests tab within {1} days. Different stone types may be mixed.</LastAutumn_LocalStoneQualificationDescription>
-  <LastAutumn_LocalStoneQualificationSubmit>Submit stone blocks ({0})</LastAutumn_LocalStoneQualificationSubmit>
+  <LastAutumn_LocalStoneQualificationDescription>The Royal Academy of Engineering wants you to cut samples of local stone into blocks and send them back to the capital for testing and registration. Even with the world facing collapse beneath ten meters of snow within a year, the Academy still insists on every bureaucratic formality.\n\nIf you accept, place a total of {0} stone blocks within range of powered orbital trade beacons and open the submission dialog from the Quests tab to donate them for free within {1} days (partial batches allowed; different stone types may be mixed).</LastAutumn_LocalStoneQualificationDescription>
+  <LastAutumn_LocalStoneQualificationSubmit>Submit stone blocks ({0} left)</LastAutumn_LocalStoneQualificationSubmit>
+  <LastAutumn_LocalStoneQualificationDialogHint>Free donation (no silver paid). Partial batches allowed. Only stone blocks within range of powered orbital trade beacons are shown (stone types may be mixed).</LastAutumn_LocalStoneQualificationDialogHint>
+  <LastAutumn_LocalStoneQualificationNoMatchingItems>No stone blocks were found within range of powered orbital trade beacons.</LastAutumn_LocalStoneQualificationNoMatchingItems>
   <LastAutumn_LocalStoneQualificationMapRequired>Switch to the map with the stone blocks and orbital trade beacons.</LastAutumn_LocalStoneQualificationMapRequired>
   <LastAutumn_LocalStoneQualificationInsufficientBlocks>There are not enough stone blocks within range of powered orbital trade beacons ({0}/{1}).</LastAutumn_LocalStoneQualificationInsufficientBlocks>
 </LanguageData>

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_LocalStoneQualificationName>本地石料资格审查</LastAutumn_LocalStoneQualificationName>
-  <LastAutumn_LocalStoneQualificationDescription>皇家工程院要求你采集本地石料并加工成石砖，送回王都进行鉴定登记。尽管一年后王都或许就要被埋在十米深的积雪之下，工程院却依然坚持走完这套繁琐的建站流程。\n\n如果你接受任务，请在 {1} 天内将 {0} 份石砖放入已通电的轨道贸易信标范围内，并从任务页面提交。不同种类的石砖可以混合计算。</LastAutumn_LocalStoneQualificationDescription>
-  <LastAutumn_LocalStoneQualificationSubmit>提交石砖（{0} 份）</LastAutumn_LocalStoneQualificationSubmit>
+  <LastAutumn_LocalStoneQualificationDescription>皇家工程院要求你采集本地石料并加工成石砖，送回王都进行鉴定登记。尽管一年后王都或许就要被埋在十米深的积雪之下，工程院却依然坚持走完这套繁琐的建站流程。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 份石砖放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交，不同种类的石砖可以混合计算）。</LastAutumn_LocalStoneQualificationDescription>
+  <LastAutumn_LocalStoneQualificationSubmit>提交石砖（还需 {0} 份）</LastAutumn_LocalStoneQualificationSubmit>
+  <LastAutumn_LocalStoneQualificationDialogHint>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内的石砖（不同种类可混交）。</LastAutumn_LocalStoneQualificationDialogHint>
+  <LastAutumn_LocalStoneQualificationNoMatchingItems>当前已通电的轨道贸易信标范围内没有可用的石砖。</LastAutumn_LocalStoneQualificationNoMatchingItems>
   <LastAutumn_LocalStoneQualificationMapRequired>请切换到放有石砖和轨道贸易信标的地图。</LastAutumn_LocalStoneQualificationMapRequired>
   <LastAutumn_LocalStoneQualificationInsufficientBlocks>已通电的轨道贸易信标范围内石砖不足（{0}/{1}）。</LastAutumn_LocalStoneQualificationInsufficientBlocks>
 </LanguageData>

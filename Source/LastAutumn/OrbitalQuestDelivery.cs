@@ -9,6 +9,7 @@ namespace LastAutumn;
 
 internal interface IOrbitalQuestDelivery
 {
+    bool CanSubmit { get; }
     string SubmitButtonLabel { get; }
     void Submit(Map map);
 }
@@ -33,15 +34,18 @@ internal static class OrbitalQuestDelivery
         FindCargo(ThingsInPoweredBeaconRange(map), stack => stack.def.category == ThingCategory.Item &&
             category.ContainedInThisOrDescendant(stack.def), required, out available);
 
-    private static IEnumerable<Thing> ThingsInPoweredBeaconRange(Map map)
+    internal static IEnumerable<Thing> ThingsInPoweredBeaconRange(Map map)
     {
+        if (map == null)
+            yield break;
+
         // Quest cargo can include goods that orbital traders won't buy, such as vanilla stone blocks.
         var visitedCells = new HashSet<IntVec3>();
         foreach (Building_OrbitalTradeBeacon beacon in Building_OrbitalTradeBeacon.AllPowered(map))
         {
             foreach (IntVec3 cell in beacon.TradeableCells)
             {
-                if (!visitedCells.Add(cell))
+                if (!cell.InBounds(map) || cell.Fogged(map) || !visitedCells.Add(cell))
                     continue;
 
                 foreach (Thing thing in cell.GetThingList(map))
@@ -84,43 +88,14 @@ internal static class OrbitalQuestDelivery
             return;
 
         var button = new Rect(innerRect.x, curY, 260f, 36f);
-        if (___selected.TryGetFirstPartOfType(out QuestPart_MineralProspecting prospecting))
-        {
-            if (Widgets.ButtonText(button, "LastAutumn_MineralProspectingSubmit".Translate(QuestPart_MineralProspecting.CoalRequired)))
-                prospecting.SubmitSamples(Find.CurrentMap);
-        }
-        else if (___selected.TryGetFirstPartOfType(out QuestPart_CoverProject coverProject))
-        {
-            if (Widgets.ButtonText(button, "LastAutumn_CoverProjectSubmit".Translate(QuestPart_CoverProject.RiceRequired)))
-                coverProject.SubmitRice(Find.CurrentMap);
-        }
-        else if (___selected.TryGetFirstPartOfType(out QuestPart_LocalStoneQualification stoneQualification))
-        {
-            if (Widgets.ButtonText(button, "LastAutumn_LocalStoneQualificationSubmit".Translate(QuestPart_LocalStoneQualification.BlocksRequired)))
-                stoneQualification.SubmitBlocks(Find.CurrentMap);
-        }
-        else if (___selected.TryGetFirstPartOfType(out QuestPart_WinterTax winterTax) &&
-                 winterTax.Stage == WinterTaxStage.AwaitingDeclaration)
+        if (___selected.TryGetFirstPartOfType(out QuestPart_WinterTax winterTax) &&
+            winterTax.Stage == WinterTaxStage.AwaitingDeclaration)
         {
             if (Widgets.ButtonText(button, "LastAutumn_WinterTaxOpenDialogButton".Translate()))
                 winterTax.OpenDeclarationDialog();
         }
-        else if (___selected.TryGetFirstPartOfType(out QuestPart_WinterTaxCoalDelivery winterTaxCoal))
-        {
-            if (Widgets.ButtonText(button, "LastAutumn_WinterTaxCoalSubmit".Translate(winterTaxCoal.CoalRequired)))
-                winterTaxCoal.SubmitCoal(Find.CurrentMap);
-        }
-        else if (___selected.TryGetFirstPartOfType(out QuestPart_SupplyRecovery recovery) && recovery.HasManifest)
-        {
-            string manifest = recovery.ManifestText;
-            float manifestHeight = Text.CalcHeight(manifest, innerRect.width);
-            Widgets.Label(new Rect(innerRect.x, curY, innerRect.width, manifestHeight), manifest);
-            curY += manifestHeight + 10f;
-            button.y = curY;
-            if (Widgets.ButtonText(button, "LastAutumn_SupplyRecoverySubmit".Translate()))
-                recovery.SubmitCargo(Find.CurrentMap);
-        }
-        else if (FindGenericDeliveryPart(___selected) is IOrbitalQuestDelivery genericDelivery)
+        else if (FindGenericDeliveryPart(___selected) is IOrbitalQuestDelivery genericDelivery &&
+                 genericDelivery.CanSubmit)
         {
             if (Widgets.ButtonText(button, genericDelivery.SubmitButtonLabel))
                 genericDelivery.Submit(Find.CurrentMap);

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CoverProjectName>幌子工程</LastAutumn_CoverProjectName>
-  <LastAutumn_CoverProjectDescription>皇家工程院无法公开承认 143 号工程是在为末日做准备。为了掩盖大批建材运往荒土的去向，工程院向王都议会宣称这里只是一座新建的“皇家寒地农业试验场”。\n\n为了把戏做足、不让账目露馅，皇家工程院下令让你按期上缴一批农产品运回王都走过场。\n\n如果你接受任务，请在 {1} 天内将至少 {0} 单位水稻放入已通电的轨道贸易信标范围内，并从任务页面提交。\n\n注意：若逾期未接取或未能按时完成，将会降低鼠族王国对你的好感度。</LastAutumn_CoverProjectDescription>
-  <LastAutumn_CoverProjectSubmit>提交水稻（{0} 单位）</LastAutumn_CoverProjectSubmit>
+  <LastAutumn_CoverProjectDescription>皇家工程院无法公开承认 143 号工程是在为末日做准备。为了掩盖大批建材运往荒土的去向，工程院向王都议会宣称这里只是一座新建的“皇家寒地农业试验场”。\n\n为了把戏做足、不让账目露馅，皇家工程院下令让你按期上缴一批农产品运回王都走过场。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位水稻放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n注意：若逾期未接取或未能按时完成，将会降低鼠族王国对你的好感度。</LastAutumn_CoverProjectDescription>
+  <LastAutumn_CoverProjectSubmit>提交水稻（还需 {0} 单位）</LastAutumn_CoverProjectSubmit>
   <LastAutumn_CoverProjectMapRequired>请切换到放有水稻和轨道贸易信标的地图。</LastAutumn_CoverProjectMapRequired>
   <LastAutumn_CoverProjectInsufficientRice>已通电的轨道贸易信标范围内水稻不足（{0}/{1}）。</LastAutumn_CoverProjectInsufficientRice>
   <LastAutumn_RefugeeNoblesName>逃难贵族</LastAutumn_RefugeeNoblesName>
@@ -269,9 +269,25 @@
   <LastAutumn_RecruitLimitExceeded>最多只能选择 {0} 名候选人。</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>结束通讯</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>矿物勘探</LastAutumn_MineralProspectingName>
-  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院发来了第一条指令：要求你上缴一批煤矿样本，以检验当地矿藏的产量与品质能否支撑能量塔长期运转。\n\n如果你接受任务，请将 {0} 单位煤矿放入已通电的轨道贸易信标范围内，再从任务页面提交。交付的煤矿会立即从信标范围内扣除。\n\n完成检验后，工程院会为你送来升级能量塔所需的蓝图。</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院发来了第一条指令：要求你上缴一批煤矿样本，以检验当地矿藏的产量与品质能否支撑能量塔长期运转。\n\n如果你接受任务，请将共计 {0} 单位煤矿放入已通电的轨道贸易信标范围内，再从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n完成检验后，工程院会为你送来升级能量塔所需的蓝图。</LastAutumn_MineralProspectingDescription>
   <LastAutumn_KingdomContributionReward>王国贡献 +{0}</LastAutumn_KingdomContributionReward>
-  <LastAutumn_MineralProspectingSubmit>提交煤矿样本（{0} 单位）</LastAutumn_MineralProspectingSubmit>
+  <LastAutumn_MineralProspectingSubmit>提交煤矿样本（还需 {0} 单位）</LastAutumn_MineralProspectingSubmit>
+  <LastAutumn_OrbitalCountDonationDefaultDest>鼠族王国</LastAutumn_OrbitalCountDonationDefaultDest>
+  <LastAutumn_OrbitalCountDonationProgress>已累计提交{0}：{1} / {2}（还需：{3}）</LastAutumn_OrbitalCountDonationProgress>
+  <LastAutumn_OrbitalCountDonationHeaderProgress>已累计提交：{0} / {1}  |  本次选中：{2}  |  提交后总计：{3} / {1}</LastAutumn_OrbitalCountDonationHeaderProgress>
+  <LastAutumn_OrbitalCountDonationMultiLine>{0}：{1} / {2}（本次 +{3}，还需 {4}）</LastAutumn_OrbitalCountDonationMultiLine>
+  <LastAutumn_OrbitalCountDonationMultiLineZero>{0}：{1} / {2}（还需 {3}）</LastAutumn_OrbitalCountDonationMultiLineZero>
+  <LastAutumn_OrbitalCountDonationAutoFill>自动填入所需</LastAutumn_OrbitalCountDonationAutoFill>
+  <LastAutumn_OrbitalCountDonationConfirmWithCount>无偿提交（{0}）</LastAutumn_OrbitalCountDonationConfirmWithCount>
+  <LastAutumn_OrbitalCountDonationExceedsRemaining>选中的{0}数量（{1}）超过了任务剩余需求（{2}），请调低数量或使用“自动填入所需”。</LastAutumn_OrbitalCountDonationExceedsRemaining>
+  <LastAutumn_OrbitalCountDonationDefaultHint>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内的{0}。</LastAutumn_OrbitalCountDonationDefaultHint>
+  <LastAutumn_OrbitalCountDonationHintUntainted>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内、非死者穿过的{0}。</LastAutumn_OrbitalCountDonationHintUntainted>
+  <LastAutumn_OrbitalCountDonationHintFresh>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内的新鲜{0}。</LastAutumn_OrbitalCountDonationHintFresh>
+  <LastAutumn_OrbitalCountDonationNoMatchingItems>当前已通电的轨道贸易信标范围内没有可用的{0}。</LastAutumn_OrbitalCountDonationNoMatchingItems>
+  <LastAutumn_OrbitalCountDonationNoMatchingUntainted>当前已通电的轨道贸易信标范围内没有可用的{0}（不含死人衣物）。</LastAutumn_OrbitalCountDonationNoMatchingUntainted>
+  <LastAutumn_OrbitalCountDonationNoMatchingFresh>当前已通电的轨道贸易信标范围内没有可用的新鲜{0}。</LastAutumn_OrbitalCountDonationNoMatchingFresh>
+  <LastAutumn_OrbitalCountDonationPartial>已向{0}无偿提交 {1} 份物资。当前进度：{2}。</LastAutumn_OrbitalCountDonationPartial>
+  <LastAutumn_OrbitalCountDonationCompleted>已向{0}无偿提交 {1} 份物资，任务需求已全部满足！</LastAutumn_OrbitalCountDonationCompleted>
   <LastAutumn_MineralProspectingMapRequired>请切换到放置了轨道贸易信标和煤矿样本的地图。</LastAutumn_MineralProspectingMapRequired>
   <LastAutumn_MineralProspectingInsufficientCoal>已通电的轨道贸易信标范围内煤矿不足（{0}/{1}）。</LastAutumn_MineralProspectingInsufficientCoal>
   <LastAutumn_MineralProspectingNoDeliverySpace>煤矿样本附近没有空位接收蓝图。</LastAutumn_MineralProspectingNoDeliverySpace>

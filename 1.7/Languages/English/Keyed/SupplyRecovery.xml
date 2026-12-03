@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SupplyRecoveryName>Supply recovery</LastAutumn_SupplyRecoveryName>
-  <LastAutumn_SupplyRecoveryDescription>A Royal Academy of Engineering logistics convoy went silent near Project 143 while transporting supplies. The Academy has ordered you to investigate the site and recover the shipment.\n\nSend colonists to the convoy's last known location to uncover the manifest of steel, prefabricated materials, and any techprint that must be returned. You may keep any packaged survival meals found at the site.\n\nIf you accept, gather all listed supplies (including from your own stockpiles) within range of powered orbital trade beacons and submit them together from the Quests tab within {0} days.\n\nNote: Missing the deadline after accepting will cost 15 goodwill with the Ratkin Kingdom.</LastAutumn_SupplyRecoveryDescription>
-  <LastAutumn_SupplyRecoveryManifest>Total supplies required\n{0}</LastAutumn_SupplyRecoveryManifest>
-  <LastAutumn_SupplyRecoverySubmit>Submit supplies on manifest</LastAutumn_SupplyRecoverySubmit>
+  <LastAutumn_SupplyRecoveryDescription>A Royal Academy of Engineering logistics convoy went silent near Project 143 while transporting supplies. The Academy has ordered you to investigate the site and recover the shipment.\n\nSend colonists to the convoy's last known location to uncover the manifest of steel, prefabricated materials, and any techprint that must be returned. You may keep any packaged survival meals found at the site.\n\nIf you accept, gather all listed supplies (including from your own stockpiles) within range of powered orbital trade beacons and open the submission dialog from the Quests tab within {0} days (partial batches are allowed).\n\nNote: Missing the deadline after accepting will cost 15 goodwill with the Ratkin Kingdom.</LastAutumn_SupplyRecoveryDescription>
+  <LastAutumn_SupplyRecoveryManifest>Recovery manifest\n{0}</LastAutumn_SupplyRecoveryManifest>
+  <LastAutumn_SupplyRecoveryManifestLine>- {0}: {1} / {2} (remaining: {3})</LastAutumn_SupplyRecoveryManifestLine>
+  <LastAutumn_SupplyRecoverySubmit>Submit recovered supplies</LastAutumn_SupplyRecoverySubmit>
+  <LastAutumn_SupplyRecoveryDialogHint>Free donation (no silver paid). Partial batches allowed. Only remaining manifest items within range of powered orbital trade beacons are shown.</LastAutumn_SupplyRecoveryDialogHint>
+  <LastAutumn_SupplyRecoveryNoMatchingItems>No remaining manifest items were found within range of powered orbital trade beacons.</LastAutumn_SupplyRecoveryNoMatchingItems>
   <LastAutumn_SupplyRecoveryMapRequired>Switch to the map with your supplies and orbital trade beacon.</LastAutumn_SupplyRecoveryMapRequired>
   <LastAutumn_SupplyRecoveryMissing>More supplies are needed within range of powered orbital trade beacons.\n{0}</LastAutumn_SupplyRecoveryMissing>
 </LanguageData>

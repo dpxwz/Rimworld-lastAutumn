@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CoverProjectName>Cover project</LastAutumn_CoverProjectName>
-  <LastAutumn_CoverProjectDescription>The Royal Academy of Engineering cannot openly admit that Project 143 is preparing for the coming apocalypse. To explain why so many building supplies are bound for the wasteland, it told the capital's council that your site is a new "Royal Cold-Climate Agricultural Research Station."\n\nTo keep up appearances and balance the books, the Academy is ordering you to ship a token batch of produce back to the capital.\n\nIf you accept, place at least {0} rice within range of powered orbital trade beacons and submit it from the Quests tab within {1} days.\n\nNote: Failing to complete this quest will cost goodwill with the Ratkin Kingdom.</LastAutumn_CoverProjectDescription>
-  <LastAutumn_CoverProjectSubmit>Submit rice ({0})</LastAutumn_CoverProjectSubmit>
+  <LastAutumn_CoverProjectDescription>The Royal Academy of Engineering cannot openly admit that Project 143 is preparing for the coming apocalypse. To explain why so many building supplies are bound for the wasteland, it told the capital's council that your site is a new "Royal Cold-Climate Agricultural Research Station."\n\nTo keep up appearances and balance the books, the Academy is ordering you to ship a token batch of produce back to the capital.\n\nIf you accept, place a total of {0} rice within range of powered orbital trade beacons and open the submission dialog from the Quests tab to donate it for free within {1} days (partial batches are allowed).\n\nNote: Failing to complete this quest will cost goodwill with the Ratkin Kingdom.</LastAutumn_CoverProjectDescription>
+  <LastAutumn_CoverProjectSubmit>Submit rice ({0} left)</LastAutumn_CoverProjectSubmit>
   <LastAutumn_CoverProjectMapRequired>Switch to the map with the orbital trade beacons and rice.</LastAutumn_CoverProjectMapRequired>
   <LastAutumn_CoverProjectInsufficientRice>There is not enough rice within range of powered orbital trade beacons ({0}/{1}).</LastAutumn_CoverProjectInsufficientRice>
   <LastAutumn_RefugeeNoblesName>Refugee nobles</LastAutumn_RefugeeNoblesName>
@@ -269,9 +269,25 @@
   <LastAutumn_RecruitLimitExceeded>You can select at most {0} candidates.</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>Mineral prospecting</LastAutumn_MineralProspectingName>
-  <LastAutumn_MineralProspectingDescription>The Ratkin Kingdom's Royal Academy of Engineering has sent its first directive. It wants a coal sample to verify whether local deposits can supply enough quality fuel to keep the Energy Tower running long-term.\n\nIf you accept, place {0} coal within range of powered orbital trade beacons and submit it from the Quests tab. The coal is transferred immediately upon submission.\n\nOnce the sample passes inspection, the Academy will send you the blueprint needed to upgrade the Energy Tower.</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingDescription>The Ratkin Kingdom's Royal Academy of Engineering has sent its first directive. It wants a coal sample to verify whether local deposits can supply enough quality fuel to keep the Energy Tower running long-term.\n\nIf you accept, place a total of {0} coal within range of powered orbital trade beacons and open the submission dialog from the Quests tab to donate it for free (partial batches are allowed).\n\nOnce the sample passes inspection, the Academy will send you the blueprint needed to upgrade the Energy Tower.</LastAutumn_MineralProspectingDescription>
   <LastAutumn_KingdomContributionReward>Kingdom contribution +{0}</LastAutumn_KingdomContributionReward>
-  <LastAutumn_MineralProspectingSubmit>Submit coal samples ({0})</LastAutumn_MineralProspectingSubmit>
+  <LastAutumn_MineralProspectingSubmit>Submit coal samples ({0} left)</LastAutumn_MineralProspectingSubmit>
+  <LastAutumn_OrbitalCountDonationDefaultDest>Ratkin Kingdom</LastAutumn_OrbitalCountDonationDefaultDest>
+  <LastAutumn_OrbitalCountDonationProgress>Donated {0}: {1} / {2} (remaining: {3})</LastAutumn_OrbitalCountDonationProgress>
+  <LastAutumn_OrbitalCountDonationHeaderProgress>Already donated: {0} / {1}  |  Selected: {2}  |  Projected total: {3} / {1}</LastAutumn_OrbitalCountDonationHeaderProgress>
+  <LastAutumn_OrbitalCountDonationMultiLine>{0}: {1} / {2} (+{3} selected, {4} left)</LastAutumn_OrbitalCountDonationMultiLine>
+  <LastAutumn_OrbitalCountDonationMultiLineZero>{0}: {1} / {2} ({3} left)</LastAutumn_OrbitalCountDonationMultiLineZero>
+  <LastAutumn_OrbitalCountDonationAutoFill>Auto-fill required</LastAutumn_OrbitalCountDonationAutoFill>
+  <LastAutumn_OrbitalCountDonationConfirmWithCount>Donate for free ({0})</LastAutumn_OrbitalCountDonationConfirmWithCount>
+  <LastAutumn_OrbitalCountDonationExceedsRemaining>Selected {0} ({1}) exceeds the remaining requirement ({2}). Reduce the selection or use "Auto-fill required".</LastAutumn_OrbitalCountDonationExceedsRemaining>
+  <LastAutumn_OrbitalCountDonationDefaultHint>Free donation (no silver paid). Partial batches allowed. Only {0} within range of powered orbital trade beacons are shown.</LastAutumn_OrbitalCountDonationDefaultHint>
+  <LastAutumn_OrbitalCountDonationHintUntainted>Free donation (no silver paid). Partial batches allowed. Only untainted {0} within range of powered orbital trade beacons are shown.</LastAutumn_OrbitalCountDonationHintUntainted>
+  <LastAutumn_OrbitalCountDonationHintFresh>Free donation (no silver paid). Partial batches allowed. Only fresh {0} within range of powered orbital trade beacons are shown.</LastAutumn_OrbitalCountDonationHintFresh>
+  <LastAutumn_OrbitalCountDonationNoMatchingItems>No available {0} were found within range of powered orbital trade beacons.</LastAutumn_OrbitalCountDonationNoMatchingItems>
+  <LastAutumn_OrbitalCountDonationNoMatchingUntainted>No untainted {0} were found within range of powered orbital trade beacons.</LastAutumn_OrbitalCountDonationNoMatchingUntainted>
+  <LastAutumn_OrbitalCountDonationNoMatchingFresh>No fresh {0} were found within range of powered orbital trade beacons.</LastAutumn_OrbitalCountDonationNoMatchingFresh>
+  <LastAutumn_OrbitalCountDonationPartial>Donated {1} item(s) to {0}. Progress: {2}.</LastAutumn_OrbitalCountDonationPartial>
+  <LastAutumn_OrbitalCountDonationCompleted>Donated {1} item(s) to {0}. Delivery requirement completed!</LastAutumn_OrbitalCountDonationCompleted>
   <LastAutumn_MineralProspectingMapRequired>Switch to the map with the orbital trade beacons and coal samples.</LastAutumn_MineralProspectingMapRequired>
   <LastAutumn_MineralProspectingInsufficientCoal>There is not enough coal within range of powered orbital trade beacons ({0}/{1}).</LastAutumn_MineralProspectingInsufficientCoal>
   <LastAutumn_MineralProspectingNoDeliverySpace>There is no space to receive the blueprint near the coal samples.</LastAutumn_MineralProspectingNoDeliverySpace>
