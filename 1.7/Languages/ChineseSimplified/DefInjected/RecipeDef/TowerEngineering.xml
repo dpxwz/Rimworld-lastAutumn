@@ -6,4 +6,7 @@
   <LastAutumn_FabricateEnergyTowerCore.label>制造备用能量塔核心</LastAutumn_FabricateEnergyTowerCore.label>
   <LastAutumn_FabricateEnergyTowerCore.description>制造一颗备用能量塔核心。两次后期升级使用同一种核心。</LastAutumn_FabricateEnergyTowerCore.description>
   <LastAutumn_FabricateEnergyTowerCore.jobString>正在制造备用能量塔核心。</LastAutumn_FabricateEnergyTowerCore.jobString>
+  <LastAutumn_DraftFinalTowerBlueprint.label>重绘能量塔完工蓝图</LastAutumn_DraftFinalTowerBlueprint.label>
+  <LastAutumn_DraftFinalTowerBlueprint.description>用仪器完成多轮测试，再重绘能量塔的最终装配图。这项工序只产出蓝图；完工施工仍需要原有的全部材料。</LastAutumn_DraftFinalTowerBlueprint.description>
+  <LastAutumn_DraftFinalTowerBlueprint.jobString>正在重绘能量塔最终装配图。</LastAutumn_DraftFinalTowerBlueprint.jobString>
 </LanguageData>

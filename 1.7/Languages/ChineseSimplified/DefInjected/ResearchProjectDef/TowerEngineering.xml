@@ -2,4 +2,6 @@
 <LanguageData>
   <LastAutumn_IndependentTowerEngineering.label>自主能量塔工程</LastAutumn_IndependentTowerEngineering.label>
   <LastAutumn_IndependentTowerEngineering.description>重新推导皇家工程院的炉芯图纸，并在工地制造备用核心。自行制造的成本很高；能找到完好的核心，回收仍然更划算。</LastAutumn_IndependentTowerEngineering.description>
+  <LastAutumn_FinalTowerReconstruction.label>重构完工塔体</LastAutumn_FinalTowerReconstruction.label>
+  <LastAutumn_FinalTowerReconstruction.description>如果列车上的工程院蓝图无法回收，就从基本原理重新推导能量塔的最终装配图。</LastAutumn_FinalTowerReconstruction.description>
 </LanguageData>

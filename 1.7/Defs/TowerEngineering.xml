@@ -16,6 +16,19 @@
     <researchViewY>2</researchViewY>
   </ResearchProjectDef>
 
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_FinalTowerReconstruction</defName>
+    <label>final tower reconstruction</label>
+    <description>Reconstruct the final assembly drawings from first principles. This is a fallback when the Academy plans cannot be recovered from the train.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites><li>LastAutumn_IndependentTowerEngineering</li></prerequisites>
+    <baseCost>4800</baseCost>
+    <techLevel>Spacer</techLevel>
+    <researchViewX>4</researchViewX>
+    <researchViewY>2</researchViewY>
+  </ResearchProjectDef>
+
   <RecipeDef Name="LastAutumn_IndependentTowerEngineeringRecipe" Abstract="True">
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
@@ -74,5 +87,32 @@
       <thingDefs><li>ComponentSpacer</li><li>Plasteel</li><li>Uranium</li></thingDefs>
     </fixedIngredientFilter>
     <products><LastAutumn_EnergyTowerCore>1</LastAutumn_EnergyTowerCore></products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="LastAutumn_IndependentTowerEngineeringRecipe">
+    <defName>LastAutumn_DraftFinalTowerBlueprint</defName>
+    <label>reconstruct final tower blueprint</label>
+    <description>Use instrumented tests to reconstruct the tower's final assembly drawings. This only makes the blueprint; tower construction still needs its full material list.</description>
+    <jobString>Reconstructing the final tower drawings.</jobString>
+    <researchPrerequisite>LastAutumn_FinalTowerReconstruction</researchPrerequisite>
+    <workAmount>30000</workAmount>
+    <skillRequirements><Crafting>12</Crafting></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>12</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>LastAutumn_PrefabricatedMaterial</li></thingDefs></filter>
+        <count>200</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ComponentSpacer</li>
+        <li>LastAutumn_PrefabricatedMaterial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products><LastAutumn_EnergyTowerBlueprintComplete>1</LastAutumn_EnergyTowerBlueprintComplete></products>
   </RecipeDef>
 </Defs>
