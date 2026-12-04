@@ -1312,7 +1312,7 @@ internal static class BorderWeatherStationPatches
 
     private static bool IsLocalHostileGuardVsPlayer(Thing maybeGuard, Thing maybePlayer)
     {
-        if (maybeGuard is not Pawn guard || maybePlayer.Faction != Faction.OfPlayer)
+        if (maybeGuard is not Pawn { Spawned: true } guard || maybePlayer.Faction?.IsPlayer != true)
             return false;
 
         return guard.GetLord()?.LordJob is LordJob_WeatherStationGuard { IsLocalHostileToPlayer: true };
