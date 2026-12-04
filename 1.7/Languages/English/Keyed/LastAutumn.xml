@@ -78,6 +78,40 @@
   <LastAutumn_TowerHeatOutput>Heat output: {0} / {1}/s</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerHeatOutputAuto>Heat output: {0} / {1}/s (Auto)</LastAutumn_TowerHeatOutputAuto>
   <LastAutumn_TowerHeatOutputManual>Heat output: {0} / {1}/s (Manual: target {2}/s)</LastAutumn_TowerHeatOutputManual>
+  <LastAutumn_TowerHeatOutputAutoDegraded>Heat output: {0} / {1} (rated {2})/s (Auto · Maintenance degraded)</LastAutumn_TowerHeatOutputAutoDegraded>
+  <LastAutumn_TowerHeatOutputManualDegraded>Heat output: {0} / {1} (rated {2})/s (Manual: target {3}/s · Maintenance degraded)</LastAutumn_TowerHeatOutputManualDegraded>
+  <LastAutumn_TowerHeatOutputMaintenanceShutdown>Heat output: 0 / 0 (rated {0})/s (Maintenance shutdown)</LastAutumn_TowerHeatOutputMaintenanceShutdown>
+  <LastAutumn_TowerMaintenanceStatus>Maintenance: {0} / 100 (target {1} · decay {2}/day)</LastAutumn_TowerMaintenanceStatus>
+  <LastAutumn_TowerMaintenanceDegradedStatus>Maintenance: {0} / 100 (target {1} · max output {2} · decay {3}/day)</LastAutumn_TowerMaintenanceDegradedStatus>
+  <LastAutumn_TowerMaintenanceShutdownStatus>Maintenance: {0} / 100 (SHUT DOWN, restore to 100 to restart · decay {1}/day)</LastAutumn_TowerMaintenanceShutdownStatus>
+  <LastAutumn_TowerMaintenanceGizmoLabel>Maintenance</LastAutumn_TowerMaintenanceGizmoLabel>
+  <LastAutumn_TowerMaintenanceGizmoShutdown>SHUT DOWN</LastAutumn_TowerMaintenanceGizmoShutdown>
+  <LastAutumn_TowerMaintenanceGizmoTargetShort>Goal {0}</LastAutumn_TowerMaintenanceGizmoTargetShort>
+  <LastAutumn_TowerMaintenanceGizmoTip>Energy tower maintenance: {0} / 100\nTarget maintenance: {1}\nCurrent natural decay: {2}/day (decays faster at higher values, up to 40/day at 100)\nCurrent max output: {4} / {5}/s ({3})\n\n· Below 75 maintenance, maximum heat output is reduced.\n· Below 25 maintenance, the tower shuts down completely and must be maintained back to 100 to restart.\n· Click to configure target maintenance.</LastAutumn_TowerMaintenanceGizmoTip>
+  <LastAutumn_TowerMaintenanceGizmoTipShutdown>Energy tower maintenance: {0} / 100 (SHUT DOWN)\nCurrent natural decay: {1}/day\n\nMaintenance fell below 25 and the tower has shut down completely. Builders must restore maintenance back to 100 before it can restart.\nClick to configure target maintenance.</LastAutumn_TowerMaintenanceGizmoTipShutdown>
+  <LastAutumn_TowerSetTargetMaintenanceButton>Maint. target: {0}</LastAutumn_TowerSetTargetMaintenanceButton>
+  <LastAutumn_TowerSetTargetMaintenanceDesc>Set the energy tower's target maintenance level. When maintenance falls below the target, builders prioritize maintaining the tower above all other construction tasks.\nTarget: {0} · Current: {1} · Decay: {2}/day.</LastAutumn_TowerSetTargetMaintenanceDesc>
+  <LastAutumn_SetTargetMaintenanceTitle>Set target maintenance: {0}</LastAutumn_SetTargetMaintenanceTitle>
+  <LastAutumn_SetTargetMaintenanceCurrent>Current maintenance: {0} / 100 · Decay {1}/day</LastAutumn_SetTargetMaintenanceCurrent>
+  <LastAutumn_SetTargetMaintenanceCurrentShutdown>Current maintenance: {0} / 100 (SHUT DOWN, must reach 100 to restart)</LastAutumn_SetTargetMaintenanceCurrentShutdown>
+  <LastAutumn_SetTargetMaintenancePreview>At {0}: ~{1}/day decay · {2} max output</LastAutumn_SetTargetMaintenancePreview>
+  <LastAutumn_SetTargetMaintenanceDisabledHint>Setting target to 0 disables automatic maintenance (manual right-click still works)</LastAutumn_SetTargetMaintenanceDisabledHint>
+  <LastAutumn_SetTargetMaintenanceShutdownWarning>Warning: falling below 25 shuts down the tower completely! (~{0}/day decay)</LastAutumn_SetTargetMaintenanceShutdownWarning>
+  <LastAutumn_TargetMaintenanceInputLabel>Target maintenance</LastAutumn_TargetMaintenanceInputLabel>
+  <LastAutumn_TowerMaintenanceAlreadyFull>Maintenance already full</LastAutumn_TowerMaintenanceAlreadyFull>
+  <LastAutumn_TowerMaintenanceShutdownLetterLabel>Energy tower shut down</LastAutumn_TowerMaintenanceShutdownLetterLabel>
+  <LastAutumn_TowerMaintenanceShutdownLetterText>The energy tower's maintenance dropped below 25, forcing a complete shutdown. It is no longer supplying heat.\n\nAssign builders to maintain the tower—it must be restored all the way to 100 before it can restart.</LastAutumn_TowerMaintenanceShutdownLetterText>
+  <LastAutumn_TowerMaintenanceRestartedMessage>Energy tower maintenance restored to 100. The tower has restarted.</LastAutumn_TowerMaintenanceRestartedMessage>
+  <LastAutumn_AlertTowerMaintenanceShutdownLabel>Energy tower shut down</LastAutumn_AlertTowerMaintenanceShutdownLabel>
+  <LastAutumn_AlertTowerMaintenanceShutdownDesc>An energy tower's maintenance fell below 25 and it has completely shut down.\n\nBuilders must maintain it back to 100 before it can supply heat again.</LastAutumn_AlertTowerMaintenanceShutdownDesc>
+  <LastAutumn_AlertTowerLowMaintenanceLabel>Energy tower low maintenance</LastAutumn_AlertTowerLowMaintenanceLabel>
+  <LastAutumn_AlertTowerLowMaintenanceDesc>An energy tower's maintenance is below 75, reducing its maximum heat output.\n\nIf it drops below 25, the tower will shut down completely until maintained back to 100.</LastAutumn_AlertTowerLowMaintenanceDesc>
+  <LastAutumn_MapBadgeSourceMaintenanceShutdown>MAINT OFF</LastAutumn_MapBadgeSourceMaintenanceShutdown>
+  <LastAutumn_OverviewSourceMaintenanceShutdown>Maint. off</LastAutumn_OverviewSourceMaintenanceShutdown>
+  <LastAutumn_OverviewTowerMaintenanceTag>Maint {0}</LastAutumn_OverviewTowerMaintenanceTag>
+  <LastAutumn_DevSetMaintenanceButton>DEV: Set maintenance</LastAutumn_DevSetMaintenanceButton>
+  <LastAutumn_DevSetMaintenanceDesc>Debug: directly set the energy tower's maintenance value.</LastAutumn_DevSetMaintenanceDesc>
+  <LastAutumn_DevMaintenanceOption>Set to {0}</LastAutumn_DevMaintenanceOption>
   <LastAutumn_TowerHeatModeAutoButton>Heat mode: Auto</LastAutumn_TowerHeatModeAutoButton>
   <LastAutumn_TowerHeatModeManualButton>Heat mode: Manual</LastAutumn_TowerHeatModeManualButton>
   <LastAutumn_TowerHeatModeAutoDesc>Currently in Auto mode: the energy tower automatically adjusts its heat output to meet heating network demand as much as possible. Click to switch to Manual mode.</LastAutumn_TowerHeatModeAutoDesc>

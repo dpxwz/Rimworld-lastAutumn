@@ -92,6 +92,7 @@ public abstract class Building_HeatSource : Building_HeatingNode
     public virtual float AvailableHeatOutputPerSecond => HeatOutputPerSecond;
     public virtual bool IsSourceSwitchedOffForUI => false;
     public virtual bool IsSourceOutOfFuelForUI => false;
+    public virtual bool IsSourceMaintenanceShutdownForUI => false;
     protected string HeatOutputDescription => "LastAutumn_HeatOutput".Translate(HeatOutputPerSecond.ToString("0.#"));
 
     public override string GetInspectString()

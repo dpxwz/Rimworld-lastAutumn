@@ -12,6 +12,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_EnergyTowerUpgradeBoiler;
     public static ThingDef LastAutumn_EnergyTowerUpgradeCore;
     public static JobDef LastAutumn_UpgradeEnergyTower;
+    public static JobDef LastAutumn_MaintainEnergyTower;
     public static QuestScriptDef LastAutumn_Project141Recovery;
     public static WorldObjectDef LastAutumn_Project141Site;
     public static SitePartDef LastAutumn_Project141Ruins;

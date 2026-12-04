@@ -184,7 +184,12 @@ internal static class HeatingNetworkOverlayHUD
             Color accent;
             if (!online)
             {
-                if (source.IsSourceSwitchedOffForUI)
+                if (source.IsSourceMaintenanceShutdownForUI)
+                {
+                    label = "LastAutumn_MapBadgeSourceMaintenanceShutdown".Translate();
+                    accent = CutOffColor;
+                }
+                else if (source.IsSourceSwitchedOffForUI)
                 {
                     label = "LastAutumn_MapBadgeSourceOffline".Translate();
                     accent = MutedColor;
@@ -751,7 +756,12 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         bool online = source.AvailableHeatOutputPerSecond > 0.05f;
         Color statusColor;
         string statusText;
-        if (source.IsSourceSwitchedOffForUI)
+        if (source.IsSourceMaintenanceShutdownForUI)
+        {
+            statusColor = CutOffColor;
+            statusText = "LastAutumn_OverviewSourceMaintenanceShutdown".Translate();
+        }
+        else if (source.IsSourceSwitchedOffForUI)
         {
             statusColor = MutedColor;
             statusText = source is Building_EnergyTower { IsManualHeatOutput: true }
@@ -811,6 +821,8 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         CompRefuelable fuel = source.GetComp<CompRefuelable>();
         if (fuel != null && fuel.Props.fuelCapacity > 0f)
             outputText += $" · {Mathf.FloorToInt(fuel.Fuel)}/{Mathf.RoundToInt(fuel.Props.fuelCapacity)}";
+        if (source is Building_EnergyTower maintTower && maintTower.IsOperationalForMaintenance)
+            outputText += " · " + "LastAutumn_OverviewTowerMaintenanceTag".Translate(Mathf.RoundToInt(maintTower.Maintenance));
         Widgets.Label(new Rect(textX, row.y + 27f, textW, 20f), outputText);
 
         GUI.color = Color.white;

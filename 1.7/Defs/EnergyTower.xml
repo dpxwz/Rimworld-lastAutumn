@@ -7,6 +7,28 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
+  <WorkGiverDef>
+    <defName>LastAutumn_MaintainEnergyTower</defName>
+    <label>maintain energy tower</label>
+    <giverClass>LastAutumn.WorkGiver_MaintainEnergyTower</giverClass>
+    <workType>Construction</workType>
+    <priorityInType>150</priorityInType>
+    <verb>maintain</verb>
+    <gerund>maintaining</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>LastAutumn_MaintainEnergyTower</defName>
+    <driverClass>LastAutumn.JobDriver_MaintainEnergyTower</driverClass>
+    <reportString>maintaining TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
   <ThingDef ParentName="BuildingBase" Name="LastAutumn_EnergyTowerBase" Abstract="True">
     <description>The central construction project of The Last Autumn.</description>
     <thingClass>LastAutumn.Building_EnergyTower</thingClass>

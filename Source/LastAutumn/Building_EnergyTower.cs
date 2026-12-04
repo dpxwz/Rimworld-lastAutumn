@@ -14,6 +14,17 @@ public enum EnergyTowerHeatOutputMode
 
 public sealed class Building_EnergyTower : Building_HeatSource
 {
+    public const float MaxMaintenance = 100f;
+    public const float MaintenanceDegradeThreshold = 75f;
+    public const float MaintenanceShutdownThreshold = 25f;
+    public const float DefaultTargetMaintenance = 80f;
+    public const float MaxDailyMaintenanceDecay = 40f;
+    public const float MinDailyMaintenanceDecay = 4f;
+    public const float MinDegradedOutputMultiplier = 0.5f;
+    internal const float MaintenanceOvershoot = 5f;
+    private const float HighTargetTriggerBuffer = 3f;
+    private const int MaintenanceTickInterval = 60;
+
     private CompTowerCoal coalComp;
     private float efficiencyUpgradeMultiplier = 1f;
     private float currentHeatOutputPerSecond;
@@ -21,6 +32,11 @@ public sealed class Building_EnergyTower : Building_HeatSource
     private EnergyTowerHeatOutputMode heatOutputMode = EnergyTowerHeatOutputMode.Auto;
     private float manualHeatOutputPerSecond;
     private bool manualHeatOutputInitialized;
+    private float maintenance = MaxMaintenance;
+    private float targetMaintenance = DefaultTargetMaintenance;
+    private bool maintenanceShutdown;
+    private bool maintenanceJobActive;
+    private OverlayHandle? maintenanceShutdownOverlay;
 
     public CompTowerCoal CoalComp => coalComp ??= GetComp<CompTowerCoal>();
 
@@ -38,15 +54,44 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
     public override float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public float Maintenance => ConnectsToHeatingNetwork ? Mathf.Clamp(maintenance, 0f, MaxMaintenance) : MaxMaintenance;
+    public float TargetMaintenance => Mathf.Clamp(targetMaintenance, 0f, MaxMaintenance);
+    public bool IsMaintenanceShutdown => ConnectsToHeatingNetwork && maintenanceShutdown;
+    public bool IsMaintenanceDegraded => ConnectsToHeatingNetwork && !maintenanceShutdown && maintenance < MaintenanceDegradeThreshold;
+    public float MaintenanceOutputMultiplier => ConnectsToHeatingNetwork
+        ? EstimateMaintenanceOutputMultiplier(maintenance, maintenanceShutdown)
+        : 0f;
+    public float EffectiveMaxHeatOutputPerSecond => ConnectsToHeatingNetwork
+        ? MaxHeatOutputPerSecond * MaintenanceOutputMultiplier
+        : 0f;
+    public float CurrentDailyMaintenanceDecay => ConnectsToHeatingNetwork
+        ? GetDailyMaintenanceDecayRate(maintenance)
+        : 0f;
+    public float AutoMaintenanceTriggerThreshold => targetMaintenance >= MaxMaintenance - 1f
+        ? MaxMaintenance - HighTargetTriggerBuffer
+        : targetMaintenance;
+    public float AutoMaintenanceStopTarget => maintenanceShutdown
+        ? MaxMaintenance
+        : Mathf.Min(MaxMaintenance, targetMaintenance + MaintenanceOvershoot);
+    public bool NeedsAutomaticMaintenance => ConnectsToHeatingNetwork && targetMaintenance > 0f &&
+        (maintenanceShutdown
+            ? maintenance < MaxMaintenance - 0.0001f
+            : (maintenanceJobActive || maintenance < AutoMaintenanceTriggerThreshold));
+    public bool CanForceMaintain => ConnectsToHeatingNetwork &&
+        (maintenanceShutdown || maintenance < MaxMaintenance - 0.01f);
     public EnergyTowerHeatOutputMode HeatOutputMode => ConnectsToHeatingNetwork ? heatOutputMode : EnergyTowerHeatOutputMode.Auto;
     public bool IsManualHeatOutput => ConnectsToHeatingNetwork && heatOutputMode == EnergyTowerHeatOutputMode.Manual;
     public float ManualHeatOutputPerSecond => ConnectsToHeatingNetwork ? Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond) : 0f;
-    public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal
-        ? (IsManualHeatOutput ? ManualHeatOutputPerSecond : MaxHeatOutputPerSecond)
+    public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal && !IsMaintenanceShutdown
+        ? (IsManualHeatOutput
+            ? Mathf.Min(ManualHeatOutputPerSecond, EffectiveMaxHeatOutputPerSecond)
+            : EffectiveMaxHeatOutputPerSecond)
         : 0f;
     public override bool IsSourceSwitchedOffForUI => IsManualHeatOutput && ManualHeatOutputPerSecond <= 0.05f;
     public override bool IsSourceOutOfFuelForUI => ConnectsToHeatingNetwork && !HasCoal;
+    public override bool IsSourceMaintenanceShutdownForUI => ConnectsToHeatingNetwork && IsMaintenanceShutdown;
     protected override bool ConnectsToHeatingNetwork => MaxHeatOutputPerSecond > 0f;
+    public bool IsOperationalForMaintenance => ConnectsToHeatingNetwork;
     public float CoalCapacity => ConnectsToHeatingNetwork ? Chapter.coalCapacity : 0f;
     public float CoalStored => CoalComp?.Fuel ?? 0f;
     public float TargetCoalLevel => CoalComp?.TargetFuelLevel ?? 0f;
@@ -170,10 +215,193 @@ public sealed class Building_EnergyTower : Building_HeatSource
             efficiencyUpgradeMultiplier = Mathf.Max(0.01f, efficiencyUpgradeMultiplier * factor);
     }
 
+    public static float GetDailyMaintenanceDecayRate(float maintenanceValue)
+    {
+        float clamped = Mathf.Clamp(maintenanceValue, 0f, MaxMaintenance);
+        if (clamped <= 0f)
+            return 0f;
+
+        float ratio = clamped / MaxMaintenance;
+        return MinDailyMaintenanceDecay + (MaxDailyMaintenanceDecay - MinDailyMaintenanceDecay) * ratio * ratio;
+    }
+
+    public static float EstimateMaintenanceOutputMultiplier(float maintenanceValue, bool shutdown = false)
+    {
+        if (shutdown || maintenanceValue < MaintenanceShutdownThreshold)
+            return 0f;
+        if (maintenanceValue >= MaintenanceDegradeThreshold)
+            return 1f;
+
+        float t = Mathf.InverseLerp(MaintenanceShutdownThreshold, MaintenanceDegradeThreshold, maintenanceValue);
+        return Mathf.Lerp(MinDegradedOutputMultiplier, 1f, t);
+    }
+
+    public void SetTargetMaintenance(float target)
+    {
+        targetMaintenance = Mathf.Clamp(Mathf.Round(target), 0f, MaxMaintenance);
+        if (!ConnectsToHeatingNetwork)
+            return;
+
+        if (targetMaintenance <= 0f)
+            maintenanceJobActive = false;
+        else if (maintenanceShutdown)
+            maintenanceJobActive = true;
+        else if (maintenance < targetMaintenance)
+            maintenanceJobActive = true;
+        else
+            maintenanceJobActive = false;
+    }
+
+    internal bool AddMaintenance(float amount, float stopTarget)
+    {
+        if (!ConnectsToHeatingNetwork || amount <= 0f)
+            return false;
+
+        float goal = Mathf.Clamp(stopTarget, 0f, MaxMaintenance);
+        float prevMultiplier = MaintenanceOutputMultiplier;
+        bool wasShutdown = maintenanceShutdown;
+
+        maintenance = Mathf.Min(MaxMaintenance, maintenance + amount);
+
+        bool restarted = false;
+        if (maintenanceShutdown && maintenance >= MaxMaintenance - 0.0001f)
+        {
+            maintenance = MaxMaintenance;
+            maintenanceShutdown = false;
+            maintenanceJobActive = false;
+            restarted = true;
+            UpdateMaintenanceShutdownOverlay();
+            RefreshHeatingNetworkOverlay();
+            if (Faction == Faction.OfPlayer)
+            {
+                Messages.Message("LastAutumn_TowerMaintenanceRestartedMessage".Translate(),
+                    this, MessageTypeDefOf.PositiveEvent);
+            }
+        }
+        else if (!maintenanceShutdown && maintenance >= AutoMaintenanceStopTarget - 0.0001f)
+        {
+            maintenanceJobActive = false;
+        }
+
+        if (!restarted && !wasShutdown && Mathf.Abs(MaintenanceOutputMultiplier - prevMultiplier) > 0.001f)
+            RefreshHeatingNetworkOverlay();
+
+        return !maintenanceShutdown && maintenance >= goal - 0.0001f;
+    }
+
+    internal void SetMaintenanceForDev(float value)
+    {
+        if (!ConnectsToHeatingNetwork)
+            return;
+
+        float prevMultiplier = MaintenanceOutputMultiplier;
+        bool wasShutdown = maintenanceShutdown;
+        maintenance = Mathf.Clamp(value, 0f, MaxMaintenance);
+
+        if (maintenance < MaintenanceShutdownThreshold)
+        {
+            maintenanceShutdown = true;
+            ResetCurrentOutput();
+        }
+        else if (maintenance >= MaxMaintenance - 0.0001f)
+        {
+            maintenance = MaxMaintenance;
+            maintenanceShutdown = false;
+        }
+
+        if (targetMaintenance <= 0f)
+            maintenanceJobActive = false;
+        else if (maintenanceShutdown)
+            maintenanceJobActive = true;
+        else
+            maintenanceJobActive = maintenance < AutoMaintenanceTriggerThreshold;
+
+        UpdateMaintenanceShutdownOverlay();
+        if (wasShutdown != maintenanceShutdown || Mathf.Abs(MaintenanceOutputMultiplier - prevMultiplier) > 0.001f)
+            RefreshHeatingNetworkOverlay();
+    }
+
+    protected override void Tick()
+    {
+        base.Tick();
+        if (!Spawned || !ConnectsToHeatingNetwork)
+            return;
+
+        if (this.IsHashIntervalTick(MaintenanceTickInterval))
+            TickMaintenanceDecay(MaintenanceTickInterval);
+    }
+
+    private void TickMaintenanceDecay(int ticks)
+    {
+        float prevMultiplier = MaintenanceOutputMultiplier;
+        float dailyDecay = GetDailyMaintenanceDecayRate(maintenance);
+        if (dailyDecay > 0f && maintenance > 0f)
+        {
+            float delta = dailyDecay * ticks / GenDate.TicksPerDay;
+            maintenance = Mathf.Max(0f, maintenance - delta);
+        }
+
+        if (!maintenanceShutdown && maintenance < MaintenanceShutdownThreshold)
+        {
+            maintenanceShutdown = true;
+            ResetCurrentOutput();
+            UpdateMaintenanceShutdownOverlay();
+            RefreshHeatingNetworkOverlay();
+            if (Faction == Faction.OfPlayer)
+            {
+                Find.LetterStack.ReceiveLetter(
+                    "LastAutumn_TowerMaintenanceShutdownLetterLabel".Translate(),
+                    "LastAutumn_TowerMaintenanceShutdownLetterText".Translate(),
+                    LetterDefOf.NegativeEvent,
+                    this);
+            }
+        }
+        else if (Mathf.Abs(MaintenanceOutputMultiplier - prevMultiplier) > 0.001f)
+        {
+            RefreshHeatingNetworkOverlay();
+        }
+
+        if (targetMaintenance <= 0f)
+        {
+            maintenanceJobActive = false;
+        }
+        else if (maintenanceShutdown)
+        {
+            maintenanceJobActive = true;
+        }
+        else if (!maintenanceJobActive && maintenance < AutoMaintenanceTriggerThreshold)
+        {
+            maintenanceJobActive = true;
+        }
+    }
+
+    private void UpdateMaintenanceShutdownOverlay()
+    {
+        if (!Spawned || Map == null)
+            return;
+
+        if (IsMaintenanceShutdown)
+        {
+            if (!maintenanceShutdownOverlay.HasValue)
+                maintenanceShutdownOverlay = Map.overlayDrawer.Enable(this, OverlayTypes.BrokenDown);
+        }
+        else if (maintenanceShutdownOverlay.HasValue)
+        {
+            Map.overlayDrawer.Disable(this, ref maintenanceShutdownOverlay);
+        }
+    }
+
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
         SyncChapterValues();
+        UpdateMaintenanceShutdownOverlay();
+    }
+
+    public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+    {
+        maintenanceShutdownOverlay = null;
+        base.DeSpawn(mode);
     }
 
     public override void ExposeData()
@@ -185,6 +413,10 @@ public sealed class Building_EnergyTower : Building_HeatSource
         Scribe_Values.Look(ref heatOutputMode, "heatOutputMode", EnergyTowerHeatOutputMode.Auto);
         Scribe_Values.Look(ref manualHeatOutputPerSecond, "manualHeatOutputPerSecond", 0f);
         Scribe_Values.Look(ref manualHeatOutputInitialized, "manualHeatOutputInitialized", false);
+        Scribe_Values.Look(ref maintenance, "maintenance", MaxMaintenance);
+        Scribe_Values.Look(ref targetMaintenance, "targetMaintenance", DefaultTargetMaintenance);
+        Scribe_Values.Look(ref maintenanceShutdown, "maintenanceShutdown", false);
+        Scribe_Values.Look(ref maintenanceJobActive, "maintenanceJobActive", false);
     }
 
     internal void SyncChapterValues()
@@ -195,10 +427,17 @@ public sealed class Building_EnergyTower : Building_HeatSource
             heatOutputMode = EnergyTowerHeatOutputMode.Auto;
             manualHeatOutputPerSecond = 0f;
             manualHeatOutputInitialized = false;
+            maintenance = MaxMaintenance;
+            maintenanceShutdown = false;
+            maintenanceJobActive = false;
         }
         else
         {
             manualHeatOutputPerSecond = Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond);
+            maintenance = Mathf.Clamp(maintenance, 0f, MaxMaintenance);
+            targetMaintenance = Mathf.Clamp(targetMaintenance, 0f, MaxMaintenance);
+            if (maintenance < MaintenanceShutdownThreshold)
+                maintenanceShutdown = true;
         }
 
         CompTowerCoal coal = CoalComp;
@@ -207,6 +446,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
         if (Spawned)
         {
             UpdateHeatingConnection(Map);
+            UpdateMaintenanceShutdownOverlay();
             if (!ConnectsToHeatingNetwork && coal?.Fuel > 0f)
                 coal.EjectFuel();
         }
@@ -220,7 +460,15 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     internal float ConsumeCoalForHeatDemand(float requestedHeatPerSecond)
     {
-        float requested = Mathf.Clamp(requestedHeatPerSecond, 0f, MaxHeatOutputPerSecond);
+        float effectiveMax = EffectiveMaxHeatOutputPerSecond;
+        if (IsMaintenanceShutdown || effectiveMax <= 0f)
+        {
+            currentHeatOutputPerSecond = 0f;
+            hasUnmetDemand = false;
+            return 0f;
+        }
+
+        float requested = Mathf.Clamp(requestedHeatPerSecond, 0f, effectiveMax);
         if (requested <= 0f)
         {
             currentHeatOutputPerSecond = 0f;
@@ -277,17 +525,61 @@ public sealed class Building_EnergyTower : Building_HeatSource
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
         if (ConnectsToHeatingNetwork)
         {
-            status += "\n" + (IsManualHeatOutput
-                ? "LastAutumn_TowerHeatOutputManual".Translate(
-                    CurrentHeatOutputPerSecond.ToString("0.#"),
-                    MaxHeatOutputPerSecond.ToString("0.#"),
-                    ManualHeatOutputPerSecond.ToString("0.#"))
-                : "LastAutumn_TowerHeatOutputAuto".Translate(
-                    CurrentHeatOutputPerSecond.ToString("0.#"),
-                    MaxHeatOutputPerSecond.ToString("0.#")));
+            if (IsMaintenanceShutdown)
+            {
+                status += "\n" + "LastAutumn_TowerHeatOutputMaintenanceShutdown".Translate(
+                    MaxHeatOutputPerSecond.ToString("0.#"));
+            }
+            else if (EffectiveMaxHeatOutputPerSecond < MaxHeatOutputPerSecond - 0.05f)
+            {
+                status += "\n" + (IsManualHeatOutput
+                    ? "LastAutumn_TowerHeatOutputManualDegraded".Translate(
+                        CurrentHeatOutputPerSecond.ToString("0.#"),
+                        EffectiveMaxHeatOutputPerSecond.ToString("0.#"),
+                        MaxHeatOutputPerSecond.ToString("0.#"),
+                        ManualHeatOutputPerSecond.ToString("0.#"))
+                    : "LastAutumn_TowerHeatOutputAutoDegraded".Translate(
+                        CurrentHeatOutputPerSecond.ToString("0.#"),
+                        EffectiveMaxHeatOutputPerSecond.ToString("0.#"),
+                        MaxHeatOutputPerSecond.ToString("0.#")));
+            }
+            else
+            {
+                status += "\n" + (IsManualHeatOutput
+                    ? "LastAutumn_TowerHeatOutputManual".Translate(
+                        CurrentHeatOutputPerSecond.ToString("0.#"),
+                        MaxHeatOutputPerSecond.ToString("0.#"),
+                        ManualHeatOutputPerSecond.ToString("0.#"))
+                    : "LastAutumn_TowerHeatOutputAuto".Translate(
+                        CurrentHeatOutputPerSecond.ToString("0.#"),
+                        MaxHeatOutputPerSecond.ToString("0.#")));
+            }
+
             status += "\n" + "LastAutumn_TowerCoalConsumption".Translate(
                 CurrentCoalConsumptionPerDay.ToString("0.#"),
                 CoalEfficiency.ToStringPercent("F0"));
+
+            if (IsMaintenanceShutdown)
+            {
+                status += "\n" + "LastAutumn_TowerMaintenanceShutdownStatus".Translate(
+                    Maintenance.ToString("0.#"),
+                    CurrentDailyMaintenanceDecay.ToString("0.#"));
+            }
+            else if (IsMaintenanceDegraded)
+            {
+                status += "\n" + "LastAutumn_TowerMaintenanceDegradedStatus".Translate(
+                    Maintenance.ToString("0.#"),
+                    TargetMaintenance.ToString("0"),
+                    MaintenanceOutputMultiplier.ToStringPercent("F0"),
+                    CurrentDailyMaintenanceDecay.ToString("0.#"));
+            }
+            else
+            {
+                status += "\n" + "LastAutumn_TowerMaintenanceStatus".Translate(
+                    Maintenance.ToString("0.#"),
+                    TargetMaintenance.ToString("0"),
+                    CurrentDailyMaintenanceDecay.ToString("0.#"));
+            }
         }
         LastAutumnConcealment concealment = Current.Game?.GetComponent<LastAutumnConcealment>();
         if (concealment?.Enabled == true && CampaignChapter != null)
@@ -309,6 +601,19 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
         if (Spawned && Faction == Faction.OfPlayer && ConnectsToHeatingNetwork)
         {
+            yield return new Gizmo_TowerMaintenanceStatus(this);
+
+            yield return new Command_Action
+            {
+                defaultLabel = "LastAutumn_TowerSetTargetMaintenanceButton".Translate(Mathf.RoundToInt(TargetMaintenance)),
+                defaultDesc = "LastAutumn_TowerSetTargetMaintenanceDesc".Translate(
+                    Mathf.RoundToInt(TargetMaintenance),
+                    Maintenance.ToString("0.#"),
+                    CurrentDailyMaintenanceDecay.ToString("0.#")),
+                icon = ContentFinder<Texture2D>.Get("UI/Commands/SetTargetFuelLevel"),
+                action = () => Find.WindowStack.Add(new Dialog_SetTowerTargetMaintenance(this))
+            };
+
             yield return new Command_Action
             {
                 defaultLabel = (IsManualHeatOutput
@@ -331,6 +636,24 @@ public sealed class Building_EnergyTower : Building_HeatSource
                         MaxHeatOutputPerSecond.ToString("0.#")),
                     icon = ContentFinder<Texture2D>.Get("Things/Item/LastAutumn/EnergyTowerCore"),
                     action = () => Find.WindowStack.Add(new Dialog_SetTowerManualHeatOutput(this))
+                };
+            }
+
+            if (Prefs.DevMode)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "LastAutumn_DevSetMaintenanceButton".Translate(),
+                    defaultDesc = "LastAutumn_DevSetMaintenanceDesc".Translate(),
+                    action = () => Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+                    {
+                        new("LastAutumn_DevMaintenanceOption".Translate(100), () => SetMaintenanceForDev(100f)),
+                        new("LastAutumn_DevMaintenanceOption".Translate(74), () => SetMaintenanceForDev(74f)),
+                        new("LastAutumn_DevMaintenanceOption".Translate(50), () => SetMaintenanceForDev(50f)),
+                        new("LastAutumn_DevMaintenanceOption".Translate(26), () => SetMaintenanceForDev(26f)),
+                        new("LastAutumn_DevMaintenanceOption".Translate(20), () => SetMaintenanceForDev(20f)),
+                        new("LastAutumn_DevMaintenanceOption".Translate(0), () => SetMaintenanceForDev(0f))
+                    }))
                 };
             }
         }

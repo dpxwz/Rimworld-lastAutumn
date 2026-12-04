@@ -78,6 +78,40 @@
   <LastAutumn_TowerHeatOutput>当前供热量：{0} / {1}／秒</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerHeatOutputAuto>当前供热量：{0} / {1}／秒（自动模式）</LastAutumn_TowerHeatOutputAuto>
   <LastAutumn_TowerHeatOutputManual>当前供热量：{0} / {1}／秒（手动：目标 {2}／秒）</LastAutumn_TowerHeatOutputManual>
+  <LastAutumn_TowerHeatOutputAutoDegraded>当前供热量：{0} / {1}（额定 {2}）／秒（自动模式 · 维护降载）</LastAutumn_TowerHeatOutputAutoDegraded>
+  <LastAutumn_TowerHeatOutputManualDegraded>当前供热量：{0} / {1}（额定 {2}）／秒（手动：目标 {3}／秒 · 维护降载）</LastAutumn_TowerHeatOutputManualDegraded>
+  <LastAutumn_TowerHeatOutputMaintenanceShutdown>当前供热量：0 / 0（额定 {0}）／秒（维护停机）</LastAutumn_TowerHeatOutputMaintenanceShutdown>
+  <LastAutumn_TowerMaintenanceStatus>维护值：{0} / 100（目标 {1} · 自然衰减 {2}／天）</LastAutumn_TowerMaintenanceStatus>
+  <LastAutumn_TowerMaintenanceDegradedStatus>维护值：{0} / 100（目标 {1} · 最大输出 {2} · 自然衰减 {3}／天）</LastAutumn_TowerMaintenanceDegradedStatus>
+  <LastAutumn_TowerMaintenanceShutdownStatus>维护值：{0} / 100（已停机，需维护回 100 才可开机 · 自然衰减 {1}／天）</LastAutumn_TowerMaintenanceShutdownStatus>
+  <LastAutumn_TowerMaintenanceGizmoLabel>维护值</LastAutumn_TowerMaintenanceGizmoLabel>
+  <LastAutumn_TowerMaintenanceGizmoShutdown>维护停机</LastAutumn_TowerMaintenanceGizmoShutdown>
+  <LastAutumn_TowerMaintenanceGizmoTargetShort>目标 {0}</LastAutumn_TowerMaintenanceGizmoTargetShort>
+  <LastAutumn_TowerMaintenanceGizmoTip>能量塔维护值：{0} / 100\n目标维护值：{1}\n当前自然衰减：{2}／天（维护值越高衰减越快，满值 100 时为 40／天）\n当前最大输出：{4} / {5}／秒（{3}）\n\n· 维护值低于 75 时，能量塔最大输出开始降低。\n· 维护值低于 25 时，能量塔会彻底停机，必须维护回 100 才能重新开机。\n· 点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTip>
+  <LastAutumn_TowerMaintenanceGizmoTipShutdown>能量塔维护值：{0} / 100（已彻底停机）\n当前自然衰减：{1}／天\n\n维护值已跌破 25，能量塔停止供热。殖民者必须将其维护回 100 才能重新开机。\n点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTipShutdown>
+  <LastAutumn_TowerSetTargetMaintenanceButton>目标维护：{0}</LastAutumn_TowerSetTargetMaintenanceButton>
+  <LastAutumn_TowerSetTargetMaintenanceDesc>设定能量塔的目标维护值。当维护值低于目标时，建造殖民者会以最高建造优先级前来维护。\n当前目标：{0} · 当前维护值：{1} · 当前衰减：{2}／天。</LastAutumn_TowerSetTargetMaintenanceDesc>
+  <LastAutumn_SetTargetMaintenanceTitle>设定目标维护值：{0}</LastAutumn_SetTargetMaintenanceTitle>
+  <LastAutumn_SetTargetMaintenanceCurrent>当前维护值：{0} / 100 · 当前衰减 {1}／天</LastAutumn_SetTargetMaintenanceCurrent>
+  <LastAutumn_SetTargetMaintenanceCurrentShutdown>当前维护值：{0} / 100（已停机，需维护回 100 才可开机）</LastAutumn_SetTargetMaintenanceCurrentShutdown>
+  <LastAutumn_SetTargetMaintenancePreview>维持在 {0} 时：衰减约 {1}／天 · 最大输出 {2}</LastAutumn_SetTargetMaintenancePreview>
+  <LastAutumn_SetTargetMaintenanceDisabledHint>设为 0 将禁用自动维护（仍可右键强制指派维护）</LastAutumn_SetTargetMaintenanceDisabledHint>
+  <LastAutumn_SetTargetMaintenanceShutdownWarning>警告：低于 25 将触发能量塔彻底停机！（衰减约 {0}／天）</LastAutumn_SetTargetMaintenanceShutdownWarning>
+  <LastAutumn_TargetMaintenanceInputLabel>目标维护值</LastAutumn_TargetMaintenanceInputLabel>
+  <LastAutumn_TowerMaintenanceAlreadyFull>维护值已满</LastAutumn_TowerMaintenanceAlreadyFull>
+  <LastAutumn_TowerMaintenanceShutdownLetterLabel>能量塔维护停机</LastAutumn_TowerMaintenanceShutdownLetterLabel>
+  <LastAutumn_TowerMaintenanceShutdownLetterText>能量塔的维护值已跌破 25，核心机件已触发强制停机并停止供热。\n\n请尽快指派建造殖民者前往维护——能量塔必须完全维护回 100 才能重新开机。</LastAutumn_TowerMaintenanceShutdownLetterText>
+  <LastAutumn_TowerMaintenanceRestartedMessage>能量塔已维护回 100，重新开机并恢复供热。</LastAutumn_TowerMaintenanceRestartedMessage>
+  <LastAutumn_AlertTowerMaintenanceShutdownLabel>能量塔维护停机</LastAutumn_AlertTowerMaintenanceShutdownLabel>
+  <LastAutumn_AlertTowerMaintenanceShutdownDesc>能量塔的维护值跌破 25 并已彻底停机，当前无法供热。\n\n需要负责建造的殖民者将其维护回 100 才能重新开机。</LastAutumn_AlertTowerMaintenanceShutdownDesc>
+  <LastAutumn_AlertTowerLowMaintenanceLabel>能量塔维护不足</LastAutumn_AlertTowerLowMaintenanceLabel>
+  <LastAutumn_AlertTowerLowMaintenanceDesc>能量塔的维护值已低于 75，最大供热输出正在下降。\n\n若继续降至 25 以下，能量塔将彻底停机，必须维护回 100 才能开机。</LastAutumn_AlertTowerLowMaintenanceDesc>
+  <LastAutumn_MapBadgeSourceMaintenanceShutdown>维护停机</LastAutumn_MapBadgeSourceMaintenanceShutdown>
+  <LastAutumn_OverviewSourceMaintenanceShutdown>维护停机</LastAutumn_OverviewSourceMaintenanceShutdown>
+  <LastAutumn_OverviewTowerMaintenanceTag>维护 {0}</LastAutumn_OverviewTowerMaintenanceTag>
+  <LastAutumn_DevSetMaintenanceButton>DEV：设定维护值</LastAutumn_DevSetMaintenanceButton>
+  <LastAutumn_DevSetMaintenanceDesc>调试：直接修改能量塔当前维护值。</LastAutumn_DevSetMaintenanceDesc>
+  <LastAutumn_DevMaintenanceOption>设为 {0}</LastAutumn_DevMaintenanceOption>
   <LastAutumn_TowerHeatModeAutoButton>供热模式：自动</LastAutumn_TowerHeatModeAutoButton>
   <LastAutumn_TowerHeatModeManualButton>供热模式：手动</LastAutumn_TowerHeatModeManualButton>
   <LastAutumn_TowerHeatModeAutoDesc>当前为自动模式：能量塔会自动调节供热量，以尽可能满足供暖管网的热量需求。点击切换为手动模式。</LastAutumn_TowerHeatModeAutoDesc>
