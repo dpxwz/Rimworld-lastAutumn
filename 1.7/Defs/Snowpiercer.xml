@@ -161,22 +161,22 @@
     <defName>LastAutumn_SnowpiercerLayout</defName>
     <order>400</order>
     <genStep Class="LastAutumn.GenStep_Snowpiercer" />
-    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
-      <li>AncientDrillPlatform</li>
-      <li>AncientExcavator</li>
-      <li>AncientExplosivesCrate</li>
-      <li>AncientMiningCharge</li>
-      <li>AncientRuins_Scarlands</li>
-      <li>AncientTuneller</li>
-      <li>CratersLarge</li>
-      <li>CratersMedium</li>
-      <li>CratersSmall</li>
-      <li>FrozenRuins</li>
-      <li>GeothermalVents</li>
-      <li>Glaciers</li>
-      <li>GrasslandsElevationReduction</li>
-      <li>ScarlandsJunkClusters</li>
-      <li>ScarlandsJunkPrefabs</li>
+    <preventsGenSteps>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientDrillPlatform</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientExcavator</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientExplosivesCrate</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientMiningCharge</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientRuins_Scarlands</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientTuneller</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">CratersLarge</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">CratersMedium</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">CratersSmall</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">FrozenRuins</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">GeothermalVents</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Glaciers</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">GrasslandsElevationReduction</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">ScarlandsJunkClusters</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">ScarlandsJunkPrefabs</li>
     </preventsGenSteps>
   </GenStepDef>
 
@@ -211,22 +211,22 @@
     <defName>LastAutumn_SnowpiercerDecoyLayout</defName>
     <order>400</order>
     <genStep Class="LastAutumn.GenStep_SnowpiercerDecoy" />
-    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
-      <li>AncientDrillPlatform</li>
-      <li>AncientExcavator</li>
-      <li>AncientExplosivesCrate</li>
-      <li>AncientMiningCharge</li>
-      <li>AncientRuins_Scarlands</li>
-      <li>AncientTuneller</li>
-      <li>CratersLarge</li>
-      <li>CratersMedium</li>
-      <li>CratersSmall</li>
-      <li>FrozenRuins</li>
-      <li>GeothermalVents</li>
-      <li>Glaciers</li>
-      <li>GrasslandsElevationReduction</li>
-      <li>ScarlandsJunkClusters</li>
-      <li>ScarlandsJunkPrefabs</li>
+    <preventsGenSteps>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientDrillPlatform</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientExcavator</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientExplosivesCrate</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientMiningCharge</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientRuins_Scarlands</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">AncientTuneller</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">CratersLarge</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">CratersMedium</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">CratersSmall</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">FrozenRuins</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">GeothermalVents</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Glaciers</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">GrasslandsElevationReduction</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">ScarlandsJunkClusters</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">ScarlandsJunkPrefabs</li>
     </preventsGenSteps>
   </GenStepDef>
 
