@@ -3,7 +3,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_FieldTowerDrafting</defName>
     <label>field tower drafting</label>
-    <description>Survey the tower foundation and reconstruct the dimensions and tolerances of the frame and boiler. Use these drawings only if the Academy's originals cannot be recovered.</description>
+    <description>Survey the tower foundation, reconstruct the frame and boiler drawings, and devise a way to machine structural channels without the Academy's production techprint. Field machining uses more steel and takes longer than the Academy process.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites>
       <li>LastAutumn_BasicCoalMining</li>
@@ -22,7 +22,7 @@
     <tab>LastAutumn_Research</tab>
     <prerequisites>
       <li>LastAutumn_AdvancedHeatingFacilities</li>
-      <li>LastAutumn_PrefabricatedMaterialResearch</li>
+      <li>LastAutumn_FieldTowerDrafting</li>
       <li>AdvancedFabrication</li>
     </prerequisites>
     <baseCost>3600</baseCost>
@@ -42,6 +42,25 @@
     <researchViewX>4</researchViewX>
     <researchViewY>2</researchViewY>
   </ResearchProjectDef>
+
+  <RecipeDef>
+    <defName>LastAutumn_FieldMachinePrefabricatedMaterial</defName>
+    <label>field-machine prefabricated materials</label>
+    <description>Machine steel channels one at a time and reject any that fall outside the tower's tolerances. The Academy's techprint enables faster production with less scrap.</description>
+    <jobString>Field-machining prefabricated materials.</jobString>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>125</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li></thingDefs></fixedIngredientFilter>
+    <products><LastAutumn_PrefabricatedMaterial>50</LastAutumn_PrefabricatedMaterial></products>
+    <recipeUsers><li>TableMachining</li></recipeUsers>
+    <researchPrerequisite>LastAutumn_FieldTowerDrafting</researchPrerequisite>
+  </RecipeDef>
 
   <RecipeDef Name="LastAutumn_FieldTowerDraftingRecipe" Abstract="True">
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>

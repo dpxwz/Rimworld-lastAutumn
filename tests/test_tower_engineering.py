@@ -35,7 +35,7 @@ class TowerEngineeringTest(unittest.TestCase):
         self.assertEqual("FabricationBench", self.base.findtext("recipeUsers/li"))
         self.assertEqual(
             {item.text for item in self.projects[RESEARCH].findall("prerequisites/li")},
-            {"LastAutumn_AdvancedHeatingFacilities", "LastAutumn_PrefabricatedMaterialResearch",
+            {"LastAutumn_AdvancedHeatingFacilities", "LastAutumn_FieldTowerDrafting",
              "AdvancedFabrication"},
         )
         self.assertEqual(
@@ -88,6 +88,22 @@ class TowerEngineeringTest(unittest.TestCase):
                 self.assertGreaterEqual(costs["LastAutumn_Coal"], minimum_coal)
                 self.assertEqual(self.upgrades[f"LastAutumn_EnergyTowerUpgrade{upgrade}"]
                                  .findtext(f"costList/{plan}"), "1")
+
+    def test_prefab_fallback_is_independent_but_less_efficient_than_the_techprint(self):
+        prefab = "LastAutumn_PrefabricatedMaterial"
+        fallback = self.recipes["LastAutumn_FieldMachinePrefabricatedMaterial"]
+        original = named_defs(DEFS / "PrefabricatedMaterial.xml", "RecipeDef")[
+            "LastAutumn_MakePrefabricatedMaterial"]
+        self.assertEqual(fallback.findtext("recipeUsers/li"), original.findtext("recipeUsers/li"))
+        self.assertEqual(fallback.findtext("researchPrerequisite"), "LastAutumn_FieldTowerDrafting")
+        self.assertEqual(original.findtext("researchPrerequisite"), "LastAutumn_PrefabricatedMaterialResearch")
+        self.assertEqual(fallback.findtext(f"products/{prefab}"), original.findtext(f"products/{prefab}"))
+        self.assertEqual([e.text for e in fallback.findall("ingredients/li/filter/thingDefs/li")],
+                         ["Steel"])
+        self.assertEqual([e.text for e in fallback.findall("fixedIngredientFilter/thingDefs/li")],
+                         ["Steel"])
+        for field in ("ingredients/li/count", "workAmount"):
+            self.assertGreater(int(fallback.findtext(field)), int(original.findtext(field)))
 
     def test_tower_costs_still_require_the_blueprints_and_cores(self):
         furnace = self.upgrades["LastAutumn_EnergyTowerUpgradeCore"]

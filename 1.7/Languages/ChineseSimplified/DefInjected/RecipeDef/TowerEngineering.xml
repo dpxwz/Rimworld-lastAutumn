@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_FieldMachinePrefabricatedMaterial.label>工地加工预制材料</LastAutumn_FieldMachinePrefabricatedMaterial.label>
+  <LastAutumn_FieldMachinePrefabricatedMaterial.description>逐根加工钢制槽材，剔除公差超标的成品。拿到工程院的生产蓝图，可以加工得更快，也能减少废料。</LastAutumn_FieldMachinePrefabricatedMaterial.description>
+  <LastAutumn_FieldMachinePrefabricatedMaterial.jobString>正在工地加工预制材料。</LastAutumn_FieldMachinePrefabricatedMaterial.jobString>
   <LastAutumn_DraftFrameBlueprint.label>重绘施工井架蓝图</LastAutumn_DraftFrameBlueprint.label>
   <LastAutumn_DraftFrameBlueprint.description>化验一批本地煤矿，测试缩尺井架的接头，再绘制替代蓝图。若矿产勘探任务仍可提交，直接向工程院交付煤样更划算。</LastAutumn_DraftFrameBlueprint.description>
   <LastAutumn_DraftFrameBlueprint.jobString>正在重绘施工井架图纸。</LastAutumn_DraftFrameBlueprint.jobString>
