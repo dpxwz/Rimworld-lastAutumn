@@ -2,6 +2,10 @@
 <Defs>
   <CutsceneFramework.CutsceneDef Name="LastAutumn_ChapterIntro" Abstract="True">
     <playbackMode>Cinematic</playbackMode>
+    <font>CF_SourceHanSans</font>
+    <restoreCameraOnEnd>true</restoreCameraOnEnd>
+    <showLetterbox>true</showLetterbox>
+    <letterboxHeightRatio>0.075</letterboxHeightRatio>
     <cameraTrack>
       <li>
         <duration>0.8</duration>
@@ -81,7 +85,21 @@
       <li>
         <startTime>2.65</startTime>
         <duration>4.0</duration>
-        <text>The tower is finished. The cold isn’t. Keep the coal coming, and keep the lights on.</text>
+        <text>The last plate is in place. The crew stays to hear the tower settle into its first steady rhythm.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>6.9</startTime>
+        <duration>4.6</duration>
+        <text>The weather reports still warn of a great storm. But this time, there is a warm room to read them in.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>11.75</startTime>
+        <duration>3.7</duration>
+        <text>Construction is complete. The colony is yours to keep alive.</text>
         <anchor>BottomCenter</anchor>
         <fontSize>22</fontSize>
       </li>
