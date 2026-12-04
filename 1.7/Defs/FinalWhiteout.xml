@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The campaign registers this condition at its own deadline, never via a storyteller incident. -->
+  <GameConditionDef>
+    <defName>LastAutumn_FinalWhiteout</defName>
+    <label>the great whiteout</label>
+    <description>The horizon has disappeared. Outdoors it is 50°C colder, and the wind reduces movement and sight to 30% of normal and adds 30 percentage points of pain. Keep the crew and animals in enclosed shelter.</description>
+    <conditionClass>LastAutumn.GameCondition_Whiteout</conditionClass>
+    <allowUnderground>false</allowUnderground>
+    <temperatureOffset>-50</temperatureOffset>
+    <weatherDef>LastAutumn_Whiteout</weatherDef>
+  </GameConditionDef>
+</Defs>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_FinaleWatchLabel>七号工地：白灾预警</LastAutumn_FinaleWatchLabel>
+  <LastAutumn_FinaleWatchText>完工塔体上的气象仪读数同时开始下跌。施工队预计约 {0} 天后将迎来大白灾，持续约 {1} 天。储好煤，把食物和药品搬到供暖区内，趁风暴还没到把室外工程收尾。白灾结束时，至少要有一名殖民者留在能量塔所在的工地，才算完成七号工地的任务。</LastAutumn_FinaleWatchText>
+  <LastAutumn_FinaleArrivalLabel>大白灾</LastAutumn_FinaleArrivalLabel>
+  <LastAutumn_FinaleArrivalText>大白灾已抵达能量塔工地。未来 {0} 天，室外还会再冷 50°C。将人员和牲畜撤入室内，别让供暖管网断煤。</LastAutumn_FinaleArrivalText>
+  <LastAutumn_FinaleSurvivedLabel>七号工地守住了</LastAutumn_FinaleSurvivedLabel>
+  <LastAutumn_FinaleSurvivedText>天亮时，终于又能看见院子的另一头。能量塔和施工队撑过了风暴。七号工地的任务已经完成。外面的世界仍然寒冷，殖民地还可以继续经营。</LastAutumn_FinaleSurvivedText>
+  <LastAutumn_FinaleSiteLostLabel>七号工地失联</LastAutumn_FinaleSiteLostLabel>
+  <LastAutumn_FinaleSiteLostText>能量塔工地已无人报告白灾后的情况。七号工地的任务结束了，但你仍可指挥其他殖民地和幸存的商队。</LastAutumn_FinaleSiteLostText>
+</LanguageData>

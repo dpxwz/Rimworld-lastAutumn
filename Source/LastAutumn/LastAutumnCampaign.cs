@@ -18,7 +18,7 @@ internal enum RebelQuestOfferKind
     Project144Raid = 4
 }
 
-public sealed class LastAutumnCampaign : GameComponent
+public sealed partial class LastAutumnCampaign : GameComponent
 {
     private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
@@ -29,6 +29,13 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int GrayAccompliceDelayTicks = GenDate.TicksPerDay;
     private const int WhoIsTheMoleRollIntervalTicks = GenDate.TicksPerDay;
     private const float WhoIsTheMoleDailyChance = 0.15f;
+
+    private const int FinalePreparationDays = 5;
+    private const int FinaleStormDays = 5;
+    private const int FinaleCheckInterval = 60;
+
+    private WhiteoutFinaleStage finaleStage;
+    private int finaleDeadline = -1;
 
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
@@ -836,6 +843,8 @@ public sealed class LastAutumnCampaign : GameComponent
 
     public override void ExposeData()
     {
+        Scribe_Values.Look(ref finaleStage, "whiteoutFinaleStage", WhiteoutFinaleStage.NotScheduled);
+        Scribe_Values.Look(ref finaleDeadline, "whiteoutFinaleDeadline", -1);
         Scribe_References.Look(ref tower, "energyTower");
         Scribe_Defs.Look(ref currentChapter, "chapter");
         Scribe_Collections.Look(ref fixedIncidentPool, "fixedIncidentPool", LookMode.Def);
@@ -1100,6 +1109,7 @@ public sealed class LastAutumnCampaign : GameComponent
 
     public override void GameComponentTick()
     {
+        TickWhiteoutFinale();
         TryIssueMineralProspecting();
         TryIssueWeatherDetection();
         TryIssueDeserterQuest();

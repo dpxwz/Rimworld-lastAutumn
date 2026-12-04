@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_FinaleWatchLabel>Whiteout watch: Site 7</LastAutumn_FinaleWatchLabel>
+  <LastAutumn_FinaleWatchText>The finished tower's gauges have begun to fall together. The crew expects a severe whiteout in about {0} days, lasting about {1} days. Stockpile coal, put food and medicine within reach of the heated rooms, and finish any outdoor work before it arrives. To complete Site 7's assignment, have at least one colonist still at the tower site when the whiteout lifts.</LastAutumn_FinaleWatchText>
+  <LastAutumn_FinaleArrivalLabel>The great whiteout</LastAutumn_FinaleArrivalLabel>
+  <LastAutumn_FinaleArrivalText>The whiteout has reached the tower site. Outdoor temperatures will drop another 50°C for {0} days. Keep people and animals inside and the heating network fed.</LastAutumn_FinaleArrivalText>
+  <LastAutumn_FinaleSurvivedLabel>Site 7 held</LastAutumn_FinaleSurvivedLabel>
+  <LastAutumn_FinaleSurvivedText>At first light you could see the far end of the yard again. The tower and its crew weathered the storm. Site 7's assignment is complete. The world is still cold, but the colony is yours to run.</LastAutumn_FinaleSurvivedText>
+  <LastAutumn_FinaleSiteLostLabel>Site 7 fell silent</LastAutumn_FinaleSiteLostLabel>
+  <LastAutumn_FinaleSiteLostText>No crew was left at the tower site to report that it had survived the whiteout. Site 7's assignment has ended, but any surviving colonies or caravans are still yours to lead.</LastAutumn_FinaleSiteLostText>
+</LanguageData>
