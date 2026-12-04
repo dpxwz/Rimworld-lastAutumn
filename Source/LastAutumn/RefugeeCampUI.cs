@@ -77,10 +77,16 @@ public sealed class Dialog_RefugeeCamp : Window
         else
         {
             string title = $"{camp.Label}  (Lv.{camp.Level} · {camp.CurrentTier.NameKey.Translate()})";
-            Rect titleRect = new(rect.x, rect.y + 2f, rect.width - 250f, 34f);
+            Rect titleRect = new(rect.x, rect.y + 2f, rect.width - 336f, 34f);
             Widgets.Label(titleRect, title);
 
             Text.Font = GameFont.Small;
+            if (Widgets.ButtonText(new Rect(rect.xMax - 328f, rect.y + 4f, 82f, 30f), "LastAutumn_RefugeeMonitorShortBtn".Translate()))
+            {
+                Close();
+                Find.WindowStack.Add(new Dialog_RefugeeMonitor());
+                return;
+            }
             if (Widgets.ButtonText(new Rect(rect.xMax - 240f, rect.y + 4f, 80f, 30f), "LastAutumn_RefugeeCampRenameBtn".Translate()))
             {
                 editingName = camp.CampName;

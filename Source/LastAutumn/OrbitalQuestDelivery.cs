@@ -84,6 +84,18 @@ internal static class OrbitalQuestDelivery
 
     private static void Postfix(Quest ___selected, Rect innerRect, ref float curY)
     {
+        if (___selected == null)
+            return;
+
+        if (___selected.TryGetFirstPartOfType(out QuestPart_RefugeeInflux _))
+        {
+            var monitorBtn = new Rect(innerRect.x, curY, 280f, 36f);
+            if (Widgets.ButtonText(monitorBtn, "LastAutumn_RefugeeMonitorOpenBtn".Translate()))
+                Find.WindowStack.Add(new Dialog_RefugeeMonitor());
+            curY += monitorBtn.height + 10f;
+            return;
+        }
+
         if (___selected.State != QuestState.Ongoing)
             return;
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GameConditionDef>
+    <defName>LastAutumn_RefugeeInflux</defName>
+    <label>refugee influx</label>
+    <description>Desperate Ratkin civilians and fallen nobles are streaming toward the warmth of Project 143 ahead of the coming Whiteout. Waves arrive randomly from Chapter 2 until the Chapter 5 Whiteout begins, peaking in Chapters 3 and 4 (~75% civilians, ~25% nobles).\n\nCurrent influx intensity: {0}\nActive refugees: {1} (Civilians {2}, Nobles {3})\nRefugee camps: {4} ({5}/{6} beds occupied)\nTotal waves arrived: {7}</description>
+    <conditionClass>LastAutumn.GameCondition_RefugeeInflux</conditionClass>
+    <natural>false</natural>
+  </GameConditionDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_RefugeeInflux</defName>
+    <label>refugee influx</label>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <hideInvolvedFactionsInfo>true</hideInvolvedFactionsInfo>
+    <root Class="LastAutumn.QuestNode_RefugeeInflux"/>
+  </QuestScriptDef>
+
+  <LetterDef>
+    <defName>LastAutumn_RefugeeWaveLetter</defName>
+    <color>(165, 200, 225)</color>
+    <flashColor>(185, 220, 245)</flashColor>
+    <flashInterval>90</flashInterval>
+    <bounce>true</bounce>
+    <arriveSound>LetterArrive_Good</arriveSound>
+    <letterClass>LastAutumn.ChoiceLetter_RefugeeWave</letterClass>
+  </LetterDef>
+</Defs>

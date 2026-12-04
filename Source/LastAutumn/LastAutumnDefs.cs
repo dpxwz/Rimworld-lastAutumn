@@ -129,6 +129,10 @@ public static class LastAutumnDefs
     public static GameConditionDef LastAutumn_IceAge;
     public static GameConditionDef LastAutumn_Concealment;
     public static GameConditionDef LastAutumn_CommsTowerCollapse;
+    public static GameConditionDef LastAutumn_RefugeeInflux;
+    public static QuestScriptDef LastAutumn_RefugeeInfluxQuest =>
+        DefDatabase<QuestScriptDef>.GetNamedSilentFail("LastAutumn_RefugeeInflux");
+    public static LetterDef LastAutumn_RefugeeWaveLetter;
     public static QuestScriptDef LastAutumn_MineralProspecting;
     public static QuestScriptDef LastAutumn_WeatherDetection;
     public static QuestScriptDef LastAutumn_Deserter;

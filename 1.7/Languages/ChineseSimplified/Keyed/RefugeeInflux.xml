@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RefugeeInfluxHudLabel>难民潮（在册 {0} · 营地 {1}）</LastAutumn_RefugeeInfluxHudLabel>
+  <LastAutumn_RefugeeInfluxHudLabelAlert>难民潮（在册 {0} · 营地 {1} · 预警 {2}）</LastAutumn_RefugeeInfluxHudLabelAlert>
+
+  <LastAutumn_RefugeeInfluxIntensityPending>未开启（第二章开始）</LastAutumn_RefugeeInfluxIntensityPending>
+  <LastAutumn_RefugeeInfluxIntensityLow>较低（约每 {0}~{1} 天）</LastAutumn_RefugeeInfluxIntensityLow>
+  <LastAutumn_RefugeeInfluxIntensityHigh>高峰（约每 {0}~{1} 天）</LastAutumn_RefugeeInfluxIntensityHigh>
+  <LastAutumn_RefugeeInfluxIntensityEnded>已结束（白幕已降临）</LastAutumn_RefugeeInfluxIntensityEnded>
+
+  <LastAutumn_RefugeeInfluxStartedLabel>难民潮开启</LastAutumn_RefugeeInfluxStartedLabel>
+  <LastAutumn_RefugeeInfluxStartedText>随着严寒持续恶化，143 号工程供暖站点的风声逐渐在边境传开。从现在起直至第五章白幕降临前，鼠族逃难平民（约 75%）与逃难贵族（约 25%）将不断随机涌向你的殖民地。\n\n在第三章与第四章期间，难民涌入频率将达到高峰。你可以在大地图派出远征队建立免费「难民营」分流收容，并通过进行中任务「难民潮」或能量塔上的「难民总览」按钮随时监控与管理所有营地。</LastAutumn_RefugeeInfluxStartedText>
+  <LastAutumn_RefugeeInfluxEndedLabel>难民潮结束</LastAutumn_RefugeeInfluxEndedLabel>
+  <LastAutumn_RefugeeInfluxEndedText>随着白幕降临，野外道路与长途迁徙彻底中断，不再有新的难民波次抵达。\n\n本次难民潮累计共经历 {0} 波涌入，你一共收容了 {1} 名难民。请注意：白幕期间所有已建立的野外难民营同样承受 -50°C 严寒，请随时在难民监控面板中关注各营地的煤炭储备与抗寒极限。</LastAutumn_RefugeeInfluxEndedText>
+
+  <LastAutumn_RefugeeInfluxQuestName>难民潮</LastAutumn_RefugeeInfluxQuestName>
+  <LastAutumn_RefugeeInfluxQuestDesc>从第二章开始直至第五章白幕降临前，鼠族难民（约 75% 平民、25% 贵族）会持续不断地涌向 143 号工程。第三、四章涌入最为频繁，第二、五章相对平缓。\n\n点击下方按钮可随时打开难民监控与管理界面，查看全部在册难民、各难民营地的物资消耗、严寒/饥荒压力、产出进度与升级状态。</LastAutumn_RefugeeInfluxQuestDesc>
+  <LastAutumn_RefugeeInfluxQuestLiveSummary>当前状态：{0}\n当前涌入频率：{1}\n在册难民总数：{2}（平民 {3}，贵族 {4}；营地内 {5}，主基地/途中 {6}）\n难民营地：{7} 座（总容量 {8}）\n营地总日耗：营养 {9}/天 · 煤炭 {10}/天\n当前预警营地数：{11}</LastAutumn_RefugeeInfluxQuestLiveSummary>
+
+  <LastAutumn_RefugeeWaveLetterLabel>难民涌入（{0} 人）</LastAutumn_RefugeeWaveLetterLabel>
+  <LastAutumn_RefugeeWaveLetterText>一支由 {0} 名鼠族难民（{1} 名逃难平民，{2} 名逃难贵族）组成的逃难队伍顶着寒风抵达了殖民地外围，请求获得庇护。\n\n你可以将他们直接接纳进主殖民地、直接引导进尚有空位的野外难民营，或拒绝收容。若 24 小时内未作决定，这批难民将自行离去。</LastAutumn_RefugeeWaveLetterText>
+  <LastAutumn_RefugeeWaveOptionAcceptColony>接纳至主殖民地</LastAutumn_RefugeeWaveOptionAcceptColony>
+  <LastAutumn_RefugeeWaveOptionRouteCamp>直接引导至难民营（{0} 座有空位）...</LastAutumn_RefugeeWaveOptionRouteCamp>
+  <LastAutumn_RefugeeWaveCampMenuFullFit>{0}（Lv.{1} · 空位 {2} · 气温 {3}）</LastAutumn_RefugeeWaveCampMenuFullFit>
+  <LastAutumn_RefugeeWaveCampMenuPartialFit>{0}（Lv.{1} · 仅余 {2} 空位，多余 {3} 人将前往主殖民地）</LastAutumn_RefugeeWaveCampMenuPartialFit>
+  <LastAutumn_RefugeeWaveOptionNoCamp>引导至难民营（当前无可用空位）</LastAutumn_RefugeeWaveOptionNoCamp>
+  <LastAutumn_RefugeeWaveOptionNoCampDesc>目前没有存在空余床位的玩家难民营。可先派远征队在大地图免费建立难民营或升级现有营地。</LastAutumn_RefugeeWaveOptionNoCampDesc>
+  <LastAutumn_RefugeeWaveOptionTurnAway>拒绝收容</LastAutumn_RefugeeWaveOptionTurnAway>
+  <LastAutumn_RefugeeWaveAcceptedColonyMsg>已接纳 {0} 名难民进入主殖民地（平民 {1}，贵族 {2}）。</LastAutumn_RefugeeWaveAcceptedColonyMsg>
+  <LastAutumn_RefugeeWaveRoutedFullMsg>已将 {0} 名难民直接引导至 {1}。</LastAutumn_RefugeeWaveRoutedFullMsg>
+  <LastAutumn_RefugeeWaveRoutedPartialMsg>已将 {0} 名难民引导至 {1}，其余 {2} 名因营地满员已前往主殖民地。</LastAutumn_RefugeeWaveRoutedPartialMsg>
+  <LastAutumn_RefugeeWaveTurnedAwayMsg>已拒绝这批 {0} 名难民的收容请求。</LastAutumn_RefugeeWaveTurnedAwayMsg>
+
+  <LastAutumn_RefugeeMonitorOpenBtn>打开难民监控与管理界面</LastAutumn_RefugeeMonitorOpenBtn>
+  <LastAutumn_RefugeeMonitorGizmo>难民总览</LastAutumn_RefugeeMonitorGizmo>
+  <LastAutumn_RefugeeMonitorGizmoDesc>打开难民系统监控与管理界面，总览难民潮状态、所有难民营地补给与压力、在册难民名册及涌入记录。</LastAutumn_RefugeeMonitorGizmoDesc>
+  <LastAutumn_RefugeeMonitorShortBtn>难民总览</LastAutumn_RefugeeMonitorShortBtn>
+
+  <LastAutumn_RefugeeMonitorTitle>难民系统监控与管理</LastAutumn_RefugeeMonitorTitle>
+  <LastAutumn_RefugeeMonitorStatusPending>未开启（第二章开始）</LastAutumn_RefugeeMonitorStatusPending>
+  <LastAutumn_RefugeeMonitorStatusActive>难民潮进行中（第 {0} 章）</LastAutumn_RefugeeMonitorStatusActive>
+  <LastAutumn_RefugeeMonitorStatusEnded>难民潮已结束（白幕降临）</LastAutumn_RefugeeMonitorStatusEnded>
+  <LastAutumn_RefugeeMonitorWhiteoutBadge>白幕 -50°C 生效中</LastAutumn_RefugeeMonitorWhiteoutBadge>
+  <LastAutumn_RefugeeMonitorAlertBadge>{0} 座营地预警</LastAutumn_RefugeeMonitorAlertBadge>
+
+  <LastAutumn_RefugeeMonitorCardPopTitle>在册难民</LastAutumn_RefugeeMonitorCardPopTitle>
+  <LastAutumn_RefugeeMonitorCardPopBody>总计：{0} 人（平民 {1} / 贵族 {2}）\n营地内：{3} · 基地/途中：{4}</LastAutumn_RefugeeMonitorCardPopBody>
+  <LastAutumn_RefugeeMonitorCardCampsTitle>难民营地总览</LastAutumn_RefugeeMonitorCardCampsTitle>
+  <LastAutumn_RefugeeMonitorCardCampsBody>营地：{0} 座（占用 {1}/{2}）\n总日耗：{3} 营养 · {4} 煤</LastAutumn_RefugeeMonitorCardCampsBody>
+  <LastAutumn_RefugeeMonitorCardInfluxTitle>难民潮节奏</LastAutumn_RefugeeMonitorCardInfluxTitle>
+  <LastAutumn_RefugeeMonitorCardInfluxBody>频率：{0}\n{1}</LastAutumn_RefugeeMonitorCardInfluxBody>
+  <LastAutumn_RefugeeMonitorNextWaveEta>预计下波：约 {0}</LastAutumn_RefugeeMonitorNextWaveEta>
+  <LastAutumn_RefugeeMonitorNextWaveNone>暂无后续波次</LastAutumn_RefugeeMonitorNextWaveNone>
+  <LastAutumn_RefugeeMonitorCardHistoryTitle>历史涌入统计</LastAutumn_RefugeeMonitorCardHistoryTitle>
+  <LastAutumn_RefugeeMonitorCardHistoryBody>波次：{0} | 已收容：{1} | 拒收：{2}\n实际平民占比：{3}</LastAutumn_RefugeeMonitorCardHistoryBody>
+
+  <LastAutumn_RefugeeMonitorTabCamps>难民营地（{0}）</LastAutumn_RefugeeMonitorTabCamps>
+  <LastAutumn_RefugeeMonitorTabRoster>难民名册（{0}）</LastAutumn_RefugeeMonitorTabRoster>
+  <LastAutumn_RefugeeMonitorTabLog>涌入记录（{0}）</LastAutumn_RefugeeMonitorTabLog>
+
+  <LastAutumn_RefugeeMonitorNoCampsHint>当前尚未建立任何难民营。派出任意一支远征队到大地图可通行陆地地块，点击「建立难民营」即可免费建立 0 人空营地。</LastAutumn_RefugeeMonitorNoCampsHint>
+  <LastAutumn_RefugeeMonitorCampTempSupplyLine>气温：{0}  |  营养：{1}（约 {2} 天）  |  煤炭：{3}（约 {4} 天）</LastAutumn_RefugeeMonitorCampTempSupplyLine>
+  <LastAutumn_RefugeeMonitorJumpBtn>定位</LastAutumn_RefugeeMonitorJumpBtn>
+  <LastAutumn_RefugeeMonitorFilterAll>全部</LastAutumn_RefugeeMonitorFilterAll>
+  <LastAutumn_RefugeeMonitorNoRefugees>当前没有符合条件的在册难民。</LastAutumn_RefugeeMonitorNoRefugees>
+  <LastAutumn_RefugeeMonitorLocColony>主殖民地</LastAutumn_RefugeeMonitorLocColony>
+  <LastAutumn_RefugeeMonitorLocTransit>运输途中</LastAutumn_RefugeeMonitorLocTransit>
+
+  <LastAutumn_RefugeeMonitorNoWavesYet>目前尚未记录任何难民涌入波次。</LastAutumn_RefugeeMonitorNoWavesYet>
+  <LastAutumn_RefugeeMonitorLogRow>第 {0} 天 · 第 {1} 章  |  抵达 {2} 人（平民 {3}，贵族 {4}）  |  处理：{5}</LastAutumn_RefugeeMonitorLogRow>
+  <LastAutumn_RefugeeMonitorOutcomeColony>接纳至 {0}</LastAutumn_RefugeeMonitorOutcomeColony>
+  <LastAutumn_RefugeeMonitorOutcomeCamp>引导至 {0}</LastAutumn_RefugeeMonitorOutcomeCamp>
+  <LastAutumn_RefugeeMonitorOutcomeTurnedAway>拒绝收容</LastAutumn_RefugeeMonitorOutcomeTurnedAway>
+
+  <LastAutumn_DevTriggerRefugeeWave>触发一波难民潮</LastAutumn_DevTriggerRefugeeWave>
+  <LastAutumn_DevTriggerRefugeeWaveFailed>无法触发难民潮：未找到玩家基地地图。</LastAutumn_DevTriggerRefugeeWaveFailed>
+</LanguageData>

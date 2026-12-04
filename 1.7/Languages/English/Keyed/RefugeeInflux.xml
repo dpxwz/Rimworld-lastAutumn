@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RefugeeInfluxHudLabel>Refugee influx ({0} active · {1} camps)</LastAutumn_RefugeeInfluxHudLabel>
+  <LastAutumn_RefugeeInfluxHudLabelAlert>Refugee influx ({0} active · {1} camps · {2} alerts)</LastAutumn_RefugeeInfluxHudLabelAlert>
+
+  <LastAutumn_RefugeeInfluxIntensityPending>Not started (begins in Chapter 2)</LastAutumn_RefugeeInfluxIntensityPending>
+  <LastAutumn_RefugeeInfluxIntensityLow>Low (every {0}–{1} days)</LastAutumn_RefugeeInfluxIntensityLow>
+  <LastAutumn_RefugeeInfluxIntensityHigh>Peak (every {0}–{1} days)</LastAutumn_RefugeeInfluxIntensityHigh>
+  <LastAutumn_RefugeeInfluxIntensityEnded>Ended (Whiteout active)</LastAutumn_RefugeeInfluxIntensityEnded>
+
+  <LastAutumn_RefugeeInfluxStartedLabel>Refugee Influx Begun</LastAutumn_RefugeeInfluxStartedLabel>
+  <LastAutumn_RefugeeInfluxStartedText>As the freeze deepens, rumors of Project 143's warmth have spread across the frontier. From now until the Chapter 5 Whiteout arrives, waves of Ratkin refugees (~75% civilians, ~25% nobles) will periodically seek shelter at your colony.\n\nInflux frequency peaks during Chapters 3 and 4. You can establish free off-site Refugee Camps via any world caravan and oversee all camps and refugees from the ongoing Refugee Influx quest or the Energy Tower's Refugee Monitor button.</LastAutumn_RefugeeInfluxStartedText>
+  <LastAutumn_RefugeeInfluxEndedLabel>Refugee Influx Ended</LastAutumn_RefugeeInfluxEndedLabel>
+  <LastAutumn_RefugeeInfluxEndedText>With the arrival of the Whiteout, overland migration has ceased and no further refugee waves will reach your site.\n\nAcross {0} total waves, you sheltered {1} refugees. Remember that existing off-site Refugee Camps also suffer the Whiteout's -50°C drop—keep monitoring their coal reserves and temperature limits in the Refugee Monitor.</LastAutumn_RefugeeInfluxEndedText>
+
+  <LastAutumn_RefugeeInfluxQuestName>Refugee Influx</LastAutumn_RefugeeInfluxQuestName>
+  <LastAutumn_RefugeeInfluxQuestDesc>From Chapter 2 until the Chapter 5 Whiteout begins, waves of Ratkin refugees (~75% civilians, ~25% nobles) will continually arrive seeking shelter. Waves are most frequent in Chapters 3 and 4 and lighter in Chapters 2 and 5.\n\nUse the button below to open the Refugee Monitor &amp; Management window at any time to oversee all refugees, camp supplies, stress levels, production, and upgrades.</LastAutumn_RefugeeInfluxQuestDesc>
+  <LastAutumn_RefugeeInfluxQuestLiveSummary>Status: {0}\nInflux frequency: {1}\nActive refugees: {2} (Civilians {3}, Nobles {4}; In camps {5}, Colony/transit {6})\nRefugee camps: {7} (Total capacity {8})\nTotal camp upkeep: {9} nutrition/day · {10} coal/day\nCamps with alerts: {11}</LastAutumn_RefugeeInfluxQuestLiveSummary>
+
+  <LastAutumn_RefugeeWaveLetterLabel>Refugees Arriving ({0})</LastAutumn_RefugeeWaveLetterLabel>
+  <LastAutumn_RefugeeWaveLetterText>A group of {0} Ratkin refugees ({1} civilians, {2} nobles) has reached the outskirts of your colony seeking shelter from the cold.\n\nYou may admit them into your main colony, route them directly into a Refugee Camp with open capacity, or turn them away. If no decision is made within 24 hours, they will move on.</LastAutumn_RefugeeWaveLetterText>
+  <LastAutumn_RefugeeWaveOptionAcceptColony>Accept into main colony</LastAutumn_RefugeeWaveOptionAcceptColony>
+  <LastAutumn_RefugeeWaveOptionRouteCamp>Route directly to Refugee Camp ({0} with space)...</LastAutumn_RefugeeWaveOptionRouteCamp>
+  <LastAutumn_RefugeeWaveCampMenuFullFit>{0} (Lv.{1} · {2} open · {3})</LastAutumn_RefugeeWaveCampMenuFullFit>
+  <LastAutumn_RefugeeWaveCampMenuPartialFit>{0} (Lv.{1} · {2} open, {3} overflow to colony)</LastAutumn_RefugeeWaveCampMenuPartialFit>
+  <LastAutumn_RefugeeWaveOptionNoCamp>Route to Refugee Camp (no open space)</LastAutumn_RefugeeWaveOptionNoCamp>
+  <LastAutumn_RefugeeWaveOptionNoCampDesc>No player Refugee Camp currently has available beds. Establish a free camp on the world map or upgrade an existing one.</LastAutumn_RefugeeWaveOptionNoCampDesc>
+  <LastAutumn_RefugeeWaveOptionTurnAway>Turn away</LastAutumn_RefugeeWaveOptionTurnAway>
+  <LastAutumn_RefugeeWaveAcceptedColonyMsg>Admitted {0} refugees into the main colony ({1} civilians, {2} nobles).</LastAutumn_RefugeeWaveAcceptedColonyMsg>
+  <LastAutumn_RefugeeWaveRoutedFullMsg>Routed {0} refugees directly to {1}.</LastAutumn_RefugeeWaveRoutedFullMsg>
+  <LastAutumn_RefugeeWaveRoutedPartialMsg>Routed {0} refugees to {1}; the remaining {2} arrived at the main colony.</LastAutumn_RefugeeWaveRoutedPartialMsg>
+  <LastAutumn_RefugeeWaveTurnedAwayMsg>Turned away {0} arriving refugees.</LastAutumn_RefugeeWaveTurnedAwayMsg>
+
+  <LastAutumn_RefugeeMonitorOpenBtn>Open Refugee Monitor &amp; Management</LastAutumn_RefugeeMonitorOpenBtn>
+  <LastAutumn_RefugeeMonitorGizmo>Refugee monitor</LastAutumn_RefugeeMonitorGizmo>
+  <LastAutumn_RefugeeMonitorGizmoDesc>Open the Refugee Monitor &amp; Management panel to oversee influx status, all refugee camps, resident roster, and arrival history.</LastAutumn_RefugeeMonitorGizmoDesc>
+  <LastAutumn_RefugeeMonitorShortBtn>Overview</LastAutumn_RefugeeMonitorShortBtn>
+
+  <LastAutumn_RefugeeMonitorTitle>Refugee Monitor &amp; Management</LastAutumn_RefugeeMonitorTitle>
+  <LastAutumn_RefugeeMonitorStatusPending>Pending (starts in Chapter 2)</LastAutumn_RefugeeMonitorStatusPending>
+  <LastAutumn_RefugeeMonitorStatusActive>Influx Active (Chapter {0})</LastAutumn_RefugeeMonitorStatusActive>
+  <LastAutumn_RefugeeMonitorStatusEnded>Influx Ended (Whiteout)</LastAutumn_RefugeeMonitorStatusEnded>
+  <LastAutumn_RefugeeMonitorWhiteoutBadge>Whiteout -50°C Active</LastAutumn_RefugeeMonitorWhiteoutBadge>
+  <LastAutumn_RefugeeMonitorAlertBadge>{0} Camp Alerts</LastAutumn_RefugeeMonitorAlertBadge>
+
+  <LastAutumn_RefugeeMonitorCardPopTitle>Active Refugees</LastAutumn_RefugeeMonitorCardPopTitle>
+  <LastAutumn_RefugeeMonitorCardPopBody>Total: {0} (Civ {1} / Noble {2})\nCamps: {3} · Colony/Transit: {4}</LastAutumn_RefugeeMonitorCardPopBody>
+  <LastAutumn_RefugeeMonitorCardCampsTitle>Refugee Camps</LastAutumn_RefugeeMonitorCardCampsTitle>
+  <LastAutumn_RefugeeMonitorCardCampsBody>Camps: {0} ({1}/{2} beds)\nUpkeep: {3} nutr · {4} coal/d</LastAutumn_RefugeeMonitorCardCampsBody>
+  <LastAutumn_RefugeeMonitorCardInfluxTitle>Influx Tempo</LastAutumn_RefugeeMonitorCardInfluxTitle>
+  <LastAutumn_RefugeeMonitorCardInfluxBody>Rate: {0}\n{1}</LastAutumn_RefugeeMonitorCardInfluxBody>
+  <LastAutumn_RefugeeMonitorNextWaveEta>Next wave: ~{0}</LastAutumn_RefugeeMonitorNextWaveEta>
+  <LastAutumn_RefugeeMonitorNextWaveNone>No further waves scheduled</LastAutumn_RefugeeMonitorNextWaveNone>
+  <LastAutumn_RefugeeMonitorCardHistoryTitle>Arrival History</LastAutumn_RefugeeMonitorCardHistoryTitle>
+  <LastAutumn_RefugeeMonitorCardHistoryBody>Waves: {0} | Sheltered: {1} | Refused: {2}\nObserved civilian share: {3}</LastAutumn_RefugeeMonitorCardHistoryBody>
+
+  <LastAutumn_RefugeeMonitorTabCamps>Camps ({0})</LastAutumn_RefugeeMonitorTabCamps>
+  <LastAutumn_RefugeeMonitorTabRoster>Refugees ({0})</LastAutumn_RefugeeMonitorTabRoster>
+  <LastAutumn_RefugeeMonitorTabLog>Wave Log ({0})</LastAutumn_RefugeeMonitorTabLog>
+
+  <LastAutumn_RefugeeMonitorNoCampsHint>No Refugee Camps established yet. Send any caravan onto a passable land tile on the world map and click "Establish refugee camp" to create an empty camp for free.</LastAutumn_RefugeeMonitorNoCampsHint>
+  <LastAutumn_RefugeeMonitorCampTempSupplyLine>Temp: {0}  |  Food: {1} (~{2} d)  |  Coal: {3} (~{4} d)</LastAutumn_RefugeeMonitorCampTempSupplyLine>
+  <LastAutumn_RefugeeMonitorJumpBtn>Jump</LastAutumn_RefugeeMonitorJumpBtn>
+  <LastAutumn_RefugeeMonitorFilterAll>All</LastAutumn_RefugeeMonitorFilterAll>
+  <LastAutumn_RefugeeMonitorNoRefugees>No active refugees match the current filter.</LastAutumn_RefugeeMonitorNoRefugees>
+  <LastAutumn_RefugeeMonitorLocColony>Main colony</LastAutumn_RefugeeMonitorLocColony>
+  <LastAutumn_RefugeeMonitorLocTransit>In transit</LastAutumn_RefugeeMonitorLocTransit>
+
+  <LastAutumn_RefugeeMonitorNoWavesYet>No refugee waves have arrived yet.</LastAutumn_RefugeeMonitorNoWavesYet>
+  <LastAutumn_RefugeeMonitorLogRow>Day {0} · Ch.{1}  |  Arrived {2} (Civ {3}, Noble {4})  |  {5}</LastAutumn_RefugeeMonitorLogRow>
+  <LastAutumn_RefugeeMonitorOutcomeColony>Accepted to {0}</LastAutumn_RefugeeMonitorOutcomeColony>
+  <LastAutumn_RefugeeMonitorOutcomeCamp>Routed to {0}</LastAutumn_RefugeeMonitorOutcomeCamp>
+  <LastAutumn_RefugeeMonitorOutcomeTurnedAway>Turned away</LastAutumn_RefugeeMonitorOutcomeTurnedAway>
+
+  <LastAutumn_DevTriggerRefugeeWave>Trigger refugee wave</LastAutumn_DevTriggerRefugeeWave>
+  <LastAutumn_DevTriggerRefugeeWaveFailed>Could not trigger refugee wave: no player home map found.</LastAutumn_DevTriggerRefugeeWaveFailed>
+</LanguageData>

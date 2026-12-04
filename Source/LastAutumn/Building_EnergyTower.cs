@@ -737,6 +737,18 @@ public sealed class Building_EnergyTower : Building_HeatSource
             }
         }
 
+        if (Spawned && Faction == Faction.OfPlayer &&
+            ((CampaignChapter?.number ?? 0) >= 2 || LastAutumnRefugeeSystem.GetAllPlayerCamps().Count > 0))
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "LastAutumn_RefugeeMonitorGizmo".Translate(),
+                defaultDesc = "LastAutumn_RefugeeMonitorGizmoDesc".Translate(),
+                icon = ContentFinder<Texture2D>.Get("World/LastAutumn/RefugeeCamp", reportFailure: false) ?? BaseContent.BadTex,
+                action = () => Find.WindowStack.Add(new Dialog_RefugeeMonitor())
+            };
+        }
+
         ChapterDef next = CampaignChapter?.nextChapter;
         if (next == null || Faction != Faction.OfPlayer || !Spawned)
             yield break;
