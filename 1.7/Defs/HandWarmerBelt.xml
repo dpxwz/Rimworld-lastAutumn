@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RK_ApparelMakeableBase">
+    <defName>LastAutumn_HandWarmerBelt</defName>
+    <label>hand warmer belt</label>
+    <description>A utility waist belt fitted with four insulated pouches designed to carry hand warmers. The wearer can activate a loaded hand warmer at any time for the same warming effect as using one directly (-30°C minimum comfortable temperature for 12 hours, refreshing on repeat use).\n\nThe belt itself offers no meaningful armor or insulation.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LastAutumn_HandWarmer</ThingDef>
+      <HediffDef>LastAutumn_HandWarmerWarmth</HediffDef>
+    </descriptionHyperlinks>
+    <thingCategories Inherit="false">
+      <li>RK_ThingCategory_Util</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/LastAutumn/HandWarmerBelt/HandWarmerBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <tickerType>Normal</tickerType>
+    <techLevel>Medieval</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_Tailoring</researchPrerequisite>
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <displayPriority>47318</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Steel>5</Steel>
+    </costList>
+    <costStuffCount>35</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2200</WorkToMake>
+      <Mass>0.4</Mass>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <tags>
+        <li>LastAutumn_HandWarmerBelt</li>
+      </tags>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+    <comps>
+      <li Class="LastAutumn.CompProperties_HandWarmerBelt">
+        <maxCharges>4</maxCharges>
+        <ammoDef>LastAutumn_HandWarmer</ammoDef>
+        <ammoCountPerCharge>1</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>hand warmer</chargeNoun>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <displayGizmoWhileDrafted>true</displayGizmoWhileDrafted>
+        <startEmpty>true</startEmpty>
+        <hediffDef>LastAutumn_HandWarmerWarmth</hediffDef>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>LastAutumn.Verb_UseHandWarmerBelt</verbClass>
+        <label>use hand warmer</label>
+        <commandIcon>Things/Item/LastAutumn/HandWarmer</commandIcon>
+        <violent>false</violent>
+        <hasStandardCommand>true</hasStandardCommand>
+        <targetable>false</targetable>
+        <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+        <onlyManualCast>true</onlyManualCast>
+      </li>
+    </verbs>
+  </ThingDef>
+</Defs>

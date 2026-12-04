@@ -163,6 +163,7 @@ public static class LastAutumnDefs
     public static ThingDef MealSimple;
     public static ThingDef RawRice;
     public static ThingDef LastAutumn_HandWarmer;
+    public static ThingDef LastAutumn_HandWarmerBelt;
     public static HediffDef LastAutumn_HandWarmerWarmth;
     public static QuestScriptDef LastAutumn_Snowpiercer;
     public static QuestScriptDef LastAutumn_SnowpiercerRebel;
