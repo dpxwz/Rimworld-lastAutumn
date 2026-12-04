@@ -1,4 +1,4 @@
-"""Static regression checks for the late-tower recovery route."""
+"""Static regression checks for tower blueprint and component recovery."""
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -26,7 +26,7 @@ class TowerEngineeringTest(unittest.TestCase):
         data = DEFS / "TowerEngineering.xml"
         self.projects = named_defs(data, "ResearchProjectDef")
         self.recipes = named_defs(data, "RecipeDef")
-        self.base = self.recipes[None]
+        self.base = ET.parse(data).getroot().find(f"RecipeDef[@Name='{RECIPE_BASE}']")
         self.upgrades = named_defs(DEFS / "EnergyTower.xml", "ThingDef")
 
     def test_research_is_independent_and_has_a_separate_endgame_step(self):
@@ -63,6 +63,31 @@ class TowerEngineeringTest(unittest.TestCase):
                 self.assertEqual(allowed, actual)
                 self.assertFalse(actual.intersection(expected.values()))
                 self.assertEqual([(e.tag, e.text) for e in recipe.find("products")], [(product, "1")])
+
+    def test_early_blueprint_recovery_does_not_need_campaign_rewards(self):
+        field_research = "LastAutumn_FieldTowerDrafting"
+        field_base = "LastAutumn_FieldTowerDraftingRecipe"
+        source = ET.parse(DEFS / "TowerEngineering.xml").getroot()
+        base = source.find(f"RecipeDef[@Name='{field_base}']")
+        self.assertEqual(base.findtext("recipeUsers/li"), "TableMachining")
+        self.assertEqual(base.findtext("researchPrerequisite"), field_research)
+        self.assertEqual(
+            {element.text for element in self.projects[field_research].findall("prerequisites/li")},
+            {"LastAutumn_BasicCoalMining", "Machining"},
+        )
+        for stage, upgrade, minimum_coal in (("Frame", "Rig", 200), ("Boiler", "Boiler", 300)):
+            with self.subTest(stage=stage):
+                recipe = self.recipes[f"LastAutumn_Draft{stage}Blueprint"]
+                plan = f"LastAutumn_EnergyTowerBlueprint{stage}"
+                self.assertEqual(recipe.get("ParentName"), field_base)
+                self.assertEqual([(element.tag, element.text)
+                                  for element in recipe.find("products")], [(plan, "1")])
+                costs = {ingredient.findtext("filter/thingDefs/li"): int(ingredient.findtext("count"))
+                         for ingredient in recipe.findall("ingredients/li")}
+                self.assertEqual(set(costs), {"LastAutumn_Coal", "Steel", "ComponentIndustrial"})
+                self.assertGreaterEqual(costs["LastAutumn_Coal"], minimum_coal)
+                self.assertEqual(self.upgrades[f"LastAutumn_EnergyTowerUpgrade{upgrade}"]
+                                 .findtext(f"costList/{plan}"), "1")
 
     def test_tower_costs_still_require_the_blueprints_and_cores(self):
         furnace = self.upgrades["LastAutumn_EnergyTowerUpgradeCore"]

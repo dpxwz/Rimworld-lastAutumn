@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_FieldTowerDrafting.label>工地制图</LastAutumn_FieldTowerDrafting.label>
+  <LastAutumn_FieldTowerDrafting.description>测绘能量塔基座，重新推导井架和锅炉的规格与公差。找不回工程院原图时，可用这项研究在工地重绘蓝图。</LastAutumn_FieldTowerDrafting.description>
   <LastAutumn_IndependentTowerEngineering.label>自主能量塔工程</LastAutumn_IndependentTowerEngineering.label>
   <LastAutumn_IndependentTowerEngineering.description>重新推导皇家工程院的炉芯图纸，并在工地制造备用核心。自行制造的成本很高；能找到完好的核心，回收仍然更划算。</LastAutumn_IndependentTowerEngineering.description>
   <LastAutumn_FinalTowerReconstruction.label>重构完工塔体</LastAutumn_FinalTowerReconstruction.label>

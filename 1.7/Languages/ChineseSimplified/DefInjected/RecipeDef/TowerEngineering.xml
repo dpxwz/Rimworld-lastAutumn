@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_DraftFrameBlueprint.label>重绘施工井架蓝图</LastAutumn_DraftFrameBlueprint.label>
+  <LastAutumn_DraftFrameBlueprint.description>化验一批本地煤矿，测试缩尺井架的接头，再绘制替代蓝图。若矿产勘探任务仍可提交，直接向工程院交付煤样更划算。</LastAutumn_DraftFrameBlueprint.description>
+  <LastAutumn_DraftFrameBlueprint.jobString>正在重绘施工井架图纸。</LastAutumn_DraftFrameBlueprint.jobString>
+  <LastAutumn_DraftBoilerBlueprint.label>重绘锅炉升级蓝图</LastAutumn_DraftBoilerBlueprint.label>
+  <LastAutumn_DraftBoilerBlueprint.description>用本地煤矿测试缩尺耐压容器，再绘制替代锅炉图纸。回收一份完好的原图要省得多。</LastAutumn_DraftBoilerBlueprint.description>
+  <LastAutumn_DraftBoilerBlueprint.jobString>正在重绘锅炉图纸。</LastAutumn_DraftBoilerBlueprint.jobString>
   <LastAutumn_DraftFurnaceCoreBlueprint.label>绘制炉芯升级蓝图</LastAutumn_DraftFurnaceCoreBlueprint.label>
   <LastAutumn_DraftFurnaceCoreBlueprint.description>逆向推导一套炉芯图纸，不需要皇家工程院的原件。</LastAutumn_DraftFurnaceCoreBlueprint.description>
   <LastAutumn_DraftFurnaceCoreBlueprint.jobString>正在绘制炉芯图纸。</LastAutumn_DraftFurnaceCoreBlueprint.jobString>

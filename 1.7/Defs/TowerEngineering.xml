@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ResearchProjectDef>
+    <defName>LastAutumn_FieldTowerDrafting</defName>
+    <label>field tower drafting</label>
+    <description>Survey the tower foundation and reconstruct the dimensions and tolerances of the frame and boiler. Use these drawings only if the Academy's originals cannot be recovered.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites>
+      <li>LastAutumn_BasicCoalMining</li>
+      <li>Machining</li>
+    </prerequisites>
+    <baseCost>600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX>
+    <researchViewY>2</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
     <defName>LastAutumn_IndependentTowerEngineering</defName>
     <label>independent tower engineering</label>
     <description>Reconstruct the Academy's furnace-core drawings and learn to manufacture replacement cores locally. This is resource-intensive; salvaging an intact core is still cheaper.</description>
@@ -16,7 +31,6 @@
     <researchViewY>2</researchViewY>
   </ResearchProjectDef>
 
-
   <ResearchProjectDef>
     <defName>LastAutumn_FinalTowerReconstruction</defName>
     <label>final tower reconstruction</label>
@@ -28,6 +42,46 @@
     <researchViewX>4</researchViewX>
     <researchViewY>2</researchViewY>
   </ResearchProjectDef>
+
+  <RecipeDef Name="LastAutumn_FieldTowerDraftingRecipe" Abstract="True">
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <recipeUsers><li>TableMachining</li></recipeUsers>
+    <researchPrerequisite>LastAutumn_FieldTowerDrafting</researchPrerequisite>
+    <fixedIngredientFilter>
+      <thingDefs><li>LastAutumn_Coal</li><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="LastAutumn_FieldTowerDraftingRecipe">
+    <defName>LastAutumn_DraftFrameBlueprint</defName>
+    <label>reconstruct frame blueprint</label>
+    <description>Assay a batch of local coal and test the joints of a scale frame before drafting replacement rig plans. Submitting a coal sample to the Academy is cheaper if the mineral prospecting contract is still open.</description>
+    <jobString>Reconstructing the frame drawings.</jobString>
+    <workAmount>12000</workAmount>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>LastAutumn_Coal</li></thingDefs></filter><count>200</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>80</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>2</count></li>
+    </ingredients>
+    <products><LastAutumn_EnergyTowerBlueprintFrame>1</LastAutumn_EnergyTowerBlueprintFrame></products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="LastAutumn_FieldTowerDraftingRecipe">
+    <defName>LastAutumn_DraftBoilerBlueprint</defName>
+    <label>reconstruct boiler blueprint</label>
+    <description>Test a scaled pressure vessel with local coal and draft replacement boiler plans. Recovering an intact set of drawings is much cheaper.</description>
+    <jobString>Reconstructing the boiler drawings.</jobString>
+    <workAmount>24000</workAmount>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>LastAutumn_Coal</li></thingDefs></filter><count>300</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>150</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>6</count></li>
+    </ingredients>
+    <products><LastAutumn_EnergyTowerBlueprintBoiler>1</LastAutumn_EnergyTowerBlueprintBoiler></products>
+  </RecipeDef>
 
   <RecipeDef Name="LastAutumn_IndependentTowerEngineeringRecipe" Abstract="True">
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
