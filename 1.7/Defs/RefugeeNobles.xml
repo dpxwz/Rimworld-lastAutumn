@@ -7,7 +7,8 @@
         <requiresNonHostileKingdom>true</requiresNonHostileKingdom>
       </li>
     </modExtensions>
-    <rootSelectionWeight>1</rootSelectionWeight>
+    <!-- Removed from the random pool while the refugee system is being reworked. -->
+    <rootSelectionWeight>0</rootSelectionWeight>
     <expireDaysRange>3</expireDaysRange>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
     <root Class="QuestNode_Sequence">

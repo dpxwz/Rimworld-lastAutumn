@@ -24,6 +24,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
     private const int SnowpiercerDelayTicks = 7 * GenDate.TicksPerDay;
+    // Placeholder delay for the guaranteed Chapter 5 whiteout incident.
+    private const int Chapter5WhiteoutDelayTicks = 14 * GenDate.TicksPerDay;
     private const int RebelContactDelayTicks = 3 * GenDate.TicksPerDay;
     private const int RebelDeliveryDelayTicks = GenDate.TicksPerDay;
     private const int GrayAccompliceDelayTicks = GenDate.TicksPerDay;
@@ -61,6 +63,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool project141Pending;
     private int snowpiercerTick = -1;
     private bool snowpiercerIssued;
+    private int chapter5WhiteoutTick = -1;
+    private bool chapter5WhiteoutTriggered;
     private List<PendingKingdomSpecialComms> pendingSpecialComms = new List<PendingKingdomSpecialComms>();
     private bool introHazelnutCommsScheduled;
     private bool introMetaHintsCommsScheduled;
@@ -837,6 +841,8 @@ public sealed class LastAutumnCampaign : GameComponent
         }
     }
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
+    internal int Chapter5WhiteoutTick => chapter5WhiteoutTick;
+    internal bool Chapter5WhiteoutTriggered => chapter5WhiteoutTriggered;
     internal bool WeatherProbeUnlocked => weatherProbeUnlocked;
     internal void UnlockWeatherProbe() => weatherProbeUnlocked = true;
     internal void AddKingdomContribution(int amount) => kingdomContribution += amount;
@@ -1019,6 +1025,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref project141Pending, "project141Pending");
         Scribe_Values.Look(ref snowpiercerTick, "snowpiercerTick", -1);
         Scribe_Values.Look(ref snowpiercerIssued, "snowpiercerIssued");
+        Scribe_Values.Look(ref chapter5WhiteoutTick, "chapter5WhiteoutTick", -1);
+        Scribe_Values.Look(ref chapter5WhiteoutTriggered, "chapter5WhiteoutTriggered");
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
         Scribe_Values.Look(ref introMetaHintsCommsScheduled, "introMetaHintsCommsScheduled");
@@ -1266,6 +1274,8 @@ public sealed class LastAutumnCampaign : GameComponent
             project141Pending = true;
         if (!snowpiercerIssued && snowpiercerTick < 0 && currentChapter?.number >= 4)
             snowpiercerTick = Find.TickManager.TicksGame + SnowpiercerDelayTicks;
+        if (!chapter5WhiteoutTriggered && chapter5WhiteoutTick < 0 && currentChapter?.number >= 5)
+            chapter5WhiteoutTick = Find.TickManager.TicksGame + Chapter5WhiteoutDelayTicks;
     }
 
     public override void GameComponentTick()
@@ -1277,6 +1287,7 @@ public sealed class LastAutumnCampaign : GameComponent
         TryIssueWinterTaxQuest();
         TryIssueProject141Recovery();
         TryIssueSnowpiercerQuest();
+        TryTriggerChapter5Whiteout();
         TryTriggerRebelDelivery();
         TryIssueGrayAccompliceQuest();
         TryRollWhoIsTheMoleQuest();
@@ -1438,6 +1449,28 @@ public sealed class LastAutumnCampaign : GameComponent
         snowpiercerIssued = true;
         if (!quest.hidden && (quest.root?.sendAvailableLetter ?? true))
             QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    private void TryTriggerChapter5Whiteout()
+    {
+        if (chapter5WhiteoutTriggered || chapter5WhiteoutTick < 0 ||
+            Find.TickManager.TicksGame < chapter5WhiteoutTick ||
+            currentChapter?.number is null or < 5)
+        {
+            return;
+        }
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        IncidentDef incidentDef = LastAutumnDefs.ResolveWhiteoutIncidentDef();
+        if (map == null || incidentDef?.Worker is not IncidentWorker_Whiteout worker)
+            return;
+
+        IncidentParms parms = StorytellerUtility.DefaultParmsNow(incidentDef.category, map);
+        parms.forced = true;
+        parms.bypassStorytellerSettings = true;
+
+        if (worker.TryTriggerFromCampaign(parms))
+            chapter5WhiteoutTriggered = true;
     }
 
     internal void NotifyBoilerProgress(Frame frame)
@@ -1708,7 +1741,11 @@ public sealed class LastAutumnCampaign : GameComponent
         if (next.number == 4 && !snowpiercerIssued && snowpiercerTick < 0)
             snowpiercerTick = Find.TickManager.TicksGame + SnowpiercerDelayTicks;
         if (next.number >= 5)
+        {
             ExpireActiveProject144QuestsForChapter5();
+            if (!chapter5WhiteoutTriggered && chapter5WhiteoutTick < 0)
+                chapter5WhiteoutTick = Find.TickManager.TicksGame + Chapter5WhiteoutDelayTicks;
+        }
 
         Current.Game?.GetComponent<LastAutumnConcealment>()?.OnChapterEntered(next, previous == null);
         next.fixedIncidents?.ApplyTo(fixedIncidentPool);

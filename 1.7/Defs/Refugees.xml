@@ -8,7 +8,8 @@
     <targetTags><li>Map_PlayerHome</li></targetTags>
     <requireColonistsPresent>true</requireColonistsPresent>
     <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
-    <baseChance>1</baseChance>
+    <!-- Removed from the random pool while the refugee system is being reworked. -->
+    <baseChance>0</baseChance>
   </IncidentDef>
   <QuestScriptDef>
     <defName>LastAutumn_Refugees</defName>

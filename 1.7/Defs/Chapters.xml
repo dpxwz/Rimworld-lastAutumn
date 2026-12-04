@@ -49,13 +49,11 @@
     <maxConcealment>0.8</maxConcealment>
     <entryCutscene>LastAutumn_Chapter3Intro</entryCutscene>
     <randomIncidents>
-      <add>
-        <li>LastAutumn_RefugeesArrive</li>
-      </add>
       <remove>
-        <!-- Clear the earlier unlock when reloading an existing chapter 3 save. -->
+        <!-- Clear earlier unlocks when reloading an existing chapter 3 save. -->
         <li>LastAutumn_CommsTowerCollapse</li>
         <li>LastAutumn_LostSurveyors</li>
+        <li>LastAutumn_RefugeesArrive</li>
       </remove>
     </randomIncidents>
     <towerGraphic>

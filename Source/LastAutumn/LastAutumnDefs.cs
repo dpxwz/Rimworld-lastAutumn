@@ -230,4 +230,7 @@ public static class LastAutumnDefs
     internal static ThingDef ResolveGuerrillaExperimentalUniformsTechprintDef() =>
         ResolveGuerrillaExperimentalUniformsResearch()?.Techprint
         ?? DefDatabase<ThingDef>.GetNamedSilentFail("Techprint_LastAutumn_GuerrillaExperimentalUniforms");
+
+    internal static IncidentDef ResolveWhiteoutIncidentDef() =>
+        DefDatabase<IncidentDef>.GetNamedSilentFail("LastAutumn_Whiteout");
 }

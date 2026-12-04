@@ -21,6 +21,24 @@ public sealed class IncidentWorker_Whiteout : IncidentWorker_MakeGameCondition, 
         return CanFireNowSub(parms) && base.TryExecuteWorker(parms);
     }
 
+    internal bool TryTriggerFromCampaign(IncidentParms parms)
+    {
+        if (parms?.target is not Map map || !map.IsPlayerHome || map.generatorDef.isUnderground ||
+            GameCondition.MapExcludedByFilter(def.gameCondition, map))
+        {
+            return false;
+        }
+
+        GameCondition existing = map.gameConditionManager.GetActiveCondition(def.gameCondition);
+        if (existing != null)
+        {
+            existing.suppressEndMessage = true;
+            existing.End();
+        }
+
+        return base.TryExecuteWorker(parms);
+    }
+
     public bool ForceExecuteForDebug(IncidentParms parms)
     {
         if (parms?.target is not Map map)
