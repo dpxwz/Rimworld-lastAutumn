@@ -459,12 +459,13 @@
   <LastAutumn_RebelRadioOpen>Contact the Rebel Army</LastAutumn_RebelRadioOpen>
   <LastAutumn_RebelRadioOpenDesc>Open communications with the Ratkin Rebel Army.</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
-  <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established. (Placeholder greeting)</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioGreeting>Encrypted link established. This is the relay. Ask for orders when your crew is ready.</LastAutumn_RebelRadioGreeting>
   <LastAutumn_RebelRadioHostileDisconnected>Unable to establish communications.</LastAutumn_RebelRadioHostileDisconnected>
-  <LastAutumn_RebelRadioAcceptQuest>Accept a quest</LastAutumn_RebelRadioAcceptQuest>
+  <LastAutumn_RebelRadioAcceptQuest>Ask for orders</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>...Hold on, checking.</LastAutumn_RebelRadioQueryingQuests>
   <LastAutumn_RebelRadioNoQuest>...Nothing worthwhile on the board right now.</LastAutumn_RebelRadioNoQuest>
-  <LastAutumn_RebelRadioWipButton>In development</LastAutumn_RebelRadioWipButton>
+  <LastAutumn_RebelRadioRespondFirst>Respond to the current offer before asking for more orders.</LastAutumn_RebelRadioRespondFirst>
+  <LastAutumn_RebelRadioOfferUnavailable>...That operation is not available right now. Ask again once the line clears.</LastAutumn_RebelRadioOfferUnavailable>
   <LastAutumn_RebelSpecialComms_Intro_Line1>Hello?</LastAutumn_RebelSpecialComms_Intro_Line1>
   <LastAutumn_RebelSpecialComms_Intro_Line2>Mhm, looks like the package arrived safe and sound.</LastAutumn_RebelSpecialComms_Intro_Line2>
   <LastAutumn_RebelSpecialComms_Intro_Line3>Contacting you through the Kingdom's radio isn't impossible, just way too much trouble.</LastAutumn_RebelSpecialComms_Intro_Line3>

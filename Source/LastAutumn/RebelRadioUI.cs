@@ -171,7 +171,6 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_Project144Raid_Accept_Line2"
     };
 
-    private const int ActionButtonCount = 5;
     private const float HeaderHeight = 32f;
     private const float ButtonBarHeight = 52f;
     private const float TerminalPadding = 14f;
@@ -235,7 +234,7 @@ public sealed class Dialog_RebelRadio : Window
             return;
         }
 
-        AddText("LastAutumn_RebelRadioGreetingPlaceholder".Translate(), TextTone.Prompt);
+        AddText("LastAutumn_RebelRadioGreeting".Translate(), TextTone.Prompt);
     }
 
     private void PresentSpecialComms(LastAutumnCampaign campaign, PendingRebelSpecialComms comms)
@@ -460,35 +459,30 @@ public sealed class Dialog_RebelRadio : Window
         clickedEntry.OnClick?.Invoke();
     }
 
+    private string QueryUnavailableReason => LastAutumnCampaign.RebelsAreHostile
+        ? "LastAutumn_RebelRadioHostileDisconnected".Translate().ToString()
+        : activeOptionGroupId != 0
+            ? "LastAutumn_RebelRadioRespondFirst".Translate().ToString()
+            : null;
+
     private void DrawBottomButtons(Rect rect, ref Action deferredAction)
     {
-        int totalButtons = ActionButtonCount + 1;
         const float gap = 10f;
-        float buttonWidth = (rect.width - gap * (totalButtons - 1)) / totalButtons;
+        float buttonWidth = (rect.width - gap) / 2f;
         Text.Font = GameFont.Small;
 
-        Rect acceptQuestRect = new Rect(rect.x, rect.y, buttonWidth, rect.height);
-        if (Widgets.ButtonText(acceptQuestRect, "LastAutumn_RebelRadioAcceptQuest".Translate()) &&
-            !LastAutumnCampaign.RebelsAreHostile)
+        Rect queryRect = new Rect(rect.x, rect.y, buttonWidth, rect.height);
+        string unavailableReason = QueryUnavailableReason;
+        if (Widgets.ButtonText(queryRect, "LastAutumn_RebelRadioAcceptQuest".Translate(),
+                active: unavailableReason == null) && deferredAction == null)
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
-            if (deferredAction == null)
-                deferredAction = HandleAcceptQuest;
+            deferredAction = HandleQueryOrders;
         }
+        if (unavailableReason != null)
+            TooltipHandler.TipRegion(queryRect, unavailableReason);
 
-        string wipLabel = "LastAutumn_RebelRadioWipButton".Translate();
-        for (int i = 1; i < ActionButtonCount; i++)
-        {
-            Rect btnRect = new Rect(rect.x + i * (buttonWidth + gap), rect.y, buttonWidth, rect.height);
-            // Placeholder button: intentionally has no effect when clicked.
-            Widgets.ButtonText(btnRect, wipLabel);
-        }
-
-        Rect closeRect = new Rect(
-            rect.x + ActionButtonCount * (buttonWidth + gap),
-            rect.y,
-            buttonWidth,
-            rect.height);
+        Rect closeRect = new Rect(queryRect.xMax + gap, rect.y, buttonWidth, rect.height);
         if (Widgets.ButtonText(closeRect, "LastAutumn_KingdomRadioEnd".Translate()))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
@@ -496,9 +490,9 @@ public sealed class Dialog_RebelRadio : Window
         }
     }
 
-    private void HandleAcceptQuest()
+    private void HandleQueryOrders()
     {
-        if (LastAutumnCampaign.RebelsAreHostile)
+        if (QueryUnavailableReason != null)
             return;
 
         CompletePendingReveal(notifyRevealCallbacks: true);
@@ -536,10 +530,7 @@ public sealed class Dialog_RebelRadio : Window
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_GhostParcel_OptAccept".Translate(), () =>
         {
-            for (int i = 0; i < GhostParcelAcceptLineKeys.Length; i++)
-                AddText(GhostParcelAcceptLineKeys[i].Translate(), TextTone.Normal);
-
-            campaign.TryStartGhostParcelQuest(radioComp?.parent?.Map);
+            AcknowledgeOffer(campaign.TryStartGhostParcelQuest(radioComp?.parent?.Map), GhostParcelAcceptLineKeys);
         });
         AddOption(groupId, "LastAutumn_GhostParcel_OptDecline".Translate(), () =>
         {
@@ -556,10 +547,7 @@ public sealed class Dialog_RebelRadio : Window
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_BlindSpotRelay_OptAccept".Translate(), () =>
         {
-            for (int i = 0; i < BlindSpotRelayAcceptLineKeys.Length; i++)
-                AddText(BlindSpotRelayAcceptLineKeys[i].Translate(), TextTone.Normal);
-
-            campaign.TryStartBlindSpotRelayQuest(radioComp?.parent?.Map);
+            AcknowledgeOffer(campaign.TryStartBlindSpotRelayQuest(radioComp?.parent?.Map), BlindSpotRelayAcceptLineKeys);
         });
         AddOption(groupId, "LastAutumn_BlindSpotRelay_OptDecline".Translate(), () =>
         {
@@ -576,10 +564,7 @@ public sealed class Dialog_RebelRadio : Window
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SwitchThePrince_OptAccept".Translate(), () =>
         {
-            for (int i = 0; i < SwitchThePrinceAcceptLineKeys.Length; i++)
-                AddText(SwitchThePrinceAcceptLineKeys[i].Translate(), TextTone.Normal);
-
-            campaign.TryStartSwitchThePrinceQuest(radioComp?.parent?.Map);
+            AcknowledgeOffer(campaign.TryStartSwitchThePrinceQuest(radioComp?.parent?.Map), SwitchThePrinceAcceptLineKeys);
         });
         AddOption(groupId, "LastAutumn_SwitchThePrince_OptDecline".Translate(), () =>
         {
@@ -597,11 +582,20 @@ public sealed class Dialog_RebelRadio : Window
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_Project144Raid_OptAccept".Translate(), () =>
         {
-            for (int i = 0; i < Project144RaidAcceptLineKeys.Length; i++)
-                AddText(Project144RaidAcceptLineKeys[i].Translate(), TextTone.Normal);
-
-            campaign.TryStartProject144RaidQuest(radioComp?.parent?.Map);
+            AcknowledgeOffer(campaign.TryStartProject144RaidQuest(radioComp?.parent?.Map), Project144RaidAcceptLineKeys);
         });
+    }
+
+    private void AcknowledgeOffer(Quest quest, string[] acceptedLines)
+    {
+        if (quest == null)
+        {
+            AddText("LastAutumn_RebelRadioOfferUnavailable".Translate(), TextTone.Prompt);
+            return;
+        }
+
+        foreach (string key in acceptedLines)
+            AddText(key.Translate(), TextTone.Normal);
     }
 
     private int BeginOptionGroup()
