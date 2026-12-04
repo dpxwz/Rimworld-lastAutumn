@@ -17,16 +17,29 @@
   <Target Name="ResolvePackageAssets" />
 
   <ItemGroup>
-    <ReferencePath Include="$(RimWorldDir)\System.Private.CoreLib.dll" />
-    <ReferencePath Include="$(RimWorldDir)\System.Runtime.dll" />
-    <ReferencePath Include="$(RimWorldDir)\System.Collections.dll" />
-    <ReferencePath Include="$(RimWorldDir)\System.Linq.Expressions.dll" />
-    <ReferencePath Include="$(RimWorldDir)\System.Reflection.Emit.ILGeneration.dll" />
-    <ReferencePath Include="$(RimWorldDir)\System.Reflection.Primitives.dll" />
-    <ReferencePath Include="$(RimWorldDir)\Assembly-CSharp.dll" />
-    <ReferencePath Include="$(RimWorldDir)\UnityStubs.dll" />
-    <ReferencePath Include="$(RimWorldDir)\Waylith.UnityCompat.dll" />
-    <ReferencePath Include="$(CutsceneFrameworkDll)" />
-    <ReferencePath Include="$(HarmonyDll)" />
+    <WaylithReference Include="$(RimWorldDir)\System.Private.CoreLib.dll" />
+    <WaylithReference Include="$(RimWorldDir)\System.Runtime.dll" />
+    <WaylithReference Include="$(RimWorldDir)\System.Collections.dll" />
+    <WaylithReference Include="$(RimWorldDir)\System.Linq.Expressions.dll" />
+    <WaylithReference Include="$(RimWorldDir)\System.Reflection.Emit.ILGeneration.dll" />
+    <WaylithReference Include="$(RimWorldDir)\System.Reflection.Primitives.dll" />
+    <WaylithReference Include="$(RimWorldDir)\Assembly-CSharp.dll" />
+    <WaylithReference Include="$(RimWorldDir)\UnityStubs.dll" />
+    <WaylithReference Include="$(RimWorldDir)\Waylith.UnityCompat.dll" />
+    <ReferencePath Include="@(WaylithReference);$(CutsceneFrameworkDll);$(HarmonyDll)" />
   </ItemGroup>
+
+  <Target Name="CheckGameReferences" BeforeTargets="PrepareForBuild"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_MissingWaylithReference Include="@(WaylithReference)"
+          Condition="!Exists('%(WaylithReference.Identity)')" />
+    </ItemGroup>
+    <Error Condition="'@(_MissingWaylithReference)' != ''" Code="LA001"
+        Text="RimWorld 1.7 Waylith reference files not found: @(_MissingWaylithReference, ', '). Set -p:RimWorldDir to the directory containing Assembly-CSharp.dll and the Waylith runtime DLLs." />
+    <Error Condition="!Exists('$(HarmonyDll)')" Code="LA002"
+        Text="Harmony DLL not found at '$(HarmonyDll)'. Set -p:HarmonyDll to the 1.7 Harmony 0Harmony.dll file." />
+    <Error Condition="!Exists('$(CutsceneFrameworkDll)')" Code="LA003"
+        Text="Cutscene Framework DLL not found at '$(CutsceneFrameworkDll)'. Set -p:CutsceneFrameworkDll to the 1.7 CutsceneFramework.dll file." />
+  </Target>
 </Project>

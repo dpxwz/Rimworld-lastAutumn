@@ -32,6 +32,14 @@ dotnet build Source/LastAutumn/LastAutumn.csproj -c Release
 
 在项目根目录使用 .NET 9 SDK 构建。默认使用本机的 RimWorld 1.7 Waylith 安装、Steam 创意工坊安装的 Harmony，以及相邻 `Cutscene-framework` 项目编译出的 DLL。可用 MSBuild 属性 `RimWorldDir`、`HarmonyDll` 和 `CutsceneFrameworkDll` 覆盖路径。构建输出位于 `1.7/Assemblies/LastAutumn.dll`。安装时将 `About`、`LoadFolders.xml`、`1.7` 和 `Textures` 一起放进同一个 Mod 目录。
 
+如果游戏不在默认路径，可以先检查依赖，不编译也不改写仓库内的 DLL。将示例路径替换成对应游戏和模组的实际路径：
+
+```sh
+dotnet msbuild Source/LastAutumn/LastAutumn.csproj -t:CheckGameReferences "-p:RimWorldDir=/path/to/RimWorld" "-p:HarmonyDll=/path/to/0Harmony.dll" "-p:CutsceneFrameworkDll=/path/to/CutsceneFramework.dll"
+```
+
+普通构建也会执行此检查。它只检查文件存在；依赖的 API 兼容性仍要由编译和实机测试确认。请使用 RimWorld 1.7 的 Waylith 文件，不要用旧版的 Mono `Managed` 目录或公开的参考程序集替代。
+
 ## 静态检查与进游戏验收
 
 在仓库根目录运行 `python3 tools/validate_mod.py`，检查 XML、章节链、过场引用和英中 Keyed 文本。另可用 `python3 -B -m unittest discover -s tests -v` 检查后期升级的配方、研究与本地化。这两项都不需要游戏，不代替编译或实机测试。
