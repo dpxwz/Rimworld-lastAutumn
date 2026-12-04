@@ -8,4 +8,10 @@
   <LastAutumn_FinaleSurvivedText>天亮时，终于又能看见院子的另一头。能量塔和施工队撑过了风暴。七号工地的任务已经完成。外面的世界仍然寒冷，殖民地还可以继续经营。</LastAutumn_FinaleSurvivedText>
   <LastAutumn_FinaleSiteLostLabel>七号工地失联</LastAutumn_FinaleSiteLostLabel>
   <LastAutumn_FinaleSiteLostText>能量塔工地已无人报告白灾后的情况。七号工地的任务结束了，但你仍可指挥其他殖民地和幸存的商队。</LastAutumn_FinaleSiteLostText>
+  <LastAutumn_FinaleInspectPreparing>预计大白灾将在 {0} 后抵达。</LastAutumn_FinaleInspectPreparing>
+  <LastAutumn_FinaleInspectImminent>大白灾随时可能抵达。请在塔址留人值守。</LastAutumn_FinaleInspectImminent>
+  <LastAutumn_FinaleInspectActive>大白灾正在肆虐。预计还将持续 {0}。</LastAutumn_FinaleInspectActive>
+  <LastAutumn_FinaleInspectEasing>大白灾仍在持续，等待风暴散去。</LastAutumn_FinaleInspectEasing>
+  <LastAutumn_FinaleInspectSurvived>大白灾已熬过去。7 号工地任务完成。</LastAutumn_FinaleInspectSurvived>
+  <LastAutumn_FinaleInspectSiteLost>7 号工地未能熬过大白灾，任务失败。</LastAutumn_FinaleInspectSiteLost>
 </LanguageData>

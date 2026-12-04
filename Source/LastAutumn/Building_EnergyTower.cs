@@ -299,6 +299,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
                 concealment.ThreatPointsMultiplier.ToStringPercent("F0"),
                 LastAutumnConcealment.FormatSignedPercent(concealment.DailyNetChange));
         }
+        string finale = Current.Game?.GetComponent<LastAutumnCampaign>()?.GetWhiteoutInspectStatus(this);
+        if (!string.IsNullOrEmpty(finale))
+            status += "\n" + finale;
         return string.IsNullOrEmpty(details) ? status : details + "\n" + status;
     }
 

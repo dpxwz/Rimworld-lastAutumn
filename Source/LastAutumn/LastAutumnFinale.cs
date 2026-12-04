@@ -7,6 +7,27 @@ public sealed partial class LastAutumnCampaign
 {
     private const string FinaleConditionName = "LastAutumn_FinalWhiteout";
 
+    internal string GetWhiteoutInspectStatus(Building_EnergyTower building)
+    {
+        if (building != tower || currentChapter != LastAutumnDefs.LastAutumn_Chapter5 ||
+            finaleStage == WhiteoutFinaleStage.NotScheduled)
+            return null;
+
+        int now = Find.TickManager.TicksGame;
+        return finaleStage switch
+        {
+            WhiteoutFinaleStage.Preparing when now < finaleDeadline =>
+                "LastAutumn_FinaleInspectPreparing".Translate((finaleDeadline - now).ToStringTicksToPeriod()).RawText,
+            WhiteoutFinaleStage.Preparing => "LastAutumn_FinaleInspectImminent".Translate().RawText,
+            WhiteoutFinaleStage.Active when now < finaleDeadline =>
+                "LastAutumn_FinaleInspectActive".Translate((finaleDeadline - now).ToStringTicksToPeriod()).RawText,
+            WhiteoutFinaleStage.Active => "LastAutumn_FinaleInspectEasing".Translate().RawText,
+            WhiteoutFinaleStage.Survived => "LastAutumn_FinaleInspectSurvived".Translate().RawText,
+            WhiteoutFinaleStage.SiteLost => "LastAutumn_FinaleInspectSiteLost".Translate().RawText,
+            _ => null
+        };
+    }
+
     private void TickWhiteoutFinale()
     {
         if (!ScenPart_LastAutumn.IsEnabled || currentChapter != LastAutumnDefs.LastAutumn_Chapter5 ||

@@ -8,4 +8,10 @@
   <LastAutumn_FinaleSurvivedText>At first light you could see the far end of the yard again. The tower and its crew weathered the storm. Site 7's assignment is complete. The world is still cold, but the colony is yours to run.</LastAutumn_FinaleSurvivedText>
   <LastAutumn_FinaleSiteLostLabel>Site 7 fell silent</LastAutumn_FinaleSiteLostLabel>
   <LastAutumn_FinaleSiteLostText>No crew was left at the tower site to report that it had survived the whiteout. Site 7's assignment has ended, but any surviving colonies or caravans are still yours to lead.</LastAutumn_FinaleSiteLostText>
+  <LastAutumn_FinaleInspectPreparing>Great whiteout expected in {0}.</LastAutumn_FinaleInspectPreparing>
+  <LastAutumn_FinaleInspectImminent>Great whiteout imminent. Keep the tower site staffed.</LastAutumn_FinaleInspectImminent>
+  <LastAutumn_FinaleInspectActive>Great whiteout in progress. Estimated time remaining: {0}.</LastAutumn_FinaleInspectActive>
+  <LastAutumn_FinaleInspectEasing>Great whiteout in progress. Waiting for the storm to clear.</LastAutumn_FinaleInspectEasing>
+  <LastAutumn_FinaleInspectSurvived>Great whiteout survived. Site 7's assignment is complete.</LastAutumn_FinaleInspectSurvived>
+  <LastAutumn_FinaleInspectSiteLost>Site 7's assignment failed during the great whiteout.</LastAutumn_FinaleInspectSiteLost>
 </LanguageData>
