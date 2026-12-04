@@ -8,7 +8,7 @@
 
 选中能量塔，点击升级，殖民者便会按原版建造流程运料。材料到齐后，多名建造者可以从塔外围的不同位置同时施工，共享框架进度。每个工段持续 600 tick，结束后殖民者按需求和工作优先级重新选任务。右键优先建造只持续一个工段，征召和改派可以随时打断施工。可以从塔上重新选中升级蓝图或框架以查看进度或取消。施工完成会在原位置切换塔的外观、产出配置和当前章节。塔的占地为 7 × 7，当前保护核心塔免受伤害及拆除，材料和工时均为占位数值。
 
-开局播放第一章「破土」，施工井架完工后播放第二章「初霜」。开发者模式可在「Debug Actions → The Last Autumn」重播前两章的开场。后三章使用占位过场。过场可以按 Esc 跳过。
+开局播放第一章「破土」，施工井架完工后播放第二章「初霜」。开发者模式可在「Debug Actions → The Last Autumn」重播前两章的开场。进入第三至第五章时，镜头会转向能量塔，显示章名和对应的剧情字幕。过场可以按 Esc 跳过。
 
 在「最后的秋天」研究页完成「基础供暖设施」后，可在「建筑 → 温度」建造基础暖气片和供暖管道。完成「进阶供暖设施」和「蒸汽枢纽」可分别解锁高级暖气片和蒸汽枢纽。所有产出或消耗热量的建筑（能量塔、蒸汽枢纽、暖气片、耗热煤矿钻井）都会将其占地格直接视为供暖管道处理，沿四邻格自动连通，无需在建筑格上重复铺管，跨过暖气片等设备的管线也会保持为同一个管网。两种管道可以混接，地下管道完工后透明，施工时仍有蓝图。挂壁暖气片的安装侧需要贴墙。
 
@@ -26,11 +26,21 @@ dotnet build Source/LastAutumn/LastAutumn.csproj -c Release
 
 在项目根目录使用 .NET 9 SDK 构建。默认使用本机的 RimWorld 1.7 Waylith 安装、Steam 创意工坊安装的 Harmony，以及相邻 `Cutscene-framework` 项目编译出的 DLL。可用 MSBuild 属性 `RimWorldDir`、`HarmonyDll` 和 `CutsceneFrameworkDll` 覆盖路径。构建输出位于 `1.7/Assemblies/LastAutumn.dll`。安装时将 `About`、`LoadFolders.xml`、`1.7` 和 `Textures` 一起放进同一个 Mod 目录。
 
+## 静态检查与进游戏验收
+
+在仓库根目录运行 `python3 tools/validate_mod.py`，检查 XML、章节链、过场引用和英中 Keyed 文本。该检查不需要游戏，不代替编译或实机测试。
+
+安装在单独的测试目录、启用依赖后，用新存档验证第一至第五章能连续推进，也用已有五章存档测试读档。重点验证：
+
+- 每次升级只推进一章，过场能播完或用 Esc 跳过，镜头与界面随后恢复正常。
+- 三至五章开场先显示章名，再显示剧情字幕；分别切换英文和简体中文核对。
+- 在有热源、断煤和管线切断三种情况下检查暖气片和蒸汽钻井，读档后再检查一次。
+
 ## 扩展章节
 
 章节记录位于 `1.7/Defs/Chapters.xml`，升级项目及施工数值位于 `1.7/Defs/EnergyTower.xml`。增加章节时，新建 `ChapterDef` 和对应的 `upgradeProject`，将上一章的 `nextChapter` 指向新章。塔的升级命令会自动跟随这个链接。
 
-- `entryCutscene` 引用 Cutscene Framework 的 `CutsceneDef`。占位过场位于 `1.7/Defs/ChapterCutscenes.xml`。过场会在地图可用且现有过场结束后依序播放。上下文提供镜头目标 `energyTower` 和文本变量 `{chapterTitle}`。
+- `entryCutscene` 引用 Cutscene Framework 的 `CutsceneDef`。后三章的过场定义位于 `1.7/Defs/ChapterCutscenes.xml`。过场会在地图可用且现有过场结束后依序播放。上下文提供镜头目标 `energyTower` 和文本变量 `{chapterTitle}`。
 - `fixedIncidents`、`randomIncidents` 和 `timedIncidents` 各自支持 `<add>` 和 `<remove>`，接收 `IncidentDef` 列表。入章时累计更新三个池，供未来的事件调度器读取 `LastAutumnCampaign` 上对应的池属性。
 - `onExit` 和 `onEnter` 可包含 `ChapterEffect` 的实现。退章回调可以读取旧章状态，入章回调可以读取新章与已更新的事件池。读档会恢复章节和事件池，已执行的回调不会重跑。
 - `outputs` 可配置该阶段的 `EnergyTowerOutputDef` 列表，产出系统可通过 `Building_EnergyTower.Outputs` 读取当前阶段配置。

@@ -11,15 +11,6 @@
         <size>16</size>
       </li>
     </cameraTrack>
-    <subtitles>
-      <li>
-        <startTime>0.25</startTime>
-        <duration>2.25</duration>
-        <text>{chapterTitle}</text>
-        <anchor>BottomCenter</anchor>
-        <fontSize>30</fontSize>
-      </li>
-    </subtitles>
   </CutsceneFramework.CutsceneDef>
 
   <CutsceneFramework.CutsceneDef>
@@ -39,13 +30,61 @@
   <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
     <defName>LastAutumn_Chapter3Intro</defName>
     <label>chapter 3 intro</label>
+    <subtitles>
+      <li>
+        <startTime>0.25</startTime>
+        <duration>2.25</duration>
+        <text>{chapterTitle}</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>30</fontSize>
+      </li>
+      <li>
+        <startTime>2.65</startTime>
+        <duration>4.0</duration>
+        <text>The boiler is lit. For the first time, there’s heat to send down the pipes.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+    </subtitles>
   </CutsceneFramework.CutsceneDef>
   <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
     <defName>LastAutumn_Chapter4Intro</defName>
     <label>chapter 4 intro</label>
+    <subtitles>
+      <li>
+        <startTime>0.25</startTime>
+        <duration>2.25</duration>
+        <text>{chapterTitle}</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>30</fontSize>
+      </li>
+      <li>
+        <startTime>2.65</startTime>
+        <duration>4.0</duration>
+        <text>The core is in place. On the radio, the Kingdom calls it progress. Out here, the cold is already testing the work.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+    </subtitles>
   </CutsceneFramework.CutsceneDef>
   <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
     <defName>LastAutumn_Chapter5Intro</defName>
     <label>chapter 5 intro</label>
+    <subtitles>
+      <li>
+        <startTime>0.25</startTime>
+        <duration>2.25</duration>
+        <text>{chapterTitle}</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>30</fontSize>
+      </li>
+      <li>
+        <startTime>2.65</startTime>
+        <duration>4.0</duration>
+        <text>The tower is finished. The cold isn’t. Keep the coal coming, and keep the lights on.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+    </subtitles>
   </CutsceneFramework.CutsceneDef>
 </Defs>
