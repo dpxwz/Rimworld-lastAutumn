@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ResearchManualNoActiveProject>No active research project.</LastAutumn_ResearchManualNoActiveProject>
+  <LastAutumn_ResearchManualAddedProgress>Used research manual: added {1} research progress to {0}.</LastAutumn_ResearchManualAddedProgress>
+  <LastAutumn_ResearchManualFinishedProject>Used research manual: {0} research is now complete.</LastAutumn_ResearchManualFinishedProject>
+</LanguageData>

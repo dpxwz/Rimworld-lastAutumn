@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ResearchManualNoActiveProject>当前没有正在研究的科技。</LastAutumn_ResearchManualNoActiveProject>
+  <LastAutumn_ResearchManualAddedProgress>已使用科研手册，为“{0}”增加了{1}点研究进度。</LastAutumn_ResearchManualAddedProgress>
+  <LastAutumn_ResearchManualFinishedProject>已使用科研手册，“{0}”已研究完成。</LastAutumn_ResearchManualFinishedProject>
+</LanguageData>

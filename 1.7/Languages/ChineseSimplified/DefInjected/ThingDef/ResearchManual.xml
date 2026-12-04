@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ResearchManual.label>科研手册</LastAutumn_ResearchManual.label>
+  <LastAutumn_ResearchManual.description>一本汇集了工程笔记与图纸的技术手册。使用时，可为当前正在研究的科技增加1000点研究进度。一次性消耗品。</LastAutumn_ResearchManual.description>
+  <LastAutumn_ResearchManual.comps.CompUsable.useLabel>使用{0_label}</LastAutumn_ResearchManual.comps.CompUsable.useLabel>
+</LanguageData>
