@@ -187,6 +187,7 @@
     <defName>LastAutumn_Project144DrillTunnel</defName>
     <label>kingdom drill tunnel</label>
     <description>A Ratkin Kingdom subterranean drill pod that breached into Project 144 to deploy reinforcement troops.</description>
+    <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Things/Building/RK_GuerrillaTunnel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
