@@ -38,10 +38,7 @@
         <!-- Placeholder defaults; story scripts can override via Building_SupplyCrate.Configure. -->
         <defaultLockpickWork>600</defaultLockpickWork>
         <defaultLoot>
-          <li>
-            <thingDef>MealSurvivalPack</thingDef>
-            <count>2</count>
-          </li>
+          <MealSurvivalPack>2</MealSurvivalPack>
         </defaultLoot>
       </li>
     </modExtensions>
