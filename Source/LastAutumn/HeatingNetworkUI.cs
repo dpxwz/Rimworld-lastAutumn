@@ -184,7 +184,12 @@ internal static class HeatingNetworkOverlayHUD
             Color accent;
             if (!online)
             {
-                if (source.IsSourceMaintenanceShutdownForUI)
+                if (source.IsSourceBlockedByRoofForUI)
+                {
+                    label = "LastAutumn_MapBadgeSourceRoofed".Translate();
+                    accent = CutOffColor;
+                }
+                else if (source.IsSourceMaintenanceShutdownForUI)
                 {
                     label = "LastAutumn_MapBadgeSourceMaintenanceShutdown".Translate();
                     accent = CutOffColor;
@@ -756,7 +761,12 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         bool online = source.AvailableHeatOutputPerSecond > 0.05f;
         Color statusColor;
         string statusText;
-        if (source.IsSourceMaintenanceShutdownForUI)
+        if (source.IsSourceBlockedByRoofForUI)
+        {
+            statusColor = CutOffColor;
+            statusText = "LastAutumn_OverviewSourceRoofed".Translate();
+        }
+        else if (source.IsSourceMaintenanceShutdownForUI)
         {
             statusColor = CutOffColor;
             statusText = "LastAutumn_OverviewSourceMaintenanceShutdown".Translate();

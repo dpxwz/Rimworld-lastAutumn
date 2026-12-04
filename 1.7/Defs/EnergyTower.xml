@@ -41,7 +41,8 @@
     <size>(7, 7)</size>
     <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
-    <passability>Impassable</passability>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
     <fillPercent>1</fillPercent>
     <destroyable>false</destroyable>
     <useHitPoints>false</useHitPoints>

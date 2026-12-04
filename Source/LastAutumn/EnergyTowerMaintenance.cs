@@ -354,6 +354,8 @@ public sealed class Gizmo_TowerMaintenanceStatus : Gizmo
                     tower.MaintenanceOutputMultiplier.ToStringPercent("F0"),
                     tower.EffectiveMaxHeatOutputPerSecond.ToString("0.#"),
                     tower.MaxHeatOutputPerSecond.ToString("0.#"));
+            if (tower.IsWhiteoutActive)
+                tip += "\n\n" + "LastAutumn_TowerMaintenanceWhiteoutActiveWarning".Translate();
             TooltipHandler.TipRegion(rect, tip);
         }
 
@@ -416,9 +418,13 @@ public sealed class Dialog_SetTowerTargetMaintenance : Window
         Rect currentRect = new Rect(inRect.x, curY, inRect.width, 20f);
         string currentText = tower.IsMaintenanceShutdown
             ? "LastAutumn_SetTargetMaintenanceCurrentShutdown".Translate(tower.Maintenance.ToString("0.#"))
-            : "LastAutumn_SetTargetMaintenanceCurrent".Translate(
-                tower.Maintenance.ToString("0.#"),
-                tower.CurrentDailyMaintenanceDecay.ToString("0.#"));
+            : (tower.IsWhiteoutActive
+                ? "LastAutumn_SetTargetMaintenanceCurrentWhiteout".Translate(
+                    tower.Maintenance.ToString("0.#"),
+                    tower.CurrentDailyMaintenanceDecay.ToString("0.#"))
+                : "LastAutumn_SetTargetMaintenanceCurrent".Translate(
+                    tower.Maintenance.ToString("0.#"),
+                    tower.CurrentDailyMaintenanceDecay.ToString("0.#")));
         Widgets.Label(currentRect, currentText);
         curY += 20f;
 
@@ -432,11 +438,11 @@ public sealed class Dialog_SetTowerTargetMaintenance : Window
         {
             GUI.color = new Color(0.98f, 0.36f, 0.32f);
             Widgets.Label(previewRect, "LastAutumn_SetTargetMaintenanceShutdownWarning".Translate(
-                Building_EnergyTower.GetDailyMaintenanceDecayRate(targetValue).ToString("0.#")));
+                Building_EnergyTower.GetDailyMaintenanceDecayRate(targetValue, tower.MaintenanceDecayMultiplier).ToString("0.#")));
         }
         else
         {
-            float previewDecay = Building_EnergyTower.GetDailyMaintenanceDecayRate(targetValue);
+            float previewDecay = Building_EnergyTower.GetDailyMaintenanceDecayRate(targetValue, tower.MaintenanceDecayMultiplier);
             float previewOutputMult = Building_EnergyTower.EstimateMaintenanceOutputMultiplier(targetValue);
             GUI.color = targetValue < Building_EnergyTower.MaintenanceDegradeThreshold
                 ? new Color(1f, 0.66f, 0.18f)
@@ -554,6 +560,44 @@ public sealed class Alert_EnergyTowerLowMaintenance : Alert
                 for (int j = 0; j < buildings.Count; j++)
                 {
                     if (buildings[j] is Building_EnergyTower tower && tower.IsMaintenanceDegraded)
+                        culprits.Add(tower);
+                }
+            }
+        }
+
+        return culprits.Count > 0 ? AlertReport.CulpritsAre(culprits) : AlertReport.Inactive;
+    }
+}
+
+public sealed class Alert_EnergyTowerRoofed : Alert_Critical
+{
+    private readonly List<GlobalTargetInfo> culprits = new();
+
+    public Alert_EnergyTowerRoofed()
+    {
+        defaultPriority = AlertPriority.Critical;
+    }
+
+    public override string GetLabel() => "LastAutumn_AlertTowerRoofedLabel".Translate();
+
+    public override TaggedString GetExplanation() => "LastAutumn_AlertTowerRoofedDesc".Translate();
+
+    public override AlertReport GetReport()
+    {
+        culprits.Clear();
+        List<Map> maps = Find.Maps;
+        if (maps != null)
+        {
+            for (int i = 0; i < maps.Count; i++)
+            {
+                Map map = maps[i];
+                if (map == null || !map.IsPlayerHome)
+                    continue;
+
+                List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+                for (int j = 0; j < buildings.Count; j++)
+                {
+                    if (buildings[j] is Building_EnergyTower tower && tower.IsBlockedByRoof)
                         culprits.Add(tower);
                 }
             }

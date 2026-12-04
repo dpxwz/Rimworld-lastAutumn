@@ -1775,7 +1775,7 @@ public sealed class LastAutumnCampaign : GameComponent
 
         foreach (IntVec3 cell in footprint)
         {
-            if (cell.InNoBuildEdgeArea(map))
+            if (cell.InNoBuildEdgeArea(map) || cell.Roofed(map))
                 return false;
 
             foreach (Thing thing in cell.GetThingList(map))

@@ -20,10 +20,12 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public const float DefaultTargetMaintenance = 80f;
     public const float MaxDailyMaintenanceDecay = 40f;
     public const float MinDailyMaintenanceDecay = 4f;
+    public const float WhiteoutMaintenanceDecayMultiplier = 3f;
     public const float MinDegradedOutputMultiplier = 0.5f;
     internal const float MaintenanceOvershoot = 5f;
     private const float HighTargetTriggerBuffer = 3f;
     private const int MaintenanceTickInterval = 60;
+    private const int RoofCheckInterval = 30;
 
     private CompTowerCoal coalComp;
     private float efficiencyUpgradeMultiplier = 1f;
@@ -36,6 +38,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
     private float targetMaintenance = DefaultTargetMaintenance;
     private bool maintenanceShutdown;
     private bool maintenanceJobActive;
+    private bool lastBlockedByRoof;
     private OverlayHandle? maintenanceShutdownOverlay;
 
     public CompTowerCoal CoalComp => coalComp ??= GetComp<CompTowerCoal>();
@@ -64,8 +67,45 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public float EffectiveMaxHeatOutputPerSecond => ConnectsToHeatingNetwork
         ? MaxHeatOutputPerSecond * MaintenanceOutputMultiplier
         : 0f;
+    public int RoofedCellCount
+    {
+        get
+        {
+            if (!Spawned || Map == null)
+                return 0;
+
+            int count = 0;
+            RoofGrid roofGrid = Map.roofGrid;
+            foreach (IntVec3 cell in this.OccupiedRect())
+            {
+                if (cell.InBounds(Map) && roofGrid.Roofed(cell))
+                    count++;
+            }
+            return count;
+        }
+    }
+
+    public bool IsRoofed => RoofedCellCount > 0;
+    public bool IsBlockedByRoof => ConnectsToHeatingNetwork && IsRoofed;
+
+    public bool IsWhiteoutActive
+    {
+        get
+        {
+            if (!Spawned || Map == null)
+                return false;
+
+            if (Map.weatherManager?.curWeather == LastAutumnDefs.LastAutumn_Whiteout)
+                return true;
+
+            GameCondition_Whiteout condition = Map.gameConditionManager?.GetActiveCondition<GameCondition_Whiteout>();
+            return condition != null && condition.CanApplyOnMap(Map);
+        }
+    }
+
+    public float MaintenanceDecayMultiplier => IsWhiteoutActive ? WhiteoutMaintenanceDecayMultiplier : 1f;
     public float CurrentDailyMaintenanceDecay => ConnectsToHeatingNetwork
-        ? GetDailyMaintenanceDecayRate(maintenance)
+        ? GetDailyMaintenanceDecayRate(maintenance, MaintenanceDecayMultiplier)
         : 0f;
     public float AutoMaintenanceTriggerThreshold => targetMaintenance >= MaxMaintenance - 1f
         ? MaxMaintenance - HighTargetTriggerBuffer
@@ -82,7 +122,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public EnergyTowerHeatOutputMode HeatOutputMode => ConnectsToHeatingNetwork ? heatOutputMode : EnergyTowerHeatOutputMode.Auto;
     public bool IsManualHeatOutput => ConnectsToHeatingNetwork && heatOutputMode == EnergyTowerHeatOutputMode.Manual;
     public float ManualHeatOutputPerSecond => ConnectsToHeatingNetwork ? Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond) : 0f;
-    public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal && !IsMaintenanceShutdown
+    public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal && !IsMaintenanceShutdown && !IsBlockedByRoof
         ? (IsManualHeatOutput
             ? Mathf.Min(ManualHeatOutputPerSecond, EffectiveMaxHeatOutputPerSecond)
             : EffectiveMaxHeatOutputPerSecond)
@@ -90,6 +130,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public override bool IsSourceSwitchedOffForUI => IsManualHeatOutput && ManualHeatOutputPerSecond <= 0.05f;
     public override bool IsSourceOutOfFuelForUI => ConnectsToHeatingNetwork && !HasCoal;
     public override bool IsSourceMaintenanceShutdownForUI => ConnectsToHeatingNetwork && IsMaintenanceShutdown;
+    public override bool IsSourceBlockedByRoofForUI => IsBlockedByRoof;
     protected override bool ConnectsToHeatingNetwork => MaxHeatOutputPerSecond > 0f;
     public bool IsOperationalForMaintenance => ConnectsToHeatingNetwork;
     public float CoalCapacity => ConnectsToHeatingNetwork ? Chapter.coalCapacity : 0f;
@@ -215,14 +256,18 @@ public sealed class Building_EnergyTower : Building_HeatSource
             efficiencyUpgradeMultiplier = Mathf.Max(0.01f, efficiencyUpgradeMultiplier * factor);
     }
 
-    public static float GetDailyMaintenanceDecayRate(float maintenanceValue)
+    public static float GetDailyMaintenanceDecayRate(float maintenanceValue) =>
+        GetDailyMaintenanceDecayRate(maintenanceValue, 1f);
+
+    public static float GetDailyMaintenanceDecayRate(float maintenanceValue, float multiplier)
     {
         float clamped = Mathf.Clamp(maintenanceValue, 0f, MaxMaintenance);
-        if (clamped <= 0f)
+        if (clamped <= 0f || multiplier <= 0f)
             return 0f;
 
         float ratio = clamped / MaxMaintenance;
-        return MinDailyMaintenanceDecay + (MaxDailyMaintenanceDecay - MinDailyMaintenanceDecay) * ratio * ratio;
+        float baseDecay = MinDailyMaintenanceDecay + (MaxDailyMaintenanceDecay - MinDailyMaintenanceDecay) * ratio * ratio;
+        return baseDecay * multiplier;
     }
 
     public static float EstimateMaintenanceOutputMultiplier(float maintenanceValue, bool shutdown = false)
@@ -327,6 +372,18 @@ public sealed class Building_EnergyTower : Building_HeatSource
         if (!Spawned || !ConnectsToHeatingNetwork)
             return;
 
+        if (this.IsHashIntervalTick(RoofCheckInterval))
+        {
+            bool blockedByRoof = IsBlockedByRoof;
+            if (blockedByRoof != lastBlockedByRoof)
+            {
+                lastBlockedByRoof = blockedByRoof;
+                if (blockedByRoof)
+                    ResetCurrentOutput();
+                RefreshHeatingNetworkOverlay();
+            }
+        }
+
         if (this.IsHashIntervalTick(MaintenanceTickInterval))
             TickMaintenanceDecay(MaintenanceTickInterval);
     }
@@ -334,7 +391,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
     private void TickMaintenanceDecay(int ticks)
     {
         float prevMultiplier = MaintenanceOutputMultiplier;
-        float dailyDecay = GetDailyMaintenanceDecayRate(maintenance);
+        float dailyDecay = CurrentDailyMaintenanceDecay;
         if (dailyDecay > 0f && maintenance > 0f)
         {
             float delta = dailyDecay * ticks / GenDate.TicksPerDay;
@@ -395,6 +452,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
     {
         base.SpawnSetup(map, respawningAfterLoad);
         SyncChapterValues();
+        lastBlockedByRoof = IsBlockedByRoof;
+        if (lastBlockedByRoof)
+            ResetCurrentOutput();
         UpdateMaintenanceShutdownOverlay();
     }
 
@@ -445,6 +505,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
         if (Spawned)
         {
+            lastBlockedByRoof = IsBlockedByRoof;
+            if (lastBlockedByRoof)
+                ResetCurrentOutput();
             UpdateHeatingConnection(Map);
             UpdateMaintenanceShutdownOverlay();
             if (!ConnectsToHeatingNetwork && coal?.Fuel > 0f)
@@ -461,7 +524,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
     internal float ConsumeCoalForHeatDemand(float requestedHeatPerSecond)
     {
         float effectiveMax = EffectiveMaxHeatOutputPerSecond;
-        if (IsMaintenanceShutdown || effectiveMax <= 0f)
+        if (IsMaintenanceShutdown || IsBlockedByRoof || effectiveMax <= 0f)
         {
             currentHeatOutputPerSecond = 0f;
             hasUnmetDemand = false;
@@ -523,9 +586,15 @@ public sealed class Building_EnergyTower : Building_HeatSource
             return details;
 
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
+        int roofedCells = RoofedCellCount;
         if (ConnectsToHeatingNetwork)
         {
-            if (IsMaintenanceShutdown)
+            if (roofedCells > 0)
+            {
+                status += "\n" + "LastAutumn_TowerHeatOutputRoofed".Translate(
+                    MaxHeatOutputPerSecond.ToString("0.#"));
+            }
+            else if (IsMaintenanceShutdown)
             {
                 status += "\n" + "LastAutumn_TowerHeatOutputMaintenanceShutdown".Translate(
                     MaxHeatOutputPerSecond.ToString("0.#"));
@@ -555,6 +624,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
                         MaxHeatOutputPerSecond.ToString("0.#")));
             }
 
+            if (roofedCells > 0)
+                status += "\n" + "LastAutumn_TowerRoofedNotice".Translate(roofedCells);
+
             status += "\n" + "LastAutumn_TowerCoalConsumption".Translate(
                 CurrentCoalConsumptionPerDay.ToString("0.#"),
                 CoalEfficiency.ToStringPercent("F0"));
@@ -580,6 +652,13 @@ public sealed class Building_EnergyTower : Building_HeatSource
                     TargetMaintenance.ToString("0"),
                     CurrentDailyMaintenanceDecay.ToString("0.#"));
             }
+
+            if (IsWhiteoutActive)
+                status += "\n" + "LastAutumn_TowerMaintenanceWhiteoutActiveLine".Translate();
+        }
+        else if (roofedCells > 0)
+        {
+            status += "\n" + "LastAutumn_TowerRoofedNotice".Translate(roofedCells);
         }
         LastAutumnConcealment concealment = Current.Game?.GetComponent<LastAutumnConcealment>();
         if (concealment?.Enabled == true && CampaignChapter != null)

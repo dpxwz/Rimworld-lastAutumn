@@ -81,18 +81,23 @@
   <LastAutumn_TowerHeatOutputAutoDegraded>当前供热量：{0} / {1}（额定 {2}）／秒（自动模式 · 维护降载）</LastAutumn_TowerHeatOutputAutoDegraded>
   <LastAutumn_TowerHeatOutputManualDegraded>当前供热量：{0} / {1}（额定 {2}）／秒（手动：目标 {3}／秒 · 维护降载）</LastAutumn_TowerHeatOutputManualDegraded>
   <LastAutumn_TowerHeatOutputMaintenanceShutdown>当前供热量：0 / 0（额定 {0}）／秒（维护停机）</LastAutumn_TowerHeatOutputMaintenanceShutdown>
+  <LastAutumn_TowerHeatOutputRoofed>当前供热量：0 / 0（额定 {0}）／秒（屋顶遮挡）</LastAutumn_TowerHeatOutputRoofed>
+  <LastAutumn_TowerRoofedNotice>无法在屋顶下工作（上方有 {0} 格屋顶，需全部拆除）</LastAutumn_TowerRoofedNotice>
   <LastAutumn_TowerMaintenanceStatus>维护值：{0} / 100（目标 {1} · 自然衰减 {2}／天）</LastAutumn_TowerMaintenanceStatus>
   <LastAutumn_TowerMaintenanceDegradedStatus>维护值：{0} / 100（目标 {1} · 最大输出 {2} · 自然衰减 {3}／天）</LastAutumn_TowerMaintenanceDegradedStatus>
   <LastAutumn_TowerMaintenanceShutdownStatus>维护值：{0} / 100（已停机，需维护回 100 才可开机 · 自然衰减 {1}／天）</LastAutumn_TowerMaintenanceShutdownStatus>
+  <LastAutumn_TowerMaintenanceWhiteoutActiveLine>白幕影响：维护值下降速度为正常状态的 3 倍</LastAutumn_TowerMaintenanceWhiteoutActiveLine>
   <LastAutumn_TowerMaintenanceGizmoLabel>维护值</LastAutumn_TowerMaintenanceGizmoLabel>
   <LastAutumn_TowerMaintenanceGizmoShutdown>维护停机</LastAutumn_TowerMaintenanceGizmoShutdown>
   <LastAutumn_TowerMaintenanceGizmoTargetShort>目标 {0}</LastAutumn_TowerMaintenanceGizmoTargetShort>
-  <LastAutumn_TowerMaintenanceGizmoTip>能量塔维护值：{0} / 100\n目标维护值：{1}\n当前自然衰减：{2}／天（维护值越高衰减越快，满值 100 时为 40／天）\n当前最大输出：{4} / {5}／秒（{3}）\n\n· 维护值低于 75 时，能量塔最大输出开始降低。\n· 维护值低于 25 时，能量塔会彻底停机，必须维护回 100 才能重新开机。\n· 点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTip>
-  <LastAutumn_TowerMaintenanceGizmoTipShutdown>能量塔维护值：{0} / 100（已彻底停机）\n当前自然衰减：{1}／天\n\n维护值已跌破 25，能量塔停止供热。殖民者必须将其维护回 100 才能重新开机。\n点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTipShutdown>
+  <LastAutumn_TowerMaintenanceGizmoTip>能量塔维护值：{0} / 100\n目标维护值：{1}\n当前自然衰减：{2}／天（维护值越高衰减越快，正常状态满值 100 时为 40／天）\n当前最大输出：{4} / {5}／秒（{3}）\n\n· 维护值低于 75 时，能量塔最大输出开始降低。\n· 维护值低于 25 时，能量塔会彻底停机，必须维护回 100 才能重新开机。\n· 白幕期间，维护值下降速度为正常状态的 3 倍。\n· 点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTip>
+  <LastAutumn_TowerMaintenanceGizmoTipShutdown>能量塔维护值：{0} / 100（已彻底停机）\n当前自然衰减：{1}／天\n\n维护值已跌破 25，能量塔停止供热。殖民者必须将其维护回 100 才能重新开机。\n白幕期间，维护值下降速度为正常状态的 3 倍。\n点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTipShutdown>
+  <LastAutumn_TowerMaintenanceWhiteoutActiveWarning>当前处于“白幕”期间：能量塔维护值下降速度 ×3！</LastAutumn_TowerMaintenanceWhiteoutActiveWarning>
   <LastAutumn_TowerSetTargetMaintenanceButton>目标维护：{0}</LastAutumn_TowerSetTargetMaintenanceButton>
   <LastAutumn_TowerSetTargetMaintenanceDesc>设定能量塔的目标维护值。当维护值低于目标时，建造殖民者会以最高建造优先级前来维护。\n当前目标：{0} · 当前维护值：{1} · 当前衰减：{2}／天。</LastAutumn_TowerSetTargetMaintenanceDesc>
   <LastAutumn_SetTargetMaintenanceTitle>设定目标维护值：{0}</LastAutumn_SetTargetMaintenanceTitle>
   <LastAutumn_SetTargetMaintenanceCurrent>当前维护值：{0} / 100 · 当前衰减 {1}／天</LastAutumn_SetTargetMaintenanceCurrent>
+  <LastAutumn_SetTargetMaintenanceCurrentWhiteout>当前维护值：{0} / 100 · 当前衰减 {1}／天（白幕 ×3）</LastAutumn_SetTargetMaintenanceCurrentWhiteout>
   <LastAutumn_SetTargetMaintenanceCurrentShutdown>当前维护值：{0} / 100（已停机，需维护回 100 才可开机）</LastAutumn_SetTargetMaintenanceCurrentShutdown>
   <LastAutumn_SetTargetMaintenancePreview>维持在 {0} 时：衰减约 {1}／天 · 最大输出 {2}</LastAutumn_SetTargetMaintenancePreview>
   <LastAutumn_SetTargetMaintenanceDisabledHint>设为 0 将禁用自动维护（仍可右键强制指派维护）</LastAutumn_SetTargetMaintenanceDisabledHint>
@@ -106,6 +111,10 @@
   <LastAutumn_AlertTowerMaintenanceShutdownDesc>能量塔的维护值跌破 25 并已彻底停机，当前无法供热。\n\n需要负责建造的殖民者将其维护回 100 才能重新开机。</LastAutumn_AlertTowerMaintenanceShutdownDesc>
   <LastAutumn_AlertTowerLowMaintenanceLabel>能量塔维护不足</LastAutumn_AlertTowerLowMaintenanceLabel>
   <LastAutumn_AlertTowerLowMaintenanceDesc>能量塔的维护值已低于 75，最大供热输出正在下降。\n\n若继续降至 25 以下，能量塔将彻底停机，必须维护回 100 才能开机。</LastAutumn_AlertTowerLowMaintenanceDesc>
+  <LastAutumn_AlertTowerRoofedLabel>能量塔被屋顶遮挡</LastAutumn_AlertTowerRoofedLabel>
+  <LastAutumn_AlertTowerRoofedDesc>能量塔无法在屋顶下工作，当前已停止供热。\n\n请拆除能量塔占地范围内的所有屋顶以恢复运转。</LastAutumn_AlertTowerRoofedDesc>
+  <LastAutumn_MapBadgeSourceRoofed>屋顶遮挡</LastAutumn_MapBadgeSourceRoofed>
+  <LastAutumn_OverviewSourceRoofed>屋顶遮挡</LastAutumn_OverviewSourceRoofed>
   <LastAutumn_MapBadgeSourceMaintenanceShutdown>维护停机</LastAutumn_MapBadgeSourceMaintenanceShutdown>
   <LastAutumn_OverviewSourceMaintenanceShutdown>维护停机</LastAutumn_OverviewSourceMaintenanceShutdown>
   <LastAutumn_OverviewTowerMaintenanceTag>维护 {0}</LastAutumn_OverviewTowerMaintenanceTag>
