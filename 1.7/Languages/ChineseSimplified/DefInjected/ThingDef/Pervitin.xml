@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_Pervitin.label>柏飞丁</LastAutumn_Pervitin.label>
+  <LastAutumn_Pervitin.description>由精神叶精炼压制而成的片剂兴奋剂。每次服用会增加50%的柏飞丁亢奋（每日自然下降100%）：1-50%亢奋时提升心情、减轻疼痛、提高移动能力并使最低舒适温度降低30°C；51-100%亢奋时进一步提升心情、大幅抑制疼痛、使最低舒适温度降低60°C，并免疫在150-200%极厚积雪中行走带来的固定低温症加重，但会降低意识。\n\n与所有精神叶制品一样，服用柏飞丁会累积精神叶制品耐受，并带有成瘾和过量风险。</LastAutumn_Pervitin.description>
+  <LastAutumn_Pervitin.ingestible.ingestCommandString>服用{0}</LastAutumn_Pervitin.ingestible.ingestCommandString>
+  <LastAutumn_Pervitin.ingestible.ingestReportString>正在服用{0}。</LastAutumn_Pervitin.ingestible.ingestReportString>
+</LanguageData>

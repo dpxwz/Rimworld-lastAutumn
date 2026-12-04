@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>LastAutumn_Pervitin</defName>
+    <label>pervitin</label>
+    <description>A refined psychite stimulant pressed into ration tablets. A single tablet produces a steady high that boosts mood, numbs pain, speeds up movement, and lowers minimum comfortable temperature by 30°C. Taking a second tablet pushes the user into an intense high with stronger mood elevation, near-complete pain suppression, a 60°C drop in minimum comfortable temperature, and immunity to the hypothermia buildup caused by wading through extreme snow (150-200%), at the cost of reduced consciousness.\n\nLike all psychite products, pervitin builds psychite tolerance and carries risks of addiction and overdose.</description>
+    <descriptionHyperlinks>
+      <HediffDef>LastAutumn_PervitinHigh</HediffDef>
+      <HediffDef>PsychiteTolerance</HediffDef>
+      <HediffDef>PsychiteAddiction</HediffDef>
+      <HediffDef>ChemicalDamageSevere</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/Pervitin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>400</WorkToMake>
+      <MarketValue>18</MarketValue>
+      <Mass>0.005</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <minRewardCount>10</minRewardCount>
+    <ingestible>
+      <joyKind>Chemical</joyKind>
+      <joy>0.50</joy>
+      <drugCategory>Hard</drugCategory>
+      <useEatingSpeedStat>false</useEatingSpeedStat>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>LastAutumn_PervitinHigh</hediffDef>
+          <severity>0.50</severity>
+          <toleranceChemical>Psychite</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>PsychiteTolerance</hediffDef>
+          <toleranceChemical>Psychite</toleranceChemical>
+          <severity>0.04</severity>
+          <divideByBodySize>true</divideByBodySize>
+          <multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>PsychiteRefining</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1750</displayPriority>
+    </recipeMaker>
+    <costList>
+      <PsychoidLeaves>6</PsychoidLeaves>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>Psychite</chemical>
+        <addictiveness>0.01</addictiveness>
+        <existingAddictionSeverityOffset>0.20</existingAddictionSeverityOffset>
+        <needLevelOffset>0.9</needLevelOffset>
+        <isCombatEnhancingDrug>true</isCombatEnhancingDrug>
+        <listOrder>105</listOrder>
+        <overdoseSeverityOffset>0.09~0.175</overdoseSeverityOffset>
+        <largeOverdoseChance>0.015</largeOverdoseChance>
+      </li>
+    </comps>
+    <allowedArchonexusCount>200</allowedArchonexusCount>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>LastAutumn_PervitinHigh</defName>
+    <label>pervitin high</label>
+    <labelNoun>a pervitin high</labelNoun>
+    <description>Active pervitin in the bloodstream. At mild levels (1-50%), it lifts mood, reduces pain, increases movement speed, and lowers minimum comfortable temperature by 30°C. At intense levels (51-100%), it further boosts mood, heavily suppresses pain, lowers minimum comfortable temperature by 60°C, and prevents the hypothermia buildup from walking through extreme snow (150-200%), while clouding consciousness.</description>
+    <hediffClass>Hediff_High</hediffClass>
+    <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <painFactor>0.5</painFactor>
+        <statOffsets>
+          <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.505</minSeverity>
+        <label>intense</label>
+        <extraTooltip>Immune to the hypothermia buildup caused by walking through extreme snow (150-200%).</extraTooltip>
+        <painFactor>0.1</painFactor>
+        <statOffsets>
+          <ComfyTemperatureMin>-60</ComfyTemperatureMin>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <postFactor>0.80</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>LastAutumn_PervitinHigh</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>LastAutumn_PervitinHigh</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>pervitin high (mild)</label>
+        <description>Sharp, steady, and numb to the biting chill. I can keep pushing forward.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+      <li>
+        <label>pervitin high (intense)</label>
+        <description>My pulse is roaring and the frost can't touch me, though my thoughts feel hazy and distant.</description>
+        <baseMoodEffect>25</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

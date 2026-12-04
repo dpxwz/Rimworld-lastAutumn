@@ -246,6 +246,16 @@ internal static class DeepSnowUtility
         extraDepth = deepSnow.GetExtraDepth(pawn.Position);
         return extraDepth >= MapComponent_DeepSnow.ExtremeSnowThreshold;
     }
+
+    public static bool IsImmuneToExtremeSnowHypothermia(Pawn pawn)
+    {
+        HediffDef pervitinHighDef = LastAutumnDefs.LastAutumn_PervitinHigh;
+        if (pawn?.health?.hediffSet == null || pervitinHighDef == null)
+            return false;
+
+        Hediff pervitinHigh = pawn.health.hediffSet.GetFirstHediffOfDef(pervitinHighDef);
+        return pervitinHigh != null && pervitinHigh.CurStageIndex >= 1;
+    }
 }
 
 internal static class DeepSnowReadoutContext
@@ -391,6 +401,8 @@ internal static class HediffGiver_Hypothermia_OnIntervalPassed_Patch
     {
         __state = default;
         if (!DeepSnowUtility.IsWalkingInExtremeSnow(pawn, out float extraDepth))
+            return;
+        if (DeepSnowUtility.IsImmuneToExtremeSnowHypothermia(pawn))
             return;
 
         HediffDef targetDef = pawn.RaceProps.FleshType == FleshTypeDefOf.Insectoid

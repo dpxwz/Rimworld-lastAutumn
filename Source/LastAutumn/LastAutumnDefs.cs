@@ -179,6 +179,8 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_RatkinVodka;
     public static ThingDef LastAutumn_RatkinVodkaWort;
     public static HediffDef LastAutumn_RatkinVodkaWarmth;
+    public static ThingDef LastAutumn_Pervitin;
+    public static HediffDef LastAutumn_PervitinHigh;
     public static QuestScriptDef LastAutumn_Project144Raid;
     public static WorldObjectDef LastAutumn_Project144Site;
     public static SitePartDef LastAutumn_Project144Part;
