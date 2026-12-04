@@ -2301,7 +2301,7 @@ internal static class Project144RaidPatches
 
     private static bool IsLocalCombatDefenderVsPlayer(Thing maybeDefender, Thing maybePlayer)
     {
-        if (maybeDefender is not Pawn defender || defender.IsPrisoner || maybePlayer.Faction != Faction.OfPlayer)
+        if (maybeDefender is not Pawn defender || maybePlayer.Faction?.IsPlayer != true || defender.IsPrisoner)
             return false;
 
         MapComponent_Project144Raid comp = defender.Map?.GetComponent<MapComponent_Project144Raid>();

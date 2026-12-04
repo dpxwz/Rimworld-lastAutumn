@@ -2218,7 +2218,7 @@ internal static class TransferStationPatches
 
     private static bool IsLocalCombatGuardVsPlayer(Thing maybeGuard, Thing maybePlayer)
     {
-        if (maybeGuard is not Pawn guard || maybePlayer.Faction != Faction.OfPlayer)
+        if (maybeGuard is not Pawn guard || maybePlayer.Faction?.IsPlayer != true)
             return false;
 
         return guard.GetLord()?.LordJob is LordJob_TransferStationGuard { IsCombatHostileToPlayer: true };
