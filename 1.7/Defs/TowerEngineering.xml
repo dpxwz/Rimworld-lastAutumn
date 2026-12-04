@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>LastAutumn_IndependentTowerEngineering</defName>
+    <label>independent tower engineering</label>
+    <description>Reconstruct the Academy's furnace-core drawings and learn to manufacture replacement cores locally. This is resource-intensive; salvaging an intact core is still cheaper.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites>
+      <li>LastAutumn_AdvancedHeatingFacilities</li>
+      <li>LastAutumn_PrefabricatedMaterialResearch</li>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <baseCost>3600</baseCost>
+    <techLevel>Spacer</techLevel>
+    <researchViewX>3</researchViewX>
+    <researchViewY>2</researchViewY>
+  </ResearchProjectDef>
+
+  <RecipeDef Name="LastAutumn_IndependentTowerEngineeringRecipe" Abstract="True">
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <recipeUsers><li>FabricationBench</li></recipeUsers>
+    <researchPrerequisite>LastAutumn_IndependentTowerEngineering</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="LastAutumn_IndependentTowerEngineeringRecipe">
+    <defName>LastAutumn_DraftFurnaceCoreBlueprint</defName>
+    <label>draft furnace-core blueprint</label>
+    <description>Reverse-engineer a set of furnace-core plans. The original Academy drawings are not required.</description>
+    <jobString>Drafting furnace-core plans.</jobString>
+    <workAmount>12000</workAmount>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>LastAutumn_PrefabricatedMaterial</li></thingDefs></filter>
+        <count>50</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ComponentIndustrial</li>
+        <li>LastAutumn_PrefabricatedMaterial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products><LastAutumn_EnergyTowerBlueprintCore>1</LastAutumn_EnergyTowerBlueprintCore></products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="LastAutumn_IndependentTowerEngineeringRecipe">
+    <defName>LastAutumn_FabricateEnergyTowerCore</defName>
+    <label>fabricate replacement tower core</label>
+    <description>Fabricate one replacement core for an Energy Tower. The same part fits both late construction stages.</description>
+    <jobString>Fabricating a replacement tower core.</jobString>
+    <workAmount>36000</workAmount>
+    <skillRequirements><Crafting>12</Crafting></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>16</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>120</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Uranium</li></thingDefs></filter>
+        <count>40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>ComponentSpacer</li><li>Plasteel</li><li>Uranium</li></thingDefs>
+    </fixedIngredientFilter>
+    <products><LastAutumn_EnergyTowerCore>1</LastAutumn_EnergyTowerCore></products>
+  </RecipeDef>
+</Defs>
