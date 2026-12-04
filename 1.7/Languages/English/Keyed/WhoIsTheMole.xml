@@ -17,4 +17,9 @@
   <LastAutumn_WhoIsTheMoleEscapedLabel>Mole Escaped with Intel</LastAutumn_WhoIsTheMoleEscapedLabel>
   <LastAutumn_WhoIsTheMoleEscapedShuttleText>The Kingdom mole posing as an Academy intern, {0}, departed safely aboard the pickup shuttle with evidence of your contact with the Rebel Army! Ratkin Kingdom goodwill has decreased by {1}.</LastAutumn_WhoIsTheMoleEscapedShuttleText>
   <LastAutumn_WhoIsTheMoleEscapedMapText>The Kingdom mole posing as an Academy intern, {0}, has left the colony with evidence of your contact with the Rebel Army! Ratkin Kingdom goodwill has decreased by {1}.</LastAutumn_WhoIsTheMoleEscapedMapText>
+
+  <LastAutumn_DevRevealMole>Reveal mole</LastAutumn_DevRevealMole>
+  <LastAutumn_DevRevealMoleFound>The mole for "Who Is the Mole?" is: {0}</LastAutumn_DevRevealMoleFound>
+  <LastAutumn_DevRevealMolePending>The mole for "Who Is the Mole?" (not yet accepted) is: {0}</LastAutumn_DevRevealMolePending>
+  <LastAutumn_DevRevealMoleNone>No active "Who Is the Mole?" quest.</LastAutumn_DevRevealMoleNone>
 </LanguageData>

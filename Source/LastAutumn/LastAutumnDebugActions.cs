@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using LudeonTK;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace LastAutumn;
@@ -25,33 +26,51 @@ internal static class LastAutumnDebugActions
         List<QuestScriptDef> quests = DefDatabase<QuestScriptDef>.AllDefsListForReading
             .FindAll(def => BelongsToMod(def, modPack));
         quests.Sort((a, b) => string.Compare(a.defName, b.defName, StringComparison.Ordinal));
-        foreach (QuestScriptDef questDef in quests)
+        if (quests.Count > 0)
         {
-            QuestScriptDef localDef = questDef;
-            yield return new DebugActionNode(localDef.defName)
+            var questMenu = new DebugActionNode("Trigger quest...")
             {
                 category = Category,
                 displayPriority = QuestDisplayPriority,
-                labelGetter = () => "LastAutumn_DevTriggerQuest".Translate(ResolveQuestLabel(localDef)),
-                visibilityGetter = CanTriggerInCurrentGameState,
-                action = () => TriggerQuestBypassingPreconditions(localDef)
+                labelGetter = () => "LastAutumn_DevTriggerQuestMenu".Translate(),
+                visibilityGetter = CanTriggerInCurrentGameState
             };
+            foreach (QuestScriptDef questDef in quests)
+            {
+                QuestScriptDef localDef = questDef;
+                questMenu.AddChild(new DebugActionNode(localDef.defName)
+                {
+                    labelGetter = () => ResolveQuestLabel(localDef),
+                    visibilityGetter = CanTriggerInCurrentGameState,
+                    action = () => TriggerQuestBypassingPreconditions(localDef)
+                });
+            }
+            yield return questMenu;
         }
 
         List<IncidentDef> incidents = DefDatabase<IncidentDef>.AllDefsListForReading
             .FindAll(def => BelongsToMod(def, modPack));
         incidents.Sort((a, b) => string.Compare(a.defName, b.defName, StringComparison.Ordinal));
-        foreach (IncidentDef incidentDef in incidents)
+        if (incidents.Count > 0)
         {
-            IncidentDef localDef = incidentDef;
-            yield return new DebugActionNode(localDef.defName)
+            var incidentMenu = new DebugActionNode("Trigger event...")
             {
                 category = Category,
                 displayPriority = IncidentDisplayPriority,
-                labelGetter = () => "LastAutumn_DevTriggerIncident".Translate(ResolveIncidentLabel(localDef)),
-                visibilityGetter = CanTriggerInCurrentGameState,
-                action = () => TriggerIncidentBypassingPreconditions(localDef)
+                labelGetter = () => "LastAutumn_DevTriggerIncidentMenu".Translate(),
+                visibilityGetter = CanTriggerInCurrentGameState
             };
+            foreach (IncidentDef incidentDef in incidents)
+            {
+                IncidentDef localDef = incidentDef;
+                incidentMenu.AddChild(new DebugActionNode(localDef.defName)
+                {
+                    labelGetter = () => ResolveIncidentLabel(localDef),
+                    visibilityGetter = CanTriggerInCurrentGameState,
+                    action = () => TriggerIncidentBypassingPreconditions(localDef)
+                });
+            }
+            yield return incidentMenu;
         }
 
         yield return new DebugActionNode("LastAutumn_ReplayWhiteoutArrival")
@@ -71,6 +90,71 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = TriggerWhiteoutGustSurge
         };
+    }
+
+    [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]
+    private static DebugActionNode RevealMole()
+    {
+        return new DebugActionNode
+        {
+            action = RevealCurrentMole,
+            labelGetter = () => "LastAutumn_DevRevealMole".Translate()
+        };
+    }
+
+    private static void RevealCurrentMole()
+    {
+        if (Find.QuestManager == null || LastAutumnDefs.LastAutumn_WhoIsTheMole == null)
+            return;
+
+        var ongoing = new List<(Quest quest, Pawn mole)>();
+        var pending = new List<(Quest quest, Pawn mole)>();
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest == null || quest.root != LastAutumnDefs.LastAutumn_WhoIsTheMole)
+                continue;
+
+            Pawn mole = quest.GetFirstPartOfType<QuestPart_WhoIsTheMole>()?.Mole;
+            if (mole == null)
+                continue;
+
+            if (quest.State == QuestState.Ongoing)
+                ongoing.Add((quest, mole));
+            else if (quest.State == QuestState.NotYetAccepted)
+                pending.Add((quest, mole));
+        }
+
+        List<(Quest quest, Pawn mole)> targets = ongoing.Count > 0 ? ongoing : pending;
+        if (targets.Count == 0)
+        {
+            Messages.Message("LastAutumn_DevRevealMoleNone".Translate(),
+                MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        bool jumped = false;
+        for (int i = 0; i < targets.Count; i++)
+        {
+            (Quest quest, Pawn mole) = targets[i];
+            string moleLabel = mole.Name?.ToStringFull ?? mole.LabelCap.ToString();
+            GlobalTargetInfo target = mole.Dead && mole.Corpse != null
+                ? new GlobalTargetInfo(mole.Corpse)
+                : new GlobalTargetInfo(mole);
+            LookTargets lookTargets = target.IsValid ? new LookTargets(target) : LookTargets.Invalid;
+            string textKey = quest.State == QuestState.NotYetAccepted
+                ? "LastAutumn_DevRevealMolePending"
+                : "LastAutumn_DevRevealMoleFound";
+            Messages.Message(textKey.Translate(moleLabel), lookTargets,
+                MessageTypeDefOf.TaskCompletion, historical: false);
+
+            if (!jumped && CameraJumper.CanJump(target))
+            {
+                CameraJumper.TryJumpAndSelect(target);
+                jumped = true;
+            }
+        }
     }
 
     private static void ReplayWhiteoutArrivalSweep()

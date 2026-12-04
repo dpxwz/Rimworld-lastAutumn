@@ -17,4 +17,9 @@
   <LastAutumn_WhoIsTheMoleEscapedLabel>内鬼带走了情报</LastAutumn_WhoIsTheMoleEscapedLabel>
   <LastAutumn_WhoIsTheMoleEscapedShuttleText>混在工程院实习生中的王国内鬼 {0} 已乘坐穿梭机照常离开，并将你与起义军暗中联络的证据带回了王都！鼠族王国的好感度下降了 {1} 点。</LastAutumn_WhoIsTheMoleEscapedShuttleText>
   <LastAutumn_WhoIsTheMoleEscapedMapText>混在工程院实习生中的王国内鬼 {0} 已经离开殖民地，并将你与起义军暗中联络的证据带回了王都！鼠族王国的好感度下降了 {1} 点。</LastAutumn_WhoIsTheMoleEscapedMapText>
+
+  <LastAutumn_DevRevealMole>揭示内鬼</LastAutumn_DevRevealMole>
+  <LastAutumn_DevRevealMoleFound>「谁是内鬼？」的内鬼是：{0}</LastAutumn_DevRevealMoleFound>
+  <LastAutumn_DevRevealMolePending>「谁是内鬼？」（未接受）的内鬼是：{0}</LastAutumn_DevRevealMolePending>
+  <LastAutumn_DevRevealMoleNone>当前没有进行中的「谁是内鬼？」任务。</LastAutumn_DevRevealMoleNone>
 </LanguageData>

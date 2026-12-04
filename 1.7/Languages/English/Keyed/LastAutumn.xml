@@ -29,6 +29,8 @@
   <LastAutumn_DevSetConcealmentMax>Set concealment to chapter max</LastAutumn_DevSetConcealmentMax>
   <LastAutumn_DevSetConcealmentMin>Set concealment to chapter min</LastAutumn_DevSetConcealmentMin>
   <LastAutumn_DevConcealmentStatus>Concealment: {0} (chapter bounds {1} – {2}, raid strength {3})</LastAutumn_DevConcealmentStatus>
+  <LastAutumn_DevTriggerQuestMenu>Trigger quest...</LastAutumn_DevTriggerQuestMenu>
+  <LastAutumn_DevTriggerIncidentMenu>Trigger event...</LastAutumn_DevTriggerIncidentMenu>
   <LastAutumn_DevTriggerQuest>Trigger quest: {0}</LastAutumn_DevTriggerQuest>
   <LastAutumn_DevTriggerIncident>Trigger event: {0}</LastAutumn_DevTriggerIncident>
   <LastAutumn_DevTriggerFailed>Failed to trigger {0}.</LastAutumn_DevTriggerFailed>
