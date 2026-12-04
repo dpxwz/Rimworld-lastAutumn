@@ -22,4 +22,14 @@
   <LastAutumn_DevRevealMoleFound>「谁是内鬼？」的内鬼是：{0}</LastAutumn_DevRevealMoleFound>
   <LastAutumn_DevRevealMolePending>「谁是内鬼？」（未接受）的内鬼是：{0}</LastAutumn_DevRevealMolePending>
   <LastAutumn_DevRevealMoleNone>当前没有进行中的「谁是内鬼？」任务。</LastAutumn_DevRevealMoleNone>
+
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line1>哈哈哈，干得漂亮啊指挥官，下手够利索的</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line1>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line2>王都的接应穿梭机少拉回去一个人，可工程院那边签收实习回执的时候愣是连个屁都不敢放</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line2>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line3>也是，总不能让他们发份红头文件质问你“怎么把我们偷偷塞进去的探子给办了”吧？哑巴吃黄连，活该</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line3>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line4>看来 143 工程的眼睛挺尖的嘛。行了，这回风波算平了，咱们这条加密线暂时又能安生一阵子</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line4>
+
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line1>……真有你的啊，指挥官</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line1>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line2>四个刚出校门的小菜鸟里藏着个探子，我都把线报喂到你嘴边了，结果还是让对方大摇大摆把情报带回王都了</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line2>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line3>现在王都那边看 143 工程的眼神估计跟防贼一样，好感度掉得肉疼吧？</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line3>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line4>行吧，事已至此吐槽也没用。下回手脚放利索点，眼神擦亮些——要是连咱们的老底都被抖出去，可就不是扣点好感这么简单了</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line4>
 </LanguageData>

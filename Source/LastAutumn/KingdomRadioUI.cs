@@ -710,6 +710,40 @@ public sealed class Dialog_KingdomRadio : Window
                 else
                     ShowRebelContactStart(campaign, comms);
                 break;
+
+            case KingdomSpecialCommsKind.RoyalHearingHints:
+                if (isOpening)
+                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                AddResumableCommsLines(campaign, comms, RoyalHearingHintsLineKeys, TextTone.Normal,
+                    () => AppendRoyalHearingOptions(campaign));
+                break;
+
+            case KingdomSpecialCommsKind.SnowpiercerCompleted:
+                if (isOpening)
+                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                AddResumableCommsLines(campaign, comms, SnowpiercerCompletedLineKeys, TextTone.Normal,
+                    () => AppendRoyalHearingOptions(campaign));
+                break;
+
+            case KingdomSpecialCommsKind.ConcealmentBelowHalf:
+                if (isOpening)
+                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                AddResumableCommsLines(campaign, comms, ConcealmentBelowHalfLineKeys, TextTone.Normal,
+                    () => AppendRoyalHearingOptions(campaign));
+                break;
+
+            case KingdomSpecialCommsKind.DoubleAgentProbe:
+                if (isOpening)
+                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                ShowDoubleAgentProbeStart(campaign, comms);
+                break;
+
+            case KingdomSpecialCommsKind.Chapter4DeadManSwitch:
+                if (isOpening)
+                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                AddResumableCommsLines(campaign, comms, Chapter4DeadManSwitchLineKeys, TextTone.Normal,
+                    () => AppendRoyalHearingOptions(campaign));
+                break;
         }
     }
 
@@ -749,6 +783,46 @@ public sealed class Dialog_KingdomRadio : Window
         "LastAutumn_SpecialComms_IntroMetaHints_Detail23"
     };
 
+    private static readonly string[] RoyalHearingHintsLineKeys =
+    {
+        "LastAutumn_SpecialComms_RoyalHearingHints_Line1",
+        "LastAutumn_SpecialComms_RoyalHearingHints_Line2",
+        "LastAutumn_SpecialComms_RoyalHearingHints_Line3",
+        "LastAutumn_SpecialComms_RoyalHearingHints_Line4",
+        "LastAutumn_SpecialComms_RoyalHearingHints_Line5",
+        "LastAutumn_SpecialComms_RoyalHearingHints_Line6"
+    };
+
+    private static readonly string[] SnowpiercerCompletedLineKeys =
+    {
+        "LastAutumn_SpecialComms_SnowpiercerCompleted_Line1",
+        "LastAutumn_SpecialComms_SnowpiercerCompleted_Line2",
+        "LastAutumn_SpecialComms_SnowpiercerCompleted_Line3",
+        "LastAutumn_SpecialComms_SnowpiercerCompleted_Line4",
+        "LastAutumn_SpecialComms_SnowpiercerCompleted_Line5",
+        "LastAutumn_SpecialComms_SnowpiercerCompleted_Line6"
+    };
+
+    private static readonly string[] ConcealmentBelowHalfLineKeys =
+    {
+        "LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1",
+        "LastAutumn_SpecialComms_ConcealmentBelowHalf_Line2",
+        "LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3",
+        "LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4",
+        "LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5",
+        "LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6"
+    };
+
+    private static readonly string[] Chapter4DeadManSwitchLineKeys =
+    {
+        "LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line1",
+        "LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line2",
+        "LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line3",
+        "LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line4",
+        "LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5",
+        "LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6"
+    };
+
     private void ShowIntroHazelnut(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
     {
         AddResumableCommsLines(campaign, comms, IntroHazelnutLineKeys, TextTone.Normal);
@@ -781,12 +855,13 @@ public sealed class Dialog_KingdomRadio : Window
     }
 
     private void AddResumableCommsLines(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms,
-        string[] lineKeys, TextTone tone)
+        string[] lineKeys, TextTone tone, Action onCompleted = null)
     {
         int startIndex = comms.ResumeLineIndex;
         if (startIndex >= lineKeys.Length)
         {
             campaign.CompleteSpecialComms(comms);
+            onCompleted?.Invoke();
             return;
         }
 
@@ -799,9 +874,47 @@ public sealed class Dialog_KingdomRadio : Window
                 if (comms.ResumeLineIndex < nextIndex)
                     comms.ResumeLineIndex = nextIndex;
                 if (isLast)
+                {
                     campaign.CompleteSpecialComms(comms);
+                    onCompleted?.Invoke();
+                }
             });
         }
+    }
+
+    private void ShowDoubleAgentProbeStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
+    {
+        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro1".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro2".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro3".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro4".Translate(), TextTone.Normal);
+        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro5".Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_SpecialComms_DoubleAgentProbe_Opt1".Translate(), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply2".Translate(), TextTone.Normal);
+            AppendRoyalHearingOptions(campaign);
+        });
+
+        AddOption(groupId, "LastAutumn_SpecialComms_DoubleAgentProbe_Opt2".Translate(), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply2".Translate(), TextTone.Normal);
+            AppendRoyalHearingOptions(campaign);
+        });
+
+        AddOption(groupId, "LastAutumn_SpecialComms_DoubleAgentProbe_Opt3".Translate(), () =>
+        {
+            campaign.CompleteSpecialComms(comms);
+            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply1".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply2".Translate(), TextTone.Normal);
+            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply3".Translate(), TextTone.Normal);
+            AppendRoyalHearingOptions(campaign);
+        });
     }
 
     private void ShowDeserterCompletedStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)

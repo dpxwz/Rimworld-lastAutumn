@@ -9,7 +9,10 @@ public enum RebelSpecialCommsKind
     GhostParcelIntact = 2,
     GhostParcelOpened = 3,
     GhostParcelIncomplete = 4,
-    WhoIsTheMoleAlert = 5
+    WhoIsTheMoleAlert = 5,
+    GrayAccompliceSucceeded = 6,
+    WhoIsTheMoleSuccess = 7,
+    WhoIsTheMoleFailed = 8
 }
 
 public sealed class PendingRebelSpecialComms : IExposable

@@ -179,6 +179,7 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
     private JobDef lastEspionageJobDef;
     private bool moleRemovedFromShuttle;
     private bool moleEscapedPenaltyApplied;
+    private bool outcomeCommsQueued;
 
     internal Pawn Mole => mole;
     internal int NextEspionageTick => nextEspionageTick;
@@ -444,7 +445,20 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
         base.Cleanup();
 
         // Remove any unread alert from the rebel radio if the quest has already ended.
-        Current.Game?.GetComponent<LastAutumnCampaign>()?.RemovePendingRebelSpecialComms(RebelSpecialCommsKind.WhoIsTheMoleAlert);
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        campaign?.RemovePendingRebelSpecialComms(RebelSpecialCommsKind.WhoIsTheMoleAlert);
+
+        if (!outcomeCommsQueued && quest != null && quest.EverAccepted &&
+            (quest.State == QuestState.EndedSuccess || quest.State == QuestState.EndedFailed) &&
+            (radioAlertSent || moleEscapedPenaltyApplied))
+        {
+            outcomeCommsQueued = true;
+            bool moleNeutralized = !moleEscapedPenaltyApplied &&
+                (mole == null || mole.Dead || mole.Destroyed || mole.IsPrisoner || mole.IsPrisonerOfColony);
+            bool moleStopped = !moleEscapedPenaltyApplied &&
+                (quest.State == QuestState.EndedSuccess || moleNeutralized);
+            campaign?.NotifyWhoIsTheMoleOutcome(moleStopped);
+        }
 
         // If the mole is still an untouched free guest when the quest ends (e.g., quest failed), make them leave
         // without touching arrested or recruited pawns.
@@ -483,6 +497,7 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
         Scribe_Defs.Look(ref lastEspionageJobDef, "lastEspionageJobDef");
         Scribe_Values.Look(ref moleRemovedFromShuttle, "moleRemovedFromShuttle");
         Scribe_Values.Look(ref moleEscapedPenaltyApplied, "moleEscapedPenaltyApplied");
+        Scribe_Values.Look(ref outcomeCommsQueued, "outcomeCommsQueued");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {

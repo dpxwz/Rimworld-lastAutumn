@@ -107,6 +107,33 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6"
     };
 
+    private static readonly string[] GrayAccompliceSucceededLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line1",
+        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line2",
+        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line3",
+        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line4",
+        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line5",
+        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line6",
+        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line7"
+    };
+
+    private static readonly string[] WhoIsTheMoleSuccessLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line1",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line2",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line3",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line4"
+    };
+
+    private static readonly string[] WhoIsTheMoleFailedLineKeys =
+    {
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line1",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line2",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line3",
+        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line4"
+    };
+
     private static readonly string[] BlindSpotRelayOfferLineKeys =
     {
         "LastAutumn_BlindSpotRelay_Offer_Line1",
@@ -263,6 +290,18 @@ public sealed class Dialog_RebelRadio : Window
 
             case RebelSpecialCommsKind.WhoIsTheMoleAlert:
                 AddResumableCommsLines(campaign, comms, WhoIsTheMoleAlertLineKeys, TextTone.Normal);
+                break;
+
+            case RebelSpecialCommsKind.GrayAccompliceSucceeded:
+                AddResumableCommsLines(campaign, comms, GrayAccompliceSucceededLineKeys, TextTone.Normal);
+                break;
+
+            case RebelSpecialCommsKind.WhoIsTheMoleSuccess:
+                AddResumableCommsLines(campaign, comms, WhoIsTheMoleSuccessLineKeys, TextTone.Normal);
+                break;
+
+            case RebelSpecialCommsKind.WhoIsTheMoleFailed:
+                AddResumableCommsLines(campaign, comms, WhoIsTheMoleFailedLineKeys, TextTone.Normal);
                 break;
         }
     }

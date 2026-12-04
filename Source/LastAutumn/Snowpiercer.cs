@@ -581,6 +581,7 @@ public sealed class QuestPart_Snowpiercer : QuestPartActivable
             relatedFaction: kingdom,
             quest: quest);
 
+        Current.Game?.GetComponent<LastAutumnCampaign>()?.NotifySnowpiercerCompleted(quest, variant);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
     }
 

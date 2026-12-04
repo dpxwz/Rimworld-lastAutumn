@@ -107,6 +107,8 @@ public sealed class LastAutumnConcealment : GameComponent
         {
             concealment = Mathf.Clamp01(concealment);
         }
+
+        CheckConcealmentMilestones();
     }
 
     public override void GameComponentTick()
@@ -116,6 +118,7 @@ public sealed class LastAutumnConcealment : GameComponent
 
         float delta = DailyNetChange * ((float)UpdateIntervalTicks / GenDate.TicksPerDay);
         concealment = Mathf.Clamp(concealment + delta, MinConcealment, MaxConcealment);
+        CheckConcealmentMilestones();
     }
 
     public float ChangeConcealment(float delta)
@@ -123,6 +126,7 @@ public sealed class LastAutumnConcealment : GameComponent
         float before = concealment;
         concealment = Mathf.Clamp(concealment + delta, MinConcealment, MaxConcealment);
         initialized = true;
+        CheckConcealmentMilestones();
         return concealment - before;
     }
 
@@ -130,6 +134,7 @@ public sealed class LastAutumnConcealment : GameComponent
     {
         concealment = Mathf.Clamp(value, MinConcealment, MaxConcealment);
         initialized = true;
+        CheckConcealmentMilestones();
         return concealment;
     }
 
@@ -147,6 +152,16 @@ public sealed class LastAutumnConcealment : GameComponent
         {
             ClampToBounds(chapter.minConcealment, chapter.maxConcealment);
         }
+
+        CheckConcealmentMilestones();
+    }
+
+    private void CheckConcealmentMilestones()
+    {
+        if (!enabled || !initialized || concealment >= 0.4999f)
+            return;
+
+        Current.Game?.GetComponent<LastAutumnCampaign>()?.NotifyConcealmentDroppedBelowHalf();
     }
 
     private void ClampToBounds(float min, float max)

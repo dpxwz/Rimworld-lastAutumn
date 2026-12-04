@@ -10,7 +10,12 @@ public enum KingdomSpecialCommsKind
     DeserterExpired = 3,
     IntroHazelnut = 4,
     IntroMetaHints = 5,
-    RebelContact = 6
+    RebelContact = 6,
+    RoyalHearingHints = 7,
+    SnowpiercerCompleted = 8,
+    ConcealmentBelowHalf = 9,
+    DoubleAgentProbe = 10,
+    Chapter4DeadManSwitch = 11
 }
 
 public enum RebelContactChoice

@@ -22,4 +22,14 @@
   <LastAutumn_DevRevealMoleFound>The mole for "Who Is the Mole?" is: {0}</LastAutumn_DevRevealMoleFound>
   <LastAutumn_DevRevealMolePending>The mole for "Who Is the Mole?" (not yet accepted) is: {0}</LastAutumn_DevRevealMolePending>
   <LastAutumn_DevRevealMoleNone>No active "Who Is the Mole?" quest.</LastAutumn_DevRevealMoleNone>
+
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line1>Hah, clean work, Commander—you didn't hesitate for a second.</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line1>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line2>The capital's pickup shuttle flew home one intern short, and the Academy signed off on the internship report without daring to make a peep.</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line2>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line3>Figures—what are they going to do, send an official memo asking why you neutralized their covert spy? They had to swallow it whole.</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line3>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line4>Sharp eyes over at Project 143. That settles this scare—our encrypted line should stay quiet for a while longer.</LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line4>
+
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line1>...Unbelievable, Commander.</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line1>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line2>One spy hiding among four fresh-faced academy kids—I practically handed you the tip on a silver platter, and you still let them stroll right back to the capital with the intel.</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line2>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line3>The capital must be glaring at Project 143 like a pack of hawks right now. That goodwill hit had to sting, huh?</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line3>
+  <LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line4>Well, no use crying over spilled milk. Keep your eyes sharper next time—if our whole operation gets blown, a dip in goodwill will be the least of our problems.</LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line4>
 </LanguageData>

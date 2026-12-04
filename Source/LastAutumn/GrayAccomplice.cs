@@ -631,7 +631,7 @@ public sealed class QuestPart_GrayAccomplice : QuestPartActivable
             relatedFaction: rebels ?? LastAutumnCampaign.FindRebelFaction(),
             quest: quest);
 
-        NotifyCampaignResolvedOnce();
+        NotifyCampaignResolvedOnce(succeeded: true);
         if (quest?.State == QuestState.Ongoing)
             quest.End(QuestEndOutcome.Success, sendLetter: false);
         Disable();
@@ -748,13 +748,13 @@ public sealed class QuestPart_GrayAccomplice : QuestPartActivable
         return true;
     }
 
-    private void NotifyCampaignResolvedOnce()
+    private void NotifyCampaignResolvedOnce(bool succeeded = false)
     {
         if (campaignNotified)
             return;
 
         campaignNotified = true;
-        Current.Game?.GetComponent<LastAutumnCampaign>()?.NotifyGrayAccompliceResolved(quest);
+        Current.Game?.GetComponent<LastAutumnCampaign>()?.NotifyGrayAccompliceResolved(quest, succeeded);
     }
 
     public override void Cleanup()
