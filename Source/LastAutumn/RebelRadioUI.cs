@@ -154,6 +154,23 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_SwitchThePrince_Decline_Line3"
     };
 
+    private static readonly string[] Project144RaidOfferLineKeys =
+    {
+        "LastAutumn_Project144Raid_Offer_Line1",
+        "LastAutumn_Project144Raid_Offer_Line2",
+        "LastAutumn_Project144Raid_Offer_Line3",
+        "LastAutumn_Project144Raid_Offer_Line4",
+        "LastAutumn_Project144Raid_Offer_Line5",
+        "LastAutumn_Project144Raid_Offer_Line6",
+        "LastAutumn_Project144Raid_Offer_Line7"
+    };
+
+    private static readonly string[] Project144RaidAcceptLineKeys =
+    {
+        "LastAutumn_Project144Raid_Accept_Line1",
+        "LastAutumn_Project144Raid_Accept_Line2"
+    };
+
     private const int ActionButtonCount = 5;
     private const float HeaderHeight = 32f;
     private const float ButtonBarHeight = 52f;
@@ -501,6 +518,10 @@ public sealed class Dialog_RebelRadio : Window
             case RebelQuestOfferKind.SwitchThePrince:
                 PresentSwitchThePrinceOffer(campaign);
                 return;
+
+            case RebelQuestOfferKind.Project144Raid:
+                PresentProject144RaidOffer(campaign);
+                return;
         }
 
         AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
@@ -564,6 +585,22 @@ public sealed class Dialog_RebelRadio : Window
         {
             for (int i = 0; i < SwitchThePrinceDeclineLineKeys.Length; i++)
                 AddText(SwitchThePrinceDeclineLineKeys[i].Translate(), TextTone.Normal);
+        });
+    }
+
+    private void PresentProject144RaidOffer(LastAutumnCampaign campaign)
+    {
+        for (int i = 0; i < Project144RaidOfferLineKeys.Length; i++)
+            AddText(Project144RaidOfferLineKeys[i].Translate(), TextTone.Normal);
+
+        // Player can only accept and trigger the Project 144 Raid quest.
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_Project144Raid_OptAccept".Translate(), () =>
+        {
+            for (int i = 0; i < Project144RaidAcceptLineKeys.Length; i++)
+                AddText(Project144RaidAcceptLineKeys[i].Translate(), TextTone.Normal);
+
+            campaign.TryStartProject144RaidQuest(radioComp?.parent?.Map);
         });
     }
 

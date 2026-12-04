@@ -17,8 +17,25 @@ public sealed class PermanentEnemyFactions : DefModExtension
         return HasPermanentEnemy(a, b) || HasPermanentEnemy(b, a);
     }
 
+    internal static bool IsRebelLockedHostileToPlayer(Faction a, Faction b)
+    {
+        if (a == null || b == null || a == b)
+            return false;
+
+        if (!(Current.Game?.GetComponent<LastAutumnCampaign>()?.RebelPermanentlyHostileToPlayer == true))
+            return false;
+
+        FactionDef rebelDef = LastAutumnDefs.LastAutumn_RatkinRebelArmy
+            ?? DefDatabase<FactionDef>.GetNamedSilentFail("LastAutumn_RatkinRebelArmy");
+        if (rebelDef == null)
+            return false;
+
+        return (a.IsPlayer && b.def == rebelDef) || (b.IsPlayer && a.def == rebelDef);
+    }
+
     internal static bool ArePermanentlyHostile(Faction a, Faction b) =>
-        a != null && b != null && a != b && ArePermanentlyHostile(a.def, b.def);
+        a != null && b != null && a != b &&
+        (ArePermanentlyHostile(a.def, b.def) || IsRebelLockedHostileToPlayer(a, b));
 
     private static bool HasPermanentEnemy(FactionDef source, FactionDef target)
     {

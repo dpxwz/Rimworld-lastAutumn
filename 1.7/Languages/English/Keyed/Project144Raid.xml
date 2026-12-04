@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_Project144RaidName>Project 144 Raid</LastAutumn_Project144RaidName>
+  <LastAutumn_Project144RaidDescription>By intercepting Ratkin Kingdom transmissions, the Ratkin Rebel Army has concluded that a catastrophic super-blizzard is approaching—far beyond what any rebel hideout can survive. Their only way out is to seize a Kingdom-controlled energy tower colony: Project 144.\n\nThey have asked {0} to assist in the assault. In return, once Project 144 is captured, you will be free to plunder its stockpiles—including two energy tower cores.\n\nIf you are not hostile with the Ratkin Kingdom and have not yet entered Project 144, you may also report the rebel plan through the Kingdom communications radio to earn substantial Kingdom contribution and goodwill—permanently turning the Ratkin Rebel Army hostile.\n\nThis quest has no fixed timer, but will automatically expire once Chapter 5 begins.</LastAutumn_Project144RaidDescription>
+
+  <LastAutumn_Project144Raid_Offer_Line1>Good timing. We've run out of room to play it safe.</LastAutumn_Project144Raid_Offer_Line1>
+  <LastAutumn_Project144Raid_Offer_Line2>From intercepted Kingdom weather traffic, a catastrophic super-blizzard is coming—far beyond what any of our underground bases can withstand.</LastAutumn_Project144Raid_Offer_Line2>
+  <LastAutumn_Project144Raid_Offer_Line3>If we stay where we are, everyone freezes to death.</LastAutumn_Project144Raid_Offer_Line3>
+  <LastAutumn_Project144Raid_Offer_Line4>Our only way out is to seize a Kingdom energy tower colony—Project 144—before the storm hits.</LastAutumn_Project144Raid_Offer_Line4>
+  <LastAutumn_Project144Raid_Offer_Line5>We need your people inside to help us take it.</LastAutumn_Project144Raid_Offer_Line5>
+  <LastAutumn_Project144Raid_Offer_Line6>Once Project 144 falls, you can plunder its stockpiles—take everything you can carry, including their energy tower cores. All we need is the tower itself.</LastAutumn_Project144Raid_Offer_Line6>
+  <LastAutumn_Project144Raid_Offer_Line7>We're transmitting the coordinates to Project 144 now. Don't let us down.</LastAutumn_Project144Raid_Offer_Line7>
+  <LastAutumn_Project144Raid_OptAccept>Understood. Send over the coordinates for Project 144</LastAutumn_Project144Raid_OptAccept>
+  <LastAutumn_Project144Raid_Accept_Line1>Coordinates uploaded. Our strike force is standing by near the perimeter.</LastAutumn_Project144Raid_Accept_Line1>
+  <LastAutumn_Project144Raid_Accept_Line2>Once your team enters Project 144, we'll brief you on the ground situation immediately. Make sure you move before the storm closes in.</LastAutumn_Project144Raid_Accept_Line2>
+
+  <LastAutumn_Project144_KingdomOptReport>Report rebel plan</LastAutumn_Project144_KingdomOptReport>
+  <LastAutumn_Project144_KingdomReportConfirmPrompt>Warning: Reporting the Ratkin Rebel Army's plan to assault Project 144 will immediately end the quest, reward you with Kingdom contribution and goodwill, and permanently lock the Ratkin Rebel Army as hostile.</LastAutumn_Project144_KingdomReportConfirmPrompt>
+  <LastAutumn_Project144_KingdomOptReportConfirm>Confirm report: turn over the rebel assault plan on Project 144 to the Kingdom</LastAutumn_Project144_KingdomOptReportConfirm>
+  <LastAutumn_Project144_KingdomOptReportCancel>Cancel and keep silent for now</LastAutumn_Project144_KingdomOptReportCancel>
+  <LastAutumn_Project144_KingdomReportReply1>...Confirmed. Command has received the full rebel assault timetable and target coordinates for Project 144.</LastAutumn_Project144_KingdomReportReply1>
+  <LastAutumn_Project144_KingdomReportReply2>Garrison defenses are already being reinforced. The Kingdom will not forget this act of loyalty.</LastAutumn_Project144_KingdomReportReply2>
+  <LastAutumn_Project144_KingdomReportReply3>Reward granted: +{0} Kingdom contribution, +{1} Ratkin Kingdom goodwill. The Ratkin Rebel Army is now permanently hostile.</LastAutumn_Project144_KingdomReportReply3>
+  <LastAutumn_Project144_KingdomReportCancelled>Transmission withheld. Channel remains open.</LastAutumn_Project144_KingdomReportCancelled>
+  <LastAutumn_Project144_KingdomReportUnavailable>This report option is no longer available.</LastAutumn_Project144_KingdomReportUnavailable>
+
+  <LastAutumn_Project144BetrayalLetterLabel>Rebel plan reported to the Kingdom</LastAutumn_Project144BetrayalLetterLabel>
+  <LastAutumn_Project144BetrayalLetterText>You reported the Ratkin Rebel Army's plan to seize Project 144 to the Ratkin Kingdom.\n\nIn recognition of this critical intelligence, the Kingdom awarded you {0} Kingdom contribution and +{1} goodwill. However, the Ratkin Rebel Army learned of your betrayal and is now permanently hostile to your colony.</LastAutumn_Project144BetrayalLetterText>
+
+  <LastAutumn_Project144ExpiredChapter5Label>Quest expired: Project 144 Raid</LastAutumn_Project144ExpiredChapter5Label>
+  <LastAutumn_Project144ExpiredChapter5Text>With Chapter 5 underway and the super-blizzard closing in, the window to raid Project 144 has passed. The quest has automatically expired.</LastAutumn_Project144ExpiredChapter5Text>
+
+  <LastAutumn_Project144EntryBriefingLabel>Rebel Intel: Project 144</LastAutumn_Project144EntryBriefingLabel>
+  <LastAutumn_Project144EntryBriefingText>Rebel command has established contact now that your squad is inside Project 144. Read carefully:\n\n1. Dead Man's Switch: One of the 15 Ratkin defenders wears a dead man's switch at her waist. If she dies—or if the switch leaves her body (such as being stripped)—it will immediately detonate and destroy the energy tower, ruining the entire operation. Locate her and keep her alive and under control.\n\n2. Four Kingdom Comms Radios: There are 4 Kingdom communications radios inside the compound. If even one remains intact and unhacked when the assault begins, the Kingdom will detect both the raid and your involvement, triggering a 1-hour reinforcement countdown and drastically slashing your Kingdom goodwill.\n\n3. Assault Timetable: The Ratkin Rebel Army strike force will launch its attack in 12 hours.\n\nNote: Reforming caravans is disabled until the mission is completed (or fails on site). Walking off the map edge early with all colonists will fail the quest.</LastAutumn_Project144EntryBriefingText>
+
+  <LastAutumn_Project144CaughtTamperingMsg>Warning: {0} caught {1} hacking or damaging Project 144 facilities! Ratkin Kingdom goodwill dropped by {2}.</LastAutumn_Project144CaughtTamperingMsg>
+
+  <LastAutumn_Project144AssaultExposedLabel>Kingdom alerted! Reinforcements inbound</LastAutumn_Project144AssaultExposedLabel>
+  <LastAutumn_Project144AssaultExposedText>The Ratkin Rebel Army strike force has begun its assault on Project 144!\n\nBecause {0} Kingdom communications radio(s) remained operational, the garrison broadcast an emergency alert exposing both the rebel plan and your involvement. Ratkin Kingdom goodwill has plummeted to hostile levels, and subterranean Kingdom reinforcements will arrive in 1 hour!</LastAutumn_Project144AssaultExposedText>
+
+  <LastAutumn_Project144AssaultStartedLabel>Rebel assault has begun</LastAutumn_Project144AssaultStartedLabel>
+  <LastAutumn_Project144AssaultStartedText>The 20-strong Ratkin Rebel Army assault force has entered Project 144! With all 4 Kingdom communications radios neutralized, the garrison could not summon reinforcements. Help them neutralize all remaining defenders—and keep the dead man's switch carrier alive!</LastAutumn_Project144AssaultStartedText>
+
+  <LastAutumn_Project144TunnelIncomingLabel>Kingdom subterranean reinforcements</LastAutumn_Project144TunnelIncomingLabel>
+  <LastAutumn_Project144TunnelIncomingText>Seismic tremors shake Project 144! A Ratkin Kingdom drill-tunnel reinforcement squad is breaching up from underground!</LastAutumn_Project144TunnelIncomingText>
+
+  <LastAutumn_Project144VictoryLabel>Project 144 captured</LastAutumn_Project144VictoryLabel>
+  <LastAutumn_Project144VictoryText>All Project 144 defenders and any Kingdom reinforcements have been neutralized! The Ratkin Rebel Army has secured the energy tower.\n\nYou may now plunder the colony's stockpiles and reform your caravan once ready. Ratkin Rebel Army goodwill increased by {0}.\n\nWarning: Until you leave the map, the dead man's switch remains armed—do not let its carrier die or strip the switch from her body!</LastAutumn_Project144VictoryText>
+
+  <LastAutumn_Project144FailTowerDestroyedLabel>Energy tower destroyed!</LastAutumn_Project144FailTowerDestroyedLabel>
+  <LastAutumn_Project144FailTowerDetachedText>The dead man's switch was removed from its carrier's body and immediately detonated, obliterating Project 144's energy tower!\n\nThe rebel operation has failed. Ratkin Rebel Army goodwill dropped by {0}. You may leave via the map edge or reform your caravan once the area is safe.</LastAutumn_Project144FailTowerDetachedText>
+  <LastAutumn_Project144FailTowerCarrierDeadText>The defender carrying the dead man's switch has died! The failsafe immediately detonated and obliterated Project 144's energy tower!\n\nThe rebel operation has failed. Ratkin Rebel Army goodwill dropped by {0}. You may leave via the map edge or reform your caravan once the area is safe.</LastAutumn_Project144FailTowerCarrierDeadText>
+  <LastAutumn_Project144PostVictoryDetachedText>The dead man's switch was removed from its carrier's body before you left Project 144, triggering the failsafe explosion and obliterating the energy tower!</LastAutumn_Project144PostVictoryDetachedText>
+  <LastAutumn_Project144PostVictoryCarrierDeadText>The defender carrying the dead man's switch died before you left Project 144, triggering the failsafe explosion and obliterating the energy tower!</LastAutumn_Project144PostVictoryCarrierDeadText>
+
+  <LastAutumn_Project144FailRebelsWipedLabel>Quest failed: Rebel force wiped out</LastAutumn_Project144FailRebelsWipedLabel>
+  <LastAutumn_Project144FailRebelsWipedText>Every member of the Ratkin Rebel Army assault force has been killed or downed. Without the rebels to occupy Project 144, the operation has failed.\n\nRatkin Rebel Army goodwill dropped by {0}. You may leave via the map edge or reform your caravan once the area is safe.</LastAutumn_Project144FailRebelsWipedText>
+
+  <LastAutumn_Project144FailAbandonedLabel>Quest failed: Abandoned Project 144</LastAutumn_Project144FailAbandonedLabel>
+  <LastAutumn_Project144FailAbandonedText>All of your colonists left Project 144 before the raid succeeded. The operation has failed, and Ratkin Rebel Army goodwill dropped by {0}.</LastAutumn_Project144FailAbandonedText>
+
+  <LastAutumn_Project144StatusVictory>Project 144 secured (caravan reformation unlocked)</LastAutumn_Project144StatusVictory>
+  <LastAutumn_Project144StatusFailed>Project 144 raid failed</LastAutumn_Project144StatusFailed>
+  <LastAutumn_Project144StatusReinforcementCountdown>Kingdom drill reinforcements arriving in: {0}</LastAutumn_Project144StatusReinforcementCountdown>
+  <LastAutumn_Project144StatusAssaultCountdown>Rebel assault in: {0} | Active Kingdom radios: {1}/4</LastAutumn_Project144StatusAssaultCountdown>
+  <LastAutumn_Project144StatusAssaultActive>Rebel assault underway</LastAutumn_Project144StatusAssaultActive>
+
+  <LastAutumn_Project144ReinforcementAlertLabel>Kingdom detected the rebel plan &amp; your involvement — reinforcements in {0}</LastAutumn_Project144ReinforcementAlertLabel>
+  <LastAutumn_Project144ReinforcementAlertDesc>The Ratkin Kingdom discovered the rebel assault plan on Project 144 and your participation through an active communications radio. Subterranean drill reinforcements will breach into the map in {0}.</LastAutumn_Project144ReinforcementAlertDesc>
+
+  <LastAutumn_Project144AssaultAlertLabel>Project 144 rebel assault in {0}</LastAutumn_Project144AssaultAlertLabel>
+  <LastAutumn_Project144AssaultAlertDesc>The Ratkin Rebel Army assault team will arrive at Project 144 in {0}.\n\nOperational Kingdom communications radios remaining: {1}/4. Destroy or hack all 4 before the assault begins to prevent Kingdom reinforcements and severe goodwill loss.</LastAutumn_Project144AssaultAlertDesc>
+</LanguageData>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_Project144Raid</defName>
+    <modExtensions>
+      <li Class="LastAutumn.RebelQuest" />
+    </modExtensions>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_Project144Raid" />
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_Project144Site</defName>
+    <label>Project 144</label>
+    <worldObjectClass>LastAutumn.Site_Project144</worldObjectClass>
+    <mapGenerator>LastAutumn_Project144Map</mapGenerator>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>LastAutumn_Project144Part</defName>
+    <label>Project 144</label>
+    <description>A Ratkin Kingdom energy tower colony built around a furnace-core tower. The Ratkin Rebel Army plans to seize it before the approaching super-blizzard strikes.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <MapGeneratorDef>
+    <defName>LastAutumn_Project144Map</defName>
+    <genSteps>
+      <li>LastAutumn_Project144Layout</li>
+      <li>Fog</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_Project144Layout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_Project144" />
+    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
+      <li>AncientDrillPlatform</li>
+      <li>AncientExcavator</li>
+      <li>AncientExplosivesCrate</li>
+      <li>AncientMiningCharge</li>
+      <li>AncientRuins_Scarlands</li>
+      <li>AncientTuneller</li>
+      <li>CratersLarge</li>
+      <li>CratersMedium</li>
+      <li>CratersSmall</li>
+      <li>FrozenRuins</li>
+      <li>GeothermalVents</li>
+      <li>Glaciers</li>
+      <li>GrasslandsElevationReduction</li>
+      <li>ScarlandsJunkClusters</li>
+      <li>ScarlandsJunkPrefabs</li>
+    </preventsGenSteps>
+  </GenStepDef>
+
+  <!-- Project 144 dedicated Stage 4 energy tower (reuses texture only; custom quest-specific behavior). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_Project144EnergyTower</defName>
+    <label>energy tower (furnace core)</label>
+    <description>Project 144's central stage-4 energy tower. Wired to a dead man's switch held by one of the garrison guards, it must be kept intact for the rebels to seize the colony.</description>
+    <thingClass>LastAutumn.Building_Project144EnergyTower</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8, 12)</drawSize>
+      <drawOffset>(0, 0, 3)</drawOffset>
+    </graphicData>
+    <size>(7, 7)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>5000</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <neverBuildable>true</neverBuildable>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+    </building>
+    <comps>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusher</compClass>
+        <heatPerSecond>21</heatPerSecond>
+        <heatPushMaxTemperature>22</heatPushMaxTemperature>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- One-time story waist apparel: Dead Man's Switch (reuses OrbitalTargeterBombardment graphic). -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>LastAutumn_DeadMansSwitch</defName>
+    <label>dead man's switch</label>
+    <description>A one-time failsafe detonator worn at the waist and linked directly to Project 144's energy tower. If the wearer dies or the device is removed from their body, it immediately triggers and destroys the energy tower.</description>
+    <thingClass>LastAutumn.Apparel_DeadMansSwitch</thingClass>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponSpecial/OrbitalTargeterBombardment/OrbitalTargeterBombardment</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.7,0.7)</drawSize>
+    </graphicData>
+    <!-- Placeholder stats; one-time quest story item with no recipe. -->
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>1</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <destroyOnDrop>false</destroyOnDrop>
+    <soundInteract>Standard_Pickup</soundInteract>
+    <tickerType>Normal</tickerType>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <ignoredByNonViolent>true</ignoredByNonViolent>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Item/Equipment/WeaponSpecial/OrbitalTargeterBombardment/OrbitalTargeterBombardment</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <male><offset>(0.25, -0.25)</offset></male>
+          <female><offset>(0.25, -0.25)</offset></female>
+          <thin><offset>(0.15, -0.25)</offset></thin>
+          <hulk><offset>(0.25, -0.3)</offset></hulk>
+          <fat><offset>(0.45, -0.25)</offset></fat>
+        </north>
+        <south>
+          <male><offset>(-0.3, -0.25)</offset></male>
+          <female><offset>(-0.3, -0.25)</offset></female>
+          <thin><offset>(-0.2, -0.25)</offset></thin>
+          <hulk><offset>(-0.3, -0.3)</offset></hulk>
+          <fat><offset>(-0.5, -0.25)</offset></fat>
+        </south>
+        <east>
+          <offset>(-0.05, -0.3)</offset>
+        </east>
+        <male><scale>(0.4, 0.4)</scale></male>
+        <female><scale>(0.4, 0.4)</scale></female>
+        <thin><scale>(0.4, 0.4)</scale></thin>
+        <hulk><scale>(0.4, 0.4)</scale></hulk>
+        <fat><scale>(0.4, 0.4)</scale></fat>
+      </wornGraphicData>
+    </apparel>
+  </ThingDef>
+
+  <!-- Project 144 Kingdom drill-tunnel arrival spawner and shell (matches RatkinTunnel_Guerrilla presentation). -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>LastAutumn_Project144TunnelSpawner</defName>
+    <label>kingdom drill tunnel</label>
+    <thingClass>LastAutumn.Project144TunnelSpawner</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <alwaysFlee>true</alwaysFlee>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingNaturalBase">
+    <defName>LastAutumn_Project144DrillTunnel</defName>
+    <label>kingdom drill tunnel</label>
+    <description>A Ratkin Kingdom subterranean drill pod that breached into Project 144 to deploy reinforcement troops.</description>
+    <graphicData>
+      <texPath>Things/Building/RK_GuerrillaTunnel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.8</fillPercent>
+    <statBases>
+      <MaxHitPoints>840</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <blockWind>false</blockWind>
+    <passability>PassThroughOnly</passability>
+    <pathCost>70</pathCost>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <neverBuildable>true</neverBuildable>
+    </building>
+    <killedLeavings>
+      <Steel>120</Steel>
+    </killedLeavings>
+  </ThingDef>
+
+  <!-- Duties for Project 144 defenders, rebel assault force, and Kingdom reinforcements. -->
+  <DutyDef>
+    <defName>LastAutumn_Project144DefenderPatrol</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_Project144DefenderEngageHostiles" />
+        <li Class="LastAutumn.JobGiver_Project144DefenderPatrol" />
+        <li Class="JobGiver_WanderAnywhere" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project144DefenderCombat</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+          <chaseTarget>true</chaseTarget>
+        </li>
+        <li Class="LastAutumn.JobGiver_Project144DefenderEngageHostiles" />
+        <li Class="LastAutumn.JobGiver_Project144DefenderHuntTargets" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project144RebelAssault</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+          <chaseTarget>true</chaseTarget>
+        </li>
+        <li Class="LastAutumn.JobGiver_Project144RebelHuntEnemies" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>10</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project144RebelHold</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>45</targetAcquireRadius>
+          <targetKeepRadius>55</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>14</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project144KingdomReinforcement</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+          <chaseTarget>true</chaseTarget>
+        </li>
+        <li Class="LastAutumn.JobGiver_Project144ReinforcementHunt" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- History events -->
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144CaughtTampering</defName>
+    <label>caught tampering at Project 144</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144ReinforcementsTriggered</defName>
+    <label>exposed in Project 144 rebel assault</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144BetrayedRebels</defName>
+    <label>reported rebel Project 144 raid plan to the Kingdom</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144BetrayedRebelsHostile</defName>
+    <label>betrayed the Ratkin Rebel Army's Project 144 plan</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144RaidSuccess</defName>
+    <label>helped the rebels capture Project 144</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144RaidFailed</defName>
+    <label>failed the Project 144 raid operation</label>
+  </HistoryEventDef>
+</Defs>

@@ -14,7 +14,8 @@ internal enum RebelQuestOfferKind
     None = 0,
     GhostParcel = 1,
     BlindSpotRelay = 2,
-    SwitchThePrince = 3
+    SwitchThePrince = 3,
+    Project144Raid = 4
 }
 
 public sealed class LastAutumnCampaign : GameComponent
@@ -77,6 +78,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool blindSpotRelayIssued;
     private bool blindSpotRelayResolved;
     private bool switchThePrinceIssued;
+    private bool project144RaidIssued;
+    private bool rebelPermanentlyHostileToPlayer;
     private bool whoIsTheMoleTriggered;
     private bool whoIsTheMoleRetired;
     private int whoIsTheMoleNextRollTick = -1;
@@ -156,6 +159,8 @@ public sealed class LastAutumnCampaign : GameComponent
     internal bool BlindSpotRelayIssued => blindSpotRelayIssued;
     internal bool BlindSpotRelayResolved => blindSpotRelayResolved;
     internal bool SwitchThePrinceIssued => switchThePrinceIssued;
+    internal bool Project144RaidIssued => project144RaidIssued;
+    internal bool RebelPermanentlyHostileToPlayer => rebelPermanentlyHostileToPlayer;
 
     // All rebel quests unlock strictly in linear order plus each quest's extra conditions.
     internal RebelQuestOfferKind GetNextOfferableRebelQuest()
@@ -205,6 +210,16 @@ public sealed class LastAutumnCampaign : GameComponent
         {
             return currentChapter?.number >= 3 && LastAutumnDefs.LastAutumn_SwitchThePrince != null
                 ? RebelQuestOfferKind.SwitchThePrince
+                : RebelQuestOfferKind.None;
+        }
+
+        if (switchThePrinceIssued && HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_SwitchThePrince))
+            return RebelQuestOfferKind.None;
+
+        if (!project144RaidIssued)
+        {
+            return currentChapter?.number == 4 && LastAutumnDefs.LastAutumn_Project144Raid != null
+                ? RebelQuestOfferKind.Project144Raid
                 : RebelQuestOfferKind.None;
         }
 
@@ -272,6 +287,9 @@ public sealed class LastAutumnCampaign : GameComponent
 
     internal bool CanOfferSwitchThePrinceQuest() =>
         GetNextOfferableRebelQuest() == RebelQuestOfferKind.SwitchThePrince;
+
+    internal bool CanOfferProject144RaidQuest() =>
+        GetNextOfferableRebelQuest() == RebelQuestOfferKind.Project144Raid;
 
     internal Quest TryStartGhostParcelQuest(Map preferredMap = null)
     {
@@ -359,6 +377,70 @@ public sealed class LastAutumnCampaign : GameComponent
         if (quest != null)
             switchThePrinceIssued = true;
         return quest;
+    }
+
+    internal Quest TryStartProject144RaidQuest(Map preferredMap = null)
+    {
+        if (!CanOfferProject144RaidQuest())
+            return null;
+
+        Quest quest = TryStartRebelQuest(LastAutumnDefs.LastAutumn_Project144Raid, preferredMap);
+        if (quest != null)
+            project144RaidIssued = true;
+        return quest;
+    }
+
+    internal QuestPart_Project144Raid FindBetrayableProject144Quest()
+    {
+        if (Find.QuestManager == null || KingdomIsHostile || currentChapter?.number >= 5)
+            return null;
+
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest != null && quest.State == QuestState.Ongoing &&
+                quest.TryGetFirstPartOfType(out QuestPart_Project144Raid part) &&
+                part.CanBetrayToKingdom)
+            {
+                return part;
+            }
+        }
+
+        return null;
+    }
+
+    internal void LockRebelsPermanentlyHostileToPlayer(HistoryEventDef reason = null)
+    {
+        rebelPermanentlyHostileToPlayer = true;
+        pendingRebelSpecialComms.Clear();
+
+        Faction rebels = GetOrCreateRebelFaction();
+        if (rebels != null && Faction.OfPlayer != null)
+        {
+            EnsureRebelGoodwillEnabled(rebels);
+            if (reason != null)
+                Find.HistoryEventsManager?.RecordEvent(new HistoryEvent(reason));
+            PermanentEnemyFactions.EnforceHostileRelation(rebels, Faction.OfPlayer);
+        }
+    }
+
+    private void ExpireActiveProject144QuestsForChapter5()
+    {
+        List<Quest> quests = Find.QuestManager?.QuestsListForReading;
+        if (quests == null)
+            return;
+
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest != null &&
+                (quest.State == QuestState.Ongoing || quest.State == QuestState.NotYetAccepted) &&
+                quest.TryGetFirstPartOfType(out QuestPart_Project144Raid part))
+            {
+                part.NotifyChapter5Expired();
+            }
+        }
     }
 
     private Quest TryStartRebelQuest(QuestScriptDef questDef, Map preferredMap)
@@ -800,6 +882,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref blindSpotRelayIssued, "blindSpotRelayIssued");
         Scribe_Values.Look(ref blindSpotRelayResolved, "blindSpotRelayResolved");
         Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
+        Scribe_Values.Look(ref project144RaidIssued, "project144RaidIssued");
+        Scribe_Values.Look(ref rebelPermanentlyHostileToPlayer, "rebelPermanentlyHostileToPlayer");
         Scribe_Values.Look(ref whoIsTheMoleTriggered, "whoIsTheMoleTriggered");
         Scribe_Values.Look(ref whoIsTheMoleRetired, "whoIsTheMoleRetired");
         Scribe_Values.Look(ref whoIsTheMoleNextRollTick, "whoIsTheMoleNextRollTick", -1);
@@ -891,6 +975,9 @@ public sealed class LastAutumnCampaign : GameComponent
                     quest.GetFirstPartOfType<QuestPart_SwitchThePrince>()?.RefreshDescription();
             }
 
+            if (quest.root == LastAutumnDefs.LastAutumn_Project144Raid && !IsDebugTriggeredQuest(quest))
+                project144RaidIssued = true;
+
             if (quest.root == LastAutumnDefs.LastAutumn_WhoIsTheMole && !IsDebugTriggeredQuest(quest))
             {
                 whoIsTheMoleTriggered = true;
@@ -959,10 +1046,17 @@ public sealed class LastAutumnCampaign : GameComponent
 
         if (rebelContactChoice == RebelContactChoice.Accepted || rebelDeliveryIssued ||
             ghostParcelIssued || grayAccompliceIssued || blindSpotRelayIssued ||
-            switchThePrinceIssued || whoIsTheMoleTriggered)
+            switchThePrinceIssued || project144RaidIssued || rebelPermanentlyHostileToPlayer ||
+            whoIsTheMoleTriggered)
         {
             EnsureRebelGoodwillEnabled(FindRebelFaction());
         }
+
+        if (rebelPermanentlyHostileToPlayer)
+            PermanentEnemyFactions.EnforceAllHostileRelations();
+
+        if (currentChapter?.number >= 5)
+            ExpireActiveProject144QuestsForChapter5();
 
         if (switchThePrinceIssued && !grayAccompliceIssued)
         {
@@ -1443,6 +1537,8 @@ public sealed class LastAutumnCampaign : GameComponent
             project141Pending = true;
         if (next.number == 4 && !snowpiercerIssued && snowpiercerTick < 0)
             snowpiercerTick = Find.TickManager.TicksGame + SnowpiercerDelayTicks;
+        if (next.number >= 5)
+            ExpireActiveProject144QuestsForChapter5();
 
         Current.Game?.GetComponent<LastAutumnConcealment>()?.OnChapterEntered(next, previous == null);
         next.fixedIncidents?.ApplyTo(fixedIncidentPool);

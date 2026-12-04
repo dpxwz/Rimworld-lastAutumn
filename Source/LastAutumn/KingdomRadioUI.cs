@@ -526,17 +526,22 @@ public sealed class Dialog_KingdomRadio : Window
         if (campaign == null)
             return;
 
-        if (campaign.CanShowApplyBoilerBlueprintOption)
+        QuestPart_Project144Raid betrayableProject144 = campaign.FindBetrayableProject144Quest();
+        bool hasApplyBlueprint = campaign.CanShowApplyBoilerBlueprintOption;
+        bool hasDepartmentOptions = !hasApplyBlueprint && campaign.CanShowRoyalHearingDepartmentOptions;
+
+        if (!hasApplyBlueprint && !hasDepartmentOptions && betrayableProject144 == null)
+            return;
+
+        int groupId = BeginOptionGroup();
+
+        if (hasApplyBlueprint)
         {
-            int groupId = BeginOptionGroup();
             AddOption(groupId, "LastAutumn_RoyalHearing_OptApplyBlueprint".Translate(),
                 () => HandleApplyBoilerBlueprint(campaign));
-            return;
         }
-
-        if (campaign.CanShowRoyalHearingDepartmentOptions)
+        else if (hasDepartmentOptions)
         {
-            int groupId = BeginOptionGroup();
             if (!campaign.RoyalHearingInteriorIssued)
             {
                 AddOption(groupId, "LastAutumn_RoyalHearing_OptContactInterior".Translate(),
@@ -553,6 +558,62 @@ public sealed class Dialog_KingdomRadio : Window
                     () => HandleContactRoyalHearingDepartment(campaign, RoyalHearingDepartment.Engineering));
             }
         }
+
+        if (betrayableProject144 != null)
+        {
+            AddOption(groupId, "LastAutumn_Project144_KingdomOptReport".Translate(),
+                () => HandlePromptReportRebelPlan(campaign, betrayableProject144),
+                tone: TextTone.Red);
+        }
+    }
+
+    private void HandlePromptReportRebelPlan(LastAutumnCampaign campaign, QuestPart_Project144Raid questPart)
+    {
+        if (campaign == null || !CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        if (questPart == null || !questPart.CanBetrayToKingdom)
+        {
+            AddText("LastAutumn_Project144_KingdomReportUnavailable".Translate(), TextTone.Warning);
+            AppendRoyalHearingOptions(campaign);
+            return;
+        }
+
+        AddText("LastAutumn_Project144_KingdomReportConfirmPrompt".Translate(), TextTone.Warning);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_Project144_KingdomOptReportConfirm".Translate(), () =>
+        {
+            if (!CompKingdomRadio.CheckCanContactKingdom())
+            {
+                Close();
+                return;
+            }
+
+            if (questPart.ExecuteBetrayal())
+            {
+                AddText("LastAutumn_Project144_KingdomReportReply1".Translate(), TextTone.Normal);
+                AddText("LastAutumn_Project144_KingdomReportReply2".Translate(), TextTone.Normal);
+                AddText("LastAutumn_Project144_KingdomReportReply3".Translate(
+                    QuestNode_Project144Raid.BetrayalContributionReward,
+                    QuestNode_Project144Raid.BetrayalKingdomGoodwillReward), TextTone.Success);
+            }
+            else
+            {
+                AddText("LastAutumn_Project144_KingdomReportUnavailable".Translate(), TextTone.Warning);
+            }
+
+            AppendRoyalHearingOptions(campaign);
+        }, tone: TextTone.Red);
+
+        AddOption(groupId, "LastAutumn_Project144_KingdomOptReportCancel".Translate(), () =>
+        {
+            AddText("LastAutumn_Project144_KingdomReportCancelled".Translate(), TextTone.Muted);
+            AppendRoyalHearingOptions(campaign);
+        });
     }
 
     private void HandleApplyBoilerBlueprint(LastAutumnCampaign campaign)
