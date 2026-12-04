@@ -21,7 +21,7 @@ public sealed class QuestNode_WhoIsTheMole : QuestNode
     internal const int EspionageMinIntervalTicks = 8 * GenDate.TicksPerHour;
     internal const int EspionageMaxIntervalTicks = 15 * GenDate.TicksPerHour;
     internal const int EspionageRetryDelayTicks = 2 * GenDate.TicksPerHour;
-    internal const int EspionageWorkDurationTicks = 300;
+    internal const int EspionageWorkDurationTicks = GenDate.TicksPerHour;
 
     protected override bool TestRunInt(Slate slate) =>
         ModsConfig.RoyaltyActive && LastAutumnDefs.Rakinia != null &&
