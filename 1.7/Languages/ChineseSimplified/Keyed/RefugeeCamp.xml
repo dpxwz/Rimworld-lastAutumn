@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RefugeeCampDefaultName>难民营 #{0}</LastAutumn_RefugeeCampDefaultName>
+  <LastAutumn_RefugeeCampTier1>简易避难营地</LastAutumn_RefugeeCampTier1>
+  <LastAutumn_RefugeeCampTier2>保温营地</LastAutumn_RefugeeCampTier2>
+  <LastAutumn_RefugeeCampTier3>供暖营地</LastAutumn_RefugeeCampTier3>
+  <LastAutumn_RefugeeCampTier4>极地堡垒营地</LastAutumn_RefugeeCampTier4>
+
+  <LastAutumn_RefugeeCampProductSculpture>雕塑（随机品质与材质）</LastAutumn_RefugeeCampProductSculpture>
+  <LastAutumn_RefugeeCampProductResearchManual>科研手册</LastAutumn_RefugeeCampProductResearchManual>
+
+  <LastAutumn_RefugeeCampInvalidTile>无法在此地块建立难民营。</LastAutumn_RefugeeCampInvalidTile>
+  <LastAutumn_RefugeeCampImpassableTile>无法在不可通行的地块建立难民营。</LastAutumn_RefugeeCampImpassableTile>
+  <LastAutumn_RefugeeCampTileOccupied>该地块已有其他世界对象。</LastAutumn_RefugeeCampTileOccupied>
+
+  <LastAutumn_RefugeeCampEstablishGizmo>建立难民营</LastAutumn_RefugeeCampEstablishGizmo>
+  <LastAutumn_RefugeeCampEstablishGizmoDesc>在当前地块免费建立一座 0 人空难民营。仅鼠族逃难平民与鼠族逃难贵族可进驻营地，营地仅会通过手动解散的方式移除。</LastAutumn_RefugeeCampEstablishGizmoDesc>
+  <LastAutumn_RefugeeCampEstablishedMsg>已建立 {0}。</LastAutumn_RefugeeCampEstablishedMsg>
+
+  <LastAutumn_RefugeeCampManageGizmo>管理难民营</LastAutumn_RefugeeCampManageGizmo>
+  <LastAutumn_RefugeeCampManageGizmoDesc>查看营地人数、温度、物资消耗、饥荒/严寒压力、产出配置与升级选项。</LastAutumn_RefugeeCampManageGizmoDesc>
+  <LastAutumn_RefugeeCampTransferGizmo>补给与人员调度</LastAutumn_RefugeeCampTransferGizmo>
+  <LastAutumn_RefugeeCampTransferGizmoDesc>在当前地块的远征队与难民营之间转运难民、食物、煤炭与升级建材。</LastAutumn_RefugeeCampTransferGizmoDesc>
+  <LastAutumn_RefugeeCampExtractGizmo>接出难民</LastAutumn_RefugeeCampExtractGizmo>
+  <LastAutumn_RefugeeCampExtractGizmoDesc>从营地抽调部分或全部难民（及仓库物品）组建远征队离开。</LastAutumn_RefugeeCampExtractGizmoDesc>
+  <LastAutumn_RefugeeCampDisbandGizmo>解散难民营</LastAutumn_RefugeeCampDisbandGizmo>
+  <LastAutumn_RefugeeCampDisbandGizmoDesc>手动解散此难民营。若营地内仍有难民，他们将携带仓库物资原地组成远征队；未消耗的营养与煤炭储备不会返还。</LastAutumn_RefugeeCampDisbandGizmoDesc>
+  <LastAutumn_RefugeeCampDisbandConfirmWithPawns>确定要解散 {0} 吗？\n\n营地内剩余的 {1} 名难民将携带仓库建材原地组成远征队，但已存入的营养与煤炭储备将会清零。</LastAutumn_RefugeeCampDisbandConfirmWithPawns>
+  <LastAutumn_RefugeeCampDisbandConfirmEmpty>确定要解散空营地 {0} 吗？已存入的营养与煤炭储备将会清零。</LastAutumn_RefugeeCampDisbandConfirmEmpty>
+  <LastAutumn_RefugeeCampDisbandedMsg>{0} 已解散。</LastAutumn_RefugeeCampDisbandedMsg>
+  <LastAutumn_RefugeeCampUpgradedMsg>{0} 已升级至 Lv.{1}（{2}）！</LastAutumn_RefugeeCampUpgradedMsg>
+
+  <LastAutumn_RefugeeCampVisitOption>前往补给/调度 {0}</LastAutumn_RefugeeCampVisitOption>
+  <LastAutumn_RefugeeCampVisitReport>正在前往 {0}</LastAutumn_RefugeeCampVisitReport>
+  <LastAutumn_RefugeeCampSupplyPodOption>向 {0} 空投物资/难民</LastAutumn_RefugeeCampSupplyPodOption>
+
+  <LastAutumn_RefugeeCampDropSummaryRefugees>{0} 名难民入营</LastAutumn_RefugeeCampDropSummaryRefugees>
+  <LastAutumn_RefugeeCampDropSummaryFood>+{0} 营养</LastAutumn_RefugeeCampDropSummaryFood>
+  <LastAutumn_RefugeeCampDropSummaryCoal>+{0} 煤炭</LastAutumn_RefugeeCampDropSummaryCoal>
+  <LastAutumn_RefugeeCampDropSummaryItems>{0} 组物品入库</LastAutumn_RefugeeCampDropSummaryItems>
+  <LastAutumn_RefugeeCampDropArrivedMsg>已送达 {0}：{1}。</LastAutumn_RefugeeCampDropArrivedMsg>
+  <LastAutumn_RefugeeCampDropRejectedNonRefugee>有 {0} 名非难民成员无法进入难民营。</LastAutumn_RefugeeCampDropRejectedNonRefugee>
+  <LastAutumn_RefugeeCampDropOverflowRefugee>有 {0} 名难民因超出营地人数上限（{1}）未能入营。</LastAutumn_RefugeeCampDropOverflowRefugee>
+  <LastAutumn_RefugeeCampDropFormedCaravan>未能入营的人员已在原地组成远征队。</LastAutumn_RefugeeCampDropFormedCaravan>
+
+  <LastAutumn_RefugeeCampInspectHeader>等级：Lv.{0}（{1}） | 难民：{2}/{3}（平民 {4}，贵族 {5}）</LastAutumn_RefugeeCampInspectHeader>
+  <LastAutumn_RefugeeCampInspectTemp>气温：{0}（最低可接受：{1}）</LastAutumn_RefugeeCampInspectTemp>
+  <LastAutumn_RefugeeCampInspectTempWhiteout>气温：{0}（地表 {1}，白幕 -50°C | 最低可接受：{2}）</LastAutumn_RefugeeCampInspectTempWhiteout>
+  <LastAutumn_RefugeeCampInspectSupplies>营养储备：{0}（约 {1} 天） | 煤炭储备：{2}（约 {3} 天）</LastAutumn_RefugeeCampInspectSupplies>
+  <LastAutumn_RefugeeCampInspectStress>饥荒压力：{0} | 严寒压力：{1} | 当前产出效率：{2}</LastAutumn_RefugeeCampInspectStress>
+  <LastAutumn_RefugeeCampInspectOutput>平民产出：{0}（{1}） | 贵族产出：{2}（{3}）</LastAutumn_RefugeeCampInspectOutput>
+
+  <LastAutumn_RefugeeCampRenameBtn>改名</LastAutumn_RefugeeCampRenameBtn>
+  <LastAutumn_RefugeeCampPopLine>在营人数：{0} / {1}（逃难平民 {2}，逃难贵族 {3}）</LastAutumn_RefugeeCampPopLine>
+  <LastAutumn_RefugeeCampTempLine>有效气温：{0}（最低可接受：{1}）</LastAutumn_RefugeeCampTempLine>
+  <LastAutumn_RefugeeCampTempLineWhiteout>有效气温：{0}（地表 {1}，白幕 -50°C | 最低：{2}）</LastAutumn_RefugeeCampTempLineWhiteout>
+  <LastAutumn_RefugeeCampBelowTempBanner>警告：气温低于营地抗寒下限，即使有煤也会持续积累严寒压力！</LastAutumn_RefugeeCampBelowTempBanner>
+  <LastAutumn_RefugeeCampFoodLine>营养储备：{0}（消耗 {1}/天，约可维持 {2} 天）</LastAutumn_RefugeeCampFoodLine>
+  <LastAutumn_RefugeeCampCoalLine>煤炭储备：{0}（消耗 {1}/天，约可维持 {2} 天）</LastAutumn_RefugeeCampCoalLine>
+  <LastAutumn_RefugeeCampSupplyHint>可通过空投舱、穿梭机或远征队送入食物（直接折算为营养）、煤炭、升级建材与难民。</LastAutumn_RefugeeCampSupplyHint>
+
+  <LastAutumn_RefugeeCampStressTitle>生存压力与产出效率（当前效率：{0}）</LastAutumn_RefugeeCampStressTitle>
+  <LastAutumn_RefugeeCampStarvationBar>饥荒压力：{0}</LastAutumn_RefugeeCampStarvationBar>
+  <LastAutumn_RefugeeCampFreezingBar>严寒压力：{0}</LastAutumn_RefugeeCampFreezingBar>
+  <LastAutumn_RefugeeCampStressDesc>压力会直接降低产出效率，达到 75% 时停产，达到 80% 以上将持续导致难民饿死或冻死。</LastAutumn_RefugeeCampStressDesc>
+
+  <LastAutumn_RefugeeCampMaxLevelTitle>已达最高营地等级</LastAutumn_RefugeeCampMaxLevelTitle>
+  <LastAutumn_RefugeeCampTierStatsLine>最大容纳：{0} 人&#10;最低可接受温度：{1}&#10;每难民产出倍率：{2}</LastAutumn_RefugeeCampTierStatsLine>
+  <LastAutumn_RefugeeCampUpgradeTitle>升级至 Lv.{0}（{1}）</LastAutumn_RefugeeCampUpgradeTitle>
+  <LastAutumn_RefugeeCampUpgradeDiffCap>最大容纳人数：{0} → {1}</LastAutumn_RefugeeCampUpgradeDiffCap>
+  <LastAutumn_RefugeeCampUpgradeDiffTemp>最低可接受温度：{0} → {1}</LastAutumn_RefugeeCampUpgradeDiffTemp>
+  <LastAutumn_RefugeeCampUpgradeDiffEff>每难民产出倍率：{0} → {1}</LastAutumn_RefugeeCampUpgradeDiffEff>
+  <LastAutumn_RefugeeCampUpgradeBtn>消耗仓库物资升级至 Lv.{0}</LastAutumn_RefugeeCampUpgradeBtn>
+  <LastAutumn_RefugeeCampUpgradeNeedMaterials>营地仓库升级建材不足</LastAutumn_RefugeeCampUpgradeNeedMaterials>
+
+  <LastAutumn_RefugeeCampCivOutputTitle>平民产出（在营平民：{0}）</LastAutumn_RefugeeCampCivOutputTitle>
+  <LastAutumn_RefugeeCampNobleOutputTitle>贵族产出（在营贵族：{0}）</LastAutumn_RefugeeCampNobleOutputTitle>
+  <LastAutumn_RefugeeCampProgressBar>交付进度：{0}（满周期 {1} 天自动发回主基地）</LastAutumn_RefugeeCampProgressBar>
+  <LastAutumn_RefugeeCampPausedNoCivilians>已暂停（无在营平民）</LastAutumn_RefugeeCampPausedNoCivilians>
+  <LastAutumn_RefugeeCampPausedNoNobles>已暂停（无在营贵族）</LastAutumn_RefugeeCampPausedNoNobles>
+  <LastAutumn_RefugeeCampCivOutputEst>预计满周期（{2} 天）交付约 {0} × {1}（不用于营地自消耗）。</LastAutumn_RefugeeCampCivOutputEst>
+  <LastAutumn_RefugeeCampNobleSculptureEst>预计满周期（{1} 天）交付总价值约 {0} 白银的随机材质与品质雕塑。</LastAutumn_RefugeeCampNobleSculptureEst>
+  <LastAutumn_RefugeeCampNobleManualEst>预计满周期（{2} 天）产出 {0} 本科研手册（已累积余数：{1}）。</LastAutumn_RefugeeCampNobleManualEst>
+  <LastAutumn_RefugeeCampOutputPausedHint>分配对应类型的难民进驻后将自动开始产出。</LastAutumn_RefugeeCampOutputPausedHint>
+
+  <LastAutumn_RefugeeCampTabResidents>在营难民（{0}）</LastAutumn_RefugeeCampTabResidents>
+  <LastAutumn_RefugeeCampTabWarehouse>营地仓库（{0}）</LastAutumn_RefugeeCampTabWarehouse>
+  <LastAutumn_RefugeeCampResidentsEmpty>营地目前空无一人。可通过远征队或空投送入逃难平民与逃难贵族。</LastAutumn_RefugeeCampResidentsEmpty>
+  <LastAutumn_RefugeeCampWarehouseEmpty>仓库为空。空投或远征队送入的非食物、非煤炭物资会存放在此供升级使用。</LastAutumn_RefugeeCampWarehouseEmpty>
+  <LastAutumn_RefugeeCampRoleCivilian>逃难平民</LastAutumn_RefugeeCampRoleCivilian>
+  <LastAutumn_RefugeeCampRoleNoble>逃难贵族</LastAutumn_RefugeeCampRoleNoble>
+
+  <LastAutumn_RefugeeCampTransferTitle>{0} ⇄ {1}</LastAutumn_RefugeeCampTransferTitle>
+  <LastAutumn_RefugeeCampTransferStatusBar>营地人数：{0}/{1}  |  营养储备：{2}  |  煤炭储备：{3}</LastAutumn_RefugeeCampTransferStatusBar>
+  <LastAutumn_RefugeeCampCaravanSideTitle>远征队：{0}</LastAutumn_RefugeeCampCaravanSideTitle>
+  <LastAutumn_RefugeeCampCampSideTitle>难民营：{0}（{1}/{2}）</LastAutumn_RefugeeCampCampSideTitle>
+  <LastAutumn_RefugeeCampDepositAllRefugees>全部难民入营</LastAutumn_RefugeeCampDepositAllRefugees>
+  <LastAutumn_RefugeeCampDepositAllSupplies>存入全部食物与煤</LastAutumn_RefugeeCampDepositAllSupplies>
+  <LastAutumn_RefugeeCampWithdrawAllRefugees>接出全部难民</LastAutumn_RefugeeCampWithdrawAllRefugees>
+  <LastAutumn_RefugeeCampSectionPawns>成员（{0}）</LastAutumn_RefugeeCampSectionPawns>
+  <LastAutumn_RefugeeCampSectionItems>携带物资（{0}）</LastAutumn_RefugeeCampSectionItems>
+  <LastAutumn_RefugeeCampBtnEnterCamp>入营 →</LastAutumn_RefugeeCampBtnEnterCamp>
+  <LastAutumn_RefugeeCampBtnFull>已满员</LastAutumn_RefugeeCampBtnFull>
+  <LastAutumn_RefugeeCampOnlyRefugeesHint>仅难民可入营</LastAutumn_RefugeeCampOnlyRefugeesHint>
+  <LastAutumn_RefugeeCampTagCoal> [煤]</LastAutumn_RefugeeCampTagCoal>
+  <LastAutumn_RefugeeCampTagFood> [营养 +{0}]</LastAutumn_RefugeeCampTagFood>
+  <LastAutumn_RefugeeCampBtnAll>全部</LastAutumn_RefugeeCampBtnAll>
+  <LastAutumn_RefugeeCampBtnLeaveCamp>← 接出</LastAutumn_RefugeeCampBtnLeaveCamp>
+  <LastAutumn_RefugeeCampBtnTakeItem>← 取回</LastAutumn_RefugeeCampBtnTakeItem>
+
+  <LastAutumn_RefugeeCampExtractTitle>从 {0} 抽调人员组建远征队</LastAutumn_RefugeeCampExtractTitle>
+  <LastAutumn_RefugeeCampSelectAll>全选难民</LastAutumn_RefugeeCampSelectAll>
+  <LastAutumn_RefugeeCampSelectNone>清空选择</LastAutumn_RefugeeCampSelectNone>
+  <LastAutumn_RefugeeCampConfirmExtract>组建远征队（{0} 人）</LastAutumn_RefugeeCampConfirmExtract>
+  <LastAutumn_RefugeeCampExtractedMsg>已从 {1} 抽调 {0} 名难民组成远征队。</LastAutumn_RefugeeCampExtractedMsg>
+
+  <LastAutumn_RefugeeCampDeliveryCivilianLabel>{0} 平民物资交付</LastAutumn_RefugeeCampDeliveryCivilianLabel>
+  <LastAutumn_RefugeeCampDeliveryCivilianText>{0} 的逃难平民完成了本周期生产，已将 {1} × {2} 空投送达主殖民地。</LastAutumn_RefugeeCampDeliveryCivilianText>
+  <LastAutumn_RefugeeCampDeliveryNobleLabel>{0} 贵族物资交付</LastAutumn_RefugeeCampDeliveryNobleLabel>
+  <LastAutumn_RefugeeCampDeliverySculptureText>{0} 的逃难贵族完成了本周期创作，已将 {1} 件雕塑（总价值约 {2} 白银）空投送达主殖民地。</LastAutumn_RefugeeCampDeliverySculptureText>
+  <LastAutumn_RefugeeCampDeliveryManualText>{0} 的逃难贵族完成了本周期整理工作，已将 {1} × {2} 空投送达主殖民地。</LastAutumn_RefugeeCampDeliveryManualText>
+  <LastAutumn_RefugeeCampManualProgressMsg>{0} 的科研手册编写进度已累积至 {1}，将在下一周期凑齐整本后交付。</LastAutumn_RefugeeCampManualProgressMsg>
+  <LastAutumn_RefugeeCampDeliveryStoredFallback>当前未找到可用的主殖民地地图，物资已暂存于营地仓库中。</LastAutumn_RefugeeCampDeliveryStoredFallback>
+
+  <LastAutumn_RefugeeCampLowFoodLabel>{0} 食物储备告急</LastAutumn_RefugeeCampLowFoodLabel>
+  <LastAutumn_RefugeeCampLowFoodText>{0} 的营养储备预计仅够维持约 {1} 天。请尽快通过空投舱、穿梭机或远征队补充食物。</LastAutumn_RefugeeCampLowFoodText>
+  <LastAutumn_RefugeeCampLowCoalLabel>{0} 煤炭储备告急</LastAutumn_RefugeeCampLowCoalLabel>
+  <LastAutumn_RefugeeCampLowCoalText>{0} 的煤炭储备预计仅够维持约 {1} 天。请尽快通过空投舱、穿梭机或远征队补充煤炭。</LastAutumn_RefugeeCampLowCoalText>
+  <LastAutumn_RefugeeCampTooColdLabel>{0} 气温跌破抗寒下限</LastAutumn_RefugeeCampTooColdLabel>
+  <LastAutumn_RefugeeCampTooColdText>{0} 当前有效气温为 {1}，已低于营地当前等级的最低可接受温度（{2}）。即使煤炭充足，营地也会持续累积严寒压力。请尽快升级营地或撤离难民。</LastAutumn_RefugeeCampTooColdText>
+  <LastAutumn_RefugeeCampStarvationWarnLabel>{0} 出现饥荒</LastAutumn_RefugeeCampStarvationWarnLabel>
+  <LastAutumn_RefugeeCampStarvationWarnText>{0} 的饥荒压力已升至 {1}，营地产出大幅下降。若不及时补充食物，很快会出现难民饿死。</LastAutumn_RefugeeCampStarvationWarnText>
+  <LastAutumn_RefugeeCampFreezingWarnLabel>{0} 严寒危急</LastAutumn_RefugeeCampFreezingWarnLabel>
+  <LastAutumn_RefugeeCampFreezingWarnText>{0} 的严寒压力已升至 {1}，营地产出大幅下降。若不及时补充煤炭、升级营地或撤离难民，很快会出现难民冻死。</LastAutumn_RefugeeCampFreezingWarnText>
+  <LastAutumn_RefugeeCampStarvationDeathLabel>{0} 难民饿死</LastAutumn_RefugeeCampStarvationDeathLabel>
+  <LastAutumn_RefugeeCampStarvationDeathText>由于长期食物匮乏，{1} 的难民 {0} 已经饿死。营地当前剩余 {2} 名难民。</LastAutumn_RefugeeCampStarvationDeathText>
+  <LastAutumn_RefugeeCampFreezingDeathLabel>{0} 难民冻死</LastAutumn_RefugeeCampFreezingDeathLabel>
+  <LastAutumn_RefugeeCampFreezingDeathText>由于严寒失温，{1} 的难民 {0} 已经冻死。营地当前剩余 {2} 名难民。</LastAutumn_RefugeeCampFreezingDeathText>
+</LanguageData>

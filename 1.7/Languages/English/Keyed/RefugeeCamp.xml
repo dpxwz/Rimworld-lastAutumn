@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RefugeeCampDefaultName>Refugee Camp #{0}</LastAutumn_RefugeeCampDefaultName>
+  <LastAutumn_RefugeeCampTier1>Makeshift Shelter Camp</LastAutumn_RefugeeCampTier1>
+  <LastAutumn_RefugeeCampTier2>Insulated Camp</LastAutumn_RefugeeCampTier2>
+  <LastAutumn_RefugeeCampTier3>Heated Camp</LastAutumn_RefugeeCampTier3>
+  <LastAutumn_RefugeeCampTier4>Polar Bastion Camp</LastAutumn_RefugeeCampTier4>
+
+  <LastAutumn_RefugeeCampProductSculpture>Sculptures (random quality &amp; material)</LastAutumn_RefugeeCampProductSculpture>
+  <LastAutumn_RefugeeCampProductResearchManual>Research manual</LastAutumn_RefugeeCampProductResearchManual>
+
+  <LastAutumn_RefugeeCampInvalidTile>Cannot establish a refugee camp on this tile.</LastAutumn_RefugeeCampInvalidTile>
+  <LastAutumn_RefugeeCampImpassableTile>Cannot establish a refugee camp on an impassable tile.</LastAutumn_RefugeeCampImpassableTile>
+  <LastAutumn_RefugeeCampTileOccupied>Another world object already occupies this tile.</LastAutumn_RefugeeCampTileOccupied>
+
+  <LastAutumn_RefugeeCampEstablishGizmo>Establish refugee camp</LastAutumn_RefugeeCampEstablishGizmo>
+  <LastAutumn_RefugeeCampEstablishGizmoDesc>Establish an empty refugee camp on this tile for free. Only Ratkin civilian and noble refugees may reside in the camp. Camps remain until manually disbanded.</LastAutumn_RefugeeCampEstablishGizmoDesc>
+  <LastAutumn_RefugeeCampEstablishedMsg>Established {0}.</LastAutumn_RefugeeCampEstablishedMsg>
+
+  <LastAutumn_RefugeeCampManageGizmo>Manage camp</LastAutumn_RefugeeCampManageGizmo>
+  <LastAutumn_RefugeeCampManageGizmoDesc>Inspect camp population, temperature, food and coal reserves, stress bars, production targets, and upgrades.</LastAutumn_RefugeeCampManageGizmoDesc>
+  <LastAutumn_RefugeeCampTransferGizmo>Supply &amp; transfer</LastAutumn_RefugeeCampTransferGizmo>
+  <LastAutumn_RefugeeCampTransferGizmoDesc>Transfer refugees, food, coal, and upgrade materials between the caravan on this tile and the refugee camp.</LastAutumn_RefugeeCampTransferGizmoDesc>
+  <LastAutumn_RefugeeCampExtractGizmo>Extract refugees</LastAutumn_RefugeeCampExtractGizmo>
+  <LastAutumn_RefugeeCampExtractGizmoDesc>Form a caravan with selected refugees and warehouse items from this camp.</LastAutumn_RefugeeCampExtractGizmoDesc>
+  <LastAutumn_RefugeeCampDisbandGizmo>Disband camp</LastAutumn_RefugeeCampDisbandGizmo>
+  <LastAutumn_RefugeeCampDisbandGizmoDesc>Manually disband this refugee camp. Any remaining refugees will form a caravan on this tile with stored warehouse items; stored nutrition and coal reserves are lost.</LastAutumn_RefugeeCampDisbandGizmoDesc>
+  <LastAutumn_RefugeeCampDisbandConfirmWithPawns>Disband {0}?\n\nThe remaining {1} refugees will form a caravan on this tile with any stored warehouse items, but stored nutrition and coal reserves will be lost.</LastAutumn_RefugeeCampDisbandConfirmWithPawns>
+  <LastAutumn_RefugeeCampDisbandConfirmEmpty>Disband empty camp {0}? Any stored nutrition and coal reserves will be lost.</LastAutumn_RefugeeCampDisbandConfirmEmpty>
+  <LastAutumn_RefugeeCampDisbandedMsg>{0} has been disbanded.</LastAutumn_RefugeeCampDisbandedMsg>
+  <LastAutumn_RefugeeCampUpgradedMsg>{0} has been upgraded to Lv.{1} ({2})!</LastAutumn_RefugeeCampUpgradedMsg>
+
+  <LastAutumn_RefugeeCampVisitOption>Visit / supply {0}</LastAutumn_RefugeeCampVisitOption>
+  <LastAutumn_RefugeeCampVisitReport>Traveling to {0}</LastAutumn_RefugeeCampVisitReport>
+  <LastAutumn_RefugeeCampSupplyPodOption>Drop supplies / refugees into {0}</LastAutumn_RefugeeCampSupplyPodOption>
+
+  <LastAutumn_RefugeeCampDropSummaryRefugees>{0} refugees admitted</LastAutumn_RefugeeCampDropSummaryRefugees>
+  <LastAutumn_RefugeeCampDropSummaryFood>+{0} nutrition</LastAutumn_RefugeeCampDropSummaryFood>
+  <LastAutumn_RefugeeCampDropSummaryCoal>+{0} coal</LastAutumn_RefugeeCampDropSummaryCoal>
+  <LastAutumn_RefugeeCampDropSummaryItems>{0} warehouse stacks</LastAutumn_RefugeeCampDropSummaryItems>
+  <LastAutumn_RefugeeCampDropArrivedMsg>Delivered to {0}: {1}.</LastAutumn_RefugeeCampDropArrivedMsg>
+  <LastAutumn_RefugeeCampDropRejectedNonRefugee>{0} non-refugee pawns could not enter the refugee camp.</LastAutumn_RefugeeCampDropRejectedNonRefugee>
+  <LastAutumn_RefugeeCampDropOverflowRefugee>{0} refugees could not enter because camp capacity ({1}) is full.</LastAutumn_RefugeeCampDropOverflowRefugee>
+  <LastAutumn_RefugeeCampDropFormedCaravan>Remaining pawns formed a caravan on the tile.</LastAutumn_RefugeeCampDropFormedCaravan>
+
+  <LastAutumn_RefugeeCampInspectHeader>Tier: Lv.{0} ({1}) | Refugees: {2}/{3} (Civilians {4}, Nobles {5})</LastAutumn_RefugeeCampInspectHeader>
+  <LastAutumn_RefugeeCampInspectTemp>Temp: {0} (Min acceptable: {1})</LastAutumn_RefugeeCampInspectTemp>
+  <LastAutumn_RefugeeCampInspectTempWhiteout>Temp: {0} (Tile {1}, Whiteout -50°C | Min: {2})</LastAutumn_RefugeeCampInspectTempWhiteout>
+  <LastAutumn_RefugeeCampInspectSupplies>Nutrition: {0} (~{1} d) | Coal: {2} (~{3} d)</LastAutumn_RefugeeCampInspectSupplies>
+  <LastAutumn_RefugeeCampInspectStress>Starvation: {0} | Freezing: {1} | Output efficiency: {2}</LastAutumn_RefugeeCampInspectStress>
+  <LastAutumn_RefugeeCampInspectOutput>Civilian: {0} ({1}) | Noble: {2} ({3})</LastAutumn_RefugeeCampInspectOutput>
+
+  <LastAutumn_RefugeeCampRenameBtn>Rename</LastAutumn_RefugeeCampRenameBtn>
+  <LastAutumn_RefugeeCampPopLine>Population: {0} / {1} (Civilians {2}, Nobles {3})</LastAutumn_RefugeeCampPopLine>
+  <LastAutumn_RefugeeCampTempLine>Effective temp: {0} (Min acceptable: {1})</LastAutumn_RefugeeCampTempLine>
+  <LastAutumn_RefugeeCampTempLineWhiteout>Effective temp: {0} (Tile {1}, Whiteout -50°C | Min: {2})</LastAutumn_RefugeeCampTempLineWhiteout>
+  <LastAutumn_RefugeeCampBelowTempBanner>Warning: Temperature is below camp limit! Freezing stress will rise even with coal.</LastAutumn_RefugeeCampBelowTempBanner>
+  <LastAutumn_RefugeeCampFoodLine>Nutrition: {0} ({1}/day, ~{2} days left)</LastAutumn_RefugeeCampFoodLine>
+  <LastAutumn_RefugeeCampCoalLine>Coal: {0} ({1}/day, ~{2} days left)</LastAutumn_RefugeeCampCoalLine>
+  <LastAutumn_RefugeeCampSupplyHint>Send food (converted directly to nutrition), coal, upgrade materials, and refugees via drop pods, shuttles, or caravans.</LastAutumn_RefugeeCampSupplyHint>
+
+  <LastAutumn_RefugeeCampStressTitle>Survival Stress &amp; Production Efficiency ({0})</LastAutumn_RefugeeCampStressTitle>
+  <LastAutumn_RefugeeCampStarvationBar>Starvation stress: {0}</LastAutumn_RefugeeCampStarvationBar>
+  <LastAutumn_RefugeeCampFreezingBar>Freezing stress: {0}</LastAutumn_RefugeeCampFreezingBar>
+  <LastAutumn_RefugeeCampStressDesc>Stress reduces production rate, halts output at 75%, and causes periodic refugee deaths at 80%+.</LastAutumn_RefugeeCampStressDesc>
+
+  <LastAutumn_RefugeeCampMaxLevelTitle>Maximum Camp Tier Reached</LastAutumn_RefugeeCampMaxLevelTitle>
+  <LastAutumn_RefugeeCampTierStatsLine>Max capacity: {0}&#10;Min acceptable temp: {1}&#10;Output multiplier: {2}</LastAutumn_RefugeeCampTierStatsLine>
+  <LastAutumn_RefugeeCampUpgradeTitle>Upgrade to Lv.{0} ({1})</LastAutumn_RefugeeCampUpgradeTitle>
+  <LastAutumn_RefugeeCampUpgradeDiffCap>Max capacity: {0} → {1}</LastAutumn_RefugeeCampUpgradeDiffCap>
+  <LastAutumn_RefugeeCampUpgradeDiffTemp>Min acceptable temp: {0} → {1}</LastAutumn_RefugeeCampUpgradeDiffTemp>
+  <LastAutumn_RefugeeCampUpgradeDiffEff>Output per refugee: {0} → {1}</LastAutumn_RefugeeCampUpgradeDiffEff>
+  <LastAutumn_RefugeeCampUpgradeBtn>Upgrade to Lv.{0}</LastAutumn_RefugeeCampUpgradeBtn>
+  <LastAutumn_RefugeeCampUpgradeNeedMaterials>Need upgrade materials in warehouse</LastAutumn_RefugeeCampUpgradeNeedMaterials>
+
+  <LastAutumn_RefugeeCampCivOutputTitle>Civilian Output (Civilians: {0})</LastAutumn_RefugeeCampCivOutputTitle>
+  <LastAutumn_RefugeeCampNobleOutputTitle>Noble Output (Nobles: {0})</LastAutumn_RefugeeCampNobleOutputTitle>
+  <LastAutumn_RefugeeCampProgressBar>Cycle progress: {0} (delivers every {1} days)</LastAutumn_RefugeeCampProgressBar>
+  <LastAutumn_RefugeeCampPausedNoCivilians>Paused (no civilian refugees)</LastAutumn_RefugeeCampPausedNoCivilians>
+  <LastAutumn_RefugeeCampPausedNoNobles>Paused (no noble refugees)</LastAutumn_RefugeeCampPausedNoNobles>
+  <LastAutumn_RefugeeCampCivOutputEst>Est. ~{0} × {1} per {2}-day cycle (delivered to main colony only).</LastAutumn_RefugeeCampCivOutputEst>
+  <LastAutumn_RefugeeCampNobleSculptureEst>Est. ~{0} silver worth of random-quality/material sculptures per {1}-day cycle.</LastAutumn_RefugeeCampNobleSculptureEst>
+  <LastAutumn_RefugeeCampNobleManualEst>Est. {0} research manuals per {2}-day cycle (carried progress: {1}).</LastAutumn_RefugeeCampNobleManualEst>
+  <LastAutumn_RefugeeCampOutputPausedHint>Assign matching refugees to resume this production line.</LastAutumn_RefugeeCampOutputPausedHint>
+
+  <LastAutumn_RefugeeCampTabResidents>Residents ({0})</LastAutumn_RefugeeCampTabResidents>
+  <LastAutumn_RefugeeCampTabWarehouse>Warehouse ({0})</LastAutumn_RefugeeCampTabWarehouse>
+  <LastAutumn_RefugeeCampResidentsEmpty>No refugees currently reside here. Send Ratkin civilian or noble refugees via caravan or drop pods.</LastAutumn_RefugeeCampResidentsEmpty>
+  <LastAutumn_RefugeeCampWarehouseEmpty>Warehouse is empty. Non-food, non-coal items delivered here are stored for upgrades.</LastAutumn_RefugeeCampWarehouseEmpty>
+  <LastAutumn_RefugeeCampRoleCivilian>Refugee Civilian</LastAutumn_RefugeeCampRoleCivilian>
+  <LastAutumn_RefugeeCampRoleNoble>Refugee Noble</LastAutumn_RefugeeCampRoleNoble>
+
+  <LastAutumn_RefugeeCampTransferTitle>{0} ⇄ {1}</LastAutumn_RefugeeCampTransferTitle>
+  <LastAutumn_RefugeeCampTransferStatusBar>Capacity: {0}/{1}  |  Nutrition: {2}  |  Coal: {3}</LastAutumn_RefugeeCampTransferStatusBar>
+  <LastAutumn_RefugeeCampCaravanSideTitle>Caravan: {0}</LastAutumn_RefugeeCampCaravanSideTitle>
+  <LastAutumn_RefugeeCampCampSideTitle>Camp: {0} ({1}/{2})</LastAutumn_RefugeeCampCampSideTitle>
+  <LastAutumn_RefugeeCampDepositAllRefugees>Admit all refugees</LastAutumn_RefugeeCampDepositAllRefugees>
+  <LastAutumn_RefugeeCampDepositAllSupplies>Deposit all food &amp; coal</LastAutumn_RefugeeCampDepositAllSupplies>
+  <LastAutumn_RefugeeCampWithdrawAllRefugees>Withdraw all refugees</LastAutumn_RefugeeCampWithdrawAllRefugees>
+  <LastAutumn_RefugeeCampSectionPawns>Pawns ({0})</LastAutumn_RefugeeCampSectionPawns>
+  <LastAutumn_RefugeeCampSectionItems>Items ({0})</LastAutumn_RefugeeCampSectionItems>
+  <LastAutumn_RefugeeCampBtnEnterCamp>Enter →</LastAutumn_RefugeeCampBtnEnterCamp>
+  <LastAutumn_RefugeeCampBtnFull>Full</LastAutumn_RefugeeCampBtnFull>
+  <LastAutumn_RefugeeCampOnlyRefugeesHint>Refugees only</LastAutumn_RefugeeCampOnlyRefugeesHint>
+  <LastAutumn_RefugeeCampTagCoal> [Coal]</LastAutumn_RefugeeCampTagCoal>
+  <LastAutumn_RefugeeCampTagFood> [+{0} nutr.]</LastAutumn_RefugeeCampTagFood>
+  <LastAutumn_RefugeeCampBtnAll>All</LastAutumn_RefugeeCampBtnAll>
+  <LastAutumn_RefugeeCampBtnLeaveCamp>← Leave</LastAutumn_RefugeeCampBtnLeaveCamp>
+  <LastAutumn_RefugeeCampBtnTakeItem>← Take</LastAutumn_RefugeeCampBtnTakeItem>
+
+  <LastAutumn_RefugeeCampExtractTitle>Extract Refugees from {0}</LastAutumn_RefugeeCampExtractTitle>
+  <LastAutumn_RefugeeCampSelectAll>Select all</LastAutumn_RefugeeCampSelectAll>
+  <LastAutumn_RefugeeCampSelectNone>Clear</LastAutumn_RefugeeCampSelectNone>
+  <LastAutumn_RefugeeCampConfirmExtract>Form caravan ({0})</LastAutumn_RefugeeCampConfirmExtract>
+  <LastAutumn_RefugeeCampExtractedMsg>Formed a caravan with {0} refugees from {1}.</LastAutumn_RefugeeCampExtractedMsg>
+
+  <LastAutumn_RefugeeCampDeliveryCivilianLabel>{0}: Civilian Delivery</LastAutumn_RefugeeCampDeliveryCivilianLabel>
+  <LastAutumn_RefugeeCampDeliveryCivilianText>Civilian refugees at {0} finished their production cycle and sent {1} × {2} to your main colony.</LastAutumn_RefugeeCampDeliveryCivilianText>
+  <LastAutumn_RefugeeCampDeliveryNobleLabel>{0}: Noble Delivery</LastAutumn_RefugeeCampDeliveryNobleLabel>
+  <LastAutumn_RefugeeCampDeliverySculptureText>Noble refugees at {0} finished their works and sent {1} sculptures (total value ~{2} silver) to your main colony.</LastAutumn_RefugeeCampDeliverySculptureText>
+  <LastAutumn_RefugeeCampDeliveryManualText>Noble refugees at {0} compiled their notes and sent {1} × {2} to your main colony.</LastAutumn_RefugeeCampDeliveryManualText>
+  <LastAutumn_RefugeeCampManualProgressMsg>Research manual progress at {0} reached {1} and will carry over to the next cycle.</LastAutumn_RefugeeCampManualProgressMsg>
+  <LastAutumn_RefugeeCampDeliveryStoredFallback>No player home map was available, so the goods were stored in the camp warehouse.</LastAutumn_RefugeeCampDeliveryStoredFallback>
+
+  <LastAutumn_RefugeeCampLowFoodLabel>{0}: Low Food Reserves</LastAutumn_RefugeeCampLowFoodLabel>
+  <LastAutumn_RefugeeCampLowFoodText>Food reserves at {0} will only last about {1} days. Resupply with food via drop pods, shuttles, or caravans.</LastAutumn_RefugeeCampLowFoodText>
+  <LastAutumn_RefugeeCampLowCoalLabel>{0}: Low Coal Reserves</LastAutumn_RefugeeCampLowCoalLabel>
+  <LastAutumn_RefugeeCampLowCoalText>Coal reserves at {0} will only last about {1} days. Resupply with coal via drop pods, shuttles, or caravans.</LastAutumn_RefugeeCampLowCoalText>
+  <LastAutumn_RefugeeCampTooColdLabel>{0}: Below Minimum Temperature</LastAutumn_RefugeeCampTooColdLabel>
+  <LastAutumn_RefugeeCampTooColdText>The effective temperature at {0} is {1}, below its current minimum acceptable limit ({2}). Freezing stress will rise even with coal—upgrade the camp or evacuate the refugees.</LastAutumn_RefugeeCampTooColdText>
+  <LastAutumn_RefugeeCampStarvationWarnLabel>{0}: Starvation</LastAutumn_RefugeeCampStarvationWarnLabel>
+  <LastAutumn_RefugeeCampStarvationWarnText>Starvation stress at {0} has reached {1}, severely reducing production. Refugees will begin dying if food is not supplied soon.</LastAutumn_RefugeeCampStarvationWarnText>
+  <LastAutumn_RefugeeCampFreezingWarnLabel>{0}: Severe Cold</LastAutumn_RefugeeCampFreezingWarnLabel>
+  <LastAutumn_RefugeeCampFreezingWarnText>Freezing stress at {0} has reached {1}, severely reducing production. Refugees will begin dying unless coal is supplied, the camp is upgraded, or they are evacuated.</LastAutumn_RefugeeCampFreezingWarnText>
+  <LastAutumn_RefugeeCampStarvationDeathLabel>{0}: Refugee Starved</LastAutumn_RefugeeCampStarvationDeathLabel>
+  <LastAutumn_RefugeeCampStarvationDeathText>{0} has starved to death at {1}. {2} refugees remain in the camp.</LastAutumn_RefugeeCampStarvationDeathText>
+  <LastAutumn_RefugeeCampFreezingDeathLabel>{0}: Refugee Froze</LastAutumn_RefugeeCampFreezingDeathLabel>
+  <LastAutumn_RefugeeCampFreezingDeathText>{0} has frozen to death at {1}. {2} refugees remain in the camp.</LastAutumn_RefugeeCampFreezingDeathText>
+</LanguageData>
