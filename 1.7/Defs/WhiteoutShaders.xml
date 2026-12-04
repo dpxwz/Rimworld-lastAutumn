@@ -91,6 +91,19 @@
     </shaderProgram>
   </ShaderDef>
 
+  <!-- Deep / Extreme Snowdrift layer rendered immediately above vanilla Snow (2401) and below buildings/pawns/lighting -->
+  <ShaderDef>
+    <defName>LastAutumn_DeepSnow</defName>
+    <shaderProgram>
+      <vertexShaderFileName>MapWorldUV.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>DeepSnow.frag.glsl</fragmentShaderFileName>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <renderQueue>2402</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
   <ShaderTypeDef>
     <defName>LastAutumn_IndoorSteamMote</defName>
     <shaderPath>Map/LastAutumn_IndoorSteamMote</shaderPath>

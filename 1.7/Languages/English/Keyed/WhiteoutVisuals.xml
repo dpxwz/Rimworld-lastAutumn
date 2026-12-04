@@ -19,4 +19,6 @@
   <LastAutumn_SettingsResetDefaults>Reset defaults</LastAutumn_SettingsResetDefaults>
   <LastAutumn_DevReplayWhiteoutArrival>Replay whiteout snow-wall arrival</LastAutumn_DevReplayWhiteoutArrival>
   <LastAutumn_DevTriggerWhiteoutGust>Trigger whiteout peak gust</LastAutumn_DevTriggerWhiteoutGust>
+  <LastAutumn_SnowDeep>deep</LastAutumn_SnowDeep>
+  <LastAutumn_SnowExtreme>extreme</LastAutumn_SnowExtreme>
 </LanguageData>

@@ -19,4 +19,6 @@
   <LastAutumn_SettingsResetDefaults>恢复默认设置</LastAutumn_SettingsResetDefaults>
   <LastAutumn_DevReplayWhiteoutArrival>重播白幕雪墙入场</LastAutumn_DevReplayWhiteoutArrival>
   <LastAutumn_DevTriggerWhiteoutGust>触发白幕强阵风峰值</LastAutumn_DevTriggerWhiteoutGust>
+  <LastAutumn_SnowDeep>深厚</LastAutumn_SnowDeep>
+  <LastAutumn_SnowExtreme>极厚</LastAutumn_SnowExtreme>
 </LanguageData>
