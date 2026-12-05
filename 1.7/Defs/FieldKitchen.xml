@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>LastAutumn_FieldPreservation</defName>
+    <label>plateau field kitchens</label>
+    <description>Fit a compact coal stove with a sealed ration press. A colony can feed its shift workers and pack plant-based provisions without drawing power or spending its last livestock.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites><li>LastAutumn_BasicCoalMining</li></prerequisites>
+    <baseCost>300</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1.5</researchViewX>
+    <researchViewY>4</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>LastAutumn_FieldKitchen</defName>
+    <label>coal field kitchen</label>
+    <description>A two-tile coal range and ration press, built for work camps that cannot count on an electric grid. It cooks simple meals and presses nonperishable plant rations. It cannot prepare fine or lavish meals.</description>
+    <thingClass>Building_WorkTable_HeatPush</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/FieldKitchen/FieldKitchen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.55,1.55)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <castEdgeShadows>true</castEdgeShadows>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <costList><Steel>65</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <statBases><WorkToBuild>2100</WorkToBuild><MaxHitPoints>190</MaxHitPoints><Flammability>0.6</Flammability></statBases>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2112</uiOrder>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <researchPrerequisites><li>LastAutumn_FieldPreservation</li></researchPrerequisites>
+    <recipes><li>CookMealSimple</li><li>CookMealSimpleBulk</li><li>LastAutumn_PressPlantRations</li></recipes>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>150</fuelConsumptionRate>
+        <fuelCapacity>45</fuelCapacity>
+        <fuelFilter><thingDefs><li>LastAutumn_Coal</li></thingDefs></fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_PreventInteractionSpotOverlap</li></placeWorkers>
+    <building>
+      <isMealSource>true</isMealSource>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <heatPerTickWhileWorking>0.06</heatPerTickWhileWorking>
+      <workTableRoomRole>Kitchen</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+    </building>
+  </ThingDef>
+
+  <RecipeDef ParentName="CookMealBase">
+    <defName>LastAutumn_PressPlantRations</defName>
+    <label>press plant field rations x4</label>
+    <description>Press four packaged survival meals using only edible plants. It takes more food and labor than packing mixed rations, but does not require meat, eggs or milk.</description>
+    <jobString>Pressing plant field rations.</jobString>
+    <workAmount>1920</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li><filter><categories><li>PlantFoodRaw</li></categories></filter><count>3.2</count></li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>PlantFoodRaw</li></categories></fixedIngredientFilter>
+    <products><MealSurvivalPack>4</MealSurvivalPack></products>
+    <skillRequirements><Cooking>8</Cooking></skillRequirements>
+    <researchPrerequisite>PackagedSurvivalMeal</researchPrerequisite>
+    <displayPriority>1425</displayPriority>
+  </RecipeDef>
+</Defs>
