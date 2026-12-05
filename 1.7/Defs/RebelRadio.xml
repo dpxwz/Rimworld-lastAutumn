@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_RebelRadio</defName>
     <label>rebel communications radio</label>
-    <description>A portable encrypted communications radio.</description>
+    <description>A portable encrypted shortwave radio cobbled together from salvaged parts, its serial numbers filed clean off. Used to contact the Ratkin Rebel Army.</description>
     <graphicData>
       <texPath>Things/Building/LastAutumn/RebelFieldRadio/RebelFieldRadio</texPath>
       <graphicClass>Graphic_Single</graphicClass>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ThingDef Name="LastAutumn_RadiatorBase" ParentName="BuildingBase" Abstract="True">
-    <description>A radiator that uses heat from a heating pipe network to warm its room.</description>
+    <description>A heavy cast-iron radiator that draws heat from a heating pipe network to warm its room.</description>
     <thingClass>LastAutumn.Building_Radiator</thingClass>
     <designationCategory>Temperature</designationCategory>
     <researchPrerequisites>
@@ -116,6 +116,7 @@
   <ThingDef ParentName="LastAutumn_RadiatorBase">
     <defName>LastAutumn_WallRadiatorSmall</defName>
     <label>wall radiator (1×1)</label>
+    <description>A wall-mounted radiator that saves floor space while drawing heat from a heating pipe network to warm its room.</description>
     <uiOrder>3130</uiOrder>
     <size>(1, 1)</size>
     <graphicData>
@@ -148,6 +149,7 @@
   <ThingDef ParentName="LastAutumn_RadiatorBase">
     <defName>LastAutumn_WallRadiatorLong</defName>
     <label>wall radiator (1×2)</label>
+    <description>A wall-mounted radiator that saves floor space while drawing heat from a heating pipe network to warm its room.</description>
     <uiOrder>3140</uiOrder>
     <size>(1, 2)</size>
     <graphicData>
@@ -215,7 +217,7 @@
   <ThingDef ParentName="LastAutumn_HeatingPipeBase">
     <defName>LastAutumn_HeatingPipe</defName>
     <label>heating pipe</label>
-    <description>Carries heat from energy towers and steam hubs to radiators. Connects to both surface and underground heating pipes.</description>
+    <description>An insulated steam pipe that carries heat from energy towers and steam hubs to heating devices. Connects seamlessly with underground pipes.</description>
     <uiOrder>3150</uiOrder>
     <graphicData>
       <texPath>Things/Building/LastAutumn/Pipes/HeatingPipe_Horizontal</texPath>
@@ -232,7 +234,7 @@
   <ThingDef ParentName="LastAutumn_HeatingPipeBase">
     <defName>LastAutumn_HeatingPipeUnderground</defName>
     <label>underground heating pipe</label>
-    <description>A concealed heating pipe that connects to the same network as surface pipes.</description>
+    <description>A heating pipe buried beneath the floor to stay out of sight and out of harm's way. Connects seamlessly with surface pipes.</description>
     <uiOrder>3160</uiOrder>
     <graphicData>
       <texPath>Things/Building/LastAutumn/Pipes/HeatingPipe_Underground</texPath>
@@ -242,6 +244,7 @@
   </ThingDef>
 
   <ThingDef Name="LastAutumn_AdvancedRadiatorBase" ParentName="LastAutumn_RadiatorBase" Abstract="True">
+    <description>An improved finned radiator that draws heat from a heating pipe network to warm rooms more effectively.</description>
     <researchPrerequisites Inherit="False">
       <li>LastAutumn_AdvancedHeatingFacilities</li>
     </researchPrerequisites>
@@ -335,6 +338,7 @@
   <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
     <defName>LastAutumn_AdvancedWallRadiatorSmall</defName>
     <label>advanced wall radiator (1×1)</label>
+    <description>An improved wall-mounted radiator that saves floor space while delivering stronger heating from a pipe network.</description>
     <uiOrder>3200</uiOrder>
     <size>(1, 1)</size>
     <graphicData>
@@ -367,6 +371,7 @@
   <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
     <defName>LastAutumn_AdvancedWallRadiatorLong</defName>
     <label>advanced wall radiator (1×2)</label>
+    <description>An improved wall-mounted radiator that saves floor space while delivering stronger heating from a pipe network.</description>
     <uiOrder>3210</uiOrder>
     <size>(1, 2)</size>
     <graphicData>
@@ -400,7 +405,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_SteamHub</defName>
     <label>steam hub</label>
-    <description>A compact heat source. Connect heating pipes to supply radiators with heat.</description>
+    <description>A compact coal-fired boiler built to warm outposts far from the main tower. Connect it to heating pipes to supply nearby devices with heat.</description>
     <thingClass>LastAutumn.Building_SteamHub</thingClass>
     <designationCategory>Temperature</designationCategory>
     <researchPrerequisites>
@@ -467,7 +472,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_OverloadedSteamHub</defName>
     <label>overloaded steam hub</label>
-    <description>An experimental overloaded steam hub from the Royal Academy of Engineering. Produces three times the heat and consumes three times the coal of a standard steam hub, can only be constructed from the Academy's monument blueprint, and may spontaneously catch fire while operating.</description>
+    <description>An experimental high-pressure steam hub from the Royal Academy of Engineering with most safety valves removed. It burns far more coal to produce far more heat than a standard steam hub, and may spontaneously catch fire while running.</description>
     <thingClass>LastAutumn.Building_OverloadedSteamHub</thingClass>
     <designationCategory>Temperature</designationCategory>
     <placeWorkers>
@@ -533,7 +538,7 @@
 
   <!-- Steam generator construction costs and durability are placeholders; heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
   <ThingDef Name="LastAutumn_SteamGeneratorBase" ParentName="BuildingBase" Abstract="True">
-    <description>Converts heat from a heating pipe network into electrical power. Unaffected by the Ice Age power output penalty.</description>
+    <description>A steam-turbine generator that converts piped heat into electricity. Unlike conventional generators, its power output is unaffected by the Ice Age.</description>
     <thingClass>LastAutumn.Building_SteamGenerator</thingClass>
     <designationCategory>Power</designationCategory>
     <researchPrerequisites>

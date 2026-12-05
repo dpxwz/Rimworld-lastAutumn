@@ -3,7 +3,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>LastAutumn_HandWarmer</defName>
     <label>hand warmer</label>
-    <description>A single-use pouch that keeps the user comfortable in temperatures 30°C colder for 12 hours. Using another pouch refreshes the duration.</description>
+    <description>A single-use iron-powder heating pouch tucked under a coat to fend off frostbite. Activating it grants temporary protection against extreme cold.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/HandWarmer</texPath>
       <graphicClass>Graphic_Single</graphicClass>

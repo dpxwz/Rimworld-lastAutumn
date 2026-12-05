@@ -22,7 +22,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RatkinGuerrillaStealthCoat</defName>
     <label>guerrilla stealth coat</label>
-    <description>An experimental hooded trench coat engineered for Ratkin guerrilla infiltrators. Multi-layered thermal insulation and plasteel-weave lining provide dependable armor and extreme cold protection without hindering mobility, while optical-baffle fibers halve the range at which Kingdom search patrols can spot the wearer (6 tiles instead of 12) and power the Cicada Shell escape module.</description>
+    <description>An experimental hooded coat made for Ratkin guerrilla infiltrators. It provides warmth and armor, reduces detection range during Kingdom search missions, and grants the Cicada Shell ability.</description>
     <tradeTags Inherit="False">
       <li>LastAutumn_GuerrillaExperimental</li>
     </tradeTags>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_EnergyTowerBlueprintFrame.label>能量塔蓝图-框架</LastAutumn_EnergyTowerBlueprintFrame.label>
-  <LastAutumn_EnergyTowerBlueprintFrame.description>皇家工程院绘制的蓝图，记录了能量塔的框架结构。</LastAutumn_EnergyTowerBlueprintFrame.description>
+  <LastAutumn_EnergyTowerBlueprintFrame.description>皇家工程院绘制的机密图纸，详载能量塔施工井架与承重框架的结构参数。用于推进能量塔的井架阶段升级。</LastAutumn_EnergyTowerBlueprintFrame.description>
   <LastAutumn_EnergyTowerBlueprintBoiler.label>能量塔蓝图-锅炉</LastAutumn_EnergyTowerBlueprintBoiler.label>
-  <LastAutumn_EnergyTowerBlueprintBoiler.description>皇家工程院绘制的蓝图，记录了能量塔的锅炉结构。</LastAutumn_EnergyTowerBlueprintBoiler.description>
+  <LastAutumn_EnergyTowerBlueprintBoiler.description>皇家工程院绘制的机密图纸，详载高压主锅炉与蒸汽管路的设计方案。用于推进能量塔的锅炉阶段升级。</LastAutumn_EnergyTowerBlueprintBoiler.description>
   <LastAutumn_EnergyTowerBlueprintCore.label>能量塔升级蓝图-核心</LastAutumn_EnergyTowerBlueprintCore.label>
-  <LastAutumn_EnergyTowerBlueprintCore.description>皇家工程院绘制的蓝图，记录了能量塔炉芯的核心结构。</LastAutumn_EnergyTowerBlueprintCore.description>
+  <LastAutumn_EnergyTowerBlueprintCore.description>皇家工程院绘制的绝密图纸，记录了能量塔核心炉膛的精密构造。用于推进能量塔的炉芯阶段升级。</LastAutumn_EnergyTowerBlueprintCore.description>
   <LastAutumn_EnergyTowerBlueprintComplete.label>能量塔升级蓝图-完整</LastAutumn_EnergyTowerBlueprintComplete.label>
-  <LastAutumn_EnergyTowerBlueprintComplete.description>皇家工程院绘制的蓝图，记录了能量塔的完整结构。</LastAutumn_EnergyTowerBlueprintComplete.description>
+  <LastAutumn_EnergyTowerBlueprintComplete.description>皇家工程院封存的最终总图，涵盖能量塔全部结构与超压循环系统。用于推进能量塔的最终完工升级。</LastAutumn_EnergyTowerBlueprintComplete.description>
 </LanguageData>

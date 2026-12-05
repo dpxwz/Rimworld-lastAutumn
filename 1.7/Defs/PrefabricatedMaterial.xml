@@ -3,7 +3,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>LastAutumn_PrefabricatedMaterial</defName>
     <label>prefabricated material</label>
-    <description>A bundle of prefabricated steel channels.</description>
+    <description>A strapped bundle of factory-rolled steel channels and riveted girders. Used to construct and upgrade the energy tower.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/PrefabricatedMaterial</texPath>
       <graphicClass>Graphic_Single</graphicClass>

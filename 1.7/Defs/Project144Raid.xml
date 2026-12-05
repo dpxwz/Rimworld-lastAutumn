@@ -70,7 +70,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_Project144EnergyTower</defName>
     <label>energy tower (furnace core)</label>
-    <description>Project 144's central stage-4 energy tower. Wired to a dead man's switch held by one of the garrison guards, it must be kept intact for the rebels to seize the colony.</description>
+    <description>Project 144's furnace-core energy tower, wired to a dead man's switch carried by one of the guards. It must remain intact for the rebels to seize the site.</description>
     <thingClass>LastAutumn.Building_Project144EnergyTower</thingClass>
     <graphicData>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Core</texPath>
@@ -109,7 +109,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>LastAutumn_DeadMansSwitch</defName>
     <label>dead man's switch</label>
-    <description>A one-time failsafe detonator worn at the waist and linked directly to Project 144's energy tower. If the wearer dies or the device is removed from their body, it immediately triggers and destroys the energy tower.</description>
+    <description>A waist-worn failsafe detonator wired directly to Project 144's energy tower. If the wearer dies or the switch is removed, the tower is destroyed immediately.</description>
     <thingClass>LastAutumn.Apparel_DeadMansSwitch</thingClass>
     <thingCategories>
       <li>ApparelUtility</li>
@@ -186,7 +186,7 @@
   <ThingDef ParentName="BuildingNaturalBase">
     <defName>LastAutumn_Project144DrillTunnel</defName>
     <label>kingdom drill tunnel</label>
-    <description>A Ratkin Kingdom subterranean drill pod that breached into Project 144 to deploy reinforcement troops.</description>
+    <description>A Ratkin Kingdom subterranean drill pod that bores up through the permafrost to deploy reinforcement troops.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Things/Building/RK_GuerrillaTunnel</texPath>

@@ -3,7 +3,7 @@
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>LastAutumn_Pervitin</defName>
     <label>pervitin</label>
-    <description>A refined psychite stimulant pressed into ration tablets. A single tablet produces a steady high that boosts mood, numbs pain, speeds up movement, and lowers minimum comfortable temperature by 30°C. Taking a second tablet pushes the user into an intense high with stronger mood elevation, near-complete pain suppression, a 60°C drop in minimum comfortable temperature, and immunity to the hypothermia buildup caused by wading through extreme snow (150-200%), at the cost of reduced consciousness.\n\nLike all psychite products, pervitin builds psychite tolerance and carries risks of addiction and overdose.</description>
+    <description>A methamphetamine stimulant pressed into tablets—rumor says one man downed them and skied four hundred kilometers through a blizzard. It wards off cold, dulls pain, and lifts mood, and at heavy doses prevents deep-snow hypothermia, at the cost of clouded consciousness and psychite addiction risk.</description>
     <descriptionHyperlinks>
       <HediffDef>LastAutumn_PervitinHigh</HediffDef>
       <HediffDef>PsychiteTolerance</HediffDef>

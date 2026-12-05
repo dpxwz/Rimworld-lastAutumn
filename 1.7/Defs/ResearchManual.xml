@@ -3,7 +3,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>LastAutumn_ResearchManual</defName>
     <label>research manual</label>
-    <description>A technical manual filled with engineering notes and diagrams. When used, it adds 1000 research progress to the currently active research project. Can only be used once.</description>
+    <description>A technical manual packed with engineering diagrams and margin notes. Using it grants a substantial boost to the current research project and consumes the manual.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/ResearchManual</texPath>
       <graphicClass>Graphic_Single</graphicClass>

@@ -3,7 +3,7 @@
   <ThingDef ParentName="DrugBase">
     <defName>LastAutumn_RatkinVodka</defName>
     <label>Ratkin rice shochu</label>
-    <description>A strong rice liquor brewed in the Ratkin tradition. It causes stronger intoxication than beer, and warms the drinker to lower minimum comfortable temperature by 20°C for 24 hours. Drinking more refreshes the warmth duration.</description>
+    <description>A fiery traditional Ratkin rice spirit that burns all the way down. Stronger than beer, it warms the drinker from within to ward off the cold.</description>
     <descriptionHyperlinks>
       <HediffDef>AlcoholHigh</HediffDef>
       <HediffDef>AlcoholTolerance</HediffDef>
@@ -129,7 +129,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>LastAutumn_RatkinVodkaWort</defName>
     <label>rice shochu mash</label>
-    <description>Un-fermented rice shochu mash. This substance needs to ferment in a fermenting barrel for 3 days before it becomes drinkable Ratkin rice shochu.</description>
+    <description>Unfermented rice shochu mash. It must ferment in a fermenting barrel before becoming drinkable Ratkin rice shochu.</description>
     <graphicData>
       <texPath>Things/Item/Resource/Wort</texPath>
       <graphicClass>Graphic_Single</graphicClass>

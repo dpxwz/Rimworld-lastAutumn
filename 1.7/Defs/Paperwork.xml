@@ -21,7 +21,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>LastAutumn_ReportFile</defName>
     <label>report file</label>
-    <description>A bundle of forms from the Royal Academy of Engineering, awaiting review by a researcher.</description>
+    <description>A thick stack of Royal Academy of Engineering forms demanding signatures regardless of the weather. Must be processed and filed at a research bench.</description>
     <thingClass>LastAutumn.ReportFile</thingClass>
     <graphicData>
       <texPath>Things/Item/LastAutumn/ReportFile</texPath>

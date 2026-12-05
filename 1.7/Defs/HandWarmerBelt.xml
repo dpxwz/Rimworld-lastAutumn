@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_HandWarmerBelt</defName>
     <label>hand warmer belt</label>
-    <description>A utility waist belt fitted with four insulated pouches designed to carry hand warmers. The wearer can activate a loaded hand warmer at any time for the same warming effect as using one directly (-30°C minimum comfortable temperature for 12 hours, refreshing on repeat use).\n\nThe belt itself offers no meaningful armor or insulation.</description>
+    <description>A utility belt fitted with insulated pouches for carrying hand warmers. The wearer can trigger a loaded warmer at any time against the cold, though the belt itself offers virtually no armor or insulation.</description>
     <descriptionHyperlinks>
       <ThingDef>LastAutumn_HandWarmer</ThingDef>
       <HediffDef>LastAutumn_HandWarmerWarmth</HediffDef>

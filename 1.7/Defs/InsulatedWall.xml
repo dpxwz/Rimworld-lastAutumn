@@ -3,7 +3,7 @@
   <ThingDef ParentName="Wall">
     <defName>LastAutumn_InsulatedWall</defName>
     <label>insulated wall</label>
-    <description>A test wall that blocks heat transfer through it.</description>
+    <description>A thickly insulated wall packed with thermal baffling. It completely blocks heat transfer between rooms and the freezing outdoors.</description>
     <uiOrder>2001</uiOrder>
     <designationHotKey IsNull="True" />
   </ThingDef>

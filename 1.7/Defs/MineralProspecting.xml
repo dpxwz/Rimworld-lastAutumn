@@ -42,24 +42,24 @@
   <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
     <defName>LastAutumn_EnergyTowerBlueprintFrame</defName>
     <label>energy tower blueprint - frame</label>
-    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's frame.</description>
+    <description>A classified Royal Academy of Engineering blueprint detailing the energy tower's load-bearing frame. Required to complete the construction rig upgrade.</description>
   </ThingDef>
 
   <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
     <defName>LastAutumn_EnergyTowerBlueprintBoiler</defName>
     <label>energy tower blueprint - boiler</label>
-    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's boiler.</description>
+    <description>A classified Royal Academy of Engineering blueprint detailing the tower's high-pressure boiler. Required to complete the boiler upgrade.</description>
   </ThingDef>
 
   <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
     <defName>LastAutumn_EnergyTowerBlueprintCore</defName>
     <label>energy tower blueprint - core</label>
-    <description>A blueprint from the Royal Academy of Engineering detailing the energy tower's furnace core.</description>
+    <description>A top-secret Royal Academy of Engineering blueprint detailing the tower's furnace core. Required to complete the furnace core upgrade.</description>
   </ThingDef>
 
   <ThingDef ParentName="LastAutumn_EnergyTowerBlueprintBase">
     <defName>LastAutumn_EnergyTowerBlueprintComplete</defName>
     <label>energy tower upgrade blueprint - complete</label>
-    <description>A blueprint from the Royal Academy of Engineering detailing the complete energy tower.</description>
+    <description>The final master blueprint from the Royal Academy of Engineering, covering the tower's full structure. Required to complete the final energy tower upgrade.</description>
   </ThingDef>
 </Defs>

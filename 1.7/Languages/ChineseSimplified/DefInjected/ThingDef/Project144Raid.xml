@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_Project144EnergyTower.label>能量塔-核心</LastAutumn_Project144EnergyTower.label>
-  <LastAutumn_Project144EnergyTower.description>144工程中央的第四阶段能量塔，与守军中某名鼠族携带的“死人开关”相连。起义军需要完整夺取这座能量塔以抵御即将到来的超级暴风雪。</LastAutumn_Project144EnergyTower.description>
+  <LastAutumn_Project144EnergyTower.description>144号工程中央的炉芯级能量塔，其引爆线路连着守军身上的死人开关。必须保持其完整，起义军才能顺利接管此地。</LastAutumn_Project144EnergyTower.description>
 
   <LastAutumn_DeadMansSwitch.label>死人开关</LastAutumn_DeadMansSwitch.label>
-  <LastAutumn_DeadMansSwitch.description>佩戴在腰部的一次性起爆装置，与144工程中央能量塔的引爆线路直接相连。一旦佩戴者死亡或该装置离开佩戴者身体，便会立刻触发并炸毁能量塔。</LastAutumn_DeadMansSwitch.description>
+  <LastAutumn_DeadMansSwitch.description>系在腰间的联动起爆器，直连144号工程能量塔的炸药线路。一旦佩戴者死亡或装置离身，能量塔将被立刻炸毁。</LastAutumn_DeadMansSwitch.description>
 
   <LastAutumn_Project144TunnelSpawner.label>王国钻地通道</LastAutumn_Project144TunnelSpawner.label>
 
   <LastAutumn_Project144DrillTunnel.label>王国钻地空降舱</LastAutumn_Project144DrillTunnel.label>
-  <LastAutumn_Project144DrillTunnel.description>鼠族王国通过地下钻探直接突入144工程的增援钻地舱。</LastAutumn_Project144DrillTunnel.description>
+  <LastAutumn_Project144DrillTunnel.description>从冻土下方破壳而出的王国钻地突击舱，用于向交战区直接投送增援部队。</LastAutumn_Project144DrillTunnel.description>
 </LanguageData>

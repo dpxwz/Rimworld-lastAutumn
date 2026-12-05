@@ -70,7 +70,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_OutpostKingdomRadio</defName>
     <label>kingdom communications radio</label>
-    <description>A Kingdom relay communications radio installed at a logistics outpost. Colonists cannot operate it normally, but someone capable of hacking can compromise its transmissions—or it can be destroyed outright.</description>
+    <description>A Kingdom relay radio installed at a logistics outpost. Colonists can hack it to hijack its transmissions, or destroy it outright.</description>
     <thingClass>LastAutumn.Building_OutpostKingdomRadio</thingClass>
     <graphicData>
       <texPath>Things/Building/LastAutumn/FieldRadio/FieldRadio</texPath>

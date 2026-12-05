@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_HandWarmer.label>暖宝宝</LastAutumn_HandWarmer.label>
-  <LastAutumn_HandWarmer.description>一次性发热包。使用后最低舒适温度降低30°C，持续12小时。再次使用会刷新持续时间。</LastAutumn_HandWarmer.description>
+  <LastAutumn_HandWarmer.description>塞进怀里就能持续发热的一次性铁粉暖包，寒地工地上最抢手的保命小物件。使用后可在一段时间内显著抵御严寒。</LastAutumn_HandWarmer.description>
   <LastAutumn_HandWarmer.comps.1.useLabel>使用{0_label}</LastAutumn_HandWarmer.comps.1.useLabel>
 </LanguageData>

@@ -3,7 +3,7 @@
   <ThingDef ParentName="BaseWeapon">
     <defName>LastAutumn_Lockpick</defName>
     <label>lockpick</label>
-    <description>A simple set of steel picks folded into a small handle, made for opening locks. Can also be used as an improvised melee weapon in a pinch.</description>
+    <description>A set of slender steel picks folded into a metal handle, far quieter than a crowbar on locked crates. Can serve as an improvised melee weapon in a pinch.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/Lockpick</texPath>
       <graphicClass>Graphic_Single</graphicClass>

@@ -4,7 +4,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>LastAutumn_Coal</defName>
     <label>coal</label>
-    <description>Lumps of coal brought up by a coal drill.</description>
+    <description>Chunks of coal hauled up from beneath the permafrost. The primary fuel for energy towers and steam machinery.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/Coal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -97,7 +97,7 @@
   <ThingDef ParentName="LastAutumn_StaffedCoalDrillBase">
     <defName>LastAutumn_ManualCoalDrill</defName>
     <label>manual coal drill</label>
-    <description>A hand-operated drill. A miner can extract coal here even without a surveyed deposit.</description>
+    <description>A hand-cranked mining rig for extracting coal. It can draw coal from any solid ground without a surveyed deposit.</description>
     <researchPrerequisites><li>LastAutumn_BasicCoalMining</li></researchPrerequisites>
     <size>(1,1)</size>
     <graphicData>
@@ -110,7 +110,7 @@
   <ThingDef ParentName="LastAutumn_StaffedCoalDrillBase">
     <defName>LastAutumn_GearedCoalDrill</defName>
     <label>geared coal drill</label>
-    <description>A miner can work this drill by hand or use piped heat to reach three times the normal drilling speed. The drill draws heat only while operated.</description>
+    <description>A geared coal drill assisted by piped steam. Connecting it to a heating pipe network greatly speeds up mining, drawing heat only while operated.</description>
     <thingClass>LastAutumn.Building_HeatedCoalDrill</thingClass>
     <researchPrerequisites><li>LastAutumn_EfficientCoalMining</li></researchPrerequisites>
     <size>(3,2)</size>
@@ -129,7 +129,7 @@
   <ThingDef ParentName="LastAutumn_CoalDrillBase">
     <defName>LastAutumn_SteamCoalDrill</defName>
     <label>automated steam coal drill</label>
-    <description>A steam drill that extracts coal automatically while supplied with heat through a pipe. It stops when the heat supply is cut.</description>
+    <description>A self-operating drill powered entirely by high-pressure steam. Once connected to a heating pipe network, it extracts coal automatically until the heat supply is cut.</description>
     <thingClass>LastAutumn.Building_HeatedCoalDrill</thingClass>
     <researchPrerequisites><li>LastAutumn_AutomatedCoalMining</li></researchPrerequisites>
     <size>(3,2)</size>

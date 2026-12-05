@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_Lockpick.label>撬锁工具</LastAutumn_Lockpick.label>
-  <LastAutumn_Lockpick.description>一套由钢丝与握柄组成的简易撬锁工具，用于撬开锁具。紧急情况下也可勉强当作近战武器使用。</LastAutumn_Lockpick.description>
+  <LastAutumn_Lockpick.description>折叠在铁柄里的几根细钢钩，撬开锁死的物资箱时远比撬棍安静。紧急情况下也能勉强充当近战武器。</LastAutumn_Lockpick.description>
   <LastAutumn_Lockpick.tools.handle.label>握柄</LastAutumn_Lockpick.tools.handle.label>
   <LastAutumn_Lockpick.tools.pick.label>撬针</LastAutumn_Lockpick.tools.pick.label>
 </LanguageData>

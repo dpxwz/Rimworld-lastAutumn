@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_HandWarmerBelt.label>暖宝宝腰带</LastAutumn_HandWarmerBelt.label>
-  <LastAutumn_HandWarmerBelt.description>一条带有四个隔热小袋的实用腰带，最多可装填4个暖宝宝。穿戴者可以随时使用装填的暖宝宝，获得与直接使用暖宝宝相同的保暖效果（最低舒适温度降低30°C，持续12小时，再次使用会刷新持续时间）。\n\n腰带本身几乎不提供护甲或保暖数值。</LastAutumn_HandWarmerBelt.description>
+  <LastAutumn_HandWarmerBelt.description>缝有隔热口袋的实用腰带，可预先装填数个暖宝宝。穿戴者能随时启用随身暖宝宝以抵御严寒，但腰带本身几乎没有防护或保暖效果。</LastAutumn_HandWarmerBelt.description>
   <LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.chargeNoun>暖宝宝</LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.chargeNoun>
   <LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.cooldownGerund>冷却中</LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.cooldownGerund>
   <LastAutumn_HandWarmerBelt.verbs.use_hand_warmer.label>使用暖宝宝</LastAutumn_HandWarmerBelt.verbs.use_hand_warmer.label>

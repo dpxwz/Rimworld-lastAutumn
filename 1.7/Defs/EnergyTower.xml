@@ -30,7 +30,7 @@
   </JobDef>
 
   <ThingDef ParentName="BuildingBase" Name="LastAutumn_EnergyTowerBase" Abstract="True">
-    <description>The central construction project of The Last Autumn.</description>
+    <description>A massive coal-fired heating core designed by the Royal Academy of Engineering to outlast the great freeze. It burns coal to pump heat across the colony through heating pipes.</description>
     <thingClass>LastAutumn.Building_EnergyTower</thingClass>
     <graphicData>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Site</texPath>
@@ -163,7 +163,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>LastAutumn_EnergyTowerCore</defName>
     <label>energy tower core</label>
-    <description>A core used to build the energy tower's furnace.</description>
+    <description>A precision-forged pressure core assembly, the beating heart of an energy tower. Required to construct the tower's furnace core.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/EnergyTowerCore</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -178,7 +178,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase" Name="LastAutumn_UpgradeProject" Abstract="True">
-    <description>Deliver materials and complete construction to upgrade the energy tower at this site.</description>
+    <description>An active expansion site built around the energy tower. Deliver the required materials and finish construction to advance the tower to its next stage.</description>
     <thingClass>LastAutumn.Building_EnergyTowerUpgrade</thingClass>
     <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
     <designationCategory>Misc</designationCategory>

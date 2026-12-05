@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_RatkinVodka.label>鼠族米烧酒</LastAutumn_RatkinVodka.label>
-  <LastAutumn_RatkinVodka.description>按鼠族传统以稻米酿造的烈性烧酒。比啤酒更容易令人醉酒，饮用后可获得持续24小时的“烧酒暖身”状态，使最低舒适温度降低20°C。重复饮用会刷新暖身持续时间。</LastAutumn_RatkinVodka.description>
+  <LastAutumn_RatkinVodka.description>鼠族按传统工艺蒸馏的烈性米烧酒，一口下去喉头仿佛吞了团炭火。酒劲比啤酒更烈，饮用后可获得“烧酒暖身”状态以抵御严寒。</LastAutumn_RatkinVodka.description>
   <LastAutumn_RatkinVodka.ingestible.ingestCommandString>饮用{0}</LastAutumn_RatkinVodka.ingestible.ingestCommandString>
   <LastAutumn_RatkinVodka.ingestible.ingestReportString>正在饮用{0}。</LastAutumn_RatkinVodka.ingestible.ingestReportString>
   <LastAutumn_RatkinVodka.tools.bottle.label>酒瓶</LastAutumn_RatkinVodka.tools.bottle.label>
   <LastAutumn_RatkinVodka.tools.neck.label>瓶颈</LastAutumn_RatkinVodka.tools.neck.label>
 
   <LastAutumn_RatkinVodkaWort.label>烧酒原浆</LastAutumn_RatkinVodkaWort.label>
-  <LastAutumn_RatkinVodkaWort.description>未发酵的米烧酒原浆。需要放入发酵桶中发酵3天后才能酿成可饮用的鼠族米烧酒。</LastAutumn_RatkinVodkaWort.description>
+  <LastAutumn_RatkinVodkaWort.description>尚未发酵的米烧酒原浆，需装入发酵桶中陈化发酵后才能酿成鼠族米烧酒。</LastAutumn_RatkinVodkaWort.description>
 </LanguageData>

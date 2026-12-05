@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_KingdomRadio</defName>
     <label>kingdom communications radio</label>
-    <description>A portable communications radio.</description>
+    <description>A rugged shortwave radio issued by the Royal Academy of Engineering. Used to contact the Ratkin Kingdom, file reports, and request supplies.</description>
     <graphicData>
       <texPath>Things/Building/LastAutumn/FieldRadio/FieldRadio</texPath>
       <graphicClass>Graphic_Single</graphicClass>

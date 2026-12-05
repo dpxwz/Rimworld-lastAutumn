@@ -70,7 +70,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_WeatherMonitoringDevice</defName>
     <label>weather monitoring device</label>
-    <description>A large meteorological monitoring array operated by the Ratkin Kingdom at frontier weather stations. Its antenna mast can be fitted with a covert signal relay to boost reception of Project 14x transmissions.</description>
+    <description>A large meteorological monitoring array operated by the Ratkin Kingdom at frontier weather stations. Its antenna mast can be fitted with a covert signal relay.</description>
     <thingClass>LastAutumn.Building_WeatherMonitoringDevice</thingClass>
     <altitudeLayer>Building</altitudeLayer>
     <pathCost>50</pathCost>
