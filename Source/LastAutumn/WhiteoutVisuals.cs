@@ -29,6 +29,7 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
     private int arrivalSweepElapsed;
     private int forcedGustTicksLeft;
 
+    private bool sirenPendingPlayback;
     private bool sirenSequenceActive;
     private bool sirenRound2Started;
     private float sirenClipDuration = DefaultSirenClipDuration;
@@ -147,12 +148,29 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         StopAirRaidSiren();
     }
 
-    public void StartAirRaidSiren()
+    public void StartAirRaidSiren(bool waitForUnpause = true)
     {
         if (!LastAutumnMod.Settings.whiteoutAirRaidSiren || map == null || !map.IsPlayerHome)
             return;
 
         StopAirRaidSiren();
+
+        if (waitForUnpause)
+        {
+            // IncidentWorker_MakeGameCondition registers the condition before firing its ThreatBig letter,
+            // which may synchronously auto-pause the game. Defer actual playback to MapComponentUpdate so
+            // we only start once the game is unpaused.
+            sirenPendingPlayback = true;
+            return;
+        }
+
+        BeginAirRaidSirenNow();
+    }
+
+    private void BeginAirRaidSirenNow()
+    {
+        if (!LastAutumnMod.Settings.whiteoutAirRaidSiren || map == null || !map.IsPlayerHome)
+            return;
 
         SoundDef soundDef = ResolveSirenSoundDef();
         if (soundDef == null)
@@ -176,6 +194,8 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
 
     public void StopAirRaidSiren()
     {
+        sirenPendingPlayback = false;
+
         if (sirenRound1 != null)
         {
             if (!sirenRound1.Ended)
@@ -222,6 +242,26 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
 
     private void UpdateAirRaidSiren()
     {
+        if (sirenPendingPlayback)
+        {
+            if (!LastAutumnMod.Settings.whiteoutAirRaidSiren || map == null || !map.IsPlayerHome)
+            {
+                sirenPendingPlayback = false;
+                return;
+            }
+
+            if (Current.ProgramState != ProgramState.Playing ||
+                Find.TickManager == null ||
+                Find.TickManager.Paused ||
+                (Find.WindowStack != null && Find.WindowStack.WindowsForcePause))
+            {
+                return;
+            }
+
+            sirenPendingPlayback = false;
+            BeginAirRaidSirenNow();
+        }
+
         if (!sirenSequenceActive)
             return;
 

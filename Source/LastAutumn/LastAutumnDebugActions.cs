@@ -187,7 +187,7 @@ internal static class LastAutumnDebugActions
     private static void PlayWhiteoutAirRaidSiren()
     {
         Map map = ResolveTargetMap();
-        map?.GetComponent<MapComponent_WhiteoutVisuals>()?.StartAirRaidSiren();
+        map?.GetComponent<MapComponent_WhiteoutVisuals>()?.StartAirRaidSiren(waitForUnpause: false);
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)
