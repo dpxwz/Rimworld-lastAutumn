@@ -160,6 +160,7 @@
     <apparelTags>
       <li>RK_Combatant</li>
       <li>RK_Soldier</li>
+      <li>LastAutumn_RebelFieldClothes</li>
     </apparelTags>
     <apparelAllowHeadgearChance>0.5</apparelAllowHeadgearChance>
     <weaponMoney>
@@ -218,6 +219,7 @@
     <apparelTags>
       <li>RK_EliteSoldier</li>
       <li>RK_Soldier</li>
+      <li>LastAutumn_RebelOfficerClothes</li>
     </apparelTags>
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <weaponMoney>

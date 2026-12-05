@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>LastAutumn_PlateauTailoring</defName>
+    <label>plateau tailoring</label>
+    <description>Learn to tailor guarded seams, layered liners and high-mobility work clothes for the plateau.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites><li>ComplexClothing</li></prerequisites>
+    <baseCost>350</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX>
+    <researchViewY>3</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef Name="LastAutumn_PlateauApparelBase" ParentName="RK_ApparelMakeableBase" Abstract="True">
+    <thingCategories Inherit="False"><li>Apparel</li></thingCategories>
+    <smeltable>false</smeltable>
+    <techLevel>Industrial</techLevel>
+    <colorGenerator Class="ColorGenerator_Single"><color>(1, 1, 1)</color></colorGenerator>
+    <recipeMaker Inherit="False">
+      <researchPrerequisite>LastAutumn_PlateauTailoring</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers><li>HandTailoringBench</li><li>ElectricTailoringBench</li></recipeUsers>
+      <displayPriority>47280</displayPriority>
+    </recipeMaker>
+    <stuffCategories Inherit="False"><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <statBases>
+      <Flammability>1</Flammability>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_RebelWinterCoat</defName>
+    <label>rebel winter coat</label>
+    <description>A quilted winter coat sewn by the plateau cells for overnight watch and long marches. The thick liner is warm, but the coat is bulky and expensive to replace.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/RatkinRebel/RebelWinterCoat/RebelWinterCoat</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToMake>14000</WorkToMake>
+      <Mass>2.8</Mass>
+      <StuffEffectMultiplierInsulation_Cold>1.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierArmor>0.28</StuffEffectMultiplierArmor>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <Insulation_Cold>24</Insulation_Cold>
+      <Insulation_Heat>3</Insulation_Heat>
+    </statBases>
+    <costStuffCount>105</costStuffCount>
+    <recipeMaker><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><MoveSpeed>-0.16</MoveSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Neck</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <defaultOutfitTags><li>Soldier</li></defaultOutfitTags>
+      <layers><li>Shell</li></layers>
+      <tags><li>LastAutumn_RebelFieldClothes</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/RatkinRebel/RebelWinterCoat/RebelWinterCoat</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_RebelSapperTunic</defName>
+    <label>rebel sapper tunic</label>
+    <description>Short padded sleeves, a high belt and stitched loops for gauges and tools. Sappers can work quickly in it, but it is not a substitute for a full winter coat.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/RatkinRebel/RebelSapperTunic/RebelSapperTunic</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>115</MaxHitPoints>
+      <WorkToMake>9500</WorkToMake>
+      <Mass>1.6</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierArmor>0.28</StuffEffectMultiplierArmor>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.09</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.08</ArmorRating_Heat>
+      <Insulation_Cold>9</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+    </statBases>
+    <costStuffCount>65</costStuffCount>
+    <costList><Steel>8</Steel></costList>
+    <recipeMaker><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><ConstructionSpeed>0.16</ConstructionSpeed><CarryingCapacity>8</CarryingCapacity></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>Middle</li></layers>
+      <tags><li>LastAutumn_RebelFieldClothes</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/RatkinRebel/RebelSapperTunic/RebelSapperTunic</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_RebelCommissarCoat</defName>
+    <label>rebel commissar coat</label>
+    <description>A tailored long coat with a deep collar, visible rank piping, and an inside pocket for meeting minutes. It lends authority in negotiations, but gives up some insulation for a cleaner silhouette.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/RatkinRebel/RebelCommissarCoat/RebelCommissarCoat</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>18000</WorkToMake>
+      <Mass>2.1</Mass>
+      <StuffEffectMultiplierInsulation_Cold>1.08</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierArmor>0.28</StuffEffectMultiplierArmor>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+      <Insulation_Cold>17</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+    </statBases>
+    <costStuffCount>85</costStuffCount>
+    <costList><Cloth>10</Cloth></costList>
+    <recipeMaker><skillRequirements><Crafting>7</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><SocialImpact>0.16</SocialImpact></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Neck</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>Shell</li></layers>
+      <tags><li>LastAutumn_RebelOfficerClothes</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/RatkinRebel/RebelCommissarCoat/RebelCommissarCoat</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>
