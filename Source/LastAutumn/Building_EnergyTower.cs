@@ -275,6 +275,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
             return details;
 
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
+        var charterStatus = CampaignChapter != null ? Current.Game?.GetComponent<LastAutumnCampaign>()?.CrownCharterInspectStatus : null;
+        if (charterStatus != null)
+            status += "\n" + charterStatus;
         if (ConnectsToHeatingNetwork)
         {
             status += "\n" + (IsManualHeatOutput

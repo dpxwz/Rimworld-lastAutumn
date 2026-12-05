@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CrownCharterName>The first train south</LastAutumn_CrownCharterName>
+  <LastAutumn_CrownCharterDescription>After the whiteout, the first message from the capital is not a congratulation. The Royal Engineering Academy wants your tower taken into permanent service as a waystation on the rebuilt northern line. The first southbound relief train has seats for track workers and their families, but the stations farther down the line will not accept it without a hospital and fuel allotment.\n\nStage {0} coal, {1} industrial medicine and {2} packaged survival meals within powered orbital trade beacon range at the tower colony, then sign the charter in this quest. A refuge certified during the whiteout has already covered part of the food allotment. Signing leaves the colony in your hands, raises Kingdom goodwill by up to 20, and permanently increases energy tower fuel efficiency by 12%.</LastAutumn_CrownCharterDescription>
+  <LastAutumn_CrownCharterSign>Sign and dispatch relief</LastAutumn_CrownCharterSign>
+  <LastAutumn_CrownCharterWrongMap>Open this quest while viewing the colony with the campaign tower.</LastAutumn_CrownCharterWrongMap>
+  <LastAutumn_CrownCharterConfirm>Sign the Kingdom charter and dispatch {0} coal, {1} industrial medicine and {2} packaged survival meals? The dispatch is final.</LastAutumn_CrownCharterConfirm>
+  <LastAutumn_CrownCharterInsufficient>Relief cargo staged: coal {0}/{1}, medicine {2}/{3}, meals {4}/{5}. Nothing was dispatched.</LastAutumn_CrownCharterInsufficient>
+  <LastAutumn_CrownCharterEnding>Kingdom ending: The first train south</LastAutumn_CrownCharterEnding>
+  <LastAutumn_CrownCharterEndingText>The station clock is still frozen at the hour the storm took the telegraph. The conductor slips a pocket watch into its frame and tells the families to board by that instead. Half the train is boxcars: coal for the next station, medicine for the one after. An empty carriage carries a Royal Engineering Academy plaque that no one finds time to unpack.\n\nYou keep the keys to the tower. The capital renews the route on its maps and sends the Academy's revised combustion tables. For the first time since you came north, the timetable has a return column.</LastAutumn_CrownCharterEndingText>
+  <LastAutumn_CrownCharterTower>Northern Line charter: Academy tables increase fuel efficiency by 12%.</LastAutumn_CrownCharterTower>
+</LanguageData>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CrownCharterName>第一班南下列车</LastAutumn_CrownCharterName>
+  <LastAutumn_CrownCharterDescription>大白灾后，王都发来的第一封电报不是贺电。皇家工程院打算把你们的能量塔纳入重建后的北部干线，作为一处常设中转站。第一班南下的救援列车能载走沿线工人和家属，但下几站拿不到燃料和救护物资，就不会接车。\n\n在能量塔工地通电的轨道交易信标范围内备齐 {0} 煤、{1} 工业医药和 {2} 份生存食品，再从本任务签署章程。若在大白灾中通过避风所认证，已有一部分食品配额抵扣。签约后工地仍由你管辖，王国好感最多增加 20，能量塔燃料效率永久增加 12%。</LastAutumn_CrownCharterDescription>
+  <LastAutumn_CrownCharterSign>签署章程并发运</LastAutumn_CrownCharterSign>
+  <LastAutumn_CrownCharterWrongMap>请切到主能量塔所在的工地地图，再打开任务。</LastAutumn_CrownCharterWrongMap>
+  <LastAutumn_CrownCharterConfirm>签署王国章程，并发运 {0} 煤、{1} 工业医药和 {2} 份生存食品？物资一旦发出就不能取回。</LastAutumn_CrownCharterConfirm>
+  <LastAutumn_CrownCharterInsufficient>待发运物资：煤 {0}/{1}，医药 {2}/{3}，食品 {4}/{5}。尚未发出任何物资。</LastAutumn_CrownCharterInsufficient>
+  <LastAutumn_CrownCharterEnding>王国线结局：第一班南下列车</LastAutumn_CrownCharterEnding>
+  <LastAutumn_CrownCharterEndingText>站钟停在风雪扯断电报线的那一刻。车长把怀表别在钟框上，让家属照那个时间上车。半列车都是棚车：煤给下一站，药给再下一站。还有一节空车厢里放着皇家工程院送来的铜牌，谁都没腾出手来拆包装。\n\n能量塔的钥匙仍在你手里。王都在地图上重新画上了北部干线，工程院送来修订过的燃烧参数表。北上以来，你第一次在时刻表上看到返程那一栏。</LastAutumn_CrownCharterEndingText>
+  <LastAutumn_CrownCharterTower>北部干线章程：工程院的燃烧参数使燃料效率增加 12%。</LastAutumn_CrownCharterTower>
+</LanguageData>
