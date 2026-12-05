@@ -875,6 +875,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref winterShelterIssued, "winterShelterIssued");
         ExposeCrownCharter();
         ExposeAssembly();
+        ExposeHazelnutArchive();
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
         Scribe_Values.Look(ref introMetaHintsCommsScheduled, "introMetaHintsCommsScheduled");

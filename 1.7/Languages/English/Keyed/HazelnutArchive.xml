@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_HazelnutTitle>Auxiliary circuit</LastAutumn_HazelnutTitle>
+  <LastAutumn_HazelnutTuning>Check the auxiliary circuit</LastAutumn_HazelnutTuning>
+  <LastAutumn_HazelnutTuningDesc>The breaker is unmarked. The dispatcher's receiver still clicks on this circuit.</LastAutumn_HazelnutTuningDesc>
+  <LastAutumn_HazelnutClue>One thing outside the rules: if the auxiliary circuit asks who is on duty, don't give a station number. Ask what she keeps on the windowsill.</LastAutumn_HazelnutClue>
+  <LastAutumn_HazelnutChallenge>A relay ticks twice. No call sign, no clock signal. Then a voice that sounds like Hazelnut: ‘Who is on duty?’</LastAutumn_HazelnutChallenge>
+  <LastAutumn_HazelnutStationReply>Read out the station number.</LastAutumn_HazelnutStationReply>
+  <LastAutumn_HazelnutWindowReply>Ask what's on the windowsill.</LastAutumn_HazelnutWindowReply>
+  <LastAutumn_HazelnutWrongReply>The receiver clicks off. No official circuit was open.</LastAutumn_HazelnutWrongReply>
+  <LastAutumn_HazelnutStillWaiting>Hazelnut: The original is still at the old switch hut. Send someone who can read a meter strip. The pencil entries are backwards.</LastAutumn_HazelnutStillWaiting>
+  <LastAutumn_HazelnutHold>Hazelnut: I got the copy. Wait until the great whiteout has passed. If we transmit now, the capital is the only place that will hear it.</LastAutumn_HazelnutHold>
+  <LastAutumn_HazelnutFinalCall>Hazelnut: The original proves that whole residential stops were struck off the heat allotment before the storm. Send it unredacted and the aid stations will release their emergency stores; my initials will be public. Keep it sealed and give me a bunk instead. I'll leave the seventh station tonight. Which are we doing?</LastAutumn_HazelnutFinalCall>
+  <LastAutumn_HazelnutPublish>Open the record. Release emergency aid.</LastAutumn_HazelnutPublish>
+  <LastAutumn_HazelnutProtect>Keep the record sealed. Offer Hazelnut a bunk.</LastAutumn_HazelnutProtect>
+  <LastAutumn_HazelnutHangUp>Leave the line open for later.</LastAutumn_HazelnutHangUp>
+  <LastAutumn_HazelnutNoOperator>The correspondent's Ratkin pawn kind is not available.</LastAutumn_HazelnutNoOperator>
+  <LastAutumn_HazelnutNoCache>No safe land route reaches the old switch hut from this colony.</LastAutumn_HazelnutNoCache>
+  <LastAutumn_HazelnutQuest>The minute that went unlogged</LastAutumn_HazelnutQuest>
+  <LastAutumn_HazelnutQuestText>Hazelnut has left the old dispatch ledger in a decommissioned switch hut. Send a caravan with an able colonist of Intellectual {0} or better. Read the buried meter strips at the world site, then return to the auxiliary circuit. Keep the copy until the great whiteout has passed.</LastAutumn_HazelnutQuestText>
+  <LastAutumn_HazelnutArchiveRecovered>The meter strips have been copied. Return to the auxiliary circuit after the whiteout.</LastAutumn_HazelnutArchiveRecovered>
+  <LastAutumn_HazelnutArchiveLabel>One minute is missing</LastAutumn_HazelnutArchiveLabel>
+  <LastAutumn_HazelnutArchiveText>The meter roll runs 02:13, 02:14, 02:16. Folded into that missing minute are the names of boarded-up stations and the signatures authorizing their removal. Your specialist makes a copy.</LastAutumn_HazelnutArchiveText>
+  <LastAutumn_HazelnutEpilogue>The auxiliary circuit closes</LastAutumn_HazelnutEpilogue>
+  <LastAutumn_HazelnutPublishedText>Read aloud, the names sound ordinary: a clinic, a mill, the houses behind a siding. From the Seventh Station there is no reply. By dawn the aid depots have authorized their reserve coal and rations, and the charter clerks have to count every stop again.</LastAutumn_HazelnutPublishedText>
+  <LastAutumn_HazelnutProtectedText>The Seventh Station calls in a fault on line seven. For once the maintenance ticket is accurate. An unmarked pod heads north. Its one passenger has a houseplant on her knees, a winter coat folded behind her back, and the original ledger tucked inside it.</LastAutumn_HazelnutProtectedText>
+  <LastAutumn_HazelnutPawnName>Hazelnut</LastAutumn_HazelnutPawnName>
+  <LastAutumn_HazelnutNoReader>Bring an able colonist with Intellectual {0} or higher.</LastAutumn_HazelnutNoReader>
+  <LastAutumn_HazelnutRead>Read the old meter strips</LastAutumn_HazelnutRead>
+  <LastAutumn_HazelnutTravel>Traveling to read the switch hut records.</LastAutumn_HazelnutTravel>
+</LanguageData>

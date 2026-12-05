@@ -49,6 +49,16 @@ public sealed class CompKingdomRadio : ThingComp
         if (LastAutumnCampaign.KingdomIsHostile)
             command.Disable("LastAutumn_RequiresNonHostileKingdom".Translate());
         yield return command;
+        var campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        if (parent.Faction == Faction.OfPlayer && campaign?.CanOpenHazelnutChannel(parent.Map) == true)
+            yield return new Command_Action
+            {
+                defaultLabel = "LastAutumn_HazelnutTuning".Translate(),
+                defaultDesc = "LastAutumn_HazelnutTuningDesc".Translate(),
+                icon = parent.def.uiIcon,
+                alsoClickIfOtherInGroupClicked = false,
+                action = () => campaign.OpenHazelnutChannel(parent.Map)
+            };
     }
 
     internal void OpenComms()

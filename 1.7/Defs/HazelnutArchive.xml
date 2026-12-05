@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_HazelnutArchive</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>true</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_HazelnutArchive" />
+  </QuestScriptDef>
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>LastAutumn_HazelnutCache</defName>
+    <label>old switch hut</label>
+    <description>An abandoned railway switch hut, folded into the terrain on the original survey chart.</description>
+    <worldObjectClass>LastAutumn.WorldObject_HazelnutCache</worldObjectClass>
+    <texture>World/WorldObjects/Sites/GenericSite</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <expandingIconPriority>50</expandingIconPriority>
+    <canHaveFaction>false</canHaveFaction><canHaveMap>false</canHaveMap>
+  </WorldObjectDef>
+</Defs>

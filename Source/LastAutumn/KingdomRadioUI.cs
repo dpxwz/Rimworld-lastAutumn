@@ -719,7 +719,8 @@ public sealed class Dialog_KingdomRadio : Window
         "LastAutumn_SpecialComms_IntroHazelnut_Line2",
         "LastAutumn_SpecialComms_IntroHazelnut_Line3",
         "LastAutumn_SpecialComms_IntroHazelnut_Line4",
-        "LastAutumn_SpecialComms_IntroHazelnut_Line5"
+        "LastAutumn_SpecialComms_IntroHazelnut_Line5",
+        "LastAutumn_HazelnutClue"
     };
 
     private static readonly string[] IntroMetaHintsDetailKeys =

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_HazelnutTitle>备用回路</LastAutumn_HazelnutTitle>
+  <LastAutumn_HazelnutTuning>检查备用回路</LastAutumn_HazelnutTuning>
+  <LastAutumn_HazelnutTuningDesc>这个开关没贴标签。拨过去，听筒里还有一声轻响。</LastAutumn_HazelnutTuningDesc>
+  <LastAutumn_HazelnutClue>还有件不在手册上的事。备用回路里要是有人问今晚谁值班，别报站号。问她窗台上放的是什么。</LastAutumn_HazelnutClue>
+  <LastAutumn_HazelnutChallenge>继电器轻响两次。没有台号，也没有报时。接着一个像榛子的声音问：「今晚谁值班？」</LastAutumn_HazelnutChallenge>
+  <LastAutumn_HazelnutStationReply>报出工程站号。</LastAutumn_HazelnutStationReply>
+  <LastAutumn_HazelnutWindowReply>问她窗台上放的是什么。</LastAutumn_HazelnutWindowReply>
+  <LastAutumn_HazelnutWrongReply>听筒咔哒一声断了。看来没接到任何正式线路。</LastAutumn_HazelnutWrongReply>
+  <LastAutumn_HazelnutStillWaiting>榛子：原件还在旧道岔房。派个会看纸带的人去。铅笔抄的是反码。</LastAutumn_HazelnutStillWaiting>
+  <LastAutumn_HazelnutHold>榛子：副本我收到了。等大白灾过去。现在广播，能听见的就只剩王都。</LastAutumn_HazelnutHold>
+  <LastAutumn_HazelnutFinalCall>榛子：原件证明，风雪来前就有人从供暖配额里划掉了整片居民区。把原件公开，救济站就能放出战备物资，我的签名也会一起公开。要是不公开，就给我腾张铺。我今晚离开第七通讯站。咱们怎么做？</LastAutumn_HazelnutFinalCall>
+  <LastAutumn_HazelnutPublish>公开账本，放出救济储备。</LastAutumn_HazelnutPublish>
+  <LastAutumn_HazelnutProtect>封存账本，给榛子留张床。</LastAutumn_HazelnutProtect>
+  <LastAutumn_HazelnutHangUp>先挂断，改天再说。</LastAutumn_HazelnutHangUp>
+  <LastAutumn_HazelnutNoOperator>当前缺少通讯员所需的鼠族角色定义。</LastAutumn_HazelnutNoOperator>
+  <LastAutumn_HazelnutNoCache>从这里找不到通往旧道岔房的安全陆路。</LastAutumn_HazelnutNoCache>
+  <LastAutumn_HazelnutQuest>漏记的一分钟</LastAutumn_HazelnutQuest>
+  <LastAutumn_HazelnutQuestText>榛子把调度账本原件藏在废弃道岔房。派商队前往世界地图上的道岔房，队里至少要有一名健康且智识达到 {0} 的殖民者，才能读懂藏起来的仪表纸带。拿到副本后回到备用回路。大白灾结束前不要公开。</LastAutumn_HazelnutQuestText>
+  <LastAutumn_HazelnutArchiveRecovered>纸带已经抄录。大白灾结束后再接通备用回路。</LastAutumn_HazelnutArchiveRecovered>
+  <LastAutumn_HazelnutArchiveLabel>少了一分钟</LastAutumn_HazelnutArchiveLabel>
+  <LastAutumn_HazelnutArchiveText>纸带上依次是 02:13、02:14、02:16。漏掉的一分钟里夹着封站名单和批准停供的签名。你的人把它们一一抄下。</LastAutumn_HazelnutArchiveText>
+  <LastAutumn_HazelnutEpilogue>备用回路终止通话</LastAutumn_HazelnutEpilogue>
+  <LastAutumn_HazelnutPublishedText>名字念出来都很普通：一间诊所、一家磨坊、支线背后的几排房子。第七通讯站没有回话。天亮时，救济站批准发出储备煤和口粮，书记员不得不把每一站重新列进表里。</LastAutumn_HazelnutPublishedText>
+  <LastAutumn_HazelnutProtectedText>第七通讯站上报七号线路故障。难得这张报修单写的是真话。一艘没有标记的运输舱朝北开去，乘客只有一个。她膝上抱着一盆花，背后垫着折好的冬衣，原账本就夹在那件衣服里。</LastAutumn_HazelnutProtectedText>
+  <LastAutumn_HazelnutPawnName>榛子</LastAutumn_HazelnutPawnName>
+  <LastAutumn_HazelnutNoReader>队里需要一名能行动且智识达到 {0} 的殖民者。</LastAutumn_HazelnutNoReader>
+  <LastAutumn_HazelnutRead>抄读道岔房里的旧纸带</LastAutumn_HazelnutRead>
+  <LastAutumn_HazelnutTravel>前往道岔房抄读纸带。</LastAutumn_HazelnutTravel>
+</LanguageData>
