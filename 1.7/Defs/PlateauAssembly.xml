@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_PlateauAssembly</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>true</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_PlateauAssembly" />
+  </QuestScriptDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_AssemblyRelay</defName>
+    <label>public band relay</label>
+    <description>A weatherproof repeater meant to keep the plateau settlements in touch without relying on the capital's privately switched lines. The aerial must remain uncovered for assembly broadcasts.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/AssemblyRelay/AssemblyRelay</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <designationCategory>Misc</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <Mass>32</Mass>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <WorkToBuild>3500</WorkToBuild>
+    </statBases>
+    <costList><Steel>80</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>350</basePowerConsumption></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+</Defs>

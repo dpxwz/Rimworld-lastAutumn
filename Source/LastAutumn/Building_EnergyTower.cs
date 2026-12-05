@@ -37,7 +37,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
-    public override float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public override float MaxHeatOutputPerSecond => (Chapter?.heatOutputPerSecond ?? 0f) *
+        (CampaignChapter != null ? (Current.Game?.GetComponent<LastAutumnCampaign>()?.AssemblyCapacityFactor ?? 1f) : 1f);
     public EnergyTowerHeatOutputMode HeatOutputMode => ConnectsToHeatingNetwork ? heatOutputMode : EnergyTowerHeatOutputMode.Auto;
     public bool IsManualHeatOutput => ConnectsToHeatingNetwork && heatOutputMode == EnergyTowerHeatOutputMode.Manual;
     public float ManualHeatOutputPerSecond => ConnectsToHeatingNetwork ? Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond) : 0f;
@@ -275,7 +276,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
             return details;
 
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
-        var charterStatus = CampaignChapter != null ? Current.Game?.GetComponent<LastAutumnCampaign>()?.CrownCharterInspectStatus : null;
+        var campaign = CampaignChapter != null ? Current.Game?.GetComponent<LastAutumnCampaign>() : null;
+        var charterStatus = campaign?.CrownCharterInspectStatus ?? campaign?.AssemblyInspectStatus;
         if (charterStatus != null)
             status += "\n" + charterStatus;
         if (ConnectsToHeatingNetwork)

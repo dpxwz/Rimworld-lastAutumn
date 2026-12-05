@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_AssemblyName>A frequency of our own</LastAutumn_AssemblyName>
+  <LastAutumn_AssemblyDescription>The patrols have pulled back since the whiteout. On the old weather-station frequency, the rebel organizers propose that the northern settlements set their own heating rules. They cannot call it an assembly until both ends of the valley can speak openly.\n\nBuild two public band relays (Architect → Misc) on the tower map, at least {0} tiles apart. Each aerial must have open sky and continuous power. Hold the link for {1} hours, then return to this quest to ratify. A power or signal break before the trial finishes resets the clock. Ratifying permanently raises the campaign tower's maximum heat output by 15% and rules out the Kingdom charter.</LastAutumn_AssemblyDescription>
+  <LastAutumn_AssemblyReady>Both sides of the valley have acknowledged the trial. Restore both relays if necessary and ratify when ready.</LastAutumn_AssemblyReady>
+  <LastAutumn_AssemblyProgress>Consecutive verified hours of public signal: {0}/{1}.</LastAutumn_AssemblyProgress>
+  <LastAutumn_AssemblyRatify>Ratify the public heat charter</LastAutumn_AssemblyRatify>
+  <LastAutumn_AssemblyConfirm>Send the final vote over the public band? This commits the colony to the assembly, not the Kingdom charter.</LastAutumn_AssemblyConfirm>
+  <LastAutumn_AssemblyOffline>Keep two powered and uncovered relays at least 24 tiles apart to ratify.</LastAutumn_AssemblyOffline>
+  <LastAutumn_AssemblyVoting>The valley is ready to vote</LastAutumn_AssemblyVoting>
+  <LastAutumn_AssemblyVotingText>Every settlement in the test has read back the same roll. The public link is ready for the final vote; the assembly waits for your assent.</LastAutumn_AssemblyVotingText>
+  <LastAutumn_AssemblyEnding>Rebel ending: A frequency of our own</LastAutumn_AssemblyEnding>
+  <LastAutumn_AssemblyEndingText>The first vote is interrupted by a schoolteacher asking why the mine is listed ahead of the village. Someone moves a chair closer to the microphone, and they count it again. No capital clerk is present. The operators read the agreed heat priority aloud: clinics first, then homes, then shops and shafts.\n\nThe valley's boiler crews start work on a shared pressure schedule. You still run the tower. The next time a village calls for heat, it does not need to give anybody's name.</LastAutumn_AssemblyEndingText>
+  <LastAutumn_AssemblyTower>Public heat charter: shared pressure schedule increases maximum output by 15%.</LastAutumn_AssemblyTower>
+</LanguageData>

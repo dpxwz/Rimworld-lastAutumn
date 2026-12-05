@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_AssemblyName>我们自己的频率</LastAutumn_AssemblyName>
+  <LastAutumn_AssemblyDescription>大白灾过后，巡逻队撤了。起义军组织者在旧气象站频率上提出，让北方各聚落自己议定供暖规矩。但山谷两头都能开口发言之前，这还不能叫议会。\n\n在能量塔工地建两座公共频段中继站（建造 → 杂项），相距至少 {0} 格。两座天线都必须露天并保持供电。线路稳定 {1} 小时后，在任务面板表决。试播完成前若断电或断线，重新计时。通过章程后，主能量塔的最大热输出永久增加 15%，且不能再签署王国章程。</LastAutumn_AssemblyDescription>
+  <LastAutumn_AssemblyReady>山谷两头都已确认收到试播。保持两座中继站在线，准备好后表决。</LastAutumn_AssemblyReady>
+  <LastAutumn_AssemblyProgress>公共信号已连续达标 {0}/{1} 小时。</LastAutumn_AssemblyProgress>
+  <LastAutumn_AssemblyRatify>通过公共供暖章程</LastAutumn_AssemblyRatify>
+  <LastAutumn_AssemblyConfirm>在公共频道发出最后一票？工地将加入北方议会，不再签署王国章程。</LastAutumn_AssemblyConfirm>
+  <LastAutumn_AssemblyOffline>表决需要两座通电且露天的中继站，相距至少 24 格。</LastAutumn_AssemblyOffline>
+  <LastAutumn_AssemblyVoting>山谷已准备表决</LastAutumn_AssemblyVoting>
+  <LastAutumn_AssemblyVotingText>各聚落都复诵了同一份点名册。线路试播通过，议会正在等工地投下最后一票。</LastAutumn_AssemblyVotingText>
+  <LastAutumn_AssemblyEnding>起义军线结局：我们自己的频率</LastAutumn_AssemblyEnding>
+  <LastAutumn_AssemblyEndingText>第一轮表决被一位教师打断：名单凭什么把矿井排在村子前头？有人把椅子挪近话筒，重新点了一遍票。这里没有王都的书记员。值机员大声念出议定的供暖顺序：先诊所，再住宅，最后才是作坊和矿井。\n\n山谷里的锅炉班开始共用一份压力调度表。能量塔还由你管。下次哪个村子来要暖气，不必再报是谁家的亲戚。</LastAutumn_AssemblyEndingText>
+  <LastAutumn_AssemblyTower>公共供暖章程：共享压力调度把最大热输出提高 15%。</LastAutumn_AssemblyTower>
+</LanguageData>
