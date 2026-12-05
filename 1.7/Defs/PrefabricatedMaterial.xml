@@ -26,7 +26,7 @@
   <ResearchProjectDef MayRequire="Ludeon.RimWorld.Royalty">
     <defName>LastAutumn_PrefabricatedMaterialResearch</defName>
     <label>prefabricated materials</label>
-    <description>Learn to machine steel into prefabricated channels at a machining table.</description>
+    <description>Fabricate heavy prefabricated steel channels at a machining table for energy tower construction.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>1000</baseCost>
     <techLevel>Industrial</techLevel>

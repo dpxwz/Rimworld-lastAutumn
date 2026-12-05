@@ -5,7 +5,7 @@
   <ResearchProjectDef MayRequire="Ludeon.RimWorld.Royalty">
     <defName>LastAutumn_GuerrillaExperimentalUniforms</defName>
     <label>guerrilla experimental uniforms</label>
-    <description>Decode experimental Ratkin guerrilla infiltration blueprints to fabricate high-tech stealth outerwear capable of optical cloaking and decoy projection.</description>
+    <description>Decode experimental Ratkin guerrilla blueprints to craft stealth coats with optical camouflage at a fabrication bench.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>2000</baseCost>
     <techLevel>Spacer</techLevel>
@@ -111,7 +111,7 @@
   <AbilityDef>
     <defName>LastAutumn_CicadaShell</defName>
     <label>cicada shell</label>
-    <description>Instantly teleport to a visible location within 12 tiles, gaining 5 seconds of invisibility and increased movement speed, while leaving behind a decoy illusion at the original position for 10 seconds to draw enemy attention.</description>
+    <description>Instantly dash to a visible target location, briefly turning invisible with increased movement speed while leaving behind a decoy illusion to draw enemy fire.</description>
     <iconPath>UI/Abilities/Invisibility</iconPath>
     <cooldownTicksRange>7500</cooldownTicksRange>
     <hostile>false</hostile>
@@ -149,7 +149,7 @@
   <HediffDef>
     <defName>LastAutumn_CicadaShellCloak</defName>
     <label>cicada shell</label>
-    <description>Optical camouflage and kinetic boost triggered by the guerrilla stealth coat. Renders the wearer invisible and increases movement speed for 5 seconds.</description>
+    <description>Optical camouflage and kinetic boost triggered by the guerrilla stealth coat, rendering the wearer invisible and greatly increasing movement speed.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>

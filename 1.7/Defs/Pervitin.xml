@@ -73,7 +73,7 @@
     <defName>LastAutumn_PervitinHigh</defName>
     <label>pervitin high</label>
     <labelNoun>a pervitin high</labelNoun>
-    <description>Active pervitin in the bloodstream. At mild levels (1-50%), it lifts mood, reduces pain, increases movement speed, and lowers minimum comfortable temperature by 30°C. At intense levels (51-100%), it further boosts mood, heavily suppresses pain, lowers minimum comfortable temperature by 60°C, and prevents the hypothermia buildup from walking through extreme snow (150-200%), while clouding consciousness.</description>
+    <description>Active pervitin in the bloodstream, lifting mood, dulling pain, and warding off cold. Heavy doses prevent deep-snow hypothermia but impair consciousness.</description>
     <hediffClass>Hediff_High</hediffClass>
     <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
     <scenarioCanAdd>true</scenarioCanAdd>
@@ -102,7 +102,7 @@
       <li>
         <minSeverity>0.505</minSeverity>
         <label>intense</label>
-        <extraTooltip>Immune to the hypothermia buildup caused by walking through extreme snow (150-200%).</extraTooltip>
+        <extraTooltip>Immune to hypothermia buildup from wading through extreme snow.</extraTooltip>
         <painFactor>0.1</painFactor>
         <statOffsets>
           <ComfyTemperatureMin>-60</ComfyTemperatureMin>

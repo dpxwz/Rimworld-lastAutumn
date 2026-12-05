@@ -11,7 +11,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_BasicHeatingFacilities</defName>
     <label>basic heating facilities</label>
-    <description>Study the pipes and radiators used in a basic heating network.</description>
+    <description>Build surface and underground heating pipes along with basic radiators to distribute heat from an energy tower or steam hub.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
@@ -22,7 +22,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_AdvancedHeatingFacilities</defName>
     <label>advanced heating facilities</label>
-    <description>Study improvements to heating equipment and heat distribution.</description>
+    <description>Construct improved radiators with higher thermal efficiency to keep rooms warm during extreme freezes.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites>
       <li>LastAutumn_BasicHeatingFacilities</li>
@@ -36,7 +36,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_SteamHubResearch</defName>
     <label>steam hub</label>
-    <description>Develop a compact heat source for heating pipe networks.</description>
+    <description>Build compact coal-fired steam hubs to act as secondary heat sources for outlying pipe networks.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites>
       <li>LastAutumn_AdvancedHeatingFacilities</li>
@@ -50,7 +50,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_SteamGeneratorResearch</defName>
     <label>steam generator</label>
-    <description>Develop small and large generators that convert heat from the heating network into electrical power.</description>
+    <description>Build steam-turbine generators that turn piped heat into reliable electricity unaffected by the Ice Age.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>

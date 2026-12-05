@@ -28,7 +28,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_BasicCoalMining</defName>
     <label>basic coal mining</label>
-    <description>Build hand-operated drills to extract coal.</description>
+    <description>Build hand-operated coal drills to extract fuel from beneath the permafrost.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
@@ -38,7 +38,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_EfficientCoalMining</defName>
     <label>efficient coal mining</label>
-    <description>Use piped heat to help miners drive a geared coal drill.</description>
+    <description>Channel piped steam into geared coal drills to greatly accelerate coal mining.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites><li>LastAutumn_BasicCoalMining</li></prerequisites>
     <baseCost>200</baseCost>
@@ -49,7 +49,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_AutomatedCoalMining</defName>
     <label>automated coal mining</label>
-    <description>Build steam-driven coal drills that can run unattended.</description>
+    <description>Construct automated steam coal drills that extract coal unattended while supplied with piped heat.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites><li>LastAutumn_EfficientCoalMining</li></prerequisites>
     <baseCost>400</baseCost>

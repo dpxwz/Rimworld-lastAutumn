@@ -106,7 +106,7 @@
   <HediffDef>
     <defName>LastAutumn_RatkinVodkaWarmth</defName>
     <label>shochu warmth</label>
-    <description>Warmth from drinking Ratkin rice shochu lowers the minimum comfortable temperature by 20°C.</description>
+    <description>A fiery warmth spreading from Ratkin rice shochu, helping the drinker shrug off the cold.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>0.5</initialSeverity>

@@ -3,7 +3,7 @@
   <ScenarioDef ParentName="ScenarioBase">
     <defName>LastAutumn_Scenario</defName>
     <label>The Last Autumn</label>
-    <description>Acting under Kingdom Directive No. 143, the Royal Academy of Engineering has dispatched your team to Site 7 in the wasteland to construct a doomsday bastion centered on the Energy Tower. Few on the crew truly believe the rumors of a coming hundred-degree freeze, but triple hazard pay is hard to turn down.\n\nArmed with a Kingdom communications radio and an energy tower foundation already laid, you must mine coal, raise the tower through its construction stages, and navigate the Kingdom's bureaucratic demands as the world slowly freezes over.</description>
+    <description>Acting under Kingdom Directive No. 143, the Royal Academy of Engineering has dispatched your team to Site 7 in the wasteland to construct a doomsday bastion centered on the energy tower—few on the crew truly believe the rumors of an endless winter, though hazard pay is hard to turn down.\n\nStarting with a Kingdom communications radio and an energy tower foundation already laid, you must mine coal, raise the tower through its construction stages, and navigate the Kingdom's demands as the world freezes over.</description>
     <scenario>
       <summary>A secret Ratkin Kingdom engineering team sent to build the Energy Tower before the endless winter.</summary>
       <playerFaction>

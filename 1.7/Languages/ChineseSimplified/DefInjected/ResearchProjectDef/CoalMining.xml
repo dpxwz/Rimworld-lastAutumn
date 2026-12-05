@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_BasicCoalMining.label>基础采煤</LastAutumn_BasicCoalMining.label>
-  <LastAutumn_BasicCoalMining.description>建造人力煤矿钻井，由矿工操作钻机开采煤矿。</LastAutumn_BasicCoalMining.description>
+  <LastAutumn_BasicCoalMining.description>掌握寒地钻探技术，建造人力煤矿钻井从冻土下方开采煤矿。</LastAutumn_BasicCoalMining.description>
   <LastAutumn_EfficientCoalMining.label>高效采煤</LastAutumn_EfficientCoalMining.label>
-  <LastAutumn_EfficientCoalMining.description>利用管道输送的热量驱动齿轮，帮助矿工加快钻进。</LastAutumn_EfficientCoalMining.description>
+  <LastAutumn_EfficientCoalMining.description>用供暖管道输送的蒸汽驱动钻机齿轮，建造高效煤矿钻井以大幅提高采煤效率。</LastAutumn_EfficientCoalMining.description>
   <LastAutumn_AutomatedCoalMining.label>自动化采煤</LastAutumn_AutomatedCoalMining.label>
-  <LastAutumn_AutomatedCoalMining.description>建造由蒸汽驱动的钻井，自动开采煤矿。</LastAutumn_AutomatedCoalMining.description>
+  <LastAutumn_AutomatedCoalMining.description>建造由高压蒸汽驱动的自动化蒸汽煤矿钻井，实现无人值守持续采煤。</LastAutumn_AutomatedCoalMining.description>
 </LanguageData>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_BasicHeatingFacilities.label>基础供暖设施</LastAutumn_BasicHeatingFacilities.label>
-  <LastAutumn_BasicHeatingFacilities.description>研究基础供暖网络使用的管道和暖气片。</LastAutumn_BasicHeatingFacilities.description>
+  <LastAutumn_BasicHeatingFacilities.description>研究蒸汽供暖管网的基础结构，解锁供暖管道、地下供暖管道以及基础铸铁与挂壁暖气片。</LastAutumn_BasicHeatingFacilities.description>
   <LastAutumn_AdvancedHeatingFacilities.label>进阶供暖设施</LastAutumn_AdvancedHeatingFacilities.label>
-  <LastAutumn_AdvancedHeatingFacilities.description>研究供暖设备和热量输送方式的改进。</LastAutumn_AdvancedHeatingFacilities.description>
+  <LastAutumn_AdvancedHeatingFacilities.description>改良散热翅片与导热结构，建造更高效的高级铸铁与挂壁暖气片以应对极端严寒。</LastAutumn_AdvancedHeatingFacilities.description>
   <LastAutumn_SteamHubResearch.label>蒸汽枢纽</LastAutumn_SteamHubResearch.label>
-  <LastAutumn_SteamHubResearch.description>研发能为供暖管网供热的小型热源。</LastAutumn_SteamHubResearch.description>
+  <LastAutumn_SteamHubResearch.description>研制紧凑型燃煤蒸汽枢纽，为远离能量塔的边缘区域提供独立供暖热源。</LastAutumn_SteamHubResearch.description>
   <LastAutumn_SteamGeneratorResearch.label>蒸汽发电机</LastAutumn_SteamGeneratorResearch.label>
-  <LastAutumn_SteamGeneratorResearch.description>研发利用供暖管网热量发电的小型和大型蒸汽发电机。</LastAutumn_SteamGeneratorResearch.description>
+  <LastAutumn_SteamGeneratorResearch.description>研制利用供暖管网热量发电的小型与大型蒸汽发电机，摆脱冰气时代对常规发电设施的制约。</LastAutumn_SteamGeneratorResearch.description>
 </LanguageData>

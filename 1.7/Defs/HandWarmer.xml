@@ -32,7 +32,7 @@
   <HediffDef>
     <defName>LastAutumn_HandWarmerWarmth</defName>
     <label>hand warmer warmth</label>
-    <description>A hand warmer lowers the minimum comfortable temperature by 30°C while it gives off heat.</description>
+    <description>A warm iron-powder pouch radiating steady heat under the wearer's coat, helping them endure bitter cold.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>0.5</initialSeverity>
@@ -55,7 +55,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_HandWarmerResearch</defName>
     <label>hand warmer</label>
-    <description>Learn to make hand warmers at a crafting spot or machining table.</description>
+    <description>Craft single-use hand warmers at a crafting spot or machining table to help colonists endure bitter cold.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>

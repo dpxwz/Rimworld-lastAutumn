@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_PrefabricatedMaterialResearch.label MayRequire="Ludeon.RimWorld.Royalty">预制材料</LastAutumn_PrefabricatedMaterialResearch.label>
-  <LastAutumn_PrefabricatedMaterialResearch.description MayRequire="Ludeon.RimWorld.Royalty">掌握在机械加工台上将钢铁加工成预制槽钢的工艺。</LastAutumn_PrefabricatedMaterialResearch.description>
+  <LastAutumn_PrefabricatedMaterialResearch.description MayRequire="Ludeon.RimWorld.Royalty">掌握重型钢结构冷轧与铆接工艺，在机械加工台将钢铁加工成能量塔所需的预制材料。</LastAutumn_PrefabricatedMaterialResearch.description>
 </LanguageData>

@@ -2,8 +2,8 @@
 <LanguageData>
   <LastAutumn_PervitinHigh.label>柏飞丁亢奋</LastAutumn_PervitinHigh.label>
   <LastAutumn_PervitinHigh.labelNoun>柏飞丁亢奋</LastAutumn_PervitinHigh.labelNoun>
-  <LastAutumn_PervitinHigh.description>血液中正在起效的柏飞丁。1-50%亢奋时可提升心情、减轻疼痛、提高移动能力并降低30°C最低舒适温度；51-100%亢奋时可进一步提升心情、大幅抑制疼痛、降低60°C最低舒适温度，并免疫150-200%极厚积雪中行走导致的固定低温症加重，但会使意识下降。</LastAutumn_PervitinHigh.description>
+  <LastAutumn_PervitinHigh.description>血液中的柏飞丁正在起效，令人亢奋、御寒且痛觉迟钝。过量时可免疫极厚积雪引发的低温症，但会降低意识。</LastAutumn_PervitinHigh.description>
   <LastAutumn_PervitinHigh.stages.0.label>轻度</LastAutumn_PervitinHigh.stages.0.label>
   <LastAutumn_PervitinHigh.stages.1.label>重度</LastAutumn_PervitinHigh.stages.1.label>
-  <LastAutumn_PervitinHigh.stages.1.extraTooltip>免疫在150-200%极厚积雪中行走导致的固定低温症增加。</LastAutumn_PervitinHigh.stages.1.extraTooltip>
+  <LastAutumn_PervitinHigh.stages.1.extraTooltip>免疫极厚积雪引发的低温症加重。</LastAutumn_PervitinHigh.stages.1.extraTooltip>
 </LanguageData>
