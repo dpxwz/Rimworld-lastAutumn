@@ -62,7 +62,7 @@
   <LastAutumn_RefugeeCampStressTitle>Survival Stress &amp; Production Efficiency ({0})</LastAutumn_RefugeeCampStressTitle>
   <LastAutumn_RefugeeCampStarvationBar>Starvation stress: {0}</LastAutumn_RefugeeCampStarvationBar>
   <LastAutumn_RefugeeCampFreezingBar>Freezing stress: {0}</LastAutumn_RefugeeCampFreezingBar>
-  <LastAutumn_RefugeeCampStressDesc>Stress reduces production rate, halts output at 75%, and causes periodic refugee deaths at 80%+.</LastAutumn_RefugeeCampStressDesc>
+  <LastAutumn_RefugeeCampStressDesc>Survival stress lowers production efficiency; severe stress halts output and begins claiming refugees to starvation or freezing.</LastAutumn_RefugeeCampStressDesc>
 
   <LastAutumn_RefugeeCampMaxLevelTitle>Maximum Camp Tier Reached</LastAutumn_RefugeeCampMaxLevelTitle>
   <LastAutumn_RefugeeCampTierStatsLine>Max capacity: {0}&#10;Min acceptable temp: {1}&#10;Output multiplier: {2}</LastAutumn_RefugeeCampTierStatsLine>

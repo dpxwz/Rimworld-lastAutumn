@@ -3,7 +3,7 @@
   <GameConditionDef>
     <defName>LastAutumn_RefugeeInflux</defName>
     <label>refugee influx</label>
-    <description>Desperate Ratkin civilians and fallen nobles are streaming toward the warmth of Project 143 ahead of the coming Whiteout. Waves arrive randomly from Chapter 2 until the Chapter 5 Whiteout begins, peaking in Chapters 3 and 4 (~75% civilians, ~25% nobles).\n\nCurrent influx intensity: {0}\nActive refugees: {1} (Civilians {2}, Nobles {3})\nRefugee camps: {4} ({5}/{6} beds occupied)\nTotal waves arrived: {7}</description>
+    <description>Desperate Ratkin civilians and fallen nobles are streaming toward the warmth of Project 143 ahead of the coming whiteout. The migration intensifies as the freeze deepens and lasts until the whiteout cuts off overland travel.\n\nCurrent influx intensity: {0}\nActive refugees: {1} (Civilians {2}, Nobles {3})\nRefugee camps: {4} ({5}/{6} beds occupied)\nTotal waves arrived: {7}</description>
     <conditionClass>LastAutumn.GameCondition_RefugeeInflux</conditionClass>
     <natural>false</natural>
   </GameConditionDef>

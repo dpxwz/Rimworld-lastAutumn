@@ -62,7 +62,7 @@
   <LastAutumn_RefugeeCampStressTitle>生存压力与产出效率（当前效率：{0}）</LastAutumn_RefugeeCampStressTitle>
   <LastAutumn_RefugeeCampStarvationBar>饥荒压力：{0}</LastAutumn_RefugeeCampStarvationBar>
   <LastAutumn_RefugeeCampFreezingBar>严寒压力：{0}</LastAutumn_RefugeeCampFreezingBar>
-  <LastAutumn_RefugeeCampStressDesc>压力会直接降低产出效率，达到 75% 时停产，达到 80% 以上将持续导致难民饿死或冻死。</LastAutumn_RefugeeCampStressDesc>
+  <LastAutumn_RefugeeCampStressDesc>饥荒与严寒压力会降低产出效率；压力过高时营地将停产，甚至持续导致难民饿死或冻死。</LastAutumn_RefugeeCampStressDesc>
 
   <LastAutumn_RefugeeCampMaxLevelTitle>已达最高营地等级</LastAutumn_RefugeeCampMaxLevelTitle>
   <LastAutumn_RefugeeCampTierStatsLine>最大容纳：{0} 人&#10;最低可接受温度：{1}&#10;每难民产出倍率：{2}</LastAutumn_RefugeeCampTierStatsLine>

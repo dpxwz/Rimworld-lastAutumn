@@ -3,8 +3,8 @@
   <LastAutumn_RefugeesName>难民</LastAutumn_RefugeesName>
   <LastAutumn_RefugeesDescription>由 {0} 领头的一群鼠族难民跋涉来到了{1}。他们称自己来自王国边境的一座村落，但家园已在近期的寒流中毁灭。\n\n这群难民靠着积攒多年的口粮一路逃亡至此，恳求你的殖民地能收留他们。</LastAutumn_RefugeesDescription>
   <LastAutumn_RefugeesTalkHint>派一名殖民者与难民领袖交谈，决定收留谁。</LastAutumn_RefugeesTalkHint>
-  <LastAutumn_ShelterNone>拒绝全部难民（全员心情 −8，持续两天）</LastAutumn_ShelterNone>
-  <LastAutumn_ShelterWorkers>仅接受劳动力（年满 13 岁，全员心情 −8，持续两天）</LastAutumn_ShelterWorkers>
-  <LastAutumn_ShelterChildren>仅接受儿童（未满 13 岁，全员心情 −4，持续两天）</LastAutumn_ShelterChildren>
+  <LastAutumn_ShelterNone>拒绝全部难民</LastAutumn_ShelterNone>
+  <LastAutumn_ShelterWorkers>仅接纳成年劳动力</LastAutumn_ShelterWorkers>
+  <LastAutumn_ShelterChildren>仅接纳儿童</LastAutumn_ShelterChildren>
   <LastAutumn_ShelterAll>全部接纳</LastAutumn_ShelterAll>
 </LanguageData>

@@ -6,7 +6,7 @@
   <LastAutumn_RatkinArmsCrateExploded>The moment the wooden crate was pried open, a booby-trapped explosive charge inside detonated!</LastAutumn_RatkinArmsCrateExploded>
 
   <LastAutumn_GhostParcelName>Ghost Parcel</LastAutumn_GhostParcelName>
-  <LastAutumn_GhostParcelDescription>The Ratkin Rebel Army wants Project 143 to prove its trustworthiness with an unpaid favor first: temporarily store {0} wooden crates of "cargo that cannot move through regular logistics" and hand them over when a rebel courier arrives in 3 days.\n\nThe rebels insisted that the crates must never be opened. Worse, Kingdom commissariat inspectors may soon show up to search the colony—whether left installed as buildings or uninstalled as items, any contraband crate they spot will be confiscated on sight.</LastAutumn_GhostParcelDescription>
+  <LastAutumn_GhostParcelDescription>The Ratkin Rebel Army wants Project 143 to prove its trustworthiness by holding {0} wooden crates of "cargo that cannot move through regular logistics" until a rebel courier arrives in 3 days.\n\nThe rebels insisted that the crates must never be opened. Kingdom commissariat inspectors may also arrive to search the colony—any contraband crate they spot will be confiscated on sight.</LastAutumn_GhostParcelDescription>
   <LastAutumn_GhostParcelCratesDropped>The {0} wooden crates dropped by the Ratkin Rebel Army have arrived. A courier will come to collect them in 3 days—remember, do not open them.</LastAutumn_GhostParcelCratesDropped>
 
   <LastAutumn_GhostParcel_Offer_Line1>...Eager to get to work already? Fair enough, I do have a small errand for you.</LastAutumn_GhostParcel_Offer_Line1>
@@ -25,7 +25,7 @@
   <LastAutumn_GhostParcel_Decline_Line2>Reach out whenever you're ready. The job isn't going anywhere.</LastAutumn_GhostParcel_Decline_Line2>
 
   <LastAutumn_GhostParcelSearchersLetterLabel>Kingdom commissariat</LastAutumn_GhostParcelSearchersLetterLabel>
-  <LastAutumn_GhostParcelSearchersLetterText>A Kingdom commissariat squad has arrived, claiming they received a tip that Project 143 is hiding contraband goods and demanding a thorough search of the colony.\n\nIf they spot any of the contraband crates—whether installed as buildings or uninstalled as items—they will immediately confiscate and carry them off the map. Hide the crates before they leave, or perhaps a small "gift" could persuade them to look the other way...</LastAutumn_GhostParcelSearchersLetterText>
+  <LastAutumn_GhostParcelSearchersLetterText>A Kingdom commissariat squad has arrived, claiming they received a tip that Project 143 is hiding contraband goods and demanding a thorough search of the colony.\n\nIf they spot any of the contraband crates, they will immediately confiscate and carry them off the map. Hide the crates before they leave, or perhaps a small "gift" could persuade them to look the other way...</LastAutumn_GhostParcelSearchersLetterText>
   <LastAutumn_GhostParcelRaidLetterLabel>{0} confiscation raid</LastAutumn_GhostParcelRaidLetterLabel>
   <LastAutumn_GhostParcelRaidLetterText>A commissariat force from {0} arrived on a tip about contraband at Project 143. Because relations are hostile, they are attacking the colony immediately!</LastAutumn_GhostParcelRaidLetterText>
   <LastAutumn_GhostParcelSearcherDialogue>{0} is leading a Kingdom commissariat squad searching the colony for the reported contraband crates.</LastAutumn_GhostParcelSearcherDialogue>

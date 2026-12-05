@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SwitchThePrinceName>狸猫换太子</LastAutumn_SwitchThePrinceName>
-  <LastAutumn_SwitchThePrinceDescription>鼠族起义军截获了鼠族王国的通讯情报，确认在 {0} 附近存在一处王国物资中转站。起义军有相当的信心认为那里存放着{1}，并要求你在潜入行动中顺手偷取中转站内保存的王国人员名单。\n\n中转站由鼠族王国士兵驻守并定期巡逻。你可以设法避开视线撬开物资箱、破解站内通讯电台并出示伪造改道令蒙混过关，或直接强攻夺取物资；但一旦破解、破坏或盗窃行为被巡逻士兵发现，或是守军通过未被破解的王国通讯电台及撤离地图呼叫支援，鼠族王国的好感度都将大幅下降，敌对后更会定期派来增援部队。\n\n此任务不提供额外奖励。只要在站点内成功取得{1}即可完成任务，人员名单为可选目标。注意：无论站点是否安全，此处均无法直接重组远征队，只能通过走到地图边界的方式离开。</LastAutumn_SwitchThePrinceDescription>
+  <LastAutumn_SwitchThePrinceDescription>鼠族起义军截获了王国通讯，确认在 {0} 附近存在一处鼠族王国物资中转站。起义军判断那里存放着{1}，并要求你在潜入行动中顺手带出中转站内保存的王国人员名单。\n\n中转站由鼠族王国士兵驻守巡逻。你可以设法潜入撬开物资箱、利用伪造改道令与被破解的通讯电台蒙混过关，或直接强攻夺取物资；但一旦行迹败露、被发现打开的物资箱，或是让守军通过通讯电台与撤离地图呼叫支援，鼠族王国的好感度都将大幅下降，敌对后更会招来持续增援。\n\n这个任务不提供额外报酬。取得{1}即可完成任务，人员名单为可选目标。注意：此处无法直接重组远行队，只能通过步行至地图边缘撤离。</LastAutumn_SwitchThePrinceDescription>
 
   <LastAutumn_SwitchThePrince_Offer_Line1>……任务？说起来，还真有一个</LastAutumn_SwitchThePrince_Offer_Line1>
   <LastAutumn_SwitchThePrince_Offer_Line2>我们最近截获了一系列通讯，都指向143工程附近的一个位置</LastAutumn_SwitchThePrince_Offer_Line2>
@@ -37,9 +37,9 @@
   <LastAutumn_StationGuardFallbackName>王国士兵</LastAutumn_StationGuardFallbackName>
   <LastAutumn_TransferStationRadioHackedBlockedSupport>{0}冲到王国通讯电台试图呼叫支援，但电台已被破解，求援信号被彻底拦截！守军被迫转入就地交战。</LastAutumn_TransferStationRadioHackedBlockedSupport>
   <LastAutumn_TransferStationSupportCalledLabel>王国通讯：{0}呼叫了支援</LastAutumn_TransferStationSupportCalledLabel>
-  <LastAutumn_TransferStationSupportCalledText>{0}成功抵达王国通讯电台并呼叫了王国支援！鼠族王国好感度已立刻降至 -100，增援部队将持续赶来直到你离开地图。</LastAutumn_TransferStationSupportCalledText>
+  <LastAutumn_TransferStationSupportCalledText>{0}成功抵达王国通讯电台并呼叫了王国支援！鼠族王国已转为敌对，增援部队将持续赶来，直到你的远行队离开地图。</LastAutumn_TransferStationSupportCalledText>
   <LastAutumn_TransferStationGuardEscapedLabel>王国通讯：{0}逃脱并呼叫了支援</LastAutumn_TransferStationGuardEscapedLabel>
-  <LastAutumn_TransferStationGuardEscapedText>{0}成功逃离了地图并向王国上报了遇袭情况！鼠族王国好感度已立刻降至 -100，增援部队将持续赶来直到你离开地图。</LastAutumn_TransferStationGuardEscapedText>
+  <LastAutumn_TransferStationGuardEscapedText>{0}成功逃离了地图并向王国上报了遇袭情况！鼠族王国已转为敌对，增援部队将持续赶来，直到你的远行队离开地图。</LastAutumn_TransferStationGuardEscapedText>
 
   <LastAutumn_TransferStationColonistKidnapped>{0}被鼠族王国守军强行带离了地图，现已失踪！</LastAutumn_TransferStationColonistKidnapped>
   <LastAutumn_SwitchThePrinceAllKidnappedLabel>任务失败：全员失踪</LastAutumn_SwitchThePrinceAllKidnappedLabel>
@@ -51,7 +51,7 @@
   <LastAutumn_SwitchThePrinceRosterMissingLabel>未能带出人员名单</LastAutumn_SwitchThePrinceRosterMissingLabel>
   <LastAutumn_SwitchThePrinceRosterMissingText>你的远行队在离开王国物资中转站时并未携带起义军所要求的王国人员名单。起义军对此感到非常不满，认为 143 工程没有履行先前的约定。\n\n鼠族起义军好感度下降 {0} 点。</LastAutumn_SwitchThePrinceRosterMissingText>
 
-  <LastAutumn_TransferStationReinforcementsInbound>警告：鼠族王国已转为敌对，增援部队将每 6 小时抵达一次，直到你离开地图！</LastAutumn_TransferStationReinforcementsInbound>
+  <LastAutumn_TransferStationReinforcementsInbound>警告：鼠族王国已转为敌对，增援部队将持续赶来，直到你的远行队离开地图！</LastAutumn_TransferStationReinforcementsInbound>
   <LastAutumn_TransferStationReinforcementLabel>王国增援抵达</LastAutumn_TransferStationReinforcementLabel>
   <LastAutumn_TransferStationReinforcementText>{0}派出的增援部队已抵达物资中转站，正立即向你的小队发起进攻！</LastAutumn_TransferStationReinforcementText>
   <LastAutumn_TransferStationReinforcementCountdown>距离下一波王国增援：{0}</LastAutumn_TransferStationReinforcementCountdown>

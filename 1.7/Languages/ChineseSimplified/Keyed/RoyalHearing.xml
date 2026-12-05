@@ -24,7 +24,7 @@
 
   <!-- 总任务：王都听证会：三份印章 -->
   <LastAutumn_RoyalHearingThreeSealsName>王都听证会：三份印章</LastAutumn_RoyalHearingThreeSealsName>
-  <LastAutumn_RoyalHearingThreeSealsDescription>能量塔锅炉阶段的施工已推进至 25%，但没有正式的锅炉升级蓝图，工程终将被卡在半途。\n\n请打开王都通讯电台申请能量塔升级蓝图，并依次联系内政部、督军队与工程院，完成三方各自提出的要求以取得三份印章。\n\n集齐三份印章后，鼠族王国将通过空投仓送来能量塔升级蓝图（锅炉），并额外奖励 {0} 点王国贡献。</LastAutumn_RoyalHearingThreeSealsDescription>
+  <LastAutumn_RoyalHearingThreeSealsDescription>能量塔锅炉阶段的施工即将遇阻，没有正式的锅炉升级蓝图，工程终将被卡在半途。\n\n请通过王都通讯电台申请能量塔升级蓝图，并依次联系内政部、督军队与工程院，满足三方要求以取得三份印章。集齐三份印章后，鼠族王国将空投「能量塔蓝图-锅炉」，并奖励 {0} 点王国贡献。</LastAutumn_RoyalHearingThreeSealsDescription>
   <LastAutumn_RoyalHearingThreeSealsAwaitingApplication>当前步骤：请打开王都通讯电台，选择“申请能量塔升级蓝图”。</LastAutumn_RoyalHearingThreeSealsAwaitingApplication>
   <LastAutumn_RoyalHearingThreeSealsChannelsSynced>当前步骤：三部门通讯频道已同步，请在王都通讯电台联系各部门并完成其要求。</LastAutumn_RoyalHearingThreeSealsChannelsSynced>
   <LastAutumn_RoyalHearingThreeSealsProgress>{0}\n\n印章进度：\n- 内政部：{1}\n- 督军队：{2}\n- 工程院：{3}</LastAutumn_RoyalHearingThreeSealsProgress>
@@ -37,7 +37,7 @@
 
   <!-- 子任务 1：内政部 -->
   <LastAutumn_RoyalHearingInteriorName>王都听证会：内政部</LastAutumn_RoyalHearingInteriorName>
-  <LastAutumn_RoyalHearingInteriorDescription>内政部愿意在锅炉蓝图申请书上盖章，但要求你的站点向王都无偿献上一批雕塑以充实官邸陈设。\n\n请将品质不低于“一般”的已卸载雕塑放入已通电的轨道贸易信标范围内，并从任务界面打开提交窗口选择要无偿上缴的雕塑。允许分批提交，累计市场总价值达到 {0} 即可完成。</LastAutumn_RoyalHearingInteriorDescription>
+  <LastAutumn_RoyalHearingInteriorDescription>内政部愿意在锅炉蓝图申请书上盖章，但要求你的站点向王都无偿献上一批雕塑以充实官邸陈设。\n\n请将品质不低于“一般”的已卸载雕塑放入已通电的轨道贸易信标范围内提交给鼠族王国，累计市场总价值达到 {0} 即可完成。</LastAutumn_RoyalHearingInteriorDescription>
   <LastAutumn_RoyalHearingDepartmentInterior>内政部</LastAutumn_RoyalHearingDepartmentInterior>
   <LastAutumn_RoyalHearingInteriorDialogTitle>王都听证会：内政部 — 雕塑无偿提交</LastAutumn_RoyalHearingInteriorDialogTitle>
   <LastAutumn_RoyalHearingInteriorDialogHint>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内、品质不低于“一般”的已卸载雕塑。</LastAutumn_RoyalHearingInteriorDialogHint>
@@ -46,7 +46,7 @@
 
   <!-- 子任务 2：督军队 -->
   <LastAutumn_RoyalHearingInspectorateName>王都听证会：督军队</LastAutumn_RoyalHearingInspectorateName>
-  <LastAutumn_RoyalHearingInspectorateDescription>督军队愿意在锅炉蓝图申请书上签字，但要求你的站点无偿上缴一批制式武器以补充巡防军械库。\n\n请将品质不低于“一般”的武器放入已通电的轨道贸易信标范围内，并从任务界面打开提交窗口选择要无偿上缴的武器。允许分批提交，累计市场总价值达到 {0} 即可完成。</LastAutumn_RoyalHearingInspectorateDescription>
+  <LastAutumn_RoyalHearingInspectorateDescription>督军队愿意在锅炉蓝图申请书上签字，但要求你的站点无偿上缴一批武器以补充巡防军械库。\n\n请将品质不低于“一般”的武器放入已通电的轨道贸易信标范围内提交给鼠族王国，累计市场总价值达到 {0} 即可完成。</LastAutumn_RoyalHearingInspectorateDescription>
   <LastAutumn_RoyalHearingDepartmentInspectorate>督军队</LastAutumn_RoyalHearingDepartmentInspectorate>
   <LastAutumn_RoyalHearingInspectorateDialogTitle>王都听证会：督军队 — 武器无偿提交</LastAutumn_RoyalHearingInspectorateDialogTitle>
   <LastAutumn_RoyalHearingInspectorateDialogHint>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内、品质不低于“一般”的武器。</LastAutumn_RoyalHearingInspectorateDialogHint>
@@ -66,7 +66,7 @@
 
   <!-- 子任务 3：工程院 -->
   <LastAutumn_RoyalHearingEngineeringName>王都听证会：工程院</LastAutumn_RoyalHearingEngineeringName>
-  <LastAutumn_RoyalHearingEngineeringDescription>皇家工程院借机把一项高风险高压供热实验塞进了审批条件。工程院已向你的殖民地空投了一份包含特殊建筑“过载蒸汽枢纽”的纪念碑蓝图。\n\n请放置纪念碑蓝图、建造“过载蒸汽枢纽”，并使其持续装煤运行累计 {0} 小时。\n\n注意：\n- 只有在过载蒸汽枢纽处于开启状态且拥有煤矿储备运行时才会记录时间。\n- 过载蒸汽枢纽的煤矿消耗和热产出均为普通蒸汽枢纽的三倍，且运行时有概率自发性起火，请做好灭火准备。\n- 如果在任务完成前过载蒸汽枢纽因任何原因被破坏，工程院会补发一份纪念碑蓝图。</LastAutumn_RoyalHearingEngineeringDescription>
+  <LastAutumn_RoyalHearingEngineeringDescription>皇家工程院借机把一项高风险高压供热实验塞进了审批条件，并已向你的殖民地空投了一份包含“过载蒸汽枢纽”的纪念碑蓝图。\n\n请按纪念碑蓝图建造过载蒸汽枢纽，并使其装煤运转累计 {0} 小时。过载蒸汽枢纽燃煤极快且运行时有概率自发引燃火焰，请做好防火准备；若在测试完成前被毁，工程院会补发一份新的纪念碑蓝图。</LastAutumn_RoyalHearingEngineeringDescription>
   <LastAutumn_RoyalHearingEngineeringProgress>过载蒸汽枢纽运行记录：{0} / {1} 小时（{2}）</LastAutumn_RoyalHearingEngineeringProgress>
   <LastAutumn_RoyalHearingEngineeringInspect>工程院测试运行：{0} / {1} 小时（{2}）</LastAutumn_RoyalHearingEngineeringInspect>
   <LastAutumn_RoyalHearingEngineeringStatusAwaitingBuild>等待建造</LastAutumn_RoyalHearingEngineeringStatusAwaitingBuild>

@@ -9,12 +9,12 @@
   <LastAutumn_RefugeeInfluxIntensityEnded>已结束（白幕已降临）</LastAutumn_RefugeeInfluxIntensityEnded>
 
   <LastAutumn_RefugeeInfluxStartedLabel>难民潮开启</LastAutumn_RefugeeInfluxStartedLabel>
-  <LastAutumn_RefugeeInfluxStartedText>随着严寒持续恶化，143 号工程供暖站点的风声逐渐在边境传开。从现在起直至第五章白幕降临前，鼠族逃难平民（约 75%）与逃难贵族（约 25%）将不断随机涌向你的殖民地。\n\n在第三章与第四章期间，难民涌入频率将达到高峰。你可以在大地图派出远征队建立免费「难民营」分流收容，并通过进行中任务「难民潮」或能量塔上的「难民总览」按钮随时监控与管理所有营地。</LastAutumn_RefugeeInfluxStartedText>
+  <LastAutumn_RefugeeInfluxStartedText>随着严寒持续恶化，143 号工程供暖站点的风声已在边境传开。从现在起直至白幕降临前，鼠族逃难平民与逃难贵族将陆续涌向你的殖民地寻求庇护，并随着寒潮加深愈发频繁。\n\n你可以在世界地图上派出远行队建立「难民营」分流收容，并通过难民总览随时关注各营地的补给与生存状况。</LastAutumn_RefugeeInfluxStartedText>
   <LastAutumn_RefugeeInfluxEndedLabel>难民潮结束</LastAutumn_RefugeeInfluxEndedLabel>
-  <LastAutumn_RefugeeInfluxEndedText>随着白幕降临，野外道路与长途迁徙彻底中断，不再有新的难民波次抵达。\n\n本次难民潮累计共经历 {0} 波涌入，你一共收容了 {1} 名难民。请注意：白幕期间所有已建立的野外难民营同样承受 -50°C 严寒，请随时在难民监控面板中关注各营地的煤炭储备与抗寒极限。</LastAutumn_RefugeeInfluxEndedText>
+  <LastAutumn_RefugeeInfluxEndedText>随着白幕降临，野外道路与长途迁徙彻底中断，不再有新的难民抵达。\n\n本次难民潮累计共经历 {0} 波涌入，你一共收容了 {1} 名难民。请注意：白幕带来的极端严寒同样笼罩着所有野外难民营，请密切关注各营地的煤炭储备与抗寒能力。</LastAutumn_RefugeeInfluxEndedText>
 
   <LastAutumn_RefugeeInfluxQuestName>难民潮</LastAutumn_RefugeeInfluxQuestName>
-  <LastAutumn_RefugeeInfluxQuestDesc>从第二章开始直至第五章白幕降临前，鼠族难民（约 75% 平民、25% 贵族）会持续不断地涌向 143 号工程。第三、四章涌入最为频繁，第二、五章相对平缓。\n\n点击下方按钮可随时打开难民监控与管理界面，查看全部在册难民、各难民营地的物资消耗、严寒/饥荒压力、产出进度与升级状态。</LastAutumn_RefugeeInfluxQuestDesc>
+  <LastAutumn_RefugeeInfluxQuestDesc>在白幕彻底封锁荒土之前，大批鼠族逃难平民与逃难贵族会陆续涌向 143 号工程寻求庇护，且在寒潮深处最为频繁。\n\n你可以随时打开难民监控与管理界面，查看在册难民、各难民营地的物资消耗、严寒与饥荒压力、产出进度与升级状态。</LastAutumn_RefugeeInfluxQuestDesc>
   <LastAutumn_RefugeeInfluxQuestLiveSummary>当前状态：{0}\n当前涌入频率：{1}\n在册难民总数：{2}（平民 {3}，贵族 {4}；营地内 {5}，主基地/途中 {6}）\n难民营地：{7} 座（总容量 {8}）\n营地总日耗：营养 {9}/天 · 煤炭 {10}/天\n当前预警营地数：{11}</LastAutumn_RefugeeInfluxQuestLiveSummary>
 
   <LastAutumn_RefugeeWaveLetterLabel>难民涌入（{0} 人）</LastAutumn_RefugeeWaveLetterLabel>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SwitchThePrinceName>The Bait and Switch</LastAutumn_SwitchThePrinceName>
-  <LastAutumn_SwitchThePrinceDescription>The Ratkin Rebel Army intercepted Ratkin Kingdom communications pointing to a Kingdom supply transfer station near {0}. They have high confidence that the {1} is stored there, and ask that you also steal a Kingdom personnel roster while you are inside.\n\nThe station is guarded by patrolling Ratkin Kingdom soldiers. You can sneak past them to pick the supply crates, hack the communications radio and present a forged rerouting order to trick the officer in charge, or assault the garrison directly. However, getting caught hacking or tampering, letting guards spot an opened crate, or allowing any guard to reach an unhacked communications radio or flee the map will severely damage Kingdom goodwill and trigger recurring reinforcements once hostile.\n\nThis quest offers no additional reward. Acquiring the {1} on site completes the quest, while the personnel roster is an optional objective. Note: reforming caravans is disabled here regardless of safety; you must leave by walking to the map edge.</LastAutumn_SwitchThePrinceDescription>
+  <LastAutumn_SwitchThePrinceDescription>The Ratkin Rebel Army intercepted Kingdom communications pointing to a supply transfer station near {0}. They believe the {1} is stored there, and ask that you also steal a Kingdom personnel roster while inside.\n\nPatrolling Ratkin Kingdom soldiers guard the station. You can sneak past them to pick the supply crates, compromise the communications radio and present a forged rerouting order, or assault the garrison directly; getting caught tampering, leaving opened crates in sight, or letting guards call for support will severely damage Kingdom goodwill and bring continuous reinforcements once hostile.\n\nThis quest offers no additional reward. Securing the {1} completes the quest, while the personnel roster is optional. Note: You cannot reform a caravan here and must exit on foot via the map edge.</LastAutumn_SwitchThePrinceDescription>
 
   <LastAutumn_SwitchThePrince_Offer_Line1>...A job? Come to think of it, I actually do have one.</LastAutumn_SwitchThePrince_Offer_Line1>
   <LastAutumn_SwitchThePrince_Offer_Line2>We recently intercepted a series of transmissions all pointing to a location near Project 143.</LastAutumn_SwitchThePrince_Offer_Line2>
@@ -37,9 +37,9 @@
   <LastAutumn_StationGuardFallbackName>A Kingdom soldier</LastAutumn_StationGuardFallbackName>
   <LastAutumn_TransferStationRadioHackedBlockedSupport>{0} rushed to the Kingdom communications radio to call for support, but the hacked radio intercepted and blocked the distress call! The guards are engaging locally instead.</LastAutumn_TransferStationRadioHackedBlockedSupport>
   <LastAutumn_TransferStationSupportCalledLabel>Kingdom comms: {0} called for reinforcements</LastAutumn_TransferStationSupportCalledLabel>
-  <LastAutumn_TransferStationSupportCalledText>{0} reached the Kingdom communications radio and called for reinforcements! Ratkin Kingdom goodwill has immediately plummeted to -100, and reinforcement waves will keep arriving until you leave the map.</LastAutumn_TransferStationSupportCalledText>
+  <LastAutumn_TransferStationSupportCalledText>{0} reached the Kingdom communications radio and called for reinforcements! The Ratkin Kingdom is now hostile, and reinforcement waves will keep arriving until your caravan leaves the map.</LastAutumn_TransferStationSupportCalledText>
   <LastAutumn_TransferStationGuardEscapedLabel>Kingdom comms: {0} escaped and called for support</LastAutumn_TransferStationGuardEscapedLabel>
-  <LastAutumn_TransferStationGuardEscapedText>{0} escaped the map and alerted the Kingdom! Ratkin Kingdom goodwill has immediately plummeted to -100, and reinforcement waves will keep arriving until you leave the map.</LastAutumn_TransferStationGuardEscapedText>
+  <LastAutumn_TransferStationGuardEscapedText>{0} escaped the map and alerted the Kingdom! The Ratkin Kingdom is now hostile, and reinforcement waves will keep arriving until your caravan leaves the map.</LastAutumn_TransferStationGuardEscapedText>
 
   <LastAutumn_TransferStationColonistKidnapped>{0} has been abducted off the map by Kingdom soldiers and is now missing!</LastAutumn_TransferStationColonistKidnapped>
   <LastAutumn_SwitchThePrinceAllKidnappedLabel>Quest failed: All colonists missing</LastAutumn_SwitchThePrinceAllKidnappedLabel>
@@ -51,7 +51,7 @@
   <LastAutumn_SwitchThePrinceRosterMissingLabel>Left without personnel roster</LastAutumn_SwitchThePrinceRosterMissingLabel>
   <LastAutumn_SwitchThePrinceRosterMissingText>Your caravan left the Kingdom supply transfer station without the Kingdom personnel roster the rebels asked for. The Ratkin Rebel Army is displeased that Project 143 failed to uphold the deal.\n\nRatkin Rebel Army goodwill dropped by {0}.</LastAutumn_SwitchThePrinceRosterMissingText>
 
-  <LastAutumn_TransferStationReinforcementsInbound>Warning: The Ratkin Kingdom is now hostile. Reinforcement waves will arrive every 6 hours until you leave the map!</LastAutumn_TransferStationReinforcementsInbound>
+  <LastAutumn_TransferStationReinforcementsInbound>Warning: The Ratkin Kingdom is now hostile. Reinforcement waves will keep arriving until your caravan leaves the map!</LastAutumn_TransferStationReinforcementsInbound>
   <LastAutumn_TransferStationReinforcementLabel>Kingdom reinforcements arrived</LastAutumn_TransferStationReinforcementLabel>
   <LastAutumn_TransferStationReinforcementText>A reinforcement wave dispatched by {0} has arrived at the transfer station and is immediately attacking!</LastAutumn_TransferStationReinforcementText>
   <LastAutumn_TransferStationReinforcementCountdown>Next Kingdom reinforcement wave in: {0}</LastAutumn_TransferStationReinforcementCountdown>

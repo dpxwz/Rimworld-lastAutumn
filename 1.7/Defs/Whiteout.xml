@@ -20,8 +20,8 @@
     <defName>LastAutumn_Whiteout</defName>
     <label>whiteout</label>
     <conditionClass>LastAutumn.GameCondition_Whiteout</conditionClass>
-    <description>Blowing snow has swallowed the horizon. The outdoor temperature is 50°C lower. Howling wind cuts movement and sight outdoors to 30% of normal and adds 30 percentage points of pain. Energy tower maintenance decays at 3× normal speed.</description>
-    <letterText>A wall of snow has swept over the colony. For the next 14 to 21 days, the outdoor temperature will be 50°C lower. Anyone caught outside will suffer howling wind. The energy tower's maintenance will also decay at three times the normal rate. Get people and animals under shelter.</letterText>
+    <description>Blowing snow has swallowed the horizon and sent outdoor temperatures plunging. Anyone caught outside suffers howling wind, severely impairing movement and sight while causing intense pain. Energy tower maintenance also decays far faster during a whiteout.</description>
+    <letterText>A wall of blinding snow has swept over the colony, sending outdoor temperatures plunging for weeks to come. Anyone caught outdoors will suffer howling wind, and the energy tower's maintenance will wear down far faster than usual. Get people and animals into enclosed shelter immediately.</letterText>
     <letterDef>ThreatBig</letterDef>
     <endMessage>The whiteout has lifted.</endMessage>
     <allowUnderground>false</allowUnderground>

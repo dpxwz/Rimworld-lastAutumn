@@ -3,8 +3,8 @@
   <LastAutumn_RefugeesName>Refugees</LastAutumn_RefugeesName>
   <LastAutumn_RefugeesDescription>A group of destitute ratkin refugees led by {0} has arrived at {1}. They say their village on the Kingdom's border was destroyed by the cold snap.\n\nHaving survived the journey on years of saved rations, they are now begging your colony for shelter.</LastAutumn_RefugeesDescription>
   <LastAutumn_RefugeesTalkHint>Send a colonist to speak to their leader.</LastAutumn_RefugeesTalkHint>
-  <LastAutumn_ShelterNone>Turn everyone away (−8 mood for two days)</LastAutumn_ShelterNone>
-  <LastAutumn_ShelterWorkers>Accept only workers aged 13 and over (−8 mood for two days)</LastAutumn_ShelterWorkers>
-  <LastAutumn_ShelterChildren>Accept only children under 13 (−4 mood for two days)</LastAutumn_ShelterChildren>
+  <LastAutumn_ShelterNone>Turn everyone away</LastAutumn_ShelterNone>
+  <LastAutumn_ShelterWorkers>Accept only adult workers</LastAutumn_ShelterWorkers>
+  <LastAutumn_ShelterChildren>Accept only children</LastAutumn_ShelterChildren>
   <LastAutumn_ShelterAll>Accept everyone</LastAutumn_ShelterAll>
 </LanguageData>

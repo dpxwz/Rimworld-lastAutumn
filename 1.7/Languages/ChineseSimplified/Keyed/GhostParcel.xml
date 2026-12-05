@@ -6,7 +6,7 @@
   <LastAutumn_RatkinArmsCrateExploded>木箱在被掀开的瞬间触发了藏在里面的炸药，发生了一次剧烈爆炸！</LastAutumn_RatkinArmsCrateExploded>
 
   <LastAutumn_GhostParcelName>幽灵包裹</LastAutumn_GhostParcelName>
-  <LastAutumn_GhostParcelDescription>鼠族起义军要求我们先替他们办一趟差事以证明 143 工程值得信任：临时保管 {0} 只“不能走正规物流的货”木箱，并在三天后将其移交给前来接货的起义军联络人。\n\n起义军反复强调绝对不能打开这些木箱。此外，王国督军队很可能很快就会闻风前来彻查——无论是摆在地上的木箱建筑，还是被卸载成物品存放的木箱，只要被督军队看到就会被当场没收带走。</LastAutumn_GhostParcelDescription>
+  <LastAutumn_GhostParcelDescription>鼠族起义军要求我们先替他们保管 {0} 只“不能走正规物流的货”木箱，并在三天后移交给前来接货的起义军联络人，以证明 143 工程值得信任。\n\n起义军反复强调绝对不能打开这些木箱。此外，鼠族王国督军队很可能很快就会闻风前来搜查，无论放在何处，只要被督军队发现就会被当场没收带走。</LastAutumn_GhostParcelDescription>
   <LastAutumn_GhostParcelCratesDropped>起义军空投的 {0} 只木箱已抵达殖民地。三天后起义军会派人来取回它们——记住，绝对不要打开。</LastAutumn_GhostParcelCratesDropped>
 
   <LastAutumn_GhostParcel_Offer_Line1>……这么快就想接活了？行，刚好有件小差事适合你</LastAutumn_GhostParcel_Offer_Line1>
@@ -25,7 +25,7 @@
   <LastAutumn_GhostParcel_Decline_Line2>准备好了随时再联系我，这活儿给你留着</LastAutumn_GhostParcel_Decline_Line2>
 
   <LastAutumn_GhostParcelSearchersLetterLabel>王国的督军队</LastAutumn_GhostParcelSearchersLetterLabel>
-  <LastAutumn_GhostParcelSearchersLetterText>王国的督军队来了，他们宣称接到确凿线报，称 143 工程藏匿了违规违禁物品，要求立即彻查殖民地。\n\n督军队一旦发现违规木箱（无论作为建筑摆放还是卸载为物品）就会立即上前没收带走。我们必须在督军队离开前藏好这些木箱——不过，只要能提供一点小小的“礼物”，或许督军队也愿意睁一只眼闭一只眼……</LastAutumn_GhostParcelSearchersLetterText>
+  <LastAutumn_GhostParcelSearchersLetterText>王国的督军队来了，他们宣称接到线报称 143 工程藏匿了违禁物品，要求立即彻查殖民地。\n\n督军队一旦发现这些木箱就会当场没收带走。我们必须在督军队离开前把木箱藏好——不过，若能送上一份小小的“礼物”，或许督军队也愿意睁一只眼闭一只眼……</LastAutumn_GhostParcelSearchersLetterText>
   <LastAutumn_GhostParcelRaidLetterLabel>{0}的查抄部队</LastAutumn_GhostParcelRaidLetterLabel>
   <LastAutumn_GhostParcelRaidLetterText>{0}的督军队接到线报称 143 工程藏匿了违规物品，鉴于双方已经敌对，他们决定直接强攻殖民地！</LastAutumn_GhostParcelRaidLetterText>
   <LastAutumn_GhostParcelSearcherDialogue>{0}正带领王国的督军队搜查殖民地，寻找线报中提到的违规木箱。</LastAutumn_GhostParcelSearcherDialogue>

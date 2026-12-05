@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_EmergencyWinterSuppliesName>应急过冬补给</LastAutumn_EmergencyWinterSuppliesName>
-  <LastAutumn_EmergencyWinterSuppliesDescription>受降温与激增的供暖需求影响，王国在王都以外的物流已陷入半瘫痪。附近一座资源采集站的煤炭早已烧尽，许诺的冬衣也迟迟未到，工人们只得在公共无线电频道上高价求购御寒衣物。\n\n如果你接受任务，世界地图上将标出「{0}」的位置，开放时间持续 {1} 天。你可以随时通过空投舱、穿梭机或远行队多次前往交货。\n\n站点将以每件 {3} 白银的价格收购隔寒至少为 {2}°C 的衣物，货款会空投至你的殖民地。</LastAutumn_EmergencyWinterSuppliesDescription>
+  <LastAutumn_EmergencyWinterSuppliesDescription>受严寒导致的物流瘫痪影响，附近一座资源采集站早已断煤缺衣，工人们只得在公共无线电频道上高价求购御寒衣物。\n\n如果你接受任务，世界地图上将标出「{0}」的位置，持续开放 {1} 天。你可以通过空投舱、穿梭机或远行队前往交货；站点将以每件 {3} 白银的价格收购隔寒至少为 {2}°C 的衣物，货款会空投至你的殖民地。</LastAutumn_EmergencyWinterSuppliesDescription>
   <LastAutumn_WinterClothingStationCaravanOption>向「{0}」出售携带的所有合格衣物</LastAutumn_WinterClothingStationCaravanOption>
   <LastAutumn_WinterClothingStationCaravanReport>正前往「{0}」出售衣物。</LastAutumn_WinterClothingStationCaravanReport>
   <LastAutumn_WinterClothingStationTransportOption>运往「{0}」出售衣物</LastAutumn_WinterClothingStationTransportOption>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_GrayAccompliceName>灰色共犯</LastAutumn_GrayAccompliceName>
-  <LastAutumn_GrayAccompliceDescription>鼠族起义军的一名地下情报员 {0} 位置暴露，在逃脱王国追捕的途中身受重伤，正流血不止并伴有伤口感染。起义军紧急请求 143 工程暂时收留 {0}，为其提供 {1} 天的疗伤与藏身时间，等风头过去后再由起义军接走。\n\n接受后，{0} 将作为临时成员加入殖民地，你需要尽快为其止血并治疗感染。接下来的 {1} 天内，王国督军队将在不同时间先后两次前来搜查殖民地，每次停留 12 小时；一旦 {0} 被督军队发现，对方就会试图将其击倒并带走。\n\n若 {1} 天后 {0} 仍然存活，对方将自行撤离，起义军也会同步空投谢礼：如果届时你尚未解锁“预制材料”，将空投预制材料科技蓝图；否则将空投 {2} 个高级零部件。</LastAutumn_GrayAccompliceDescription>
+  <LastAutumn_GrayAccompliceDescription>鼠族起义军的地下情报员 {0} 身份暴露，在躲避王国追捕时身受重伤且伤口感染。起义军紧急请求 143 工程收留并救治 {0}，为其提供 {1} 天的藏身之处。\n\n如果你接受任务，{0} 将作为临时成员加入殖民地，你需要尽快为其止血并治疗感染。接下来的 {1} 天内，王国督军队会前来搜查殖民地；一旦 {0} 被发现，督军队便会试图将其击倒并带走。\n\n若 {1} 天后 {0} 仍然安全存活，对方将自行撤离，鼠族起义军也会空投珍贵的技术蓝图或高级工业物资作为报酬。</LastAutumn_GrayAccompliceDescription>
 
   <LastAutumn_GrayAccompliceArrivalLabel>地下情报员抵达</LastAutumn_GrayAccompliceArrivalLabel>
   <LastAutumn_GrayAccompliceArrivalText>身受重伤的起义军地下情报员 {0} 已经蹒跚抵达殖民地，并作为临时成员加入我们。{0} 身上有多处流血伤口，已经出现失血与伤口感染，必须尽快救治。\n\n请保护 {0} 平安度过接下来的 {1} 天，并提防随时可能前来搜查的王国督军队。</LastAutumn_GrayAccompliceArrivalText>
@@ -10,9 +10,9 @@
   <LastAutumn_GrayAccompliceExpiryInfoTip>起义军地下情报员预计将于 {0} 离开殖民地。</LastAutumn_GrayAccompliceExpiryInfoTip>
 
   <LastAutumn_GrayAccompliceSearchersLetterLabel>王国的督军队</LastAutumn_GrayAccompliceSearchersLetterLabel>
-  <LastAutumn_GrayAccompliceSearchersLetterText>王国的督军队来了，他们称正在追捕一名在附近失踪的起义军地下情报员 {0}，要求立即搜查殖民地。\n\n督军队将在殖民地停留 12 小时。一旦发现 {0}，他们会立即试图将其击倒并带离殖民地。你必须在此期间藏好 {0}——或者，也可以试着用一点白银“打点”一下带队的督军官……</LastAutumn_GrayAccompliceSearchersLetterText>
+  <LastAutumn_GrayAccompliceSearchersLetterText>王国的督军队来了，他们称正在追捕一名失踪的起义军地下情报员 {0}，要求立即搜查殖民地。\n\n一旦发现 {0}，督军队会立即试图将其击倒并带离殖民地。你必须在此期间藏好 {0}——或者，也可以试着用一点白银打点带队的督军官。</LastAutumn_GrayAccompliceSearchersLetterText>
   <LastAutumn_GrayAccompliceSearchersSecondLetterLabel>督军队复查</LastAutumn_GrayAccompliceSearchersSecondLetterLabel>
-  <LastAutumn_GrayAccompliceSearchersSecondLetterText>又一批王国督军队抵达了殖民地！他们宣称封锁线内仍未找到起义军地下情报员 {0} 的下落，决定对 143 工程进行第二轮彻查。\n\n这批督军队同样会停留 12 小时。务必确保 {0} 不被他们发现，或设法贿赂带队的督军官将其打发走。</LastAutumn_GrayAccompliceSearchersSecondLetterText>
+  <LastAutumn_GrayAccompliceSearchersSecondLetterText>又一批王国督军队抵达了殖民地！他们宣称封锁线内仍未找到起义军地下情报员 {0} 的下落，决定对 143 工程进行复查。\n\n务必确保 {0} 在督军队离开前不被发现，或设法贿赂带队的督军官将其打发走。</LastAutumn_GrayAccompliceSearchersSecondLetterText>
 
   <LastAutumn_GrayAccompliceRaidLetterLabel>{0}的追捕部队</LastAutumn_GrayAccompliceRaidLetterLabel>
   <LastAutumn_GrayAccompliceRaidLetterText>{0}的督军队循着地下情报员 {1} 的行踪追到了殖民地。鉴于双方已经敌对，他们决定直接强攻殖民地！</LastAutumn_GrayAccompliceRaidLetterText>

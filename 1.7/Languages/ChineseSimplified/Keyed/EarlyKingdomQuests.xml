@@ -4,19 +4,19 @@
 
   <!-- 1. 邻近工地劳保征调（防寒衣物） -->
   <LastAutumn_WinterGearRequisitionName>邻近工地劳保征调</LastAutumn_WinterGearRequisitionName>
-  <LastAutumn_WinterGearRequisitionDescription>隔壁 142 号工地的降温幅度远超皇家工程院的预期，当地工人的过冬衣物严重短缺。工程院后勤处急忙向周边站点摊派了一批防寒衣物配额，要求你尽快筹措支援。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 件{0}放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。材质与品质不限。\n\n注意：沾染死人气息的衣物无法通过验收。</LastAutumn_WinterGearRequisitionDescription>
+  <LastAutumn_WinterGearRequisitionDescription>隔壁 142 号工地的气温骤降导致工人过冬衣物严重短缺，皇家工程院后勤处正向周边站点紧急摊派防寒衣物配额。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 件{0}放入已通电的轨道贸易信标范围内提交给鼠族王国，材质与品质不限。\n\n注意：沾染死人气息的衣物无法通过验收。</LastAutumn_WinterGearRequisitionDescription>
   <LastAutumn_WinterGearRequisitionSubmit>提交{0}（还需 {1} 件）</LastAutumn_WinterGearRequisitionSubmit>
   <LastAutumn_WinterGearRequisitionInsufficient>已通电的轨道贸易信标范围内可用的{0}不足（{1}/{2}，不含死人衣物）。</LastAutumn_WinterGearRequisitionInsufficient>
 
   <!-- 2. 燃料热值抽样 -->
   <LastAutumn_FuelCalorificSamplingName>燃料热值抽样</LastAutumn_FuelCalorificSamplingName>
-  <LastAutumn_FuelCalorificSamplingDescription>鼠族王国工部发来一份紧急公函，声称需要“化验荒土木材的含水率与燃烧热值”，以修订寒地锅炉操作规程。不过从要求的数量和交货地址来看，大概率只是王都某位老爷的官邸缺壁炉柴了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位原木放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。</LastAutumn_FuelCalorificSamplingDescription>
+  <LastAutumn_FuelCalorificSamplingDescription>鼠族王国工部发来紧急公函，声称要化验荒土木材的燃烧热值——尽管从交货地址来看，大概率只是王都某位老爷的官邸缺壁炉柴了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位原木放入已通电的轨道贸易信标范围内提交给鼠族王国。</LastAutumn_FuelCalorificSamplingDescription>
   <LastAutumn_FuelCalorificSamplingSubmit>提交原木（还需 {1} 单位）</LastAutumn_FuelCalorificSamplingSubmit>
   <LastAutumn_FuelCalorificSamplingInsufficient>已通电的轨道贸易信标范围内原木不足（{1}/{2}）。</LastAutumn_FuelCalorificSamplingInsufficient>
 
   <!-- 3. 后勤口粮留样 -->
   <LastAutumn_RationSamplingName>后勤口粮留样</LastAutumn_RationSamplingName>
-  <LastAutumn_RationSamplingDescription>皇家工程院后勤审计组正在核查荒土各工程点的伙食标准，要求你上缴一批“工地日常口粮样本”以检验营养达标率。至于样本送回王都后究竟是进了化验室还是进了审计员的午饭盘，就不必深究了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 份简单食物放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n注意：已变质腐烂的食物无法通过验收。</LastAutumn_RationSamplingDescription>
+  <LastAutumn_RationSamplingDescription>皇家工程院后勤审计组正在核查荒土各工程点的伙食标准，要求你上缴一批“工地日常口粮样本”——至于它们最终进了化验室还是审计员的午饭盘，就不必深究了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 份简单食物放入已通电的轨道贸易信标范围内提交给鼠族王国。\n\n注意：已变质腐烂的食物无法通过验收。</LastAutumn_RationSamplingDescription>
   <LastAutumn_RationSamplingSubmit>提交简单食物（还需 {1} 份）</LastAutumn_RationSamplingSubmit>
   <LastAutumn_RationSamplingInsufficient>已通电的轨道贸易信标范围内新鲜的简单食物不足（{1}/{2}）。</LastAutumn_RationSamplingInsufficient>
 
@@ -24,27 +24,27 @@
   <LastAutumn_SiteLaborSupportName>隔壁工地借调人手</LastAutumn_SiteLaborSupportName>
   <LastAutumn_SiteLaborSupportIncidentCrane>蒸汽吊机在寒风中彻底卡死，施工进度被迫停摆</LastAutumn_SiteLaborSupportIncidentCrane>
   <LastAutumn_SiteLaborSupportIncidentLedger>工程支架返工且施工账本始终算不平，现场乱作一团</LastAutumn_SiteLaborSupportIncidentLedger>
-  <LastAutumn_SiteLaborSupportDescription>附近的 {0} 号工地突发状况：{1}。皇家工程院决定从周边站点临时抽调熟练人手，前往协助抢修与善后。\n\n如果你接受任务，鼠族王国很快会派来一艘穿梭机。你可以自由决定送出任意数量的健康成年殖民者（至少 1 名），登机完毕后点击发送穿梭机即可。他们将在 {2} 天后返回你的殖民地。\n\n殖民者顺利返回后，你将获得常规奖励以及等同于“所送出殖民者建造等级之和 × 1.5”（四舍五入）的王国贡献。</LastAutumn_SiteLaborSupportDescription>
+  <LastAutumn_SiteLaborSupportDescription>附近的 {0} 号工地突发状况：{1}。皇家工程院决定从周边站点临时抽调人手，前往协助抢修与善后。\n\n如果你接受任务，鼠族王国很快会派来一艘穿梭机。你可以自行决定送出多少名健康成年殖民者（至少 1 名），他们将在 {2} 天后返回你的殖民地。\n\n殖民者顺利返回后，除常规报酬外，鼠族王国还将根据外派人员的建造技能发放额外王国贡献。</LastAutumn_SiteLaborSupportDescription>
   <LastAutumn_SiteLaborSupportShuttleLabel>借调人手的穿梭机抵达</LastAutumn_SiteLaborSupportShuttleLabel>
-  <LastAutumn_SiteLaborSupportShuttleText>鼠族王国派来接送支援人员的穿梭机已着陆。请安排你愿意派往 {0} 号工地的健康成年殖民者登机（人数不限，至少 1 名），全员登机后点击“发送穿梭机”即可起飞。他们将在 {1} 天后返回。</LastAutumn_SiteLaborSupportShuttleText>
+  <LastAutumn_SiteLaborSupportShuttleText>鼠族王国派来接送支援人员的穿梭机已着陆。请安排前往 {0} 号工地的健康成年殖民者登机（至少 1 名），他们将在 {1} 天后返回。</LastAutumn_SiteLaborSupportShuttleText>
   <LastAutumn_SiteLaborSupportReturnLabel>外派支援人员返回</LastAutumn_SiteLaborSupportReturnLabel>
   <LastAutumn_SiteLaborSupportReturnText>{PAWNS} 已顺利完成在 {0} 号工地的支援任务，并由鼠族王国送回你的殖民地。</LastAutumn_SiteLaborSupportReturnText>
   <LastAutumn_SiteLaborSupportPendingContribution>已外派人员建造等级总和：{0}（返回后将获得王国贡献 +{1}）</LastAutumn_SiteLaborSupportPendingContribution>
-  <LastAutumn_SiteLaborContributionRewardFormula>王国贡献 +（所送出殖民者建造等级之和 × 1.5）</LastAutumn_SiteLaborContributionRewardFormula>
+  <LastAutumn_SiteLaborContributionRewardFormula>额外王国贡献（随外派人员建造技能提高）</LastAutumn_SiteLaborContributionRewardFormula>
 
   <!-- 5. 形式主义安全巡视员 -->
   <LastAutumn_SafetyInspectorName>形式主义安全巡视员</LastAutumn_SafetyInspectorName>
-  <LastAutumn_SafetyInspectorDescription>皇家工程院决定向 143 号工程派驻一名安全巡视员——{0}，对工地进行为期 {1} 天的“施工安全与寒潮防灾督导”。说是视察，其实这名官僚只打算在你的营地里吃喝睡觉、顺便在报告上盖章交差。\n\n如果你接受任务，{0} 将乘坐空投舱抵达你的殖民地。你需要照料好这名巡视员的起居饮食，{1} 天后鼠族王国会派穿梭机接走。\n\n注意：{0} 不会从事任何工作；如果其在停留期间死亡、失踪，或心情长时间低于 {2}%，任务将会失败。</LastAutumn_SafetyInspectorDescription>
+  <LastAutumn_SafetyInspectorDescription>皇家工程院决定向 143 号工程派驻一名安全巡视员——{0}，进行为期 {1} 天的“施工安全督导”，实则只是来你营地里吃喝睡觉、盖章交差。\n\n如果你接受任务，{0} 将乘坐空投舱抵达殖民地。你需要照料好这名巡视员的起居，{1} 天后鼠族王国会派穿梭机接走。\n\n注意：{0} 不会从事任何工作；若其在停留期间死亡、失踪，或心情长时间过于低落，任务将会失败。</LastAutumn_SafetyInspectorDescription>
   <LastAutumn_SafetyInspectorArrivalLabel>安全巡视员抵达</LastAutumn_SafetyInspectorArrivalLabel>
-  <LastAutumn_SafetyInspectorArrivalText>皇家工程院的安全巡视员 {0} 已抵达你的殖民地。请在接下来 {1} 天内保障其安全与基本舒适，并确保心情不低于 {2}%，直至接送穿梭机抵达。</LastAutumn_SafetyInspectorArrivalText>
+  <LastAutumn_SafetyInspectorArrivalText>皇家工程院的安全巡视员 {0} 已抵达你的殖民地。请在接下来 {1} 天内保障其安全与基本舒适，并维持其心情稳定，直至接送穿梭机抵达。</LastAutumn_SafetyInspectorArrivalText>
   <LastAutumn_SafetyInspectorPickupLabel>接送巡视员的穿梭机抵达</LastAutumn_SafetyInspectorPickupLabel>
   <LastAutumn_SafetyInspectorPickupText>鼠族王国的穿梭机已抵达。请在三天内安排巡视员 {0} 登机，登机后穿梭机将立即起飞。</LastAutumn_SafetyInspectorPickupText>
   <LastAutumn_SafetyInspectorMoodFailLabel>巡视员心情过低：{0}</LastAutumn_SafetyInspectorMoodFailLabel>
-  <LastAutumn_SafetyInspectorMoodFailText>巡视员 {0} 的心情长时间低于 {1}%，愤怒地中止了视察并准备自行离开。你未能完成这项任务。</LastAutumn_SafetyInspectorMoodFailText>
+  <LastAutumn_SafetyInspectorMoodFailText>巡视员 {0} 因心情长时间过于低落而愤怒地中止了视察，并准备自行离开。任务已经失败。</LastAutumn_SafetyInspectorMoodFailText>
 
   <!-- 6. 工程院实习生“镀金” -->
   <LastAutumn_AcademyInternsName>工程院实习生“镀金”</LastAutumn_AcademyInternsName>
-  <LastAutumn_AcademyInternsDescription>一批刚从王都工程院毕业的关系户实习生需要一份“荒土一线挂职履历”才能顺利转正。皇家工程院顺水推舟，把这 {0} 名年轻人塞到你的工地待上 {1} 天。\n\n如果你接受任务，{0} 名低技能的鼠族实习生将乘坐空投舱抵达你的殖民地。他们干不了精细活，但可以帮忙搬运、清扫或做些基础杂务。{1} 天后鼠族王国会派穿梭机接走全员。\n\n注意：这些实习生背靠王都人脉，任何一人死亡、被捕或失踪都会导致任务失败。</LastAutumn_AcademyInternsDescription>
+  <LastAutumn_AcademyInternsDescription>一批刚从王都工程院毕业的实习生需要一份“荒土一线挂职履历”才能转正，皇家工程院顺水推舟把这 {0} 名年轻人塞到你的工地待上 {1} 天。\n\n如果你接受任务，{0} 名鼠族实习生将乘坐空投舱抵达你的殖民地。他们缺乏一线技能，但可以帮忙搬运、清扫或做些基础杂务，{1} 天后鼠族王国会派穿梭机接走全员。\n\n注意：任何一名实习生死亡、被捕或失踪都会导致任务失败。</LastAutumn_AcademyInternsDescription>
   <LastAutumn_AcademyInternsArrivalLabel>工程院实习生抵达</LastAutumn_AcademyInternsArrivalLabel>
   <LastAutumn_AcademyInternsArrivalText>{0} 名工程院实习生已抵达你的殖民地。你可以安排他们从事基础杂活，但务必保证他们在接下来 {1} 天内平安无事。</LastAutumn_AcademyInternsArrivalText>
   <LastAutumn_AcademyInternsPickupLabel>接送实习生的穿梭机抵达</LastAutumn_AcademyInternsPickupLabel>
@@ -52,7 +52,7 @@
 
   <!-- 7. 暴雪滞留驮兽寄养 -->
   <LastAutumn_StrandedPackAnimalsName>暴雪滞留驮兽寄养</LastAutumn_StrandedPackAnimalsName>
-  <LastAutumn_StrandedPackAnimalsDescription>鼠族王室物流队的一支补给车队在途中遭遇突发暴雪被迫改道，随行的 {0} 只{1}无法继续强行军。工程院后勤处请求你暂时照料这些驮兽 {2} 天，等暴雪过境后再派穿梭机接走。\n\n如果你接受任务，{0} 只{1}将被空投送至你的殖民地。只需为它们提供基本的草料与容身之处，坚持 {2} 天并送上接应穿梭机即可。\n\n注意：任何一只驮兽死亡、逃跑或失踪都会导致任务失败。</LastAutumn_StrandedPackAnimalsDescription>
+  <LastAutumn_StrandedPackAnimalsDescription>鼠族王室物流队的一支补给车队因暴雪改道，随行的 {0} 只{1}无法继续行军。工程院后勤处请求你暂时照料它们 {2} 天，随后会派穿梭机接走。\n\n如果你接受任务，{0} 只{1}将被空投送至你的殖民地。你需要妥善喂养看管它们并在期限后送上接应穿梭机。\n\n注意：任何一只驮兽死亡、逃跑或失踪都会导致任务失败。</LastAutumn_StrandedPackAnimalsDescription>
   <LastAutumn_StrandedPackAnimalsArrivalLabel>滞留驮兽抵达</LastAutumn_StrandedPackAnimalsArrivalLabel>
   <LastAutumn_StrandedPackAnimalsArrivalText>王室物流队托付照料的 {0} 只{1}已抵达你的殖民地。请在接下来 {2} 天内妥善喂养并看管它们，等待穿梭机前来接走。</LastAutumn_StrandedPackAnimalsArrivalText>
   <LastAutumn_StrandedPackAnimalsPickupLabel>接送驮兽的穿梭机抵达</LastAutumn_StrandedPackAnimalsPickupLabel>

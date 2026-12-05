@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CoverProjectName>幌子工程</LastAutumn_CoverProjectName>
-  <LastAutumn_CoverProjectDescription>皇家工程院无法公开承认 143 号工程是在为末日做准备。为了掩盖大批建材运往荒土的去向，工程院向王都议会宣称这里只是一座新建的“皇家寒地农业试验场”。\n\n为了把戏做足、不让账目露馅，皇家工程院下令让你按期上缴一批农产品运回王都走过场。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位水稻放入已通电的轨道贸易信标范围内，并从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n注意：若逾期未接取或未能按时完成，将会降低鼠族王国对你的好感度。</LastAutumn_CoverProjectDescription>
+  <LastAutumn_CoverProjectDescription>皇家工程院对外宣称 143 号工程只是一座“皇家寒地农业试验场”，如今下令让你按期上缴一批农产品以掩人耳目。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位水稻放入已通电的轨道贸易信标范围内提交给鼠族王国。\n\n注意：若逾期未接取或未能按时完成，鼠族王国对你的好感度将会下降。</LastAutumn_CoverProjectDescription>
   <LastAutumn_CoverProjectSubmit>提交水稻（还需 {0} 单位）</LastAutumn_CoverProjectSubmit>
   <LastAutumn_CoverProjectMapRequired>请切换到放有水稻和轨道贸易信标的地图。</LastAutumn_CoverProjectMapRequired>
   <LastAutumn_CoverProjectInsufficientRice>已通电的轨道贸易信标范围内水稻不足（{0}/{1}）。</LastAutumn_CoverProjectInsufficientRice>
   <LastAutumn_RefugeeNoblesName>逃难贵族</LastAutumn_RefugeeNoblesName>
-  <LastAutumn_RefugeeNoblesDescription>尽管 143 号工程在王国境内属于高度机密，但贵族们总有办法打听到皇室的动向——更何况，任何人都能察觉到天气正在一天天变冷。\n\n包括 {0} 在内的 {1} 名王国贵族从机密档案中查到了你的站点。他们请求在外部秩序崩塌前前来你的殖民地避难，寻求一处仍在供暖的居所。\n\n如果你接受请求，这批贵族将加入你的殖民地，并动用王室人脉为你换取更多援助。\n\n注意：逃难贵族只会从事艺术与科研工作。</LastAutumn_RefugeeNoblesDescription>
+  <LastAutumn_RefugeeNoblesDescription>尽管 143 号工程高度机密，王都贵族总有办法打听到皇室的动向。\n\n包括 {0} 在内的 {1} 名王国贵族查到了你的站点位置，请求在外部秩序崩塌前前来你的殖民地避难。如果你接受请求，这批贵族将加入殖民地，并动用王室人脉为你换取更多援助。\n\n注意：逃难贵族只会从事艺术与科研工作。</LastAutumn_RefugeeNoblesDescription>
   <LastAutumn_PaperworkName>文书处理</LastAutumn_PaperworkName>
-  <LastAutumn_PaperworkDescription>皇家工程院向你下达了新的文书任务。即便末日临近，王国那套繁琐的官僚作风依然毫无收敛——暴风雪或许还有一段时间才到，但领导下周就要看到你的报告。\n\n如果你接受任务，鼠族王国会通过空投舱送来 {0} 份报告文件。你需要在 {1} 天内指派殖民者在研究台将其全部处理归档。\n\n注意：若逾期未接取或未能按时完成，鼠族王国好感度的基础惩罚为 −{2}。</LastAutumn_PaperworkDescription>
+  <LastAutumn_PaperworkDescription>皇家工程院向你下达了新的文书任务——暴风雪或许还有一段时间才到，但领导下周就要看到你的报告。\n\n如果你接受任务，鼠族王国会通过空投舱送来 {0} 份报告文件。你需要在 {1} 天内指派殖民者在研究台将其全部处理归档。\n\n注意：若逾期未接取或未能按时完成，鼠族王国对你的好感度将会下降。</LastAutumn_PaperworkDescription>
   <LastAutumn_PaperworkProgress>已归档报告：{0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>第 {0} 章 · {1}</LastAutumn_ChapterStatus>
   <LastAutumn_Upgrade>升级为{0}</LastAutumn_Upgrade>
@@ -314,7 +314,7 @@
   <LastAutumn_RecruitLimitExceeded>最多只能选择 {0} 名候选人。</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>结束通讯</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>矿物勘探</LastAutumn_MineralProspectingName>
-  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院发来了第一条指令：要求你上缴一批煤矿样本，以检验当地矿藏的产量与品质能否支撑能量塔长期运转。\n\n如果你接受任务，请将共计 {0} 单位煤矿放入已通电的轨道贸易信标范围内，再从任务页面打开提交窗口无偿提交（支持分批提交）。\n\n完成检验后，工程院会为你送来升级能量塔所需的蓝图。</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院发来了第一条指令，要求你上缴一批煤矿样本，以检验当地矿藏能否支撑能量塔长期运转。\n\n如果你接受任务，请将共计 {0} 单位煤矿放入已通电的轨道贸易信标范围内提交。完成检验后，工程院会为你送来升级能量塔所需的蓝图。</LastAutumn_MineralProspectingDescription>
   <LastAutumn_KingdomContributionReward>王国贡献 +{0}</LastAutumn_KingdomContributionReward>
   <LastAutumn_MineralProspectingSubmit>提交煤矿样本（还需 {0} 单位）</LastAutumn_MineralProspectingSubmit>
   <LastAutumn_OrbitalCountDonationDefaultDest>鼠族王国</LastAutumn_OrbitalCountDonationDefaultDest>
@@ -361,7 +361,7 @@
   <LastAutumn_Ch1Intro_Act4_Heading>第1章</LastAutumn_Ch1Intro_Act4_Heading>
   <LastAutumn_Ch1Intro_Act4_Subtitle>破土</LastAutumn_Ch1Intro_Act4_Subtitle>
   <LastAutumn_DeserterName>逃兵</LastAutumn_DeserterName>
-  <LastAutumn_DeserterDescription>{0} 向我们发来通讯，称自己是 144 号工程的幸存者。这座同属皇家工程院的能量塔工地因长期承受无理摊派而工期一再延误，首席工程师最终选择公然抗命，并袭击工程院物流车队夺走了预制材料蓝图。\n\n作为报复，皇室派出督军队清洗了整座工地。{0} 趁看守疏忽逃了出来，请求我们为{1}提供庇护并加入殖民地。如果我们同意，{0}将交出携带的预制材料蓝图作为回报。\n\n警告：如果我们接纳 {0}，鼠族王国的督军队很快就会追查到这里！</LastAutumn_DeserterDescription>
+  <LastAutumn_DeserterDescription>{0} 向我们发来通讯，称自己是 144 号工程的幸存者——该工地因抗命并劫夺预制材料蓝图，遭到皇室督军队清洗。\n\n{0} 趁看守疏忽逃了出来，请求我们为{1}提供庇护并加入殖民地；作为回报，{0}会交出随身携带的预制材料蓝图。\n\n警告：如果我们接纳 {0}，鼠族王国的督军队很快就会追查到这里。</LastAutumn_DeserterDescription>
   <LastAutumn_Deserter_ObjectiveMale>他</LastAutumn_Deserter_ObjectiveMale>
   <LastAutumn_Deserter_ObjectiveFemale>她</LastAutumn_Deserter_ObjectiveFemale>
   <LastAutumn_DeserterSearchersLetterLabel>王国的督军队</LastAutumn_DeserterSearchersLetterLabel>

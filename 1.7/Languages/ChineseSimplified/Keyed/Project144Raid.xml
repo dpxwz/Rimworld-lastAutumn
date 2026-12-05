@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_Project144RaidName>144工程洗劫</LastAutumn_Project144RaidName>
-  <LastAutumn_Project144RaidDescription>鼠族起义军通过截获鼠族王国通讯，断定接下来会有一场巨大的暴风雪，其猛烈程度超出了所有起义军基地所能承载的极限。起义军唯一的出路，就是攻占一座王国控制的能量塔殖民地——144工程。\n\n为此，他们需要 {0} 的协助。作为回报，攻下144工程后，你可以尽情洗劫其库存（包含两颗能量塔核心与其他物资）。\n\n若在尚未进入144工程前，你与鼠族王国尚未敌对，也可以通过王国通讯电台选择“报告起义军计划”将此事上报王国，换取大量王国贡献与王国好感，但鼠族起义军将永久锁定为敌对。\n\n此任务没有固定过期时间，但会在进入第五章后自动过期。</LastAutumn_Project144RaidDescription>
+  <LastAutumn_Project144RaidDescription>鼠族起义军截获了鼠族王国的绝密通讯，断定一场足以摧毁所有地下基地的超级暴风雪即将降临，唯一的出路就是抢先攻占王国控制的能量塔殖民地——144号工程。\n\n他们请求 {0} 协助此次突袭；作为回报，攻下 144 号工程后，你可以尽情洗劫其库存（包含两枚能量塔核心与其他物资）。\n\n在进入 144 号工程之前，如果你与鼠族王国尚未敌对，也可以通过王国通讯电台将起义军计划上报王国，换取大量王国贡献与王国好感度，但鼠族起义军将永久与你敌对。\n\n此行动必须在超级暴风雪降临前展开，逾期任务将自动失效。</LastAutumn_Project144RaidDescription>
 
   <LastAutumn_Project144Raid_Offer_Line1>来得正好。我们这次已经没有退路了。</LastAutumn_Project144Raid_Offer_Line1>
   <LastAutumn_Project144Raid_Offer_Line2>我们截获了鼠族王国的绝密气象通讯——接下来会有一场史无前例的超级暴风雪，猛烈程度远远超出我们所有地下基地所能承载的极限。</LastAutumn_Project144Raid_Offer_Line2>
@@ -28,18 +28,18 @@
   <LastAutumn_Project144BetrayalLetterText>你将鼠族起义军企图攻占144工程的计划上报给了鼠族王国。\n\n王国对你提供的关键情报极为满意，嘉奖了 {0} 点王国贡献与 +{1} 点王国阵营好感；但鼠族起义军也随即察觉了你的背叛，与你的关系已被永久锁定为敌对。</LastAutumn_Project144BetrayalLetterText>
 
   <LastAutumn_Project144ExpiredChapter5Label>任务过期：144工程洗劫</LastAutumn_Project144ExpiredChapter5Label>
-  <LastAutumn_Project144ExpiredChapter5Text>随着第五章的到来，奇袭144工程的窗口期已经彻底关闭，任务「144工程洗劫」已自动过期。</LastAutumn_Project144ExpiredChapter5Text>
+  <LastAutumn_Project144ExpiredChapter5Text>随着严寒步入最后关头，奇袭 144 号工程的窗口期已经彻底关闭，任务「144工程洗劫」已经失效。</LastAutumn_Project144ExpiredChapter5Text>
 
   <LastAutumn_Project144EntryBriefingLabel>起义军现场情报：144工程</LastAutumn_Project144EntryBriefingLabel>
-  <LastAutumn_Project144EntryBriefingText>你的小队已进入144工程，起义军立即发来了现场简报：\n\n1. 死人开关：驻守此地的15名鼠族中，有一名携带了腰部“死人开关”。一旦该鼠族死亡，或该死人开关离开了她的身体（例如被剥光），开关会立刻触发并炸毁中央能量塔，起义军的努力将功亏一篑。请务必找出并设法活捉/控制该鼠族！\n\n2. 四台王国通讯电台：地图上存在4台王国通讯电台。只要其中任意一台在起义军发动进攻时仍未被摧毁或骇入，进攻开始时就会立刻触发鼠族王国援军倒计时（1小时），并使鼠族王国好感度巨幅下降至敌对水平。\n\n3. 进攻时间：起义军突击队将在12小时后发动进攻。\n\n注意：在成功占领144工程（或因能量塔被毁/起义军全灭而失败）前，即使地图安全也无法重组远征队；若所有殖民者提前从地图边缘撤离，任务将直接判负。</LastAutumn_Project144EntryBriefingText>
+  <LastAutumn_Project144EntryBriefingText>你的小队已进入 144 号工程，鼠族起义军立即发来了现场简报：\n\n1. 死人开关：驻守此地的王国守军中，有一名随身佩戴着直连中央能量塔的“死人开关”。一旦该守军死亡，或开关从其身上被卸下，炸药会立刻引爆并彻底炸毁能量塔，行动也将功亏一篑。请务必找出并设法活捉或控制该目标。\n\n2. 王国通讯电台：营地内架设有多台王国通讯电台。如果在起义军发动进攻时仍有电台正常运行，守军便会立即向王都求援，暴露你的参与、导致鼠族王国转为敌对并招来王国钻地援军。\n\n3. 突袭在即：起义军突击队将在短暂准备后发起总攻。\n\n注意：在成功占领 144 号工程前无法重组远行队；若所有殖民者提前从地图边缘撤离，任务将直接失败。</LastAutumn_Project144EntryBriefingText>
 
   <LastAutumn_Project144CaughtTamperingMsg>警告：{0}看到了{1}的破解或破坏行为！鼠族王国好感度下降 {2} 点。</LastAutumn_Project144CaughtTamperingMsg>
 
   <LastAutumn_Project144AssaultExposedLabel>鼠族王国已察觉！援军即将抵达</LastAutumn_Project144AssaultExposedLabel>
-  <LastAutumn_Project144AssaultExposedText>鼠族起义军已对144工程发动总攻！\n\n由于场内仍有 {0} 台王国通讯电台未被摧毁或骇入，守军在遇袭瞬间发出了求援信号，鼠族王国已经发现了起义军的计划和你在其中的参与！鼠族王国好感度已暴跌至敌对水平，王国钻地援军将在 1 小时后抵达！</LastAutumn_Project144AssaultExposedText>
+  <LastAutumn_Project144AssaultExposedText>鼠族起义军已对 144 号工程发动总攻！\n\n由于场内仍有 {0} 台王国通讯电台未被摧毁或破解，守军在遇袭瞬间发出了求援信号，鼠族王国已经察觉起义军的计划与你的参与。鼠族王国已转为敌对，王国钻地援军即将抵达！</LastAutumn_Project144AssaultExposedText>
 
   <LastAutumn_Project144AssaultStartedLabel>起义军发动进攻</LastAutumn_Project144AssaultStartedLabel>
-  <LastAutumn_Project144AssaultStartedText>20名鼠族起义军突击队员已从外围杀入144工程！由于4台王国通讯电台已全部失效，守军无法呼叫援军。协助起义军消灭或制服全部守军，同时务必确保携带死人开关的鼠族存活且未被剥除开关！</LastAutumn_Project144AssaultStartedText>
+  <LastAutumn_Project144AssaultStartedText>鼠族起义军突击队已从外围杀入 144 号工程！由于场内所有王国通讯电台均已失效，守军无法呼叫援军。协助起义军消灭或制服全部守军，同时务必确保携带死人开关的守军存活且未被卸下开关！</LastAutumn_Project144AssaultStartedText>
 
   <LastAutumn_Project144TunnelIncomingLabel>鼠族王国钻地援军抵达</LastAutumn_Project144TunnelIncomingLabel>
   <LastAutumn_Project144TunnelIncomingText>大地剧烈震动！鼠族王国的钻地袭击援军正在从地下突破进入144工程！</LastAutumn_Project144TunnelIncomingText>

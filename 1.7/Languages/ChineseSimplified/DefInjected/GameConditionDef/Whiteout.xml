@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_Whiteout.label>白幕</LastAutumn_Whiteout.label>
-  <LastAutumn_Whiteout.description>漫天飞雪吞没了地平线。室外温度降低 50°C。在室外会受到“狂风呼啸”影响：移动和视觉能力各乘以 30%，疼痛增加 30 个百分点。白幕期间，能量塔维护值下降速度提升为正常状态的 3 倍。</LastAutumn_Whiteout.description>
-  <LastAutumn_Whiteout.letterText>一道雪墙吞没了殖民地。在接下来的 14 至 21 天里，室外温度将降低 50°C。留在室外的人和动物都会受到“狂风呼啸”影响，请尽快进入封闭的室内避风。此外，能量塔的维护值下降速度也将变为正常状态的三倍。</LastAutumn_Whiteout.letterText>
+  <LastAutumn_Whiteout.description>漫天飞雪吞没了地平线，室外气温骤降。暴露在室外的生物会受到“狂风呼啸”影响，行动与视野严重受阻并伴随剧痛；白幕期间，能量塔的维护值损耗也会大幅加快。</LastAutumn_Whiteout.description>
+  <LastAutumn_Whiteout.letterText>一道遮天蔽日的雪墙吞没了殖民地，室外气温急剧骤降。留在室外的人与动物都会受到“狂风呼啸”折磨，请尽快进入封闭的室内避风。此外，白幕期间能量塔的维护值损耗也会大幅加快。</LastAutumn_Whiteout.letterText>
   <LastAutumn_Whiteout.endMessage>白幕散去了。</LastAutumn_Whiteout.endMessage>
 </LanguageData>
