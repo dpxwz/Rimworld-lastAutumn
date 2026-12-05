@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WinterShelterName>窗窗有灯</LastAutumn_WinterShelterName>
+  <LastAutumn_WinterShelterDescription>勘测频道里有人请求工地在高原上留一处避风所。废矿井里撤出来的工人、铁路沿线的家属都听得到这个频道。他们正循着能量塔的灯找路。\n\n大白灾期间，让至少 {0} 个床位在不低于 {1} ℃ 的封闭室内维持 {2} 小时。囚犯床和动物睡垫不算，可以分布在多个房间。每小时检查一次，任何一次不达标都从头计时。</LastAutumn_WinterShelterDescription>
+  <LastAutumn_WinterShelterWaiting>勘测频道正在等大白灾到来。趁现在准备封闭且有供暖的卧室。</LastAutumn_WinterShelterWaiting>
+  <LastAutumn_WinterShelterProgress>达标床位：{0}/{1}。已连续达标：{2}/{3} 小时。</LastAutumn_WinterShelterProgress>
+  <LastAutumn_WinterShelterConfirmed>避风所有了坐标</LastAutumn_WinterShelterConfirmed>
+  <LastAutumn_WinterShelterConfirmedText>调度员在地图上给能量塔画了个圈。勘测频道里有个孩子在问，这里的灯为什么还亮着。有人回答：「因为里面的人还在一铲一铲地添煤。」\n\n避风所在大白灾中维持了一整天。等道路重开，调度员会把你们的工地列为路标。</LastAutumn_WinterShelterConfirmedText>
+</LanguageData>

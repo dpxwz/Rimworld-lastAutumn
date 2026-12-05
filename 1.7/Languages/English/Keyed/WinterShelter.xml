@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WinterShelterName>A light in every window</LastAutumn_WinterShelterName>
+  <LastAutumn_WinterShelterDescription>A voice on the survey band asks your crew to keep one refuge open on the plateau. The line reaches workers from abandoned shafts and families from trackside settlements. They are following the light from your tower.\n\nDuring the great whiteout, maintain {0} sleeping spots in enclosed rooms at or above {1} °C for {2} consecutive hours. Prison beds and animal bedding do not count. Temperatures are checked every hour; a failed check resets the clock. You can use more than one room.</LastAutumn_WinterShelterDescription>
+  <LastAutumn_WinterShelterWaiting>The survey band is waiting for the great whiteout. Prepare enclosed heated sleeping rooms now.</LastAutumn_WinterShelterWaiting>
+  <LastAutumn_WinterShelterProgress>Warm sleeping spots: {0}/{1}. Consecutive hours verified: {2}/{3}.</LastAutumn_WinterShelterProgress>
+  <LastAutumn_WinterShelterConfirmed>The refuge is on the map</LastAutumn_WinterShelterConfirmed>
+  <LastAutumn_WinterShelterConfirmedText>The dispatcher has drawn a circle around the tower. On the survey band a child asks why this one still has lights. Someone answers, ‘Because the people inside keep putting coal in it.’\n\nThe refuge remained warm for a full day of the great whiteout. The dispatcher will use your station as a waypoint once the roads reopen.</LastAutumn_WinterShelterConfirmedText>
+</LanguageData>
