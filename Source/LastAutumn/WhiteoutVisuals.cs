@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace LastAutumn;
 
@@ -14,10 +15,29 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
     private const int HeatRefreshInterval = 30;
     private const int ForcedGustDurationTicks = 720;
 
+    private const string SirenClipPath = "LastAutumn/WhiteoutAirRaidSiren";
+    private const string SirenEnvelopeParam = "SirenEnvelope";
+    private const float DefaultSirenClipDuration = 46.56f;
+    private const float SirenOverlapSeconds = 8.5f;
+    private const float SirenRound1FadeDelayAfterOverlap = 0.5f;
+    private const float SirenRound1EndMargin = 0.6f;
+    private const float SirenRound2FadeDuration = 10.5f;
+    private const float SirenRound2EndMargin = 1.0f;
+
     private bool arrivalSweepComplete;
     private bool arrivalSweepActive;
     private int arrivalSweepElapsed;
     private int forcedGustTicksLeft;
+
+    private bool sirenSequenceActive;
+    private bool sirenRound2Started;
+    private float sirenClipDuration = DefaultSirenClipDuration;
+    private float sirenRound1StartTime;
+    private float sirenRound2StartTime;
+    private float sirenLastUpdateTime;
+    private float sirenMapBlend;
+    private Sustainer sirenRound1;
+    private Sustainer sirenRound2;
 
     private float animTime;
     private float currentGust = 0.25f;
@@ -124,6 +144,178 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         smoothedWallActive = 0f;
         wallFrontX = -9999f;
         wallDirection = 1f;
+        StopAirRaidSiren();
+    }
+
+    public void StartAirRaidSiren()
+    {
+        if (!LastAutumnMod.Settings.whiteoutAirRaidSiren || map == null || !map.IsPlayerHome)
+            return;
+
+        StopAirRaidSiren();
+
+        SoundDef soundDef = ResolveSirenSoundDef();
+        if (soundDef == null)
+            return;
+
+        AudioClip clip = ContentFinder<AudioClip>.Get(SirenClipPath, reportFailure: false);
+        sirenClipDuration = clip != null && clip.length > 2f ? clip.length : DefaultSirenClipDuration;
+
+        float now = Time.realtimeSinceStartup;
+        sirenMapBlend = Find.CurrentMap == map ? 1f : 0f;
+        sirenRound1 = SpawnSirenSustainer(soundDef, sirenMapBlend);
+        if (sirenRound1 == null)
+            return;
+
+        sirenRound1StartTime = now;
+        sirenRound2StartTime = -1f;
+        sirenLastUpdateTime = now;
+        sirenRound2Started = false;
+        sirenSequenceActive = true;
+    }
+
+    public void StopAirRaidSiren()
+    {
+        if (sirenRound1 != null)
+        {
+            if (!sirenRound1.Ended)
+                sirenRound1.End();
+            sirenRound1 = null;
+        }
+
+        if (sirenRound2 != null)
+        {
+            if (!sirenRound2.Ended)
+                sirenRound2.End();
+            sirenRound2 = null;
+        }
+
+        sirenSequenceActive = false;
+        sirenRound2Started = false;
+    }
+
+    public override void MapComponentUpdate()
+    {
+        base.MapComponentUpdate();
+        UpdateAirRaidSiren();
+    }
+
+    public override void MapRemoved()
+    {
+        base.MapRemoved();
+        StopAirRaidSiren();
+    }
+
+    private static SoundDef ResolveSirenSoundDef() =>
+        LastAutumnDefs.LastAutumn_WhiteoutAirRaidSiren
+        ?? DefDatabase<SoundDef>.GetNamedSilentFail("LastAutumn_WhiteoutAirRaidSiren");
+
+    private static Sustainer SpawnSirenSustainer(SoundDef soundDef, float initialEnvelope)
+    {
+        SoundInfo info = SoundInfo.OnCamera(MaintenanceType.PerFrame);
+        info.SetParameter(SirenEnvelopeParam, Mathf.Clamp01(initialEnvelope));
+        Sustainer sustainer = soundDef.TrySpawnSustainer(info);
+        if (sustainer != null)
+            sustainer.externalParams[SirenEnvelopeParam] = Mathf.Clamp01(initialEnvelope);
+        return sustainer;
+    }
+
+    private void UpdateAirRaidSiren()
+    {
+        if (!sirenSequenceActive)
+            return;
+
+        if (!LastAutumnMod.Settings.whiteoutAirRaidSiren)
+        {
+            StopAirRaidSiren();
+            return;
+        }
+
+        float now = Time.realtimeSinceStartup;
+        float dt = Mathf.Clamp(now - sirenLastUpdateTime, 0f, 0.25f);
+        sirenLastUpdateTime = now;
+
+        float targetBlend = Find.CurrentMap == map ? 1f : 0f;
+        sirenMapBlend = Mathf.MoveTowards(sirenMapBlend, targetBlend, dt * 3.5f);
+
+        float overlap = Mathf.Min(SirenOverlapSeconds, sirenClipDuration * 0.25f);
+        float round2Delay = Mathf.Max(0.5f, sirenClipDuration - overlap);
+        float round1FadeStart = Mathf.Min(round2Delay + SirenRound1FadeDelayAfterOverlap, sirenClipDuration * 0.85f);
+        float round1FadeEnd = Mathf.Max(round1FadeStart + 0.5f, sirenClipDuration - SirenRound1EndMargin);
+
+        float round2FadeDuration = Mathf.Min(SirenRound2FadeDuration, sirenClipDuration * 0.30f);
+        float round2FadeEnd = Mathf.Max(1.0f, sirenClipDuration - SirenRound2EndMargin);
+        float round2FadeStart = Mathf.Max(0.5f, round2FadeEnd - round2FadeDuration);
+
+        if (sirenRound1 != null)
+        {
+            if (sirenRound1.Ended)
+            {
+                sirenRound1 = null;
+            }
+            else
+            {
+                float elapsed1 = now - sirenRound1StartTime;
+                if (elapsed1 >= round1FadeEnd)
+                {
+                    sirenRound1.externalParams[SirenEnvelopeParam] = 0f;
+                    sirenRound1.End();
+                    sirenRound1 = null;
+                }
+                else
+                {
+                    float env1 = 1f;
+                    if (elapsed1 > round1FadeStart)
+                    {
+                        float u = Mathf.Clamp01((elapsed1 - round1FadeStart) / (round1FadeEnd - round1FadeStart));
+                        env1 = Mathf.Pow(1f - u, 1.8f);
+                    }
+                    sirenRound1.externalParams[SirenEnvelopeParam] = env1 * sirenMapBlend;
+                    sirenRound1.Maintain();
+                }
+            }
+        }
+
+        if (!sirenRound2Started && now - sirenRound1StartTime >= round2Delay)
+        {
+            sirenRound2Started = true;
+            sirenRound2StartTime = now;
+            SoundDef soundDef = ResolveSirenSoundDef();
+            if (soundDef != null)
+                sirenRound2 = SpawnSirenSustainer(soundDef, sirenMapBlend);
+        }
+
+        if (sirenRound2 != null)
+        {
+            if (sirenRound2.Ended)
+            {
+                sirenRound2 = null;
+            }
+            else
+            {
+                float elapsed2 = now - sirenRound2StartTime;
+                if (elapsed2 >= round2FadeEnd)
+                {
+                    sirenRound2.externalParams[SirenEnvelopeParam] = 0f;
+                    sirenRound2.End();
+                    sirenRound2 = null;
+                }
+                else
+                {
+                    float env2 = 1f;
+                    if (elapsed2 > round2FadeStart)
+                    {
+                        float u = Mathf.Clamp01((elapsed2 - round2FadeStart) / (round2FadeEnd - round2FadeStart));
+                        env2 = Mathf.Pow(1f - u, 2.0f);
+                    }
+                    sirenRound2.externalParams[SirenEnvelopeParam] = env2 * sirenMapBlend;
+                    sirenRound2.Maintain();
+                }
+            }
+        }
+
+        if (sirenRound1 == null && sirenRound2Started && sirenRound2 == null)
+            sirenSequenceActive = false;
     }
 
     public void TriggerForcedGustSurge()

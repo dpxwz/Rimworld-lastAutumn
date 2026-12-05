@@ -84,7 +84,10 @@ public sealed class GameCondition_Whiteout : GameCondition
         if (SingleMap != null)
         {
             SingleMap.weatherManager.TransitionTo(ForcedWeather());
-            SingleMap.GetComponent<MapComponent_WhiteoutVisuals>()?.StartArrivalSweep();
+            MapComponent_WhiteoutVisuals visuals = SingleMap.GetComponent<MapComponent_WhiteoutVisuals>();
+            visuals?.StartArrivalSweep();
+            if (SingleMap.IsPlayerHome && !Permanent)
+                visuals?.StartAirRaidSiren();
             WatchPawns();
         }
     }

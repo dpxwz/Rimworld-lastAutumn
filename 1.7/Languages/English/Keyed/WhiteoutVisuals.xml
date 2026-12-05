@@ -16,9 +16,12 @@
   <LastAutumn_SettingsWhiteoutParticlesDesc>Spawns wind-blown ground snowdrifts outdoors and visible frost breath / snow spray on exposed pawns.</LastAutumn_SettingsWhiteoutParticlesDesc>
   <LastAutumn_SettingsIndoorSteam>Indoor steam and chill mist haze</LastAutumn_SettingsIndoorSteam>
   <LastAutumn_SettingsIndoorSteamDesc>During whiteout, drifts soft warm steam haze across heated rooms (and active radiators), shifting to cool icy mist in unheated freezing rooms. Clipped strictly to enclosed interiors.</LastAutumn_SettingsIndoorSteamDesc>
+  <LastAutumn_SettingsWhiteoutSiren>Whiteout arrival air-raid siren</LastAutumn_SettingsWhiteoutSiren>
+  <LastAutumn_SettingsWhiteoutSirenDesc>Plays two overlapping rounds of a pneumatic air-raid siren when a whiteout strikes a colony, gradually fading out at the end of the second round.</LastAutumn_SettingsWhiteoutSirenDesc>
   <LastAutumn_SettingsResetDefaults>Reset defaults</LastAutumn_SettingsResetDefaults>
   <LastAutumn_DevReplayWhiteoutArrival>Replay whiteout snow-wall arrival</LastAutumn_DevReplayWhiteoutArrival>
   <LastAutumn_DevTriggerWhiteoutGust>Trigger whiteout peak gust</LastAutumn_DevTriggerWhiteoutGust>
+  <LastAutumn_DevPlayWhiteoutSiren>Play whiteout air-raid siren</LastAutumn_DevPlayWhiteoutSiren>
   <LastAutumn_SnowDeep>deep</LastAutumn_SnowDeep>
   <LastAutumn_SnowExtreme>extreme</LastAutumn_SnowExtreme>
 </LanguageData>

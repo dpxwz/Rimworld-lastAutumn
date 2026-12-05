@@ -90,6 +90,15 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = TriggerWhiteoutGustSurge
         };
+
+        yield return new DebugActionNode("LastAutumn_PlayWhiteoutSiren")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 7,
+            labelGetter = () => "LastAutumn_DevPlayWhiteoutSiren".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PlayWhiteoutAirRaidSiren
+        };
     }
 
     [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]
@@ -173,6 +182,12 @@ internal static class LastAutumnDebugActions
     {
         Map map = ResolveTargetMap();
         map?.GetComponent<MapComponent_WhiteoutVisuals>()?.TriggerForcedGustSurge();
+    }
+
+    private static void PlayWhiteoutAirRaidSiren()
+    {
+        Map map = ResolveTargetMap();
+        map?.GetComponent<MapComponent_WhiteoutVisuals>()?.StartAirRaidSiren();
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)

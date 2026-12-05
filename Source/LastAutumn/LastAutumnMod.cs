@@ -12,6 +12,7 @@ public sealed class LastAutumnSettings : ModSettings
     public bool whiteoutThermalFogClearing = true;
     public bool whiteoutParticleEffects = true;
     public bool whiteoutIndoorSteam = true;
+    public bool whiteoutAirRaidSiren = true;
 
     public override void ExposeData()
     {
@@ -23,6 +24,7 @@ public sealed class LastAutumnSettings : ModSettings
         Scribe_Values.Look(ref whiteoutThermalFogClearing, "whiteoutThermalFogClearing", true);
         Scribe_Values.Look(ref whiteoutParticleEffects, "whiteoutParticleEffects", true);
         Scribe_Values.Look(ref whiteoutIndoorSteam, "whiteoutIndoorSteam", true);
+        Scribe_Values.Look(ref whiteoutAirRaidSiren, "whiteoutAirRaidSiren", true);
     }
 
     public void ResetDefaults()
@@ -34,6 +36,7 @@ public sealed class LastAutumnSettings : ModSettings
         whiteoutThermalFogClearing = true;
         whiteoutParticleEffects = true;
         whiteoutIndoorSteam = true;
+        whiteoutAirRaidSiren = true;
     }
 }
 
@@ -95,6 +98,11 @@ public sealed class LastAutumnMod : Mod
             "LastAutumn_SettingsIndoorSteam".Translate(),
             ref Settings.whiteoutIndoorSteam,
             "LastAutumn_SettingsIndoorSteamDesc".Translate());
+
+        listing.CheckboxLabeled(
+            "LastAutumn_SettingsWhiteoutSiren".Translate(),
+            ref Settings.whiteoutAirRaidSiren,
+            "LastAutumn_SettingsWhiteoutSirenDesc".Translate());
 
         listing.Gap(12f);
         if (listing.ButtonText("LastAutumn_SettingsResetDefaults".Translate(), widthPct: 0.35f))

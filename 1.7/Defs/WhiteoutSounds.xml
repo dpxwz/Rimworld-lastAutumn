@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>LastAutumn_WhiteoutAirRaidSiren</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices>
+    <sustainFadeoutTime>1.5</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>LastAutumn/WhiteoutAirRaidSiren</clipPath>
+          </li>
+        </grains>
+        <volumeRange>42~42</volumeRange>
+        <sustainLoop>False</sustainLoop>
+        <sustainIntervalRange>120~120</sustainIntervalRange>
+        <muteWhenPaused>False</muteWhenPaused>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>SirenEnvelope</inParamName>
+              <defaultValue>1</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(1, 1)</li>
+              </points>
+            </curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
