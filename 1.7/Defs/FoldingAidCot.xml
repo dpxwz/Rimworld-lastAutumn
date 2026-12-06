@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BedBase">
+    <defName>LastAutumn_FoldingAidCot</defName>
+    <label>folding aid cot</label>
+    <description>A steel folding frame with a canvas sling, pillow and removable wool pad. Kept folded in pump stations until a rescue call comes in. It makes emergency tending easier than a sleeping spot, but is less restful than a full bed and does not improve immunity or surgery. Bring it into a heated room before putting a patient on it.</description>
+    <thingClass>Building_Bed</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/FoldingAidCot/FoldingAidCot</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <rotatable>true</rotatable>
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <costList><Steel>18</Steel><Cloth>14</Cloth></costList>
+    <statBases>
+      <MaxHitPoints>86</MaxHitPoints>
+      <WorkToBuild>1250</WorkToBuild>
+      <Mass>8</Mass>
+      <Beauty>-1</Beauty>
+      <Flammability>0.65</Flammability>
+      <BedRestEffectiveness>0.79</BedRestEffectiveness>
+      <Comfort>0.47</Comfort>
+      <ImmunityGainSpeedFactor>1</ImmunityGainSpeedFactor>
+      <MedicalTendQualityOffset>0.04</MedicalTendQualityOffset>
+      <SurgerySuccessChanceFactor>1</SurgerySuccessChanceFactor>
+    </statBases>
+    <building>
+      <bed_humanlike>true</bed_humanlike>
+      <bed_showSleeperBody>false</bed_showSleeperBody>
+      <bed_defaultMedical>true</bed_defaultMedical>
+      <bed_healPerDay>3</bed_healPerDay>
+    </building>
+    <researchPrerequisites Inherit="False"><li>ComplexFurniture</li></researchPrerequisites>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <techLevel>Industrial</techLevel>
+  </ThingDef>
+</Defs>
