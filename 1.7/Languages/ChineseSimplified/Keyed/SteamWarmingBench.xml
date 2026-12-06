@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WarmingJob>外出前暖身</LastAutumn_WarmingJob>
+  <LastAutumn_WarmingNeedsRoof>暖身台上方需要屋顶。</LastAutumn_WarmingNeedsRoof>
+  <LastAutumn_WarmingNeedsNetwork>把暖身台接到有蒸汽热源或蓄热罐的热网。</LastAutumn_WarmingNeedsNetwork>
+  <LastAutumn_WarmingAlready>身体仍暖着，效果不能叠加。</LastAutumn_WarmingAlready>
+  <LastAutumn_WarmingIdle>待机，不消耗蒸汽。</LastAutumn_WarmingIdle>
+  <LastAutumn_WarmingWork>暖身进度：{0}</LastAutumn_WarmingWork>
+  <LastAutumn_WarmingInsufficient>暖身台没有获得足够的连续蒸汽。</LastAutumn_WarmingInsufficient>
+</LanguageData>

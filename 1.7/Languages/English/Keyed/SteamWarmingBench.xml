@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WarmingJob>Warm up before departure</LastAutumn_WarmingJob>
+  <LastAutumn_WarmingNeedsRoof>The warming bench needs a roof.</LastAutumn_WarmingNeedsRoof>
+  <LastAutumn_WarmingNeedsNetwork>Connect the warming bench to a network with a steam source or accumulator.</LastAutumn_WarmingNeedsNetwork>
+  <LastAutumn_WarmingAlready>Already warmed through. The effect cannot stack.</LastAutumn_WarmingAlready>
+  <LastAutumn_WarmingIdle>On standby. No steam being drawn.</LastAutumn_WarmingIdle>
+  <LastAutumn_WarmingWork>Heating session: {0}</LastAutumn_WarmingWork>
+  <LastAutumn_WarmingInsufficient>The bench did not receive enough uninterrupted steam.</LastAutumn_WarmingInsufficient>
+</LanguageData>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_SteamWarmingBench</defName>
+    <label>steam warming bench</label>
+    <description>A sheltered bench over a ribbed steam coil. Order a colonist to warm up before leaving. It draws heat only while someone is using it and does not heat the room. A full session gives six hours of modest cold tolerance.</description>
+    <thingClass>LastAutumn.Building_SteamWarmingBench</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites><li>LastAutumn_AdvancedHeatingFacilities</li></researchPrerequisites>
+    <size>(2, 1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>24</pathCost>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamWarmingBench/SteamWarmingBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.15, 1.13)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>155</MaxHitPoints><WorkToBuild>2450</WorkToBuild><Flammability>0.45</Flammability></statBases>
+    <costList><Steel>55</Steel><WoodLog>20</WoodLog><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <building><canBuildNonEdificesUnder>true</canBuildNonEdificesUnder></building>
+    <comps><li Class="CompProperties_Flickable"><commandTexture>UI/Commands/DesirePower</commandTexture><commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey><commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey></li></comps>
+  </ThingDef>
+  <JobDef>
+    <defName>LastAutumn_WarmAtSteamBench</defName>
+    <driverClass>LastAutumn.JobDriver_SteamWarmingBench</driverClass>
+    <reportString>warming up at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <HediffDef>
+    <defName>LastAutumn_PredepartureWarmth</defName>
+    <label>warmed through</label>
+    <description>Warm clothes and hands take longer to chill again. This is not a treatment for hypothermia.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages><li><statOffsets><ComfyTemperatureMin>-8</ComfyTemperatureMin></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+</Defs>
