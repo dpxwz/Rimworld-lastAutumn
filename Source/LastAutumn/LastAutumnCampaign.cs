@@ -880,6 +880,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         ExposeCrownCharter();
         ExposeReturnColumn();
         ExposeAssembly();
+        ExposeClinicShift();
         ExposeHazelnutArchive();
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
@@ -1127,6 +1128,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         TryIssueCrownCharter();
         TryIssueReturnColumn();
         TryIssueAssembly();
+        TryIssueClinicShift();
         TryIssueMineralProspecting();
         TryIssueWeatherDetection();
         TryIssueDeserterQuest();

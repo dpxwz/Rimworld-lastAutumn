@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ClinicShiftName>The clinic's first watch</LastAutumn_ClinicShiftName>
+  <LastAutumn_ClinicShiftDescription>The first call on the public band is not a speech. Someone from a quarry clinic asks how many beds are actually free tonight. The old forms count every frame on the plateau, even the ones in abandoned wards. This time the dispatchers want a number they can send a patient to.\n\nBuild and power a clinic dispatch desk (Misc) in a roofed room on your tower map. Mark at least {0} bed slots there as medical, not prisoner, and keep the room at {1}°C or warmer. Right-click the desk with an undrafted colonist with Medical {2} or higher to check the ward. Then have a different colonist who can speak and has Social {3} or higher broadcast the roster from that same desk. The ward must still be ready.</LastAutumn_ClinicShiftDescription>
+  <LastAutumn_ClinicShiftHostile>The public band is not taking calls while the assembly is hostile. Any completed survey will be kept.</LastAutumn_ClinicShiftHostile>
+  <LastAutumn_ClinicShiftNeedsSurvey>The ward has not been checked yet.</LastAutumn_ClinicShiftNeedsSurvey>
+  <LastAutumn_ClinicShiftReviewed>{0} checked the ward. Assign a different colonist to read the roster into the microphone.</LastAutumn_ClinicShiftReviewed>
+  <LastAutumn_ClinicShiftSurveyPosted>{0} checked the ward and filled in the first night roster.</LastAutumn_ClinicShiftSurveyPosted>
+  <LastAutumn_ClinicShiftEnding>{0} counts the beds twice. At the microphone {1} counts them a third time; the second count included a bed that had just been taken. Nobody tells the quarry to send another patient until a place is free. The next call is just a name spelled out slowly, across a valley the capital's maps still label as empty.\n\nFor six days, your colonists take comfort in knowing the wards are answering one another.</LastAutumn_ClinicShiftEnding>
+  <LastAutumn_ClinicShiftWardReady>Ward ready: {0} warm medical bed slots in this room.</LastAutumn_ClinicShiftWardReady>
+  <LastAutumn_ClinicShiftWardNotReady>Ward not ready: {0}/{1} qualifying slots. Needs power and an enclosed ward at {2}°C or warmer.</LastAutumn_ClinicShiftWardNotReady>
+  <LastAutumn_ClinicShiftSurvey>Check the beds and write the night roster</LastAutumn_ClinicShiftSurvey>
+  <LastAutumn_ClinicShiftTransmit>Broadcast the clinic roster</LastAutumn_ClinicShiftTransmit>
+  <LastAutumn_ClinicShiftFixWard>Power the desk and prepare the warm medical ward.</LastAutumn_ClinicShiftFixWard>
+  <LastAutumn_ClinicShiftSecondWorker>Requires another colonist who can speak, with Social {0}.</LastAutumn_ClinicShiftSecondWorker>
+  <LastAutumn_ClinicShiftDoctorNeeded>Requires a colonist with Medical {0} who can do doctor work.</LastAutumn_ClinicShiftDoctorNeeded>
+</LanguageData>

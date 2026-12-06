@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ClinicShiftName>诊所的第一班岗</LastAutumn_ClinicShiftName>
+  <LastAutumn_ClinicShiftDescription>公共频段接到的第一通电话不是来致辞的。采石场的诊所想知道，今晚到底还有几张空床。旧表格会把高原上没有暖气的废病房也算进去。这回，调度员要的是一个真能往那儿送病人的数字。\n\n在能量塔所在地图搭一间有顶的诊所，并建造、供电给一张诊所值班台（杂项）。同一房间内至少有 {0} 个非囚犯的医疗床位，室温保持在 {1}°C 或以上。用医疗技能至少 {2} 的未征召殖民者右键值班台，核验病房。再换一名能说话、社交技能至少 {3} 的殖民者，在同一张值班台广播床位名册。广播时诊所仍须符合条件。</LastAutumn_ClinicShiftDescription>
+  <LastAutumn_ClinicShiftHostile>起义军处于敌对状态，公共频段暂不接收通报。已完成的核验会保留。</LastAutumn_ClinicShiftHostile>
+  <LastAutumn_ClinicShiftNeedsSurvey>尚未核验病房。</LastAutumn_ClinicShiftNeedsSurvey>
+  <LastAutumn_ClinicShiftReviewed>{0} 已核验病房。换一名殖民者，对着话筒宣读床位名册。</LastAutumn_ClinicShiftReviewed>
+  <LastAutumn_ClinicShiftSurveyPosted>{0} 查过病房，填好了第一份夜班名册。</LastAutumn_ClinicShiftSurveyPosted>
+  <LastAutumn_ClinicShiftEnding>{0} 点了两遍床位；{1} 对着话筒又数了一遍，因为刚才又有一张床收了病人。腾出位置之前，没人催采石场把下一个病人送来。下一通电话里，对方慢慢拼出一个名字。首都的地图上，这片山谷还标着无人居住。\n\n得知各地病房都有人应答，殖民者在接下来的六天里更安心了。</LastAutumn_ClinicShiftEnding>
+  <LastAutumn_ClinicShiftWardReady>病房已就绪：同一房间内有 {0} 个温暖的医疗床位。</LastAutumn_ClinicShiftWardReady>
+  <LastAutumn_ClinicShiftWardNotReady>病房未就绪：合格床位 {0}/{1}。值班台须供电，房间须封闭且至少 {2}°C。</LastAutumn_ClinicShiftWardNotReady>
+  <LastAutumn_ClinicShiftSurvey>核验床位并填写夜班名册</LastAutumn_ClinicShiftSurvey>
+  <LastAutumn_ClinicShiftTransmit>广播诊所床位名册</LastAutumn_ClinicShiftTransmit>
+  <LastAutumn_ClinicShiftFixWard>给值班台供电，并准备好温暖的医疗病房。</LastAutumn_ClinicShiftFixWard>
+  <LastAutumn_ClinicShiftSecondWorker>需要另一名能说话、社交技能达到 {0} 的殖民者。</LastAutumn_ClinicShiftSecondWorker>
+  <LastAutumn_ClinicShiftDoctorNeeded>需要一名能从事医疗工作且医疗技能达到 {0} 的殖民者。</LastAutumn_ClinicShiftDoctorNeeded>
+</LanguageData>

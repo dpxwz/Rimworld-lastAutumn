@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_ClinicShift</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>true</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_ClinicShift" />
+  </QuestScriptDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_ClinicRosteringDesk</defName>
+    <label>clinic dispatch desk</label>
+    <description>A covered ledger, a speaker and a battered microphone. The plateau clinics read out their actual staffed beds on this circuit. It becomes available after the plateau passes the public heat charter.</description>
+    <thingClass>LastAutumn.Building_ClinicRosteringDesk</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/ClinicShift/DispatchDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,1.4)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.45</fillPercent>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MaxHitPoints>155</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Flammability>0.58</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <costList><Steel>52</Steel><WoodLog>25</WoodLog><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+  <JobDef>
+    <defName>LastAutumn_ClinicShiftWork</defName>
+    <driverClass>LastAutumn.JobDriver_ClinicShift</driverClass>
+    <reportString>working at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <ThoughtDef>
+    <defName>LastAutumn_ClinicShiftNews</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a place on the night roster</label>
+        <description>The voice on the clinic circuit knew exactly how many beds we had ready. Someone on the other end wrote the number down.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
