@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutRoofCollapseWarningLabel>屋顶积雪承压告警</LastAutumn_WhiteoutRoofCollapseWarningLabel>
+  <LastAutumn_WhiteoutRoofCollapseWarningText>连续两天的白幕暴雪已在殖民地各处屋顶积攒了沉重雪层。自此刻起，建筑屋顶与薄岩顶随时可能在重压下发生局部崩塌，将极厚积雪倾泻入室内并导致寒气灌入。\n\n厚岩顶不受影响。请做好随时抢修屋顶、清理积雪并稳住室内供暖的准备。</LastAutumn_WhiteoutRoofCollapseWarningText>
+  <LastAutumn_WhiteoutRoofCollapseLabel>屋顶崩塌</LastAutumn_WhiteoutRoofCollapseLabel>
+  <LastAutumn_WhiteoutRoofCollapseText>白幕期间堆积的厚重积雪压垮了一片屋顶（共 {0} 格），大量极厚积雪灌入室内，寒气正在从破口涌入房间。\n\n请尽快补全屋顶并清理室内积雪，避免房间失温。</LastAutumn_WhiteoutRoofCollapseText>
+  <LastAutumn_WhiteoutRoofCollapseTextWithPawns>白幕期间堆积的厚重积雪压垮了一片屋顶（共 {0} 格），大量极厚积雪灌入室内，寒气正在从破口涌入房间。\n\n被坠雪与碎屑砸中：{1}。\n\n请尽快补全屋顶并清理室内积雪，避免房间失温。</LastAutumn_WhiteoutRoofCollapseTextWithPawns>
+</LanguageData>

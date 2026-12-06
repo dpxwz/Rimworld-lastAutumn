@@ -65,6 +65,9 @@ public sealed class GameCondition_Whiteout : GameCondition
         0.42f);
 
     private bool watchingPawns;
+    private bool roofCollapseWarningSent;
+    private int roofCollapseNoticeTick = -1;
+    private int lastRoofCollapseTick = -1;
 
     public override float TemperatureOffset() => def.temperatureOffset;
     public override WeatherDef ForcedWeather() => def.weatherDef;
@@ -102,6 +105,55 @@ public sealed class GameCondition_Whiteout : GameCondition
             WatchPawns();
         else if (TicksPassed % ExposureCheckInterval == 0)
             UpdateExposure();
+
+        if (TicksPassed % WhiteoutRoofCollapseUtility.CheckIntervalTicks == 0)
+            TickRoofCollapse();
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref roofCollapseWarningSent, "roofCollapseWarningSent", false);
+        Scribe_Values.Look(ref roofCollapseNoticeTick, "roofCollapseNoticeTick", -1);
+        Scribe_Values.Look(ref lastRoofCollapseTick, "lastRoofCollapseTick", -1);
+    }
+
+    private void TickRoofCollapse()
+    {
+        if (SingleMap == null || !SingleMap.IsPlayerHome || SingleMap.generatorDef.isUnderground)
+            return;
+
+        if (TicksPassed < WhiteoutRoofCollapseUtility.GracePeriodTicks)
+            return;
+
+        if (!roofCollapseWarningSent)
+        {
+            roofCollapseWarningSent = true;
+            roofCollapseNoticeTick = TicksPassed;
+            WhiteoutRoofCollapseUtility.SendRoofCollapseRiskLetter(SingleMap);
+            return;
+        }
+
+        if (roofCollapseNoticeTick >= 0 &&
+            TicksPassed - roofCollapseNoticeTick < WhiteoutRoofCollapseUtility.PostNoticeBufferTicks)
+        {
+            return;
+        }
+
+        if (lastRoofCollapseTick >= 0 &&
+            TicksPassed - lastRoofCollapseTick < WhiteoutRoofCollapseUtility.MinCooldownTicks)
+        {
+            return;
+        }
+
+        if (Rand.MTBEventOccurs(
+                WhiteoutRoofCollapseUtility.CollapseMtbDays,
+                GenDate.TicksPerDay,
+                WhiteoutRoofCollapseUtility.CheckIntervalTicks))
+        {
+            if (WhiteoutRoofCollapseUtility.TryTriggerCollapse(SingleMap))
+                lastRoofCollapseTick = TicksPassed;
+        }
     }
 
     private void WatchPawns()

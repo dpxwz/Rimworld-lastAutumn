@@ -16,6 +16,19 @@
     <durationDays>14~21</durationDays>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>LastAutumn_WhiteoutRoofCollapse</defName>
+    <label>whiteout roof collapse</label>
+    <workerClass>LastAutumn.IncidentWorker_WhiteoutRoofCollapse</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <letterLabel>Roof collapse</letterLabel>
+    <letterDef>NegativeEvent</letterDef>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
   <GameConditionDef>
     <defName>LastAutumn_Whiteout</defName>
     <label>whiteout</label>

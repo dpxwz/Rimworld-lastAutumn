@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutRoofCollapseWarningLabel>Heavy snow load on roofs</LastAutumn_WhiteoutRoofCollapseWarningLabel>
+  <LastAutumn_WhiteoutRoofCollapseWarningText>Two days of relentless whiteout snowfall have piled crushing weight onto the colony's roofs. Constructed roofs and thin rock roofs may now collapse without warning, pouring extreme snow indoors and letting freezing air leak into heated rooms.\n\nOverhead mountain roofs remain unaffected. Keep repair crews ready to patch breaches and clear fallen snow before rooms lose heat.</LastAutumn_WhiteoutRoofCollapseWarningText>
+  <LastAutumn_WhiteoutRoofCollapseLabel>Roof collapse</LastAutumn_WhiteoutRoofCollapseLabel>
+  <LastAutumn_WhiteoutRoofCollapseText>Crushing snow accumulated during the whiteout has caved in a section of roof ({0} tiles), dumping extreme snow inside and letting freezing air pour into the room.\n\nRepair the breached roof and clear the snow before the room loses too much heat.</LastAutumn_WhiteoutRoofCollapseText>
+  <LastAutumn_WhiteoutRoofCollapseTextWithPawns>Crushing snow accumulated during the whiteout has caved in a section of roof ({0} tiles), dumping extreme snow inside and letting freezing air pour into the room.\n\nStruck by falling snow and debris: {1}.\n\nRepair the breached roof and clear the snow before the room loses too much heat.</LastAutumn_WhiteoutRoofCollapseTextWithPawns>
+</LanguageData>
