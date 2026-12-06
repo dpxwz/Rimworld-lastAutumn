@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_GrainDryerNeedsRoof>烘粮柜两格都需要有屋顶。</LastAutumn_GrainDryerNeedsRoof>
+  <LastAutumn_GrainDryerWaiting>等待装满一批原料：{0} 份生玉米。</LastAutumn_GrainDryerWaiting>
+  <LastAutumn_GrainDryerProgress>烘干进度：{0}。消耗 {1} 热量，至少需要 {2} 的供热。蒸汽不足时暂停。</LastAutumn_GrainDryerProgress>
+  <LastAutumn_GrainLedgerName>《粮仓的账簿》</LastAutumn_GrainLedgerName>
+  <LastAutumn_GrainLedgerDescription>七号工地下方的小粮仓进了雪水，种粮湿了一片。管理员把风雪里离开的人家一户一户划掉，纸上还剩二十三行没打勾。她想要一点能熬过下次融雪的干玉米。救济车返程时能带来 {1} 份工业药和 {2} 个零部件。\n\n用蒸汽烘粮柜制作 {0} 份干玉米，放进合规的储存区并解除禁用，再交给救济车。这是地方救济，不算选边站。</LastAutumn_GrainLedgerDescription>
+  <LastAutumn_GrainLedgerSend>把干玉米交给救济车</LastAutumn_GrainLedgerSend>
+  <LastAutumn_GrainLedgerProgress>储存区待发的干玉米：{0}/{1}。</LastAutumn_GrainLedgerProgress>
+  <LastAutumn_GrainLedgerConfirm>从储存区取走 {0} 份干玉米，发往救济粮仓？</LastAutumn_GrainLedgerConfirm>
+  <LastAutumn_GrainLedgerChanged>装车前货物有变，请检查储存区的干玉米。</LastAutumn_GrainLedgerChanged>
+  <LastAutumn_GrainLedgerEnding>管理员把账簿裹在第一个粮袋拆下的布里送了回来。二十三行都打了勾。页边另有一行小字：‘孩子们问能不能匀点出来种。我把我们自己剩下的那袋种粮留给他们了。’返程车把工业药和零部件卸在塔边。</LastAutumn_GrainLedgerEnding>
+  <LastAutumn_GrainDryerBelowPressure>当前供热只有 {0}，烘干暂停在 {1}。</LastAutumn_GrainDryerBelowPressure>
+</LanguageData>

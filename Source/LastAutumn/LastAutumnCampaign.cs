@@ -880,6 +880,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         ExposeCrownCharter();
         ExposeEndingFilm();
         ExposeWinterOutfitting();
+        ExposeGrainLedger();
         ExposeIndependentCompact();
         ExposeReturnColumn();
         ExposeAssembly();
@@ -1134,6 +1135,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         TryIssueAssembly();
         TryIssueClinicShift();
         TryIssueWinterOutfitting();
+        TryIssueGrainLedger();
         TryIssueMineralProspecting();
         TryIssueWeatherDetection();
         TryIssueDeserterQuest();

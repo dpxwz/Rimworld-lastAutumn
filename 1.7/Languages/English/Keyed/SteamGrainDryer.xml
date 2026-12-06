@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_GrainDryerNeedsRoof>The cabinet needs a roof over both tiles.</LastAutumn_GrainDryerNeedsRoof>
+  <LastAutumn_GrainDryerWaiting>Waiting for a full batch of {0} raw corn.</LastAutumn_GrainDryerWaiting>
+  <LastAutumn_GrainDryerProgress>Drying: {0}. Draws {1} heat and needs at least {2} supply. Low steam pauses the batch.</LastAutumn_GrainDryerProgress>
+  <LastAutumn_GrainLedgerName>The granary ledger</LastAutumn_GrainLedgerName>
+  <LastAutumn_GrainLedgerDescription>The little granary below Site Seven lost its seed sacks to meltwater. Its keeper has crossed out every family that left during the storm, but there are still twenty-three lines without a mark. She asks for dried corn that will keep through the next thaw. The relief cart can bring {1} medicine and {2} components on its return trip.\n\nDry {0} portions of corn in the steam grain dryer and put them in valid storage. Unforbid the sacks before releasing them to the cart. This is a local relief order, not a declaration of allegiance.</LastAutumn_GrainLedgerDescription>
+  <LastAutumn_GrainLedgerSend>Release corn to the relief cart</LastAutumn_GrainLedgerSend>
+  <LastAutumn_GrainLedgerProgress>Dried corn ready in storage: {0}/{1}.</LastAutumn_GrainLedgerProgress>
+  <LastAutumn_GrainLedgerConfirm>Send {0} dried corn from storage to the relief granary?</LastAutumn_GrainLedgerConfirm>
+  <LastAutumn_GrainLedgerChanged>The shipment changed before loading. Check the dried corn in storage.</LastAutumn_GrainLedgerChanged>
+  <LastAutumn_GrainLedgerEnding>The keeper returned the ledger wrapped in the same cloth as the first sack. All twenty-three lines were marked. In the margin, in smaller ink: ‘The children asked if they could plant some. I kept the sack from our own seed stock for them.’ The cart left the medicine and components by the tower.</LastAutumn_GrainLedgerEnding>
+  <LastAutumn_GrainDryerBelowPressure>Steam too low: {0} supplied. Batch paused at {1}.</LastAutumn_GrainDryerBelowPressure>
+</LanguageData>

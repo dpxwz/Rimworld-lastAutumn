@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_SteamGrainDryer</defName>
+    <label>steam grain dryer</label>
+    <description>A roofed, piped cabinet for preserving corn. Haulers load sixteen ears of raw corn into the hopper. Once supplied with steam at adequate pressure for two hours, it unloads twelve portions of dried corn. Interrupted batches keep their progress. Heat from the cabinet is not released into the room.</description>
+    <thingClass>LastAutumn.Building_SteamGrainDryer</thingClass>
+    <designationCategory>Production</designationCategory>
+    <researchPrerequisites><li>LastAutumn_AdvancedHeatingFacilities</li></researchPrerequisites>
+    <size>(2, 1)</size><rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><pathCost>30</pathCost>
+    <hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <constructEffect>ConstructMetal</constructEffect><constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <graphicData><texPath>Things/Building/LastAutumn/SteamGrainDryer/SteamGrainDryer</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2.14, 1.33)</drawSize></graphicData>
+    <statBases><MaxHitPoints>150</MaxHitPoints><WorkToBuild>2850</WorkToBuild><Flammability>0.3</Flammability></statBases>
+    <costList><Steel>70</Steel><WoodLog>20</WoodLog><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Flickable"><commandTexture>UI/Commands/DesirePower</commandTexture><commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey><commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey></li>
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Corn hopper</fuelLabel>
+        <fuelCapacity>16</fuelCapacity><autoRefuelPercent>0.99</autoRefuelPercent>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed><externalTicking>true</externalTicking>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle><drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <fuelFilter><thingDefs><li>RawCorn</li></thingDefs></fuelFilter>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>LastAutumn_DriedCorn</defName>
+    <label>dried corn</label>
+    <description>Hard dried corn packed in an unsealed cloth sack. It does not rot and can go into regular cooking recipes. Edible uncooked if needed, but still raw food as far as a colonist is concerned.</description>
+    <graphicData><texPath>Things/Item/LastAutumn/SteamGrainDryer/DriedCorn</texPath></graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases><MarketValue>1.35</MarketValue><DeteriorationRate>2</DeteriorationRate><FoodPoisonChanceFixedHuman>0.01</FoodPoisonChanceFixedHuman></statBases>
+    <ingestible><foodType>VegetableOrFruit</foodType></ingestible>
+  </ThingDef>
+  <QuestScriptDef>
+    <defName>LastAutumn_GrainLedger</defName><randomlySelectable>false</randomlySelectable><endOnColonyMove>true</endOnColonyMove>
+    <root Class="LastAutumn.QuestNode_GrainLedger" />
+  </QuestScriptDef>
+</Defs>

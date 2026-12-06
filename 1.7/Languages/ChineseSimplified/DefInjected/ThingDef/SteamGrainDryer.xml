@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SteamGrainDryer.label>蒸汽烘粮柜</LastAutumn_SteamGrainDryer.label>
+  <LastAutumn_SteamGrainDryer.description>接入蒸汽管网、放在屋顶下的烘粮柜。搬运员会往料斗里装十六份生玉米。蒸汽充足时，累计运行两小时后会卸出十二份干玉米。中断时进度保留。烘粮柜不会给房间供暖。</LastAutumn_SteamGrainDryer.description>
+  <LastAutumn_SteamGrainDryer.comps.1.fuelLabel>玉米料斗</LastAutumn_SteamGrainDryer.comps.1.fuelLabel>
+  <LastAutumn_DriedCorn.label>干玉米</LastAutumn_DriedCorn.label>
+  <LastAutumn_DriedCorn.description>用布袋装着的硬粒干玉米。不会腐烂，能用在普通烹饪配方里。紧急时也能直接吃，不过殖民者还是会把它当生食。</LastAutumn_DriedCorn.description>
+</LanguageData>
