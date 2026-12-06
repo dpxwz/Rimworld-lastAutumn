@@ -445,6 +445,102 @@
     </placeWorkers>
   </ThingDef>
 
+  <!-- Water tanks: balanced against vanilla batteries (~8 W/heat equivalence: 150k heat = 2x vanilla battery for 2x2; 360k = 2.4x for 2x4). Natural heat loss scales linearly below 100°C and reaches its minimum at 100°C+. -->
+  <ThingDef Name="LastAutumn_WaterTankBase" ParentName="BuildingBase" Abstract="True">
+    <description>A pressurized brass-clad hot water tank that stores surplus heat from a heating pipe network and releases it during heat deficits. Stored heat steadily dissipates into the surrounding air, with heat loss reaching its minimum when the room is heated to 100°C.</description>
+    <thingClass>LastAutumn.Building_WaterTank</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites>
+      <li>LastAutumn_BasicHeatingFacilities</li>
+    </researchPrerequisites>
+    <rotatable>true</rotatable>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>0.85</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable">
+        <commandTexture>UI/Commands/DesirePower</commandTexture>
+        <commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey>
+        <commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_WaterTankBase">
+    <defName>LastAutumn_WaterTankSmall</defName>
+    <label>water tank (2×2)</label>
+    <uiOrder>3212</uiOrder>
+    <size>(2, 2)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/WaterTanks/WaterTank2x2/WaterTank2x2</texPath>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Beauty>-10</Beauty>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <modExtensions>
+      <li Class="LastAutumn.WaterTankProperties">
+        <maxStoredHeat>150000</maxStoredHeat>
+        <maxChargePerSecond>200</maxChargePerSecond>
+        <maxDischargePerSecond>250</maxDischargePerSecond>
+        <minHeatLossPerSecond>2</minHeatLossPerSecond>
+        <heatLossPerDegreeBelowOptimal>0.15</heatLossPerDegreeBelowOptimal>
+        <optimalAmbientTemperature>100</optimalAmbientTemperature>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_WaterTankBase">
+    <defName>LastAutumn_WaterTankLarge</defName>
+    <label>water tank (2×4)</label>
+    <uiOrder>3215</uiOrder>
+    <size>(2, 4)</size>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/WaterTanks/WaterTank2x4/WaterTank2x4</texPath>
+      <drawSize>(2, 4)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Beauty>-18</Beauty>
+    </statBases>
+    <costList>
+      <Steel>240</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <modExtensions>
+      <li Class="LastAutumn.WaterTankProperties">
+        <maxStoredHeat>360000</maxStoredHeat>
+        <maxChargePerSecond>480</maxChargePerSecond>
+        <maxDischargePerSecond>600</maxDischargePerSecond>
+        <minHeatLossPerSecond>3</minHeatLossPerSecond>
+        <heatLossPerDegreeBelowOptimal>0.25</heatLossPerDegreeBelowOptimal>
+        <optimalAmbientTemperature>100</optimalAmbientTemperature>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- Steam hub construction costs are placeholders; heat output (up to two 13x13 rooms at full freeze) and coal consumption (0.020 coal/day per heat/s, 80% of tower efficiency) are balanced. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_SteamHub</defName>

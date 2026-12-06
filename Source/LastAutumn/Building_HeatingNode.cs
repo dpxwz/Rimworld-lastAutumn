@@ -111,3 +111,30 @@ public abstract class Building_HeatSource : Building_HeatingNode
         return string.IsNullOrEmpty(details) ? network : details + "\n" + network;
     }
 }
+
+public abstract class Building_HeatStorage : Building_HeatingNode
+{
+    public abstract float StoredHeat { get; }
+    public abstract float MaxStoredHeat { get; }
+    public abstract float MaxChargePerSecond { get; }
+    public abstract float MaxDischargePerSecond { get; }
+    public abstract float CurrentNaturalHeatLossPerSecond { get; }
+    public abstract float PotentialNaturalHeatLossPerSecond { get; }
+    public abstract float OptimalAmbientTemperature { get; }
+    public abstract float MinHeatLossPerSecond { get; }
+    public abstract float LastNetworkHeatFlowPerSecond { get; }
+    public abstract float LastNaturalHeatLossPerSecond { get; }
+    public virtual bool IsStorageSwitchedOffForUI => false;
+    public virtual bool AllowChargingForUI => true;
+    public float StoredHeatPercent => MaxStoredHeat > 0f ? Mathf.Clamp01(StoredHeat / MaxStoredHeat) : 0f;
+
+    internal abstract float MaxChargeIntakeThisSecond { get; }
+    internal abstract float MaxDischargeOutputThisSecond { get; }
+    internal abstract float EstimatedChargeDemandForSnapshot { get; }
+    internal abstract float EstimatedDischargeAvailableForSnapshot { get; }
+
+    internal abstract void BeginNetworkTick();
+    internal abstract float ApplyNaturalHeatLoss();
+    internal abstract float ReceiveCharge(float amount);
+    internal abstract float DischargeHeat(float amount);
+}

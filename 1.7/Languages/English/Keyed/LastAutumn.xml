@@ -65,16 +65,34 @@
   <LastAutumn_ConsumerNetOutage>Network: Cut off -{0}/s ({0} demand / 0 available)</LastAutumn_ConsumerNetOutage>
   <LastAutumn_ConsumerNetOffline>Network: Sources offline ({0}/s rated)</LastAutumn_ConsumerNetOffline>
   <LastAutumn_ConsumerNetDeficit>Network: -{0}/s deficit ({1} demand / {2} available, {3} supply)</LastAutumn_ConsumerNetDeficit>
+  <LastAutumn_ConsumerNetDeficitStorage>Network: -{0}/s deficit ({1} demand / {2} sources, {3} supply via storage)</LastAutumn_ConsumerNetDeficitStorage>
   <LastAutumn_ConsumerNetSurplus>Network: +{0}/s surplus ({1} demand / {2} available)</LastAutumn_ConsumerNetSurplus>
   <LastAutumn_HeatNetNoSource>Heating network: No pipe connection to a heat source</LastAutumn_HeatNetNoSource>
   <LastAutumn_HeatNetNoSourceDemand>Heating network: No heat source ({0}/s demand, -{0}/s deficit)</LastAutumn_HeatNetNoSourceDemand>
   <LastAutumn_HeatNetOutage>Heating network: Cut off -{0}/s ({0} demand / 0 available, sources offline)</LastAutumn_HeatNetOutage>
   <LastAutumn_HeatNetSourcesOffline>Heating network: Sources offline (0 demand / 0 available, {0}/s rated)</LastAutumn_HeatNetSourcesOffline>
   <LastAutumn_HeatNetDeficit>Heating network: -{0}/s deficit ({1} demand / {2} available, {3} supply)</LastAutumn_HeatNetDeficit>
+  <LastAutumn_HeatNetDeficitStorage>Heating network: -{0}/s deficit ({1} demand / {2} sources, {3} supply via storage)</LastAutumn_HeatNetDeficitStorage>
   <LastAutumn_HeatNetSurplus>Heating network: +{0}/s surplus ({1} demand / {2} available)</LastAutumn_HeatNetSurplus>
   <LastAutumn_HeatNetSurplusPeak>Heating network: +{0}/s surplus ({1} demand / {2} available, {3} peak)</LastAutumn_HeatNetSurplusPeak>
   <LastAutumn_HeatNetComposition>Network: {0} pipes, {1} heat sources, {2} consumers</LastAutumn_HeatNetComposition>
   <LastAutumn_HeatNetCompositionRated>Network: {0} pipes, {1} heat sources, {2} consumers ({3}/s rated max)</LastAutumn_HeatNetCompositionRated>
+  <LastAutumn_HeatNetStorageLine>Heat storage: {0} / {1} ({2} tank(s))</LastAutumn_HeatNetStorageLine>
+  <LastAutumn_WaterTankAllowChargingLabel>Allow charging</LastAutumn_WaterTankAllowChargingLabel>
+  <LastAutumn_WaterTankAllowChargingDesc>When enabled, this water tank absorbs surplus heat from the network (and draws available capacity from auto-mode energy towers) to charge and offset natural heat loss. When disabled, it only discharges during deficits.</LastAutumn_WaterTankAllowChargingDesc>
+  <LastAutumn_WaterTankStoredLine>Stored heat: {0} / {1} ({2})</LastAutumn_WaterTankStoredLine>
+  <LastAutumn_WaterTankLossActiveLine>Natural heat loss: {0}/s (room {1} · min {2}/s at {3})</LastAutumn_WaterTankLossActiveLine>
+  <LastAutumn_WaterTankLossEmptyLine>Natural heat loss: 0/s (empty; {0}/s when filled at {1}, min {2}/s at {3})</LastAutumn_WaterTankLossEmptyLine>
+  <LastAutumn_WaterTankStatusSwitchedOff>Status: Switched off</LastAutumn_WaterTankStatusSwitchedOff>
+  <LastAutumn_WaterTankStatusBrokenDown>Status: Broken down</LastAutumn_WaterTankStatusBrokenDown>
+  <LastAutumn_WaterTankStatusMaintaining>Status: Full · Maintaining (+{0}/s)</LastAutumn_WaterTankStatusMaintaining>
+  <LastAutumn_WaterTankStatusCharging>Status: Charging +{0}/s (net {1}/s)</LastAutumn_WaterTankStatusCharging>
+  <LastAutumn_WaterTankStatusDischarging>Status: Discharging -{0}/s to network</LastAutumn_WaterTankStatusDischarging>
+  <LastAutumn_WaterTankStatusDischargeOnly>Status: Discharge only (charging disabled)</LastAutumn_WaterTankStatusDischargeOnly>
+  <LastAutumn_WaterTankStatusEmpty>Status: Empty (waiting for surplus heat)</LastAutumn_WaterTankStatusEmpty>
+  <LastAutumn_WaterTankStatusIdle>Status: Idle (no surplus or deficit)</LastAutumn_WaterTankStatusIdle>
+  <LastAutumn_WaterTankGizmoLabel>Stored heat</LastAutumn_WaterTankGizmoLabel>
+  <LastAutumn_WaterTankGizmoTip>Stored heat: {0} / {1} ({2})\nMax charge rate: {3}/s · Max discharge rate: {4}/s\nCurrent natural heat loss: {5}/s (rate when filled: {6}/s at {7})\nMinimum natural loss: {8}/s when room reaches {9} or higher.\n\nAbsorbs heat during network surplus and outputs heat during deficits.</LastAutumn_WaterTankGizmoTip>
   <LastAutumn_TowerHeatOutput>Heat output: {0} / {1}/s</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerHeatOutputAuto>Heat output: {0} / {1}/s (Auto)</LastAutumn_TowerHeatOutputAuto>
   <LastAutumn_TowerHeatOutputManual>Heat output: {0} / {1}/s (Manual: target {2}/s)</LastAutumn_TowerHeatOutputManual>
@@ -156,6 +174,7 @@
   <LastAutumn_MapBadgeSourceNoCoal>NO COAL</LastAutumn_MapBadgeSourceNoCoal>
   <LastAutumn_MapBadgeSourceOffline>OFFLINE</LastAutumn_MapBadgeSourceOffline>
   <LastAutumn_MapBadgeTowerManual>MAN {0}/{1}</LastAutumn_MapBadgeTowerManual>
+  <LastAutumn_MapBadgeStorageEmpty>EMPTY</LastAutumn_MapBadgeStorageEmpty>
   <LastAutumn_OverlayHudCutOff>Heat alert: {0}/s · {1} cut off, {2} low</LastAutumn_OverlayHudCutOff>
   <LastAutumn_OverlayHudDeficit>Heat deficit: -{0}/s · {1} under-supplied</LastAutumn_OverlayHudDeficit>
   <LastAutumn_OverlayHudSurplus>Heat grid: {0}/s ({1} demand / {2} avail.)</LastAutumn_OverlayHudSurplus>
@@ -187,8 +206,16 @@
   <LastAutumn_OverviewCountInsufficient>Low {0}</LastAutumn_OverviewCountInsufficient>
   <LastAutumn_OverviewCountCutOff>Cut off {0}</LastAutumn_OverviewCountCutOff>
   <LastAutumn_OverviewCountInactive>Off/Idle {0}</LastAutumn_OverviewCountInactive>
+  <LastAutumn_OverviewStorageChip>Stored {0}/{1}</LastAutumn_OverviewStorageChip>
+  <LastAutumn_OverviewStorageChipFlow>Stored {0}/{1} ({2}/s)</LastAutumn_OverviewStorageChipFlow>
   <LastAutumn_OverviewSourcesHeader>Heat sources ({0}) · Click to jump</LastAutumn_OverviewSourcesHeader>
   <LastAutumn_OverviewNoSources>No heat sources connected to this network</LastAutumn_OverviewNoSources>
+  <LastAutumn_OverviewStoragesHeader>Heat storage ({0}) · Click to jump</LastAutumn_OverviewStoragesHeader>
+  <LastAutumn_OverviewStorageDischarging>Discharging</LastAutumn_OverviewStorageDischarging>
+  <LastAutumn_OverviewStorageCharging>Charging</LastAutumn_OverviewStorageCharging>
+  <LastAutumn_OverviewStorageEmpty>Empty</LastAutumn_OverviewStorageEmpty>
+  <LastAutumn_OverviewStorageStandby>Stored</LastAutumn_OverviewStorageStandby>
+  <LastAutumn_OverviewStorageDetailLine>{0}/{1} · Flow {2}/s · Loss {3}/s</LastAutumn_OverviewStorageDetailLine>
   <LastAutumn_OverviewSourceActive>Heating</LastAutumn_OverviewSourceActive>
   <LastAutumn_OverviewSourceStandby>Ready</LastAutumn_OverviewSourceStandby>
   <LastAutumn_OverviewSourceManual>Manual</LastAutumn_OverviewSourceManual>

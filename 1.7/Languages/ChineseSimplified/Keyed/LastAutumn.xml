@@ -65,16 +65,34 @@
   <LastAutumn_ConsumerNetOutage>所属管网：已断供 -{0}／秒（需热 {0}／可用 0）</LastAutumn_ConsumerNetOutage>
   <LastAutumn_ConsumerNetOffline>所属管网：热源无输出（额定 {0}／秒）</LastAutumn_ConsumerNetOffline>
   <LastAutumn_ConsumerNetDeficit>所属管网：缺口 -{0}／秒（需热 {1}／可用 {2}，供给 {3}）</LastAutumn_ConsumerNetDeficit>
+  <LastAutumn_ConsumerNetDeficitStorage>所属管网：缺口 -{0}／秒（需热 {1}／热源 {2}，水箱补热后供给 {3}）</LastAutumn_ConsumerNetDeficitStorage>
   <LastAutumn_ConsumerNetSurplus>所属管网：盈余 +{0}／秒（需热 {1}／可用 {2}）</LastAutumn_ConsumerNetSurplus>
   <LastAutumn_HeatNetNoSource>供暖管网：管道未接通热源</LastAutumn_HeatNetNoSource>
   <LastAutumn_HeatNetNoSourceDemand>供暖管网：未接通热源（需热 {0}／秒，缺口 -{0}／秒）</LastAutumn_HeatNetNoSourceDemand>
   <LastAutumn_HeatNetOutage>供暖管网：已断供 -{0}／秒（需热 {0}／可用 0，热源无输出）</LastAutumn_HeatNetOutage>
   <LastAutumn_HeatNetSourcesOffline>供暖管网：热源无输出（需热 0／可用 0，额定 {0}／秒）</LastAutumn_HeatNetSourcesOffline>
   <LastAutumn_HeatNetDeficit>供暖管网：缺口 -{0}／秒（需热 {1}／可用 {2}，供给 {3}）</LastAutumn_HeatNetDeficit>
+  <LastAutumn_HeatNetDeficitStorage>供暖管网：缺口 -{0}／秒（需热 {1}／热源 {2}，水箱补热后供给 {3}）</LastAutumn_HeatNetDeficitStorage>
   <LastAutumn_HeatNetSurplus>供暖管网：盈余 +{0}／秒（需热 {1}／可用 {2}）</LastAutumn_HeatNetSurplus>
   <LastAutumn_HeatNetSurplusPeak>供暖管网：盈余 +{0}／秒（需热 {1}／可用 {2}，满载需热 {3}）</LastAutumn_HeatNetSurplusPeak>
   <LastAutumn_HeatNetComposition>管网构成：{0} 段管道，{1} 处热源，{2} 台用热设备</LastAutumn_HeatNetComposition>
   <LastAutumn_HeatNetCompositionRated>管网构成：{0} 段管道，{1} 处热源，{2} 台用热设备（额定上限 {3}／秒）</LastAutumn_HeatNetCompositionRated>
+  <LastAutumn_HeatNetStorageLine>蓄热水箱：{0} / {1}（共 {2} 座）</LastAutumn_HeatNetStorageLine>
+  <LastAutumn_WaterTankAllowChargingLabel>允许充热</LastAutumn_WaterTankAllowChargingLabel>
+  <LastAutumn_WaterTankAllowChargingDesc>开启时，水箱会在管网有热量盈余时吸收热量充能（自动模式能量塔也会为其补热以抵消自然损失）。关闭时，水箱仅在管网缺热赤字时输出热量。</LastAutumn_WaterTankAllowChargingDesc>
+  <LastAutumn_WaterTankStoredLine>当前储热：{0} / {1}（{2}）</LastAutumn_WaterTankStoredLine>
+  <LastAutumn_WaterTankLossActiveLine>自然热损：{0}／秒（室温 {1} · {3} 时最低 {2}／秒）</LastAutumn_WaterTankLossActiveLine>
+  <LastAutumn_WaterTankLossEmptyLine>自然热损：0／秒（空箱；存热时 {1} 下为 {0}／秒，{3} 时最低 {2}／秒）</LastAutumn_WaterTankLossEmptyLine>
+  <LastAutumn_WaterTankStatusSwitchedOff>运行状态：已关闭</LastAutumn_WaterTankStatusSwitchedOff>
+  <LastAutumn_WaterTankStatusBrokenDown>运行状态：设备故障</LastAutumn_WaterTankStatusBrokenDown>
+  <LastAutumn_WaterTankStatusMaintaining>运行状态：已充满 · 保温维持（+{0}／秒）</LastAutumn_WaterTankStatusMaintaining>
+  <LastAutumn_WaterTankStatusCharging>运行状态：充热中 +{0}／秒（净变化 {1}／秒）</LastAutumn_WaterTankStatusCharging>
+  <LastAutumn_WaterTankStatusDischarging>运行状态：放热补供 -{0}／秒</LastAutumn_WaterTankStatusDischarging>
+  <LastAutumn_WaterTankStatusDischargeOnly>运行状态：仅放热（已禁止充热）</LastAutumn_WaterTankStatusDischargeOnly>
+  <LastAutumn_WaterTankStatusEmpty>运行状态：空箱（等待管网盈余热量）</LastAutumn_WaterTankStatusEmpty>
+  <LastAutumn_WaterTankStatusIdle>运行状态：待机（无盈余或赤字）</LastAutumn_WaterTankStatusIdle>
+  <LastAutumn_WaterTankGizmoLabel>储热量</LastAutumn_WaterTankGizmoLabel>
+  <LastAutumn_WaterTankGizmoTip>当前储热：{0} / {1}（{2}）\n最大充热速率：{3}／秒 · 最大放热速率：{4}／秒\n当前自然热损：{5}／秒（存热时在 {7} 室温下为 {6}／秒）\n最低自然热损：{8}／秒（房间温度达到 {9} 及以上时达到最低）\n\n在供暖管网有热量盈余时吸收储存热量，在出现热力赤字时反向输出补热。</LastAutumn_WaterTankGizmoTip>
   <LastAutumn_TowerHeatOutput>当前供热量：{0} / {1}／秒</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerHeatOutputAuto>当前供热量：{0} / {1}／秒（自动模式）</LastAutumn_TowerHeatOutputAuto>
   <LastAutumn_TowerHeatOutputManual>当前供热量：{0} / {1}／秒（手动：目标 {2}／秒）</LastAutumn_TowerHeatOutputManual>
@@ -156,6 +174,7 @@
   <LastAutumn_MapBadgeSourceNoCoal>缺煤</LastAutumn_MapBadgeSourceNoCoal>
   <LastAutumn_MapBadgeSourceOffline>停机</LastAutumn_MapBadgeSourceOffline>
   <LastAutumn_MapBadgeTowerManual>手动 {0}/{1}</LastAutumn_MapBadgeTowerManual>
+  <LastAutumn_MapBadgeStorageEmpty>空箱</LastAutumn_MapBadgeStorageEmpty>
   <LastAutumn_OverlayHudCutOff>热网告警：{0}／秒 · {1} 台断供，{2} 台不足</LastAutumn_OverlayHudCutOff>
   <LastAutumn_OverlayHudDeficit>热网缺口：-{0}／秒 · {1} 台设备供热不足</LastAutumn_OverlayHudDeficit>
   <LastAutumn_OverlayHudSurplus>全图热网：盈余 {0}／秒（需热 {1}／可用 {2}）</LastAutumn_OverlayHudSurplus>
@@ -187,8 +206,16 @@
   <LastAutumn_OverviewCountInsufficient>不足 {0}</LastAutumn_OverviewCountInsufficient>
   <LastAutumn_OverviewCountCutOff>断供 {0}</LastAutumn_OverviewCountCutOff>
   <LastAutumn_OverviewCountInactive>关闭/闲置 {0}</LastAutumn_OverviewCountInactive>
+  <LastAutumn_OverviewStorageChip>储热 {0}/{1}</LastAutumn_OverviewStorageChip>
+  <LastAutumn_OverviewStorageChipFlow>储热 {0}/{1}（{2}／秒）</LastAutumn_OverviewStorageChipFlow>
   <LastAutumn_OverviewSourcesHeader>热源（{0}）· 点击定位</LastAutumn_OverviewSourcesHeader>
   <LastAutumn_OverviewNoSources>此管网未接入任何热源</LastAutumn_OverviewNoSources>
+  <LastAutumn_OverviewStoragesHeader>蓄热水箱（{0}）· 点击定位</LastAutumn_OverviewStoragesHeader>
+  <LastAutumn_OverviewStorageDischarging>放热中</LastAutumn_OverviewStorageDischarging>
+  <LastAutumn_OverviewStorageCharging>充热中</LastAutumn_OverviewStorageCharging>
+  <LastAutumn_OverviewStorageEmpty>空箱</LastAutumn_OverviewStorageEmpty>
+  <LastAutumn_OverviewStorageStandby>已储热</LastAutumn_OverviewStorageStandby>
+  <LastAutumn_OverviewStorageDetailLine>{0}/{1} · 净流 {2}／秒 · 热损 {3}／秒</LastAutumn_OverviewStorageDetailLine>
   <LastAutumn_OverviewSourceActive>供热中</LastAutumn_OverviewSourceActive>
   <LastAutumn_OverviewSourceStandby>就绪</LastAutumn_OverviewSourceStandby>
   <LastAutumn_OverviewSourceManual>手动供热</LastAutumn_OverviewSourceManual>

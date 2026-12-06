@@ -26,6 +26,10 @@
   <LastAutumn_AdvancedWallRadiatorSmall.description>紧贴墙面安装的高效壁挂式暖气片，在节省空间的同时为房间提供更充沛的暖气。</LastAutumn_AdvancedWallRadiatorSmall.description>
   <LastAutumn_AdvancedWallRadiatorLong.label>高级挂壁暖气片（1×2）</LastAutumn_AdvancedWallRadiatorLong.label>
   <LastAutumn_AdvancedWallRadiatorLong.description>紧贴墙面安装的高效壁挂式暖气片，在节省空间的同时为房间提供更充沛的暖气。</LastAutumn_AdvancedWallRadiatorLong.description>
+  <LastAutumn_WaterTankSmall.label>水箱（2×2）</LastAutumn_WaterTankSmall.label>
+  <LastAutumn_WaterTankSmall.description>承压黄铜包覆的蓄热水箱，在供暖管网存在热量盈余时吸收并储存热量，在供热赤字时反向输出补热。存有热量时会向周围持续产生自然热损，所在房间温度越高热损越低，达到 100°C 时降至最低。</LastAutumn_WaterTankSmall.description>
+  <LastAutumn_WaterTankLarge.label>水箱（2×4）</LastAutumn_WaterTankLarge.label>
+  <LastAutumn_WaterTankLarge.description>大型承压蓄热水箱，拥有更高的蓄热容量、充放热速率与单位保温效率。在管网盈余时吸收储存热量，在赤字时释放补热；存有热量时会持续产生自然热损，所在房间温度达到 100°C 时降至最低。</LastAutumn_WaterTankLarge.description>
   <LastAutumn_SteamHub.label>蒸汽枢纽</LastAutumn_SteamHub.label>
   <LastAutumn_SteamHub.description>紧凑型燃煤小锅炉，适合为远离能量塔的区域独立供暖。接入供暖管道后即可作为小型热源供热。</LastAutumn_SteamHub.description>
   <LastAutumn_OverloadedSteamHub.label>过载蒸汽枢纽</LastAutumn_OverloadedSteamHub.label>

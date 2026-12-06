@@ -18,6 +18,9 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
     private static readonly Material DeviceInsufficientMat;
     private static readonly Material DeviceCutOffMat;
     private static readonly Material DeviceInactiveMat;
+    private static readonly Material DeviceStorageChargingMat;
+    private static readonly Material DeviceStorageDischargingMat;
+    private static readonly Material DeviceStorageIdleMat;
 
     static SectionLayer_HeatingOverlay()
     {
@@ -32,6 +35,9 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
         DeviceInsufficientMat = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(1f, 0.64f, 0.15f));
         DeviceCutOffMat = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(0.98f, 0.22f, 0.22f));
         DeviceInactiveMat = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(0.58f, 0.60f, 0.66f));
+        DeviceStorageChargingMat = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(0.24f, 0.78f, 0.96f));
+        DeviceStorageDischargingMat = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(1f, 0.56f, 0.16f));
+        DeviceStorageIdleMat = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, new Color(0.46f, 0.56f, 0.64f));
     }
 
     public SectionLayer_HeatingOverlay(Section section) : base(section)
@@ -106,6 +112,9 @@ public sealed class SectionLayer_HeatingOverlay : SectionLayer
         OverlayDeviceTone.ConsumerSupplied => DeviceSuppliedMat,
         OverlayDeviceTone.ConsumerInsufficient => DeviceInsufficientMat,
         OverlayDeviceTone.ConsumerCutOff => DeviceCutOffMat,
+        OverlayDeviceTone.StorageCharging => DeviceStorageChargingMat,
+        OverlayDeviceTone.StorageDischarging => DeviceStorageDischargingMat,
+        OverlayDeviceTone.StorageIdle => DeviceStorageIdleMat,
         _ => DeviceInactiveMat
     };
 }

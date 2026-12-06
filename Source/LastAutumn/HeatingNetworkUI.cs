@@ -72,7 +72,10 @@ internal static class HeatingNetworkOverlayHUD
         {
             DrawConsumerMapBadges(map, network, viewRect, overlayVisible, zoom);
             if (overlayVisible)
+            {
                 DrawSourceMapBadges(map, network, viewRect);
+                DrawStorageMapBadges(map, network, viewRect);
+            }
         }
 
         if (overlayVisible)
@@ -226,6 +229,64 @@ internal static class HeatingNetworkOverlayHUD
             }
 
             Vector2 screenPos = GenMapUI.LabelDrawPosFor(source, -0.5f);
+            DrawMapPill(screenPos, label, accent, 1f);
+        }
+
+        Text.Font = prevFont;
+        Text.Anchor = prevAnchor;
+        GUI.color = prevColor;
+    }
+
+    private static void DrawStorageMapBadges(Map map, HeatingNetwork network, CellRect viewRect)
+    {
+        IReadOnlyList<Building_HeatStorage> storages = network.AllStorages;
+        if (storages.Count == 0)
+            return;
+
+        GameFont prevFont = Text.Font;
+        TextAnchor prevAnchor = Text.Anchor;
+        Color prevColor = GUI.color;
+
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.MiddleCenter;
+
+        for (int i = 0; i < storages.Count; i++)
+        {
+            Building_HeatStorage storage = storages[i];
+            if (storage == null || !storage.Spawned || !viewRect.Contains(storage.Position) || storage.Position.Fogged(map))
+                continue;
+
+            string pct = HeatingNetwork.FormatPercent(storage.StoredHeatPercent);
+            float flow = storage.LastNetworkHeatFlowPerSecond;
+            string label;
+            Color accent;
+            if (storage.IsStorageSwitchedOffForUI)
+            {
+                label = $"{pct} " + "LastAutumn_MapBadgeOff".Translate();
+                accent = MutedColor;
+            }
+            else if (flow < -0.05f)
+            {
+                label = $"{pct} {HeatingNetwork.FormatSignedHeat(flow)}";
+                accent = DeficitColor;
+            }
+            else if (flow > 0.05f)
+            {
+                label = $"{pct} {HeatingNetwork.FormatSignedHeat(flow)}";
+                accent = PipeSurplusColor;
+            }
+            else if (storage.StoredHeat <= 0.05f)
+            {
+                label = "LastAutumn_MapBadgeStorageEmpty".Translate();
+                accent = MutedColor;
+            }
+            else
+            {
+                label = pct;
+                accent = PipeSurplusColor;
+            }
+
+            Vector2 screenPos = GenMapUI.LabelDrawPosFor(storage, -0.5f);
             DrawMapPill(screenPos, label, accent, 1f);
         }
 
@@ -400,6 +461,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
     private static readonly Color DeficitColor = new Color(1f, 0.66f, 0.18f);
     private static readonly Color CutOffColor = new Color(0.98f, 0.30f, 0.28f);
     private static readonly Color SourceGoldColor = new Color(1f, 0.82f, 0.28f);
+    private static readonly Color StorageCyanColor = new Color(0.28f, 0.80f, 0.96f);
     private static readonly Color MutedColor = new Color(0.65f, 0.68f, 0.72f);
 
     private readonly Map map;
@@ -407,6 +469,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
     private int selectedIndex;
     private ConsumerFilter activeFilter = ConsumerFilter.All;
     private Vector2 sourcesScroll;
+    private Vector2 storagesScroll;
     private Vector2 consumersScroll;
 
     public Dialog_HeatingNetworkOverview(Map map, Building_HeatingNode initialNode = null)
@@ -649,7 +712,20 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         bx = DrawStatusChip(bx, by, SurplusColor, "LastAutumn_OverviewCountSupplied".Translate(snap.SuppliedConsumerCount));
         bx = DrawStatusChip(bx, by, DeficitColor, "LastAutumn_OverviewCountInsufficient".Translate(snap.InsufficientConsumerCount));
         bx = DrawStatusChip(bx, by, CutOffColor, "LastAutumn_OverviewCountCutOff".Translate(snap.CutOffConsumerCount));
-        DrawStatusChip(bx, by, MutedColor, "LastAutumn_OverviewCountInactive".Translate(snap.InactiveConsumerCount));
+        bx = DrawStatusChip(bx, by, MutedColor, "LastAutumn_OverviewCountInactive".Translate(snap.InactiveConsumerCount));
+        if (snap.StorageCount > 0 && snap.StoredHeatCapacity > 0f)
+        {
+            Color storageChipColor = snap.StorageNetFlow < -0.05f ? DeficitColor : StorageCyanColor;
+            string storageSummary = Mathf.Abs(snap.StorageNetFlow) > 0.05f
+                ? "LastAutumn_OverviewStorageChipFlow".Translate(
+                    Building_WaterTank.FormatStoredHeat(snap.StoredHeat),
+                    Building_WaterTank.FormatStoredHeat(snap.StoredHeatCapacity),
+                    HeatingNetwork.FormatSignedHeat(snap.StorageNetFlow))
+                : "LastAutumn_OverviewStorageChip".Translate(
+                    Building_WaterTank.FormatStoredHeat(snap.StoredHeat),
+                    Building_WaterTank.FormatStoredHeat(snap.StoredHeatCapacity));
+            DrawStatusChip(bx, by, storageChipColor, storageSummary);
+        }
 
         GUI.color = Color.white;
     }
@@ -707,6 +783,21 @@ public sealed class Dialog_HeatingNetworkOverview : Window
 
     private void DrawSourcesColumn(Rect rect, NetworkOverviewEntry entry)
     {
+        if (entry.Storages.Count == 0)
+        {
+            DrawSourcesPanel(rect, entry);
+            return;
+        }
+
+        const float gap = 8f;
+        float topH = Mathf.Floor((rect.height - gap) * 0.52f);
+        float bottomH = rect.height - gap - topH;
+        DrawSourcesPanel(new Rect(rect.x, rect.y, rect.width, topH), entry);
+        DrawStoragesPanel(new Rect(rect.x, rect.y + topH + gap, rect.width, bottomH), entry);
+    }
+
+    private void DrawSourcesPanel(Rect rect, NetworkOverviewEntry entry)
+    {
         Widgets.DrawBoxSolid(rect, CardBgColor);
         GUI.color = BorderColor;
         Widgets.DrawBox(rect, 1);
@@ -751,6 +842,110 @@ public sealed class Dialog_HeatingNetworkOverview : Window
             y += rowH + rowGap;
         }
         Widgets.EndScrollView();
+    }
+
+    private void DrawStoragesPanel(Rect rect, NetworkOverviewEntry entry)
+    {
+        Widgets.DrawBoxSolid(rect, CardBgColor);
+        GUI.color = BorderColor;
+        Widgets.DrawBox(rect, 1);
+        GUI.color = Color.white;
+
+        Rect inner = rect.ContractedBy(8f);
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(inner.x, inner.y, inner.width, 24f),
+            "LastAutumn_OverviewStoragesHeader".Translate(entry.Storages.Count));
+
+        Rect listRect = new Rect(inner.x, inner.y + 28f, inner.width, inner.height - 28f);
+        var sortedStorages = new List<Building_HeatStorage>(entry.Storages);
+        sortedStorages.Sort((a, b) =>
+        {
+            int capCmp = b.MaxStoredHeat.CompareTo(a.MaxStoredHeat);
+            if (capCmp != 0)
+                return capCmp;
+            return b.StoredHeat.CompareTo(a.StoredHeat);
+        });
+
+        const float rowH = 52f;
+        const float rowGap = 5f;
+        float viewH = sortedStorages.Count * (rowH + rowGap);
+        Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, Mathf.Max(listRect.height, viewH));
+
+        Widgets.BeginScrollView(listRect, ref storagesScroll, viewRect);
+        float y = 0f;
+        for (int i = 0; i < sortedStorages.Count; i++)
+        {
+            DrawStorageRow(new Rect(0f, y, viewRect.width, rowH), sortedStorages[i]);
+            y += rowH + rowGap;
+        }
+        Widgets.EndScrollView();
+    }
+
+    private static void DrawStorageRow(Rect row, Building_HeatStorage storage)
+    {
+        bool hovered = Mouse.IsOver(row);
+        Widgets.DrawBoxSolid(row, hovered ? RowHoverColor : RowBgColor);
+
+        float flow = storage.LastNetworkHeatFlowPerSecond;
+        Color statusColor;
+        string statusText;
+        if (storage.IsStorageSwitchedOffForUI)
+        {
+            statusColor = MutedColor;
+            statusText = "LastAutumn_SwitchedOff".Translate();
+        }
+        else if (flow < -0.05f)
+        {
+            statusColor = DeficitColor;
+            statusText = "LastAutumn_OverviewStorageDischarging".Translate();
+        }
+        else if (flow > 0.05f)
+        {
+            statusColor = StorageCyanColor;
+            statusText = "LastAutumn_OverviewStorageCharging".Translate();
+        }
+        else if (storage.StoredHeat <= 0.05f)
+        {
+            statusColor = MutedColor;
+            statusText = "LastAutumn_OverviewStorageEmpty".Translate();
+        }
+        else
+        {
+            statusColor = SurplusColor;
+            statusText = "LastAutumn_OverviewStorageStandby".Translate();
+        }
+
+        Widgets.DrawBoxSolid(new Rect(row.x, row.y, 4f, row.height), statusColor);
+
+        Rect iconRect = new Rect(row.x + 8f, row.y + 10f, 32f, 32f);
+        Widgets.ThingIcon(iconRect, storage);
+
+        float textX = iconRect.xMax + 8f;
+        float textW = row.xMax - textX - 8f;
+
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        GUI.color = Color.white;
+        Widgets.Label(new Rect(textX, row.y + 4f, textW - 70f, 22f), storage.LabelCap);
+
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.MiddleRight;
+        GUI.color = statusColor;
+        Widgets.Label(new Rect(row.xMax - 76f, row.y + 5f, 68f, 20f), statusText);
+
+        Text.Anchor = TextAnchor.MiddleLeft;
+        GUI.color = storage.IsStorageSwitchedOffForUI ? MutedColor : new Color(0.84f, 0.88f, 0.92f);
+        string detail = "LastAutumn_OverviewStorageDetailLine".Translate(
+            Building_WaterTank.FormatStoredHeat(storage.StoredHeat),
+            Building_WaterTank.FormatStoredHeat(storage.MaxStoredHeat),
+            HeatingNetwork.FormatSignedHeat(flow),
+            HeatingNetwork.FormatHeat(storage.CurrentNaturalHeatLossPerSecond));
+        Widgets.Label(new Rect(textX, row.y + 27f, textW, 20f), detail);
+
+        GUI.color = Color.white;
+        if (Widgets.ButtonInvisible(row))
+            CameraJumper.TryJumpAndSelect(storage);
     }
 
     private static void DrawSourceRow(Rect row, Building_HeatSource source)
