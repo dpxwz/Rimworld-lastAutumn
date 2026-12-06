@@ -5,9 +5,9 @@ import sys
 from PIL import Image
 
 
-def finish(directory, connections):
-    with Image.open(directory / "HeatingPipe_Horizontal.png") as horizontal, \
-            Image.open(directory / "HeatingPipe_Vertical.png") as vertical:
+def finish(directory, prefix, connections):
+    with Image.open(directory / f"{prefix}_Horizontal.png") as horizontal, \
+            Image.open(directory / f"{prefix}_Vertical.png") as vertical:
         w, h = horizontal.size
         edges = {
             "N": (vertical, (0, 0, w, 4)),
@@ -16,7 +16,7 @@ def finish(directory, connections):
             "W": (horizontal, (0, 0, 4, h)),
         }
         for sides in connections:
-            path = directory / f"HeatingPipe_Junction{sides}.png"
+            path = directory / f"{prefix}_Junction{sides}.png"
             with Image.open(path) as original:
                 image = original.copy()
             for side, (straight, box) in edges.items():
@@ -32,4 +32,4 @@ def finish(directory, connections):
 
 
 if __name__ == "__main__":
-    finish(Path(sys.argv[1]), sys.argv[2:])
+    finish(Path(sys.argv[1]), sys.argv[2], sys.argv[3:])

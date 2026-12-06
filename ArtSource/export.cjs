@@ -40,27 +40,39 @@ function pipeModel(){
   m.drum([-.135,-.162,.055],.031,.026,'brassDark',.003,6);
   return m;
 }
-if(wants('pipes')){
-  const m=pipeModel();
-  for(const [name,a] of [['Horizontal',0],['Vertical',PI/2]]){
-    const file=path.join(root,'Pipes','HeatingPipe_'+name+'.png');
-    render(m.transform(a),file,{width:128,height:128,cy:64+.105*v*128,ss:4,outer:.016,inner:.007});
-    // Equalise the opposing edge texels after downsampling for seamless repetition.
-    const code="from PIL import Image; import sys; p=sys.argv[1]; im=Image.open(p).convert('RGBA'); h=sys.argv[2]=='Horizontal'; w,d=im.size; im.paste(im.crop((0,0,1,d) if h else (0,0,w,1)),(w-1,0) if h else (0,d-1)); im.save(p,compress_level=8)";
-    const result=spawnSync(process.env.PYTHON||'python',['-c',code,file,name]);
-    if(result.status!==0)throw Error(String(result.stderr));
+function exportPipes(prefix, materials, straights){
+  const directory = path.join(root, 'Pipes');
+  const options = {width:128, height:128, cy:64+.105*v*128, ss:4, outer:.016, inner:.007, materials};
+  if(straights){
+    const model = pipeModel();
+    for(const [name, angle] of [['Horizontal', 0], ['Vertical', PI/2]]){
+      const file = path.join(directory, `${prefix}_${name}.png`);
+      render(model.transform(angle), file, options);
+      // Equalise the opposing edge texels after downsampling for seamless repetition.
+      const code="from PIL import Image; import sys; p=sys.argv[1]; im=Image.open(p).convert('RGBA'); h=sys.argv[2]=='Horizontal'; w,d=im.size; im.paste(im.crop((0,0,1,d) if h else (0,0,w,1)),(w-1,0) if h else (0,d-1)); im.save(p,compress_level=8)";
+      const result=spawnSync(process.env.PYTHON||'python',['-c',code,file,name]);
+      if(result.status!==0)throw Error(String(result.stderr || result.error));
+    }
   }
+  for(const sides of junctions){
+    const file = path.join(directory, `${prefix}_Junction${sides}.png`);
+    render(junctionModel(sides).tris, file, options);
+  }
+  const result = spawnSync(process.env.PYTHON || 'python',
+    [path.join(__dirname, 'tile_pipe_edges.py'), directory, prefix, ...junctions]);
+  if(result.status!==0)throw Error(String(result.stderr || result.error));
+}
+
+if(wants('pipes') || wants('junctions')){
+  exportPipes('HeatingPipe', undefined, wants('pipes'));
+}
+if(wants('pipes')){
   const underground=path.join(root,'Pipes','HeatingPipe_Underground.png');
   const blank="from PIL import Image; import sys; Image.new('RGBA', (128, 128)).save(sys.argv[1], compress_level=9)";
   const result=spawnSync(process.env.PYTHON||'python',['-c',blank,underground]);
   if(result.status!==0)throw Error(String(result.stderr));
 }
-if(wants('pipes') || wants('junctions')){
-  for(const sides of junctions){
-    const file=path.join(root,'Pipes','HeatingPipe_Junction'+sides+'.png');
-    render(junctionModel(sides).tris,file,{width:128,height:128,cy:64+.105*v*128,ss:4,outer:.016,inner:.007});
-  }
-  const result=spawnSync(process.env.PYTHON||'python',
-    [path.join(__dirname,'tile_pipe_edges.py'),path.join(root,'Pipes'),...junctions]);
-  if(result.status!==0)throw Error(String(result.stderr || result.error));
+if(wants('snow-melt-pipes')){
+  // Painted fittings identify the variant while the steel and copper match at the ports.
+  exportPipes('SnowMeltHeatingPipe', {enamelDark:'#b7533d', brassDark:'#c8ac75'}, true);
 }
