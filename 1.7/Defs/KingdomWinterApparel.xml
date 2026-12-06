@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_DispatchHood</defName>
+    <label>dispatch rider hood</label>
+    <description>Winter post riders fasten this felt hood under the chin. It keeps the wind off their ears without the weight of a helmet, but offers little armor.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWinter/DispatchHood/DispatchHood</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints><WorkToMake>6200</WorkToMake><Mass>0.45</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.1</StuffEffectMultiplierInsulation_Heat>
+      <StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor>
+      <Insulation_Cold>11</Insulation_Cold><Insulation_Heat>1</Insulation_Heat>
+    </statBases>
+    <costStuffCount>34</costStuffCount>
+    <costList><Cloth>8</Cloth></costList>
+    <recipeMaker><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><MoveSpeed>0.1</MoveSpeed></equippedStatOffsets>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups><li>UpperHead</li><li>Neck</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>Overhead</li></layers>
+      <tags><li>LastAutumn_DispatchPost</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWinter/DispatchHood/DispatchHood</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_AidSmock</defName>
+    <label>whiteout aid smock</label>
+    <description>Snow-rescue medics wear this quilted smock under a coat. Its wide chest pockets hold bandages where gloved hands can find them. The full pockets make the outfit a little cumbersome.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWinter/AidSmock/AidSmock</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>110</MaxHitPoints><WorkToMake>11200</WorkToMake><Mass>1.6</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.57</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.33</StuffEffectMultiplierInsulation_Heat>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <Insulation_Cold>9</Insulation_Cold><Insulation_Heat>4</Insulation_Heat>
+    </statBases>
+    <costStuffCount>58</costStuffCount>
+    <costList><Cloth>16</Cloth></costList>
+    <recipeMaker><skillRequirements><Crafting>5</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><MedicalTendSpeed>0.18</MedicalTendSpeed><MoveSpeed>-0.08</MoveSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>Middle</li></layers>
+      <tags><li>LastAutumn_FieldAid</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWinter/AidSmock/AidSmock</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>
