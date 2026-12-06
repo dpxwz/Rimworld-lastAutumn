@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_ReturnColumn</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_ReturnColumn" />
+  </QuestScriptDef>
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_ReturnColumnSite</defName>
+    <label>Mile Nine siding</label>
+    <worldObjectClass>LastAutumn.Site_ReturnColumn</worldObjectClass>
+    <mapGenerator>LastAutumn_ReturnColumnMap</mapGenerator>
+  </WorldObjectDef>
+  <SitePartDef>
+    <defName>LastAutumn_ReturnColumnYard</defName>
+    <label>Mile Nine siding</label>
+    <description>A short passing track and a signal hut halfway down the new relief line. Both cabinets iced shut during the storm.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ConditionCauser</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+  </SitePartDef>
+  <MapGeneratorDef>
+    <defName>LastAutumn_ReturnColumnMap</defName>
+    <genSteps>
+      <li>LastAutumn_ReturnColumnLayout</li>
+      <li>Fog</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <GenStepDef>
+    <defName>LastAutumn_ReturnColumnLayout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_ReturnColumn" />
+  </GenStepDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_ReturnSignalCabinet</defName>
+    <label>railway signal cabinet</label>
+    <description>An insulated iron cabinet with a hand-cranked signal relay. The yard will not take a return manifest until both relays agree.</description>
+    <thingClass>LastAutumn.Building_ReturnSignalCabinet</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/ReturnColumn/SignalCabinet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.26,1.26)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.52</fillPercent>
+    <statBases>
+      <MaxHitPoints>175</MaxHitPoints>
+      <Flammability>0.35</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+  </ThingDef>
+  <TerrainDef ParentName="FloorBase">
+    <defName>LastAutumn_ReturnRail</defName>
+    <label>railhead</label>
+    <description>The frozen top of a steel rail on a narrow strip of ballast.</description>
+    <texturePath>Terrain/Surfaces/LastAutumn/ReturnRail</texturePath>
+    <edgeType>Hard</edgeType><renderPrecedence>231</renderPrecedence>
+  </TerrainDef>
+  <TerrainDef ParentName="FloorBase">
+    <defName>LastAutumn_ReturnSleepers</defName>
+    <label>track sleepers</label>
+    <description>Creosoted sleepers half buried in cinders and slush.</description>
+    <texturePath>Terrain/Surfaces/LastAutumn/ReturnSleeper</texturePath>
+    <edgeType>Hard</edgeType><renderPrecedence>230</renderPrecedence>
+  </TerrainDef>
+  <JobDef>
+    <defName>LastAutumn_ReturnCabinetWork</defName>
+    <driverClass>LastAutumn.JobDriver_ReturnCabinetWork</driverClass>
+    <reportString>working at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

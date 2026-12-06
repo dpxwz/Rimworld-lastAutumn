@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ReturnName>The return column</LastAutumn_ReturnName>
+  <LastAutumn_ReturnDescription>The first train made it south. The dispatcher sends back a photograph: on the board at Mile Nine, someone painted a return column but never hung a single number under it. The switchman is walking sleepers with a lantern because the two cabinets froze while pointing in opposite directions.\n\nTake a caravan to Mile Nine siding. Select an undrafted colonist with Construction {0} or higher and right-click each of the two signal cabinets to service it. At the cabinet inside the hut, assign the return wagon to either {1} coal or a clinic shipment of {2} medicine and {3} packaged meals. Your choice is final; the cargo goes to your home colony. Reform your caravan normally to return.</LastAutumn_ReturnDescription>
+  <LastAutumn_ReturnTravel>Take a caravan to Mile Nine siding.</LastAutumn_ReturnTravel>
+  <LastAutumn_ReturnProgress>Signal cabinets serviced: {0}/2.</LastAutumn_ReturnProgress>
+  <LastAutumn_ReturnOfficeClosed>The dispatcher has stopped accepting manifests while the Kingdom is hostile. Work on the cabinets can continue.</LastAutumn_ReturnOfficeClosed>
+  <LastAutumn_ReturnOfficeCabinet>Dispatch relay inside the hut</LastAutumn_ReturnOfficeCabinet>
+  <LastAutumn_ReturnWestCabinet>Outer yard relay</LastAutumn_ReturnWestCabinet>
+  <LastAutumn_ReturnJammed>Frozen contacts. Construction {0} required.</LastAutumn_ReturnJammed>
+  <LastAutumn_ReturnRepaired>Relay serviced. The indicator agrees with the track.</LastAutumn_ReturnRepaired>
+  <LastAutumn_ReturnRepair>Service the frozen signal cabinet</LastAutumn_ReturnRepair>
+  <LastAutumn_ReturnBothNeeded>Service both signal cabinets before sending a manifest.</LastAutumn_ReturnBothNeeded>
+  <LastAutumn_ReturnCoalChoice>Send the coal manifest ({0} coal)</LastAutumn_ReturnCoalChoice>
+  <LastAutumn_ReturnClinicChoice>Send the clinic manifest ({0} medicine, {1} packaged meals)</LastAutumn_ReturnClinicChoice>
+  <LastAutumn_ReturnCoalEnding>The hut windows shake when the northbound wagon hits the points. By morning there are coal prints across the platform, and for the first time the boiler crew can take a full shift off. On the Mile Nine board the dispatcher writes the return time where the paint hasn't even dried.</LastAutumn_ReturnCoalEnding>
+  <LastAutumn_ReturnClinicEnding>The station clerk asks whether the top crate ought to say property of the Crown. A woman from the clinic paints KEEP DRY instead. When the wagon reaches the plateau, the kitchens are still waking up, but the clinic door is already open. On the Mile Nine board somebody has written tomorrow's return time as well.</LastAutumn_ReturnClinicEnding>
+  <LastAutumn_ReturnFailed>One of the signal cabinets was destroyed. The dispatcher cannot open the siding this season. The original railway charter still stands.</LastAutumn_ReturnFailed>
+</LanguageData>

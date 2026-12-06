@@ -878,6 +878,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         ExposeWhiteoutRations();
         ExposeWhiteoutSledLane();
         ExposeCrownCharter();
+        ExposeReturnColumn();
         ExposeAssembly();
         ExposeHazelnutArchive();
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
@@ -1124,6 +1125,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         TryIssueWhiteoutRations();
         TryIssueWhiteoutSledLane();
         TryIssueCrownCharter();
+        TryIssueReturnColumn();
         TryIssueAssembly();
         TryIssueMineralProspecting();
         TryIssueWeatherDetection();

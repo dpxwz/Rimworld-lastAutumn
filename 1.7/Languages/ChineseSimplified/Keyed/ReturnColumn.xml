@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ReturnName>返程栏</LastAutumn_ReturnName>
+  <LastAutumn_ReturnDescription>首班列车已经到南边了。调度员寄回一张照片：九里会让站的时刻板上，新漆了一个“返程”栏，可底下一行数字都没有。守站人只好提着灯沿枕木来回走，暴风雪把两台信号柜冻死在相反的位置上。\n\n派商队前往九里会让站。选择一名未征召且建造技能至少为 {0} 的殖民者，分别右键检修两台信号柜。到值班室内的信号柜选择返程货单：{1} 煤炭，或 {2} 工业药品加 {3} 份精装生存食品。货单只能发一次，物资运往本部。完事后按普通方式重组商队返程。</LastAutumn_ReturnDescription>
+  <LastAutumn_ReturnTravel>派商队前往九里会让站。</LastAutumn_ReturnTravel>
+  <LastAutumn_ReturnProgress>已检修信号柜：{0}/2。</LastAutumn_ReturnProgress>
+  <LastAutumn_ReturnOfficeClosed>王国处于敌对状态，调度员暂停接收货单；现场检修仍可继续。</LastAutumn_ReturnOfficeClosed>
+  <LastAutumn_ReturnOfficeCabinet>值班室调度信号柜</LastAutumn_ReturnOfficeCabinet>
+  <LastAutumn_ReturnWestCabinet>站场外侧信号柜</LastAutumn_ReturnWestCabinet>
+  <LastAutumn_ReturnJammed>触点结冰，需要建造技能 {0}。</LastAutumn_ReturnJammed>
+  <LastAutumn_ReturnRepaired>已检修，指示灯与道岔一致。</LastAutumn_ReturnRepaired>
+  <LastAutumn_ReturnRepair>检修冻住的信号柜</LastAutumn_ReturnRepair>
+  <LastAutumn_ReturnBothNeeded>两台信号柜都检修完毕后才能发货单。</LastAutumn_ReturnBothNeeded>
+  <LastAutumn_ReturnCoalChoice>发送煤车货单（{0} 煤炭）</LastAutumn_ReturnCoalChoice>
+  <LastAutumn_ReturnClinicChoice>发送诊所货单（{0} 工业药品，{1} 份精装生存食品）</LastAutumn_ReturnClinicChoice>
+  <LastAutumn_ReturnCoalEnding>北上的货车轧过道岔，值班室的窗玻璃跟着响了一阵。清晨的月台上全是乌黑的鞋印，锅炉工头第一次敢让整班人轮休。九里站的调度员在还没干透的漆面上填了返程时刻。</LastAutumn_ReturnCoalEnding>
+  <LastAutumn_ReturnClinicEnding>站务员问，最上面那只箱子要不要写“王室财产”。从诊所来的女人提笔刷了两个字：防潮。货车爬上高原的时候，厨房才开始生火，诊所的门已经开了。九里站的时刻板上，有人顺手填了明天的返程时刻。</LastAutumn_ReturnClinicEnding>
+  <LastAutumn_ReturnFailed>一台信号柜被毁，本季不能开放会让站。原有的铁路特许令依然有效。</LastAutumn_ReturnFailed>
+</LanguageData>
