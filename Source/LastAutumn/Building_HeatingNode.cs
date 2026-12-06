@@ -5,9 +5,14 @@ using Verse;
 
 namespace LastAutumn;
 
+internal interface IHeatingPipe
+{
+}
+
 public abstract class Building_HeatingNode : Building
 {
     protected virtual bool ConnectsToHeatingNetwork => true;
+    internal bool IsPipe => this is IHeatingPipe;
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {

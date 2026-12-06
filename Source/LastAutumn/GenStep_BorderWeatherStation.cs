@@ -241,7 +241,7 @@ public sealed class GenStep_BorderWeatherStation : GenStep
             List<Thing> things = cell.GetThingList(map);
             for (int i = 0; i < things.Count; i++)
             {
-                if (things[i] is Building_HeatingPipe)
+                if (things[i] is Building_HeatingNode { IsPipe: true })
                     return;
             }
 

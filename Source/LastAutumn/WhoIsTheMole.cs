@@ -613,34 +613,34 @@ internal static class WhoIsTheMoleUtility
         return null;
     }
 
-    internal static Building_HeatingPipe FindReachableHeatingPipe(Pawn pawn)
+    internal static Building_HeatingNode FindReachableHeatingPipe(Pawn pawn)
     {
         Map map = pawn?.Map;
         if (map == null)
             return null;
 
-        var surfacePipes = new List<Building_HeatingPipe>();
-        var undergroundPipes = new List<Building_HeatingPipe>();
+        var surfacePipes = new List<Building_HeatingNode>();
+        var undergroundPipes = new List<Building_HeatingNode>();
         List<Building> buildings = map.listerBuildings.allBuildingsColonist;
         for (int i = 0; i < buildings.Count; i++)
         {
-            if (buildings[i] is not Building_HeatingPipe pipe || !pipe.Spawned || pipe.Destroyed)
+            if (buildings[i] is not Building_HeatingNode { IsPipe: true } pipe || !pipe.Spawned || pipe.Destroyed)
                 continue;
 
-            if (pipe.def == LastAutumnDefs.LastAutumn_HeatingPipe)
+            if (pipe.def.GetModExtension<HeatingPipeGraphic>() != null)
                 surfacePipes.Add(pipe);
             else
                 undergroundPipes.Add(pipe);
         }
 
-        Building_HeatingPipe chosen = PickReachableFromList(pawn, surfacePipes);
+        Building_HeatingNode chosen = PickReachableFromList(pawn, surfacePipes);
         if (chosen != null)
             return chosen;
 
         return PickReachableFromList(pawn, undergroundPipes);
     }
 
-    private static Building_HeatingPipe PickReachableFromList(Pawn pawn, List<Building_HeatingPipe> list)
+    private static Building_HeatingNode PickReachableFromList(Pawn pawn, List<Building_HeatingNode> list)
     {
         if (list.Count == 0)
             return null;
@@ -649,7 +649,7 @@ internal static class WhoIsTheMoleUtility
         int attempts = Mathf.Min(16, list.Count);
         for (int i = 0; i < attempts; i++)
         {
-            Building_HeatingPipe candidate = list.RandomElement();
+            Building_HeatingNode candidate = list.RandomElement();
             if (pawn.CanReach(candidate, PathEndMode.Touch, Danger.Some))
                 return candidate;
         }
@@ -853,7 +853,7 @@ public sealed class JobGiver_MoleEspionage : ThinkNode_JobGiver
         }
 
         if (LastAutumnDefs.LastAutumn_MoleMapPipes != null &&
-            WhoIsTheMoleUtility.FindReachableHeatingPipe(pawn) is Building_HeatingPipe pipe)
+            WhoIsTheMoleUtility.FindReachableHeatingPipe(pawn) is Building_HeatingNode pipe)
         {
             available.Add(JobMaker.MakeJob(LastAutumnDefs.LastAutumn_MoleMapPipes, pipe));
         }

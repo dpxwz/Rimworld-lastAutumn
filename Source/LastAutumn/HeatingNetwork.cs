@@ -267,7 +267,7 @@ public sealed class HeatingNetwork : MapComponent
 
     internal bool HasPipeAt(IntVec3 cell) =>
         cell.InBounds(map) && cellNodes[map.cellIndices.CellToIndex(cell)] is { } nodes &&
-        nodes.Exists(static node => node is Building_HeatingPipe);
+        nodes.Exists(static node => node.IsPipe);
 
     internal bool HasDeviceAt(IntVec3 cell)
     {
@@ -280,7 +280,7 @@ public sealed class HeatingNetwork : MapComponent
 
         foreach (Building_HeatingNode node in nodes)
         {
-            if (node is not Building_HeatingPipe)
+            if (node is Building_HeatSource or Building_HeatConsumer)
                 return true;
         }
         return false;
@@ -362,7 +362,8 @@ public sealed class HeatingNetwork : MapComponent
         if (consumer == null || !consumer.Spawned)
             return new ConsumerSupplyInfo(ConsumerSupplyState.NoPipe, 0f, 0f, 0f, 0f, false, false, false);
 
-        bool hasNetwork = nodeNetworks.TryGetValue(consumer, out PipeNetwork network) && network.Nodes.Count > 1;
+        bool hasNetwork = nodeNetworks.TryGetValue(consumer, out PipeNetwork network) &&
+            (network.Nodes.Count > 1 || consumer.IsPipe);
         bool hasHeatSource = hasNetwork && network.Sources.Count > 0;
         NetworkSnapshot snapshot = hasNetwork ? ComputeSnapshot(network) : default;
         float networkAvailable = hasNetwork ? snapshot.AvailableSupply : 0f;
@@ -421,7 +422,8 @@ public sealed class HeatingNetwork : MapComponent
     internal string DescribeConsumerNetworkBrief(Building_HeatConsumer consumer)
     {
         RebuildChangedNetworks();
-        if (consumer == null || !nodeNetworks.TryGetValue(consumer, out PipeNetwork network) || network.Nodes.Count <= 1)
+        if (consumer == null || !nodeNetworks.TryGetValue(consumer, out PipeNetwork network) ||
+            (network.Nodes.Count <= 1 && !consumer.IsPipe))
         {
             // Avoid repeating "not connected" when ConsumerStatus already says NoPipe.
             return consumer != null && (consumer.IsSwitchedOffForUI || consumer.IsBrokenDownForUI || consumer.IsMissingSupportForUI)
@@ -455,7 +457,7 @@ public sealed class HeatingNetwork : MapComponent
     {
         RebuildChangedNetworks();
         if (!nodeNetworks.TryGetValue(node, out PipeNetwork network) ||
-            (node is not Building_HeatingPipe && network.Nodes.Count <= 1))
+            (!node.IsPipe && network.Nodes.Count <= 1))
         {
             return "LastAutumn_HeatNoPipe".Translate();
         }
@@ -620,7 +622,7 @@ public sealed class HeatingNetwork : MapComponent
             nodes.Add(node);
         }
 
-        if (node is Building_HeatingPipe)
+        if (node.IsPipe)
             PipeCount++;
         pendingNodes.Add(node);
         MarkAffectedNetworks(node);
@@ -654,7 +656,7 @@ public sealed class HeatingNetwork : MapComponent
             }
         }
 
-        if (node is Building_HeatingPipe)
+        if (node.IsPipe)
             PipeCount--;
         return true;
     }
@@ -801,7 +803,7 @@ public sealed class HeatingNetwork : MapComponent
 
     private ConsumerSupplyInfo ComputeConsumerInfoInNetwork(Building_HeatConsumer consumer, PipeNetwork network, NetworkSnapshot snapshot)
     {
-        bool hasNetwork = network != null && network.Nodes.Count > 1;
+        bool hasNetwork = network != null && (network.Nodes.Count > 1 || consumer.IsPipe);
         bool hasHeatSource = hasNetwork && network.Sources.Count > 0;
         float networkAvailable = hasNetwork ? snapshot.AvailableSupply : 0f;
         float networkFraction = hasNetwork ? snapshot.SupplyFraction : 0f;
@@ -1106,7 +1108,8 @@ public sealed class HeatingNetwork : MapComponent
                     {
                         network.Consumers.Add(consumer);
                     }
-                    else if (node is Building_HeatingPipe)
+
+                    if (node.IsPipe)
                     {
                         network.PipeCount++;
                     }

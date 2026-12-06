@@ -243,6 +243,50 @@
     </graphicData>
   </ThingDef>
 
+  <!-- Snow-melt heating pipe construction cost, durability, heat demand, and snow-melt rate are placeholders. -->
+  <ThingDef ParentName="LastAutumn_HeatingPipeBase">
+    <defName>LastAutumn_SnowMeltHeatingPipe</defName>
+    <label>snow-melt heating pipe</label>
+    <description>A vented heating pipe that carries heat through a pipe network while radiating warmth to melt snow within a 3×3 area. Can be switched off when not needed.</description>
+    <thingClass>LastAutumn.Building_SnowMeltHeatingPipe</thingClass>
+    <uiOrder>3165</uiOrder>
+    <uiIconPath>Things/Building/LastAutumn/Pipes/SnowMeltHeatingPipe_Horizontal</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Things/Building/LastAutumn/Pipes/SnowMeltHeatingPipe_Horizontal</texPath>
+      </blueprintGraphicData>
+    </building>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/Pipes/SnowMeltHeatingPipe_Horizontal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>75</MaxHitPoints>
+      <WorkToBuild>80</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Flickable">
+        <commandTexture>UI/Commands/DesirePower</commandTexture>
+        <commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey>
+        <commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="LastAutumn.HeatingPipeGraphic">
+        <verticalTexture>Things/Building/LastAutumn/Pipes/SnowMeltHeatingPipe_Vertical</verticalTexture>
+        <junctionTexturePrefix>Things/Building/LastAutumn/Pipes/SnowMeltHeatingPipe_Junction</junctionTexturePrefix>
+      </li>
+      <li Class="LastAutumn.SnowMeltPipeProperties">
+        <heatRequiredPerSecond>2</heatRequiredPerSecond>
+        <snowMeltPerSecond>0.02</snowMeltPerSecond>
+        <meltRadius>1</meltRadius>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <ThingDef Name="LastAutumn_AdvancedRadiatorBase" ParentName="LastAutumn_RadiatorBase" Abstract="True">
     <description>An improved finned radiator that draws heat from a heating pipe network to warm rooms more effectively.</description>
     <researchPrerequisites Inherit="False">

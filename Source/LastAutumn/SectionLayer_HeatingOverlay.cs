@@ -122,5 +122,5 @@ public sealed class Designator_DeconstructHeatingPipe : Designator_Deconstruct
     public override bool Visible => Find.CurrentMap?.GetComponent<HeatingNetwork>().PipeCount > 0;
 
     public override AcceptanceReport CanDesignateThing(Thing thing) =>
-        thing is Building_HeatingPipe ? base.CanDesignateThing(thing) : AcceptanceReport.WasRejected;
+        thing is Building_HeatingNode { IsPipe: true } ? base.CanDesignateThing(thing) : AcceptanceReport.WasRejected;
 }

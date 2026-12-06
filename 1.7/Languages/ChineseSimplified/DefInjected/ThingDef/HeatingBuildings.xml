@@ -14,6 +14,8 @@
   <LastAutumn_HeatingPipe.description>包裹着保温层的蒸汽管道，将能量塔与蒸汽枢纽的热量输送至各处用热设施。可与地下供暖管道混接。</LastAutumn_HeatingPipe.description>
   <LastAutumn_HeatingPipeUnderground.label>地下供暖管道</LastAutumn_HeatingPipeUnderground.label>
   <LastAutumn_HeatingPipeUnderground.description>深埋于地表之下的供暖管道，既不影响美观也免受战火波及。可与普通供暖管道混接。</LastAutumn_HeatingPipeUnderground.description>
+  <LastAutumn_SnowMeltHeatingPipe.label>融雪供热管道</LastAutumn_SnowMeltHeatingPipe.label>
+  <LastAutumn_SnowMeltHeatingPipe.description>带有散热结构的供暖管道，在输送热量的同时持续融化周围 3×3 范围内的积雪。不需要时可通过开关关闭。</LastAutumn_SnowMeltHeatingPipe.description>
   <LastAutumn_AdvancedCastRadiatorSmall.label>高级铸铁暖气片（1×1）</LastAutumn_AdvancedCastRadiatorSmall.label>
   <LastAutumn_AdvancedCastRadiatorSmall.description>采用改良翅片结构的高效铸铁暖气片，接通供暖管道后能更迅猛地为房间升温。</LastAutumn_AdvancedCastRadiatorSmall.description>
   <LastAutumn_AdvancedCastRadiatorLong.label>高级铸铁暖气片（1×2）</LastAutumn_AdvancedCastRadiatorLong.label>
