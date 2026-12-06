@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CulvertLampName>涵洞口留一盏灯</LastAutumn_CulvertLampName>
+  <LastAutumn_CulvertLampSurvivorOpening>在涵洞干过活的工人托下一班帮一个小忙：别让出去的人摸着黑找回家的路。</LastAutumn_CulvertLampSurvivorOpening>
+  <LastAutumn_CulvertLampMemorialOpening>白幕散去，夜班工人提出一个请求：在旧涵洞口留盏灯，给那些没能走回来的人。</LastAutumn_CulvertLampMemorialOpening>
+  <LastAutumn_CulvertLampInstructions>在标记点 {0} 格内露天建造一座烧煤信号灯，加煤并连续点亮 {1} 小时。任务结束后，它仍可用作不依赖电网的照明。</LastAutumn_CulvertLampInstructions>
+  <LastAutumn_CulvertLampProgress>连续点亮：{0}/{1} 小时。更换灯、加盖屋顶或熄灭都会重新计时。</LastAutumn_CulvertLampProgress>
+  <LastAutumn_CulvertLampFull>{0} 在灯下系上两枚黄铜牌，纪念那晚被抬回来的两个人。下一班摸黑走到对岸，回头仍然能看见灯光。</LastAutumn_CulvertLampFull>
+  <LastAutumn_CulvertLampPartial>{0} 把一枚备用的轮班牌挂在灯罩旁：“这枚不是我的。”下一班沿旧路出发，把那块牌留在原处。</LastAutumn_CulvertLampPartial>
+  <LastAutumn_CulvertLampMemorial>没人往灯上刻名字。工人们添满煤，标好安全的过路点，再把路让给接班的人。</LastAutumn_CulvertLampMemorial>
+</LanguageData>

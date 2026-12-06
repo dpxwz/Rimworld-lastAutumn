@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CulvertLampName>Keep a light at the culvert</LastAutumn_CulvertLampName>
+  <LastAutumn_CulvertLampSurvivorOpening>The people who worked that culvert have asked the next shift for a small favor: don't send anyone back out there without a light to follow.</LastAutumn_CulvertLampSurvivorOpening>
+  <LastAutumn_CulvertLampMemorialOpening>When the weather clears, the night shift makes a request of its own. Put a light by the old culvert, for everyone whose boots stopped there.</LastAutumn_CulvertLampMemorialOpening>
+  <LastAutumn_CulvertLampInstructions>Build a coal signal lamp outdoors within {0} tiles of the marked site, fuel it with coal, and keep it alight for {1} hours. You can keep using the lamp afterward as an off-grid light.</LastAutumn_CulvertLampInstructions>
+  <LastAutumn_CulvertLampProgress>Consecutive hours lit: {0}/{1}. Moving, roofing, or extinguishing the lamp resets the vigil.</LastAutumn_CulvertLampProgress>
+  <LastAutumn_CulvertLampFull>{0} ties two brass tabs beneath the lamp: one for each worker the colony carried home. Then the next shift tests the path in the dark. From the far bank, they can still see the light.</LastAutumn_CulvertLampFull>
+  <LastAutumn_CulvertLampPartial>{0} hangs a spare shift tag beside the glass. “This one isn't mine.” The next team takes up the old route, leaving the second tag in place.</LastAutumn_CulvertLampPartial>
+  <LastAutumn_CulvertLampMemorial>No one puts a name on the lamp. The workers simply top up the coal, mark the safe crossing, and make room for whoever takes the next shift.</LastAutumn_CulvertLampMemorial>
+</LanguageData>

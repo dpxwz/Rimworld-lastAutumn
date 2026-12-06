@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_CulvertLamp</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>true</endOnColonyMove>
+    <root Class="LastAutumn.QuestNode_CulvertLamp" />
+  </QuestScriptDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_CulvertSignalLamp</defName>
+    <label>coal signal lamp</label>
+    <description>A glass-shielded coal lantern with a broad reflector. It keeps paths and work yards lit without electricity, even in rain or snow.</description>
+    <thingClass>Building</thingClass>
+    <tickerType>Normal</tickerType>
+    <placeWorkers><li>PlaceWorker_GlowRadius</li></placeWorkers>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/CulvertLamp/CulvertLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2801</uiOrder>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>20</pathCost>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases><MaxHitPoints>105</MaxHitPoints><Flammability>0.2</Flammability><WorkToBuild>850</WorkToBuild><Beauty>1</Beauty></statBases>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <costList><Steel>28</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <researchPrerequisites><li>LastAutumn_BasicCoalMining</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>3</fuelConsumptionRate>
+        <fuelCapacity>12</fuelCapacity>
+        <fuelFilter><thingDefs><li>LastAutumn_Coal</li></thingDefs></fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>11</glowRadius>
+        <glowColor>(207,174,107,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>LastAutumn_CulvertLightKept</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a light left burning</label>
+        <description>Whatever happened out there, the next shift will have a light to follow home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

@@ -76,6 +76,8 @@ public sealed class QuestPart_WhiteoutRescue : QuestPartActivable
     internal IntVec3 entry;
     internal List<Pawn> crew = new();
     private List<Pawn> settled = new();
+    internal int SettledCount => settled.Count;
+    internal Pawn LivingWitness => settled.Find(pawn => pawn != null && !pawn.Dead);
     private int deadline = -1;
 
     public override string DescriptionPart => quest.State == QuestState.Ongoing && deadline >= 0
@@ -185,6 +187,7 @@ public sealed class QuestPart_WhiteoutRescue : QuestPartActivable
     private void Resolve()
     {
         ReleaseUnsettled();
+        Current.Game.GetComponent<LastAutumnCampaign>()?.RecordCulvertRescue(home, entry, SettledCount, LivingWitness);
         TaggedString result = settled.Count == crew.Count ? "LastAutumn_WhiteoutRescueFull".Translate() :
             settled.Count > 0 ? "LastAutumn_WhiteoutRescuePartial".Translate(settled.Count) :
             "LastAutumn_WhiteoutRescueNone".Translate();
