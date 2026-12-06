@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="MedicalTendSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MedicalTendSpeed"]/parts</xpath>
+      <value><li Class="LastAutumn.StatPart_CivicWard"/></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MedicalTendSpeed"]</xpath>
+      <value><parts><li Class="LastAutumn.StatPart_CivicWard"/></parts></value>
+    </nomatch>
+  </Operation>
+</Patch>

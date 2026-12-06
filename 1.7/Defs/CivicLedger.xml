@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_CivicNoticeboard</defName>
+    <label>settlement noticeboard</label>
+    <description>A brass-cornered board with a writing ledge. The independent settlement records its votes and posts its current work roster here.</description>
+    <thingClass>LastAutumn.Building_CivicNoticeboard</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <size>(1, 1)</size><rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><pathCost>24</pathCost>
+    <graphicData><texPath>Things/Building/LastAutumn/CivicNoticeboard/CivicNoticeboard</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.22, 1.25)</drawSize></graphicData>
+    <statBases><MaxHitPoints>80</MaxHitPoints><WorkToBuild>850</WorkToBuild><Flammability>0.8</Flammability></statBases>
+    <costList><WoodLog>25</WoodLog><Steel>8</Steel></costList>
+  </ThingDef>
+  <JobDef>
+    <defName>LastAutumn_CivicSign</defName>
+    <driverClass>LastAutumn.JobDriver_CivicVote</driverClass>
+    <reportString>recording a vote at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <QuestScriptDef>
+    <defName>LastAutumn_CivicLedger</defName><randomlySelectable>false</randomlySelectable><autoAccept>true</autoAccept><endOnColonyMove>true</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_CivicLedger"/>
+  </QuestScriptDef>
+</Defs>

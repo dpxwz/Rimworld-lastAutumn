@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CivicLedgerName>When the third name is written</LastAutumn_CivicLedgerName>
+  <LastAutumn_CivicLedgerDescription>Since the signing, someone has kept shifting the empty chairs back to the table. This morning a mechanic and an orderly have left competing rosters on it. They both want the same spare shift. The mechanic promises lower coal use if the shift stays with the tower; the orderly wants a clean, stocked ward ready before the next casualty comes through.\n\nBuild a settlement noticeboard. Order {0} different adult colonists to cast one ballot apiece. The majority sets the standing roster: the engine crew gives the tower {1} better fuel efficiency, or the ward crew gives home-site colonists {2} faster tending. The roster is permanent. A signature cannot be changed.</LastAutumn_CivicLedgerDescription>
+  <LastAutumn_CivicBoardIdle>A place to post the settlement's work roster.</LastAutumn_CivicBoardIdle>
+  <LastAutumn_CivicProgress>Engine crew: {0}. Ward crew: {1}. Ballots recorded: {2}/{3}.</LastAutumn_CivicProgress>
+  <LastAutumn_CivicVoteEngine>Sign for the engine crew</LastAutumn_CivicVoteEngine>
+  <LastAutumn_CivicVoteWard>Sign for the ward crew</LastAutumn_CivicVoteWard>
+  <LastAutumn_CivicAlreadyVoted>Vote already recorded.</LastAutumn_CivicAlreadyVoted>
+  <LastAutumn_CivicVoteLogged>{0} cast a ballot ({1}/{2}).</LastAutumn_CivicVoteLogged>
+  <LastAutumn_CivicEngineStatus>Standing roster: engine crew (+{0} tower fuel efficiency).</LastAutumn_CivicEngineStatus>
+  <LastAutumn_CivicWardStatus>Standing roster: ward crew (+{0} medical tend speed on the home site).</LastAutumn_CivicWardStatus>
+  <LastAutumn_CivicEngineEnding>The mechanic left the winning roster on the board and carried the losing sheet to the infirmary herself. The orderly read it, folded it, and asked if the night shift could leave her a kettle of hot water. The next evening there were two kettles by the ward door. The spare shift belongs to the tower, and it will keep watch over the boiler and its seals.</LastAutumn_CivicEngineEnding>
+  <LastAutumn_CivicWardEnding>The orderly read the third name aloud. The mechanic left without a word and was back before the change of shift with a wheeled tool chest. She unloaded the spanners and marked three drawers Bandages, Splints, and Clean. The spare shift belongs to the ward. Whoever is on duty stocks the drawers before putting on their own coat.</LastAutumn_CivicWardEnding>
+</LanguageData>

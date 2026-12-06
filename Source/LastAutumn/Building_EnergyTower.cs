@@ -280,6 +280,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
         var charterStatus = campaign?.CrownCharterInspectStatus ?? campaign?.AssemblyInspectStatus ?? campaign?.IndependentCompactInspectStatus;
         if (charterStatus != null)
             status += "\n" + charterStatus;
+        if (campaign?.CivicMandateStatus is { } civicStatus)
+            status += "\n" + civicStatus;
         if (ConnectsToHeatingNetwork)
         {
             status += "\n" + (IsManualHeatOutput

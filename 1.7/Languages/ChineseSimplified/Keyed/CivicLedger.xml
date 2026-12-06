@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CivicLedgerName>《第三个名字》</LastAutumn_CivicLedgerName>
+  <LastAutumn_CivicLedgerDescription>签约之后，总有人把空椅子重新推回桌边。今天早上，机修工和护工把两份排班表摊在桌上，都想争取仅剩的一个空班。机修工说，留人守锅炉能省煤；护工想在下一批伤员到来之前，把病房收拾干净、备齐东西。\n\n建造一块工地告示板，让 {0} 名不同的成年殖民者各投一票。按多数票确定常设班次：炉房班让能源塔燃料效率提高 {1}；病房班让本工地殖民者的照料速度提高 {2}。结果永久生效，签下的票不能改。</LastAutumn_CivicLedgerDescription>
+  <LastAutumn_CivicBoardIdle>用来张贴工地的排班表。</LastAutumn_CivicBoardIdle>
+  <LastAutumn_CivicProgress>炉房班：{0} 票。病房班：{1} 票。已登记 {2}/{3} 人。</LastAutumn_CivicProgress>
+  <LastAutumn_CivicVoteEngine>投给炉房班</LastAutumn_CivicVoteEngine>
+  <LastAutumn_CivicVoteWard>投给病房班</LastAutumn_CivicVoteWard>
+  <LastAutumn_CivicAlreadyVoted>这名殖民者已经投过票。</LastAutumn_CivicAlreadyVoted>
+  <LastAutumn_CivicVoteLogged>{0} 已投票（{1}/{2}）。</LastAutumn_CivicVoteLogged>
+  <LastAutumn_CivicEngineStatus>常设炉房班（能源塔燃料效率 +{0}）。</LastAutumn_CivicEngineStatus>
+  <LastAutumn_CivicWardStatus>常设病房班（在本工地照料速度 +{0}）。</LastAutumn_CivicWardStatus>
+  <LastAutumn_CivicEngineEnding>机修工把胜出的排班贴在板上，亲自把另一张送去病房。护工读完，把纸折好，问夜班能不能给她留壶热水。第二天晚上，病房门口摆了两壶。空班留给炉房，从此有人专门盯着锅炉和密封件。</LastAutumn_CivicEngineEnding>
+  <LastAutumn_CivicWardEnding>护工念出第三个名字。机修工没说话，转身走了。交班前，她推着工具柜回来，卸下扳手，在三个抽屉上写好：绷带、夹板、洁净。空班留给病房。现在值班的人会先把抽屉装满，再去穿自己的外套。</LastAutumn_CivicWardEnding>
+</LanguageData>

@@ -14,7 +14,7 @@ public sealed partial class LastAutumnCampaign : IEnergyTowerEfficiencyModifier
     internal const float CrownEngineerEfficiency = 1.12f;
 
     float IEnergyTowerEfficiencyModifier.EfficiencyMultiplier =>
-        crownCharterSigned ? CrownEngineerEfficiency : 1f;
+        (crownCharterSigned ? CrownEngineerEfficiency : 1f) * CivicEngineEfficiency;
 
     internal string CrownCharterInspectStatus =>
         crownCharterSigned ? "LastAutumn_CrownCharterTower".Translate().RawText : null;
