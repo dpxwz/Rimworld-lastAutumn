@@ -28,41 +28,41 @@
     </linearGradient>
   </defs>
   <g id="saddles">
-    <g transform="translate(58.56 106)">
-      <path d="M-6.0 -11 L6.0 -11 L9.0 0 L9.0 3 L-9.0 3 L-9.0 0Z" fill="#625f50" stroke="#272a28" stroke-width="1.7" />
-      <path d="M-8.0 .2 H8.0" fill="none" stroke="#929080" stroke-width="1.2" />
-      <path d="M-5.0 -9 L-7.0 -1 L-4.0 -1 L-2.0 -9Z" fill="#807e6c" stroke="none" stroke-width="1" />
+    <path d="M8 110 H245 L247 121 L245 125 H8 L6 121Z" fill="#595b4e" stroke="#272a28" stroke-width="1.8" />
+    <path d="M8 121 H245" fill="none" stroke="#868674" stroke-width="1.2" />
+    <g transform="translate(54.67 122)">
+      <path d="M-7.0 -11 L7.0 -11 L10.0 0 L10.0 3 L-10.0 3 L-10.0 0Z" fill="#625f50" stroke="#272a28" stroke-width="1.7" />
+      <path d="M-9.0 .2 H9.0" fill="none" stroke="#929080" stroke-width="1.2" />
+      <path d="M-6.0 -9 L-8.0 -1 L-5.0 -1 L-3.0 -9Z" fill="#807e6c" stroke="none" stroke-width="1" />
     </g>
-    <path d="M48.56 86 Q58.56 89 68.56 86 L65.56 101 L51.56 101Z" fill="#52594f" stroke="#272a28" stroke-width="1.6" />
-    <g transform="translate(197.44 106)">
-      <path d="M-6.0 -11 L6.0 -11 L9.0 0 L9.0 3 L-9.0 3 L-9.0 0Z" fill="#625f50" stroke="#272a28" stroke-width="1.7" />
-      <path d="M-8.0 .2 H8.0" fill="none" stroke="#929080" stroke-width="1.2" />
-      <path d="M-5.0 -9 L-7.0 -1 L-4.0 -1 L-2.0 -9Z" fill="#807e6c" stroke="none" stroke-width="1" />
+    <g transform="translate(198.82 122)">
+      <path d="M-7.0 -11 L7.0 -11 L10.0 0 L10.0 3 L-10.0 3 L-10.0 0Z" fill="#625f50" stroke="#272a28" stroke-width="1.7" />
+      <path d="M-9.0 .2 H9.0" fill="none" stroke="#929080" stroke-width="1.2" />
+      <path d="M-6.0 -9 L-8.0 -1 L-5.0 -1 L-3.0 -9Z" fill="#807e6c" stroke="none" stroke-width="1" />
     </g>
-    <path d="M187.44 86 Q197.44 89 207.44 86 L204.44 101 L190.44 101Z" fill="#52594f" stroke="#272a28" stroke-width="1.6" />
   </g>
   <g id="shell">
-    <path d="M18 29 H238 C245 29 249 42 249 61 C249 83 246 98 238 99 H18 C11 99 7 86 7 64 C7 43 10 31 18 29Z" fill="url(#galvanized)" stroke="#272a28" stroke-width="2.7" />
-    <path d="M20 30 Q9 61 20 98" fill="none" stroke="#535c52" stroke-width="1.65" />
-    <path d="M236 30 Q247 61 236 98" fill="none" stroke="#535c52" stroke-width="1.65" />
-    <path d="M55.56 29.4 H61.56 Q59.46 63 61.56 98.7 H55.56 Q53.56 63 55.56 29.4Z" fill="url(#iron)" stroke="#4d564d" stroke-width="1.15" />
-    <path d="M56.96 33 Q55.46 51 55.660000000000004 62" fill="none" stroke="#b1b2a2" stroke-width="0.95" />
-    <path d="M194.44 29.4 H200.44 Q198.34 63 200.44 98.7 H194.44 Q192.44 63 194.44 29.4Z" fill="url(#iron)" stroke="#4d564d" stroke-width="1.15" />
-    <path d="M195.84 33 Q194.34 51 194.54 62" fill="none" stroke="#b1b2a2" stroke-width="0.95" />
-    <path d="M117.92 30 Q114.92 64 117.92 98" fill="none" stroke="#687267" stroke-width="1" />
-    <path d="M119.52 42 Q118.42 51 118.32000000000001 59" fill="none" stroke="#bcc0ae" stroke-width="0.8" />
-    <path d="M160.2 30.4 H174.2 Q172.6 61 174.2 97.6 H160.2 Q158.89999999999998 59 160.2 30.4Z" fill="url(#enamel)" stroke="none" stroke-width="1" />
-    <g transform="translate(166.6 66) scale(0.92)">
+    <path d="M12 3.6 H241 C249 3.6 250.5 16 250.5 60 C250.5 102 249 117 241 118 H12 C4 118 2.5 102 2.5 63 C2.5 21 4 5 12 3.6Z" fill="url(#galvanized)" stroke="#272a28" stroke-width="2.7" />
+    <path d="M14 4.4 Q3 60 14 117" fill="none" stroke="#535c52" stroke-width="1.65" />
+    <path d="M239 4.4 Q250 60 239 117" fill="none" stroke="#535c52" stroke-width="1.65" />
+    <path d="M51.67 4 H57.67 Q55.57 63 57.67 117.4 H51.67 Q49.67 63 51.67 4Z" fill="url(#iron)" stroke="#4d564d" stroke-width="1.15" />
+    <path d="M53.07 9 Q51.57 36 51.77 52" fill="none" stroke="#b1b2a2" stroke-width="0.95" />
+    <path d="M195.82 4 H201.82 Q199.72 63 201.82 117.4 H195.82 Q193.82 63 195.82 4Z" fill="url(#iron)" stroke="#4d564d" stroke-width="1.15" />
+    <path d="M197.22 9 Q195.72 36 195.92 52" fill="none" stroke="#b1b2a2" stroke-width="0.95" />
+    <path d="M116.29 4.6 Q113.29 62 116.29 117" fill="none" stroke="#687267" stroke-width="1" />
+    <path d="M117.89 22 Q116.79 36 116.69000000000001 49" fill="none" stroke="#bcc0ae" stroke-width="0.8" />
+    <path d="M160.44 5 H174.44 Q172.84 61 174.44 116.5 H160.44 Q159.14 59 160.44 5Z" fill="url(#enamel)" stroke="none" stroke-width="1" />
+    <g transform="translate(166.84 66) scale(0.92)">
       <path d="M0 -6 C-1.5 -2.7 -4.4 -.2 -4.4 2.1 C-4.4 7.3 4.3 7.4 4.3 2.3 C4.3 .1 1.6 -3.5 0 -6Z" fill="#c6cfbc" stroke="none" stroke-width="1" />
       <path d="M-2.5 2.1 Q-2.7 3.8 -1.2 4.2" fill="none" stroke="#859995" stroke-width="0.85" />
     </g>
-    <path d="M162.2 45 l2 .2 m6 34 l1 .2" fill="none" stroke="#a5ada0" stroke-width="0.95" />
-    <path d="M82.08 68 l4 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
-    <path d="M89.92 69.4 l2 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
-    <path d="M130.24 86 l5 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
-    <path d="M215.36 53 l2 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
-    <path d="M92.52 41 q5 -1 10 -.6" fill="none" stroke="#c1c3b5" stroke-width="1.15" />
-    <g id="filler-hatch" transform="translate(173.92 36)">
+    <path d="M162.44 45 l2 .2 m6 34 l1 .2" fill="none" stroke="#a5ada0" stroke-width="0.95" />
+    <path d="M79.09 68 l4 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
+    <path d="M87.22 69.4 l2 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
+    <path d="M129.07 86 l5 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
+    <path d="M217.43 53 l2 -.4" fill="none" stroke="#747f73" stroke-width="0.85" />
+    <path d="M90.04 41 q5 -1 10 -.6" fill="none" stroke="#c1c3b5" stroke-width="1.15" />
+    <g id="filler-hatch" transform="translate(174.41 19)">
       <ellipse cx="1.5" cy="2" rx="13.1" ry="7.3" fill="#555e56" stroke="none" stroke-width="1" />
       <path d="M-12 -2 Q-11 -8 0 -8 Q10 -8 12 -3 L12 1 C12 9 -12 9 -12 1Z" fill="#626961" stroke="#272a28" stroke-width="1.65" />
       <ellipse cx="0" cy="-2.5" rx="12" ry="6.1" fill="#a6aa9d" stroke="#272a28" stroke-width="1.3" />
@@ -71,13 +71,13 @@
       <path d="M-5 -2.6 L-5 -5.4 Q-5.1 -7 -3.6 -7.2 L3.3 -7.2 Q4.9 -7 4.9 -5.6 L4.9 -3.1 L2.8 -3 L2.6 -5 L-2.7 -5 L-2.8 -2.6Z" fill="#786e56" stroke="#272a28" stroke-width="0.95" />
       <path d="M-3.7 -6.5 L2.7 -6.5" fill="none" stroke="#c1ad86" stroke-width="0.8" />
     </g>
-    <g id="air-vent" transform="translate(80.96 34)">
+    <g id="air-vent" transform="translate(77.93 16)">
       <ellipse cx="1" cy="1" rx="5.1" ry="2.8" fill="#596159" stroke="none" stroke-width="1" />
       <path d="M-3.2 0 V-5.5 H3.2 V0 Q.3 2.1 -3.2 0Z" fill="#646b61" stroke="#272a28" stroke-width="1.05" />
       <ellipse cx="0" cy="-5.3" rx="4.4" ry="2.25" fill="#999d8e" stroke="#272a28" stroke-width="1.2" />
     </g>
   </g>
-  <g id="outlet" transform="translate(238.88 81) scale(1 1)">
+  <g id="outlet" transform="translate(239.5 96) scale(1 1)">
     <path d="M3 -3 H9 Q13 -3 13 1 V8 H9 V2 H3Z" fill="#858776" stroke="#272a28" stroke-width="1.6" />
     <path d="M2 -5 L5 -5 L5 4 L2 5Z" fill="#7a7763" stroke="#272a28" stroke-width="1.1" />
     <path d="M8 6 H14 V9.5 H8Z" fill="#938d77" stroke="#272a28" stroke-width="1.1" />
