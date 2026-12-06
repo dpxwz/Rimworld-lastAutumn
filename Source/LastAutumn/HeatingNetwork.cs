@@ -178,6 +178,8 @@ public sealed class HeatingNetwork : MapComponent
         public readonly List<Building_HeatSource> Sources = new();
         public readonly List<Building_HeatConsumer> Consumers = new();
         public readonly List<Building_EnergyTower> Towers = new();
+        public readonly List<Building_SteamAccumulator> Accumulators = new();
+        public bool HasSupplyDevice => Sources.Count > 0 || Accumulators.Count > 0;
         public int PipeCount;
         public float FixedSupply;
         public float ActualSupply;
@@ -323,6 +325,8 @@ public sealed class HeatingNetwork : MapComponent
                     ? OverlayDeviceTone.SourceActive
                     : OverlayDeviceTone.SourceOffline,
                 Building_HeatConsumer consumer => GetConsumerDeviceTone(GetConsumerSupplyInfo(consumer)),
+                Building_SteamAccumulator accumulator => accumulator.AvailableDischarge > HeatEpsilon
+                    ? OverlayDeviceTone.SourceActive : OverlayDeviceTone.ConsumerInactive,
                 _ => OverlayDeviceTone.ConsumerInactive
             };
 
@@ -340,7 +344,7 @@ public sealed class HeatingNetwork : MapComponent
     public bool IsConnected(Building_HeatingNode node)
     {
         RebuildChangedNetworks();
-        return nodeNetworks.TryGetValue(node, out PipeNetwork network) && network.Sources.Count > 0;
+        return nodeNetworks.TryGetValue(node, out PipeNetwork network) && network.HasSupplyDevice;
     }
 
     internal bool TryGetNetworkSnapshot(Building_HeatingNode node, out NetworkSnapshot snapshot)
@@ -363,7 +367,7 @@ public sealed class HeatingNetwork : MapComponent
             return new ConsumerSupplyInfo(ConsumerSupplyState.NoPipe, 0f, 0f, 0f, 0f, false, false, false);
 
         bool hasNetwork = nodeNetworks.TryGetValue(consumer, out PipeNetwork network) && network.Nodes.Count > 1;
-        bool hasHeatSource = hasNetwork && network.Sources.Count > 0;
+        bool hasHeatSource = hasNetwork && network.HasSupplyDevice;
         NetworkSnapshot snapshot = hasNetwork ? ComputeSnapshot(network) : default;
         float networkAvailable = hasNetwork ? snapshot.AvailableSupply : 0f;
         float networkFraction = hasNetwork ? snapshot.SupplyFraction : 0f;
@@ -508,11 +512,11 @@ public sealed class HeatingNetwork : MapComponent
 
         foreach (PipeNetwork network in networks)
         {
-            if (network.Sources.Count == 0 && network.Consumers.Count == 0)
+            if (!network.HasSupplyDevice && network.Consumers.Count == 0)
                 continue;
 
             // Single isolated consumer with no pipe attached -> collect into unconnected group.
-            if (network.Nodes.Count == 1 && network.Consumers.Count == 1 && network.Sources.Count == 0)
+            if (network.Nodes.Count == 1 && network.Consumers.Count == 1 && !network.HasSupplyDevice)
             {
                 Building_HeatConsumer lonely = network.Consumers[0];
                 isolatedConsumers.Add(lonely);
@@ -522,7 +526,8 @@ public sealed class HeatingNetwork : MapComponent
 
             NetworkSnapshot snapshot = ComputeSnapshot(network);
             Building_HeatingNode anchor = network.Towers.Count > 0 ? network.Towers[0]
-                : network.Sources.Count > 0 ? network.Sources[0] : network.Consumers[0];
+                : network.Sources.Count > 0 ? network.Sources[0]
+                : network.Accumulators.Count > 0 ? network.Accumulators[0] : network.Consumers[0];
             entries.Add(new NetworkOverviewEntry(
                 snapshot,
                 new List<Building_HeatSource>(network.Sources),
@@ -679,17 +684,6 @@ public sealed class HeatingNetwork : MapComponent
                     actualSupply += energyTower.ConsumeCoalForHeatDemand(energyTower.ManualHeatOutputPerSecond);
             }
 
-            if (network.Consumers.Count == 0)
-            {
-                foreach (Building_EnergyTower energyTower in network.Towers)
-                {
-                    if (!energyTower.IsManualHeatOutput)
-                        energyTower.ResetCurrentOutput();
-                }
-                network.ActualSupply = actualSupply;
-                continue;
-            }
-
             activeConsumers.Clear();
             foreach (Building_HeatConsumer consumer in network.Consumers)
             {
@@ -706,6 +700,30 @@ public sealed class HeatingNetwork : MapComponent
                     continue;
                 float needed = Mathf.Max(0f, network.Demand - actualSupply);
                 actualSupply += energyTower.ConsumeCoalForHeatDemand(needed);
+            }
+
+            // Preserve existing auto-tower behavior: it is asked only for live demand.
+            // Tanks share the same surplus or shortfall sequentially, never their own output.
+            float residual = actualSupply - network.Demand;
+            if (residual > 0f)
+            {
+                foreach (Building_SteamAccumulator accumulator in network.Accumulators)
+                {
+                    residual -= accumulator.Charge(residual);
+                    if (residual <= 0f)
+                        break;
+                }
+            }
+            else if (residual < 0f)
+            {
+                foreach (Building_SteamAccumulator accumulator in network.Accumulators)
+                {
+                    float output = accumulator.Discharge(-residual);
+                    actualSupply += output;
+                    residual += output;
+                    if (residual >= 0f)
+                        break;
+                }
             }
 
             network.ActualSupply = actualSupply;
@@ -787,6 +805,10 @@ public sealed class HeatingNetwork : MapComponent
             {
                 tone = GetConsumerDeviceTone(ComputeConsumerInfoInNetwork(consumer, network, snapshot));
             }
+            else if (node is Building_SteamAccumulator accumulator && accumulator.AvailableDischarge > HeatEpsilon)
+            {
+                tone = OverlayDeviceTone.SourceActive;
+            }
             else
             {
                 tone = OverlayDeviceTone.ConsumerInactive;
@@ -802,7 +824,7 @@ public sealed class HeatingNetwork : MapComponent
     private ConsumerSupplyInfo ComputeConsumerInfoInNetwork(Building_HeatConsumer consumer, PipeNetwork network, NetworkSnapshot snapshot)
     {
         bool hasNetwork = network != null && network.Nodes.Count > 1;
-        bool hasHeatSource = hasNetwork && network.Sources.Count > 0;
+        bool hasHeatSource = hasNetwork && network.HasSupplyDevice;
         float networkAvailable = hasNetwork ? snapshot.AvailableSupply : 0f;
         float networkFraction = hasNetwork ? snapshot.SupplyFraction : 0f;
 
@@ -863,9 +885,21 @@ public sealed class HeatingNetwork : MapComponent
 
         float currentSupply = fixedSupply + Mathf.Min(autoTowerAvailable, Mathf.Max(0f, currentDemand - fixedSupply));
 
+        // Read-only preview; inspecting never changes the stored reserve.
+        float deficit = Mathf.Max(0f, currentDemand - currentSupply);
+        foreach (Building_SteamAccumulator accumulator in network.Accumulators)
+        {
+            float output = Mathf.Min(deficit, accumulator.AvailableDischarge);
+            currentSupply += output;
+            availableSupply += output;
+            deficit -= output;
+            if (deficit <= 0f)
+                break;
+        }
+
         NetworkHealthState health;
         float fraction;
-        if (network.Sources.Count == 0)
+        if (!network.HasSupplyDevice)
         {
             health = NetworkHealthState.NoSource;
             fraction = 0f;
@@ -1105,6 +1139,10 @@ public sealed class HeatingNetwork : MapComponent
                     else if (node is Building_HeatConsumer consumer)
                     {
                         network.Consumers.Add(consumer);
+                    }
+                    else if (node is Building_SteamAccumulator accumulator)
+                    {
+                        network.Accumulators.Add(accumulator);
                     }
                     else if (node is Building_HeatingPipe)
                     {
