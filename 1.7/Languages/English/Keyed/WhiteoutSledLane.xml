@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutSledLaneName>Follow the stakes home</LastAutumn_WhiteoutSledLaneName>
+  <LastAutumn_WhiteoutSledLaneDescription>The track crew pulled a signal sled out of the flooded culvert. One runner is bent. They can drag it as far as your boundary, but the last stretch drifts over every time a gust comes through. “We've got three people to get home. If you can scrape a straight run to the inner stake, we'll make the rest on foot.”\n\nUse the two quest targets to locate the ends of a straight {0}-tile lane. Paint a Clear Snow area over every tile between the markers, including both ends. Keep the lane free of walls and doors. Once all {0} tiles are clear at the same time, send the all-clear from this quest within {1} hours. The crew can leave you {2} steel and {3} industrial components from the sled's spares.</LastAutumn_WhiteoutSledLaneDescription>
+  <LastAutumn_WhiteoutSledLaneSignal>Signal that the lane is clear</LastAutumn_WhiteoutSledLaneSignal>
+  <LastAutumn_WhiteoutSledLaneProgress>Clear tiles along the marked lane: {0}/{1}. Time remaining: {2}.</LastAutumn_WhiteoutSledLaneProgress>
+  <LastAutumn_WhiteoutSledLaneBlocked>The sled lane is not clear on this map. Check both markers, walls and new snow.</LastAutumn_WhiteoutSledLaneBlocked>
+  <LastAutumn_WhiteoutSledLaneExpired>The track crew turned for the old embankment. A voice on the radio says they took the long way, then reads out their own names so nobody will go back looking for them.</LastAutumn_WhiteoutSledLaneExpired>
+  <LastAutumn_WhiteoutSledLaneResult>The sled comes past the last stake on one good runner. Nobody asks if the spare pieces on the deck are worth more than the runner. Once everyone has made it to the path on the other side, the crew leaves the promised spares at the inner stake.</LastAutumn_WhiteoutSledLaneResult>
+</LanguageData>

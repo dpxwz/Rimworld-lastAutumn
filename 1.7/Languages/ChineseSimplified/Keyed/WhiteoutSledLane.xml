@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutSledLaneName>沿着木桩回家</LastAutumn_WhiteoutSledLaneName>
+  <LastAutumn_WhiteoutSledLaneDescription>养路队从灌水的涵洞里拖出了一辆信号雪橇，一根滑刃已经弯了。他们能把雪橇拖到你们工地边上，可最后一截路刮阵风就被雪埋住。「我们得送三个人回去。能不能清出一条到里侧桩子的直道？再往后我们自己走。」\n\n用任务中的两个定位标记找到直道两端。把中间含两端在内的 {0} 格全部划入扫雪区，别在路上留墙或门。{0} 格同时扫清后，在 {1} 小时内从任务面板发信。养路队会在里侧木桩留下 {2} 钢铁和 {3} 工业零部件。</LastAutumn_WhiteoutSledLaneDescription>
+  <LastAutumn_WhiteoutSledLaneSignal>发信确认雪道畅通</LastAutumn_WhiteoutSledLaneSignal>
+  <LastAutumn_WhiteoutSledLaneProgress>标记路段已扫清 {0}/{1} 格。剩余时间：{2}。</LastAutumn_WhiteoutSledLaneProgress>
+  <LastAutumn_WhiteoutSledLaneBlocked>当前地图上的雪道还没清通。检查两头的木桩，以及挡路的建筑和新积雪。</LastAutumn_WhiteoutSledLaneBlocked>
+  <LastAutumn_WhiteoutSledLaneExpired>养路队掉头走了旧堤。无线电里有人说他们改走远路，又把队员的名字念了一遍，免得还有人进雪里去找。</LastAutumn_WhiteoutSledLaneExpired>
+  <LastAutumn_WhiteoutSledLaneResult>雪橇靠着一根完好的滑刃蹭过最后一根木桩。没人问车上那几件备件值不值得换一根滑刃。等所有人都踩上另一头的路，养路队把说好的备件留在了里侧木桩。</LastAutumn_WhiteoutSledLaneResult>
+</LanguageData>
