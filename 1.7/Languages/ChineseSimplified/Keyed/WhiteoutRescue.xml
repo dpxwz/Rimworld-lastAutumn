@@ -8,4 +8,12 @@
   <LastAutumn_WhiteoutRescueFull>两名工人都上了轮班表。他们请你等雪小一点，在涵洞口多挂一盏灯，好让下一班找得到回家的路。</LastAutumn_WhiteoutRescueFull>
   <LastAutumn_WhiteoutRescuePartial>这次救援只及时救回了 {0} 名工人。新的轮班表上，为没能一起回来的同伴留了一行空白。</LastAutumn_WhiteoutRescuePartial>
   <LastAutumn_WhiteoutRescueNone>救援时限已过，没有一名工人的伤情及时稳定。涵洞的下一班再无人接替。</LastAutumn_WhiteoutRescueNone>
+  <LastAutumn_WhiteoutRescueWorkerStatus>{0}：{1}</LastAutumn_WhiteoutRescueWorkerStatus>
+  <LastAutumn_WhiteoutRescueWorkerHaul>等待救援，需要抬到医疗床</LastAutumn_WhiteoutRescueWorkerHaul>
+  <LastAutumn_WhiteoutRescueWorkerCold>病房太冷，或医疗床在室外</LastAutumn_WhiteoutRescueWorkerCold>
+  <LastAutumn_WhiteoutRescueWorkerTend>已经保暖，仍需包扎</LastAutumn_WhiteoutRescueWorkerTend>
+  <LastAutumn_WhiteoutRescueWorkerChecking>正在确认伤情是否稳定</LastAutumn_WhiteoutRescueWorkerChecking>
+  <LastAutumn_WhiteoutRescueWorkerStable>伤情已稳定</LastAutumn_WhiteoutRescueWorkerStable>
+  <LastAutumn_WhiteoutRescueWorkerLost>已不在救援现场</LastAutumn_WhiteoutRescueWorkerLost>
+  <LastAutumn_WhiteoutRescueWorkerCarrying>正在被抬往避难所</LastAutumn_WhiteoutRescueWorkerCarrying>
 </LanguageData>

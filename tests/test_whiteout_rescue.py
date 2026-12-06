@@ -29,3 +29,11 @@ class TestWhiteoutRescueContent(unittest.TestCase):
         self.assertDictEqual(english, args("ChineseSimplified"))
         for result in ("Full", "Partial", "None"):
             self.assertIn("LastAutumn_WhiteoutRescue" + result, english)
+
+    def test_patient_progress_includes_every_ward_and_carry_state(self):
+        for locale in ("English", "ChineseSimplified"):
+            keys = ET.parse(ROOT / "Languages" / locale / "Keyed/WhiteoutRescue.xml").getroot()
+            for state in ("Haul", "Carrying", "Cold", "Tend", "Checking", "Stable", "Lost"):
+                self.assertTrue(keys.findtext("LastAutumn_WhiteoutRescueWorker" + state))
+            template = keys.findtext("LastAutumn_WhiteoutRescueWorkerStatus")
+            self.assertEqual(sorted(re.findall(r"\{\d+\}", template)), ["{0}", "{1}"])

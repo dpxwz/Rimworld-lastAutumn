@@ -8,4 +8,12 @@
   <LastAutumn_WhiteoutRescueFull>Both workers are on the roster. They ask you to hang an extra lamp at the culvert when the snow lets up, so the next shift can find its way home.</LastAutumn_WhiteoutRescueFull>
   <LastAutumn_WhiteoutRescuePartial>Only {0} worker made it through the rescue window. In the new roster, there is a blank line for the crew mate who did not return with them.</LastAutumn_WhiteoutRescuePartial>
   <LastAutumn_WhiteoutRescueNone>The rescue window closed without a worker stabilized. No one takes the next culvert shift.</LastAutumn_WhiteoutRescueNone>
+  <LastAutumn_WhiteoutRescueWorkerStatus>{0}: {1}</LastAutumn_WhiteoutRescueWorkerStatus>
+  <LastAutumn_WhiteoutRescueWorkerHaul>needs carrying to a medical bed</LastAutumn_WhiteoutRescueWorkerHaul>
+  <LastAutumn_WhiteoutRescueWorkerCold>medical bed is too cold or outdoors</LastAutumn_WhiteoutRescueWorkerCold>
+  <LastAutumn_WhiteoutRescueWorkerTend>warm and still needs tending</LastAutumn_WhiteoutRescueWorkerTend>
+  <LastAutumn_WhiteoutRescueWorkerChecking>being checked for stabilization</LastAutumn_WhiteoutRescueWorkerChecking>
+  <LastAutumn_WhiteoutRescueWorkerStable>stabilized</LastAutumn_WhiteoutRescueWorkerStable>
+  <LastAutumn_WhiteoutRescueWorkerLost>no longer at the site</LastAutumn_WhiteoutRescueWorkerLost>
+  <LastAutumn_WhiteoutRescueWorkerCarrying>being carried to shelter</LastAutumn_WhiteoutRescueWorkerCarrying>
 </LanguageData>

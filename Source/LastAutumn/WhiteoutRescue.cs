@@ -22,7 +22,22 @@ public sealed partial class LastAutumnCampaign
 
         Map map = tower.Map;
         var def = DefDatabase<QuestScriptDef>.GetNamedSilentFail("LastAutumn_WhiteoutRescue");
-        if (def == null || !RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, CellFinder.EdgeRoadChance_Friendly))
+        if (def == null)
+            return;
+
+        // A cramped entry point can be roofed or walled in. Retry rather than stacking
+        // both casualties or starting the clock with a worker in an inaccessible cell.
+        IntVec3 entry = IntVec3.Invalid;
+        for (int attempt = 0; attempt < 6; attempt++)
+        {
+            if (RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 candidate, map, CellFinder.EdgeRoadChance_Friendly) &&
+                QuestPart_WhiteoutRescue.TryFindLandingPair(map, candidate, out _, out _))
+            {
+                entry = candidate;
+                break;
+            }
+        }
+        if (!entry.IsValid)
             return;
 
         var slate = new Slate();
@@ -41,8 +56,8 @@ public sealed partial class LastAutumnCampaign
 public sealed class QuestNode_WhiteoutRescue : QuestNode
 {
     protected override bool TestRunInt(Slate slate) =>
-        slate.Get<Map>("map") is { IsPlayerHome: true } &&
-        slate.Get("entry", IntVec3.Invalid).IsValid &&
+        slate.Get<Map>("map") is { IsPlayerHome: true } map &&
+        QuestPart_WhiteoutRescue.TryFindLandingPair(map, slate.Get("entry", IntVec3.Invalid), out _, out _) &&
         LastAutumnDefs.RatkinRefugeeCivilian != null &&
         QuestPart_WhiteoutRescue.ShockDef != null;
 
@@ -80,10 +95,84 @@ public sealed class QuestPart_WhiteoutRescue : QuestPartActivable
     internal Pawn LivingWitness => settled.Find(pawn => pawn != null && !pawn.Dead);
     private int deadline = -1;
 
-    public override string DescriptionPart => quest.State == QuestState.Ongoing && deadline >= 0
-        ? "LastAutumn_WhiteoutRescueProgress".Translate(settled.Count, crew.Count,
-            System.Math.Max(0, deadline - Find.TickManager.TicksGame).ToStringTicksToPeriod()).RawText
-        : null;
+    public override string DescriptionPart
+    {
+        get
+        {
+            if (quest.State != QuestState.Ongoing || deadline < 0)
+                return null;
+            string progress = "LastAutumn_WhiteoutRescueProgress".Translate(settled.Count, crew.Count,
+                System.Math.Max(0, deadline - Find.TickManager.TicksGame).ToStringTicksToPeriod()).RawText;
+            foreach (Pawn pawn in crew)
+            {
+                if (pawn == null)
+                    continue;
+                string key = GetProgressKey(pawn);
+                progress += "\n" + "LastAutumn_WhiteoutRescueWorkerStatus".Translate(
+                    pawn.LabelShortCap, key.Translate()).RawText;
+            }
+            return progress;
+        }
+    }
+
+    public override IEnumerable<GlobalTargetInfo> QuestLookTargets
+    {
+        get
+        {
+            if (home?.Map is not { } map)
+                yield break;
+            bool hasWorker = false;
+            foreach (Pawn pawn in crew)
+            {
+                if (pawn == null || pawn.Dead || pawn.MapHeld != map || settled.Contains(pawn))
+                    continue;
+                hasWorker = true;
+                yield return pawn.SpawnedParentOrMe;
+            }
+            if (!hasWorker && entry.InBounds(map))
+                yield return new GlobalTargetInfo(entry, map);
+        }
+    }
+
+    private string GetProgressKey(Pawn pawn)
+    {
+        if (pawn.Dead || pawn.Destroyed || pawn.MapHeld != home?.Map)
+            return "LastAutumn_WhiteoutRescueWorkerLost";
+        if (settled.Contains(pawn))
+            return "LastAutumn_WhiteoutRescueWorkerStable";
+        if (!pawn.Spawned)
+            return "LastAutumn_WhiteoutRescueWorkerCarrying";
+        if (MedicalBed(pawn) is not { } bed)
+            return "LastAutumn_WhiteoutRescueWorkerHaul";
+        if (!IsWarmWard(bed, pawn.Map))
+            return "LastAutumn_WhiteoutRescueWorkerCold";
+        return pawn.health.hediffSet.GetFirstHediffOfDef(ShockDef)?.IsTended() == true
+            ? "LastAutumn_WhiteoutRescueWorkerChecking"
+            : "LastAutumn_WhiteoutRescueWorkerTend";
+    }
+
+    internal static bool TryFindLandingPair(Map map, IntVec3 entry, out IntVec3 first, out IntVec3 second)
+    {
+        first = second = IntVec3.Invalid;
+        if (!entry.InBounds(map))
+            return false;
+        var traverse = TraverseParms.For(TraverseMode.PassDoors, Danger.Deadly);
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(entry, 5f, true))
+        {
+            if (!cell.InBounds(map) || !cell.Standable(map) || cell.Fogged(map) || cell.Roofed(map) ||
+                cell.GetFirstPawn(map) != null ||
+                !map.reachability.CanReach(entry, cell, Verse.AI.PathEndMode.OnCell, traverse))
+                continue;
+            if (!first.IsValid)
+                first = cell;
+            else
+            {
+                second = cell;
+                return true;
+            }
+        }
+        return false;
+    }
 
     public override void Notify_QuestSignalReceived(Signal signal)
     {
@@ -91,22 +180,20 @@ public sealed class QuestPart_WhiteoutRescue : QuestPartActivable
         if (signal.tag != inSignalEnable || deadline >= 0 || quest.State != QuestState.Ongoing)
             return;
         Map map = home?.Map;
-        if (map == null || !entry.InBounds(map) || ShockDef == null)
+        if (map == null || ShockDef == null || crew.Count != 2 ||
+            !TryFindLandingPair(map, entry, out IntVec3 first, out IntVec3 second))
         {
             quest.End(QuestEndOutcome.Fail);
             return;
         }
         deadline = Find.TickManager.TicksGame + RescueHours * GenDate.TicksPerHour;
-        foreach (Pawn pawn in crew)
+        for (int i = 0; i < crew.Count; i++)
         {
-            IntVec3 nearby = CellFinder.RandomClosewalkCellNear(entry, map, 5,
-                c => c.Standable(map) && !c.Fogged(map) && !c.Roofed(map) &&
-                    c.GetFirstPawn(map) == null);
-            GenSpawn.Spawn(pawn, nearby, map);
-            pawn.health.AddHediff(ShockDef);
+            GenSpawn.Spawn(crew[i], i == 0 ? first : second, map);
+            crew[i].health.AddHediff(ShockDef);
         }
         Find.LetterStack.ReceiveLetter("LastAutumn_WhiteoutRescueName".Translate(),
-            quest.description, LetterDefOf.ThreatSmall, new LookTargets(crew[0]));
+            quest.description, LetterDefOf.ThreatSmall, new LookTargets(crew));
     }
 
     public override void QuestPartTick()
@@ -158,10 +245,16 @@ public sealed class QuestPart_WhiteoutRescue : QuestPartActivable
     {
         if (!pawn.Spawned || pawn.IsPrisoner || shock?.IsTended() != true)
             return false;
-        Building_Bed bed = pawn.CurrentBed();
-        if (bed == null || !bed.Medical || bed.ForPrisoners)
-            return false;
-        Room room = bed.Position.GetRoom(pawn.Map);
+        return MedicalBed(pawn) is { } bed && IsWarmWard(bed, pawn.Map);
+    }
+
+    private static Building_Bed MedicalBed(Pawn pawn) =>
+        !pawn.Spawned || pawn.IsPrisoner ? null :
+        pawn.CurrentBed() is { Medical: true, ForPrisoners: false } bed ? bed : null;
+
+    private static bool IsWarmWard(Building_Bed bed, Map map)
+    {
+        Room room = bed.Position.GetRoom(map);
         return room != null && !room.UsesOutdoorTemperature && room.Temperature >= WarmRoom;
     }
 
