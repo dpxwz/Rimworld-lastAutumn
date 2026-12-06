@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="Ratkin"]/alienRace/raceRestriction/apparelList</xpath>
+    <value><li>LastAutumn_BoilerApron</li><li>LastAutumn_PitLiner</li><li>LastAutumn_AcademyFieldJacket</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/PawnKindDef[defName="LastAutumn_AcademyIntern" or defName="LastAutumn_SafetyInspector"]/apparelTags</xpath>
+    <value><li>LastAutumn_AcademyFieldClothes</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/PawnKindDef[defName="RatkinRefugeeCivilian"]/apparelTags</xpath>
+    <value><li>LastAutumn_PitCrew</li><li>LastAutumn_BoilerCrew</li></value>
+  </Operation>
+</Patch>

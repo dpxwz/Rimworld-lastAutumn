@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_BoilerApron</defName>
+    <label>boiler shift apron</label>
+    <description>A leather-fronted work apron made for the shift between the coal range and the boiler deck. It shields its wearer from heat and keeps utensils in reach, but offers little protection against the cold.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWorkwear/BoilerApron/BoilerApron</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>105</MaxHitPoints><WorkToMake>6500</WorkToMake><Mass>1.45</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.24</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.7</StuffEffectMultiplierInsulation_Heat>
+      <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
+      <Insulation_Cold>2</Insulation_Cold><Insulation_Heat>13</Insulation_Heat>
+    </statBases>
+    <costStuffCount>50</costStuffCount>
+    <costList><Steel>5</Steel></costList>
+    <recipeMaker><skillRequirements><Crafting>3</Crafting></skillRequirements></recipeMaker>
+    <!-- CookSpeed offsets use raw skill points before the speed curve. -->
+    <equippedStatOffsets><CookSpeed>1.65</CookSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Legs</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>Shell</li></layers>
+      <tags><li>LastAutumn_BoilerCrew</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWorkwear/BoilerApron/BoilerApron</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_PitLiner</defName>
+    <label>lined pit coveralls</label>
+    <description>A close-fitting set of work overalls for the coal galleries. Reinforced knees let miners keep their footing as they work. Worn next to the skin, these overalls leave room for a warm coat.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWorkwear/PitLiner/PitLiner</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>112</MaxHitPoints><WorkToMake>10500</WorkToMake><Mass>1.7</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.55</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.32</StuffEffectMultiplierInsulation_Heat>
+      <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
+      <Insulation_Cold>8</Insulation_Cold><Insulation_Heat>3</Insulation_Heat>
+    </statBases>
+    <costStuffCount>68</costStuffCount>
+    <costList><Steel>4</Steel></costList>
+    <recipeMaker><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><MiningSpeed>0.12</MiningSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>OnSkin</li></layers>
+      <tags><li>LastAutumn_PitCrew</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWorkwear/PitLiner/PitLiner</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_AcademyFieldJacket</defName>
+    <label>academy survey jacket</label>
+    <description>The Royal Engineering Academy issues this short jacket for field measurements and draft work. Its stiff chart pockets keep folded plans and instruments close without restricting the arms.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWorkwear/AcademyFieldJacket/AcademyFieldJacket</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>116</MaxHitPoints><WorkToMake>12800</WorkToMake><Mass>1.65</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.7</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.5</StuffEffectMultiplierInsulation_Heat>
+      <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
+      <Insulation_Cold>10</Insulation_Cold><Insulation_Heat>5</Insulation_Heat>
+    </statBases>
+    <costStuffCount>72</costStuffCount>
+    <costList><Cloth>12</Cloth></costList>
+    <recipeMaker><skillRequirements><Crafting>5</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><ResearchSpeed>0.12</ResearchSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>Middle</li></layers>
+      <tags><li>LastAutumn_AcademyFieldClothes</li></tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/KingdomWorkwear/AcademyFieldJacket/AcademyFieldJacket</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>
