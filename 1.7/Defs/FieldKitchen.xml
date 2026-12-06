@@ -83,4 +83,18 @@
     <researchPrerequisite>PackagedSurvivalMeal</researchPrerequisite>
     <displayPriority>1425</displayPriority>
   </RecipeDef>
+  <!-- Vanilla DoBillsCook only scans the two vanilla stoves. Register this bench
+       for normal Cooking work without replacing another mod's stove list. -->
+  <WorkGiverDef>
+    <defName>LastAutumn_DoBillsFieldKitchen</defName>
+    <label>cook at field kitchen</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Cooking</workType>
+    <priorityInType>100</priorityInType>
+    <fixedBillGiverDefs><li>LastAutumn_FieldKitchen</li></fixedBillGiverDefs>
+    <verb>cook at</verb>
+    <gerund>cooking at</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
 </Defs>

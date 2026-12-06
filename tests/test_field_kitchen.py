@@ -24,3 +24,9 @@ class TestFieldKitchen(unittest.TestCase):
         self.assertEqual(recipe.findtext("fixedIngredientFilter/categories/li"), "PlantFoodRaw")
         self.assertGreater(float(recipe.findtext("ingredients/li/count")), 2.4)
         self.assertEqual(recipe.findtext("researchPrerequisite"), "PackagedSurvivalMeal")
+
+    def test_field_stove_has_a_regular_cooking_work_giver(self):
+        giver = DEFS.find("WorkGiverDef")
+        self.assertEqual(giver.findtext("giverClass"), "WorkGiver_DoBill")
+        self.assertEqual(giver.findtext("workType"), "Cooking")
+        self.assertEqual(giver.findtext("fixedBillGiverDefs/li"), "LastAutumn_FieldKitchen")
