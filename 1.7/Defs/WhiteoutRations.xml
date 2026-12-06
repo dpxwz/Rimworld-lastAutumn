@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_WhiteoutRations</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>true</endOnColonyMove>
+    <root Class="LastAutumn.QuestNode_WhiteoutRations" />
+  </QuestScriptDef>
+  <ThingDef ParentName="ShelfBase">
+    <defName>LastAutumn_RationCabinet</defName>
+    <label>shift ration cabinet</label>
+    <description>A steel-fronted cabinet for reserving ready meals and medical supplies. The drawers are numbered by shift, not by rank. During the great whiteout it can serve as a handoff point for the neighboring pump crews.</description>
+    <thingClass>LastAutumn.Building_RationCabinet</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/RationCabinet/RationCabinet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.25,1.75)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <stuffCategories Inherit="False" />
+    <costList><Steel>30</Steel></costList>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Mass>18</Mass><WorkToBuild>650</WorkToBuild></statBases>
+    <building>
+      <storageGroupTag>LastAutumn_RationCabinet</storageGroupTag>
+      <fixedStorageSettings>
+        <filter><categories><li>FoodMeals</li><li>Medicine</li></categories></filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter><thingDefs><li>MealSurvivalPack</li></thingDefs></filter>
+      </defaultStorageSettings>
+    </building>
+  </ThingDef>
+</Defs>

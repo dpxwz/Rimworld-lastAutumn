@@ -875,6 +875,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref winterShelterIssued, "winterShelterIssued");
         Scribe_Values.Look(ref whiteoutRescueIssued, "whiteoutRescueIssued");
         ExposeCulvertLamp();
+        ExposeWhiteoutRations();
         ExposeCrownCharter();
         ExposeAssembly();
         ExposeHazelnutArchive();
@@ -1119,6 +1120,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         TryIssueWinterShelterQuest();
         TryIssueWhiteoutRescue();
         TryIssueCulvertLamp();
+        TryIssueWhiteoutRations();
         TryIssueCrownCharter();
         TryIssueAssembly();
         TryIssueMineralProspecting();

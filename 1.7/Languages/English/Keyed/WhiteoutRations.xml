@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutRationsName>The pump crew's empty tins</LastAutumn_WhiteoutRationsName>
+  <LastAutumn_WhiteoutRationsDescription>The lower pump station has enough people to turn its wheels, but nothing left to eat. Its crew can reach the worksite by the service gallery. They have fuel for their pumps and a sealed medicine case, but their cook shed has caved in.\n\nWithin {1} hours, stock {0} packaged survival meals in one shift ration cabinet, in an enclosed room kept at {2} °C or warmer. Select the cabinet to release the food and choose fuel or medicine in return. Nothing is taken without your approval.</LastAutumn_WhiteoutRationsDescription>
+  <LastAutumn_WhiteoutRationsProgress>Largest warm cabinet reserve: {0}/{1} packaged meals. Handoff closes in {2}.</LastAutumn_WhiteoutRationsProgress>
+  <LastAutumn_WhiteoutRationsDispatch>Release the pump crew's rations</LastAutumn_WhiteoutRationsDispatch>
+  <LastAutumn_WhiteoutRationsDispatchDesc>Hand over {0} packaged meals from this cabinet. Choose which supplies the pump crew leaves in return.</LastAutumn_WhiteoutRationsDispatchDesc>
+  <LastAutumn_WhiteoutRationsChooseCoal>Exchange for {0} coal</LastAutumn_WhiteoutRationsChooseCoal>
+  <LastAutumn_WhiteoutRationsChooseMedicine>Exchange for {0} medicine</LastAutumn_WhiteoutRationsChooseMedicine>
+  <LastAutumn_WhiteoutRationsCabinetCold>Fully enclose and roof the cabinet and its access tile at {0} °C or warmer.</LastAutumn_WhiteoutRationsCabinetCold>
+  <LastAutumn_WhiteoutRationsCabinetShort>This cabinet needs {0} accessible packaged meals. Unforbid any reserved stacks.</LastAutumn_WhiteoutRationsCabinetShort>
+  <LastAutumn_WhiteoutRationsDispatchRejected>The crew has gone, the room is too cold, or the cabinet no longer holds enough usable packs.</LastAutumn_WhiteoutRationsDispatchRejected>
+  <LastAutumn_WhiteoutRationsCoalResult>The runner flips the last empty tin off her belt. “Our night shift can stay at the wheels.” Her crew leaves {0} coal by the cabinet and heads back down the gallery.</LastAutumn_WhiteoutRationsCoalResult>
+  <LastAutumn_WhiteoutRationsMedicineResult>Beside the cabinet sits a dry case containing {0} medicine. The runner leaves a note: “The pipes were still turning at sunrise. We finally stopped counting meals by the spoon.”</LastAutumn_WhiteoutRationsMedicineResult>
+  <LastAutumn_WhiteoutRationsClosed>The runner knocks twice, then takes the gallery back without supplies. Your colony keeps its rations. No new trade is arranged.</LastAutumn_WhiteoutRationsClosed>
+</LanguageData>

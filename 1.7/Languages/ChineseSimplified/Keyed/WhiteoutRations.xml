@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutRationsName>泵站的空饭盒</LastAutumn_WhiteoutRationsName>
+  <LastAutumn_WhiteoutRationsDescription>下游泵站还有人守着手轮，但已经没有吃的了。他们能从检修廊道走到工地，手上还有泵机用煤和一箱封好的药。可做饭的棚子已经塌了。\n\n在 {1} 小时内，把 {0} 份包装生存口粮装进同一个值班配给柜。柜子必须放在封闭且不低于 {2}°C 的室内。选中柜子确认交货，可在煤和药品中任选一种回礼。未经确认，谁也不会动你的口粮。</LastAutumn_WhiteoutRationsDescription>
+  <LastAutumn_WhiteoutRationsProgress>单个合格配给柜的最高库存：{0}/{1} 份口粮。交接窗口剩余：{2}。</LastAutumn_WhiteoutRationsProgress>
+  <LastAutumn_WhiteoutRationsDispatch>交出泵站口粮</LastAutumn_WhiteoutRationsDispatch>
+  <LastAutumn_WhiteoutRationsDispatchDesc>交出这个柜里的 {0} 份口粮，并选定泵站工人留下的物资。</LastAutumn_WhiteoutRationsDispatchDesc>
+  <LastAutumn_WhiteoutRationsChooseCoal>换取 {0} 煤</LastAutumn_WhiteoutRationsChooseCoal>
+  <LastAutumn_WhiteoutRationsChooseMedicine>换取 {0} 药品</LastAutumn_WhiteoutRationsChooseMedicine>
+  <LastAutumn_WhiteoutRationsCabinetCold>配给柜和取货位置必须有屋顶、处在同一封闭房间内，且室温不低于 {0}°C。</LastAutumn_WhiteoutRationsCabinetCold>
+  <LastAutumn_WhiteoutRationsCabinetShort>这个柜子里需要 {0} 份可用的包装生存口粮。被禁用的物资不计入。</LastAutumn_WhiteoutRationsCabinetShort>
+  <LastAutumn_WhiteoutRationsDispatchRejected>交接已经结束、房间太冷，或柜里已没有足够的可用口粮。</LastAutumn_WhiteoutRationsDispatchRejected>
+  <LastAutumn_WhiteoutRationsCoalResult>送货员解下腰上最后一个空饭盒。「这下夜班能继续守着手轮了。」他们在柜边留下 {0} 煤，又钻进检修廊道。</LastAutumn_WhiteoutRationsCoalResult>
+  <LastAutumn_WhiteoutRationsMedicineResult>柜边留下了一个干燥的箱子，里面是 {0} 份药品。送货员留了张纸条：「天亮时水泵还在转。我们终于不用拿勺子数着吃了。」</LastAutumn_WhiteoutRationsMedicineResult>
+  <LastAutumn_WhiteoutRationsClosed>送货员敲了两下门，空着手回了检修廊道。殖民地保留了口粮，交易没有发生。</LastAutumn_WhiteoutRationsClosed>
+</LanguageData>
