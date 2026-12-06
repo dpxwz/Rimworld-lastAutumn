@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_WinterOutfitting</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <endOnColonyMove>true</endOnColonyMove>
+    <root Class="LastAutumn.QuestNode_WinterOutfitting" />
+  </QuestScriptDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_SurveypathBreeches</defName>
+    <label>survey gaiter breeches</label>
+    <description>Waxed knee panels and gusseted cuffs shed drifted snow without making a surveyor drag a long coat. Light and easy to walk in, but not worksite protection.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/WinterOutfitting/SurveypathBreeches/SurveypathBreeches</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints><WorkToMake>7600</WorkToMake><Mass>0.8</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.55</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.2</StuffEffectMultiplierInsulation_Heat>
+      <StuffEffectMultiplierArmor>0.12</StuffEffectMultiplierArmor>
+      <Insulation_Cold>7</Insulation_Cold><Insulation_Heat>2</Insulation_Heat>
+    </statBases>
+    <costStuffCount>38</costStuffCount>
+    <costList><Cloth>8</Cloth></costList>
+    <recipeMaker><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><MoveSpeed>0.06</MoveSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Legs</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>OnSkin</li></layers>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/WinterOutfitting/SurveypathBreeches/SurveypathBreeches</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_PlateauApparelBase">
+    <defName>LastAutumn_QuarryShell</defName>
+    <label>quarry salvage jacket</label>
+    <description>A short canvas shell with a leather yoke and reinforced elbows, made for pulling tools and stone from collapsed work sheds. It frees the shoulders for mining, but the reinforcement weighs on the wearer.</description>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/LastAutumn/WinterOutfitting/QuarryShell/QuarryShell</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases>
+      <MaxHitPoints>130</MaxHitPoints><WorkToMake>10200</WorkToMake><Mass>2</Mass>
+      <StuffEffectMultiplierInsulation_Cold>0.55</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.2</StuffEffectMultiplierInsulation_Heat>
+      <StuffEffectMultiplierArmor>0.29</StuffEffectMultiplierArmor>
+      <Insulation_Cold>10</Insulation_Cold><Insulation_Heat>1</Insulation_Heat>
+    </statBases>
+    <costStuffCount>54</costStuffCount>
+    <costList><Cloth>16</Cloth></costList>
+    <recipeMaker><skillRequirements><Crafting>5</Crafting></skillRequirements></recipeMaker>
+    <equippedStatOffsets><MoveSpeed>-0.09</MoveSpeed><MiningSpeed>0.15</MiningSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li></bodyPartGroups>
+      <defaultOutfitTags><li>Worker</li></defaultOutfitTags>
+      <layers><li>Shell</li></layers>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LastAutumn/WinterOutfitting/QuarryShell/QuarryShell</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>

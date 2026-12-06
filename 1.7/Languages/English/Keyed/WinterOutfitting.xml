@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_OutfittingName>Two lists of measurements</LastAutumn_OutfittingName>
+  <LastAutumn_OutfittingDescription>The snow has parted enough to see what the plateau lost. One crew is headed out to find the old waterline; another is stripping the buried quarry sheds for parts. Both ask for a proper batch of clothes, but the last shared sledge has room for only one order.
+
+After accepting, you have {1} days to dispatch either {0} survey gaiter breeches or {0} quarry salvage jackets. Put them in allowed colony storage, unworn and unforbidden, at Normal quality or better and at least 80% condition. Both patterns are made at a tailoring bench after Plateau Tailoring research.</LastAutumn_OutfittingDescription>
+  <LastAutumn_OutfittingDispatch>Choose clothing shipment</LastAutumn_OutfittingDispatch>
+  <LastAutumn_OutfittingProgress>Ready to dispatch: {0}/{2} gaiter breeches or {1}/{2} salvage jackets. Time left: {3}.</LastAutumn_OutfittingProgress>
+  <LastAutumn_OutfittingHomeOnly>Return to the energy tower's colony to dispatch the sledge.</LastAutumn_OutfittingHomeOnly>
+  <LastAutumn_OutfittingSurveyReward>{0} industrial medicine and {1} packaged survival meals</LastAutumn_OutfittingSurveyReward>
+  <LastAutumn_OutfittingQuarryReward>{0} steel and {1} components</LastAutumn_OutfittingQuarryReward>
+  <LastAutumn_OutfittingOption>{0} ×{1}/{2} → {3}</LastAutumn_OutfittingOption>
+  <LastAutumn_OutfittingConfirm>Send {0} × {1} for {2}? This fills the last sledge and closes the other order.</LastAutumn_OutfittingConfirm>
+  <LastAutumn_OutfittingChanged>The order is no longer ready. Check the deadline and the stored clothing.</LastAutumn_OutfittingChanged>
+  <LastAutumn_OutfittingSurveyEnding>The survey crew follows the old waterline under the snow and finds the valve where the map said the road should be. The marked-up map comes back wrapped around medicine and travel rations. At the bottom someone has penciled in the right inseam for next winter.</LastAutumn_OutfittingSurveyEnding>
+  <LastAutumn_OutfittingQuarryEnding>The quarry crew pulls the shed doors off their hinges before they can freeze shut again. They send back the undamaged hinges, the boxed spares and a note: next time, leave the elbows even wider.</LastAutumn_OutfittingQuarryEnding>
+</LanguageData>

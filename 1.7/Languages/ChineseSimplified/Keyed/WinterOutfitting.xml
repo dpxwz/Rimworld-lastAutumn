@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_OutfittingName>两张尺寸表</LastAutumn_OutfittingName>
+  <LastAutumn_OutfittingDescription>雪一退，高地上缺了什么才看得清。一队人要去找埋在雪里的旧输水管，另一队要拆采石场的工棚找备件。两边都送来尺寸，最后一架共用雪橇却只能装一单。
+
+接受后有 {1} 天时间，可以发走 {0} 条测线束脚裤，或 {0} 件采石场回收外套。衣物须未穿在身上、未被禁用，普通品质以上、耐久至少八成，并放在允许存放它们的殖民地储存区。完成「高地裁缝」研究后可在裁缝台制作两种衣物。</LastAutumn_OutfittingDescription>
+  <LastAutumn_OutfittingDispatch>选择发出的冬装</LastAutumn_OutfittingDispatch>
+  <LastAutumn_OutfittingProgress>可发货：测线束脚裤 {0}/{2}，或采石场回收外套 {1}/{2}。剩余时间：{3}。</LastAutumn_OutfittingProgress>
+  <LastAutumn_OutfittingHomeOnly>回到能量塔所在的殖民地才能发走雪橇。</LastAutumn_OutfittingHomeOnly>
+  <LastAutumn_OutfittingSurveyReward>工业医药 {0} 份，生存食品 {1} 份</LastAutumn_OutfittingSurveyReward>
+  <LastAutumn_OutfittingQuarryReward>钢铁 {0} 单位，零部件 {1} 个</LastAutumn_OutfittingQuarryReward>
+  <LastAutumn_OutfittingOption>{0} ×{1}/{2} → {3}</LastAutumn_OutfittingOption>
+  <LastAutumn_OutfittingConfirm>发出 {0} 件「{1}」以换取{2}？最后一架雪橇装满之后，另一单也会关闭。</LastAutumn_OutfittingConfirm>
+  <LastAutumn_OutfittingChanged>这单现在发不了。检查时限和储存区里的衣物。</LastAutumn_OutfittingChanged>
+  <LastAutumn_OutfittingSurveyEnding>测线队顺着雪下的旧水管摸过去，在地图标着「道路」的地方找到了阀门。那张改过的地图包着医药和口粮带了回来。最底下还有一行铅笔字，记着明年该留多长的裤腿。</LastAutumn_OutfittingSurveyEnding>
+  <LastAutumn_OutfittingQuarryEnding>采石队趁工棚门还没冻死，卸下了整扇门。他们把完好的铰链和成箱的备件送回来，夹了张纸条：下回袖肘还可以做宽些。</LastAutumn_OutfittingQuarryEnding>
+</LanguageData>
