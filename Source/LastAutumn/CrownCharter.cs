@@ -27,7 +27,7 @@ public sealed partial class LastAutumnCampaign : IEnergyTowerEfficiencyModifier
 
     private void TryIssueCrownCharter()
     {
-        if (crownCharterIssued || crownCharterSigned || assemblyRatified || !ScenPart_LastAutumn.IsEnabled ||
+        if (crownCharterIssued || crownCharterSigned || assemblyRatified || independentCompactSigned || !ScenPart_LastAutumn.IsEnabled ||
             currentChapter != LastAutumnDefs.LastAutumn_Chapter5 ||
             finaleStage != WhiteoutFinaleStage.Survived || tower?.Spawned != true ||
             !tower.Map.IsPlayerHome || Find.TickManager.TicksGame % GenDate.TicksPerHour != 0)
@@ -61,7 +61,7 @@ public sealed partial class LastAutumnCampaign : IEnergyTowerEfficiencyModifier
     }
 
     internal bool CanKeepCrownCharter(Map map, Faction kingdom) =>
-        !crownCharterSigned && !assemblyRatified && currentChapter == LastAutumnDefs.LastAutumn_Chapter5 &&
+        !crownCharterSigned && !assemblyRatified && !independentCompactSigned && currentChapter == LastAutumnDefs.LastAutumn_Chapter5 &&
         finaleStage == WhiteoutFinaleStage.Survived && map is { IsPlayerHome: true } &&
         tower?.Spawned == true && tower.Map == map && kingdom != null;
 

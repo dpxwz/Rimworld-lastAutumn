@@ -878,6 +878,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         ExposeWhiteoutRations();
         ExposeWhiteoutSledLane();
         ExposeCrownCharter();
+        ExposeIndependentCompact();
         ExposeReturnColumn();
         ExposeAssembly();
         ExposeClinicShift();
@@ -1126,6 +1127,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         TryIssueWhiteoutRations();
         TryIssueWhiteoutSledLane();
         TryIssueCrownCharter();
+        TryIssueIndependentCompact();
         TryIssueReturnColumn();
         TryIssueAssembly();
         TryIssueClinicShift();

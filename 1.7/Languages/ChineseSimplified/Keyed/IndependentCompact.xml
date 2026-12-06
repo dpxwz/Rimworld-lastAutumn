@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_IndependentName>不挂旗的工地</LastAutumn_IndependentName>
+  <LastAutumn_IndependentDescription>雪停以后，工人把塔门的钥匙放在食堂桌上，问值班册该写谁的名字。给同一张有屋顶的餐桌贴边摆上至少 {0} 把椅子，把房间保持在 {1}°C 或以上，持续 {2} 小时。准备好后，可以在能量塔签署工地公约，也可以不签，继续走其他结局。</LastAutumn_IndependentDescription>
+  <LastAutumn_IndependentProgress>同一张公共餐桌已保温 {0}/{1} 小时。房间降温、桌子或座位不达标时重新计时。</LastAutumn_IndependentProgress>
+  <LastAutumn_IndependentReady>公共餐桌已准备好。若决定独立，可在能量塔签署公约。</LastAutumn_IndependentReady>
+  <LastAutumn_IndependentCommand>签署工地公约</LastAutumn_IndependentCommand>
+  <LastAutumn_IndependentCommandDesc>由本殖民地掌管能量塔。签署后关闭王国和起义军终局，但不改变外交关系。</LastAutumn_IndependentCommandDesc>
+  <LastAutumn_IndependentConfirm>确定签署独立公约？王国特许令和起义军大会的结局将无法再签署。工地不获得任何阵营的工程加成，现有外交关系不变。</LastAutumn_IndependentConfirm>
+  <LastAutumn_IndependentNotReady>同一张有屋顶的公共餐桌须紧邻四把椅子，并在至少 18°C 的房间内保持 12 小时。</LastAutumn_IndependentNotReady>
+  <LastAutumn_IndependentEnding>初稿写着「钥匙交总工程师保管」。厨师把这行划掉，换成「谁值班，谁保管」。晚上，食堂墙上的值班表每一格都有人签了名。两面旗都没升起来，塔上的灯还亮着。</LastAutumn_IndependentEnding>
+  <LastAutumn_IndependentTower>已签署独立工地公约。能量塔仍由本殖民地掌管。</LastAutumn_IndependentTower>
+</LanguageData>

@@ -22,7 +22,7 @@ public sealed partial class LastAutumnCampaign
     }
 
     private bool CanOfferAssembly(Faction rebels) =>
-        !assemblyRatified && !crownCharterSigned && ScenPart_LastAutumn.IsEnabled &&
+        !assemblyRatified && !crownCharterSigned && !independentCompactSigned && ScenPart_LastAutumn.IsEnabled &&
         CurrentChapter == LastAutumnDefs.LastAutumn_Chapter5 && finaleStage == WhiteoutFinaleStage.Survived &&
         Tower?.Spawned == true && Tower.Map.IsPlayerHome && rebels != null && !rebels.HostileTo(Faction.OfPlayer) &&
         KingdomIsHostile && IsBlindSpotRelaySucceeded();
@@ -55,7 +55,7 @@ public sealed partial class LastAutumnCampaign
     }
 
     internal bool CanKeepAssembly(Map home, Faction rebels) =>
-        !assemblyRatified && !crownCharterSigned &&
+        !assemblyRatified && !crownCharterSigned && !independentCompactSigned &&
         CurrentChapter == LastAutumnDefs.LastAutumn_Chapter5 && finaleStage == WhiteoutFinaleStage.Survived &&
         home is { IsPlayerHome: true } && Tower?.Spawned == true && Tower.Map == home &&
         rebels != null;

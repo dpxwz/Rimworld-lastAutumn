@@ -277,7 +277,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
         string status = "LastAutumn_ChapterStatus".Translate(chapter.number, chapter.LabelCap);
         var campaign = CampaignChapter != null ? Current.Game?.GetComponent<LastAutumnCampaign>() : null;
-        var charterStatus = campaign?.CrownCharterInspectStatus ?? campaign?.AssemblyInspectStatus;
+        var charterStatus = campaign?.CrownCharterInspectStatus ?? campaign?.AssemblyInspectStatus ?? campaign?.IndependentCompactInspectStatus;
         if (charterStatus != null)
             status += "\n" + charterStatus;
         if (ConnectsToHeatingNetwork)
@@ -342,6 +342,10 @@ public sealed class Building_EnergyTower : Building_HeatSource
                 };
             }
         }
+
+        var civic = Current.Game?.GetComponent<LastAutumnCampaign>()?.IndependentCompactCommand(this);
+        if (civic != null)
+            yield return civic;
 
         ChapterDef next = CampaignChapter?.nextChapter;
         if (next == null || Faction != Faction.OfPlayer || !Spawned)

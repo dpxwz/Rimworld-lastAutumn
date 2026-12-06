@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_IndependentName>A Site Without Flags</LastAutumn_IndependentName>
+  <LastAutumn_IndependentDescription>The snow has stopped, and the crew have put the site keys on the mess table. They want to know whose names go in the register. Put at least {0} chairs directly beside one dining table in a roofed room, and keep that room at {1}°C or warmer for {2} consecutive hours. Then use the Energy Tower to sign the site compact, or leave the offer open and pursue another ending.</LastAutumn_IndependentDescription>
+  <LastAutumn_IndependentProgress>The same common table has stayed warm for {0}/{1} hours. Cold or loss of the table's seats starts the watch over.</LastAutumn_IndependentProgress>
+  <LastAutumn_IndependentReady>The common table is ready. Sign the compact at the Energy Tower if you choose independence.</LastAutumn_IndependentReady>
+  <LastAutumn_IndependentCommand>Sign the site compact</LastAutumn_IndependentCommand>
+  <LastAutumn_IndependentCommandDesc>Leave control of the tower with its own settlement. This closes both faction endings and does not change existing diplomatic relations.</LastAutumn_IndependentCommandDesc>
+  <LastAutumn_IndependentConfirm>Sign the independent compact? The Kingdom charter and Rebel assembly endings will become unavailable. The site receives no faction engineering bonus, and diplomatic relations do not change.</LastAutumn_IndependentConfirm>
+  <LastAutumn_IndependentNotReady>The same roofed common table needs four adjacent chairs and 12 hours at 18°C or warmer before signing.</LastAutumn_IndependentNotReady>
+  <LastAutumn_IndependentEnding>The first draft says the keys are entrusted to the chief engineer. The cook crosses that line out and writes: ‘Whoever has the watch.’ By evening the list on the mess wall has a name in every box. Neither flag goes up. The tower stays lit.</LastAutumn_IndependentEnding>
+  <LastAutumn_IndependentTower>Independent site compact signed. Tower control remains with this settlement.</LastAutumn_IndependentTower>
+</LanguageData>
