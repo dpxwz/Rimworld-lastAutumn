@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_SteamThawGrate</defName>
+    <label>steam thaw grate</label>
+    <description>A low, walk-over iron grate with a piped steam coil. It thaws snow from nearby outdoor walkable ground, without warming a room. It draws heat for each snowy tile and idles when the path is clear. Wide mode reaches further, but melts each tile more slowly.</description>
+    <thingClass>LastAutumn.Building_SteamThawGrate</thingClass>
+    <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites><li>LastAutumn_AdvancedHeatingFacilities</li></researchPrerequisites>
+    <uiOrder>3233</uiOrder>
+    <size>(1, 1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/SteamThawGrate/SteamThawGrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.08, 1.05)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>150</MaxHitPoints><WorkToBuild>1600</WorkToBuild><Flammability>0</Flammability></statBases>
+    <costList><Steel>45</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <building><canBuildNonEdificesUnder>true</canBuildNonEdificesUnder></building>
+    <placeWorkers><li>LastAutumn.PlaceWorker_SteamThawGrate</li></placeWorkers>
+    <comps><li Class="CompProperties_Flickable"><commandTexture>UI/Commands/DesirePower</commandTexture><commandLabelKey>LastAutumn_ToggleSwitchLabel</commandLabelKey><commandDescKey>LastAutumn_ToggleSwitchDesc</commandDescKey></li></comps>
+  </ThingDef>
+</Defs>

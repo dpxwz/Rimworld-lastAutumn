@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ThawGrateOpenSky>The grate needs an open sky.</LastAutumn_ThawGrateOpenSky>
+  <LastAutumn_ThawGrateNeedsSteam>Connect the grate to a steam pipe network.</LastAutumn_ThawGrateNeedsSteam>
+  <LastAutumn_ThawGrateWide>Wide thawing</LastAutumn_ThawGrateWide>
+  <LastAutumn_ThawGrateWideDesc>Switch from a {0}-tile radius to {1}. Wide mode treats more ground, but melts more slowly per tile. Each snowy tile draws 7 heat. Clear tiles draw none.</LastAutumn_ThawGrateWideDesc>
+  <LastAutumn_ThawGrateCoverage>Radius: {0} tiles | Snowy tiles: {1} | Heat demand: {2}</LastAutumn_ThawGrateCoverage>
+</LanguageData>

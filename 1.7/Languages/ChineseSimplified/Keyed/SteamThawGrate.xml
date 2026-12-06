@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ThawGrateOpenSky>化雪格栅不能有屋顶遮盖。</LastAutumn_ThawGrateOpenSky>
+  <LastAutumn_ThawGrateNeedsSteam>把格栅接入蒸汽管网。</LastAutumn_ThawGrateNeedsSteam>
+  <LastAutumn_ThawGrateWide>加宽化雪</LastAutumn_ThawGrateWide>
+  <LastAutumn_ThawGrateWideDesc>从 {0} 格半径切换为 {1} 格。加宽后覆盖更大，但每格化雪更慢。每格积雪消耗 7 热量，无雪的格子不耗热。</LastAutumn_ThawGrateWideDesc>
+  <LastAutumn_ThawGrateCoverage>半径：{0} 格｜积雪格：{1}｜需热：{2}</LastAutumn_ThawGrateCoverage>
+</LanguageData>
