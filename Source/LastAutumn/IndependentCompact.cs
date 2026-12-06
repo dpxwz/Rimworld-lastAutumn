@@ -192,6 +192,7 @@ public sealed class QuestPart_IndependentCompact : QuestPartActivable
             return;
         }
 
+        Campaign.QueueEndingFilm(table.Position);
         var memory = DefDatabase<ThoughtDef>.GetNamed("LastAutumn_IndependentPledge");
         foreach (Pawn pawn in home.Map.mapPawns.FreeColonistsSpawned)
             pawn.needs?.mood?.thoughts.memories.TryGainMemory(memory);

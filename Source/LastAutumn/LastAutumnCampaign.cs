@@ -878,6 +878,7 @@ public sealed partial class LastAutumnCampaign : GameComponent
         ExposeWhiteoutRations();
         ExposeWhiteoutSledLane();
         ExposeCrownCharter();
+        ExposeEndingFilm();
         ExposeIndependentCompact();
         ExposeReturnColumn();
         ExposeAssembly();
@@ -1509,7 +1510,13 @@ public sealed partial class LastAutumnCampaign : GameComponent
 
     public override void GameComponentUpdate()
     {
-        if (pendingCutscenes.Count == 0 || Current.ProgramState != ProgramState.Playing ||
+        if (pendingCutscenes.Count == 0)
+        {
+            TryPlayPendingEndingFilm();
+            return;
+        }
+
+        if (Current.ProgramState != ProgramState.Playing ||
             Find.CurrentMap == null || CutsceneManager.IsPlaying || WorldComponent_GravshipController.CutsceneInProgress)
         {
             return;

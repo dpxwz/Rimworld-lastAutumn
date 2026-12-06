@@ -139,11 +139,13 @@ public sealed class QuestPart_PlateauAssembly : QuestPartActivable, IOrbitalQues
             LetterDefOf.NeutralEvent, new LookTargets(Campaign.Tower));
     }
 
-    internal static bool HasLivePair(Map map)
+    internal static bool HasLivePair(Map map) => FindLiveRelayForPair(map) != null;
+
+    private static Building FindLiveRelayForPair(Map map)
     {
         var def = DefDatabase<ThingDef>.GetNamedSilentFail("LastAutumn_AssemblyRelay");
         if (map == null || def == null)
-            return false;
+            return null;
         List<Building> buildings = map.listerBuildings.AllBuildingsColonistOfDef(def);
         for (int i = 0; i < buildings.Count; i++)
         {
@@ -151,9 +153,9 @@ public sealed class QuestPart_PlateauAssembly : QuestPartActivable, IOrbitalQues
             for (int j = i + 1; j < buildings.Count; j++)
                 if (IsLive(buildings[j]) &&
                     buildings[i].Position.DistanceToSquared(buildings[j].Position) >= MinimumSpacing * MinimumSpacing)
-                    return true;
+                    return buildings[j];
         }
-        return false;
+        return null;
     }
 
     private static bool IsLive(Building building) =>
@@ -172,12 +174,14 @@ public sealed class QuestPart_PlateauAssembly : QuestPartActivable, IOrbitalQues
     {
         if (!CanSubmit)
             return false;
-        if (!HasLivePair(home.Map))
+        Building relay = FindLiveRelayForPair(home.Map);
+        if (relay == null)
         {
             Messages.Message("LastAutumn_AssemblyOffline".Translate(), MessageTypeDefOf.RejectInput);
             return false;
         }
         Campaign.RatifyAssembly();
+        Campaign.QueueEndingFilm(relay.Position);
         Faction.OfPlayer.TryAffectGoodwillWith(rebels, 20, reason: HistoryEventDefOf.QuestGoodwillReward);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
         Find.LetterStack.ReceiveLetter("LastAutumn_AssemblyEnding".Translate(),

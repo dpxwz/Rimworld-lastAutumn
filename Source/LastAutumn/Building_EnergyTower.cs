@@ -347,6 +347,10 @@ public sealed class Building_EnergyTower : Building_HeatSource
         if (civic != null)
             yield return civic;
 
+        var endingFilm = Current.Game?.GetComponent<LastAutumnCampaign>()?.EndingFilmCommand(this);
+        if (endingFilm != null)
+            yield return endingFilm;
+
         ChapterDef next = CampaignChapter?.nextChapter;
         if (next == null || Faction != Faction.OfPlayer || !Spawned)
             yield break;

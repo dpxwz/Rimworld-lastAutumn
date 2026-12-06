@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <CutsceneFramework.CutsceneDef Name="LastAutumn_EndingFilm" Abstract="True">
+    <playbackMode>Cinematic</playbackMode>
+    <font>CF_SourceHanSans</font>
+    <restoreCameraOnEnd>true</restoreCameraOnEnd>
+    <restoreTimeSpeedOnEnd>true</restoreTimeSpeedOnEnd>
+    <allowEscSkip>true</allowEscSkip>
+    <letterboxHeightRatio>0.11</letterboxHeightRatio>
+  </CutsceneFramework.CutsceneDef>
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_EndingFilm">
+    <defName>LastAutumn_CrownEndingFilm</defName>
+    <label>The first train south</label>
+    <cameraTrack>
+      <li>
+        <duration>1</duration>
+        <to><targetKey>energyTower</targetKey></to>
+        <size>18</size>
+      </li>
+      <li>
+        <duration>3</duration>
+        <to><targetKey>signingSite</targetKey></to>
+        <size>19</size>
+      </li>
+      <li>
+        <duration>7</duration>
+        <to><targetKey>signingSite</targetKey></to>
+        <size>19</size>
+      </li>
+      <li>
+        <duration>5</duration>
+        <to><targetKey>energyTower</targetKey></to>
+        <size>30</size>
+      </li>
+    </cameraTrack>
+    <subtitles>
+      <li>
+        <startTime>0.75</startTime>
+        <duration>2.6</duration>
+        <text>The first train south</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>30</fontSize>
+      </li>
+      <li>
+        <startTime>3.65</startTime>
+        <duration>4.45</duration>
+        <text>The yardmaster asks whose coal is in the wagon. The manifest has a line for the mine, but none for the hands that kept it dry.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>8.25</startTime>
+        <duration>4.7</duration>
+        <text>The station stamps the load through. On the return sheet there is finally a box marked 'Plateau', not 'weather permitting'.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>13.15</startTime>
+        <duration>4.65</duration>
+        <text>At the tower, the night crew leaves a lamp burning for the way back.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+    </subtitles>
+  </CutsceneFramework.CutsceneDef>
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_EndingFilm">
+    <defName>LastAutumn_RebelEndingFilm</defName>
+    <label>A frequency of our own</label>
+    <cameraTrack>
+      <li>
+        <duration>1</duration>
+        <to><targetKey>energyTower</targetKey></to>
+        <size>18</size>
+      </li>
+      <li>
+        <duration>3</duration>
+        <to><targetKey>signingSite</targetKey></to>
+        <size>24</size>
+      </li>
+      <li>
+        <duration>7</duration>
+        <to><targetKey>signingSite</targetKey></to>
+        <size>24</size>
+      </li>
+      <li>
+        <duration>5</duration>
+        <to><targetKey>energyTower</targetKey></to>
+        <size>15</size>
+      </li>
+    </cameraTrack>
+    <subtitles>
+      <li>
+        <startTime>0.75</startTime>
+        <duration>2.6</duration>
+        <text>A frequency of our own</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>30</fontSize>
+      </li>
+      <li>
+        <startTime>3.65</startTime>
+        <duration>4.45</duration>
+        <text>The first antenna sends out the vote tally. The second reads it back, including the votes against.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>8.25</startTime>
+        <duration>4.7</duration>
+        <text>Someone asks which office gets the tower key. The answer comes back on both sets: the next shift.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>13.15</startTime>
+        <duration>4.65</duration>
+        <text>Before anyone broadcasts a victory speech, the clinic calls for two more blankets. That message goes out first.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+    </subtitles>
+  </CutsceneFramework.CutsceneDef>
+  <CutsceneFramework.CutsceneDef ParentName="LastAutumn_EndingFilm">
+    <defName>LastAutumn_IndependentEndingFilm</defName>
+    <label>No flag over the yard</label>
+    <cameraTrack>
+      <li>
+        <duration>1</duration>
+        <to><targetKey>energyTower</targetKey></to>
+        <size>18</size>
+      </li>
+      <li>
+        <duration>3</duration>
+        <to><targetKey>signingSite</targetKey></to>
+        <size>15</size>
+      </li>
+      <li>
+        <duration>7</duration>
+        <to><targetKey>signingSite</targetKey></to>
+        <size>15</size>
+      </li>
+      <li>
+        <duration>5</duration>
+        <to><targetKey>energyTower</targetKey></to>
+        <size>23</size>
+      </li>
+    </cameraTrack>
+    <subtitles>
+      <li>
+        <startTime>0.75</startTime>
+        <duration>2.6</duration>
+        <text>No flag over the yard</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>30</fontSize>
+      </li>
+      <li>
+        <startTime>3.65</startTime>
+        <duration>4.45</duration>
+        <text>There are four chairs, and no one has brought an official seal.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>8.25</startTime>
+        <duration>4.7</duration>
+        <text>They write down who sleeps by the pipes, who brings the coal, and who gets woken if the pressure drops.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+      <li>
+        <startTime>13.15</startTime>
+        <duration>4.65</duration>
+        <text>By morning, the paper curls a little over the warmth of the table. The keys are still here.</text>
+        <anchor>BottomCenter</anchor>
+        <fontSize>22</fontSize>
+      </li>
+    </subtitles>
+  </CutsceneFramework.CutsceneDef>
+</Defs>

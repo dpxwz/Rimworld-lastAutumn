@@ -150,10 +150,12 @@ public sealed class QuestPart_CrownCharter : QuestPartActivable, IOrbitalQuestDe
             return false;
         }
 
+        IntVec3 dispatchSite = coal.Count > 0 ? coal[0].PositionHeld : Campaign.Tower.Position;
         OrbitalQuestDelivery.TransferCargo(coal, CoalCount);
         OrbitalQuestDelivery.TransferCargo(meds, MedicineCount);
         OrbitalQuestDelivery.TransferCargo(meals, mealCount);
         Campaign.MarkCrownCharterSigned();
+        Campaign.QueueEndingFilm(dispatchSite);
         Faction.OfPlayer.TryAffectGoodwillWith(kingdom, 20, reason: HistoryEventDefOf.QuestGoodwillReward);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
         Find.LetterStack.ReceiveLetter("LastAutumn_CrownCharterEnding".Translate(),
