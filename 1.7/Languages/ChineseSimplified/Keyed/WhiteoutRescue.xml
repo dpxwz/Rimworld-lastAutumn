@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutRescueName>雪下两声敲击</LastAutumn_WhiteoutRescueName>
+  <LastAutumn_WhiteoutRescueDescription>涵洞塌了。两名工人从检修口爬出来，在工地边缘发来最后一通呼叫：“要是活下来，我们跟你们一起轮班。求你们派个人来。”请在 {0} 小时内将他们救到封闭、至少 {1}°C 的医疗床上，并包扎他们的塌方休克。稳定下来的工人将加入 143 号工程；救回一人也算部分成功。</LastAutumn_WhiteoutRescueDescription>
+  <LastAutumn_WhiteoutRescueProgress>已稳定伤情：{0}/{1}。救援剩余时间：{2}。</LastAutumn_WhiteoutRescueProgress>
+  <LastAutumn_WhiteoutRescueTreated>{0} 的伤情已稳定</LastAutumn_WhiteoutRescueTreated>
+  <LastAutumn_WhiteoutRescueTreatedText>{0} 问轮班表挂在哪儿。工人们会守约。</LastAutumn_WhiteoutRescueTreatedText>
+  <LastAutumn_WhiteoutRescueFull>两名工人都上了轮班表。他们请你等雪小一点，在涵洞口多挂一盏灯，好让下一班找得到回家的路。</LastAutumn_WhiteoutRescueFull>
+  <LastAutumn_WhiteoutRescuePartial>这次救援只及时救回了 {0} 名工人。新的轮班表上，为没能一起回来的同伴留了一行空白。</LastAutumn_WhiteoutRescuePartial>
+  <LastAutumn_WhiteoutRescueNone>救援时限已过，没有一名工人的伤情及时稳定。涵洞的下一班再无人接替。</LastAutumn_WhiteoutRescueNone>
+</LanguageData>

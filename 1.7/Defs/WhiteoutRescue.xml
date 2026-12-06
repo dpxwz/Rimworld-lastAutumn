@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_WhiteoutRescue</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>true</endOnColonyMove>
+    <root Class="LastAutumn.QuestNode_WhiteoutRescue" />
+  </QuestScriptDef>
+  <HediffDef>
+    <defName>LastAutumn_WhiteoutCollapseShock</defName>
+    <label>culvert collapse shock</label>
+    <description>Crush trauma and cold exposure have left this worker unable to walk. Tend in a warm medical bed to stabilize them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <initialSeverity>0.6</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_TendDuration" /></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><setMax>0.05</setMax></li></capMods></li></stages>
+  </HediffDef>
+</Defs>

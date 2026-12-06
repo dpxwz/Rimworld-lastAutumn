@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutRescueName>Two knocks under the snow</LastAutumn_WhiteoutRescueName>
+  <LastAutumn_WhiteoutRescueDescription>When the culvert collapsed, two workers climbed through the inspection hatch. Their last call comes from the edge of the worksite: “If we make it, we'll work your shifts. Please send someone.” Bring them to medical beds in enclosed rooms at {1} °C or warmer and tend their collapse shock within {0} hours. Stabilized workers will join Project 143; one rescue is enough for a partial success.</LastAutumn_WhiteoutRescueDescription>
+  <LastAutumn_WhiteoutRescueProgress>Workers stabilized: {0}/{1}. Rescue window: {2}.</LastAutumn_WhiteoutRescueProgress>
+  <LastAutumn_WhiteoutRescueTreated>{0} is stable</LastAutumn_WhiteoutRescueTreated>
+  <LastAutumn_WhiteoutRescueTreatedText>{0} asks where the shift roster hangs. The crew will keep its word.</LastAutumn_WhiteoutRescueTreatedText>
+  <LastAutumn_WhiteoutRescueFull>Both workers are on the roster. They ask you to hang an extra lamp at the culvert when the snow lets up, so the next shift can find its way home.</LastAutumn_WhiteoutRescueFull>
+  <LastAutumn_WhiteoutRescuePartial>Only {0} worker made it through the rescue window. In the new roster, there is a blank line for the crew mate who did not return with them.</LastAutumn_WhiteoutRescuePartial>
+  <LastAutumn_WhiteoutRescueNone>The rescue window closed without a worker stabilized. No one takes the next culvert shift.</LastAutumn_WhiteoutRescueNone>
+</LanguageData>
