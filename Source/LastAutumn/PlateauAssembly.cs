@@ -54,11 +54,11 @@ public sealed partial class LastAutumnCampaign
         QuestUtility.SendLetterQuestAvailable(quest);
     }
 
-    internal bool CanContinueAssembly(Map home, Faction rebels) =>
+    internal bool CanKeepAssembly(Map home, Faction rebels) =>
         !assemblyRatified && !crownCharterSigned &&
         CurrentChapter == LastAutumnDefs.LastAutumn_Chapter5 && finaleStage == WhiteoutFinaleStage.Survived &&
         home is { IsPlayerHome: true } && Tower?.Spawned == true && Tower.Map == home &&
-        rebels != null && !rebels.HostileTo(Faction.OfPlayer);
+        rebels != null;
 
     internal void RatifyAssembly() => assemblyRatified = true;
 }
@@ -93,7 +93,8 @@ public sealed class QuestPart_PlateauAssembly : QuestPartActivable, IOrbitalQues
     private bool completedTrial;
 
     private LastAutumnCampaign Campaign => Current.Game?.GetComponent<LastAutumnCampaign>();
-    private bool Valid => quest?.State == QuestState.Ongoing && Campaign?.CanContinueAssembly(home?.Map, rebels) == true;
+    private bool Open => quest?.State == QuestState.Ongoing && Campaign?.CanKeepAssembly(home?.Map, rebels) == true;
+    private bool Hostile => rebels?.HostileTo(Faction.OfPlayer) == true;
 
     public override IEnumerable<Faction> InvolvedFactions
     {
@@ -101,25 +102,28 @@ public sealed class QuestPart_PlateauAssembly : QuestPartActivable, IOrbitalQues
     }
 
     public override string DescriptionPart =>
-        quest.State != QuestState.Ongoing ? null :
+        !Open ? null :
+        Hostile ? "LastAutumn_AssemblySuspended".Translate().RawText :
         completedTrial ? "LastAutumn_AssemblyReady".Translate().RawText :
         "LastAutumn_AssemblyProgress".Translate(verifiedHours, RequiredHours).RawText;
 
-    public bool CanSubmit => Valid && completedTrial;
+    public bool CanSubmit => Open && !Hostile && completedTrial;
     public string SubmitButtonLabel => "LastAutumn_AssemblyRatify".Translate();
 
     public override void QuestPartTick()
     {
         if (quest?.State != QuestState.Ongoing || Find.TickManager.TicksGame % 250 != 0)
             return;
-        if (!Valid)
+        if (!Open)
         {
             quest.End(QuestEndOutcome.Fail, sendLetter: true);
             return;
         }
+        // The completed roll call is part of the record. Before it is certified,
+        // hours under a hostile organizer do not count as public acknowledgment.
         if (completedTrial)
             return;
-        if (!HasLivePair(home.Map))
+        if (Hostile || !HasLivePair(home.Map))
         {
             verifiedHours = 0;
             firstLiveTick = -1;

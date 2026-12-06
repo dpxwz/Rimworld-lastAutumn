@@ -60,10 +60,10 @@ public sealed partial class LastAutumnCampaign : IEnergyTowerEfficiencyModifier
         QuestUtility.SendLetterQuestAvailable(quest);
     }
 
-    internal bool CanSignCrownCharter(Map map, Faction kingdom) =>
+    internal bool CanKeepCrownCharter(Map map, Faction kingdom) =>
         !crownCharterSigned && !assemblyRatified && currentChapter == LastAutumnDefs.LastAutumn_Chapter5 &&
         finaleStage == WhiteoutFinaleStage.Survived && map is { IsPlayerHome: true } &&
-        tower?.Spawned == true && tower.Map == map && kingdom != null && !kingdom.HostileTo(Faction.OfPlayer);
+        tower?.Spawned == true && tower.Map == map && kingdom != null;
 
     internal void MarkCrownCharterSigned()
     {
@@ -112,8 +112,14 @@ public sealed class QuestPart_CrownCharter : QuestPartActivable, IOrbitalQuestDe
         get { if (Campaign?.Tower is { Spawned: true } tower) yield return tower; }
     }
 
-    public bool CanSubmit => quest?.State == QuestState.Ongoing &&
-        Campaign?.CanSignCrownCharter(colony?.Map, kingdom) == true;
+    private bool Active => quest?.State == QuestState.Ongoing;
+    private bool Open => Active && Campaign?.CanKeepCrownCharter(colony?.Map, kingdom) == true;
+    private bool Hostile => kingdom?.HostileTo(Faction.OfPlayer) == true;
+
+    public override string DescriptionPart => Open && Hostile
+        ? "LastAutumn_CrownCharterSuspended".Translate().RawText : null;
+
+    public bool CanSubmit => Open && !Hostile;
 
     public string SubmitButtonLabel => "LastAutumn_CrownCharterSign".Translate();
 
@@ -158,8 +164,8 @@ public sealed class QuestPart_CrownCharter : QuestPartActivable, IOrbitalQuestDe
 
     public override void QuestPartTick()
     {
-        if (quest?.State == QuestState.Ongoing && Find.TickManager.TicksGame % GenDate.TicksPerHour == 0 &&
-            !CanSubmit)
+        // Losing goodwill suspends dispatch, not the charter. The other ending still closes it.
+        if (Active && Find.TickManager.TicksGame % GenDate.TicksPerHour == 0 && !Open)
             quest.End(QuestEndOutcome.Fail, sendLetter: true);
     }
 
