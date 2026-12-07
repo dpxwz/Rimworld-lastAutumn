@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WindSurveyName>Where the ribbons point</LastAutumn_WindSurveyName>
+  <LastAutumn_WindSurveyDescription>The whiteout warning reached the relay, but every valley has copied a different route to the shelter. A teacher at the old switchhouse asks for two readings before she walks the school group down to the tower. The depot wants the same information for its coal wagons.\n\nBuild two plateau wind posts from the Misc tab on open ground at least {0} tiles apart. Select a colonist and right-click each post to read it. The second reading must be at least {1} hour after the first. Then choose one channel at either post. Once the whiteout arrives the survey window closes.</LastAutumn_WindSurveyDescription>
+  <LastAutumn_WindSurveyNotTaking>No further readings needed</LastAutumn_WindSurveyNotTaking>
+  <LastAutumn_WindSurveyCovered>Needs open, unroofed ground</LastAutumn_WindSurveyCovered>
+  <LastAutumn_WindSurveyTooNear>Too close to first reading (need {0} tiles)</LastAutumn_WindSurveyTooNear>
+  <LastAutumn_WindSurveyWait>Next reading in {0}.</LastAutumn_WindSurveyWait>
+  <LastAutumn_WindSurveyOneLogged>{0} tied the first ribbon to the chart.</LastAutumn_WindSurveyOneLogged>
+  <LastAutumn_WindSurveyTwoLogged>Two readings recorded. Choose a channel at a wind post.</LastAutumn_WindSurveyTwoLogged>
+  <LastAutumn_WindSurveyReady>Both readings are ready. Use a wind post to choose the public band or the depot line.</LastAutumn_WindSurveyReady>
+  <LastAutumn_WindSurveyProgress>Wind readings: {0}/2. Place the posts at least {1} tiles apart.</LastAutumn_WindSurveyProgress>
+  <LastAutumn_WindSurveyPublicResult>The teacher reads the bearings back twice, then asks the children to repeat them. Before the band goes quiet, the switchhouse hands over {0} packaged meals and {1} medicine. They were keeping them for the walk; now they know which walk they're making.</LastAutumn_WindSurveyPublicResult>
+  <LastAutumn_WindSurveyDepotResult>The depot amends its route chalkboard while you are still on the line. A wagon leaves {0} coal and {1} components at the tower. In the ledger they are listed as payment for 'two readings taken on foot.'</LastAutumn_WindSurveyDepotResult>
+  <LastAutumn_WindSurveyExpired>The next reply on the survey band is wind. Your notes arrived too late to guide the last crossings.</LastAutumn_WindSurveyExpired>
+  <LastAutumn_WindSurveyIdle>A hand-read vane. Used by the plateau survey before the great whiteout.</LastAutumn_WindSurveyIdle>
+  <LastAutumn_WindSurveyOpen>Exposed and ready for a wind reading.</LastAutumn_WindSurveyOpen>
+  <LastAutumn_WindSurveyPublic>Send on the public band</LastAutumn_WindSurveyPublic>
+  <LastAutumn_WindSurveyPublicDesc>Send the chart to the switchhouse. Receive {0} packaged survival meals and {1} medicine. You can only send one way.</LastAutumn_WindSurveyPublicDesc>
+  <LastAutumn_WindSurveyDepot>Send on the depot line</LastAutumn_WindSurveyDepot>
+  <LastAutumn_WindSurveyDepotDesc>Send the chart to the depot. Receive {0} coal and {1} components. You can only send one way.</LastAutumn_WindSurveyDepotDesc>
+  <LastAutumn_WindSurveyRead>Take a wind reading</LastAutumn_WindSurveyRead>
+</LanguageData>

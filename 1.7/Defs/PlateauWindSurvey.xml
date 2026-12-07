@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_WindSurveyPost</defName>
+    <label>plateau wind post</label>
+    <description>A steel vane and survey ribbons bolted to a larch post. The brass marker records wind direction by hand. A roof blocks the reading.</description>
+    <thingClass>LastAutumn.Building_WindSurveyPost</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <size>(1,1)</size><rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><pathCost>22</pathCost>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/WindSurveyPost/WindSurveyPost</texPath>
+      <graphicClass>Graphic_Single</graphicClass><drawSize>(1.35,1.65)</drawSize>
+      <drawOffset>(0,0,0.25)</drawOffset>
+    </graphicData>
+    <statBases><MaxHitPoints>90</MaxHitPoints><WorkToBuild>600</WorkToBuild><Flammability>0.5</Flammability></statBases>
+    <costList><WoodLog>15</WoodLog><Steel>12</Steel></costList>
+  </ThingDef>
+  <JobDef>
+    <defName>LastAutumn_ReadWindPost</defName>
+    <driverClass>LastAutumn.JobDriver_ReadWindPost</driverClass>
+    <reportString>taking a wind reading at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <QuestScriptDef>
+    <defName>LastAutumn_PlateauWindSurvey</defName><randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept><endOnColonyMove>true</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_PlateauWindSurvey"/>
+  </QuestScriptDef>
+</Defs>

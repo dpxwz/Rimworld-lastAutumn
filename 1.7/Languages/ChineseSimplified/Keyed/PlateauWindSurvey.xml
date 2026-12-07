@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WindSurveyName>布条指向哪里</LastAutumn_WindSurveyName>
+  <LastAutumn_WindSurveyDescription>白暴预警已经传到中继站，可每条山谷抄下的避难路线都不一样。旧道岔房的一位老师想在带孩子们下到能量塔之前拿到两次实测。煤库也在等这份数据，好给运煤车选路。\n\n从「杂项」建造两座高原测风桩，露天放置，相距至少 {0} 格。选中殖民者，右键测风桩读数。第二次读数与第一次至少间隔 {1} 小时。完成后，在任一桩上选择一个频段发送。白暴抵达后就来不及了。</LastAutumn_WindSurveyDescription>
+  <LastAutumn_WindSurveyNotTaking>不需要再读数</LastAutumn_WindSurveyNotTaking>
+  <LastAutumn_WindSurveyCovered>测风桩需要露天，不能有屋顶</LastAutumn_WindSurveyCovered>
+  <LastAutumn_WindSurveyTooNear>离第一次读数点太近（至少 {0} 格）</LastAutumn_WindSurveyTooNear>
+  <LastAutumn_WindSurveyWait>距离下次读数还有 {0}。</LastAutumn_WindSurveyWait>
+  <LastAutumn_WindSurveyOneLogged>{0} 把第一条布带夹进了图册。</LastAutumn_WindSurveyOneLogged>
+  <LastAutumn_WindSurveyTwoLogged>两次读数已记下。在测风桩上选择一个频段。</LastAutumn_WindSurveyTwoLogged>
+  <LastAutumn_WindSurveyReady>两次读数已备齐。用测风桩向公共频段或煤库专线发送。</LastAutumn_WindSurveyReady>
+  <LastAutumn_WindSurveyProgress>测风读数：{0}/2。两座测风桩至少相距 {1} 格。</LastAutumn_WindSurveyProgress>
+  <LastAutumn_WindSurveyPublicResult>老师把方位复述了两次，又让孩子们跟着念。频道安静下来之前，道岔房送来了 {0} 份生存餐和 {1} 份医药。他们本来留着路上用，现在总算知道该走哪条路。</LastAutumn_WindSurveyPublicResult>
+  <LastAutumn_WindSurveyDepotResult>通话还没结束，煤库就改了调度板。一辆运货车在塔下卸了 {0} 单位煤和 {1} 个零部件。账本上，这一笔记作「步行测风两次」。</LastAutumn_WindSurveyDepotResult>
+  <LastAutumn_WindSurveyExpired>测绘频段里传回来的只剩风声。最后一批人上路前，没能收到你的测风记录。</LastAutumn_WindSurveyExpired>
+  <LastAutumn_WindSurveyIdle>手工读数的风向标，用于大白暴前的高原测风。</LastAutumn_WindSurveyIdle>
+  <LastAutumn_WindSurveyOpen>测风桩在露天，可以读数。</LastAutumn_WindSurveyOpen>
+  <LastAutumn_WindSurveyPublic>发往公共频段</LastAutumn_WindSurveyPublic>
+  <LastAutumn_WindSurveyPublicDesc>把图发给道岔房。获得 {0} 份生存餐和 {1} 份医药。两个频段只能选择一个。</LastAutumn_WindSurveyPublicDesc>
+  <LastAutumn_WindSurveyDepot>发往煤库专线</LastAutumn_WindSurveyDepot>
+  <LastAutumn_WindSurveyDepotDesc>把图发给煤库。获得 {0} 单位煤和 {1} 个零部件。两个频段只能选择一个。</LastAutumn_WindSurveyDepotDesc>
+  <LastAutumn_WindSurveyRead>读取风向</LastAutumn_WindSurveyRead>
+</LanguageData>
