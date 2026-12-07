@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -60,11 +61,48 @@ public sealed class QuestPart_WinterShelter : QuestPartActivable
     private int hours;
     private bool lastSampleQualified;
     private bool sawStorm;
+    private int roofedBeds;
 
-    public override string DescriptionPart =>
-        quest.State != QuestState.Ongoing ? null :
-        !sawStorm ? "LastAutumn_WinterShelterWaiting".Translate().RawText :
-        "LastAutumn_WinterShelterProgress".Translate(beds, RequiredBeds, hours, RequiredHours).RawText;
+    public override string DescriptionPart
+    {
+        get
+        {
+            if (quest.State != QuestState.Ongoing)
+                return null;
+            if (!sawStorm)
+            {
+                (int covered, int warm) = AuditRooms(home?.Map);
+                return "LastAutumn_WinterShelterPreparation".Translate(covered, warm, RequiredBeds,
+                    MinimumTemperature).RawText;
+            }
+            return "LastAutumn_WinterShelterProgress".Translate(beds, RequiredBeds, hours, RequiredHours).RawText +
+                "\n" + "LastAutumn_WinterShelterSample".Translate(roofedBeds, MinimumTemperature).RawText;
+        }
+    }
+
+    public override IEnumerable<GlobalTargetInfo> QuestLookTargets
+    {
+        get
+        {
+            Map map = home?.Map;
+            if (map == null || quest.State != QuestState.Ongoing)
+                yield break;
+
+            // One map marker per room, including cool rooms that still need heat.
+            var rooms = new HashSet<Room>();
+            foreach (Building building in map.listerBuildings.allBuildingsColonist)
+            {
+                if (building is not Building_Bed bed || ShelteredRoom(bed, map) is not { } room || !rooms.Add(room))
+                    continue;
+                yield return bed;
+                if (rooms.Count == 6)
+                    yield break;
+            }
+            if (rooms.Count == 0 && Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower is { Spawned: true } tower &&
+                tower.Map == map)
+                yield return tower;
+        }
+    }
 
     public override void QuestPartTick()
     {
@@ -84,7 +122,7 @@ public sealed class QuestPart_WinterShelter : QuestPartActivable
             return;
 
         sawStorm = true;
-        beds = CountWarmBeds(map);
+        (roofedBeds, beds) = AuditRooms(map);
         if (beds < RequiredBeds)
         {
             lastSampleQualified = false;
@@ -104,19 +142,41 @@ public sealed class QuestPart_WinterShelter : QuestPartActivable
         quest.End(QuestEndOutcome.Success, sendLetter: false);
     }
 
-    internal static int CountWarmBeds(Map map)
+    internal static int CountWarmBeds(Map map) => AuditRooms(map).warm;
+
+    private static (int covered, int warm) AuditRooms(Map map)
     {
-        int count = 0;
+        int covered = 0;
+        int warm = 0;
+        if (map == null)
+            return (covered, warm);
+
         foreach (Building building in map.listerBuildings.allBuildingsColonist)
         {
-            if (building is not Building_Bed bed || !bed.def.building.bed_humanlike || bed.ForPrisoners)
+            if (building is not Building_Bed bed || ShelteredRoom(bed, map) is not { } room)
                 continue;
-            Room room = bed.Position.GetRoom(map);
-            if (room == null || room.UsesOutdoorTemperature || room.Temperature < MinimumTemperature)
-                continue;
-            count += bed.SleepingSlotsCount;
+            covered += bed.SleepingSlotsCount;
+            if (room.Temperature >= MinimumTemperature)
+                warm += bed.SleepingSlotsCount;
         }
-        return count;
+        return (covered, warm);
+    }
+
+    private static Room ShelteredRoom(Building_Bed bed, Map map)
+    {
+        if (!bed.def.building.bed_humanlike || bed.ForPrisoners)
+            return null;
+
+        Room room = bed.Position.GetRoom(map);
+        if (room == null || room.UsesOutdoorTemperature)
+            return null;
+
+        // Large rooms may keep an indoor temperature with a few missing roofs.
+        // Every tile of the bed itself still has to provide shelter from the storm.
+        foreach (IntVec3 cell in bed.OccupiedRect())
+            if (!cell.Roofed(map) || cell.GetRoom(map) != room)
+                return null;
+        return room;
     }
 
     public override void ExposeData()
@@ -127,5 +187,8 @@ public sealed class QuestPart_WinterShelter : QuestPartActivable
         Scribe_Values.Look(ref hours, "hours");
         Scribe_Values.Look(ref lastSampleQualified, "lastSampleQualified");
         Scribe_Values.Look(ref sawStorm, "sawStorm");
+        Scribe_Values.Look(ref roofedBeds, "roofedBeds", -1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && roofedBeds < 0)
+            roofedBeds = beds;
     }
 }
