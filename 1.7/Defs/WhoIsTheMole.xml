@@ -3,7 +3,9 @@
   <QuestScriptDef>
     <defName>LastAutumn_WhoIsTheMole</defName>
     <modExtensions>
-      <li Class="LastAutumn.RebelQuest" />
+      <li Class="LastAutumn.RebelQuest">
+        <warnKingdomSuspicionOnSuccess>false</warnKingdomSuspicionOnSuccess>
+      </li>
     </modExtensions>
     <randomlySelectable>false</randomlySelectable>
     <expireDaysRange>3~5</expireDaysRange>
