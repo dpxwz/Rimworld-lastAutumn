@@ -13,9 +13,34 @@ internal static class StandardQuestRewardPatches
     [ThreadStatic]
     private static bool generatingStandardRewards;
 
+    [ThreadStatic]
+    private static float? minGeneratedRewardValueOverride;
+
+    internal static float? SetMinGeneratedRewardValueOverride(float? minValue)
+    {
+        float? previous = minGeneratedRewardValueOverride;
+        minGeneratedRewardValueOverride = minValue;
+        return previous;
+    }
+
+    internal static void RestoreMinGeneratedRewardValueOverride(float? previous)
+    {
+        minGeneratedRewardValueOverride = previous;
+    }
+
     static StandardQuestRewardPatches()
     {
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(StandardQuestRewardPatches)).Patch();
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(RewardsGenerator), nameof(RewardsGenerator.Generate),
+        new[] { typeof(RewardsGeneratorParams), typeof(float) },
+        new[] { ArgumentType.Normal, ArgumentType.Out })]
+    private static void ApplyMinGeneratedRewardValueOverride(ref RewardsGeneratorParams parms)
+    {
+        if (minGeneratedRewardValueOverride.HasValue)
+            parms.minGeneratedRewardValue = Math.Min(parms.minGeneratedRewardValue, minGeneratedRewardValueOverride.Value);
     }
 
     [HarmonyPrefix]

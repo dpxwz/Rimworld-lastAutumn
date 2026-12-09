@@ -11,6 +11,8 @@ namespace LastAutumn;
 internal static class KingdomQuestRewards
 {
     private const int DefaultChoiceCount = 3;
+    internal const float ContributionQuestRewardValueFactor = 0.225f;
+    internal const float ContributionQuestMinGeneratedRewardValue = 50f;
     private const float EffectiveResearchTicksPerDay = 30000f;
     private const float ResearcherDayMarketValue = 180f;
     private const float PaperworkPointsRewardScale = 0.35f;
@@ -161,9 +163,14 @@ internal static class KingdomQuestRewards
 
         // Vanilla QuestGen_Rewards.GiveRewards accesses asker.royalty whenever giverFaction != null.
         Faction giverFaction = asker != null ? kingdom : null;
+        bool providesKingdomContribution = contribution > 0 ||
+            (extraFixedRewardFactory != null && extraFixedRewardFactory() is IKingdomContributionReward);
+        float effectiveRewardValue = providesKingdomContribution
+            ? Mathf.Max(1f, rewardValue * ContributionQuestRewardValueFactor)
+            : rewardValue;
         var parms = new RewardsGeneratorParams
         {
-            rewardValue = rewardValue,
+            rewardValue = effectiveRewardValue,
             giverFaction = giverFaction,
             allowGoodwill = giverFaction != null && (!requireThreeChoices || !giverFaction.HostileTo(Faction.OfPlayer)),
             allowRoyalFavor = false,
@@ -172,24 +179,34 @@ internal static class KingdomQuestRewards
             disallowedThingDefs = disallowedThingDefs
         };
 
-        QuestPart_Choice choicePart = quest.GiveRewards(parms, inSignal: completedSignal,
-            useDifficultyFactor: useDifficultyFactor, variants: DefaultChoiceCount, asker: asker);
-        if (choicePart == null)
-            return completedSignal;
-
-        // Vanilla can discard a duplicate roll. Roll a standalone item bundle for each missing slot.
-        if (requireThreeChoices && choicePart.choices.Count < DefaultChoiceCount)
+        float? previousMinRewardFloor = StandardQuestRewardPatches.SetMinGeneratedRewardValueOverride(
+            providesKingdomContribution ? ContributionQuestMinGeneratedRewardValue : null);
+        QuestPart_Choice choicePart;
+        try
         {
-            parms.allowGoodwill = false;
-            parms.thingRewardItemsOnly = true;
-            parms.thingRewardRequired = true;
-            for (int i = choicePart.choices.Count; i < DefaultChoiceCount; i++)
+            choicePart = quest.GiveRewards(parms, inSignal: completedSignal,
+                useDifficultyFactor: useDifficultyFactor, variants: DefaultChoiceCount, asker: asker);
+            if (choicePart == null)
+                return completedSignal;
+
+            // Vanilla can discard a duplicate roll. Roll a standalone item bundle for each missing slot.
+            if (requireThreeChoices && choicePart.choices.Count < DefaultChoiceCount)
             {
-                QuestPart_Choice extra = quest.GiveRewards(parms, inSignal: completedSignal,
-                    useDifficultyFactor: useDifficultyFactor, variants: 1, asker: asker);
-                choicePart.choices.AddRange(extra.choices);
-                quest.RemovePart(extra);
+                parms.allowGoodwill = false;
+                parms.thingRewardItemsOnly = true;
+                parms.thingRewardRequired = true;
+                for (int i = choicePart.choices.Count; i < DefaultChoiceCount; i++)
+                {
+                    QuestPart_Choice extra = quest.GiveRewards(parms, inSignal: completedSignal,
+                        useDifficultyFactor: useDifficultyFactor, variants: 1, asker: asker);
+                    choicePart.choices.AddRange(extra.choices);
+                    quest.RemovePart(extra);
+                }
             }
+        }
+        finally
+        {
+            StandardQuestRewardPatches.RestoreMinGeneratedRewardValueOverride(previousMinRewardFloor);
         }
 
         if (choicePart.choices.Count == 0)
@@ -254,7 +271,11 @@ public sealed class QuestPart_GiveKingdomContribution : QuestPart
     }
 }
 
-public class Reward_KingdomContribution : Reward
+internal interface IKingdomContributionReward
+{
+}
+
+public class Reward_KingdomContribution : Reward, IKingdomContributionReward
 {
     public int amount;
 

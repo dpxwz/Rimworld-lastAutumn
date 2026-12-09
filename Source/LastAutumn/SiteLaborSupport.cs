@@ -203,7 +203,7 @@ public sealed class QuestPart_SiteLaborSupportReward : QuestPart
     }
 }
 
-public sealed class Reward_SiteLaborContribution : Reward
+public sealed class Reward_SiteLaborContribution : Reward, IKingdomContributionReward
 {
     private bool resolved;
     private int resolvedAmount;

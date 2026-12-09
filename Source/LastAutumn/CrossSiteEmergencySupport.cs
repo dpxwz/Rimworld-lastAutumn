@@ -239,7 +239,7 @@ public sealed class QuestPart_CrossSiteEmergencySupportReward : QuestPart
     }
 }
 
-public sealed class Reward_CrossSiteSupportContribution : Reward
+public sealed class Reward_CrossSiteSupportContribution : Reward, IKingdomContributionReward
 {
     public SkillDef targetSkill;
     private bool resolved;
