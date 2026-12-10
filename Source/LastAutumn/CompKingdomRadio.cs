@@ -11,6 +11,7 @@ public sealed class CompKingdomRadio : ThingComp
     internal const int MealSurvivalPackUnitsPerPoint = 3;
     internal const int HardtackUnitsPerPoint = 40;
     internal const int CallCaravanCost = 5;
+    internal static int EffectiveCallCaravanCost => KingdomGoodwillPenalties.AdjustContributionCost(CallCaravanCost);
     internal const int CallCaravanFreeCooldownTicks = 7 * GenDate.TicksPerDay;
     internal const int CallCaravanArrivalDelayTicks = 120000;
     internal const int CallCaravanRetryDurationTicks = 240000;
@@ -46,9 +47,18 @@ public sealed class CompKingdomRadio : ThingComp
             alsoClickIfOtherInGroupClicked = false,
             action = OpenComms
         };
-        if (LastAutumnCampaign.KingdomIsHostile)
+        if (LastAutumnCampaign.KingdomIsHostile || KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
             command.Disable("LastAutumn_RequiresNonHostileKingdom".Translate());
         yield return command;
+    }
+
+    public override string CompInspectStringExtra()
+    {
+        KingdomGoodwillPenaltyTier tier = KingdomGoodwillPenalties.GetCurrentTier();
+        if (tier == KingdomGoodwillPenaltyTier.None)
+            return null;
+
+        return KingdomGoodwillPenalties.BuildInspectSummary(tier);
     }
 
     internal void OpenComms()
@@ -81,7 +91,7 @@ public sealed class CompKingdomRadio : ThingComp
             concealmentText);
     }
 
-    internal static bool TryExchangeSupplies(Map map, LastAutumnCampaign campaign, ThingDef supply, int amount, int cost,
+    internal static bool TryExchangeSupplies(Map map, LastAutumnCampaign campaign, ThingDef supply, int amount, int baseCost,
         out string feedbackMessage)
     {
         if (!CheckCanContactKingdom())
@@ -90,7 +100,15 @@ public sealed class CompKingdomRadio : ThingComp
             return false;
         }
 
-        if (campaign.KingdomContribution < cost)
+        if (KingdomGoodwillPenalties.IsSupplyExchangeBlocked(supply, out string blockedReason))
+        {
+            feedbackMessage = blockedReason;
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        int effectiveCost = KingdomGoodwillPenalties.AdjustContributionCost(baseCost);
+        if (campaign.KingdomContribution < effectiveCost)
         {
             feedbackMessage = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
             Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
@@ -114,7 +132,7 @@ public sealed class CompKingdomRadio : ThingComp
         }
 
         DropPodUtility.MakeDropPodAt(landingCell, map, pod);
-        campaign.AddKingdomContribution(-cost);
+        campaign.AddKingdomContribution(-effectiveCost);
         feedbackMessage = "LastAutumn_KingdomRadioExchangeDispatched".Translate(amount, supply.label);
         Messages.Message(feedbackMessage, new TargetInfo(landingCell, map), MessageTypeDefOf.PositiveEvent);
         return true;
@@ -200,7 +218,8 @@ public sealed class CompKingdomRadio : ThingComp
         }
 
         bool isFree = campaign.IsKingdomCaravanFree;
-        if (!isFree && campaign.KingdomContribution < CallCaravanCost)
+        int caravanCost = EffectiveCallCaravanCost;
+        if (!isFree && campaign.KingdomContribution < caravanCost)
         {
             feedbackMessage = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
             Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
@@ -223,19 +242,19 @@ public sealed class CompKingdomRadio : ThingComp
         if (isFree)
             campaign.ResetFreeKingdomCaravanCooldown();
         else
-            campaign.AddKingdomContribution(-CallCaravanCost);
+            campaign.AddKingdomContribution(-caravanCost);
 
         string delayText = CallCaravanArrivalDelayTicks.ToStringTicksToPeriod();
         feedbackMessage = isFree
             ? "LastAutumn_KingdomRadioCallCaravanDispatchedFree".Translate(traderKind.label, delayText)
-            : "LastAutumn_KingdomRadioCallCaravanDispatchedPaid".Translate(traderKind.label, CallCaravanCost, delayText);
+            : "LastAutumn_KingdomRadioCallCaravanDispatchedPaid".Translate(traderKind.label, caravanCost, delayText);
         Messages.Message(feedbackMessage, MessageTypeDefOf.PositiveEvent, historical: false);
         return true;
     }
 
     internal static bool CheckCanContactKingdom()
     {
-        if (!LastAutumnCampaign.KingdomIsHostile)
+        if (!LastAutumnCampaign.KingdomIsHostile && !KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
             return true;
 
         Messages.Message("LastAutumn_RequiresNonHostileKingdom".Translate(),

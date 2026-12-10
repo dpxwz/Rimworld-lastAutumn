@@ -266,6 +266,21 @@
   <LastAutumn_KingdomRadioInsufficientContribution>Insufficient Kingdom contribution</LastAutumn_KingdomRadioInsufficientContribution>
   <LastAutumn_KingdomRadioNoDropSpot>No suitable drop pod landing site.</LastAutumn_KingdomRadioNoDropSpot>
   <LastAutumn_KingdomRadioExchangeDispatched>The Kingdom has dispatched {0} × {1} by drop pod.</LastAutumn_KingdomRadioExchangeDispatched>
+  <LastAutumn_KingdomPenaltyTier1Title>[Kingdom Negative Goodwill Penalties Active: Goodwill ≤ -25]</LastAutumn_KingdomPenaltyTier1Title>
+  <LastAutumn_KingdomPenaltyTier2Title>[Kingdom Negative Goodwill Penalties Active: Goodwill ≤ -50]</LastAutumn_KingdomPenaltyTier2Title>
+  <LastAutumn_KingdomPenaltyHostileTitle>[Kingdom Negative Goodwill Penalties Active: Hostile (Goodwill ≤ -75)]</LastAutumn_KingdomPenaltyHostileTitle>
+  <LastAutumn_KingdomPenaltyTier1Badge>Penalties (≤ -25)</LastAutumn_KingdomPenaltyTier1Badge>
+  <LastAutumn_KingdomPenaltyTier2Badge>Penalties (≤ -50)</LastAutumn_KingdomPenaltyTier2Badge>
+  <LastAutumn_KingdomPenaltyHostileBadge>Hostile (≤ -75)</LastAutumn_KingdomPenaltyHostileBadge>
+  <LastAutumn_KingdomPenaltyEffectContributionTier1>Contribution &amp; Services: All contribution exchanges and services (including talent recruitment and caravan calls) cost +{0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
+  <LastAutumn_KingdomPenaltyEffectContributionTier2>Contribution &amp; Services: All contribution exchanges and services (including talent recruitment and caravan calls) cost +{0}%, and all energy tower blueprint and core exchanges are disabled</LastAutumn_KingdomPenaltyEffectContributionTier2>
+  <LastAutumn_KingdomPenaltyEffectContributionHostile>Contribution &amp; Services: The Kingdom is hostile; all contribution exchanges and Kingdom radio services are prohibited</LastAutumn_KingdomPenaltyEffectContributionHostile>
+  <LastAutumn_KingdomPenaltyBadgeTooltipHint>Click to print the active penalties in the terminal.</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>Disabled while Kingdom goodwill ≤ -50</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
+  <LastAutumn_KingdomRadioExchangePenaltyTier1>Kingdom negative goodwill penalty (≤ -25): All contribution exchange prices are increased by {0}%.</LastAutumn_KingdomRadioExchangePenaltyTier1>
+  <LastAutumn_KingdomRadioExchangePenaltyTier2>Kingdom negative goodwill penalty (≤ -50): All contribution exchange prices are increased by {0}%, and all energy tower blueprint and core exchanges are disabled.</LastAutumn_KingdomRadioExchangePenaltyTier2>
+  <LastAutumn_KingdomRadioServiceSurchargeNotice>Kingdom negative goodwill penalty: contribution cost increased by {0}% (base {1} → current {2}).</LastAutumn_KingdomRadioServiceSurchargeNotice>
+  <LastAutumn_RecruitPenaltySurchargeBadge>Penalty: +{0}% cost</LastAutumn_RecruitPenaltySurchargeBadge>
   <LastAutumn_KingdomRadioSubmitSupplies>Send supplies</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>Which supplies will you send?</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>Send silver</LastAutumn_KingdomRadioSubmitSilver>

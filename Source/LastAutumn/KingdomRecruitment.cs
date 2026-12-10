@@ -77,11 +77,13 @@ public sealed class PendingRecruitArrival : IExposable
 public static class KingdomRecruitmentUtility
 {
     public const int BasicCost = 10;
+    public static int EffectiveBasicCost => KingdomGoodwillPenalties.AdjustContributionCost(BasicCost);
     public const int BasicFreeCooldownTicks = 7 * GenDate.TicksPerDay;
     public const int BasicCandidateCount = 5;
     public const int BasicMaxSelections = 2;
 
     public const int AdvancedCost = 50;
+    public static int EffectiveAdvancedCost => KingdomGoodwillPenalties.AdjustContributionCost(AdvancedCost);
     public const int AdvancedCandidateCount = 3;
     public const int AdvancedMaxSelections = 1;
     public const int AdvancedMinSkillLevel = 10;
@@ -105,7 +107,7 @@ public static class KingdomRecruitmentUtility
             failureReason = "LastAutumn_KingdomRadioNoMap".Translate();
             return false;
         }
-        if (LastAutumnCampaign.KingdomIsHostile)
+        if (LastAutumnCampaign.KingdomIsHostile || KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
         {
             failureReason = "LastAutumn_RequiresNonHostileKingdom".Translate();
             return false;
@@ -114,7 +116,8 @@ public static class KingdomRecruitmentUtility
             return true;
 
         bool isFree = campaign.IsBasicRecruitmentFree;
-        if (!isFree && campaign.KingdomContribution < BasicCost)
+        int effectiveCost = EffectiveBasicCost;
+        if (!isFree && campaign.KingdomContribution < effectiveCost)
         {
             failureReason = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
             return false;
@@ -137,7 +140,7 @@ public static class KingdomRecruitmentUtility
         if (isFree)
             campaign.ResetFreeBasicRecruitmentCooldown();
         else
-            campaign.AddKingdomContribution(-BasicCost);
+            campaign.AddKingdomContribution(-effectiveCost);
 
         campaign.SetActiveBasicOffer(offer);
         return true;
@@ -152,7 +155,7 @@ public static class KingdomRecruitmentUtility
             failureReason = "LastAutumn_KingdomRadioNoMap".Translate();
             return false;
         }
-        if (LastAutumnCampaign.KingdomIsHostile)
+        if (LastAutumnCampaign.KingdomIsHostile || KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
         {
             failureReason = "LastAutumn_RequiresNonHostileKingdom".Translate();
             return false;
@@ -165,7 +168,8 @@ public static class KingdomRecruitmentUtility
             failureReason = "LastAutumn_RecruitSelectSkillFirst".Translate();
             return false;
         }
-        if (campaign.KingdomContribution < AdvancedCost)
+        int effectiveCost = EffectiveAdvancedCost;
+        if (campaign.KingdomContribution < effectiveCost)
         {
             failureReason = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
             return false;
@@ -189,7 +193,7 @@ public static class KingdomRecruitmentUtility
             return false;
         }
 
-        campaign.AddKingdomContribution(-AdvancedCost);
+        campaign.AddKingdomContribution(-effectiveCost);
         campaign.SetActiveAdvancedOffer(offer);
         return true;
     }

@@ -266,6 +266,21 @@
   <LastAutumn_KingdomRadioInsufficientContribution>王国贡献不足</LastAutumn_KingdomRadioInsufficientContribution>
   <LastAutumn_KingdomRadioNoDropSpot>找不到合适的空投仓着陆点。</LastAutumn_KingdomRadioNoDropSpot>
   <LastAutumn_KingdomRadioExchangeDispatched>王国已通过空投仓发出{1} × {0}。</LastAutumn_KingdomRadioExchangeDispatched>
+  <LastAutumn_KingdomPenaltyTier1Title>【王国负好感惩罚生效：好感 ≤ -25】</LastAutumn_KingdomPenaltyTier1Title>
+  <LastAutumn_KingdomPenaltyTier2Title>【王国负好感惩罚生效：好感 ≤ -50】</LastAutumn_KingdomPenaltyTier2Title>
+  <LastAutumn_KingdomPenaltyHostileTitle>【王国负好感惩罚生效：敌对（好感 ≤ -75）】</LastAutumn_KingdomPenaltyHostileTitle>
+  <LastAutumn_KingdomPenaltyTier1Badge>负好感惩罚（≤ -25）</LastAutumn_KingdomPenaltyTier1Badge>
+  <LastAutumn_KingdomPenaltyTier2Badge>负好感惩罚（≤ -50）</LastAutumn_KingdomPenaltyTier2Badge>
+  <LastAutumn_KingdomPenaltyHostileBadge>王国敌对（≤ -75）</LastAutumn_KingdomPenaltyHostileBadge>
+  <LastAutumn_KingdomPenaltyEffectContributionTier1>贡献度与服务：所有贡献度兑换及服务（含人才征募、呼叫商队）涨价 {0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
+  <LastAutumn_KingdomPenaltyEffectContributionTier2>贡献度与服务：所有贡献度兑换及服务（含人才征募、呼叫商队）涨价 {0}%，且禁用任何能量塔蓝图与能量塔核心兑换</LastAutumn_KingdomPenaltyEffectContributionTier2>
+  <LastAutumn_KingdomPenaltyEffectContributionHostile>贡献度与服务：王国已处于敌对状态，禁止所有贡献度兑换及王国通讯服务</LastAutumn_KingdomPenaltyEffectContributionHostile>
+  <LastAutumn_KingdomPenaltyBadgeTooltipHint>点击可在终端中重新显示当前生效的惩罚列表。</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>王国好感 ≤ -50，已禁用能量塔蓝图与核心兑换</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
+  <LastAutumn_KingdomRadioExchangePenaltyTier1>受王国负好感惩罚（≤ -25）影响：当前所有贡献度兑换价格上涨 {0}%。</LastAutumn_KingdomRadioExchangePenaltyTier1>
+  <LastAutumn_KingdomRadioExchangePenaltyTier2>受王国负好感惩罚（≤ -50）影响：当前所有贡献度兑换价格上涨 {0}%，且已禁用任何能量塔蓝图与能量塔核心的兑换。</LastAutumn_KingdomRadioExchangePenaltyTier2>
+  <LastAutumn_KingdomRadioServiceSurchargeNotice>受王国负好感惩罚影响：贡献度费用上涨 {0}%（基础 {1} → 当前 {2} 点贡献）。</LastAutumn_KingdomRadioServiceSurchargeNotice>
+  <LastAutumn_RecruitPenaltySurchargeBadge>惩罚：贡献费用 +{0}%</LastAutumn_RecruitPenaltySurchargeBadge>
   <LastAutumn_KingdomRadioSubmitSupplies>上缴物资</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>

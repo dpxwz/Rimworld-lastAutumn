@@ -64,7 +64,8 @@ public sealed class Dialog_KingdomRecruitment : Window
     public override void DoWindowContents(Rect inRect)
     {
         LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
-        if (campaign == null)
+        if (campaign == null || LastAutumnCampaign.KingdomIsHostile ||
+            KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
         {
             Close();
             return;
@@ -104,23 +105,18 @@ public sealed class Dialog_KingdomRecruitment : Window
             return "LastAutumn_RecruitBasicTabPending".Translate();
         if (campaign.IsBasicRecruitmentFree)
             return "LastAutumn_RecruitBasicTabFree".Translate();
-        return "LastAutumn_RecruitBasicTabCost".Translate(KingdomRecruitmentUtility.BasicCost);
+        return "LastAutumn_RecruitBasicTabCost".Translate(KingdomRecruitmentUtility.EffectiveBasicCost);
     }
 
     private string GetAdvancedTabLabel(LastAutumnCampaign campaign)
     {
         if (campaign.ActiveAdvancedOffer != null)
             return "LastAutumn_RecruitAdvancedTabPending".Translate();
-        return "LastAutumn_RecruitAdvancedTabCost".Translate(KingdomRecruitmentUtility.AdvancedCost);
+        return "LastAutumn_RecruitAdvancedTabCost".Translate(KingdomRecruitmentUtility.EffectiveAdvancedCost);
     }
 
     private void DrawHeader(Rect rect, LastAutumnCampaign campaign)
     {
-        Text.Font = GameFont.Medium;
-        Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(new Rect(rect.x, rect.y, rect.width * 0.42f, rect.height),
-            "LastAutumn_RecruitWindowTitle".Translate());
-
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleRight;
 
@@ -165,9 +161,39 @@ public sealed class Dialog_KingdomRecruitment : Window
                 Widgets.Label(badgeRect, badgeText);
                 GUI.color = Color.white;
                 TooltipHandler.TipRegion(badgeRect, string.Join("\n", tooltipLines));
+                rightX = badgeRect.x - 10f;
             }
         }
 
+        KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
+        if (penaltyTier != KingdomGoodwillPenaltyTier.None)
+        {
+            bool severe = penaltyTier >= KingdomGoodwillPenaltyTier.Tier2;
+            string penaltyText = "LastAutumn_RecruitPenaltySurchargeBadge".Translate(
+                KingdomGoodwillPenalties.ContributionSurchargePercent);
+            float penaltyWidth = Text.CalcSize(penaltyText).x + 16f;
+            Rect penaltyRect = new Rect(rightX - penaltyWidth, rect.y + 4f, penaltyWidth, rect.height - 8f);
+            Color bgColor = severe
+                ? new Color(0.32f, 0.10f, 0.10f, 0.75f)
+                : new Color(0.30f, 0.22f, 0.08f, 0.75f);
+            Color borderColor = severe
+                ? new Color(0.96f, 0.40f, 0.38f, 0.85f)
+                : new Color(0.95f, 0.72f, 0.28f, 0.85f);
+            Widgets.DrawBoxSolidWithOutline(penaltyRect, bgColor, borderColor);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = severe ? new Color(1f, 0.52f, 0.50f) : new Color(1f, 0.84f, 0.42f);
+            Widgets.Label(penaltyRect, penaltyText);
+            GUI.color = Color.white;
+            TooltipHandler.TipRegion(penaltyRect, KingdomGoodwillPenalties.BuildInspectSummary(penaltyTier));
+            rightX = penaltyRect.x - 10f;
+        }
+
+        Text.Font = GameFont.Medium;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(rect.x, rect.y, Mathf.Max(140f, rightX - rect.x), rect.height),
+            "LastAutumn_RecruitWindowTitle".Translate());
+
+        Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
     }
 
@@ -214,10 +240,12 @@ public sealed class Dialog_KingdomRecruitment : Window
         Widgets.Label(new Rect(inner.x, curY, inner.width, 32f), "LastAutumn_RecruitBasicTitle".Translate());
         curY += 40f;
 
+        int basicCost = KingdomRecruitmentUtility.EffectiveBasicCost;
+
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
         string desc = "LastAutumn_RecruitBasicDesc".Translate(
-            KingdomRecruitmentUtility.BasicCost,
+            basicCost,
             KingdomRecruitmentUtility.BasicCandidateCount,
             KingdomRecruitmentUtility.BasicMaxSelections);
         float descHeight = Text.CalcHeight(desc, inner.width);
@@ -229,7 +257,7 @@ public sealed class Dialog_KingdomRecruitment : Window
             ? "LastAutumn_RecruitFreeReady".Translate().Resolve()
             : "LastAutumn_RecruitFreeCooldown".Translate(
                 campaign.FreeBasicRecruitCooldownRemaining.ToStringTicksToPeriod(),
-                KingdomRecruitmentUtility.BasicCost).Resolve();
+                basicCost).Resolve();
         Rect statusRect = new Rect(inner.x, curY, inner.width, 32f);
         Widgets.DrawBoxSolidWithOutline(
             statusRect,
@@ -241,11 +269,11 @@ public sealed class Dialog_KingdomRecruitment : Window
         GUI.color = Color.white;
         curY += 48f;
 
-        bool canAfford = isFree || campaign.KingdomContribution >= KingdomRecruitmentUtility.BasicCost;
+        bool canAfford = isFree || campaign.KingdomContribution >= basicCost;
         string buttonLabel = isFree
             ? "LastAutumn_RecruitBasicStartFree".Translate(KingdomRecruitmentUtility.BasicCandidateCount)
             : "LastAutumn_RecruitBasicStartPaid".Translate(
-                KingdomRecruitmentUtility.BasicCost,
+                basicCost,
                 KingdomRecruitmentUtility.BasicCandidateCount);
 
         Rect buttonRect = new Rect(inner.center.x - 160f, inner.yMax - 42f, 320f, 40f);
@@ -280,9 +308,11 @@ public sealed class Dialog_KingdomRecruitment : Window
         Widgets.Label(new Rect(rect.x, curY, rect.width, 30f), "LastAutumn_RecruitAdvancedTitle".Translate());
         curY += 34f;
 
+        int advancedCost = KingdomRecruitmentUtility.EffectiveAdvancedCost;
+
         Text.Font = GameFont.Small;
         string desc = "LastAutumn_RecruitAdvancedDesc".Translate(
-            KingdomRecruitmentUtility.AdvancedCost,
+            advancedCost,
             KingdomRecruitmentUtility.AdvancedCandidateCount,
             KingdomRecruitmentUtility.AdvancedMinSkillLevel,
             KingdomRecruitmentUtility.AdvancedMaxSkillLevel);
@@ -300,7 +330,7 @@ public sealed class Dialog_KingdomRecruitment : Window
         Rect gridOuterRect = new Rect(rect.x, curY, rect.width, rect.yMax - bottomBarHeight - curY - 8f);
         DrawSkillSelectorGrid(gridOuterRect);
 
-        bool canAfford = campaign.KingdomContribution >= KingdomRecruitmentUtility.AdvancedCost;
+        bool canAfford = campaign.KingdomContribution >= advancedCost;
         string skillName = selectedSkill?.skillLabel.CapitalizeFirst() ?? "-";
         Rect ctaRect = new Rect(rect.center.x - 190f, rect.yMax - 44f, 380f, 40f);
 
@@ -311,13 +341,13 @@ public sealed class Dialog_KingdomRecruitment : Window
             GUI.color = ColorLibrary.RedReadable;
             Widgets.Label(new Rect(rect.x, ctaRect.y - 20f, rect.width, 18f),
                 "LastAutumn_RecruitNeedMoreContribution".Translate(
-                    KingdomRecruitmentUtility.AdvancedCost, campaign.KingdomContribution));
+                    advancedCost, campaign.KingdomContribution));
             GUI.color = MutedTextColor;
         }
 
         Text.Font = GameFont.Small;
         if (Widgets.ButtonText(ctaRect, "LastAutumn_RecruitAdvancedStart".Translate(
-            KingdomRecruitmentUtility.AdvancedCost, skillName, KingdomRecruitmentUtility.AdvancedCandidateCount)))
+            advancedCost, skillName, KingdomRecruitmentUtility.AdvancedCandidateCount)))
         {
             if (KingdomRecruitmentUtility.TryStartAdvancedRecruitment(map, campaign, selectedSkill, out string failReason))
             {

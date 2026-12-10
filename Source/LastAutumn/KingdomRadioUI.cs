@@ -149,7 +149,7 @@ public sealed class Dialog_KingdomRadio : Window
     {
         LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
         if (campaign == null || radioComp?.parent == null || !radioComp.parent.Spawned ||
-            LastAutumnCampaign.KingdomIsHostile)
+            LastAutumnCampaign.KingdomIsHostile || KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
         {
             Close();
             return;
@@ -158,8 +158,9 @@ public sealed class Dialog_KingdomRadio : Window
         if (Event.current.type == EventType.Layout)
             AdvanceTypewriter();
 
+        Action deferredAction = null;
         Rect headerRect = new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight);
-        DrawHeader(headerRect, campaign);
+        DrawHeader(headerRect, campaign, ref deferredAction);
 
         Rect buttonBarRect = new Rect(inRect.x, inRect.yMax - ButtonBarHeight, inRect.width, ButtonBarHeight);
 
@@ -167,7 +168,9 @@ public sealed class Dialog_KingdomRadio : Window
         float terminalHeight = buttonBarRect.y - terminalTop - 12f;
         Rect terminalRect = new Rect(inRect.x, terminalTop, inRect.width, Mathf.Max(120f, terminalHeight));
 
-        Action deferredAction = DrawTerminal(terminalRect);
+        Action terminalAction = DrawTerminal(terminalRect);
+        if (deferredAction == null)
+            deferredAction = terminalAction;
         DrawBottomButtons(buttonBarRect, campaign, ref deferredAction);
 
         if (deferredAction != null)
@@ -178,18 +181,14 @@ public sealed class Dialog_KingdomRadio : Window
         GUI.color = Color.white;
     }
 
-    private void DrawHeader(Rect rect, LastAutumnCampaign campaign)
+    private void DrawHeader(Rect rect, LastAutumnCampaign campaign, ref Action deferredAction)
     {
-        Text.Font = GameFont.Medium;
-        Text.Anchor = TextAnchor.MiddleLeft;
-        GUI.color = Color.white;
-        Widgets.Label(new Rect(rect.x, rect.y, rect.width * 0.55f, rect.height),
-            "LastAutumn_KingdomRadioTitle".Translate());
-
         Text.Font = GameFont.Small;
+        float rightX = rect.xMax;
+
         string balanceText = "LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution);
         float badgeWidth = Text.CalcSize(balanceText).x + 18f;
-        Rect badgeRect = new Rect(rect.xMax - badgeWidth, rect.y + 3f, badgeWidth, rect.height - 6f);
+        Rect badgeRect = new Rect(rightX - badgeWidth, rect.y + 3f, badgeWidth, rect.height - 6f);
         Widgets.DrawBoxSolidWithOutline(
             badgeRect,
             new Color(0.11f, 0.14f, 0.16f, 0.9f),
@@ -197,6 +196,46 @@ public sealed class Dialog_KingdomRadio : Window
         Text.Anchor = TextAnchor.MiddleCenter;
         GUI.color = TextNormalColor;
         Widgets.Label(badgeRect, balanceText);
+        rightX = badgeRect.x - 8f;
+
+        KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
+        if (penaltyTier != KingdomGoodwillPenaltyTier.None)
+        {
+            bool severe = penaltyTier >= KingdomGoodwillPenaltyTier.Tier2;
+            string penaltyLabel = KingdomGoodwillPenalties.GetTierBadgeLabel(penaltyTier);
+            float penaltyWidth = Text.CalcSize(penaltyLabel).x + 18f;
+            Rect penaltyRect = new Rect(rightX - penaltyWidth, rect.y + 3f, penaltyWidth, rect.height - 6f);
+            Color bgColor = severe
+                ? new Color(0.32f, 0.10f, 0.10f, 0.92f)
+                : new Color(0.30f, 0.22f, 0.08f, 0.90f);
+            Color borderColor = severe
+                ? new Color(0.96f, 0.40f, 0.38f, 0.92f)
+                : new Color(0.95f, 0.72f, 0.28f, 0.90f);
+            Widgets.DrawBoxSolidWithOutline(penaltyRect, bgColor, borderColor);
+            if (Mouse.IsOver(penaltyRect))
+                Widgets.DrawHighlight(penaltyRect);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = severe ? TextErrorColor : TextWarningColor;
+            Widgets.Label(penaltyRect, penaltyLabel);
+            TooltipHandler.TipRegion(penaltyRect, KingdomGoodwillPenalties.BuildRadioBadgeTooltip(penaltyTier));
+            if (Widgets.ButtonInvisible(penaltyRect) && deferredAction == null)
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                deferredAction = () =>
+                {
+                    CompletePendingReveal();
+                    InvalidateActiveOptions();
+                    AppendActivePenalties(addSeparatorBefore: true);
+                };
+            }
+            rightX = penaltyRect.x - 10f;
+        }
+
+        Text.Font = GameFont.Medium;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        GUI.color = Color.white;
+        Widgets.Label(new Rect(rect.x, rect.y, Mathf.Max(80f, rightX - rect.x), rect.height),
+            "LastAutumn_KingdomRadioTitle".Translate());
 
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
@@ -506,6 +545,8 @@ public sealed class Dialog_KingdomRadio : Window
             AddText(trimmed, TextTone.Normal);
         }
 
+        AppendActivePenalties(addSeparatorBefore: false);
+
         if (entries.Count > 0)
             AddSeparator();
 
@@ -519,6 +560,25 @@ public sealed class Dialog_KingdomRadio : Window
 
         AddText(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
         AppendRoyalHearingOptions(campaign);
+    }
+
+    private void AppendActivePenalties(bool addSeparatorBefore)
+    {
+        KingdomGoodwillPenaltyTier tier = KingdomGoodwillPenalties.GetCurrentTier();
+        if (tier == KingdomGoodwillPenaltyTier.None)
+            return;
+
+        List<string> penaltyLines = KingdomGoodwillPenalties.GetActivePenaltyLines(tier);
+        if (penaltyLines.Count == 0)
+            return;
+
+        if (addSeparatorBefore)
+            AddSeparatorIfNeeded();
+
+        TextTone tone = tier >= KingdomGoodwillPenaltyTier.Tier2 ? TextTone.Error : TextTone.Warning;
+        AddText(KingdomGoodwillPenalties.GetTierTitle(tier), tone);
+        for (int i = 0; i < penaltyLines.Count; i++)
+            AddText("· " + penaltyLines[i], tone);
     }
 
     private void AppendRoyalHearingOptions(LastAutumnCampaign campaign)
@@ -1113,23 +1173,40 @@ public sealed class Dialog_KingdomRadio : Window
         AddText("LastAutumn_KingdomRadioExchangeSupplies".Translate(), TextTone.Prompt);
         AddText("LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution), TextTone.Muted);
 
-        AddOffer(LastAutumnDefs.LastAutumn_PrefabricatedMaterial, amount: 100, cost: 10);
-        AddOffer(LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef(), amount: 1, cost: 200);
-        AddOffer(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler, amount: 1, cost: 100);
+        KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
+        if (penaltyTier == KingdomGoodwillPenaltyTier.Tier1)
+        {
+            AddText("LastAutumn_KingdomRadioExchangePenaltyTier1".Translate(
+                KingdomGoodwillPenalties.Tier1ContributionSurchargePercent), TextTone.Warning);
+        }
+        else if (penaltyTier == KingdomGoodwillPenaltyTier.Tier2)
+        {
+            AddText("LastAutumn_KingdomRadioExchangePenaltyTier2".Translate(
+                KingdomGoodwillPenalties.Tier2ContributionSurchargePercent), TextTone.Error);
+        }
 
-        void AddOffer(ThingDef supply, int amount, int cost)
+        AddOffer(LastAutumnDefs.LastAutumn_PrefabricatedMaterial, amount: 100, baseCost: 10);
+        AddOffer(LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef(), amount: 1, baseCost: 200);
+        AddOffer(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler, amount: 1, baseCost: 100);
+
+        void AddOffer(ThingDef supply, int amount, int baseCost)
         {
             if (supply == null)
                 return;
 
-            string label = "LastAutumn_KingdomRadioExchangeOffer".Translate(cost, amount, supply.label);
-            string disabled = campaign.KingdomContribution < cost
-                ? (string)"LastAutumn_KingdomRadioInsufficientContribution".Translate()
-                : null;
+            int effectiveCost = KingdomGoodwillPenalties.AdjustContributionCost(baseCost);
+            string label = "LastAutumn_KingdomRadioExchangeOffer".Translate(effectiveCost, amount, supply.label);
+            string disabled;
+            if (KingdomGoodwillPenalties.IsSupplyExchangeBlocked(supply, out string blockedReason))
+                disabled = blockedReason;
+            else if (campaign.KingdomContribution < effectiveCost)
+                disabled = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
+            else
+                disabled = null;
 
             AddOption(groupId, label, () =>
             {
-                bool ok = CompKingdomRadio.TryExchangeSupplies(map, campaign, supply, amount, cost, out string feedback);
+                bool ok = CompKingdomRadio.TryExchangeSupplies(map, campaign, supply, amount, baseCost, out string feedback);
                 AddText(feedback, ok ? TextTone.Success : TextTone.Error);
                 if (CompKingdomRadio.CheckCanContactKingdom())
                     ShowExchangeMenu(campaign);
@@ -1285,14 +1362,25 @@ public sealed class Dialog_KingdomRadio : Window
         AddText("LastAutumn_KingdomRadioCallCaravanPrompt".Translate(), TextTone.Prompt);
 
         bool isFree = campaign.IsKingdomCaravanFree;
+        int caravanCost = CompKingdomRadio.EffectiveCallCaravanCost;
+        int surchargePercent = KingdomGoodwillPenalties.ContributionSurchargePercent;
+        if (surchargePercent > 0)
+        {
+            TextTone surchargeTone = KingdomGoodwillPenalties.GetCurrentTier() >= KingdomGoodwillPenaltyTier.Tier2
+                ? TextTone.Error
+                : TextTone.Warning;
+            AddText("LastAutumn_KingdomRadioServiceSurchargeNotice".Translate(
+                surchargePercent, CompKingdomRadio.CallCaravanCost, caravanCost), surchargeTone);
+        }
+
         string costStatus = isFree
-            ? "LastAutumn_KingdomRadioCallCaravanFreeReady".Translate(CompKingdomRadio.CallCaravanCost)
+            ? "LastAutumn_KingdomRadioCallCaravanFreeReady".Translate(caravanCost)
             : "LastAutumn_KingdomRadioCallCaravanFreeCooldown".Translate(
                 campaign.FreeKingdomCaravanCooldownRemaining.ToStringTicksToPeriod(),
-                CompKingdomRadio.CallCaravanCost);
+                caravanCost);
         AddText(costStatus, TextTone.Muted);
 
-        string disabled = !isFree && campaign.KingdomContribution < CompKingdomRadio.CallCaravanCost
+        string disabled = !isFree && campaign.KingdomContribution < caravanCost
             ? (string)"LastAutumn_KingdomRadioInsufficientContribution".Translate()
             : null;
 
@@ -1301,7 +1389,7 @@ public sealed class Dialog_KingdomRadio : Window
             TraderKindDef localKind = traderKinds[i];
             string label = isFree
                 ? "LastAutumn_KingdomRadioCallCaravanOptionFree".Translate(localKind.LabelCap)
-                : "LastAutumn_KingdomRadioCallCaravanOptionPaid".Translate(localKind.LabelCap, CompKingdomRadio.CallCaravanCost);
+                : "LastAutumn_KingdomRadioCallCaravanOptionPaid".Translate(localKind.LabelCap, caravanCost);
 
             AddOption(groupId, label, () =>
             {

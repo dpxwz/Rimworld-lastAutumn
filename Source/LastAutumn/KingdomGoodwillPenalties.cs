@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace LastAutumn;
+
+public enum KingdomGoodwillPenaltyTier
+{
+    None = 0,
+    Tier1 = 1,   // Kingdom goodwill <= -25
+    Tier2 = 2,   // Kingdom goodwill <= -50
+    Hostile = 3  // Kingdom hostile (vanilla threshold <= -75)
+}
+
+public static class KingdomGoodwillPenalties
+{
+    public const int Tier1GoodwillThreshold = -25;
+    public const int Tier2GoodwillThreshold = -50;
+    public const int HostileGoodwillThreshold = -75;
+
+    public const int Tier1ContributionSurchargePercent = 20;
+    public const int Tier2ContributionSurchargePercent = 50;
+
+    public static KingdomGoodwillPenaltyTier GetCurrentTier()
+    {
+        Faction kingdom = LastAutumnCampaign.FindKingdom();
+        if (kingdom == null)
+            return KingdomGoodwillPenaltyTier.None;
+
+        if (kingdom.HostileTo(Faction.OfPlayer) || kingdom.PlayerGoodwill <= HostileGoodwillThreshold)
+            return KingdomGoodwillPenaltyTier.Hostile;
+
+        int goodwill = kingdom.PlayerGoodwill;
+        if (goodwill <= Tier2GoodwillThreshold)
+            return KingdomGoodwillPenaltyTier.Tier2;
+        if (goodwill <= Tier1GoodwillThreshold)
+            return KingdomGoodwillPenaltyTier.Tier1;
+
+        return KingdomGoodwillPenaltyTier.None;
+    }
+
+    public static bool HasActivePenalty => GetCurrentTier() != KingdomGoodwillPenaltyTier.None;
+
+    public static int ContributionSurchargePercent => GetCurrentTier() switch
+    {
+        KingdomGoodwillPenaltyTier.Tier1 => Tier1ContributionSurchargePercent,
+        KingdomGoodwillPenaltyTier.Tier2 => Tier2ContributionSurchargePercent,
+        _ => 0
+    };
+
+    public static bool AreAllContributionExchangesBlocked =>
+        GetCurrentTier() == KingdomGoodwillPenaltyTier.Hostile;
+
+    public static bool AreTowerPartsExchangeBlocked =>
+        GetCurrentTier() >= KingdomGoodwillPenaltyTier.Tier2;
+
+    public static int AdjustContributionCost(int baseCost)
+    {
+        if (baseCost <= 0)
+            return baseCost;
+
+        int surchargePercent = ContributionSurchargePercent;
+        if (surchargePercent <= 0)
+            return baseCost;
+
+        return (baseCost * (100 + surchargePercent) + 99) / 100;
+    }
+
+    public static bool IsTowerBlueprintOrCore(ThingDef supply)
+    {
+        if (supply == null)
+            return false;
+
+        if (supply == LastAutumnDefs.LastAutumn_EnergyTowerCore ||
+            supply == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintFrame ||
+            supply == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler ||
+            supply == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore ||
+            supply == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintComplete)
+        {
+            return true;
+        }
+
+        string defName = supply.defName;
+        if (string.IsNullOrEmpty(defName))
+            return false;
+
+        return defName == "LastAutumn_EnergyTowerCore" ||
+               defName.StartsWith("LastAutumn_EnergyTowerBlueprint", StringComparison.Ordinal);
+    }
+
+    public static bool IsSupplyExchangeBlocked(ThingDef supply, out string reason)
+    {
+        if (AreAllContributionExchangesBlocked)
+        {
+            reason = "LastAutumn_RequiresNonHostileKingdom".Translate();
+            return true;
+        }
+
+        if (AreTowerPartsExchangeBlocked && IsTowerBlueprintOrCore(supply))
+        {
+            reason = "LastAutumn_KingdomPenaltyTowerPartsBlockedShort".Translate();
+            return true;
+        }
+
+        reason = null;
+        return false;
+    }
+
+    public static string GetTierTitle(KingdomGoodwillPenaltyTier tier) => tier switch
+    {
+        KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Title".Translate(),
+        KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Title".Translate(),
+        KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileTitle".Translate(),
+        _ => string.Empty
+    };
+
+    public static string GetTierBadgeLabel(KingdomGoodwillPenaltyTier tier) => tier switch
+    {
+        KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Badge".Translate(),
+        KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Badge".Translate(),
+        KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileBadge".Translate(),
+        _ => string.Empty
+    };
+
+    public static List<string> GetActivePenaltyLines() => GetActivePenaltyLines(GetCurrentTier());
+
+    public static List<string> GetActivePenaltyLines(KingdomGoodwillPenaltyTier tier)
+    {
+        var lines = new List<string>();
+        if (tier == KingdomGoodwillPenaltyTier.None)
+            return lines;
+
+        // Category 1: Contribution & Services
+        switch (tier)
+        {
+            case KingdomGoodwillPenaltyTier.Tier1:
+                lines.Add("LastAutumn_KingdomPenaltyEffectContributionTier1".Translate(Tier1ContributionSurchargePercent));
+                break;
+
+            case KingdomGoodwillPenaltyTier.Tier2:
+                lines.Add("LastAutumn_KingdomPenaltyEffectContributionTier2".Translate(Tier2ContributionSurchargePercent));
+                break;
+
+            case KingdomGoodwillPenaltyTier.Hostile:
+                lines.Add("LastAutumn_KingdomPenaltyEffectContributionHostile".Translate());
+                break;
+        }
+
+        return lines;
+    }
+
+    public static string BuildInspectSummary(KingdomGoodwillPenaltyTier tier)
+    {
+        if (tier == KingdomGoodwillPenaltyTier.None)
+            return null;
+
+        List<string> lines = GetActivePenaltyLines(tier);
+        var parts = new List<string>(lines.Count + 1) { GetTierTitle(tier) };
+        for (int i = 0; i < lines.Count; i++)
+            parts.Add("· " + lines[i]);
+
+        return string.Join("\n", parts);
+    }
+
+    public static string BuildRadioBadgeTooltip(KingdomGoodwillPenaltyTier tier)
+    {
+        string summary = BuildInspectSummary(tier);
+        if (summary.NullOrEmpty())
+            return string.Empty;
+
+        return summary + "\n\n" + "LastAutumn_KingdomPenaltyBadgeTooltipHint".Translate();
+    }
+}
