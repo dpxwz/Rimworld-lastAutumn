@@ -15,20 +15,29 @@ Reusable pipeline for generating RimWorld / NewRatkinPlus `Thin`-body 3-view app
 
 ## Step-by-Step Procedure
 
-### Step 1: Build the 3 Reference Strips (9 Views Packed into 3 Images)
+### Step 1: Pick 3 Reference Strips from `References/` (or Regenerate)
 
-Run `build_references.py` (reads from local Steam Workshop `NewRatkinPlus`, ID `1578693166`, and writes to `.scratch/ratkin-apparel-workflow/refs/`):
+Pre-built 3-view reference strips (10 NewRatkinPlus outfits, each with `south + east + north` on one `768x184` image) live in `ArtSource/RatkinApparelWorkflow/References/`:
+- `RK_WinterRobe_3view.png` — winter fur-trimmed cloak/coat
+- `RK_ExplorerWear_3view.png` — outdoor utility coat with shoulder capelet and big pockets
+- `RK_OrderUniform_3view.png` — military uniform with strap, pouches, and trim
+- `RK_BattleSuit_3view.png` — combat tactical outfit
+- `RK_Plate_3view.png` — heavy armored plate silhouette
+- `RK_FlatColorCoat_3view.png` — buttoned long coat
+- `RK_WorkerWear_3view.png` — industrial/field workwear
+- `RK_WhiteCoat_3view.png` — lab/medical long coat
+- `RK_Cardigan_3view.png` — layered knitwear/casual silhouette
+- `RK_RoyalRobe_3view.png` — ceremonial/officer long robe
+
+Pick **up to 3** strips that best match the target garment when calling `image-generator` (e.g., `RK_WinterRobe` + `RK_ExplorerWear` + `RK_OrderUniform` for guerrilla winter uniforms).
+
+To regenerate or add more outfits from local Steam Workshop `NewRatkinPlus` (`1578693166`):
 
 ```powershell
 python ArtSource/RatkinApparelWorkflow/build_references.py
 ```
 
-Default reference trio (covers winter fur/hem, outdoor utility capelet/pockets, and military uniform/pouches):
-- `RK_WinterRobe` (`_Thin_south`, `_Thin_east`, `_Thin_north`)
-- `RK_ExplorerWear` (`_Thin_south`, `_Thin_east`, `_Thin_north`)
-- `RK_OrderUniform` (`_Thin_south`, `_Thin_east`, `_Thin_north`)
-
-Swap outfits with `--outfits` if designing a different category (e.g. `--outfits RK_FlatColorCoat RK_Cardigan RK_OrderUniform`).
+Or specify custom prefixes with `--outfits` (e.g. `--outfits RK_ApronSkirt RK_ChefSuit RK_ResearchGown`).
 
 ---
 

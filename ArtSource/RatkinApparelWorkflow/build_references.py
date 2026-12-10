@@ -13,8 +13,19 @@ DEFAULT_RATKIN_APPAREL = Path(
     r"C:\SteamLibrary\steamapps\workshop\content\294100\1578693166"
     r"\1.6\Released\Contents\Textures\Apparel"
 )
-DEFAULT_OUT_DIR = Path(".scratch/ratkin-apparel-workflow/refs")
-DEFAULT_OUTFITS = ("RK_WinterRobe", "RK_ExplorerWear", "RK_OrderUniform")
+DEFAULT_OUT_DIR = Path("ArtSource/RatkinApparelWorkflow/References")
+DEFAULT_OUTFITS = (
+    "RK_WinterRobe",
+    "RK_ExplorerWear",
+    "RK_OrderUniform",
+    "RK_BattleSuit",
+    "RK_Plate",
+    "RK_FlatColorCoat",
+    "RK_WorkerWear",
+    "RK_WhiteCoat",
+    "RK_Cardigan",
+    "RK_RoyalRobe",
+)
 VIEWS = ("south", "east", "north")
 
 
@@ -58,10 +69,10 @@ def main() -> None:
     )
     parser.add_argument(
         "--outfits",
-        nargs=3,
+        nargs="+",
         default=list(DEFAULT_OUTFITS),
-        metavar=("OUTFIT1", "OUTFIT2", "OUTFIT3"),
-        help="Exactly 3 NewRatkinPlus outfit prefixes (without _Thin_<view>.png).",
+        metavar="OUTFIT",
+        help="One or more NewRatkinPlus outfit prefixes (without _Thin_<view>.png).",
     )
     parser.add_argument(
         "--crop-top-ratio",
