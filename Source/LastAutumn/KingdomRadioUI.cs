@@ -593,13 +593,13 @@ public sealed class Dialog_KingdomRadio : Window
                 return;
             }
 
-            if (questPart.ExecuteBetrayal())
+            if (questPart.ExecuteBetrayal(out int actualGoodwillGain))
             {
                 AddText("LastAutumn_Project144_KingdomReportReply1".Translate(), TextTone.Normal);
                 AddText("LastAutumn_Project144_KingdomReportReply2".Translate(), TextTone.Normal);
                 AddText("LastAutumn_Project144_KingdomReportReply3".Translate(
                     QuestNode_Project144Raid.BetrayalContributionReward,
-                    QuestNode_Project144Raid.BetrayalKingdomGoodwillReward), TextTone.Success);
+                    actualGoodwillGain), TextTone.Success);
             }
             else
             {

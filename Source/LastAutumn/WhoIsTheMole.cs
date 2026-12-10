@@ -411,14 +411,16 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
 
         moleEscapedPenaltyApplied = true;
         Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.FindKingdom();
+        int actualDrop = 0;
         if (resolvedKingdom != null && !resolvedKingdom.IsPlayer)
         {
-            Faction.OfPlayer.TryAffectGoodwillWith(
+            int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                 resolvedKingdom,
                 -QuestNode_WhoIsTheMole.MoleEscapedGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_MoleEscapedWithIntel,
                 canSendMessage: true,
-                canSendHostilityLetter: true,
-                reason: LastAutumnDefs.LastAutumn_MoleEscapedWithIntel);
+                canSendHostilityLetter: true);
+            actualDrop = System.Math.Max(0, -actualDelta);
         }
 
         string moleLabel = mole?.Name?.ToStringFull ?? mole?.LabelShort ?? "";
@@ -427,7 +429,7 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
             : "LastAutumn_WhoIsTheMoleEscapedMapText";
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_WhoIsTheMoleEscapedLabel".Translate(),
-            textKey.Translate(moleLabel, QuestNode_WhoIsTheMole.MoleEscapedGoodwillPenalty),
+            textKey.Translate(moleLabel, actualDrop),
             LetterDefOf.NegativeEvent,
             LookTargets.Invalid,
             relatedFaction: resolvedKingdom,

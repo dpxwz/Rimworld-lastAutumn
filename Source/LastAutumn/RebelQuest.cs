@@ -69,17 +69,15 @@ internal static class RebelQuestPatches
         if (kingdom == null || kingdom.IsPlayer || Faction.OfPlayer == null)
             return;
 
-        int beforeGoodwill = Faction.OfPlayer.GoodwillWith(kingdom);
         HistoryEventDef reason = LastAutumnDefs.LastAutumn_RebelQuestKingdomSuspicion
             ?? DefDatabase<HistoryEventDef>.GetNamedSilentFail("LastAutumn_RebelQuestKingdomSuspicion");
-        Faction.OfPlayer.TryAffectGoodwillWith(
+        int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
             kingdom,
             -basePenalty,
+            reason: reason,
             canSendMessage: false,
-            canSendHostilityLetter: true,
-            reason: reason);
-        int afterGoodwill = Faction.OfPlayer.GoodwillWith(kingdom);
-        int actualDrop = Math.Max(0, beforeGoodwill - afterGoodwill);
+            canSendHostilityLetter: true);
+        int actualDrop = Math.Max(0, -actualDelta);
 
         Messages.Message(
             "LastAutumn_RebelQuestKingdomSuspicionWarning".Translate(kingdom.Name, actualDrop),

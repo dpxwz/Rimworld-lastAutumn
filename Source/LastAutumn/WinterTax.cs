@@ -215,14 +215,12 @@ internal static class WinterTax
         int declaredCoal, int expectedCoal, string letterTextKey)
     {
         Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
-        if (resolvedKingdom != null)
-        {
-            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -RefusedExplanationGoodwillPenalty,
-                reason: LastAutumnDefs.LastAutumn_WinterTaxRefusedExplanation);
-        }
+        int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+            resolvedKingdom, -RefusedExplanationGoodwillPenalty,
+            reason: LastAutumnDefs.LastAutumn_WinterTaxRefusedExplanation));
 
         Quest coalQuest = GiveCoalDeliveryQuest(map, declaredCoal, expectedCoal);
-        TaggedString explanation = letterTextKey.Translate(AuditorName(auditor), RefusedExplanationGoodwillPenalty);
+        TaggedString explanation = letterTextKey.Translate(AuditorName(auditor), actualDrop);
         if (coalQuest != null)
             explanation += "\n\n" + "LastAutumn_WinterTaxRefusedExplainCoalFollowUp".Translate(declaredCoal);
 
@@ -553,11 +551,9 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
 
         if (clamped < minAudit)
         {
-            if (resolvedKingdom != null)
-            {
-                Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.LowballGoodwillPenalty,
-                    reason: LastAutumnDefs.LastAutumn_WinterTaxLowball);
-            }
+            int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+                resolvedKingdom, -WinterTax.LowballGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_WinterTaxLowball));
 
             if (LastAutumnCampaign.KingdomIsHostile)
             {
@@ -567,7 +563,7 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
             }
 
             lowballReply = "LastAutumn_WinterTaxLowballReply".Translate(
-                clamped, expectedCoal, WinterTax.LowballGoodwillPenalty).Resolve();
+                clamped, expectedCoal, actualDrop).Resolve();
             return false;
         }
 
@@ -595,15 +591,13 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
 
         stage = WinterTaxStage.Resolved;
         Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
-        if (resolvedKingdom != null)
-        {
-            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.CoalOverdueGoodwillPenalty,
-                reason: LastAutumnDefs.LastAutumn_WinterTaxDeclarationOverdue);
-        }
+        int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+            resolvedKingdom, -WinterTax.CoalOverdueGoodwillPenalty,
+            reason: LastAutumnDefs.LastAutumn_WinterTaxDeclarationOverdue));
 
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_WinterTaxDeclarationOverdueLetterLabel".Translate(),
-            "LastAutumn_WinterTaxDeclarationOverdueLetterText".Translate(WinterTax.CoalOverdueGoodwillPenalty),
+            "LastAutumn_WinterTaxDeclarationOverdueLetterText".Translate(actualDrop),
             LetterDefOf.NegativeEvent, LookTargets.Invalid, relatedFaction: resolvedKingdom, quest: quest);
         quest.End(QuestEndOutcome.Fail, sendLetter: false);
         return true;
@@ -762,20 +756,18 @@ public sealed class QuestPart_WinterTax : QuestPartActivable
         int goodwillPenalty = hostileActionTaken
             ? WinterTax.ThreatenedAuditorEscapedGoodwillPenalty
             : WinterTax.UnderreportExposedGoodwillPenalty;
-        if (resolvedKingdom != null)
-        {
-            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -goodwillPenalty,
-                reason: hostileActionTaken
-                    ? LastAutumnDefs.LastAutumn_WinterTaxThreatenedAuditorEscaped
-                    : LastAutumnDefs.LastAutumn_WinterTaxUnderreportExposed);
-        }
+        int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+            resolvedKingdom, -goodwillPenalty,
+            reason: hostileActionTaken
+                ? LastAutumnDefs.LastAutumn_WinterTaxThreatenedAuditorEscaped
+                : LastAutumnDefs.LastAutumn_WinterTaxUnderreportExposed));
 
         string letterTextKey = hostileActionTaken
             ? "LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText"
             : "LastAutumn_WinterTaxExposedLetterText";
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_WinterTaxExposedLetterLabel".Translate(),
-            letterTextKey.Translate(WinterTax.AuditorName(auditor), declaredCoal, expectedCoal, goodwillPenalty),
+            letterTextKey.Translate(WinterTax.AuditorName(auditor), declaredCoal, expectedCoal, actualDrop),
             LetterDefOf.NegativeEvent,
             LookTargets.Invalid,
             relatedFaction: resolvedKingdom,
@@ -1550,17 +1542,15 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
 
         if (WinterTax.HasMissingVitalOrgan(targetPawn))
         {
-            if (resolvedKingdom != null)
-            {
-                Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.CorpseOrganMissingGoodwillPenalty,
-                    reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseOrganMissing);
-            }
+            int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+                resolvedKingdom, -WinterTax.CorpseOrganMissingGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseOrganMissing));
 
             string easterEggKey = claimedCause == ClaimedDeathCause.Hypothermia
                 ? "LastAutumn_WinterTaxForensicOrganMissingColdText"
                 : "LastAutumn_WinterTaxForensicOrganMissingRoofText";
             TaggedString label = "LastAutumn_WinterTaxForensicOrganMissingLabel".Translate();
-            TaggedString text = easterEggKey.Translate(auditorName, WinterTax.CorpseOrganMissingGoodwillPenalty);
+            TaggedString text = easterEggKey.Translate(auditorName, actualDrop);
 
             Find.LetterStack?.ReceiveLetter(label, text, LetterDefOf.NegativeEvent,
                 LookTargets.Invalid, relatedFaction: resolvedKingdom, quest: quest);
@@ -1576,16 +1566,14 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
 
             if (!causeMatches || mismatchWounds >= WinterTax.MaxAllowedMismatchWoundSeverity)
             {
-                if (resolvedKingdom != null)
-                {
-                    Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.CorpseSuspiciousGoodwillPenalty,
-                        reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseSuspicious);
-                }
+                int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+                    resolvedKingdom, -WinterTax.CorpseSuspiciousGoodwillPenalty,
+                    reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseSuspicious));
 
                 Find.LetterStack?.ReceiveLetter(
                     "LastAutumn_WinterTaxForensicSuspiciousLabel".Translate(),
                     "LastAutumn_WinterTaxForensicSuspiciousText".Translate(
-                        auditorName, WinterTax.CorpseSuspiciousGoodwillPenalty),
+                        auditorName, actualDrop),
                     LetterDefOf.NegativeEvent,
                     LookTargets.Invalid,
                     relatedFaction: resolvedKingdom,
@@ -1593,16 +1581,14 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
             }
             else
             {
-                if (resolvedKingdom != null)
-                {
-                    Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.CorpseAcceptedGoodwillPenalty,
-                        reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseAccepted);
-                }
+                int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+                    resolvedKingdom, -WinterTax.CorpseAcceptedGoodwillPenalty,
+                    reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseAccepted));
 
                 Find.LetterStack?.ReceiveLetter(
                     "LastAutumn_WinterTaxForensicAcceptedLabel".Translate(),
                     "LastAutumn_WinterTaxForensicAcceptedText".Translate(
-                        auditorName, WinterTax.CorpseAcceptedGoodwillPenalty),
+                        auditorName, actualDrop),
                     LetterDefOf.NeutralEvent,
                     LookTargets.Invalid,
                     relatedFaction: resolvedKingdom,
@@ -1629,17 +1615,15 @@ public sealed class QuestPart_WinterTaxCorpseDelivery : QuestPart
 
         resolved = true;
         Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
-        if (resolvedKingdom != null)
-        {
-            Faction.OfPlayer.TryAffectGoodwillWith(resolvedKingdom, -WinterTax.CorpseOverdueGoodwillPenalty,
-                reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseOverdue);
-        }
+        int actualDrop = Math.Max(0, -LastAutumnCampaign.TryAffectFactionGoodwill(
+            resolvedKingdom, -WinterTax.CorpseOverdueGoodwillPenalty,
+            reason: LastAutumnDefs.LastAutumn_WinterTaxCorpseOverdue));
 
         string auditorName = auditor?.Name?.ToStringShort ?? auditor?.LabelShort ?? "";
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_WinterTaxForensicOverdueLabel".Translate(),
             "LastAutumn_WinterTaxForensicOverdueText".Translate(
-                auditorName, WinterTax.CorpseOverdueGoodwillPenalty),
+                auditorName, actualDrop),
             LetterDefOf.NegativeEvent,
             LookTargets.Invalid,
             relatedFaction: resolvedKingdom,

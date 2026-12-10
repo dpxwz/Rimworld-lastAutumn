@@ -167,8 +167,9 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
         siteEntered = true;
     }
 
-    internal bool ExecuteBetrayal()
+    internal bool ExecuteBetrayal(out int actualGoodwillGain)
     {
+        actualGoodwillGain = 0;
         if (!CanBetrayToKingdom)
             return false;
 
@@ -180,12 +181,13 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
 
         if (resolvedKingdom != null && Faction.OfPlayer != null)
         {
-            Faction.OfPlayer.TryAffectGoodwillWith(
+            int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                 resolvedKingdom,
                 QuestNode_Project144Raid.BetrayalKingdomGoodwillReward,
+                reason: LastAutumnDefs.LastAutumn_Project144BetrayedRebels,
                 canSendMessage: true,
-                canSendHostilityLetter: false,
-                reason: LastAutumnDefs.LastAutumn_Project144BetrayedRebels);
+                canSendHostilityLetter: false);
+            actualGoodwillGain = Math.Max(0, actualDelta);
         }
 
         campaign?.LockRebelsPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_Project144BetrayedRebelsHostile);
@@ -200,7 +202,7 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
             "LastAutumn_Project144BetrayalLetterLabel".Translate(),
             "LastAutumn_Project144BetrayalLetterText".Translate(
                 QuestNode_Project144Raid.BetrayalContributionReward,
-                QuestNode_Project144Raid.BetrayalKingdomGoodwillReward),
+                actualGoodwillGain),
             LetterDefOf.NeutralEvent,
             LookTargets.Invalid,
             relatedFaction: resolvedKingdom,
@@ -246,11 +248,12 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
             return;
 
         Faction resolvedRebels = rebels ?? LastAutumnCampaign.GetOrCreateRebelFaction();
-        LastAutumnCampaign.TryAffectRebelGoodwill(
+        int actualDelta = LastAutumnCampaign.TryAffectRebelGoodwill(
             QuestNode_Project144Raid.VictoryRebelGoodwillReward,
             LastAutumnDefs.LastAutumn_Project144RaidSuccess,
             lookTarget,
             resolvedRebels);
+        int actualGain = Math.Max(0, actualDelta);
 
         LookTargets look = lookTarget.HasValue && lookTarget.Value.IsValid
             ? new LookTargets(lookTarget.Value)
@@ -258,7 +261,7 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
 
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_Project144VictoryLabel".Translate(),
-            "LastAutumn_Project144VictoryText".Translate(QuestNode_Project144Raid.VictoryRebelGoodwillReward),
+            "LastAutumn_Project144VictoryText".Translate(actualGain),
             LetterDefOf.PositiveEvent,
             look,
             relatedFaction: resolvedRebels,
@@ -892,19 +895,21 @@ public sealed class MapComponent_Project144Raid : MapComponent
                 string colonistName = colonist.Name?.ToStringShort ?? colonist.LabelShort ?? "";
                 Faction fac = Kingdom;
 
+                int actualDrop = 0;
                 if (fac != null)
                 {
-                    Faction.OfPlayer.TryAffectGoodwillWith(
+                    int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                         fac,
                         -IllegalActionGoodwillPenalty,
+                        reason: LastAutumnDefs.LastAutumn_Project144CaughtTampering,
                         canSendMessage: true,
                         canSendHostilityLetter: true,
-                        reason: LastAutumnDefs.LastAutumn_Project144CaughtTampering,
                         lookTarget: colonist);
+                    actualDrop = Math.Max(0, -actualDelta);
                 }
 
                 Messages.Message(
-                    "LastAutumn_Project144CaughtTamperingMsg".Translate(spotterName, colonistName, IllegalActionGoodwillPenalty),
+                    "LastAutumn_Project144CaughtTamperingMsg".Translate(spotterName, colonistName, actualDrop),
                     new LookTargets(spotter, colonist),
                     MessageTypeDefOf.ThreatSmall);
 

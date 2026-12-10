@@ -976,7 +976,29 @@ public sealed class LastAutumnCampaign : GameComponent
             rebels.TryMakeInitialRelationsWith(Faction.OfPlayer);
     }
 
-    internal static bool TryAffectRebelGoodwill(
+    internal static int TryAffectFactionGoodwill(
+        Faction faction,
+        int delta,
+        HistoryEventDef reason = null,
+        bool canSendMessage = true,
+        bool canSendHostilityLetter = true,
+        GlobalTargetInfo? lookTarget = null)
+    {
+        if (faction == null || faction.IsPlayer || Faction.OfPlayer == null)
+            return 0;
+
+        int before = Faction.OfPlayer.GoodwillWith(faction);
+        Faction.OfPlayer.TryAffectGoodwillWith(
+            faction,
+            delta,
+            canSendMessage: canSendMessage,
+            canSendHostilityLetter: canSendHostilityLetter,
+            reason: reason,
+            lookTarget: lookTarget);
+        return Faction.OfPlayer.GoodwillWith(faction) - before;
+    }
+
+    internal static int TryAffectRebelGoodwill(
         int delta,
         HistoryEventDef reason,
         GlobalTargetInfo? lookTarget = null,
@@ -984,15 +1006,15 @@ public sealed class LastAutumnCampaign : GameComponent
     {
         Faction rebels = preferredRebels ?? GetOrCreateRebelFaction();
         if (rebels == null || rebels.IsPlayer || Faction.OfPlayer == null)
-            return false;
+            return 0;
 
         EnsureRebelGoodwillEnabled(rebels);
-        return Faction.OfPlayer.TryAffectGoodwillWith(
+        return TryAffectFactionGoodwill(
             rebels,
             delta,
+            reason: reason,
             canSendMessage: true,
             canSendHostilityLetter: true,
-            reason: reason,
             lookTarget: lookTarget);
     }
 

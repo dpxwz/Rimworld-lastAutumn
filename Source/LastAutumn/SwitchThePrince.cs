@@ -574,20 +574,22 @@ public sealed class MapComponent_TransferStation : MapComponent
         officerTaskMode = StationOfficerTaskMode.None;
 
         Faction fac = Kingdom;
+        int actualDrop = 0;
         if (fac != null)
         {
-            Faction.OfPlayer.TryAffectGoodwillWith(
+            int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                 fac,
                 -ForgedOrderRejectedGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_TransferStationForgedOrderRejected,
                 canSendMessage: true,
                 canSendHostilityLetter: true,
-                reason: LastAutumnDefs.LastAutumn_TransferStationForgedOrderRejected,
                 lookTarget: activeOfficer);
+            actualDrop = Math.Max(0, -actualDelta);
         }
 
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_StationOfficerOrderRejectedLabel".Translate(),
-            "LastAutumn_StationOfficerOrderRejectedText".Translate(officerName, ForgedOrderRejectedGoodwillPenalty),
+            "LastAutumn_StationOfficerOrderRejectedText".Translate(officerName, actualDrop),
             LetterDefOf.NegativeEvent,
             new LookTargets(activeOfficer),
             relatedFaction: fac);
@@ -797,20 +799,22 @@ public sealed class MapComponent_TransferStation : MapComponent
                 string spotterName = spotter.Name?.ToStringShort ?? spotter.LabelShort ?? "";
                 Faction fac = Kingdom;
 
+                int actualDrop = 0;
                 if (fac != null)
                 {
-                    Faction.OfPlayer.TryAffectGoodwillWith(
+                    int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                         fac,
                         -OpenCrateGoodwillPenalty,
+                        reason: LastAutumnDefs.LastAutumn_TransferStationOpenCrateSpotted,
                         canSendMessage: true,
                         canSendHostilityLetter: true,
-                        reason: LastAutumnDefs.LastAutumn_TransferStationOpenCrateSpotted,
                         lookTarget: crate);
+                    actualDrop = Math.Max(0, -actualDelta);
                 }
 
                 Find.LetterStack?.ReceiveLetter(
                     "LastAutumn_TransferStationOpenCrateSpottedLabel".Translate(),
-                    "LastAutumn_TransferStationOpenCrateSpottedText".Translate(spotterName, OpenCrateGoodwillPenalty),
+                    "LastAutumn_TransferStationOpenCrateSpottedText".Translate(spotterName, actualDrop),
                     LetterDefOf.ThreatSmall,
                     new LookTargets(spotter, crate),
                     relatedFaction: fac);
@@ -845,19 +849,21 @@ public sealed class MapComponent_TransferStation : MapComponent
                 string colonistName = colonist.Name?.ToStringShort ?? colonist.LabelShort ?? "";
                 Faction fac = Kingdom;
 
+                int actualDrop = 0;
                 if (fac != null)
                 {
-                    Faction.OfPlayer.TryAffectGoodwillWith(
+                    int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                         fac,
                         -IllegalActionGoodwillPenalty,
+                        reason: LastAutumnDefs.LastAutumn_TransferStationCaughtTampering,
                         canSendMessage: true,
                         canSendHostilityLetter: true,
-                        reason: LastAutumnDefs.LastAutumn_TransferStationCaughtTampering,
                         lookTarget: colonist);
+                    actualDrop = Math.Max(0, -actualDelta);
                 }
 
                 Messages.Message(
-                    "LastAutumn_TransferStationCaughtTamperingMsg".Translate(spotterName, colonistName, IllegalActionGoodwillPenalty),
+                    "LastAutumn_TransferStationCaughtTamperingMsg".Translate(spotterName, colonistName, actualDrop),
                     new LookTargets(spotter, colonist),
                     MessageTypeDefOf.ThreatSmall);
 

@@ -511,19 +511,21 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
         string colonistName = colonist?.Name?.ToStringShort ?? colonist?.LabelShort ?? "";
         Faction fac = Kingdom;
 
+        int actualDrop = 0;
         if (fac != null)
         {
-            Faction.OfPlayer.TryAffectGoodwillWith(
+            int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                 fac,
                 -TamperGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_WeatherStationCaughtTampering,
                 canSendMessage: true,
                 canSendHostilityLetter: true,
-                reason: LastAutumnDefs.LastAutumn_WeatherStationCaughtTampering,
                 lookTarget: colonist);
+            actualDrop = Math.Max(0, -actualDelta);
         }
 
         Messages.Message(
-            "LastAutumn_WeatherStationTamperingSpottedMsg".Translate(spotterName, colonistName, TamperGoodwillPenalty),
+            "LastAutumn_WeatherStationTamperingSpottedMsg".Translate(spotterName, colonistName, actualDrop),
             new LookTargets(spotter, colonist),
             MessageTypeDefOf.ThreatBig);
 
@@ -532,7 +534,7 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
             tamperLetterSent = true;
             Find.LetterStack?.ReceiveLetter(
                 "LastAutumn_WeatherStationTamperingSpottedLabel".Translate(),
-                "LastAutumn_WeatherStationTamperingSpottedText".Translate(spotterName, colonistName, TamperGoodwillPenalty),
+                "LastAutumn_WeatherStationTamperingSpottedText".Translate(spotterName, colonistName, actualDrop),
                 LetterDefOf.ThreatSmall,
                 new LookTargets(spotter, colonist),
                 relatedFaction: fac);
@@ -558,19 +560,21 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
         }
 
         Faction fac = Kingdom;
+        int actualDrop = 0;
         if (fac != null)
         {
-            Faction.OfPlayer.TryAffectGoodwillWith(
+            int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                 fac,
                 -TrespassGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_WeatherStationTrespassWarning,
                 canSendMessage: true,
                 canSendHostilityLetter: true,
-                reason: LastAutumnDefs.LastAutumn_WeatherStationTrespassWarning,
                 lookTarget: colonist);
+            actualDrop = Math.Max(0, -actualDelta);
         }
 
         Messages.Message(
-            "LastAutumn_WeatherStationRepeatSightWarning".Translate(spotterName, colonistName, TrespassGoodwillPenalty),
+            "LastAutumn_WeatherStationRepeatSightWarning".Translate(spotterName, colonistName, actualDrop),
             new LookTargets(spotter, colonist),
             MessageTypeDefOf.ThreatSmall);
 
@@ -680,19 +684,21 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
         Faction fac = Kingdom;
         string guardName = ResolveGuardName(guard);
 
+        int actualDrop = 0;
         if (fac != null)
         {
-            Faction.OfPlayer.TryAffectGoodwillWith(
+            int actualDelta = LastAutumnCampaign.TryAffectFactionGoodwill(
                 fac,
                 -GuardEscapedGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_WeatherStationCommissariatEscaped,
                 canSendMessage: true,
-                canSendHostilityLetter: true,
-                reason: LastAutumnDefs.LastAutumn_WeatherStationCommissariatEscaped);
+                canSendHostilityLetter: true);
+            actualDrop = Math.Max(0, -actualDelta);
         }
 
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_WeatherStationGuardEscapedLabel".Translate(guardName),
-            "LastAutumn_WeatherStationGuardEscapedText".Translate(guardName, GuardEscapedGoodwillPenalty),
+            "LastAutumn_WeatherStationGuardEscapedText".Translate(guardName, actualDrop),
             LetterDefOf.ThreatBig,
             map?.Parent != null ? new LookTargets(map.Parent) : LookTargets.Invalid,
             relatedFaction: fac);
