@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="RKBasePawnKind">
+    <defName>LastAutumn_KingdomCommissar</defName>
+    <label>kingdom commissar</label>
+    <combatPower>75</combatPower>
+    <isFighter>true</isFighter>
+    <canBeScattered>false</canBeScattered>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinStory</li>
+          <li>RatkinViolence</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <apparelRequired>
+      <li>RK_Muffler</li>
+      <li>Apparel_Parka</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>800</min>
+      <max>1800</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>RK_Apparel_CommonClothes</li>
+      <li>RK_Noble</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0.8</apparelAllowHeadgearChance>
+    <apparelColor>(72, 78, 92)</apparelColor>
+    <weaponMoney>
+      <min>0</min>
+      <max>0</max>
+    </weaponMoney>
+    <startingHediffs>
+      <li><def>LastAutumn_KingdomCommissarStatus</def></li>
+    </startingHediffs>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind"/>
+    </modExtensions>
+  </PawnKindDef>
+
+  <HediffDef ParentName="LastAutumn_RefugeeStatus">
+    <defName>LastAutumn_KingdomCommissarStatus</defName>
+    <label>kingdom commissar</label>
+    <description>A Ratkin Kingdom commissar stationed at the colony for disciplinary oversight. Cannot perform any colony work, cannot be drafted, cannot have apparel removed, and blocks access to the Rebel Radio while present. May randomly interrogate colonists.</description>
+    <modExtensions>
+      <li Class="LastAutumn.RefugeeWorkRestriction">
+        <allowedWorkTags>None</allowedWorkTags>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <InteractionDef>
+    <defName>LastAutumn_CommissarInterrogation</defName>
+    <label>commissar interrogation</label>
+    <workerClass>LastAutumn.InteractionWorker_CommissarInterrogation</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Insult</symbol>
+    <socialFightBaseChance>0</socialFightBaseChance>
+    <recipientThought>LastAutumn_CommissarInterrogated</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] [interrogated] [RECIPIENT_nameDef] about [topic].</li>
+        <li>r_logentry->[INITIATOR_nameDef] [warned] [RECIPIENT_nameDef] over [topic].</li>
+        <li>interrogated->sternly interrogated</li>
+        <li>interrogated->abruptly questioned</li>
+        <li>interrogated->harassed</li>
+        <li>interrogated->grilled</li>
+        <li>warned->issued a harsh warning to</li>
+        <li>warned->reprimanded</li>
+        <li>warned->threatened to report</li>
+        <li>topic->coal and supply ledgers</li>
+        <li>topic->loyalty to the Ratkin Kingdom</li>
+        <li>topic->unauthorized radio transmissions</li>
+        <li>topic->colony discipline and work quotas</li>
+        <li>topic->suspected rebel sympathizers</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <ThoughtDef>
+    <defName>LastAutumn_CommissarInterrogated</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>10</stackLimitForSameOtherPawn>
+    <stackedEffectMultiplier>0.9</stackedEffectMultiplier>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <socialTargetDevelopmentalStageFilter>Baby, Child, Adult</socialTargetDevelopmentalStageFilter>
+    <stages>
+      <li>
+        <label>interrogated by commissar</label>
+        <baseOpinionOffset>-15</baseOpinionOffset>
+      </li>
+    </stages>
+    <thoughtToMake>LastAutumn_CommissarInterrogatedMood</thoughtToMake>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LastAutumn_CommissarInterrogatedMood</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackedEffectMultiplier>0.9</stackedEffectMultiplier>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <nullifyingHediffs>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
+    </nullifyingHediffs>
+    <stages>
+      <li>
+        <label>interrogated by commissar</label>
+        <description>A Kingdom commissar cornered me and subjected me to a hostile interrogation.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_CommissarDied</defName>
+    <label>kingdom commissar died during oversight</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_CommissarArrested</defName>
+    <label>kingdom commissar arrested during oversight</label>
+  </HistoryEventDef>
+
+  <QuestScriptDef>
+    <defName>LastAutumn_KingdomCommissars</defName>
+    <label>kingdom commissar oversight</label>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <endOnColonyMove>false</endOnColonyMove>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"/>
+        <li Class="LastAutumn.QuestNode_KingdomCommissars"/>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

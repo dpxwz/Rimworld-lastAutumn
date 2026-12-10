@@ -199,7 +199,7 @@ public sealed class Dialog_KingdomRadio : Window
         rightX = badgeRect.x - 8f;
 
         KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
-        if (penaltyTier != KingdomGoodwillPenaltyTier.None)
+        if (KingdomGoodwillPenalties.HasActivePenalty)
         {
             bool severe = penaltyTier >= KingdomGoodwillPenaltyTier.Tier2;
             string penaltyLabel = KingdomGoodwillPenalties.GetTierBadgeLabel(penaltyTier);
@@ -565,9 +565,6 @@ public sealed class Dialog_KingdomRadio : Window
     private void AppendActivePenalties(bool addSeparatorBefore)
     {
         KingdomGoodwillPenaltyTier tier = KingdomGoodwillPenalties.GetCurrentTier();
-        if (tier == KingdomGoodwillPenaltyTier.None)
-            return;
-
         List<string> penaltyLines = KingdomGoodwillPenalties.GetActivePenaltyLines(tier);
         if (penaltyLines.Count == 0)
             return;

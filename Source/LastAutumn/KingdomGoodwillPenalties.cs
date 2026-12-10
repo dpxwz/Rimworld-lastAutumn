@@ -40,7 +40,9 @@ public static class KingdomGoodwillPenalties
         return KingdomGoodwillPenaltyTier.None;
     }
 
-    public static bool HasActivePenalty => GetCurrentTier() != KingdomGoodwillPenaltyTier.None;
+    public static bool HasActivePenalty =>
+        GetCurrentTier() != KingdomGoodwillPenaltyTier.None ||
+        KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _);
 
     public static int ContributionSurchargePercent => GetCurrentTier() switch
     {
@@ -112,7 +114,9 @@ public static class KingdomGoodwillPenalties
         KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Title".Translate(),
         KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Title".Translate(),
         KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileTitle".Translate(),
-        _ => string.Empty
+        _ => KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _)
+            ? (string)"LastAutumn_KingdomPenaltyCommissarOnlyTitle".Translate()
+            : string.Empty
     };
 
     public static string GetTierBadgeLabel(KingdomGoodwillPenaltyTier tier) => tier switch
@@ -120,7 +124,9 @@ public static class KingdomGoodwillPenalties
         KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Badge".Translate(),
         KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Badge".Translate(),
         KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileBadge".Translate(),
-        _ => string.Empty
+        _ => KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _)
+            ? (string)"LastAutumn_KingdomPenaltyCommissarOnlyBadge".Translate()
+            : string.Empty
     };
 
     public static List<string> GetActivePenaltyLines() => GetActivePenaltyLines(GetCurrentTier());
@@ -128,8 +134,6 @@ public static class KingdomGoodwillPenalties
     public static List<string> GetActivePenaltyLines(KingdomGoodwillPenaltyTier tier)
     {
         var lines = new List<string>();
-        if (tier == KingdomGoodwillPenaltyTier.None)
-            return lines;
 
         // Category 1: Contribution & Services
         switch (tier)
@@ -147,15 +151,23 @@ public static class KingdomGoodwillPenalties
                 break;
         }
 
+        // Category 2: Kingdom Commissar Squad Oversight
+        if (KingdomCommissarUtility.TryGetActiveInspectionSummary(out int activeCount, out int remainingTicks))
+        {
+            lines.Add("LastAutumn_KingdomPenaltyEffectCommissarsActive".Translate(
+                activeCount,
+                remainingTicks.ToStringTicksToPeriod()));
+        }
+
         return lines;
     }
 
     public static string BuildInspectSummary(KingdomGoodwillPenaltyTier tier)
     {
-        if (tier == KingdomGoodwillPenaltyTier.None)
+        List<string> lines = GetActivePenaltyLines(tier);
+        if (lines.Count == 0)
             return null;
 
-        List<string> lines = GetActivePenaltyLines(tier);
         var parts = new List<string>(lines.Count + 1) { GetTierTitle(tier) };
         for (int i = 0; i < lines.Count; i++)
             parts.Add("· " + lines[i]);

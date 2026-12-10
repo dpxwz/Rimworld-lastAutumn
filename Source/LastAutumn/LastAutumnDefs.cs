@@ -157,6 +157,12 @@ public static class LastAutumnDefs
     public static PawnKindDef LastAutumn_SafetyInspector;
     public static PawnKindDef LastAutumn_AcademyIntern;
     public static PawnKindDef LastAutumn_RatkinAgitator;
+    public static PawnKindDef LastAutumn_KingdomCommissar;
+    public static HediffDef LastAutumn_KingdomCommissarStatus;
+    public static InteractionDef LastAutumn_CommissarInterrogation;
+    public static HistoryEventDef LastAutumn_CommissarDied;
+    public static HistoryEventDef LastAutumn_CommissarArrested;
+    public static QuestScriptDef LastAutumn_KingdomCommissars;
     public static PawnKindDef Ratkin_KingHamster;
     public static QuestScriptDef LastAutumn_Refugees;
     public static ThoughtDef LastAutumn_RefusedRefugees;

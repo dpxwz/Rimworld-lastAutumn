@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CommissarInterrogation.label>督军队盘查</LastAutumn_CommissarInterrogation.label>
+  <LastAutumn_CommissarInterrogation.logRulesInitiator.rulesStrings>
+    <li>r_logentry->[INITIATOR_nameDef]就[topic][interrogated][RECIPIENT_nameDef]。</li>
+    <li>r_logentry->[INITIATOR_nameDef]因[topic][warned][RECIPIENT_nameDef]。</li>
+    <li>interrogated->严厉盘问了</li>
+    <li>interrogated->突然拦住并审问了</li>
+    <li>interrogated->反复刁难了</li>
+    <li>interrogated->冷声质问了</li>
+    <li>warned->严词警告了</li>
+    <li>warned->当众训斥了</li>
+    <li>warned->威胁要向王都举报</li>
+    <li>topic->煤矿与物资账目</li>
+    <li>topic->对鼠族王国的忠诚度</li>
+    <li>topic->可疑的无线电联络</li>
+    <li>topic->殖民地纪律与工时定额</li>
+    <li>topic->疑似同情起义军的言行</li>
+  </LastAutumn_CommissarInterrogation.logRulesInitiator.rulesStrings>
+</LanguageData>

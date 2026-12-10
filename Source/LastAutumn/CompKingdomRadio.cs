@@ -54,11 +54,7 @@ public sealed class CompKingdomRadio : ThingComp
 
     public override string CompInspectStringExtra()
     {
-        KingdomGoodwillPenaltyTier tier = KingdomGoodwillPenalties.GetCurrentTier();
-        if (tier == KingdomGoodwillPenaltyTier.None)
-            return null;
-
-        return KingdomGoodwillPenalties.BuildInspectSummary(tier);
+        return KingdomGoodwillPenalties.BuildInspectSummary(KingdomGoodwillPenalties.GetCurrentTier());
     }
 
     internal void OpenComms()

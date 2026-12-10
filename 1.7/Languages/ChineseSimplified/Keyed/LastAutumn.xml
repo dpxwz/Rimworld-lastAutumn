@@ -281,6 +281,22 @@
   <LastAutumn_KingdomRadioExchangePenaltyTier2>受王国负好感惩罚（≤ -50）影响：当前所有贡献度兑换价格上涨 {0}%，且已禁用任何能量塔蓝图与能量塔核心的兑换。</LastAutumn_KingdomRadioExchangePenaltyTier2>
   <LastAutumn_KingdomRadioServiceSurchargeNotice>受王国负好感惩罚影响：贡献度费用上涨 {0}%（基础 {1} → 当前 {2} 点贡献）。</LastAutumn_KingdomRadioServiceSurchargeNotice>
   <LastAutumn_RecruitPenaltySurchargeBadge>惩罚：贡献费用 +{0}%</LastAutumn_RecruitPenaltySurchargeBadge>
+  <LastAutumn_KingdomPenaltyCommissarOnlyTitle>【王国负好感惩罚生效：督军队驻留中】</LastAutumn_KingdomPenaltyCommissarOnlyTitle>
+  <LastAutumn_KingdomPenaltyCommissarOnlyBadge>督军队监督中</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
+  <LastAutumn_KingdomPenaltyEffectCommissarsActive>督军队监督：当前有 {0} 名王国督军队成员驻留监督（剩余 {1}），期间无法使用起义军电台</LastAutumn_KingdomPenaltyEffectCommissarsActive>
+  <LastAutumn_RebelRadioBlockedByCommissars>王国督军队正在殖民地内监督，无法使用起义军电台。</LastAutumn_RebelRadioBlockedByCommissars>
+  <LastAutumn_CommissarCannotDraft>王国督军队成员不受殖民地征召指挥。</LastAutumn_CommissarCannotDraft>
+  <LastAutumn_CommissarQuestName>王国督军队进驻</LastAutumn_CommissarQuestName>
+  <LastAutumn_CommissarQuestDescription>由于你与鼠族王国的好感度跌破 {0}，王都派遣了 {1} 名王国督军队成员（{2}）空降进驻你的殖民地，进行为期 {3} 天的纪律监督。\n\n督军队成员将作为临时殖民者停留，但：\n· 衣物已锁定，无法更换或脱卸\n· 无法执行任何殖民地工作，也无法被征召\n· 驻留期间，他们会随机对殖民者发起“督军队盘查”，降低殖民者心情\n· 只要仍有督军队成员在殖民地内监督，你就无法使用起义军电台\n· 若有督军队成员死亡（约 -{4} 好感）或遭到逮捕（约 -{5} 好感），将引发鼠族王国的严厉惩罚；{3} 天期满后他们将自行撤离。</LastAutumn_CommissarQuestDescription>
+  <LastAutumn_CommissarQuestStatusPart>当前在场监督的督军队成员：{0} 名 · 预计 {1} 后撤离。</LastAutumn_CommissarQuestStatusPart>
+  <LastAutumn_CommissarArrivalLetterLabel>王国督军队空降进驻</LastAutumn_CommissarArrivalLetterLabel>
+  <LastAutumn_CommissarArrivalLetterText>因与鼠族王国的好感度跌破 {0}，{1} 名王国督军队成员（{2}）已空降进驻你的殖民地，将停留 {3} 天实施监督。\n\n他们在驻留期间不会工作、无法被征召、衣物锁定，并会随机对殖民者进行“督军队盘查”打击士气。督军队在场时，起义军电台将被封锁无法使用。\n\n注意：若有督军队成员死亡（约 -{4} 好感）或被逮捕（约 -{5} 好感），将大幅扣除鼠族王国好感度。</LastAutumn_CommissarArrivalLetterText>
+  <LastAutumn_CommissarDeathLetterLabel>督军队成员死亡：{0}</LastAutumn_CommissarDeathLetterLabel>
+  <LastAutumn_CommissarDeathLetterText>进驻殖民地的王国督军队成员 {0} 已经死亡。王都对此极为震怒，鼠族王国对你的好感度下降了 {1}。</LastAutumn_CommissarDeathLetterText>
+  <LastAutumn_CommissarArrestLetterLabel>督军队成员遭逮捕：{0}</LastAutumn_CommissarArrestLetterLabel>
+  <LastAutumn_CommissarArrestLetterText>你逮捕了进驻殖民地的王国督军队成员 {0}。王都将此视为公然抗命，鼠族王国对你的好感度下降了 {1}。</LastAutumn_CommissarArrestLetterText>
+  <LastAutumn_CommissarDepartureLetterLabel>王国督军队撤离</LastAutumn_CommissarDepartureLetterLabel>
+  <LastAutumn_CommissarDepartureLetterText>为期 7 天的纪律监督已经结束，王国督军队成员（{0}）正在撤离你的殖民地。起义军电台的通讯封锁现已解除。</LastAutumn_CommissarDepartureLetterText>
   <LastAutumn_KingdomRadioSubmitSupplies>上缴物资</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>

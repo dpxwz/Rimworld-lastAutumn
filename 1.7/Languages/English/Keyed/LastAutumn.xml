@@ -281,6 +281,22 @@
   <LastAutumn_KingdomRadioExchangePenaltyTier2>Kingdom negative goodwill penalty (≤ -50): All contribution exchange prices are increased by {0}%, and all energy tower blueprint and core exchanges are disabled.</LastAutumn_KingdomRadioExchangePenaltyTier2>
   <LastAutumn_KingdomRadioServiceSurchargeNotice>Kingdom negative goodwill penalty: contribution cost increased by {0}% (base {1} → current {2}).</LastAutumn_KingdomRadioServiceSurchargeNotice>
   <LastAutumn_RecruitPenaltySurchargeBadge>Penalty: +{0}% cost</LastAutumn_RecruitPenaltySurchargeBadge>
+  <LastAutumn_KingdomPenaltyCommissarOnlyTitle>[Kingdom Negative Goodwill Penalties Active: Commissars Stationed]</LastAutumn_KingdomPenaltyCommissarOnlyTitle>
+  <LastAutumn_KingdomPenaltyCommissarOnlyBadge>Commissars Active</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
+  <LastAutumn_KingdomPenaltyEffectCommissarsActive>Commissar Oversight: {0} Kingdom commissar(s) stationed ({1} remaining); Rebel Radio is disabled while present</LastAutumn_KingdomPenaltyEffectCommissarsActive>
+  <LastAutumn_RebelRadioBlockedByCommissars>Cannot use the Rebel Radio while Kingdom commissars are overseeing the colony.</LastAutumn_RebelRadioBlockedByCommissars>
+  <LastAutumn_CommissarCannotDraft>Kingdom commissars cannot be drafted.</LastAutumn_CommissarCannotDraft>
+  <LastAutumn_CommissarQuestName>Kingdom commissar oversight</LastAutumn_CommissarQuestName>
+  <LastAutumn_CommissarQuestDescription>Because your goodwill with the Ratkin Kingdom dropped to {0} or below, the capital has dropped {1} Kingdom commissars ({2}) into your colony for a {3}-day disciplinary oversight.\n\nThey stay as temporary colonists, but:\n· Their apparel is locked and cannot be removed\n· They cannot perform any work and cannot be drafted\n· They will randomly trigger "Commissar interrogation" social interactions that lower colonists' mood\n· While any commissar is overseeing the colony, you cannot use the Rebel Radio\n· If a commissar dies (about -{4} goodwill) or is arrested (about -{5} goodwill), the Ratkin Kingdom will severely penalize your standing. They will depart on their own after {3} days.</LastAutumn_CommissarQuestDescription>
+  <LastAutumn_CommissarQuestStatusPart>Active overseeing commissars: {0} · Departing in {1}.</LastAutumn_CommissarQuestStatusPart>
+  <LastAutumn_CommissarArrivalLetterLabel>Kingdom commissars landed</LastAutumn_CommissarArrivalLetterLabel>
+  <LastAutumn_CommissarArrivalLetterText>With your Ratkin Kingdom goodwill falling to {0} or below, {1} Kingdom commissars ({2}) have drop-podded into your colony for a {3}-day oversight.\n\nThey refuse all work, cannot be drafted, wear locked uniforms, and will randomly interrogate colonists to sap morale. The Rebel Radio is unusable while they are present.\n\nWarning: If a commissar dies (about -{4} goodwill) or is arrested (about -{5} goodwill), you will suffer a severe Ratkin Kingdom goodwill penalty.</LastAutumn_CommissarArrivalLetterText>
+  <LastAutumn_CommissarDeathLetterLabel>Kingdom commissar died: {0}</LastAutumn_CommissarDeathLetterLabel>
+  <LastAutumn_CommissarDeathLetterText>Kingdom commissar {0} died while stationed at your colony. The capital is furious—your goodwill with the Ratkin Kingdom dropped by {1}.</LastAutumn_CommissarDeathLetterText>
+  <LastAutumn_CommissarArrestLetterLabel>Kingdom commissar arrested: {0}</LastAutumn_CommissarArrestLetterLabel>
+  <LastAutumn_CommissarArrestLetterText>You arrested Kingdom commissar {0} during disciplinary oversight. The capital views this as open defiance—your goodwill with the Ratkin Kingdom dropped by {1}.</LastAutumn_CommissarArrestLetterText>
+  <LastAutumn_CommissarDepartureLetterLabel>Kingdom commissars departing</LastAutumn_CommissarDepartureLetterLabel>
+  <LastAutumn_CommissarDepartureLetterText>The 7-day disciplinary oversight has concluded. The Kingdom commissars ({0}) are departing your colony, and access to the Rebel Radio is no longer blocked.</LastAutumn_CommissarDepartureLetterText>
   <LastAutumn_KingdomRadioSubmitSupplies>Send supplies</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>Which supplies will you send?</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>Send silver</LastAutumn_KingdomRadioSubmitSilver>

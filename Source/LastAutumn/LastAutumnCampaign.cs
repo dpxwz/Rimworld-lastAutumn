@@ -107,6 +107,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool royalHearingInspectorateCompleted;
     private bool royalHearingEngineeringCompleted;
     private bool royalHearingFinalRewardGranted;
+    private bool commissarSquadTier1Triggered;
+    private bool commissarSquadTier2Triggered;
 
     public LastAutumnCampaign(Game game)
     {
@@ -1090,6 +1092,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref royalHearingInspectorateCompleted, "royalHearingInspectorateCompleted");
         Scribe_Values.Look(ref royalHearingEngineeringCompleted, "royalHearingEngineeringCompleted");
         Scribe_Values.Look(ref royalHearingFinalRewardGranted, "royalHearingFinalRewardGranted");
+        Scribe_Values.Look(ref commissarSquadTier1Triggered, "commissarSquadTier1Triggered");
+        Scribe_Values.Look(ref commissarSquadTier2Triggered, "commissarSquadTier2Triggered");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -1313,8 +1317,53 @@ public sealed class LastAutumnCampaign : GameComponent
         TryTriggerRebelDelivery();
         TryIssueGrayAccompliceQuest();
         TryRollWhoIsTheMoleQuest();
+        TryTriggerKingdomCommissarSquad();
         KingdomRecruitmentUtility.ProcessPendingArrivals(this);
         BoilerSparesReturnUtility.ProcessPendingReturns(this);
+    }
+
+    private void TryTriggerKingdomCommissarSquad()
+    {
+        if (Find.TickManager.TicksGame % 60 != 0)
+            return;
+
+        if (commissarSquadTier1Triggered && commissarSquadTier2Triggered)
+            return;
+
+        if (KingdomIsHostile)
+            return;
+
+        KingdomGoodwillPenaltyTier tier = KingdomGoodwillPenalties.GetCurrentTier();
+        if (tier != KingdomGoodwillPenaltyTier.Tier1 && tier != KingdomGoodwillPenaltyTier.Tier2)
+            return;
+
+        bool shouldTrigger = false;
+        int triggerThreshold = KingdomGoodwillPenalties.Tier1GoodwillThreshold;
+        if (tier == KingdomGoodwillPenaltyTier.Tier2 && !commissarSquadTier2Triggered)
+        {
+            // Crossing both -25 and -50 in one drop only dispatches a single commissar squad.
+            shouldTrigger = true;
+            triggerThreshold = KingdomGoodwillPenalties.Tier2GoodwillThreshold;
+        }
+        else if (tier == KingdomGoodwillPenaltyTier.Tier1 && !commissarSquadTier1Triggered)
+        {
+            shouldTrigger = true;
+            triggerThreshold = KingdomGoodwillPenalties.Tier1GoodwillThreshold;
+        }
+
+        if (!shouldTrigger)
+            return;
+
+        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        if (map == null || !map.IsPlayerHome)
+            return;
+
+        if (KingdomCommissarUtility.TriggerCommissarSquad(map, triggerThreshold) != null)
+        {
+            commissarSquadTier1Triggered = true;
+            if (tier == KingdomGoodwillPenaltyTier.Tier2)
+                commissarSquadTier2Triggered = true;
+        }
     }
 
     private void TryRollWhoIsTheMoleQuest()

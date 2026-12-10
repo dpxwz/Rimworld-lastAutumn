@@ -336,7 +336,8 @@ public sealed class Dialog_RebelRadio : Window
 
     public override void DoWindowContents(Rect inRect)
     {
-        if (radioComp?.parent == null || !radioComp.parent.Spawned)
+        if (radioComp?.parent == null || !radioComp.parent.Spawned ||
+            KingdomCommissarUtility.AreCommissarsPresent(radioComp.parent.Map))
         {
             Close();
             return;
