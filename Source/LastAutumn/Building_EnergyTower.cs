@@ -15,6 +15,7 @@ public enum EnergyTowerHeatOutputMode
 public sealed class Building_EnergyTower : Building_HeatSource
 {
     public const float MaxMaintenance = 100f;
+    public const float MinMaintenance = EnergyTowerRemoteLockoutUtility.SelfDestructMaintenanceValue;
     public const float MaintenanceDegradeThreshold = 75f;
     public const float MaintenanceShutdownThreshold = 25f;
     public const float DefaultTargetMaintenance = 80f;
@@ -40,6 +41,11 @@ public sealed class Building_EnergyTower : Building_HeatSource
     private bool maintenanceJobActive;
     private bool lastBlockedByRoof;
     private OverlayHandle? maintenanceShutdownOverlay;
+    private bool remoteControlDisabled;
+    private bool selfDestructActive;
+    private int selfDestructEndTick = -1;
+    private bool selfDestructDetonated;
+    private float lastRemoteLockoutMultiplier = 1f;
 
     public CompTowerCoal CoalComp => coalComp ??= GetComp<CompTowerCoal>();
 
@@ -57,15 +63,24 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
     public override float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
-    public float Maintenance => ConnectsToHeatingNetwork ? Mathf.Clamp(maintenance, 0f, MaxMaintenance) : MaxMaintenance;
+    public float Maintenance => ConnectsToHeatingNetwork ? Mathf.Clamp(maintenance, MinMaintenance, MaxMaintenance) : MaxMaintenance;
     public float TargetMaintenance => Mathf.Clamp(targetMaintenance, 0f, MaxMaintenance);
     public bool IsMaintenanceShutdown => ConnectsToHeatingNetwork && maintenanceShutdown;
     public bool IsMaintenanceDegraded => ConnectsToHeatingNetwork && !maintenanceShutdown && maintenance < MaintenanceDegradeThreshold;
+    public bool IsRemoteControlDisabled => remoteControlDisabled;
+    public bool IsSelfDestructActive => selfDestructActive && !remoteControlDisabled;
+    public bool IsSelfDestructDetonated => selfDestructDetonated;
+    public int SelfDestructTicksRemaining => IsSelfDestructActive && selfDestructEndTick >= 0
+        ? Mathf.Max(0, selfDestructEndTick - Find.TickManager.TicksGame)
+        : 0;
+    public float RemoteLockoutOutputMultiplier => ConnectsToHeatingNetwork
+        ? KingdomGoodwillPenalties.GetTowerHeatOutputMultiplier(this)
+        : 1f;
     public float MaintenanceOutputMultiplier => ConnectsToHeatingNetwork
         ? EstimateMaintenanceOutputMultiplier(maintenance, maintenanceShutdown)
         : 0f;
     public float EffectiveMaxHeatOutputPerSecond => ConnectsToHeatingNetwork
-        ? MaxHeatOutputPerSecond * MaintenanceOutputMultiplier
+        ? MaxHeatOutputPerSecond * MaintenanceOutputMultiplier * RemoteLockoutOutputMultiplier
         : 0f;
     public int RoofedCellCount
     {
@@ -341,7 +356,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
         float prevMultiplier = MaintenanceOutputMultiplier;
         bool wasShutdown = maintenanceShutdown;
-        maintenance = Mathf.Clamp(value, 0f, MaxMaintenance);
+        maintenance = Mathf.Clamp(value, MinMaintenance, MaxMaintenance);
 
         if (maintenance < MaintenanceShutdownThreshold)
         {
@@ -369,7 +384,13 @@ public sealed class Building_EnergyTower : Building_HeatSource
     protected override void Tick()
     {
         base.Tick();
-        if (!Spawned || !ConnectsToHeatingNetwork)
+        if (!Spawned)
+            return;
+
+        if (this.IsHashIntervalTick(MaintenanceTickInterval))
+            TickRemoteLockout();
+
+        if (!ConnectsToHeatingNetwork)
             return;
 
         if (this.IsHashIntervalTick(RoofCheckInterval))
@@ -386,6 +407,131 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
         if (this.IsHashIntervalTick(MaintenanceTickInterval))
             TickMaintenanceDecay(MaintenanceTickInterval);
+    }
+
+    private void TickRemoteLockout()
+    {
+        if (Faction != Faction.OfPlayer)
+            return;
+
+        float currentLockoutMult = RemoteLockoutOutputMultiplier;
+        if (Mathf.Abs(currentLockoutMult - lastRemoteLockoutMultiplier) > 0.001f)
+        {
+            lastRemoteLockoutMultiplier = currentLockoutMult;
+            RefreshHeatingNetworkOverlay();
+        }
+
+        if (remoteControlDisabled)
+            return;
+
+        if (!selfDestructActive && !selfDestructDetonated && KingdomGoodwillPenalties.IsTowerSelfDestructTriggered)
+        {
+            StartSelfDestruct();
+            return;
+        }
+
+        if (selfDestructActive && selfDestructEndTick >= 0 && Find.TickManager.TicksGame >= selfDestructEndTick)
+            DetonateSelfDestruct();
+    }
+
+    private void StartSelfDestruct()
+    {
+        if (remoteControlDisabled || selfDestructActive || selfDestructDetonated)
+            return;
+
+        selfDestructActive = true;
+        selfDestructEndTick = Find.TickManager.TicksGame + EnergyTowerRemoteLockoutUtility.SelfDestructDurationTicks;
+        RefreshHeatingNetworkOverlay();
+
+        Find.LetterStack.ReceiveLetter(
+            "LastAutumn_TowerSelfDestructStartedLabel".Translate(),
+            "LastAutumn_TowerSelfDestructStartedText".Translate(EnergyTowerRemoteLockoutUtility.SelfDestructDurationHours),
+            LetterDefOf.ThreatBig,
+            this);
+    }
+
+    private void DetonateSelfDestruct()
+    {
+        if (remoteControlDisabled || selfDestructDetonated)
+            return;
+
+        selfDestructActive = false;
+        selfDestructEndTick = -1;
+        selfDestructDetonated = true;
+
+        if (Spawned && Map != null)
+        {
+            var ignored = new List<Thing> { this };
+            GenExplosion.DoExplosion(
+                center: Position,
+                map: Map,
+                radius: 11.9f,
+                damType: DamageDefOf.Bomb,
+                instigator: null,
+                damAmount: 180,
+                armorPenetration: 1f,
+                applyDamageToExplosionCellsNeighbors: true,
+                chanceToStartFire: 0.45f,
+                damageFalloff: true,
+                ignoredThings: ignored);
+
+            IntVec3[] perimeterOffsets =
+            {
+                new IntVec3(4, 0, 4),
+                new IntVec3(-4, 0, 4),
+                new IntVec3(4, 0, -4),
+                new IntVec3(-4, 0, -4)
+            };
+            for (int i = 0; i < perimeterOffsets.Length; i++)
+            {
+                IntVec3 cell = Position + perimeterOffsets[i];
+                if (!cell.InBounds(Map))
+                    continue;
+
+                GenExplosion.DoExplosion(
+                    center: cell,
+                    map: Map,
+                    radius: 5.5f,
+                    damType: DamageDefOf.Flame,
+                    instigator: null,
+                    damAmount: 50,
+                    chanceToStartFire: 0.65f,
+                    ignoredThings: ignored);
+            }
+        }
+
+        maintenance = MinMaintenance;
+        maintenanceShutdown = true;
+        maintenanceJobActive = targetMaintenance > 0f;
+        ResetCurrentOutput();
+        UpdateMaintenanceShutdownOverlay();
+        RefreshHeatingNetworkOverlay();
+
+        Find.LetterStack.ReceiveLetter(
+            "LastAutumn_TowerSelfDestructDetonatedLabel".Translate(),
+            "LastAutumn_TowerSelfDestructDetonatedText".Translate(Mathf.RoundToInt(MinMaintenance)),
+            LetterDefOf.ThreatBig,
+            this);
+    }
+
+    internal bool DisableRemoteControl(Pawn actor)
+    {
+        if (remoteControlDisabled)
+            return false;
+
+        bool abortedSelfDestruct = selfDestructActive;
+        remoteControlDisabled = true;
+        selfDestructActive = false;
+        selfDestructEndTick = -1;
+        lastRemoteLockoutMultiplier = 1f;
+        RefreshHeatingNetworkOverlay();
+
+        string actorName = actor?.Name?.ToStringShort ?? actor?.LabelShort ?? string.Empty;
+        string msg = abortedSelfDestruct
+            ? "LastAutumn_TowerRemoteControlDisabledAborted".Translate(actorName)
+            : "LastAutumn_TowerRemoteControlDisabled".Translate(actorName);
+        Messages.Message(msg, this, MessageTypeDefOf.PositiveEvent);
+        return true;
     }
 
     private void TickMaintenanceDecay(int ticks)
@@ -477,6 +623,10 @@ public sealed class Building_EnergyTower : Building_HeatSource
         Scribe_Values.Look(ref targetMaintenance, "targetMaintenance", DefaultTargetMaintenance);
         Scribe_Values.Look(ref maintenanceShutdown, "maintenanceShutdown", false);
         Scribe_Values.Look(ref maintenanceJobActive, "maintenanceJobActive", false);
+        Scribe_Values.Look(ref remoteControlDisabled, "remoteControlDisabled", false);
+        Scribe_Values.Look(ref selfDestructActive, "selfDestructActive", false);
+        Scribe_Values.Look(ref selfDestructEndTick, "selfDestructEndTick", -1);
+        Scribe_Values.Look(ref selfDestructDetonated, "selfDestructDetonated", false);
     }
 
     internal void SyncChapterValues()
@@ -487,18 +637,23 @@ public sealed class Building_EnergyTower : Building_HeatSource
             heatOutputMode = EnergyTowerHeatOutputMode.Auto;
             manualHeatOutputPerSecond = 0f;
             manualHeatOutputInitialized = false;
-            maintenance = MaxMaintenance;
-            maintenanceShutdown = false;
-            maintenanceJobActive = false;
+            if (!selfDestructDetonated)
+            {
+                maintenance = MaxMaintenance;
+                maintenanceShutdown = false;
+                maintenanceJobActive = false;
+            }
         }
         else
         {
             manualHeatOutputPerSecond = Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond);
-            maintenance = Mathf.Clamp(maintenance, 0f, MaxMaintenance);
+            maintenance = Mathf.Clamp(maintenance, MinMaintenance, MaxMaintenance);
             targetMaintenance = Mathf.Clamp(targetMaintenance, 0f, MaxMaintenance);
             if (maintenance < MaintenanceShutdownThreshold)
                 maintenanceShutdown = true;
         }
+
+        lastRemoteLockoutMultiplier = RemoteLockoutOutputMultiplier;
 
         CompTowerCoal coal = CoalComp;
         coal?.SetFuelCapacity(CoalCapacity);
@@ -601,13 +756,20 @@ public sealed class Building_EnergyTower : Building_HeatSource
             }
             else if (EffectiveMaxHeatOutputPerSecond < MaxHeatOutputPerSecond - 0.05f)
             {
+                bool remoteLimitedOnly = !IsMaintenanceDegraded && RemoteLockoutOutputMultiplier < 0.999f;
+                string autoKey = remoteLimitedOnly
+                    ? "LastAutumn_TowerHeatOutputAutoRemoteLimited"
+                    : "LastAutumn_TowerHeatOutputAutoDegraded";
+                string manualKey = remoteLimitedOnly
+                    ? "LastAutumn_TowerHeatOutputManualRemoteLimited"
+                    : "LastAutumn_TowerHeatOutputManualDegraded";
                 status += "\n" + (IsManualHeatOutput
-                    ? "LastAutumn_TowerHeatOutputManualDegraded".Translate(
+                    ? manualKey.Translate(
                         CurrentHeatOutputPerSecond.ToString("0.#"),
                         EffectiveMaxHeatOutputPerSecond.ToString("0.#"),
                         MaxHeatOutputPerSecond.ToString("0.#"),
                         ManualHeatOutputPerSecond.ToString("0.#"))
-                    : "LastAutumn_TowerHeatOutputAutoDegraded".Translate(
+                    : autoKey.Translate(
                         CurrentHeatOutputPerSecond.ToString("0.#"),
                         EffectiveMaxHeatOutputPerSecond.ToString("0.#"),
                         MaxHeatOutputPerSecond.ToString("0.#")));
@@ -659,6 +821,26 @@ public sealed class Building_EnergyTower : Building_HeatSource
         else if (roofedCells > 0)
         {
             status += "\n" + "LastAutumn_TowerRoofedNotice".Translate(roofedCells);
+        }
+
+        if (IsRemoteControlDisabled)
+        {
+            status += "\n" + "LastAutumn_TowerRemoteControlDisabledLine".Translate();
+        }
+        else
+        {
+            if (IsSelfDestructActive)
+            {
+                status += "\n" + "LastAutumn_TowerSelfDestructInspectLine".Translate(
+                    SelfDestructTicksRemaining.ToStringTicksToPeriod());
+            }
+
+            float lockoutMult = KingdomGoodwillPenalties.GetTowerHeatOutputMultiplier(this);
+            if (lockoutMult < 0.999f)
+            {
+                status += "\n" + "LastAutumn_TowerRemoteLockoutInspectLine".Translate(
+                    lockoutMult.ToStringPercent("F0"));
+            }
         }
         LastAutumnConcealment concealment = Current.Game?.GetComponent<LastAutumnConcealment>();
         if (concealment?.Enabled == true && CampaignChapter != null)
@@ -730,7 +912,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
                         new("LastAutumn_DevMaintenanceOption".Translate(50), () => SetMaintenanceForDev(50f)),
                         new("LastAutumn_DevMaintenanceOption".Translate(26), () => SetMaintenanceForDev(26f)),
                         new("LastAutumn_DevMaintenanceOption".Translate(20), () => SetMaintenanceForDev(20f)),
-                        new("LastAutumn_DevMaintenanceOption".Translate(0), () => SetMaintenanceForDev(0f))
+                        new("LastAutumn_DevMaintenanceOption".Translate(0), () => SetMaintenanceForDev(0f)),
+                        new("LastAutumn_DevMaintenanceOption".Translate(-300), () => SetMaintenanceForDev(-300f))
                     }))
                 };
             }

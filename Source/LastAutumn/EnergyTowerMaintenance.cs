@@ -208,7 +208,10 @@ public sealed class JobDriver_MaintainEnergyTower : JobDriver
         maintain.activeSkill = () => SkillDefOf.Construction;
         maintain.handlingFacing = true;
         maintain.WithEffect(EffecterDefOf.ConstructMetal, TargetIndex.A);
-        maintain.WithProgressBar(TargetIndex.A, () => tower.Maintenance / Building_EnergyTower.MaxMaintenance,
+        maintain.WithProgressBar(TargetIndex.A, () => tower.Maintenance < 0f
+            ? Mathf.Clamp01((tower.Maintenance - Building_EnergyTower.MinMaintenance) /
+                (Building_EnergyTower.MaxMaintenance - Building_EnergyTower.MinMaintenance))
+            : Mathf.Clamp01(tower.Maintenance / Building_EnergyTower.MaxMaintenance),
             interpolateBetweenActorAndTarget: true);
         maintain.FailOn(() => pawn.Position != job.targetB.Cell || !tower.IsOperationalForMaintenance);
         maintain.initAction = () => GenClamor.DoClamor(pawn, 12f, ClamorDefOf.Construction);
@@ -356,6 +359,11 @@ public sealed class Gizmo_TowerMaintenanceStatus : Gizmo
                     tower.MaxHeatOutputPerSecond.ToString("0.#"));
             if (tower.IsWhiteoutActive)
                 tip += "\n\n" + "LastAutumn_TowerMaintenanceWhiteoutActiveWarning".Translate();
+            if (!tower.IsRemoteControlDisabled && tower.RemoteLockoutOutputMultiplier < 0.999f)
+            {
+                tip += "\n\n" + "LastAutumn_TowerRemoteLockoutInspectLine".Translate(
+                    tower.RemoteLockoutOutputMultiplier.ToStringPercent("F0"));
+            }
             TooltipHandler.TipRegion(rect, tip);
         }
 

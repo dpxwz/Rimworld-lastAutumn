@@ -297,6 +297,29 @@
   <LastAutumn_CommissarArrestLetterText>你逮捕了进驻殖民地的王国督军队成员 {0}。王都将此视为公然抗命，鼠族王国对你的好感度下降了 {1}。</LastAutumn_CommissarArrestLetterText>
   <LastAutumn_CommissarDepartureLetterLabel>王国督军队撤离</LastAutumn_CommissarDepartureLetterLabel>
   <LastAutumn_CommissarDepartureLetterText>为期 7 天的纪律监督已经结束，王国督军队成员（{0}）正在撤离你的殖民地。起义军电台的通讯封锁现已解除。</LastAutumn_CommissarDepartureLetterText>
+  <LastAutumn_TowerDecodeRequiresDecoder>解除能量塔远程遥控（需要持有能量塔解码器）</LastAutumn_TowerDecodeRequiresDecoder>
+  <LastAutumn_TowerDecodeAbortSelfDestruct>使用能量塔解码器中止自爆并解除远程遥控</LastAutumn_TowerDecodeAbortSelfDestruct>
+  <LastAutumn_TowerDecodeDisableRemoteControl>使用能量塔解码器解除能量塔远程遥控</LastAutumn_TowerDecodeDisableRemoteControl>
+  <LastAutumn_TowerRemoteControlDisabled>{0} 已使用能量塔解码器永久解除能量塔的工程院远程遥控。此后工程院远程锁机惩罚将不再生效。</LastAutumn_TowerRemoteControlDisabled>
+  <LastAutumn_TowerRemoteControlDisabledAborted>{0} 已使用能量塔解码器中止自爆倒计时，并永久解除能量塔的工程院远程遥控！</LastAutumn_TowerRemoteControlDisabledAborted>
+  <LastAutumn_TowerSelfDestructStartedLabel>紧急警报：能量塔远程自爆已启动</LastAutumn_TowerSelfDestructStartedLabel>
+  <LastAutumn_TowerSelfDestructStartedText>鼠族王国已转为敌对状态，皇家工程院通过远程遥控指令启动了能量塔的 {0} 小时自爆倒计时！\n\n若未能在倒计时结束前解除，能量塔将发生剧烈爆炸，摧毁并引燃周边建筑，且能量塔维护值将暴跌至 -300 并彻底停机。\n\n请尽快让持有“能量塔解码器”的殖民者右键点击能量塔，中止自爆并永久解除远程控制。</LastAutumn_TowerSelfDestructStartedText>
+  <LastAutumn_TowerSelfDestructDetonatedLabel>能量塔远程自爆已引爆</LastAutumn_TowerSelfDestructDetonatedLabel>
+  <LastAutumn_TowerSelfDestructDetonatedText>皇家工程院远程触发的能量塔自爆程序已经引爆！冲击波与烈焰波及了周边区域，能量塔维护值已跌至 {0} 并彻底停机。\n\n殖民者必须将能量塔维护值重新修复至 100 才能恢复供热。</LastAutumn_TowerSelfDestructDetonatedText>
+  <LastAutumn_AlertTowerSelfDestructLabel>能量塔自爆倒计时：{0}</LastAutumn_AlertTowerSelfDestructLabel>
+  <LastAutumn_AlertTowerSelfDestructDesc>皇家工程院已远程启动能量塔的自爆程序！\n\n请尽快让持有“能量塔解码器”的殖民者右键点击能量塔以中止自爆并解除远程控制。若倒计时归零，能量塔将爆炸起火且维护值跌至 -300。</LastAutumn_AlertTowerSelfDestructDesc>
+  <LastAutumn_TowerHeatOutputAutoRemoteLimited>当前供热量：{0} / {1}（额定 {2}）／秒（自动模式 · 远程锁机限载）</LastAutumn_TowerHeatOutputAutoRemoteLimited>
+  <LastAutumn_TowerHeatOutputManualRemoteLimited>当前供热量：{0} / {1}（额定 {2}）／秒（手动：目标 {3}／秒 · 远程锁机限载）</LastAutumn_TowerHeatOutputManualRemoteLimited>
+  <LastAutumn_TowerRemoteControlDisabledLine>工程院远程控制：已通过解码器永久解除</LastAutumn_TowerRemoteControlDisabledLine>
+  <LastAutumn_TowerSelfDestructInspectLine>紧急警报：远程自爆倒计时剩余 {0}！（持有能量塔解码器可右键解除）</LastAutumn_TowerSelfDestructInspectLine>
+  <LastAutumn_TowerRemoteLockoutInspectLine>工程院远程锁机：热产出上限受限为 {0}（使用能量塔解码器解除）</LastAutumn_TowerRemoteLockoutInspectLine>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>工程院远程锁机：能量塔热产出上限降至 {0}（可用能量塔解码器永久解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>工程院远程锁机：能量塔热产出上限降至 {0}（可用能量塔解码器永久解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>工程院远程锁机：能量塔远程自爆倒计时进行中（剩余 {0}），热产出上限降至 50%；请尽快使用能量塔解码器解除</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>工程院远程锁机：已触发 {0} 小时远程自爆程序且热产出上限降至 50%（可用能量塔解码器解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>工程院远程锁机：远程自爆已引爆，且能量塔热产出上限仍受限为 {0}（可用能量塔解码器永久解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>【紧急惩罚生效：能量塔自爆倒计时】</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>自爆倒计时中</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
   <LastAutumn_KingdomRadioSubmitSupplies>上缴物资</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>

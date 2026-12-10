@@ -22,6 +22,10 @@ public static class KingdomGoodwillPenalties
     public const int Tier1ContributionSurchargePercent = 20;
     public const int Tier2ContributionSurchargePercent = 50;
 
+    public const float Tier1TowerHeatOutputMultiplier = 0.75f;
+    public const float Tier2TowerHeatOutputMultiplier = 0.50f;
+    public const float HostileTowerHeatOutputMultiplier = 0.50f;
+
     public static KingdomGoodwillPenaltyTier GetCurrentTier()
     {
         Faction kingdom = LastAutumnCampaign.FindKingdom();
@@ -42,7 +46,28 @@ public static class KingdomGoodwillPenalties
 
     public static bool HasActivePenalty =>
         GetCurrentTier() != KingdomGoodwillPenaltyTier.None ||
-        KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _);
+        KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _) ||
+        IsCampaignTowerSelfDestructActive;
+
+    public static bool IsTowerSelfDestructTriggered =>
+        GetCurrentTier() == KingdomGoodwillPenaltyTier.Hostile;
+
+    public static bool IsCampaignTowerSelfDestructActive =>
+        Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.IsSelfDestructActive == true;
+
+    public static float GetTowerHeatOutputMultiplier(Building_EnergyTower tower)
+    {
+        if (tower != null && tower.IsRemoteControlDisabled)
+            return 1f;
+
+        return GetCurrentTier() switch
+        {
+            KingdomGoodwillPenaltyTier.Tier1 => Tier1TowerHeatOutputMultiplier,
+            KingdomGoodwillPenaltyTier.Tier2 => Tier2TowerHeatOutputMultiplier,
+            KingdomGoodwillPenaltyTier.Hostile => HostileTowerHeatOutputMultiplier,
+            _ => 1f
+        };
+    }
 
     public static int ContributionSurchargePercent => GetCurrentTier() switch
     {
@@ -114,9 +139,11 @@ public static class KingdomGoodwillPenalties
         KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Title".Translate(),
         KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Title".Translate(),
         KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileTitle".Translate(),
-        _ => KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _)
-            ? (string)"LastAutumn_KingdomPenaltyCommissarOnlyTitle".Translate()
-            : string.Empty
+        _ => IsCampaignTowerSelfDestructActive
+            ? (string)"LastAutumn_KingdomPenaltySelfDestructOnlyTitle".Translate()
+            : (KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _)
+                ? (string)"LastAutumn_KingdomPenaltyCommissarOnlyTitle".Translate()
+                : string.Empty)
     };
 
     public static string GetTierBadgeLabel(KingdomGoodwillPenaltyTier tier) => tier switch
@@ -124,9 +151,11 @@ public static class KingdomGoodwillPenalties
         KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Badge".Translate(),
         KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Badge".Translate(),
         KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileBadge".Translate(),
-        _ => KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _)
-            ? (string)"LastAutumn_KingdomPenaltyCommissarOnlyBadge".Translate()
-            : string.Empty
+        _ => IsCampaignTowerSelfDestructActive
+            ? (string)"LastAutumn_KingdomPenaltySelfDestructOnlyBadge".Translate()
+            : (KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _)
+                ? (string)"LastAutumn_KingdomPenaltyCommissarOnlyBadge".Translate()
+                : string.Empty)
     };
 
     public static List<string> GetActivePenaltyLines() => GetActivePenaltyLines(GetCurrentTier());
@@ -157,6 +186,40 @@ public static class KingdomGoodwillPenalties
             lines.Add("LastAutumn_KingdomPenaltyEffectCommissarsActive".Translate(
                 activeCount,
                 remainingTicks.ToStringTicksToPeriod()));
+        }
+
+        // Category 3: Royal Academy Remote Lockout
+        Building_EnergyTower tower = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower;
+        if (tower == null || !tower.IsRemoteControlDisabled)
+        {
+            if (tower?.IsSelfDestructActive == true)
+            {
+                lines.Add("LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct".Translate(
+                    tower.SelfDestructTicksRemaining.ToStringTicksToPeriod()));
+            }
+            else
+            {
+                switch (tier)
+                {
+                    case KingdomGoodwillPenaltyTier.Tier1:
+                        lines.Add("LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1".Translate(
+                            Tier1TowerHeatOutputMultiplier.ToStringPercent("F0")));
+                        break;
+
+                    case KingdomGoodwillPenaltyTier.Tier2:
+                        lines.Add("LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2".Translate(
+                            Tier2TowerHeatOutputMultiplier.ToStringPercent("F0")));
+                        break;
+
+                    case KingdomGoodwillPenaltyTier.Hostile:
+                        lines.Add(tower?.IsSelfDestructDetonated == true
+                            ? "LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated".Translate(
+                                HostileTowerHeatOutputMultiplier.ToStringPercent("F0"))
+                            : "LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile".Translate(
+                                EnergyTowerRemoteLockoutUtility.SelfDestructDurationHours));
+                        break;
+                }
+            }
         }
 
         return lines;

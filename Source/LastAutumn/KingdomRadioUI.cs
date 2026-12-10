@@ -201,7 +201,8 @@ public sealed class Dialog_KingdomRadio : Window
         KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
         if (KingdomGoodwillPenalties.HasActivePenalty)
         {
-            bool severe = penaltyTier >= KingdomGoodwillPenaltyTier.Tier2;
+            bool severe = penaltyTier >= KingdomGoodwillPenaltyTier.Tier2 ||
+                KingdomGoodwillPenalties.IsCampaignTowerSelfDestructActive;
             string penaltyLabel = KingdomGoodwillPenalties.GetTierBadgeLabel(penaltyTier);
             float penaltyWidth = Text.CalcSize(penaltyLabel).x + 18f;
             Rect penaltyRect = new Rect(rightX - penaltyWidth, rect.y + 3f, penaltyWidth, rect.height - 6f);
@@ -572,7 +573,10 @@ public sealed class Dialog_KingdomRadio : Window
         if (addSeparatorBefore)
             AddSeparatorIfNeeded();
 
-        TextTone tone = tier >= KingdomGoodwillPenaltyTier.Tier2 ? TextTone.Error : TextTone.Warning;
+        TextTone tone = tier >= KingdomGoodwillPenaltyTier.Tier2 ||
+            KingdomGoodwillPenalties.IsCampaignTowerSelfDestructActive
+            ? TextTone.Error
+            : TextTone.Warning;
         AddText(KingdomGoodwillPenalties.GetTierTitle(tier), tone);
         for (int i = 0; i < penaltyLines.Count; i++)
             AddText("· " + penaltyLines[i], tone);

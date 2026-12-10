@@ -13,6 +13,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_EnergyTowerUpgradeCore;
     public static JobDef LastAutumn_UpgradeEnergyTower;
     public static JobDef LastAutumn_MaintainEnergyTower;
+    public static JobDef LastAutumn_DisableTowerRemoteControl;
     public static QuestScriptDef LastAutumn_Project141Recovery;
     public static WorldObjectDef LastAutumn_Project141Site;
     public static SitePartDef LastAutumn_Project141Ruins;
@@ -26,6 +27,9 @@ public static class LastAutumnDefs
     public static ResearchProjectDef LastAutumn_PrefabricatedMaterialResearch;
     [MayRequireRoyalty]
     public static ResearchProjectDef LastAutumn_GuerrillaExperimentalUniforms;
+    [MayRequireRoyalty]
+    public static ResearchProjectDef LastAutumn_EnergyTowerDecoderResearch;
+    public static ThingDef LastAutumn_EnergyTowerDecoder;
     public static ThingDef LastAutumn_RatkinGuerrillaStealthCoat;
     public static AbilityDef LastAutumn_CicadaShell;
     public static HediffDef LastAutumn_CicadaShellCloak;
@@ -243,6 +247,14 @@ public static class LastAutumnDefs
     internal static ThingDef ResolveGuerrillaExperimentalUniformsTechprintDef() =>
         ResolveGuerrillaExperimentalUniformsResearch()?.Techprint
         ?? DefDatabase<ThingDef>.GetNamedSilentFail("Techprint_LastAutumn_GuerrillaExperimentalUniforms");
+
+    internal static ResearchProjectDef ResolveEnergyTowerDecoderResearch() =>
+        LastAutumn_EnergyTowerDecoderResearch
+        ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("LastAutumn_EnergyTowerDecoderResearch");
+
+    internal static ThingDef ResolveEnergyTowerDecoderTechprintDef() =>
+        ResolveEnergyTowerDecoderResearch()?.Techprint
+        ?? DefDatabase<ThingDef>.GetNamedSilentFail("Techprint_LastAutumn_EnergyTowerDecoderResearch");
 
     internal static IncidentDef ResolveWhiteoutIncidentDef() =>
         DefDatabase<IncidentDef>.GetNamedSilentFail("LastAutumn_Whiteout");

@@ -297,6 +297,29 @@
   <LastAutumn_CommissarArrestLetterText>You arrested Kingdom commissar {0} during disciplinary oversight. The capital views this as open defiance—your goodwill with the Ratkin Kingdom dropped by {1}.</LastAutumn_CommissarArrestLetterText>
   <LastAutumn_CommissarDepartureLetterLabel>Kingdom commissars departing</LastAutumn_CommissarDepartureLetterLabel>
   <LastAutumn_CommissarDepartureLetterText>The 7-day disciplinary oversight has concluded. The Kingdom commissars ({0}) are departing your colony, and access to the Rebel Radio is no longer blocked.</LastAutumn_CommissarDepartureLetterText>
+  <LastAutumn_TowerDecodeRequiresDecoder>Disable remote lockout (requires carrying an energy tower decoder)</LastAutumn_TowerDecodeRequiresDecoder>
+  <LastAutumn_TowerDecodeAbortSelfDestruct>Use energy tower decoder to abort self-destruct and disable remote lockout</LastAutumn_TowerDecodeAbortSelfDestruct>
+  <LastAutumn_TowerDecodeDisableRemoteControl>Use energy tower decoder to disable remote lockout</LastAutumn_TowerDecodeDisableRemoteControl>
+  <LastAutumn_TowerRemoteControlDisabled>{0} used the energy tower decoder to permanently sever the Royal Academy's remote control. Remote lockout penalties no longer affect this tower.</LastAutumn_TowerRemoteControlDisabled>
+  <LastAutumn_TowerRemoteControlDisabledAborted>{0} used the energy tower decoder to abort the self-destruct countdown and permanently sever the Royal Academy's remote control!</LastAutumn_TowerRemoteControlDisabledAborted>
+  <LastAutumn_TowerSelfDestructStartedLabel>URGENT: Energy tower self-destruct initiated</LastAutumn_TowerSelfDestructStartedLabel>
+  <LastAutumn_TowerSelfDestructStartedText>With the Ratkin Kingdom now hostile, the Royal Academy has transmitted a remote override initiating a {0}-hour self-destruct countdown on your energy tower!\n\nIf it is not aborted before the timer expires, a violent explosion will damage and ignite surrounding structures and drop tower maintenance to -300, forcing a full shutdown.\n\nHave a colonist carrying an Energy Tower Decoder right-click the tower to abort the countdown and permanently sever remote control.</LastAutumn_TowerSelfDestructStartedText>
+  <LastAutumn_TowerSelfDestructDetonatedLabel>Energy tower self-destruct detonated</LastAutumn_TowerSelfDestructDetonatedLabel>
+  <LastAutumn_TowerSelfDestructDetonatedText>The Royal Academy's remote self-destruct sequence has detonated! The blast and fires tore through the surrounding area, and the energy tower's maintenance plummeted to {0}, shutting it down completely.\n\nBuilders must restore maintenance all the way back to 100 before the tower can restart.</LastAutumn_TowerSelfDestructDetonatedText>
+  <LastAutumn_AlertTowerSelfDestructLabel>Tower self-destruct: {0}</LastAutumn_AlertTowerSelfDestructLabel>
+  <LastAutumn_AlertTowerSelfDestructDesc>The Royal Academy has triggered a remote self-destruct sequence on your energy tower!\n\nHave a colonist carrying an Energy Tower Decoder right-click the tower to abort it and sever remote control. When the timer expires, it will explode, ignite nearby buildings, and drop maintenance to -300.</LastAutumn_AlertTowerSelfDestructDesc>
+  <LastAutumn_TowerHeatOutputAutoRemoteLimited>Heat output: {0} / {1} (rated {2})/s (Auto · Remote lockout)</LastAutumn_TowerHeatOutputAutoRemoteLimited>
+  <LastAutumn_TowerHeatOutputManualRemoteLimited>Heat output: {0} / {1} (rated {2})/s (Manual: target {3}/s · Remote lockout)</LastAutumn_TowerHeatOutputManualRemoteLimited>
+  <LastAutumn_TowerRemoteControlDisabledLine>Academy remote control: Permanently severed</LastAutumn_TowerRemoteControlDisabledLine>
+  <LastAutumn_TowerSelfDestructInspectLine>EMERGENCY: Remote self-destruct in {0}! (Right-click with an energy tower decoder to abort)</LastAutumn_TowerSelfDestructInspectLine>
+  <LastAutumn_TowerRemoteLockoutInspectLine>Academy remote lockout: Max heat output capped at {0} (use energy tower decoder to remove)</LastAutumn_TowerRemoteLockoutInspectLine>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>Academy Remote Lockout: Energy tower max heat output capped at {0} (use an energy tower decoder to disable permanently)</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>Academy Remote Lockout: Energy tower max heat output capped at {0} (use an energy tower decoder to disable permanently)</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>Academy Remote Lockout: Energy tower self-destruct countdown active ({0} left) and max heat output capped at 50%; use an energy tower decoder immediately</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>Academy Remote Lockout: {0}-hour remote self-destruct sequence triggered and max heat output capped at 50% (use an energy tower decoder to disable)</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>Academy Remote Lockout: Remote self-destruct has detonated and max heat output remains capped at {0} (use an energy tower decoder to disable permanently)</LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>[URGENT PENALTY ACTIVE: Tower Self-Destruct Countdown]</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>Self-Destruct Active</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
   <LastAutumn_KingdomRadioSubmitSupplies>Send supplies</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>Which supplies will you send?</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>Send silver</LastAutumn_KingdomRadioSubmitSilver>

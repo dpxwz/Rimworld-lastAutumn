@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Royalty generates Techprint_LastAutumn_EnergyTowerDecoderResearch for this project. -->
+  <ResearchProjectDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>LastAutumn_EnergyTowerDecoderResearch</defName>
+    <label>energy tower decoder</label>
+    <description>Reverse-engineer the Royal Academy's encrypted remote-control protocol to craft an energy tower decoder at a fabrication bench, capable of severing remote lockout and aborting self-destruct commands.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX>
+    <researchViewY>2</researchViewY>
+    <techprintCount>1</techprintCount>
+    <techprintCommonality>1</techprintCommonality>
+    <techprintMarketValue>1500</techprintMarketValue>
+    <heldByFactionCategoryTags>
+      <li>Empire</li>
+    </heldByFactionCategoryTags>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>LastAutumn_EnergyTowerDecoder</defName>
+    <label>energy tower decoder</label>
+    <description>A rugged handheld cryptographic override unit built around a repurposed energy tower core. A colonist carrying this device can right-click the energy tower to permanently sever the Royal Academy's remote lockout and abort any active self-destruct sequence.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/EnergyTowerDecoder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.2</uiIconScale>
+    <techLevel>Industrial</techLevel>
+    <smeltable>true</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <relicChance>0</relicChance>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <costList>
+      <LastAutumn_EnergyTowerCore>1</LastAutumn_EnergyTowerCore>
+      <ComponentSpacer>5</ComponentSpacer>
+    </costList>
+    <!-- Placeholder crafting and melee stats. -->
+    <statBases>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>1.2</Mass>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedAngleOffset>-45</equippedAngleOffset>
+    <recipeMaker>
+      <researchPrerequisite MayRequire="Ludeon.RimWorld.Royalty">LastAutumn_EnergyTowerDecoderResearch</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>casing</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <JobDef>
+    <defName>LastAutumn_DisableTowerRemoteControl</defName>
+    <driverClass>LastAutumn.JobDriver_DisableTowerRemoteControl</driverClass>
+    <reportString>disabling remote lockout on TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

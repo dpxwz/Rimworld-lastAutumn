@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_EnergyTowerDecoder.label>能量塔解码器</LastAutumn_EnergyTowerDecoder.label>
+  <LastAutumn_EnergyTowerDecoder.description>以改装能量塔核心为基础打造的手持加密覆写仪。持有此工具的殖民者可右键点击能量塔，永久解除皇家工程院的远程锁机控制并中止正在进行的自爆倒计时。</LastAutumn_EnergyTowerDecoder.description>
+  <LastAutumn_EnergyTowerDecoder.tools.casing.label>外壳</LastAutumn_EnergyTowerDecoder.tools.casing.label>
+</LanguageData>
