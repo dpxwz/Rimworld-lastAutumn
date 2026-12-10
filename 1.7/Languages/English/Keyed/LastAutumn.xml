@@ -584,5 +584,5 @@
   <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>If the carrier dies, or anyone even tries to strip the device off them, it detonates on the spot and blows the entire Energy Tower to scrap.</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>
   <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>They'd rather blow up a tower that could save hundreds of lives than let anyone else touch it... The capital really is losing its mind. Good thing Project 143 stays out of trouble, right?</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>
   <LastAutumn_KingdomFallbackName>Ratkin Kingdom</LastAutumn_KingdomFallbackName>
-  <LastAutumn_RebelQuestKingdomSuspicionWarning>{0} has uncovered traces of your contact with the Rebel Army, goodwill -20.</LastAutumn_RebelQuestKingdomSuspicionWarning>
+  <LastAutumn_RebelQuestKingdomSuspicionWarning>{0} has uncovered traces of your contact with the Rebel Army, goodwill -{1}.</LastAutumn_RebelQuestKingdomSuspicionWarning>
 </LanguageData>

@@ -206,6 +206,7 @@ public static class LastAutumnDefs
     public static HistoryEventDef LastAutumn_Project144BetrayedRebelsHostile;
     public static HistoryEventDef LastAutumn_Project144RaidSuccess;
     public static HistoryEventDef LastAutumn_Project144RaidFailed;
+    public static HistoryEventDef LastAutumn_RebelQuestKingdomSuspicion;
     public static ThingDef LastAutumn_Lockpick;
     public static ThingDef LastAutumn_ResearchManual;
     public static ThingDef LastAutumn_SupplyCrate;
