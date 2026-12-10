@@ -8,13 +8,12 @@
     </towerGraphic>
   </LastAutumn.ChapterDef>
 
-  <!-- Placeholder concealment bounds per chapter; adjust once gameplay tuning begins. -->
+  <!-- Per-chapter tower output and steam hub build limits (1 / 2 / 2 / 3 / 5). -->
   <LastAutumn.ChapterDef ParentName="LastAutumn_Chapter">
     <defName>LastAutumn_Chapter1</defName>
     <label>foundation</label>
     <number>1</number>
-    <minConcealment>0.5</minConcealment>
-    <maxConcealment>1.0</maxConcealment>
+    <maxSteamHubs>1</maxSteamHubs>
     <entryCutscene>LastAutumn_Chapter1Intro</entryCutscene>
     <randomIncidents>
       <add>
@@ -30,8 +29,7 @@
     <defName>LastAutumn_Chapter2</defName>
     <label>construction rig</label>
     <number>2</number>
-    <minConcealment>0.35</minConcealment>
-    <maxConcealment>0.9</maxConcealment>
+    <maxSteamHubs>2</maxSteamHubs>
     <entryCutscene>LastAutumn_Chapter2Intro</entryCutscene>
     <towerGraphic>
       <texPath>Things/Building/LastAutumn/EnergyTower/EnergyTower_Frame</texPath>
@@ -45,8 +43,7 @@
     <number>3</number>
     <heatOutputPerSecond>1000</heatOutputPerSecond>
     <coalCapacity>350</coalCapacity>
-    <minConcealment>0.2</minConcealment>
-    <maxConcealment>0.8</maxConcealment>
+    <maxSteamHubs>2</maxSteamHubs>
     <entryCutscene>LastAutumn_Chapter3Intro</entryCutscene>
     <randomIncidents>
       <remove>
@@ -68,8 +65,7 @@
     <number>4</number>
     <heatOutputPerSecond>1750</heatOutputPerSecond>
     <coalCapacity>500</coalCapacity>
-    <minConcealment>0.1</minConcealment>
-    <maxConcealment>0.65</maxConcealment>
+    <maxSteamHubs>3</maxSteamHubs>
     <entryCutscene>LastAutumn_Chapter4Intro</entryCutscene>
     <randomIncidents>
       <add>
@@ -88,8 +84,7 @@
     <number>5</number>
     <heatOutputPerSecond>2500</heatOutputPerSecond>
     <coalCapacity>750</coalCapacity>
-    <minConcealment>0.0</minConcealment>
-    <maxConcealment>0.5</maxConcealment>
+    <maxSteamHubs>5</maxSteamHubs>
     <entryCutscene>LastAutumn_Chapter5Intro</entryCutscene>
     <randomIncidents>
       <remove>

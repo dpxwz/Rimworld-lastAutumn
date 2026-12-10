@@ -3,7 +3,7 @@
   <GameConditionDef>
     <defName>LastAutumn_Concealment</defName>
     <label>concealment</label>
-    <description>Measures how well Project 143 remains hidden in the frozen wasteland. Concealment recovers naturally over time, falls faster as the energy tower produces more heat, and stays within the current chapter's bounds. Higher concealment weakens incoming raids, while lower concealment draws far heavier assaults.\n\nCurrent concealment: {0} (chapter bounds: {1} – {2})\nRaid strength multiplier: {3} (threat points cap: {4})\nNatural recovery: {5}/day\nTower heat exposure: {6}/day (tower output {7}/s)\nWeather probe exposure: {9}/day\nNet change: {8}/day</description>
+    <description>Measures how well Project 143 remains hidden in the frozen wasteland. Concealment recovers faster when low, while heat output from the energy tower and steam hubs drains it much faster when concealment is high and slows as it drops. Steam hubs create a larger thermal signature per unit of heat than the energy tower. Higher concealment weakens incoming raids, while lower concealment draws far heavier assaults.\n\nCurrent concealment: {0} (current equilibrium: {1})\nRaid strength multiplier: {2} (threat points cap: {3})\nNatural recovery: {4}/day\nHeat exposure: {5}/day (tower {6}/s + steam hubs {7}/s × {8} = {9}/s effective)\nWeather probe exposure: {10}/day\nNet change: {11}/day</description>
     <conditionClass>LastAutumn.GameCondition_Concealment</conditionClass>
     <natural>false</natural>
   </GameConditionDef>

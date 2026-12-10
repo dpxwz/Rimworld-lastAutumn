@@ -31,7 +31,102 @@ public class Building_SteamHub : Building_HeatSource
         if (!IsSwitchedOn)
             output += "\n" + "LastAutumn_SwitchedOff".Translate();
 
+        if (def == LastAutumnDefs.LastAutumn_SteamHub && Faction == Faction.OfPlayer &&
+            ScenPart_LastAutumn.IsEnabled &&
+            Current.Game?.GetComponent<LastAutumnCampaign>()?.CurrentChapter is { } chapter)
+        {
+            int count = PlaceWorker_SteamHub.CountPlayerSteamHubs(Map, def);
+            output += "\n" + "LastAutumn_SteamHubChapterCount".Translate(count, chapter.maxSteamHubs);
+        }
+
         return string.IsNullOrEmpty(details) ? output : details + "\n" + output;
+    }
+}
+
+public sealed class PlaceWorker_SteamHub : PlaceWorker
+{
+    public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot,
+        Map map, Thing thingToIgnore = null, Thing thing = null)
+    {
+        if (map == null || !ScenPart_LastAutumn.IsEnabled)
+            return AcceptanceReport.WasAccepted;
+
+        ThingDef hubDef = LastAutumnDefs.LastAutumn_SteamHub;
+        if (hubDef == null || checkingDef != hubDef)
+            return AcceptanceReport.WasAccepted;
+
+        ChapterDef chapter = Current.Game?.GetComponent<LastAutumnCampaign>()?.CurrentChapter;
+        if (chapter == null)
+            return AcceptanceReport.WasAccepted;
+
+        int currentCount = CountPlayerSteamHubs(map, hubDef, thingToIgnore, thing);
+        if (currentCount >= chapter.maxSteamHubs)
+        {
+            return new AcceptanceReport(
+                "LastAutumn_SteamHubChapterLimitReached".Translate(currentCount, chapter.maxSteamHubs, chapter.number));
+        }
+
+        return AcceptanceReport.WasAccepted;
+    }
+
+    internal static int CountPlayerSteamHubs(Map targetMap, ThingDef hubDef, Thing thingToIgnore = null,
+        Thing installingThing = null)
+    {
+        if (hubDef == null || Find.Maps == null)
+            return 0;
+
+        int count = 0;
+        foreach (Map map in Find.Maps)
+        {
+            if (map == null || (!map.IsPlayerHome && map != targetMap))
+                continue;
+
+            count += CountPlayerSteamHubsOnMap(map, hubDef, thingToIgnore, installingThing);
+        }
+
+        return count;
+    }
+
+    private static int CountPlayerSteamHubsOnMap(Map map, ThingDef hubDef, Thing thingToIgnore, Thing installingThing)
+    {
+        int count = 0;
+        foreach (Thing building in map.listerThings.ThingsOfDef(hubDef))
+        {
+            if (building.Faction == Faction.OfPlayer && building != thingToIgnore && building != installingThing)
+                count++;
+        }
+
+        if (hubDef.blueprintDef != null)
+        {
+            foreach (Thing bp in map.listerThings.ThingsOfDef(hubDef.blueprintDef))
+            {
+                if (bp.Faction == Faction.OfPlayer && bp != thingToIgnore)
+                    count++;
+            }
+        }
+
+        if (hubDef.installBlueprintDef != null)
+        {
+            foreach (Thing bp in map.listerThings.ThingsOfDef(hubDef.installBlueprintDef))
+            {
+                if (bp.Faction != Faction.OfPlayer || bp == thingToIgnore)
+                    continue;
+                if (installingThing != null && bp is Blueprint_Install install && install.ThingToInstall == installingThing)
+                    continue;
+                count++;
+            }
+        }
+
+        if (hubDef.frameDef != null)
+        {
+            foreach (Thing frame in map.listerThings.ThingsOfDef(hubDef.frameDef))
+            {
+                if (frame.Faction == Faction.OfPlayer && frame != thingToIgnore)
+                    count++;
+            }
+        }
+
+        return count;
     }
 }
 

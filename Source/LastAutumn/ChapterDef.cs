@@ -13,8 +13,7 @@ public sealed class ChapterDef : Def
     public float heatOutputPerSecond;
     public float coalCapacity;
     public float fuelEfficiencyMultiplier = 1f;
-    public float minConcealment = 0f;
-    public float maxConcealment = 1f;
+    public int maxSteamHubs;
     public ThingDef upgradeProject;
     public CutsceneDef entryCutscene;
     public ChapterIncidentChanges fixedIncidents;
@@ -44,8 +43,8 @@ public sealed class ChapterDef : Def
         if (fuelEfficiencyMultiplier <= 0f)
             yield return "needs a positive fuel efficiency multiplier.";
 
-        if (minConcealment < 0f || maxConcealment > 1f || minConcealment > maxConcealment)
-            yield return "needs concealment bounds within [0, 1] with minConcealment <= maxConcealment.";
+        if (maxSteamHubs < 0)
+            yield return "cannot have a negative maxSteamHubs limit.";
 
         if (nextChapter != null && (nextChapter.number != number + 1 || nextChapter.upgradeProject == null))
             yield return "the next chapter must have the following chapter number and an upgrade project.";

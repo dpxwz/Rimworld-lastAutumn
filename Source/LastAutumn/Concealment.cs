@@ -11,10 +11,13 @@ namespace LastAutumn;
 
 public sealed class LastAutumnConcealment : GameComponent
 {
-    // Placeholder balance constants; adjust freely once gameplay tuning begins.
     public const float ScenarioThreatPointsCap = 20000f;
-    public const float DefaultNaturalGainPerDay = 0.04f;
-    public const float DefaultHeatLossPerHeatPerDay = 0.001f;
+    public const float MaxNaturalRecoveryPerDay = 0.12f;
+    public const float ReferenceHeatPerSecond = 1000f;
+    public const float ReferenceHeatLossPerDay = 0.12f;
+    public const float HeatOutputExponent = 1.5f;
+    public const float ConcealmentLossExponent = 2f;
+    public const float SteamHubHeatConcealmentMultiplier = 1.6f;
     private const int UpdateIntervalTicks = GenTicks.TicksPerRealSecond;
 
     private bool enabled;
@@ -28,11 +31,6 @@ public sealed class LastAutumnConcealment : GameComponent
     public bool Enabled => enabled;
     public float Concealment => concealment;
 
-    private ChapterDef CurrentChapter => Current.Game?.GetComponent<LastAutumnCampaign>()?.CurrentChapter;
-
-    public float MinConcealment => CurrentChapter?.minConcealment ?? 0f;
-    public float MaxConcealment => CurrentChapter?.maxConcealment ?? 1f;
-
     // 100% concealment -> 0% raid strength, 50% -> 100%, 0% -> 200%.
     public float ThreatPointsMultiplier => Mathf.Clamp(2f * (1f - concealment), 0f, 2f);
 
@@ -45,8 +43,35 @@ public sealed class LastAutumnConcealment : GameComponent
         }
     }
 
-    public float DailyNaturalGain => DefaultNaturalGainPerDay;
-    public float DailyHeatLoss => CurrentTowerHeatOutput * DefaultHeatLossPerHeatPerDay;
+    public float CurrentSteamHubHeatOutput
+    {
+        get
+        {
+            if (Find.Maps == null)
+                return 0f;
+
+            float heat = 0f;
+            foreach (Map map in Find.Maps)
+            {
+                if (map == null || !map.IsPlayerHome)
+                    continue;
+
+                foreach (Building building in map.listerBuildings.allBuildingsColonist)
+                {
+                    if (building is Building_SteamHub hub)
+                        heat += Mathf.Max(0f, hub.HeatOutputPerSecond);
+                }
+            }
+
+            return heat;
+        }
+    }
+
+    public float EffectiveHeatSignature =>
+        CurrentTowerHeatOutput + CurrentSteamHubHeatOutput * SteamHubHeatConcealmentMultiplier;
+
+    public float DailyNaturalGain => ComputeDailyNaturalGain(concealment);
+    public float DailyHeatLoss => ComputeDailyHeatLoss(concealment, EffectiveHeatSignature);
     public float DailyWeatherProbeLoss
     {
         get
@@ -70,6 +95,39 @@ public sealed class LastAutumnConcealment : GameComponent
     }
 
     public float DailyNetChange => DailyNaturalGain - DailyHeatLoss - DailyWeatherProbeLoss;
+    public float HeatEquilibriumConcealment => ComputeEquilibriumConcealment(EffectiveHeatSignature, 0f);
+    public float EquilibriumConcealment => ComputeEquilibriumConcealment(EffectiveHeatSignature, DailyWeatherProbeLoss);
+
+    public static float ComputeDailyNaturalGain(float concealmentValue) =>
+        MaxNaturalRecoveryPerDay * (1f - Mathf.Clamp01(concealmentValue));
+
+    public static float ComputeDailyHeatLoss(float concealmentValue, float effectiveHeatSignature)
+    {
+        if (effectiveHeatSignature <= 0f)
+            return 0f;
+
+        float c = Mathf.Clamp01(concealmentValue);
+        if (c <= 0f)
+            return 0f;
+
+        float heatFactor = Mathf.Pow(effectiveHeatSignature / ReferenceHeatPerSecond, HeatOutputExponent);
+        return ReferenceHeatLossPerDay * heatFactor * Mathf.Pow(c, ConcealmentLossExponent);
+    }
+
+    public static float ComputeEquilibriumConcealment(float effectiveHeatSignature, float extraDailyLoss = 0f)
+    {
+        float remainingRecovery = MaxNaturalRecoveryPerDay - Mathf.Max(0f, extraDailyLoss);
+        if (remainingRecovery <= 0f)
+            return 0f;
+
+        if (effectiveHeatSignature <= 0f)
+            return Mathf.Clamp01(remainingRecovery / MaxNaturalRecoveryPerDay);
+
+        float a = ReferenceHeatLossPerDay * Mathf.Pow(effectiveHeatSignature / ReferenceHeatPerSecond, HeatOutputExponent);
+        float b = MaxNaturalRecoveryPerDay;
+        float discriminant = b * b + 4f * a * remainingRecovery;
+        return Mathf.Clamp01(2f * remainingRecovery / (b + Mathf.Sqrt(discriminant)));
+    }
 
     public override void ExposeData()
     {
@@ -90,18 +148,10 @@ public sealed class LastAutumnConcealment : GameComponent
             manager.RegisterCondition(GameConditionMaker.MakeConditionPermanent(LastAutumnDefs.LastAutumn_Concealment));
         }
 
-        ChapterDef chapter = CurrentChapter;
-        if (chapter != null)
+        if (!initialized)
         {
-            if (!initialized)
-            {
-                concealment = Mathf.Clamp(chapter.maxConcealment, chapter.minConcealment, chapter.maxConcealment);
-                initialized = true;
-            }
-            else
-            {
-                ClampToBounds(chapter.minConcealment, chapter.maxConcealment);
-            }
+            concealment = 1f;
+            initialized = true;
         }
         else
         {
@@ -117,14 +167,14 @@ public sealed class LastAutumnConcealment : GameComponent
             return;
 
         float delta = DailyNetChange * ((float)UpdateIntervalTicks / GenDate.TicksPerDay);
-        concealment = Mathf.Clamp(concealment + delta, MinConcealment, MaxConcealment);
+        concealment = Mathf.Clamp01(concealment + delta);
         CheckConcealmentMilestones();
     }
 
     public float ChangeConcealment(float delta)
     {
         float before = concealment;
-        concealment = Mathf.Clamp(concealment + delta, MinConcealment, MaxConcealment);
+        concealment = Mathf.Clamp01(concealment + delta);
         initialized = true;
         CheckConcealmentMilestones();
         return concealment - before;
@@ -132,7 +182,7 @@ public sealed class LastAutumnConcealment : GameComponent
 
     public float SetConcealment(float value)
     {
-        concealment = Mathf.Clamp(value, MinConcealment, MaxConcealment);
+        concealment = Mathf.Clamp01(value);
         initialized = true;
         CheckConcealmentMilestones();
         return concealment;
@@ -145,12 +195,12 @@ public sealed class LastAutumnConcealment : GameComponent
 
         if (isInitialChapter && !initialized)
         {
-            concealment = Mathf.Clamp(chapter.maxConcealment, chapter.minConcealment, chapter.maxConcealment);
+            concealment = 1f;
             initialized = true;
         }
         else
         {
-            ClampToBounds(chapter.minConcealment, chapter.maxConcealment);
+            concealment = Mathf.Clamp01(concealment);
         }
 
         CheckConcealmentMilestones();
@@ -162,11 +212,6 @@ public sealed class LastAutumnConcealment : GameComponent
             return;
 
         Current.Game?.GetComponent<LastAutumnCampaign>()?.NotifyConcealmentDroppedBelowHalf();
-    }
-
-    private void ClampToBounds(float min, float max)
-    {
-        concealment = Mathf.Clamp(concealment, min, max);
     }
 
     internal static string FormatSignedPercent(float value) =>
@@ -196,15 +241,17 @@ public sealed class GameCondition_Concealment : GameCondition
 
             return base.Description.Formatted(
                 tracker.Concealment.ToStringPercent("F1"),
-                tracker.MinConcealment.ToStringPercent("F0"),
-                tracker.MaxConcealment.ToStringPercent("F0"),
+                tracker.EquilibriumConcealment.ToStringPercent("F1"),
                 tracker.ThreatPointsMultiplier.ToStringPercent("F0"),
                 LastAutumnConcealment.ScenarioThreatPointsCap.ToString("F0"),
                 LastAutumnConcealment.FormatSignedPercent(tracker.DailyNaturalGain),
                 LastAutumnConcealment.FormatSignedPercent(-tracker.DailyHeatLoss),
                 tracker.CurrentTowerHeatOutput.ToString("0.#"),
-                LastAutumnConcealment.FormatSignedPercent(tracker.DailyNetChange),
-                LastAutumnConcealment.FormatSignedPercent(-tracker.DailyWeatherProbeLoss));
+                tracker.CurrentSteamHubHeatOutput.ToString("0.#"),
+                LastAutumnConcealment.SteamHubHeatConcealmentMultiplier.ToString("0.#"),
+                tracker.EffectiveHeatSignature.ToString("0.#"),
+                LastAutumnConcealment.FormatSignedPercent(-tracker.DailyWeatherProbeLoss),
+                LastAutumnConcealment.FormatSignedPercent(tracker.DailyNetChange));
         }
     }
 }
@@ -323,7 +370,7 @@ internal static class ConcealmentDebugActions
         };
     }
 
-    [DebugAction(Category, "Set concealment to chapter max", allowedGameStates = AllowedGameStates.Playing)]
+    [DebugAction(Category, "Set concealment to 100%", allowedGameStates = AllowedGameStates.Playing)]
     private static DebugActionNode SetConcealmentMax()
     {
         return new DebugActionNode
@@ -333,7 +380,7 @@ internal static class ConcealmentDebugActions
         };
     }
 
-    [DebugAction(Category, "Set concealment to chapter min", allowedGameStates = AllowedGameStates.Playing)]
+    [DebugAction(Category, "Set concealment to 0%", allowedGameStates = AllowedGameStates.Playing)]
     private static DebugActionNode SetConcealmentMin()
     {
         return new DebugActionNode
@@ -359,16 +406,15 @@ internal static class ConcealmentDebugActions
         if (tracker == null || !tracker.Enabled)
             return;
 
-        tracker.SetConcealment(max ? tracker.MaxConcealment : tracker.MinConcealment);
+        tracker.SetConcealment(max ? 1f : 0f);
         NotifyStatus(tracker);
     }
 
     private static void NotifyStatus(LastAutumnConcealment tracker)
     {
         Messages.Message("LastAutumn_DevConcealmentStatus".Translate(
-                tracker.Concealment.ToStringPercent("F0"),
-                tracker.MinConcealment.ToStringPercent("F0"),
-                tracker.MaxConcealment.ToStringPercent("F0"),
+                tracker.Concealment.ToStringPercent("F1"),
+                tracker.EquilibriumConcealment.ToStringPercent("F1"),
                 tracker.ThreatPointsMultiplier.ToStringPercent("F0")),
             MessageTypeDefOf.TaskCompletion, historical: false);
     }

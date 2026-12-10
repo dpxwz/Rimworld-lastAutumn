@@ -26,16 +26,18 @@
   <LastAutumn_DevGlobalTemperatureOffset>全球地表温度偏移：{0} °C</LastAutumn_DevGlobalTemperatureOffset>
   <LastAutumn_DevRaiseConcealment>隐蔽值 +10%</LastAutumn_DevRaiseConcealment>
   <LastAutumn_DevLowerConcealment>隐蔽值 -10%</LastAutumn_DevLowerConcealment>
-  <LastAutumn_DevSetConcealmentMax>隐蔽值设为本章上限</LastAutumn_DevSetConcealmentMax>
-  <LastAutumn_DevSetConcealmentMin>隐蔽值设为本章下限</LastAutumn_DevSetConcealmentMin>
-  <LastAutumn_DevConcealmentStatus>隐蔽值：{0}（本章范围 {1} – {2}，袭击强度系数 {3}）</LastAutumn_DevConcealmentStatus>
+  <LastAutumn_DevSetConcealmentMax>隐蔽值设为 100%</LastAutumn_DevSetConcealmentMax>
+  <LastAutumn_DevSetConcealmentMin>隐蔽值设为 0%</LastAutumn_DevSetConcealmentMin>
+  <LastAutumn_DevConcealmentStatus>隐蔽值：{0}（当前稳态 {1}，袭击强度系数 {2}）</LastAutumn_DevConcealmentStatus>
   <LastAutumn_DevTriggerQuestMenu>触发任务...</LastAutumn_DevTriggerQuestMenu>
   <LastAutumn_DevTriggerIncidentMenu>触发事件...</LastAutumn_DevTriggerIncidentMenu>
   <LastAutumn_DevTriggerQuest>触发任务：{0}</LastAutumn_DevTriggerQuest>
   <LastAutumn_DevTriggerIncident>触发事件：{0}</LastAutumn_DevTriggerIncident>
   <LastAutumn_DevTriggerFailed>触发{0}失败。</LastAutumn_DevTriggerFailed>
   <LastAutumn_ConcealmentHudLabel>隐蔽值：{0}</LastAutumn_ConcealmentHudLabel>
-  <LastAutumn_TowerConcealmentStatus>隐蔽值：{0}（范围 {1} – {2}，袭击强度 {3}，{4}／天）</LastAutumn_TowerConcealmentStatus>
+  <LastAutumn_TowerConcealmentStatus>隐蔽值：{0}（当前稳态 {1}，袭击强度 {2}，{3}／天）</LastAutumn_TowerConcealmentStatus>
+  <LastAutumn_SteamHubChapterCount>本章蒸汽枢纽数量：{0} / {1}</LastAutumn_SteamHubChapterCount>
+  <LastAutumn_SteamHubChapterLimitReached>第 {2} 章蒸汽枢纽建造数量已达上限（{0}/{1}）。升级能量塔可解锁更多数量上限。</LastAutumn_SteamHubChapterLimitReached>
   <LastAutumn_SelectUpgrade>选择升级工程</LastAutumn_SelectUpgrade>
   <LastAutumn_SelectUpgradeDesc>选中当前的蓝图或框架，可查看施工进度或取消工程。</LastAutumn_SelectUpgradeDesc>
   <LastAutumn_UpgradeRequiresTower>此升级只能在能量塔原址启动。</LastAutumn_UpgradeRequiresTower>
@@ -469,7 +471,7 @@
   <LastAutumn_SpecialComms_IntroMetaHints_Opt2>细说</LastAutumn_SpecialComms_IntroMetaHints_Opt2>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail1>嗯哼，首先，你看到右下角的那个隐蔽值没？</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail2>没看到的话现在关闭电台去看也行，所有特殊文本都有断点保存功能</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>隐蔽值会自动回升，而能量塔输出功率越高，隐蔽值下降越快</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>隐蔽值越低自然回升越快，而能量塔与蒸汽枢纽的产热越高，隐蔽值下降越快——尤其是在高隐蔽阶段</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail4>当然各种特殊事件之类的也会影响隐蔽值</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail5>隐蔽值越高，来的袭击越弱。在100%隐蔽值时，只会刷最低点数的袭击，50%隐蔽值时袭击强度为100%，0%隐蔽值时袭击强度为200%</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail6>和你设置里的袭击强度为乘算</LastAutumn_SpecialComms_IntroMetaHints_Detail6>

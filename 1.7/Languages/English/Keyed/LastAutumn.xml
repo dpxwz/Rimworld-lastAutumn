@@ -26,16 +26,18 @@
   <LastAutumn_DevGlobalTemperatureOffset>Global temperature offset: {0} °C</LastAutumn_DevGlobalTemperatureOffset>
   <LastAutumn_DevRaiseConcealment>Raise concealment by 10%</LastAutumn_DevRaiseConcealment>
   <LastAutumn_DevLowerConcealment>Lower concealment by 10%</LastAutumn_DevLowerConcealment>
-  <LastAutumn_DevSetConcealmentMax>Set concealment to chapter max</LastAutumn_DevSetConcealmentMax>
-  <LastAutumn_DevSetConcealmentMin>Set concealment to chapter min</LastAutumn_DevSetConcealmentMin>
-  <LastAutumn_DevConcealmentStatus>Concealment: {0} (chapter bounds {1} – {2}, raid strength {3})</LastAutumn_DevConcealmentStatus>
+  <LastAutumn_DevSetConcealmentMax>Set concealment to 100%</LastAutumn_DevSetConcealmentMax>
+  <LastAutumn_DevSetConcealmentMin>Set concealment to 0%</LastAutumn_DevSetConcealmentMin>
+  <LastAutumn_DevConcealmentStatus>Concealment: {0} (equilibrium {1}, raid strength {2})</LastAutumn_DevConcealmentStatus>
   <LastAutumn_DevTriggerQuestMenu>Trigger quest...</LastAutumn_DevTriggerQuestMenu>
   <LastAutumn_DevTriggerIncidentMenu>Trigger event...</LastAutumn_DevTriggerIncidentMenu>
   <LastAutumn_DevTriggerQuest>Trigger quest: {0}</LastAutumn_DevTriggerQuest>
   <LastAutumn_DevTriggerIncident>Trigger event: {0}</LastAutumn_DevTriggerIncident>
   <LastAutumn_DevTriggerFailed>Failed to trigger {0}.</LastAutumn_DevTriggerFailed>
   <LastAutumn_ConcealmentHudLabel>Concealment: {0}</LastAutumn_ConcealmentHudLabel>
-  <LastAutumn_TowerConcealmentStatus>Concealment: {0} (bounds {1} – {2}, raid strength {3}, {4}/day)</LastAutumn_TowerConcealmentStatus>
+  <LastAutumn_TowerConcealmentStatus>Concealment: {0} (equilibrium {1}, raid strength {2}, {3}/day)</LastAutumn_TowerConcealmentStatus>
+  <LastAutumn_SteamHubChapterCount>Chapter steam hubs: {0}/{1}</LastAutumn_SteamHubChapterCount>
+  <LastAutumn_SteamHubChapterLimitReached>Steam hub limit reached for Chapter {2} ({0}/{1}). Upgrade the energy tower to build more.</LastAutumn_SteamHubChapterLimitReached>
   <LastAutumn_SelectUpgrade>Select upgrade project</LastAutumn_SelectUpgrade>
   <LastAutumn_SelectUpgradeDesc>Select the current blueprint or frame to check progress or cancel construction.</LastAutumn_SelectUpgradeDesc>
   <LastAutumn_UpgradeRequiresTower>This upgrade can only be placed at the energy tower's site.</LastAutumn_UpgradeRequiresTower>
@@ -469,7 +471,7 @@
   <LastAutumn_SpecialComms_IntroMetaHints_Opt2>Tell me more</LastAutumn_SpecialComms_IntroMetaHints_Opt2>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail1>Alright, first—see that Concealment value in the bottom-right corner?</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail2>If you didn't notice it, feel free to close the radio and look right now. Every special transmission saves its progress.</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>Concealment recovers on its own, while higher Energy Tower output drains it faster.</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>Concealment recovers faster when low, while heat from the Energy Tower and Steam Hubs drains it faster—especially when concealment is high.</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail4>Various special events can affect Concealment too, of course.</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail5>Higher Concealment means weaker raids. At 100% Concealment, raids only roll minimum points; at 50%, raid strength is 100%; at 0%, raid strength is 200%.</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail6>This multiplies with the threat scale in your storyteller settings.</LastAutumn_SpecialComms_IntroMetaHints_Detail6>

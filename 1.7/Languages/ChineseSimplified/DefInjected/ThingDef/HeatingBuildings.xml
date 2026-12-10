@@ -31,7 +31,7 @@
   <LastAutumn_WaterTankLarge.label>水箱（2×4）</LastAutumn_WaterTankLarge.label>
   <LastAutumn_WaterTankLarge.description>大型承压蓄热水箱，拥有更高的蓄热容量、充放热速率与单位保温效率。在管网盈余时吸收储存热量，在赤字时释放补热；存有热量时会持续产生自然热损，所在房间温度达到 100°C 时降至最低。</LastAutumn_WaterTankLarge.description>
   <LastAutumn_SteamHub.label>蒸汽枢纽</LastAutumn_SteamHub.label>
-  <LastAutumn_SteamHub.description>紧凑型燃煤小锅炉，适合为远离能量塔的区域独立供暖。接入供暖管道后即可作为小型热源供热。</LastAutumn_SteamHub.description>
+  <LastAutumn_SteamHub.description>紧凑型燃煤小锅炉，适合为远离能量塔的区域独立供暖。接入供暖管道后即可作为小型热源供热。每个章节存在建造数量上限，且其单位产热造成的隐蔽值暴露高于能量塔。</LastAutumn_SteamHub.description>
   <LastAutumn_OverloadedSteamHub.label>过载蒸汽枢纽</LastAutumn_OverloadedSteamHub.label>
   <LastAutumn_OverloadedSteamHub.description>皇家工程院提供的实验型高压蒸汽枢纽，拆除了大部分安全阀以压榨供热能力。燃煤与供热量远超常规蒸汽枢纽，运行时有概率自发引燃火焰。</LastAutumn_OverloadedSteamHub.description>
   <LastAutumn_SteamGeneratorSmall.label>小型蒸汽发电机（1×1）</LastAutumn_SteamGeneratorSmall.label>

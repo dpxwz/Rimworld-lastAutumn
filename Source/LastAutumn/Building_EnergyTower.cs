@@ -665,8 +665,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
         {
             status += "\n" + "LastAutumn_TowerConcealmentStatus".Translate(
                 concealment.Concealment.ToStringPercent("F1"),
-                concealment.MinConcealment.ToStringPercent("F0"),
-                concealment.MaxConcealment.ToStringPercent("F0"),
+                concealment.EquilibriumConcealment.ToStringPercent("F1"),
                 concealment.ThreatPointsMultiplier.ToStringPercent("F0"),
                 LastAutumnConcealment.FormatSignedPercent(concealment.DailyNetChange));
         }

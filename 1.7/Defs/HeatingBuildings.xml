@@ -545,12 +545,15 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_SteamHub</defName>
     <label>steam hub</label>
-    <description>A compact coal-fired boiler built to warm outposts far from the main tower. Connect it to heating pipes to supply nearby devices with heat.</description>
+    <description>A compact coal-fired boiler built to warm outposts far from the main tower. Connect it to heating pipes to supply nearby devices with heat. Each chapter caps how many steam hubs can be built, and their heat output exposes concealment more severely per unit than the energy tower.</description>
     <thingClass>LastAutumn.Building_SteamHub</thingClass>
     <designationCategory>Temperature</designationCategory>
     <researchPrerequisites>
       <li>LastAutumn_SteamHubResearch</li>
     </researchPrerequisites>
+    <placeWorkers>
+      <li>LastAutumn.PlaceWorker_SteamHub</li>
+    </placeWorkers>
     <uiOrder>3220</uiOrder>
     <size>(2, 2)</size>
     <altitudeLayer>BuildingOnTop</altitudeLayer>
