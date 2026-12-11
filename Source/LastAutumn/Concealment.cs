@@ -70,7 +70,10 @@ public sealed class LastAutumnConcealment : GameComponent
     public float EffectiveHeatSignature =>
         CurrentTowerHeatOutput + CurrentSteamHubHeatOutput * SteamHubHeatConcealmentMultiplier;
 
-    public float DailyNaturalGain => ComputeDailyNaturalGain(concealment);
+    public float NaturalRecoveryMultiplier => KingdomGoodwillPenalties.ConcealmentNaturalRecoveryMultiplier;
+    public float EffectiveMaxNaturalRecoveryPerDay => MaxNaturalRecoveryPerDay * NaturalRecoveryMultiplier;
+
+    public float DailyNaturalGain => ComputeDailyNaturalGain(concealment, NaturalRecoveryMultiplier);
     public float DailyHeatLoss => ComputeDailyHeatLoss(concealment, EffectiveHeatSignature);
     public float DailyWeatherProbeLoss
     {
@@ -95,11 +98,11 @@ public sealed class LastAutumnConcealment : GameComponent
     }
 
     public float DailyNetChange => DailyNaturalGain - DailyHeatLoss - DailyWeatherProbeLoss;
-    public float HeatEquilibriumConcealment => ComputeEquilibriumConcealment(EffectiveHeatSignature, 0f);
-    public float EquilibriumConcealment => ComputeEquilibriumConcealment(EffectiveHeatSignature, DailyWeatherProbeLoss);
+    public float HeatEquilibriumConcealment => ComputeEquilibriumConcealment(EffectiveHeatSignature, 0f, NaturalRecoveryMultiplier);
+    public float EquilibriumConcealment => ComputeEquilibriumConcealment(EffectiveHeatSignature, DailyWeatherProbeLoss, NaturalRecoveryMultiplier);
 
-    public static float ComputeDailyNaturalGain(float concealmentValue) =>
-        MaxNaturalRecoveryPerDay * (1f - Mathf.Clamp01(concealmentValue));
+    public static float ComputeDailyNaturalGain(float concealmentValue, float recoveryMultiplier = 1f) =>
+        MaxNaturalRecoveryPerDay * Mathf.Max(0f, recoveryMultiplier) * (1f - Mathf.Clamp01(concealmentValue));
 
     public static float ComputeDailyHeatLoss(float concealmentValue, float effectiveHeatSignature)
     {
@@ -114,17 +117,22 @@ public sealed class LastAutumnConcealment : GameComponent
         return ReferenceHeatLossPerDay * heatFactor * Mathf.Pow(c, ConcealmentLossExponent);
     }
 
-    public static float ComputeEquilibriumConcealment(float effectiveHeatSignature, float extraDailyLoss = 0f)
+    public static float ComputeEquilibriumConcealment(float effectiveHeatSignature, float extraDailyLoss = 0f,
+        float recoveryMultiplier = 1f)
     {
-        float remainingRecovery = MaxNaturalRecoveryPerDay - Mathf.Max(0f, extraDailyLoss);
+        float maxRecovery = MaxNaturalRecoveryPerDay * Mathf.Max(0f, recoveryMultiplier);
+        if (maxRecovery <= 0f)
+            return 0f;
+
+        float remainingRecovery = maxRecovery - Mathf.Max(0f, extraDailyLoss);
         if (remainingRecovery <= 0f)
             return 0f;
 
         if (effectiveHeatSignature <= 0f)
-            return Mathf.Clamp01(remainingRecovery / MaxNaturalRecoveryPerDay);
+            return Mathf.Clamp01(remainingRecovery / maxRecovery);
 
         float a = ReferenceHeatLossPerDay * Mathf.Pow(effectiveHeatSignature / ReferenceHeatPerSecond, HeatOutputExponent);
-        float b = MaxNaturalRecoveryPerDay;
+        float b = maxRecovery;
         float discriminant = b * b + 4f * a * remainingRecovery;
         return Mathf.Clamp01(2f * remainingRecovery / (b + Mathf.Sqrt(discriminant)));
     }
@@ -239,7 +247,7 @@ public sealed class GameCondition_Concealment : GameCondition
             if (tracker == null)
                 return base.Description;
 
-            return base.Description.Formatted(
+            string text = base.Description.Formatted(
                 tracker.Concealment.ToStringPercent("F1"),
                 tracker.EquilibriumConcealment.ToStringPercent("F1"),
                 tracker.ThreatPointsMultiplier.ToStringPercent("F0"),
@@ -252,6 +260,18 @@ public sealed class GameCondition_Concealment : GameCondition
                 tracker.EffectiveHeatSignature.ToString("0.#"),
                 LastAutumnConcealment.FormatSignedPercent(-tracker.DailyWeatherProbeLoss),
                 LastAutumnConcealment.FormatSignedPercent(tracker.DailyNetChange));
+
+            float recoveryMult = tracker.NaturalRecoveryMultiplier;
+            if (recoveryMult < 0.999f)
+            {
+                KingdomGoodwillPenaltyTier tier = KingdomGoodwillPenalties.GetCurrentTier();
+                string penaltyKey = tier == KingdomGoodwillPenaltyTier.Hostile
+                    ? "LastAutumn_ConcealmentKingdomLeakHostileLine"
+                    : "LastAutumn_ConcealmentKingdomLeakLine";
+                text += "\n" + penaltyKey.Translate(recoveryMult.ToStringPercent("F1"));
+            }
+
+            return text;
         }
     }
 }

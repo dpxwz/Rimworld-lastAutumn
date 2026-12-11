@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace LastAutumn;
@@ -25,6 +26,14 @@ public static class KingdomGoodwillPenalties
     public const float Tier1TowerHeatOutputMultiplier = 0.75f;
     public const float Tier2TowerHeatOutputMultiplier = 0.50f;
     public const float HostileTowerHeatOutputMultiplier = 0.50f;
+
+    // Category 4: Publicizing location intelligence.
+    // Scaling recovery by heatMultiplier^HeatOutputExponent preserves the same concealment equilibrium when heat is capped.
+    public static readonly float Tier1ConcealmentRecoveryMultiplier =
+        Mathf.Pow(Tier1TowerHeatOutputMultiplier, LastAutumnConcealment.HeatOutputExponent);
+    public static readonly float Tier2ConcealmentRecoveryMultiplier =
+        Mathf.Pow(Tier2TowerHeatOutputMultiplier, LastAutumnConcealment.HeatOutputExponent);
+    public const float HostileConcealmentRecoveryMultiplier = 0.15f;
 
     public static KingdomGoodwillPenaltyTier GetCurrentTier()
     {
@@ -54,6 +63,14 @@ public static class KingdomGoodwillPenalties
 
     public static bool IsCampaignTowerSelfDestructActive =>
         Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.IsSelfDestructActive == true;
+
+    public static float ConcealmentNaturalRecoveryMultiplier => GetCurrentTier() switch
+    {
+        KingdomGoodwillPenaltyTier.Tier1 => Tier1ConcealmentRecoveryMultiplier,
+        KingdomGoodwillPenaltyTier.Tier2 => Tier2ConcealmentRecoveryMultiplier,
+        KingdomGoodwillPenaltyTier.Hostile => HostileConcealmentRecoveryMultiplier,
+        _ => 1f
+    };
 
     public static float GetTowerHeatOutputMultiplier(Building_EnergyTower tower)
     {
@@ -220,6 +237,25 @@ public static class KingdomGoodwillPenalties
                         break;
                 }
             }
+        }
+
+        // Category 4: Publicizing Location Intelligence
+        switch (tier)
+        {
+            case KingdomGoodwillPenaltyTier.Tier1:
+                lines.Add("LastAutumn_KingdomPenaltyEffectConcealmentTier1".Translate(
+                    Tier1ConcealmentRecoveryMultiplier.ToStringPercent("F1")));
+                break;
+
+            case KingdomGoodwillPenaltyTier.Tier2:
+                lines.Add("LastAutumn_KingdomPenaltyEffectConcealmentTier2".Translate(
+                    Tier2ConcealmentRecoveryMultiplier.ToStringPercent("F1")));
+                break;
+
+            case KingdomGoodwillPenaltyTier.Hostile:
+                lines.Add("LastAutumn_KingdomPenaltyEffectConcealmentHostile".Translate(
+                    HostileConcealmentRecoveryMultiplier.ToStringPercent("F0")));
+                break;
         }
 
         return lines;

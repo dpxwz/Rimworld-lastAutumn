@@ -320,6 +320,11 @@
   <LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>工程院远程锁机：远程自爆已引爆，且能量塔热产出上限仍受限为 {0}（可用能量塔解码器永久解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>
   <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>【紧急惩罚生效：能量塔自爆倒计时】</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
   <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>自爆倒计时中</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier1>公开位置情报：王国不再严密遮掩站点行踪，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier2>公开位置情报：王国任由你的位置情报在外界流通，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
+  <LastAutumn_KingdomPenaltyEffectConcealmentHostile>公开位置情报：王国已公开你的坐标并宣称你为敌对站点，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>
+  <LastAutumn_ConcealmentKingdomLeakLine>王国情报泄露：自然回升速度受限为 {0}</LastAutumn_ConcealmentKingdomLeakLine>
+  <LastAutumn_ConcealmentKingdomLeakHostileLine>王国公开敌对坐标：自然回升速度受限为 {0}</LastAutumn_ConcealmentKingdomLeakHostileLine>
   <LastAutumn_KingdomRadioSubmitSupplies>上缴物资</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>

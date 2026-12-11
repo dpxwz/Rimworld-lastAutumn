@@ -320,6 +320,11 @@
   <LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>Academy Remote Lockout: Remote self-destruct has detonated and max heat output remains capped at {0} (use an energy tower decoder to disable permanently)</LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated>
   <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>[URGENT PENALTY ACTIVE: Tower Self-Destruct Countdown]</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
   <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>Self-Destruct Active</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier1>Location Intelligence Leak: The Kingdom has relaxed secrecy around your site; concealment natural recovery is reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier2>Location Intelligence Leak: The Kingdom allows your site's whereabouts to circulate freely; concealment natural recovery is reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
+  <LastAutumn_KingdomPenaltyEffectConcealmentHostile>Location Intelligence Broadcast: The Kingdom has publicized your coordinates and branded you a hostile site; concealment natural recovery is reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>
+  <LastAutumn_ConcealmentKingdomLeakLine>Kingdom intelligence leak: natural recovery reduced to {0}</LastAutumn_ConcealmentKingdomLeakLine>
+  <LastAutumn_ConcealmentKingdomLeakHostileLine>Kingdom hostile coordinate broadcast: natural recovery reduced to {0}</LastAutumn_ConcealmentKingdomLeakHostileLine>
   <LastAutumn_KingdomRadioSubmitSupplies>Send supplies</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>Which supplies will you send?</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>Send silver</LastAutumn_KingdomRadioSubmitSilver>
