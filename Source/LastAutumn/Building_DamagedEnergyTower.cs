@@ -10,7 +10,9 @@ public sealed class Building_DamagedEnergyTower : Building
     private const float ExtractionWork = 100f;
     private float workDone;
     private bool extracted;
+    internal bool extractionDisabled;
     internal bool Extracted => extracted;
+    internal bool CanExtractBlueprint => !extracted && !extractionDisabled && Map?.Parent is not Site_Project141;
     internal float Progress => workDone / ExtractionWork;
 
     internal bool Extract(Pawn worker, int ticks)
@@ -35,6 +37,7 @@ public sealed class Building_DamagedEnergyTower : Building
         base.ExposeData();
         Scribe_Values.Look(ref workDone, "workDone");
         Scribe_Values.Look(ref extracted, "extracted");
+        Scribe_Values.Look(ref extractionDisabled, "extractionDisabled");
     }
 }
 
@@ -47,7 +50,7 @@ public sealed class FloatMenuOptionProvider_ExtractBoilerBlueprint : FloatMenuOp
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         Pawn pawn = context.FirstSelectedPawn;
-        if (clickedThing is not Building_DamagedEnergyTower { Extracted: false } tower || !pawn.IsColonistPlayerControlled)
+        if (clickedThing is not Building_DamagedEnergyTower { CanExtractBlueprint: true } tower || !pawn.IsColonistPlayerControlled)
             return null;
         string label = "LastAutumn_ExtractBlueprint".Translate();
         if (!pawn.CanReach(tower, PathEndMode.Touch, Danger.Deadly))
@@ -61,14 +64,14 @@ public sealed class FloatMenuOptionProvider_ExtractBoilerBlueprint : FloatMenuOp
 public sealed class JobDriver_ExtractBoilerBlueprint : JobDriver
 {
     public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        pawn.IsColonistPlayerControlled && job.targetA.Thing is Building_DamagedEnergyTower { Extracted: false } &&
+        pawn.IsColonistPlayerControlled && job.targetA.Thing is Building_DamagedEnergyTower { CanExtractBlueprint: true } &&
         pawn.Reserve(job.targetA, job, errorOnFailed: errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         var tower = (Building_DamagedEnergyTower)job.targetA.Thing;
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => tower.Extracted);
+        this.FailOn(() => !tower.CanExtractBlueprint);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         Toil work = ToilMaker.MakeToil();
         work.defaultCompleteMode = ToilCompleteMode.Never;

@@ -1,6 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_Project141RecoveryName>Project 141 blueprint recovery</LastAutumn_Project141RecoveryName>
-  <LastAutumn_Project141RecoveryDescription>The Royal Academy of Engineering has ordered {0} to recover the salvaged materials and energy tower upgrade blueprint left behind at Project 141.\n\nThe Academy has provided only the coordinates, claiming the site "should be safe" while refusing to explain further. Accept this quest to reveal Project 141 on the world map.</LastAutumn_Project141RecoveryDescription>
+  <LastAutumn_Project141RecoveryName>Snake in the Nest</LastAutumn_Project141RecoveryName>
+  <LastAutumn_Project141RecoveryA2Name>Snake in the Nest (A2: Kingdom/Rebels Non-Hostile)</LastAutumn_Project141RecoveryA2Name>
+  <LastAutumn_Project141RecoveryBName>Snake in the Nest (B: Rebel Extraction)</LastAutumn_Project141RecoveryBName>
+  <LastAutumn_Project141RecoveryCName>Snake in the Nest (C: Three-Way Intercept)</LastAutumn_Project141RecoveryCName>
+
+  <LastAutumn_Project141RecoveryDescriptionA1>The Ratkin Kingdom has issued an urgent arrest warrant to {0}: a defecting Royal Academy engineer is hiding in the abandoned Project 141 ruins, protected by armed Ratkin Rebel bodyguards.\n\nThe Kingdom orders you to travel to Project 141, capture the engineer alive as a prisoner, escort them back to your main colony, and send them off aboard a Kingdom pickup shuttle. In return, the Kingdom will reward you with the Energy Tower Blueprint (Core) and 1 Energy Tower Core.\n\nThe Kingdom warns that the Ratkin Rebel Army is very likely to intercept you once the engineer is captured. Prepare for battle—you will not be able to reform your caravan until the rebel ambush is repelled.</LastAutumn_Project141RecoveryDescriptionA1>
+
+  <LastAutumn_Project141RecoveryDescriptionA2>The Ratkin Kingdom has issued an urgent arrest warrant to {0}: a defecting Royal Academy engineer is hiding in the abandoned Project 141 ruins, guarded by armed escorts.\n\nThe Kingdom orders you to travel to Project 141, capture the engineer alive as a prisoner, escort them back to your main colony, and send them off aboard a Kingdom pickup shuttle. In return, the Kingdom will reward you with the Energy Tower Blueprint (Core) and 1 Energy Tower Core.\n\nThe Kingdom warns that the Ratkin Rebel Army may also show up on site to intervene.</LastAutumn_Project141RecoveryDescriptionA2>
+
+  <LastAutumn_Project141RecoveryDescriptionB>The Ratkin Rebel Army has sent an urgent extraction request to {0}: a defecting Kingdom engineer carrying vital technical data is hiding in the abandoned Project 141 ruins.\n\nThe Rebels promise that the engineer holds the Energy Tower Blueprint (Core) and an Energy Tower Core. Extract the engineer at the ruins, repel any Kingdom ambush, escort them back to your main colony, and send them off on a Rebel shuttle. Two days later, the Rebels will airdrop a copy of the blueprint and 1 Energy Tower Core to your colony.</LastAutumn_Project141RecoveryDescriptionB>
+
+  <LastAutumn_Project141RecoveryDescriptionC>{0} has intercepted encrypted intelligence: a defecting Royal Academy engineer is hiding in the abandoned Project 141 ruins, carrying the Energy Tower Blueprint (Core) and 1 Energy Tower Core.\n\nHowever, both the Ratkin Kingdom and the Ratkin Rebel Army have closed in on the engineer. Expect an immediate three-way clash upon arrival—seize the blueprint and core however you see fit.</LastAutumn_Project141RecoveryDescriptionC>
+
   <LastAutumn_ExtractBlueprint>Extract blueprint</LastAutumn_ExtractBlueprint>
+
+  <LastAutumn_Project141StatusKingdomShuttleCountdown>Kingdom pickup shuttle arrives at your colony in {0}.</LastAutumn_Project141StatusKingdomShuttleCountdown>
+  <LastAutumn_Project141StatusKingdomShuttleWaiting>Kingdom pickup shuttle is waiting at your colony. Load prisoner {0} and launch.</LastAutumn_Project141StatusKingdomShuttleWaiting>
+  <LastAutumn_Project141StatusRebelShuttleCountdown>Rebel extraction shuttle arrives at your colony in {0}.</LastAutumn_Project141StatusRebelShuttleCountdown>
+  <LastAutumn_Project141StatusRebelShuttleWaiting>Rebel extraction shuttle is waiting at your colony. Board engineer {0} and launch.</LastAutumn_Project141StatusRebelShuttleWaiting>
+
+  <LastAutumn_Project141ExtractedEngineerMsg>Extracted engineer {0}. They have temporarily joined your party.</LastAutumn_Project141ExtractedEngineerMsg>
+  <LastAutumn_Project141AmbushDefeatedMsg>Ambush repelled! You can now reform your caravan and leave Project 141.</LastAutumn_Project141AmbushDefeatedMsg>
+
+  <LastAutumn_Project141A1RebelRaidLabel>Rebel ambush!</LastAutumn_Project141A1RebelRaidLabel>
+  <LastAutumn_Project141A1RebelRaidText>The moment you captured the defecting engineer, a Ratkin Rebel strike force emerged around the perimeter to intercept you!\n\nYou cannot reform your caravan until you repel the rebel attack.</LastAutumn_Project141A1RebelRaidText>
+
+  <LastAutumn_Project141A2RebelArrivalLabel>Rebel detachment arrived</LastAutumn_Project141A2RebelArrivalLabel>
+  <LastAutumn_Project141A2RebelArrivalText>Shortly after you captured the engineer, a Ratkin Rebel detachment arrived near the Project 141 perimeter. They are holding fire for now, and their envoy {0} wants to negotiate.\n\nSend a colonist to speak with {0} (marked with a yellow question mark). Leaving the map without speaking to them will be treated as a refusal.</LastAutumn_Project141A2RebelArrivalText>
+
+  <LastAutumn_Project141A2DialogueTitle>Rebel envoy {0}</LastAutumn_Project141A2DialogueTitle>
+  <LastAutumn_Project141A2DialogueIntro>"Hold it! Don't hand {1} back to the Kingdom's executioners."\n\nRebel envoy {0} lowers their rifle and meets your gaze: "That engineer risked everything to smuggle out the furnace core specs. Hand them over to us instead. The Kingdom won't be pleased, sure—but in 2 days we'll airdrop copies of the Energy Tower Blueprint (Core) and 1 Energy Tower Core straight to your colony. Deal?"</LastAutumn_Project141A2DialogueIntro>
+  <LastAutumn_Project141A2DialogueAccept>Hand over the engineer (engineer joins Rebels and leaves; quest fails with Kingdom goodwill penalty; Rebels airdrop blueprint and core in 2 days)</LastAutumn_Project141A2DialogueAccept>
+  <LastAutumn_Project141A2DialogueRefuse>Refuse (lose goodwill with the Ratkin Rebel Army and fight off their attack)</LastAutumn_Project141A2DialogueRefuse>
+  <LastAutumn_Project141A2DialogueDefer>Wait, let me think about it</LastAutumn_Project141A2DialogueDefer>
+
+  <LastAutumn_Project141A2HandedOverLabel>Engineer handed over to Rebels</LastAutumn_Project141A2HandedOverLabel>
+  <LastAutumn_Project141A2HandedOverText>You released {0} to the Ratkin Rebel detachment, who immediately began escorting them off the site.\n\nThe Ratkin Kingdom considers the arrest operation a failure (Ratkin Kingdom goodwill change: {1}).\n\nBefore departing, the Rebels reiterated their promise: in 2 days, they will airdrop copies of the Energy Tower Blueprint (Core) and 1 Energy Tower Core to your colony.</LastAutumn_Project141A2HandedOverText>
+
+  <LastAutumn_Project141A2RefusedRebelsLabel>Rebels attacking!</LastAutumn_Project141A2RefusedRebelsLabel>
+  <LastAutumn_Project141A2RefusedRebelsText>You refused the Rebels' demand (Ratkin Rebel Army goodwill change: {0}). The rebel squad immediately raised their weapons to take the engineer by force!\n\nYou cannot reform your caravan until you repel the rebel attack.</LastAutumn_Project141A2RefusedRebelsText>
+
+  <LastAutumn_Project141A2IgnoredRebelsLabel>Rebels angered by your departure</LastAutumn_Project141A2IgnoredRebelsLabel>
+  <LastAutumn_Project141A2IgnoredRebelsText>You ignored the Rebel envoy and left Project 141 with the captured engineer. The Ratkin Rebel Army treats this as an outright refusal (Ratkin Rebel Army goodwill change: {0}).</LastAutumn_Project141A2IgnoredRebelsText>
+
+  <LastAutumn_Project141A2RebelDropLabel>Rebel airdrop: Core blueprint &amp; tower core</LastAutumn_Project141A2RebelDropLabel>
+  <LastAutumn_Project141A2RebelDropText>True to their word, the Ratkin Rebel Army has airdropped a copy of the Energy Tower Blueprint (Core) and 1 Energy Tower Core to your colony. A short note is taped inside: "Thanks, Project 143. Stay warm out there."</LastAutumn_Project141A2RebelDropText>
+
+  <LastAutumn_Project141BKingdomAmbushLabel>Kingdom ambush!</LastAutumn_Project141BKingdomAmbushLabel>
+  <LastAutumn_Project141BKingdomAmbushText>The moment you made contact with the defecting engineer, Ratkin Kingdom troops sprang an ambush from the perimeter!\n\nProtect the engineer and defeat the Kingdom ambush—you cannot reform your caravan until the ambush is cleared.</LastAutumn_Project141BKingdomAmbushText>
+
+  <LastAutumn_Project141BRebelDropLabel>Rebel airdrop: Core blueprint &amp; tower core</LastAutumn_Project141BRebelDropLabel>
+  <LastAutumn_Project141BRebelDropText>The Ratkin Rebel Army has finished duplicating the defecting engineer's schematics. Drop pods carrying the Energy Tower Blueprint (Core) and 1 Energy Tower Core have landed at your colony.</LastAutumn_Project141BRebelDropText>
+
+  <LastAutumn_Project141CEntryLabel>Project 141: Three-way clash</LastAutumn_Project141CEntryLabel>
+  <LastAutumn_Project141CEntryText>As your caravan enters Project 141, both a Ratkin Kingdom assault force and a Ratkin Rebel detachment are moving into the ruins from opposite sides!\n\nThe defecting engineer carrying the Energy Tower Blueprint (Core) and Energy Tower Core is somewhere inside the ruins. Whichever side wins will linger briefly before leaving the map—seize your chance.</LastAutumn_Project141CEntryText>
+
+  <LastAutumn_Project141CSuccessLabel>Snake in the Nest: Supplies seized</LastAutumn_Project141CSuccessLabel>
+  <LastAutumn_Project141CSuccessText>You seized both the Energy Tower Blueprint (Core) and the Energy Tower Core during the chaos at Project 141 and made it out safely.</LastAutumn_Project141CSuccessText>
+
+  <LastAutumn_Project141CFailLabel>Snake in the Nest: Supplies incomplete</LastAutumn_Project141CFailLabel>
+  <LastAutumn_Project141CFailText>You left Project 141 without securing both the Energy Tower Blueprint (Core) and the Energy Tower Core.</LastAutumn_Project141CFailText>
+
+  <LastAutumn_Project141KingdomShuttleScheduledLabel>Kingdom shuttle inbound</LastAutumn_Project141KingdomShuttleScheduledLabel>
+  <LastAutumn_Project141KingdomShuttleScheduledText>Your caravan has departed Project 141 with prisoner {0}. A Kingdom pickup shuttle will land at your home colony in 12 hours and wait for 72 hours. Bring the prisoner home and load them aboard.</LastAutumn_Project141KingdomShuttleScheduledText>
+
+  <LastAutumn_Project141KingdomShuttleArrivedLabel>Kingdom pickup shuttle arrived</LastAutumn_Project141KingdomShuttleArrivedLabel>
+  <LastAutumn_Project141KingdomShuttleArrivedText>The Kingdom pickup shuttle has landed at your colony. Load prisoner {0} and launch within 72 hours to receive the Energy Tower Blueprint (Core) and 1 Energy Tower Core.</LastAutumn_Project141KingdomShuttleArrivedText>
+
+  <LastAutumn_Project141RebelShuttleScheduledLabel>Rebel shuttle inbound</LastAutumn_Project141RebelShuttleScheduledLabel>
+  <LastAutumn_Project141RebelShuttleScheduledText>Your caravan has departed Project 141 with engineer {0}. A covert Rebel shuttle will land at your home colony in 12 hours and wait for 72 hours. Escort the engineer home and board them onto the shuttle.</LastAutumn_Project141RebelShuttleScheduledText>
+
+  <LastAutumn_Project141RebelShuttleArrivedLabel>Rebel extraction shuttle arrived</LastAutumn_Project141RebelShuttleArrivedLabel>
+  <LastAutumn_Project141RebelShuttleArrivedText>The covert Rebel shuttle has landed at your colony. Board engineer {0} and launch within 72 hours. Two days after departure, the Rebels will airdrop a copy of the Energy Tower Blueprint (Core) and 1 Energy Tower Core.</LastAutumn_Project141RebelShuttleArrivedText>
+
+  <LastAutumn_Project141KingdomSuccessLabel>Snake in the Nest: Handover complete</LastAutumn_Project141KingdomSuccessLabel>
+  <LastAutumn_Project141KingdomSuccessText>The Kingdom shuttle carrying defecting engineer {0} has lifted off. In return, the Ratkin Kingdom has airdropped the Energy Tower Blueprint (Core) and 1 Energy Tower Core to your colony.</LastAutumn_Project141KingdomSuccessText>
+
+  <LastAutumn_Project141RebelSuccessLabel>Snake in the Nest: Extraction complete</LastAutumn_Project141RebelSuccessLabel>
+  <LastAutumn_Project141RebelSuccessText>The Rebel shuttle carrying engineer {0} has safely departed. The Ratkin Rebel Army thanks you and confirms they will airdrop copies of the Energy Tower Blueprint (Core) and 1 Energy Tower Core to your colony in 2 days.</LastAutumn_Project141RebelSuccessText>
+
+  <LastAutumn_Project141FailEngineerDeadLabel>Snake in the Nest failed: Engineer died</LastAutumn_Project141FailEngineerDeadLabel>
+  <LastAutumn_Project141FailEngineerDeadText>The target engineer {0} has died before handover could be completed. Snake in the Nest has failed.</LastAutumn_Project141FailEngineerDeadText>
+
+  <LastAutumn_Project141FailEngineerAbandonedLabel>Snake in the Nest failed: Engineer left behind</LastAutumn_Project141FailEngineerAbandonedLabel>
+  <LastAutumn_Project141FailEngineerAbandonedText>Your caravan left Project 141 without bringing engineer {0}. Snake in the Nest has failed.</LastAutumn_Project141FailEngineerAbandonedText>
+
+  <LastAutumn_Project141FailShuttleMissedLabel>Snake in the Nest failed: Shuttle missed</LastAutumn_Project141FailShuttleMissedLabel>
+  <LastAutumn_Project141FailShuttleMissedText>The pickup shuttle departed without engineer {0} aboard. Snake in the Nest has failed.</LastAutumn_Project141FailShuttleMissedText>
+
+  <LastAutumn_Project141FailShuttleDestroyedLabel>Snake in the Nest failed: Shuttle destroyed</LastAutumn_Project141FailShuttleDestroyedLabel>
+  <LastAutumn_Project141FailShuttleDestroyedText>The pickup shuttle sent for the engineer was destroyed. Snake in the Nest has failed.</LastAutumn_Project141FailShuttleDestroyedText>
+
+  <LastAutumn_Project141FailKingdomHostileLabel>Snake in the Nest failed: Kingdom hostile</LastAutumn_Project141FailKingdomHostileLabel>
+  <LastAutumn_Project141FailKingdomHostileText>Because you became hostile with the Ratkin Kingdom, the handover operation has been canceled. Snake in the Nest has failed.</LastAutumn_Project141FailKingdomHostileText>
+
+  <LastAutumn_Project141FailRebelsHostileLabel>Snake in the Nest failed: Rebels hostile</LastAutumn_Project141FailRebelsHostileLabel>
+  <LastAutumn_Project141FailRebelsHostileText>Because you became hostile with the Ratkin Rebel Army, the extraction operation has been canceled. Snake in the Nest has failed.</LastAutumn_Project141FailRebelsHostileText>
+
+  <LastAutumn_Project141TalkToNegotiatorOption>Negotiate with rebel envoy {0}</LastAutumn_Project141TalkToNegotiatorOption>
+  <LastAutumn_Project141CannotTalkOption>Cannot negotiate (incapable of talking)</LastAutumn_Project141CannotTalkOption>
+  <LastAutumn_Project141ExtractEngineerOption>Extract engineer {0}</LastAutumn_Project141ExtractEngineerOption>
 </LanguageData>

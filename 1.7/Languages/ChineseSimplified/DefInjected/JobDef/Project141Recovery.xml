@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_ExtractBoilerBlueprint.reportString>正在从TargetA提取蓝图。</LastAutumn_ExtractBoilerBlueprint.reportString>
+  <LastAutumn_TalkToProject141Negotiator.reportString>正前往与TargetA交涉。</LastAutumn_TalkToProject141Negotiator.reportString>
+  <LastAutumn_ExtractDefectingEngineer.reportString>正在接应TargetA。</LastAutumn_ExtractDefectingEngineer.reportString>
+  <LastAutumn_Project141CarryEngineerOut.reportString>正护送TargetA撤离。</LastAutumn_Project141CarryEngineerOut.reportString>
 </LanguageData>

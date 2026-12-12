@@ -1,6 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_Project141RecoveryName>141号工程图纸回收</LastAutumn_Project141RecoveryName>
-  <LastAutumn_Project141RecoveryDescription>皇家工程院向{0}下达了一项回收指令，要求你派人前往 141 号工程旧址，取回遗留的建材与能量塔升级蓝图。\n\n工程院仅提供了该遗址的坐标，并声称当地“应该安全”，但拒绝作任何进一步解释。接取任务后，世界地图上将标出 141 号工程的位置。</LastAutumn_Project141RecoveryDescription>
+  <LastAutumn_Project141RecoveryName>巢中之蛇</LastAutumn_Project141RecoveryName>
+  <LastAutumn_Project141RecoveryA2Name>巢中之蛇（A2：王国/起义军非敌对）</LastAutumn_Project141RecoveryA2Name>
+  <LastAutumn_Project141RecoveryBName>巢中之蛇（B：起义军接应）</LastAutumn_Project141RecoveryBName>
+  <LastAutumn_Project141RecoveryCName>巢中之蛇（C：三方截获）</LastAutumn_Project141RecoveryCName>
+
+  <LastAutumn_Project141RecoveryDescriptionA1>鼠族王国向 {0} 下达了一项紧急追捕指令：一名叛逃的皇家工程师正藏匿在废弃的 141 号工程旧址，身边配有鼠族起义军的武装保镖。\n\n王国要求你派人前往 141 号工程旧址，活捉这名工程师并拘捕为囚犯，将其押送回主殖民地，再通过王国派来的穿梭机移交。作为回报，王国将向你提供升级能量塔炉芯所需的「能量塔升级蓝图-核心」以及 1 个「能量塔核心」。\n\n王国警告称，起义军极有可能在你拘捕工程师时半路劫人。请务必做好战斗准备——只有击退起义军的截击后，远征队才能重组撤离。</LastAutumn_Project141RecoveryDescriptionA1>
+
+  <LastAutumn_Project141RecoveryDescriptionA2>鼠族王国向 {0} 下达了一项紧急追捕指令：一名叛逃的皇家工程师正藏匿在废弃的 141 号工程旧址，身边配有全副武装的护卫。\n\n王国要求你派人前往 141 号工程旧址，活捉这名工程师并拘捕为囚犯，将其押送回主殖民地，再通过王国派来的穿梭机移交。作为回报，王国将向你提供升级能量塔炉芯所需的「能量塔升级蓝图-核心」以及 1 个「能量塔核心」。\n\n王国警告称，鼠族起义军很可能也会在现场现身并试图介入此事。</LastAutumn_Project141RecoveryDescriptionA2>
+
+  <LastAutumn_Project141RecoveryDescriptionB>鼠族起义军通过秘密渠道向 {0} 发来紧急委托：一名携带关键技术资料的叛逃王国工程师正藏匿在废弃的 141 号工程旧址，急需有人前往接应。\n\n起义军承诺，这名工程师掌握着升级能量塔炉芯所需的「能量塔升级蓝图-核心」与「能量塔核心」。只要你前往旧址接应工程师、击退可能来袭的王国伏兵，并将其安全带回主殖民地经由起义军穿梭机送走，起义军会在 2 天后把蓝图复制品与 1 个能量塔核心空投至你的殖民地。</LastAutumn_Project141RecoveryDescriptionB>
+
+  <LastAutumn_Project141RecoveryDescriptionC>{0} 截获了一段加密情报：一名叛逃的皇家工程师正藏匿在废弃的 141 号工程旧址，随身携带着升级能量塔炉芯所需的「能量塔升级蓝图-核心」与 1 个「能量塔核心」。\n\n然而，鼠族王国与鼠族起义军显然都已经盯上了这名工程师。当你踏入 141 号工程旧址时，双方武装很可能会为了争夺目标大打出手——趁乱夺下蓝图与核心，或等待时机出手，一切由你自行决断。</LastAutumn_Project141RecoveryDescriptionC>
+
   <LastAutumn_ExtractBlueprint>提取蓝图</LastAutumn_ExtractBlueprint>
+
+  <LastAutumn_Project141StatusKingdomShuttleCountdown>王国接押穿梭机将在 {0} 后抵达主殖民地。</LastAutumn_Project141StatusKingdomShuttleCountdown>
+  <LastAutumn_Project141StatusKingdomShuttleWaiting>王国穿梭机正在主殖民地待命。请将囚犯 {0} 送上穿梭机并起飞。</LastAutumn_Project141StatusKingdomShuttleWaiting>
+  <LastAutumn_Project141StatusRebelShuttleCountdown>起义军接应穿梭机将在 {0} 后抵达主殖民地。</LastAutumn_Project141StatusRebelShuttleCountdown>
+  <LastAutumn_Project141StatusRebelShuttleWaiting>起义军穿梭机正在主殖民地待命。请护送工程师 {0} 登上穿梭机并起飞。</LastAutumn_Project141StatusRebelShuttleWaiting>
+
+  <LastAutumn_Project141ExtractedEngineerMsg>已成功接应工程师 {0}，对方已作为临时殖民者加入队伍。</LastAutumn_Project141ExtractedEngineerMsg>
+  <LastAutumn_Project141AmbushDefeatedMsg>伏击部队已被击退！现在可以重组远征队撤离 141 号工程旧址。</LastAutumn_Project141AmbushDefeatedMsg>
+
+  <LastAutumn_Project141A1RebelRaidLabel>起义军截击！</LastAutumn_Project141A1RebelRaidLabel>
+  <LastAutumn_Project141A1RebelRaidText>就在你拘捕叛逃工程师的瞬间，一批鼠族起义军武装从遗址外围杀出，企图半路劫人！\n\n在彻底击退这批起义军袭击之前，你的远征队无法重组撤离。</LastAutumn_Project141A1RebelRaidText>
+
+  <LastAutumn_Project141A2RebelArrivalLabel>起义军武装到场</LastAutumn_Project141A2RebelArrivalLabel>
+  <LastAutumn_Project141A2RebelArrivalText>在你拘捕工程师后，一支鼠族起义军小队迅速赶到了 141 号工程外围。他们目前并未开火，带队代表 {0} 正试图与你交涉。\n\n请派殖民者与带有黄色问号标记的起义军代表 {0} 对话。如果你不理会他们直接带人离开，起义军会视作你拒绝交人。</LastAutumn_Project141A2RebelArrivalText>
+
+  <LastAutumn_Project141A2DialogueTitle>起义军代表 {0}</LastAutumn_Project141A2DialogueTitle>
+  <LastAutumn_Project141A2DialogueIntro>“站住！别急着把 {1} 交给王国那些刽子手。”\n\n起义军代表 {0} 压低枪口，盯着你说道：“这名工程师冒死带出了能量塔核心的资料，一旦落回王国手里绝无生路。把人交给我们，王国那边虽然会记你一笔，但 2 天后我们会把「能量塔升级蓝图-核心」的复制品和 1 个「能量塔核心」空投送到你们基地——绝不让你白忙一场。你意下如何？”</LastAutumn_Project141A2DialogueIntro>
+  <LastAutumn_Project141A2DialogueAccept>同意交人（工程师加入起义军撤离；任务视作失败并降低王国好感；2 天后起义军空投蓝图与核心）</LastAutumn_Project141A2DialogueAccept>
+  <LastAutumn_Project141A2DialogueRefuse>拒绝交人（降低鼠族起义军好感，并击退起义军的强行劫人）</LastAutumn_Project141A2DialogueRefuse>
+  <LastAutumn_Project141A2DialogueDefer>稍等，让我再考虑一下</LastAutumn_Project141A2DialogueDefer>
+
+  <LastAutumn_Project141A2HandedOverLabel>移交工程师予起义军</LastAutumn_Project141A2HandedOverLabel>
+  <LastAutumn_Project141A2HandedOverText>你将 {0} 移交给了鼠族起义军，起义军小队随即护送其撤离现场。\n\n鼠族王国得知你放走了目标，将本次追捕行动判定为失败（鼠族王国好感变化：{1}）。\n\n起义军在临走前重申了约定：2 天后，他们会将「能量塔升级蓝图-核心」复制品与 1 个「能量塔核心」空投至你的殖民地。</LastAutumn_Project141A2HandedOverText>
+
+  <LastAutumn_Project141A2RefusedRebelsLabel>起义军强行劫人！</LastAutumn_Project141A2RefusedRebelsLabel>
+  <LastAutumn_Project141A2RefusedRebelsText>你拒绝了鼠族起义军的提议（鼠族起义军好感变化：{0}）。起义军武装随即拉动枪栓，发起了强攻！\n\n在彻底击退这批起义军之前，你的远征队无法重组撤离。</LastAutumn_Project141A2RefusedRebelsText>
+
+  <LastAutumn_Project141A2IgnoredRebelsLabel>起义军对你的离去极为不满</LastAutumn_Project141A2IgnoredRebelsLabel>
+  <LastAutumn_Project141A2IgnoredRebelsText>你无视了到场的鼠族起义军代表，强行带走了被捕的工程师。起义军将此举视作明确拒绝（鼠族起义军好感变化：{0}）。</LastAutumn_Project141A2IgnoredRebelsText>
+
+  <LastAutumn_Project141A2RebelDropLabel>起义军空投：核心蓝图与能量塔核心</LastAutumn_Project141A2RebelDropLabel>
+  <LastAutumn_Project141A2RebelDropText>如约而至，鼠族起义军通过空投舱向你的殖民地送来了「能量塔升级蓝图-核心」复制品与 1 个「能量塔核心」。随舱附带一张简短纸条：“谢了，143 工程。希望你们能撑过寒冬。”</LastAutumn_Project141A2RebelDropText>
+
+  <LastAutumn_Project141BKingdomAmbushLabel>王国伏击！</LastAutumn_Project141BKingdomAmbushLabel>
+  <LastAutumn_Project141BKingdomAmbushText>你刚与叛逃工程师接头，一批早已埋伏在外围的鼠族王国部队便发动了突袭！\n\n请务必保护好工程师，并击退王国伏兵——只有消灭伏击部队后，远征队才能重组撤离。</LastAutumn_Project141BKingdomAmbushText>
+
+  <LastAutumn_Project141BRebelDropLabel>起义军空投：核心蓝图与能量塔核心</LastAutumn_Project141BRebelDropLabel>
+  <LastAutumn_Project141BRebelDropText>叛逃工程师带来的技术资料已由起义军完成整理与复制。空投舱已将「能量塔升级蓝图-核心」复制品与 1 个「能量塔核心」送抵你的殖民地。</LastAutumn_Project141BRebelDropText>
+
+  <LastAutumn_Project141CEntryLabel>141 号工程：三方混战</LastAutumn_Project141CEntryLabel>
+  <LastAutumn_Project141CEntryText>你的远征队刚刚抵达 141 号工程旧址，鼠族王国部队与鼠族起义军武装也同时从不同方向杀入了遗址！\n\n携带着「能量塔升级蓝图-核心」与「能量塔核心」的叛逃工程师正身处废墟之中。无论王国还是起义军哪一方获胜，都会在短暂整顿后撤离地图——请抓住机会夺取目标物资。</LastAutumn_Project141CEntryText>
+
+  <LastAutumn_Project141CSuccessLabel>巢中之蛇：成功夺取物资</LastAutumn_Project141CSuccessLabel>
+  <LastAutumn_Project141CSuccessText>你在 141 号工程的混乱交火中成功夺取了「能量塔升级蓝图-核心」与「能量塔核心」，并顺利带离遗址。</LastAutumn_Project141CSuccessText>
+
+  <LastAutumn_Project141CFailLabel>巢中之蛇：未能夺得全部物资</LastAutumn_Project141CFailLabel>
+  <LastAutumn_Project141CFailText>你撤离了 141 号工程旧址，但未能同时带走「能量塔升级蓝图-核心」与「能量塔核心」。</LastAutumn_Project141CFailText>
+
+  <LastAutumn_Project141KingdomShuttleScheduledLabel>王国穿梭机正在赶来</LastAutumn_Project141KingdomShuttleScheduledLabel>
+  <LastAutumn_Project141KingdomShuttleScheduledText>远征队已押送着囚犯 {0} 离开 141 号工程旧址。鼠族王国已派出接押穿梭机，将在 12 小时后降落于你的主殖民地（停留 72 小时）。请尽快将囚犯押回主基地并送上穿梭机。</LastAutumn_Project141KingdomShuttleScheduledText>
+
+  <LastAutumn_Project141KingdomShuttleArrivedLabel>王国接押穿梭机已降落</LastAutumn_Project141KingdomShuttleArrivedLabel>
+  <LastAutumn_Project141KingdomShuttleArrivedText>鼠族王国的穿梭机已降落在主殖民地。请在 72 小时内将囚犯 {0} 押送上穿梭机并下令起飞，王国将在确认接收后立即空投「能量塔升级蓝图-核心」与 1 个「能量塔核心」。</LastAutumn_Project141KingdomShuttleArrivedText>
+
+  <LastAutumn_Project141RebelShuttleScheduledLabel>起义军穿梭机正在赶来</LastAutumn_Project141RebelShuttleScheduledLabel>
+  <LastAutumn_Project141RebelShuttleScheduledText>远征队已护送工程师 {0} 离开 141 号工程旧址。鼠族起义军已安排秘密穿梭机，将在 12 小时后降落于你的主殖民地（停留 72 小时）。请尽快将工程师带回主基地并安排登机。</LastAutumn_Project141RebelShuttleScheduledText>
+
+  <LastAutumn_Project141RebelShuttleArrivedLabel>起义军接应穿梭机已降落</LastAutumn_Project141RebelShuttleArrivedLabel>
+  <LastAutumn_Project141RebelShuttleArrivedText>鼠族起义军的秘密穿梭机已降落在主殖民地。请在 72 小时内护送工程师 {0} 登上穿梭机并下令起飞。起义军将在 2 天后向你空投「能量塔升级蓝图-核心」复制品与 1 个「能量塔核心」。</LastAutumn_Project141RebelShuttleArrivedText>
+
+  <LastAutumn_Project141KingdomSuccessLabel>巢中之蛇：移交完成</LastAutumn_Project141KingdomSuccessLabel>
+  <LastAutumn_Project141KingdomSuccessText>载着叛逃工程师 {0} 的王国穿梭机已经顺利升空。作为回报，鼠族王国已将「能量塔升级蓝图-核心」与 1 个「能量塔核心」空投至你的殖民地。</LastAutumn_Project141KingdomSuccessText>
+
+  <LastAutumn_Project141RebelSuccessLabel>巢中之蛇：接应完成</LastAutumn_Project141RebelSuccessLabel>
+  <LastAutumn_Project141RebelSuccessText>载着工程师 {0} 的起义军穿梭机已经安全离境。起义军发来电文致谢，并承诺将在 2 天后把「能量塔升级蓝图-核心」复制品与 1 个「能量塔核心」空投送至你的殖民地。</LastAutumn_Project141RebelSuccessText>
+
+  <LastAutumn_Project141FailEngineerDeadLabel>巢中之蛇失败：工程师身亡</LastAutumn_Project141FailEngineerDeadLabel>
+  <LastAutumn_Project141FailEngineerDeadText>目标工程师 {0} 已经死亡，未能完成移交。任务「巢中之蛇」失败。</LastAutumn_Project141FailEngineerDeadText>
+
+  <LastAutumn_Project141FailEngineerAbandonedLabel>巢中之蛇失败：未能带走工程师</LastAutumn_Project141FailEngineerAbandonedLabel>
+  <LastAutumn_Project141FailEngineerAbandonedText>你的远征队离开了 141 号工程旧址，但没有将工程师 {0} 一同带走。任务「巢中之蛇」失败。</LastAutumn_Project141FailEngineerAbandonedText>
+
+  <LastAutumn_Project141FailShuttleMissedLabel>巢中之蛇失败：错过穿梭机</LastAutumn_Project141FailShuttleMissedLabel>
+  <LastAutumn_Project141FailShuttleMissedText>接应穿梭机起飞时，工程师 {0} 并未登机。任务「巢中之蛇」失败。</LastAutumn_Project141FailShuttleMissedText>
+
+  <LastAutumn_Project141FailShuttleDestroyedLabel>巢中之蛇失败：穿梭机被毁</LastAutumn_Project141FailShuttleDestroyedLabel>
+  <LastAutumn_Project141FailShuttleDestroyedText>负责接运目标工程师的穿梭机已被摧毁。任务「巢中之蛇」失败。</LastAutumn_Project141FailShuttleDestroyedText>
+
+  <LastAutumn_Project141FailKingdomHostileLabel>巢中之蛇失败：与王国敌对</LastAutumn_Project141FailKingdomHostileLabel>
+  <LastAutumn_Project141FailKingdomHostileText>由于你与鼠族王国转为敌对，王国取消了此次移交任务。任务「巢中之蛇」失败。</LastAutumn_Project141FailKingdomHostileText>
+
+  <LastAutumn_Project141FailRebelsHostileLabel>巢中之蛇失败：与起义军敌对</LastAutumn_Project141FailRebelsHostileLabel>
+  <LastAutumn_Project141FailRebelsHostileText>由于你与鼠族起义军转为敌对，起义军取消了此次接应行动。任务「巢中之蛇」失败。</LastAutumn_Project141FailRebelsHostileText>
+
+  <LastAutumn_Project141TalkToNegotiatorOption>与起义军代表 {0} 交涉</LastAutumn_Project141TalkToNegotiatorOption>
+  <LastAutumn_Project141CannotTalkOption>无法交涉（需要具备交谈能力）</LastAutumn_Project141CannotTalkOption>
+  <LastAutumn_Project141ExtractEngineerOption>接应工程师 {0}</LastAutumn_Project141ExtractEngineerOption>
 </LanguageData>

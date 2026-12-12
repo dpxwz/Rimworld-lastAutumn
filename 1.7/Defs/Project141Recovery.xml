@@ -1,11 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <!-- Variant A1: Kingdom non-hostile, Rebels hostile -->
   <QuestScriptDef>
     <defName>LastAutumn_Project141Recovery</defName>
     <randomlySelectable>false</randomlySelectable>
+    <endOnColonyMove>false</endOnColonyMove>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
-    <root Class="LastAutumn.QuestNode_Project141Recovery" />
+    <root Class="LastAutumn.QuestNode_Project141Recovery">
+      <variant>KingdomArrestRebelsHostile</variant>
+    </root>
   </QuestScriptDef>
+
+  <!-- Variant A2: Kingdom non-hostile, Rebels non-hostile -->
+  <QuestScriptDef>
+    <defName>LastAutumn_Project141RecoveryA2</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_Project141Recovery">
+      <variant>KingdomArrestRebelsFriendly</variant>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Variant B: Kingdom hostile, Rebels non-hostile, Gray Accomplice succeeded -->
+  <QuestScriptDef>
+    <defName>LastAutumn_Project141RecoveryB</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_Project141Recovery">
+      <variant>RebelExtraction</variant>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Variant C: Kingdom hostile, Rebels hostile or Gray Accomplice not succeeded -->
+  <QuestScriptDef>
+    <defName>LastAutumn_Project141RecoveryC</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="LastAutumn.QuestNode_Project141Recovery">
+      <variant>ThreeWayIntercept</variant>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Quest-only PawnKind for the defecting Ratkin engineer -->
+  <PawnKindDef ParentName="LastAutumn_RefugeePawnKindBase">
+    <defName>LastAutumn_DefectingEngineer</defName>
+    <label>defecting ratkin engineer</label>
+    <combatPower>45</combatPower>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinNoble</li>
+          <li>RatkinStory</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <apparelRequired>
+      <li>RK_ResearchGown</li>
+      <li>RK_WinterRobe</li>
+      <li>RK_ResearchGlasses</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>1200</min>
+      <max>2400</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>RK_Noble</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0.0</apparelAllowHeadgearChance>
+    <apparelColor>(205,220,235)</apparelColor>
+    <skills>
+      <li>
+        <skill>Intellectual</skill>
+        <range>10~16</range>
+      </li>
+      <li>
+        <skill>Construction</skill>
+        <range>8~14</range>
+      </li>
+    </skills>
+  </PawnKindDef>
 
   <WorldObjectDef ParentName="Site">
     <defName>LastAutumn_Project141Site</defName>
@@ -57,7 +133,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_DamagedEnergyTower</defName>
     <label>damaged energy tower</label>
-    <description>The boiler is cold and the tower has fallen silent. Its engineering archive may still hold a usable blueprint.</description>
+    <description>The boiler is cold and the tower has fallen silent.</description>
     <thingClass>LastAutumn.Building_DamagedEnergyTower</thingClass>
     <designationCategory>Temperature</designationCategory>
     <uiOrder>3280</uiOrder>
@@ -80,9 +156,115 @@
     <statBases><Flammability>0</Flammability></statBases>
     <building><deconstructible>false</deconstructible></building>
   </ThingDef>
+
   <JobDef>
     <defName>LastAutumn_ExtractBoilerBlueprint</defName>
     <driverClass>LastAutumn.JobDriver_ExtractBoilerBlueprint</driverClass>
     <reportString>extracting the blueprint from TargetA.</reportString>
   </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_TalkToProject141Negotiator</defName>
+    <driverClass>LastAutumn.JobDriver_TalkToProject141Negotiator</driverClass>
+    <reportString>talking to TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_ExtractDefectingEngineer</defName>
+    <driverClass>LastAutumn.JobDriver_ExtractDefectingEngineer</driverClass>
+    <reportString>extracting TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_Project141CarryEngineerOut</defName>
+    <driverClass>LastAutumn.JobDriver_Project141CarryEngineerOut</driverClass>
+    <reportString>escorting TargetA to safety.</reportString>
+  </JobDef>
+
+  <!-- Duties for Project 141 (Snake in the Nest) -->
+  <DutyDef>
+    <defName>LastAutumn_Project141Guard</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>45</targetAcquireRadius>
+          <targetKeepRadius>55</targetKeepRadius>
+          <chaseTarget>true</chaseTarget>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project141WaitForExtraction</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>4</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project141Negotiate</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>40</targetAcquireRadius>
+          <targetKeepRadius>50</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>5</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project141EscortExit</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_Project141EscortEngineerExit" />
+        <li Class="JobGiver_ExitMapBest">
+          <defaultLocomotion>Jog</defaultLocomotion>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>LastAutumn_Project141ThreeWayFight</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>80</targetKeepRadius>
+          <chaseTarget>true</chaseTarget>
+        </li>
+        <li Class="JobGiver_AITrashBuildingsDistant" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>10</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- HistoryEvents for goodwill changes -->
+  <HistoryEventDef>
+    <defName>LastAutumn_Project141RefusedRebels</defName>
+    <label>refused to hand over defecting engineer to rebels</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project141HandedToRebels</defName>
+    <label>handed defecting engineer to rebels</label>
+  </HistoryEventDef>
 </Defs>

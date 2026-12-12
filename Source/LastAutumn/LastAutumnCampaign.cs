@@ -82,6 +82,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
+    // Placeholder delay for Chapter 3 Snake in the Nest (Project 141) trigger.
+    private const int Project141DelayTicks = 2 * GenDate.TicksPerDay;
     private const int SnowpiercerDelayTicks = 7 * GenDate.TicksPerDay;
     // Placeholder delays / penalties for Project 144 Chapter 4 trigger & Chapter 5 cutoff.
     internal const int Project144PostSnowpiercerDelayTicks = 3 * GenDate.TicksPerDay;
@@ -113,6 +115,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private KingdomRecruitOffer activeAdvancedOffer;
     private List<PendingRecruitArrival> pendingRecruitArrivals = new List<PendingRecruitArrival>();
     private List<PendingBoilerSparesReturn> pendingBoilerSparesReturns = new List<PendingBoilerSparesReturn>();
+    private List<PendingSnakeInTheNestDrop> pendingSnakeInTheNestDrops = new List<PendingSnakeInTheNestDrop>();
     private bool mineralProspectingIssued;
     private bool mineralProspectingPending;
     private bool weatherDetectionIssued;
@@ -122,6 +125,7 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool deserterQuestIssued;
     private int winterTaxTick = -1;
     private bool winterTaxIssued;
+    private int project141Tick = -1;
     private bool project141Issued;
     private bool project141Pending;
     private int snowpiercerTick = -1;
@@ -345,17 +349,43 @@ public sealed class LastAutumnCampaign : GameComponent
         return offerable.Count > 0 ? offerable[0] : RebelQuestOfferKind.None;
     }
 
+    internal static bool IsProject141QuestDef(QuestScriptDef def) =>
+        def != null &&
+        (def == LastAutumnDefs.LastAutumn_Project141Recovery ||
+         def == LastAutumnDefs.LastAutumn_Project141RecoveryA2 ||
+         def == LastAutumnDefs.LastAutumn_Project141RecoveryB ||
+         def == LastAutumnDefs.LastAutumn_Project141RecoveryC);
+
     internal bool IsProject141RecoveryCompleted()
     {
-        QuestScriptDef project141Def = LastAutumnDefs.LastAutumn_Project141Recovery;
-        if (project141Def == null || Find.QuestManager == null)
+        if (Find.QuestManager == null)
             return false;
 
         List<Quest> quests = Find.QuestManager.QuestsListForReading;
         for (int i = 0; i < quests.Count; i++)
         {
             Quest quest = quests[i];
-            if (quest != null && quest.root == project141Def && quest.State == QuestState.EndedSuccess)
+            if (quest != null && IsProject141QuestDef(quest.root) && quest.State == QuestState.EndedSuccess)
+                return true;
+        }
+
+        return false;
+    }
+
+    internal bool IsGrayAccompliceSucceeded()
+    {
+        if (grayAccompliceSucceeded)
+            return true;
+
+        QuestScriptDef grayDef = LastAutumnDefs.LastAutumn_GrayAccomplice;
+        if (grayDef == null || Find.QuestManager == null)
+            return false;
+
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest != null && quest.root == grayDef && quest.State == QuestState.EndedSuccess)
                 return true;
         }
 
@@ -1516,10 +1546,16 @@ public sealed class LastAutumnCampaign : GameComponent
         if (arrival != null)
             pendingRecruitArrivals.Add(arrival);
     }
+    internal List<PendingSnakeInTheNestDrop> PendingSnakeInTheNestDrops => pendingSnakeInTheNestDrops;
     internal void AddPendingBoilerSparesReturn(PendingBoilerSparesReturn pending)
     {
         if (pending != null)
             pendingBoilerSparesReturns.Add(pending);
+    }
+    internal void AddPendingSnakeInTheNestDrop(PendingSnakeInTheNestDrop pending)
+    {
+        if (pending != null)
+            pendingSnakeInTheNestDrops.Add(pending);
     }
     internal void MarkDebugTriggeredQuest(int questId) => debugTriggeredQuestIds.Add(questId);
     internal bool IsDebugTriggeredQuest(Quest quest) => quest != null && debugTriggeredQuestIds.Contains(quest.id);
@@ -1695,6 +1731,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Deep.Look(ref activeAdvancedOffer, "activeAdvancedOffer");
         Scribe_Collections.Look(ref pendingRecruitArrivals, "pendingRecruitArrivals", LookMode.Deep);
         Scribe_Collections.Look(ref pendingBoilerSparesReturns, "pendingBoilerSparesReturns", LookMode.Deep);
+        Scribe_Collections.Look(ref pendingSnakeInTheNestDrops, "pendingSnakeInTheNestDrops", LookMode.Deep);
         Scribe_Values.Look(ref mineralProspectingIssued, "mineralProspectingIssued");
         Scribe_Values.Look(ref weatherDetectionIssued, "weatherDetectionIssued");
         Scribe_Values.Look(ref weatherProbeUnlocked, "weatherProbeUnlocked");
@@ -1702,6 +1739,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref deserterQuestIssued, "deserterQuestIssued");
         Scribe_Values.Look(ref winterTaxTick, "winterTaxTick", -1);
         Scribe_Values.Look(ref winterTaxIssued, "winterTaxIssued");
+        Scribe_Values.Look(ref project141Tick, "project141Tick", -1);
         Scribe_Values.Look(ref project141Issued, "project141Issued");
         Scribe_Values.Look(ref project141Pending, "project141Pending");
         Scribe_Values.Look(ref snowpiercerTick, "snowpiercerTick", -1);
@@ -1787,6 +1825,8 @@ public sealed class LastAutumnCampaign : GameComponent
             pendingRecruitArrivals.RemoveAll(a => a == null);
             pendingBoilerSparesReturns ??= new List<PendingBoilerSparesReturn>();
             pendingBoilerSparesReturns.RemoveAll(r => r == null);
+            pendingSnakeInTheNestDrops ??= new List<PendingSnakeInTheNestDrop>();
+            pendingSnakeInTheNestDrops.RemoveAll(d => d == null);
             pendingSpecialComms ??= new List<PendingKingdomSpecialComms>();
             pendingSpecialComms.RemoveAll(c => c == null || c.Kind == KingdomSpecialCommsKind.None);
             triggeredTimeBoundKingdomComms ??= new List<KingdomSpecialCommsKind>();
@@ -1872,6 +1912,12 @@ public sealed class LastAutumnCampaign : GameComponent
                 !IsDebugTriggeredQuest(quest))
             {
                 snowpiercerIssued = true;
+            }
+
+            if (IsProject141QuestDef(quest.root) && !IsDebugTriggeredQuest(quest))
+            {
+                project141Issued = true;
+                project141Pending = false;
             }
 
             if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals)
@@ -1962,9 +2008,8 @@ public sealed class LastAutumnCampaign : GameComponent
         if (!royalHearingUnlocked && currentChapter?.number == 2 && tower?.Spawned == true &&
             tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler) is Frame boilerFrame)
             NotifyBoilerProgress(boilerFrame);
-        if (!project141Issued && currentChapter?.number == 3 && tower?.Spawned == true &&
-            tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore) is Frame frame)
-            NotifyCoreProgress(frame);
+        if (!project141Issued && currentChapter?.number == 3 && project141Tick < 0)
+            project141Tick = Find.TickManager.TicksGame + Project141DelayTicks;
         if (!project141Issued && currentChapter?.number >= 4)
             project141Pending = true;
         if (!snowpiercerIssued && snowpiercerTick < 0 && currentChapter?.number >= 4)
@@ -1993,6 +2038,7 @@ public sealed class LastAutumnCampaign : GameComponent
         TryTriggerKingdomCommissarSquad();
         KingdomRecruitmentUtility.ProcessPendingArrivals(this);
         BoilerSparesReturnUtility.ProcessPendingReturns(this);
+        SnakeInTheNestDropUtility.ProcessPendingDrops(this);
     }
 
     private void TryTriggerKingdomCommissarSquad()
@@ -2147,17 +2193,49 @@ public sealed class LastAutumnCampaign : GameComponent
 
     private void TryIssueProject141Recovery()
     {
-        if (!project141Pending || (tower?.Map ?? Find.AnyPlayerHomeMap) is not Map map)
+        if (project141Issued)
             return;
+
+        bool dueByTick = project141Tick >= 0 && Find.TickManager.TicksGame >= project141Tick;
+        if (!project141Pending && !dueByTick)
+            return;
+
+        if ((tower?.Map ?? Find.AnyPlayerHomeMap) is not Map map)
+            return;
+
+        QuestScriptDef questDef = SelectProject141QuestDef();
+        if (questDef == null)
+            return;
+
         var slate = new Slate();
         slate.Set("map", map);
-        Quest quest = QuestGen.Generate(LastAutumnDefs.LastAutumn_Project141Recovery, slate);
+        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+        if (!questDef.CanRun(slate, map))
+            return;
+
+        Quest quest = QuestGen.Generate(questDef, slate);
         if (quest == null)
             return;
+
         Find.QuestManager.Add(quest);
         project141Issued = true;
         project141Pending = false;
         QuestUtility.SendLetterQuestAvailable(quest);
+    }
+
+    private QuestScriptDef SelectProject141QuestDef()
+    {
+        if (!KingdomIsHostile)
+        {
+            return RebelsAreHostile
+                ? LastAutumnDefs.LastAutumn_Project141Recovery
+                : LastAutumnDefs.LastAutumn_Project141RecoveryA2;
+        }
+
+        if (!RebelsAreHostile && IsGrayAccompliceSucceeded())
+            return LastAutumnDefs.LastAutumn_Project141RecoveryB;
+
+        return LastAutumnDefs.LastAutumn_Project141RecoveryC;
     }
 
     private void TryIssueSnowpiercerQuest()
@@ -2473,6 +2551,8 @@ public sealed class LastAutumnCampaign : GameComponent
         }
         if (next.number == 3 && !winterTaxIssued)
             winterTaxTick = Find.TickManager.TicksGame + WinterTaxDelayTicks;
+        if (next.number == 3 && !project141Issued && project141Tick < 0)
+            project141Tick = Find.TickManager.TicksGame + Project141DelayTicks;
         if (next.number >= 4 && !winterTaxIssued)
             winterTaxIssued = true;
         if (next.number >= 4)
