@@ -6,7 +6,7 @@
   <LastAutumn_SwitchThePrince_Offer_Line1>……任务？说起来，还真有一个</LastAutumn_SwitchThePrince_Offer_Line1>
   <LastAutumn_SwitchThePrince_Offer_Line2>我们最近截获了一系列通讯，都指向143工程附近的一个位置</LastAutumn_SwitchThePrince_Offer_Line2>
   <LastAutumn_SwitchThePrince_Offer_Line3>王国似乎在那里建立了一个物资中转站</LastAutumn_SwitchThePrince_Offer_Line3>
-  <LastAutumn_SwitchThePrince_Offer_Line4>并且，从截获的消息来看，我们有相当的信心认为那里存有你所需要的能量塔蓝图-锅炉</LastAutumn_SwitchThePrince_Offer_Line4>
+  <LastAutumn_SwitchThePrince_Offer_Line4>并且，从截获的消息来看，我们有相当的信心认为那里存有你所需要的能量塔升级蓝图-核心</LastAutumn_SwitchThePrince_Offer_Line4>
   <LastAutumn_SwitchThePrince_Offer_Line5>当然，我们也不会白送情报</LastAutumn_SwitchThePrince_Offer_Line5>
   <LastAutumn_SwitchThePrince_Offer_Line6>那个物资中转站中也有我们需要的王国人员名单</LastAutumn_SwitchThePrince_Offer_Line6>
   <LastAutumn_SwitchThePrince_Offer_Line7>如果你能保证能顺手偷到人员名单，我们就把位置坐标共享给你</LastAutumn_SwitchThePrince_Offer_Line7>
@@ -27,7 +27,7 @@
   <LastAutumn_StationOfficerCheckingRadio>{0}接过了改道令，表示需要前往王国通讯电台向总部进行二次确认。</LastAutumn_StationOfficerCheckingRadio>
   <LastAutumn_StationOfficerRadioBrokenGrant>{0}发现通讯电台已被摧毁无法复核，索性决定将物资交给你们，正前往对应物资箱。</LastAutumn_StationOfficerRadioBrokenGrant>
   <LastAutumn_StationOfficerRadioHackedGrant>{0}通过通讯电台向总部复核了改道令，已被破解的电台传回了伪造的确认指令。{0}信以为真，正前往为你开启对应物资箱。</LastAutumn_StationOfficerRadioHackedGrant>
-  <LastAutumn_StationOfficerOpenedBlueprintCrate>{0}解锁并打开了存放能量塔蓝图-锅炉的物资箱。</LastAutumn_StationOfficerOpenedBlueprintCrate>
+  <LastAutumn_StationOfficerOpenedBlueprintCrate>{0}解锁并打开了存放能量塔升级蓝图-核心的物资箱。</LastAutumn_StationOfficerOpenedBlueprintCrate>
   <LastAutumn_StationOfficerOrderRejectedLabel>改道令被识破</LastAutumn_StationOfficerOrderRejectedLabel>
   <LastAutumn_StationOfficerOrderRejectedText>{0}通过王国通讯电台复核后表示上头根本没有这一命令，当场拒绝了改道令！鼠族王国好感度下降了 {1} 点。</LastAutumn_StationOfficerOrderRejectedText>
 

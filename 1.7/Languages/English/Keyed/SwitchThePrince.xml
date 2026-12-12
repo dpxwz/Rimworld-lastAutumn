@@ -6,7 +6,7 @@
   <LastAutumn_SwitchThePrince_Offer_Line1>...A job? Come to think of it, I actually do have one.</LastAutumn_SwitchThePrince_Offer_Line1>
   <LastAutumn_SwitchThePrince_Offer_Line2>We recently intercepted a series of transmissions all pointing to a location near Project 143.</LastAutumn_SwitchThePrince_Offer_Line2>
   <LastAutumn_SwitchThePrince_Offer_Line3>It looks like the Kingdom has set up a supply transfer station there.</LastAutumn_SwitchThePrince_Offer_Line3>
-  <LastAutumn_SwitchThePrince_Offer_Line4>And from what we intercepted, we're pretty confident it holds the energy tower boiler blueprint you need.</LastAutumn_SwitchThePrince_Offer_Line4>
+  <LastAutumn_SwitchThePrince_Offer_Line4>And from what we intercepted, we're pretty confident it holds the energy tower core blueprint you need.</LastAutumn_SwitchThePrince_Offer_Line4>
   <LastAutumn_SwitchThePrince_Offer_Line5>Of course, we don't give away intel for free.</LastAutumn_SwitchThePrince_Offer_Line5>
   <LastAutumn_SwitchThePrince_Offer_Line6>That transfer station also holds a Kingdom personnel roster we want.</LastAutumn_SwitchThePrince_Offer_Line6>
   <LastAutumn_SwitchThePrince_Offer_Line7>If you promise to grab the personnel roster while you're there, we'll share the coordinates with you.</LastAutumn_SwitchThePrince_Offer_Line7>
@@ -27,7 +27,7 @@
   <LastAutumn_StationOfficerCheckingRadio>{0} accepted the rerouting order and is heading to the Kingdom communications radio to verify it with headquarters.</LastAutumn_StationOfficerCheckingRadio>
   <LastAutumn_StationOfficerRadioBrokenGrant>{0} notices that the communications radio has been destroyed and cannot verify the order, deciding to hand the supplies over instead and heading to the target crate.</LastAutumn_StationOfficerRadioBrokenGrant>
   <LastAutumn_StationOfficerRadioHackedGrant>{0} checked the rerouting order over the communications radio, and the hacked radio returned a spoofed confirmation. Convinced it is genuine, {0} is heading to unlock the target crate.</LastAutumn_StationOfficerRadioHackedGrant>
-  <LastAutumn_StationOfficerOpenedBlueprintCrate>{0} unlocked and opened the supply crate containing the energy tower blueprint - boiler.</LastAutumn_StationOfficerOpenedBlueprintCrate>
+  <LastAutumn_StationOfficerOpenedBlueprintCrate>{0} unlocked and opened the supply crate containing the energy tower blueprint - core.</LastAutumn_StationOfficerOpenedBlueprintCrate>
   <LastAutumn_StationOfficerOrderRejectedLabel>Rerouting order rejected</LastAutumn_StationOfficerOrderRejectedLabel>
   <LastAutumn_StationOfficerOrderRejectedText>After checking with headquarters over the Kingdom communications radio, {0} confirmed no such order exists and rejected the document! Ratkin Kingdom goodwill dropped by {1}.</LastAutumn_StationOfficerOrderRejectedText>
 

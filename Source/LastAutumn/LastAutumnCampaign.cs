@@ -336,7 +336,7 @@ public sealed class LastAutumnCampaign : GameComponent
 
         if (!switchThePrinceIssued && !IsProject141RecoveryCompleted())
         {
-            return currentChapter?.number >= 2 && LastAutumnDefs.LastAutumn_SwitchThePrince != null
+            return currentChapter?.number >= 3 && LastAutumnDefs.LastAutumn_SwitchThePrince != null
                 ? RebelQuestOfferKind.SwitchThePrince
                 : RebelQuestOfferKind.None;
         }
