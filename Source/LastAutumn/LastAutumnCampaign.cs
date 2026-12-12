@@ -290,21 +290,23 @@ public sealed class LastAutumnCampaign : GameComponent
     }
     internal bool RebelPermanentlyHostileToPlayer => rebelPermanentlyHostileToPlayer;
 
-    // All rebel quests unlock strictly in linear order plus each quest's extra conditions.
-    internal RebelQuestOfferKind GetNextOfferableRebelQuest()
+    // Main rebel chain unlocks in linear order; Switch the Prince unlocks as a parallel side branch
+    // after Ghost Parcel completes and remains offerable before Chapter 3.
+    internal List<RebelQuestOfferKind> GetOfferableRebelQuests()
     {
+        var offerable = new List<RebelQuestOfferKind>(2);
         if (RebelsAreHostile)
-            return RebelQuestOfferKind.None;
+            return offerable;
 
         if (!ghostParcelIssued)
         {
-            return LastAutumnDefs.LastAutumn_GhostParcel != null
-                ? RebelQuestOfferKind.GhostParcel
-                : RebelQuestOfferKind.None;
+            if (LastAutumnDefs.LastAutumn_GhostParcel != null)
+                offerable.Add(RebelQuestOfferKind.GhostParcel);
+            return offerable;
         }
 
         if (!ghostParcelCompleted)
-            return RebelQuestOfferKind.None;
+            return offerable;
 
         if (!grayAccompliceResolved)
         {
@@ -313,38 +315,34 @@ public sealed class LastAutumnCampaign : GameComponent
                 grayAccompliceResolved = true;
                 EnsureWhoIsTheMoleScheduled();
             }
-            else
+        }
+
+        if (grayAccompliceResolved)
+        {
+            if (!blindSpotRelayIssued)
             {
-                return RebelQuestOfferKind.None;
+                if (LastAutumnDefs.LastAutumn_BlindSpotRelay != null)
+                    offerable.Add(RebelQuestOfferKind.BlindSpotRelay);
+            }
+            else if (!blindSpotRelayResolved && !HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_BlindSpotRelay))
+            {
+                blindSpotRelayResolved = true;
             }
         }
 
-        if (!blindSpotRelayIssued)
+        if (!switchThePrinceIssued && currentChapter != null && currentChapter.number < 3 &&
+            LastAutumnDefs.LastAutumn_SwitchThePrince != null)
         {
-            return LastAutumnDefs.LastAutumn_BlindSpotRelay != null
-                ? RebelQuestOfferKind.BlindSpotRelay
-                : RebelQuestOfferKind.None;
+            offerable.Add(RebelQuestOfferKind.SwitchThePrince);
         }
 
-        if (!blindSpotRelayResolved)
-        {
-            if (!HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_BlindSpotRelay))
-                blindSpotRelayResolved = true;
-            else
-                return RebelQuestOfferKind.None;
-        }
+        return offerable;
+    }
 
-        if (!switchThePrinceIssued && !IsProject141RecoveryCompleted())
-        {
-            return currentChapter?.number >= 3 && LastAutumnDefs.LastAutumn_SwitchThePrince != null
-                ? RebelQuestOfferKind.SwitchThePrince
-                : RebelQuestOfferKind.None;
-        }
-
-        if (switchThePrinceIssued && HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_SwitchThePrince))
-            return RebelQuestOfferKind.None;
-
-        return RebelQuestOfferKind.None;
+    internal RebelQuestOfferKind GetNextOfferableRebelQuest()
+    {
+        List<RebelQuestOfferKind> offerable = GetOfferableRebelQuests();
+        return offerable.Count > 0 ? offerable[0] : RebelQuestOfferKind.None;
     }
 
     internal bool IsProject141RecoveryCompleted()
@@ -401,13 +399,13 @@ public sealed class LastAutumnCampaign : GameComponent
     }
 
     internal bool CanOfferGhostParcelQuest() =>
-        GetNextOfferableRebelQuest() == RebelQuestOfferKind.GhostParcel;
+        GetOfferableRebelQuests().Contains(RebelQuestOfferKind.GhostParcel);
 
     internal bool CanOfferBlindSpotRelayQuest() =>
-        GetNextOfferableRebelQuest() == RebelQuestOfferKind.BlindSpotRelay;
+        GetOfferableRebelQuests().Contains(RebelQuestOfferKind.BlindSpotRelay);
 
     internal bool CanOfferSwitchThePrinceQuest() =>
-        GetNextOfferableRebelQuest() == RebelQuestOfferKind.SwitchThePrince;
+        GetOfferableRebelQuests().Contains(RebelQuestOfferKind.SwitchThePrince);
 
     internal Quest TryStartGhostParcelQuest(Map preferredMap = null)
     {
@@ -1936,20 +1934,9 @@ public sealed class LastAutumnCampaign : GameComponent
         if (currentChapter?.number >= 5)
             ExpireActiveProject144QuestsForChapter5();
 
-        if (switchThePrinceIssued && !grayAccompliceIssued)
-        {
-            grayAccompliceIssued = true;
-            grayAccompliceResolved = true;
-        }
-        else if (ghostParcelCompleted && !grayAccompliceIssued && !grayAccompliceResolved && grayAccompliceTick < 0)
+        if (ghostParcelCompleted && !grayAccompliceIssued && !grayAccompliceResolved && grayAccompliceTick < 0)
         {
             grayAccompliceTick = Find.TickManager.TicksGame;
-        }
-
-        if (switchThePrinceIssued && !blindSpotRelayIssued)
-        {
-            blindSpotRelayIssued = true;
-            blindSpotRelayResolved = true;
         }
 
         if (currentChapter?.number >= 4)

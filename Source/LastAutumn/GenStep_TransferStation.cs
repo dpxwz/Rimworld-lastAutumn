@@ -114,7 +114,7 @@ public sealed class GenStep_TransferStation : GenStep
                 refuelable.Refuel(refuelable.Props.fuelCapacity);
         }
 
-        // Assign the core blueprint and personnel roster to two different crates.
+        // Assign the boiler blueprint and personnel roster to two different crates.
         var crates = new List<Building_SupplyCrate>(4);
         var indices = new List<int> { 0, 1, 2, 3 };
         indices.Shuffle();
@@ -131,7 +131,7 @@ public sealed class GenStep_TransferStation : GenStep
             {
                 crate.Configure(600f, new[]
                 {
-                    new ThingDefCountClass(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore, 1)
+                    new ThingDefCountClass(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler, 1)
                 });
                 blueprintCrate = crate;
             }

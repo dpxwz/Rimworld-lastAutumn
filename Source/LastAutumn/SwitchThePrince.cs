@@ -37,7 +37,7 @@ public sealed class QuestNode_SwitchThePrince : QuestNode
         Faction rebels = LastAutumnCampaign.GetOrCreateRebelFaction();
         slate.Set("resolvedQuestName", "LastAutumn_SwitchThePrinceName".Translate().RawText);
         slate.Set("resolvedQuestDescription", QuestPart_SwitchThePrince.Describe(
-            LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore).RawText);
+            LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler).RawText);
 
         var part = QuestGen.quest.AddPart<QuestPart_SwitchThePrince>();
         part.inSignalEnable = QuestGen.quest.InitiateSignal;
@@ -62,7 +62,7 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
     internal void RefreshDescription()
     {
         ThingDef legacyDef = site?.Map?.GetComponent<MapComponent_TransferStation>()?.LegacyBlueprintDef;
-        quest.description = Describe(legacyDef ?? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore);
+        quest.description = Describe(legacyDef ?? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler);
     }
 
     public override IEnumerable<GlobalTargetInfo> QuestLookTargets
@@ -384,8 +384,8 @@ public sealed class MapComponent_TransferStation : MapComponent
     internal Building_SupplyCrate BlueprintCrate => blueprintCrate;
     internal Building_SupplyCrate RosterCrate => rosterCrate;
     internal ThingDef LegacyBlueprintDef =>
-        blueprintCrate?.HasDroppedLoot(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler) == true
-            ? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler
+        blueprintCrate?.HasDroppedLoot(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore) == true
+            ? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore
             : null;
     internal Pawn Officer => officer;
     internal IReadOnlyList<IntVec3> PatrolPoints => patrolPoints;
@@ -1301,7 +1301,7 @@ public sealed class MapComponent_TransferStation : MapComponent
         if (!blueprintOnMap)
         {
             blueprintDestroyedHandled = true;
-            GetQuestPart()?.NotifyBlueprintDestroyed(legacyDef ?? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore);
+            GetQuestPart()?.NotifyBlueprintDestroyed(legacyDef ?? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler);
         }
     }
 

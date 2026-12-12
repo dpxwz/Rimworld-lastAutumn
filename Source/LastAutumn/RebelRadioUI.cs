@@ -670,24 +670,55 @@ public sealed class Dialog_RebelRadio : Window
         activeOptionGroupId = 0;
 
         LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
-        switch (campaign?.GetNextOfferableRebelQuest() ?? RebelQuestOfferKind.None)
+        List<RebelQuestOfferKind> offerable = campaign?.GetOfferableRebelQuests();
+        if (offerable != null && offerable.Count == 1)
         {
-            case RebelQuestOfferKind.GhostParcel:
-                PresentGhostParcelOffer(campaign);
-                return;
+            PresentRebelQuestOffer(campaign, offerable[0]);
+            return;
+        }
 
-            case RebelQuestOfferKind.BlindSpotRelay:
-                PresentBlindSpotRelayOffer(campaign);
-                return;
-
-            case RebelQuestOfferKind.SwitchThePrince:
-                PresentSwitchThePrinceOffer(campaign);
-                return;
+        if (offerable != null && offerable.Count > 1)
+        {
+            AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
+            int groupId = BeginOptionGroup();
+            for (int i = 0; i < offerable.Count; i++)
+            {
+                RebelQuestOfferKind kind = offerable[i];
+                AddOption(groupId, GetRebelQuestOfferLabel(kind), () => PresentRebelQuestOffer(campaign, kind));
+            }
+            return;
         }
 
         AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
         AddText("LastAutumn_RebelRadioNoQuest".Translate(), TextTone.Normal);
         AppendProject144Options(campaign);
+    }
+
+    private static string GetRebelQuestOfferLabel(RebelQuestOfferKind kind) =>
+        kind switch
+        {
+            RebelQuestOfferKind.GhostParcel => "LastAutumn_GhostParcelName".Translate(),
+            RebelQuestOfferKind.BlindSpotRelay => "LastAutumn_BlindSpotRelayName".Translate(),
+            RebelQuestOfferKind.SwitchThePrince => "LastAutumn_SwitchThePrinceName".Translate(),
+            _ => string.Empty
+        };
+
+    private void PresentRebelQuestOffer(LastAutumnCampaign campaign, RebelQuestOfferKind kind)
+    {
+        switch (kind)
+        {
+            case RebelQuestOfferKind.GhostParcel:
+                PresentGhostParcelOffer(campaign);
+                break;
+
+            case RebelQuestOfferKind.BlindSpotRelay:
+                PresentBlindSpotRelayOffer(campaign);
+                break;
+
+            case RebelQuestOfferKind.SwitchThePrince:
+                PresentSwitchThePrinceOffer(campaign);
+                break;
+        }
     }
 
     private void PresentGhostParcelOffer(LastAutumnCampaign campaign)

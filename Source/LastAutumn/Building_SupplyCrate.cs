@@ -151,8 +151,8 @@ public sealed class Building_SupplyCrate : Building
                 continue;
 
             // An unopened crate from an older save still lists the former reward.
-            if (isBlueprintCrate && entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler)
-                entry.thingDef = LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore;
+            if (isBlueprintCrate && entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore)
+                entry.thingDef = LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler;
 
             int remaining = entry.count;
             int stackLimit = Math.Max(1, entry.thingDef.stackLimit);
@@ -164,7 +164,7 @@ public sealed class Building_SupplyCrate : Building
                 item.stackCount = batch;
                 if (GenPlace.TryPlaceThing(item, dropCell, Map, ThingPlaceMode.Near))
                 {
-                    if (isBlueprintCrate && entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore)
+                    if (isBlueprintCrate && entry.thingDef == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler)
                         station.TrackBlueprint(item);
                     else if (isRosterCrate && entry.thingDef == LastAutumnDefs.LastAutumn_PersonnelRoster)
                         station.TrackRoster(item);
