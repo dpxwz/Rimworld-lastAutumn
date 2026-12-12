@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <ReferencePath Include="$(RimWorldDir)\System.Private.CoreLib.dll" />
+    <ReferencePath Include="$(RimWorldDir)\System.Private.Xml.dll" />
+    <ReferencePath Include="$(RimWorldDir)\System.Xml.ReaderWriter.dll" />
     <ReferencePath Include="$(RimWorldDir)\System.Runtime.dll" />
     <ReferencePath Include="$(RimWorldDir)\System.Collections.dll" />
     <ReferencePath Include="$(RimWorldDir)\System.Linq.Expressions.dll" />

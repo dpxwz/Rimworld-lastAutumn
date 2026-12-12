@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -542,7 +543,9 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
 
     private string campName;
     private int level = 1;
-    private ThingOwner<Thing> innerContainer;
+    private readonly ThingOwner<Thing> innerContainer;
+    private List<Pawn> savedResidents;
+    private List<Thing> savedGoods;
     private float storedNutrition;
     private float storedCoal;
     private float starvationStress;
@@ -765,10 +768,14 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
         if (!innerContainer.TryAdd(pawn, canMergeWithExistingStacks: false))
             return false;
 
+        EnsureWorldPawn(pawn);
+        return true;
+    }
+
+    private static void EnsureWorldPawn(Pawn pawn)
+    {
         if (!Find.WorldPawns.Contains(pawn))
             Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
-
-        return true;
     }
 
     internal bool RemoveRefugeeForTransfer(Pawn pawn)
@@ -1598,12 +1605,107 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
         }
     }
 
+    // WorldPawns owns the deep copy of each resident. Keep the mixed runtime
+    // owner for normal IThingHolder traversal, but never deep-save it directly.
+    private void ExposeContents()
+    {
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            savedResidents = GetResidentRefugees();
+            savedGoods = GetStoredItems();
+        }
+        else if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            MigrateLegacyContents(Scribe.loader.curXmlParent);
+        }
+
+        Scribe_Collections.Look(ref savedResidents, "residentPawns", LookMode.Reference);
+        Scribe_Collections.Look(ref savedGoods, "warehouse", LookMode.Deep);
+
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            if (savedResidents != null)
+                foreach (Pawn pawn in savedResidents)
+                    RestoreResident(pawn);
+            if (savedGoods != null)
+            {
+                foreach (Thing item in savedGoods)
+                {
+                    // An old save may have the only copy of a pawn in the camp.
+                    if (item is Pawn pawn)
+                        RestoreResident(pawn);
+                    else if (item != null && !item.Destroyed && !innerContainer.TryAdd(item, canMergeWithExistingStacks: false))
+                        Log.Error($"[Last Autumn] Could not restore camp item {item.ThingID}.");
+                }
+            }
+        }
+        if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
+        {
+            savedResidents = null;
+            savedGoods = null;
+        }
+    }
+
+    private void RestoreResident(Pawn pawn)
+    {
+        if (pawn == null || pawn.Dead || pawn.Destroyed || innerContainer.Contains(pawn))
+            return;
+        if (pawn.Spawned || pawn.holdingOwner != null || !innerContainer.TryAdd(pawn, canMergeWithExistingStacks: false))
+        {
+            Log.Warning($"[Last Autumn] Could not restore camp resident {pawn.ThingID} without changing ownership.");
+            return;
+        }
+        EnsureWorldPawn(pawn);
+    }
+
+    // Convert the in-memory XML before Scribe creates a second pawn (and its gear)
+    // with the same load ID. Never discard an unmatched deep record.
+    // The Windows game runtime marks all of System.Private.Xml as Windows-only.
+    // This migration uses only portable XML DOM operations.
+#pragma warning disable CA1416
+    private static void MigrateLegacyContents(XmlNode camp)
+    {
+        XmlNode contents = camp["innerContainer"]?["innerList"];
+        if (contents == null || camp["residentPawns"] != null || camp["warehouse"] != null)
+            return;
+
+        XmlNode residents = camp.AppendChild(camp.OwnerDocument.CreateElement("residentPawns"));
+        XmlNode goods = camp.AppendChild(camp.OwnerDocument.CreateElement("warehouse"));
+        if (!contents.HasChildNodes)
+            return;
+
+        XmlNode world = camp.ParentNode;
+        while (world != null && world["worldPawns"] == null)
+            world = world.ParentNode;
+        var worldIds = new HashSet<string>();
+        foreach (string group in new[] { "pawnsAlive", "pawnsMothballed", "pawnsDead" })
+        {
+            XmlNode pawns = world?["worldPawns"]?[group];
+            if (pawns == null)
+                continue;
+            foreach (XmlNode pawn in pawns.ChildNodes)
+                if (pawn["id"]?.InnerText is { Length: > 0 } id)
+                    worldIds.Add(id);
+        }
+
+        while (contents.FirstChild is XmlNode entry)
+        {
+            contents.RemoveChild(entry);
+            string id = entry["id"]?.InnerText;
+            if (id != null && worldIds.Contains(id))
+                residents.AppendChild(camp.OwnerDocument.CreateElement("li")).InnerText = "Thing_" + id;
+            else
+                goods.AppendChild(entry);
+        }
+    }
+#pragma warning restore CA1416
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref campName, "campName");
         Scribe_Values.Look(ref level, "level", 1);
-        Scribe_Deep.Look(ref innerContainer, "innerContainer", this);
+        ExposeContents();
         Scribe_Values.Look(ref storedNutrition, "storedNutrition");
         Scribe_Values.Look(ref storedCoal, "storedCoal");
         Scribe_Values.Look(ref starvationStress, "starvationStress");
@@ -1626,7 +1728,6 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            innerContainer ??= new ThingOwner<Thing>(this);
             level = Mathf.Clamp(level, 1, RefugeeCampUtility.MaxLevel);
         }
     }
