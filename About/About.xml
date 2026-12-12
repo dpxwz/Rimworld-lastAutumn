@@ -31,6 +31,7 @@
     <li>brrainz.harmony</li>
     <li>alan.cutsceneframework</li>
     <li>Solaris.RatkinRaceMod</li>
+    <li>VanillaExpanded.Temperature</li>
   </loadAfter>
   <description>An opt-in scenario extension about building the Energy Tower.</description>
 </ModMetaData>

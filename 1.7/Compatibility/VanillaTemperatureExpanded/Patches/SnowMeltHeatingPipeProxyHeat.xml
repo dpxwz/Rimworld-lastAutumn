@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Placeholder Proxy Heat values when Vanilla Temperature Expanded is enabled; radius 1.5 matches the 3x3 snow-melt area. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="LastAutumn_SnowMeltHeatingPipe"]/comps</xpath>
+    <value>
+      <li Class="ProxyHeat.CompProperties_TemperatureSource">
+        <radius>1.5</radius>
+        <tempOutcome>10</tempOutcome>
+        <maxTemperature>21</maxTemperature>
+      </li>
+    </value>
+  </Operation>
+</Patch>

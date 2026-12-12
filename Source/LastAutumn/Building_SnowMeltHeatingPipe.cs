@@ -13,7 +13,12 @@ public sealed class SnowMeltPipeProperties : DefModExtension
 
 public sealed class Building_SnowMeltHeatingPipe : Building_HeatConsumer, IHeatingPipe
 {
+    private const float ActiveHeatSupplyEpsilon = 0.001f;
+    private const int HeatSupplyTimeoutTicks = GenTicks.TicksPerRealSecond * 2;
+
     private OverlayHandle? switchedOffOverlay;
+    private float lastHeatSupplyFraction;
+    private int lastHeatSuppliedTick = -9999;
 
     private SnowMeltPipeProperties Properties => def.GetModExtension<SnowMeltPipeProperties>();
     private CompFlickable Flickable => GetComp<CompFlickable>();
@@ -23,9 +28,23 @@ public sealed class Building_SnowMeltHeatingPipe : Building_HeatConsumer, IHeati
     public float SnowMeltPerSecond => Properties?.snowMeltPerSecond ?? 0f;
     public int MeltRadius => Properties?.meltRadius ?? 1;
 
+    internal float CurrentHeatSupplyFraction =>
+        Spawned && IsSwitchedOn && Find.TickManager.TicksGame - lastHeatSuppliedTick <= HeatSupplyTimeoutTicks
+            ? lastHeatSupplyFraction
+            : 0f;
+
+    internal bool IsSupplyingProxyHeat => CurrentHeatSupplyFraction > ActiveHeatSupplyEpsilon;
+
     internal override float CurrentHeatDemand => IsSwitchedOn ? HeatRequiredPerSecond : 0f;
     internal override float RatedHeatDemand => IsSwitchedOn ? HeatRequiredPerSecond : 0f;
     internal override bool IsSwitchedOffForUI => !IsSwitchedOn;
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref lastHeatSupplyFraction, "lastHeatSupplyFraction", 0f);
+        Scribe_Values.Look(ref lastHeatSuppliedTick, "lastHeatSuppliedTick", -9999);
+    }
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -37,11 +56,15 @@ public sealed class Building_SnowMeltHeatingPipe : Building_HeatConsumer, IHeati
     {
         base.DeSpawn(mode);
         switchedOffOverlay = null;
+        lastHeatSupplyFraction = 0f;
+        lastHeatSuppliedTick = -9999;
     }
 
     protected override void ReceiveCompSignal(string signal)
     {
         base.ReceiveCompSignal(signal);
+        if (signal == CompFlickable.FlickedOffSignal)
+            lastHeatSupplyFraction = 0f;
         if (signal is CompFlickable.FlickedOnSignal or CompFlickable.FlickedOffSignal)
             UpdateSwitchedOffOverlay();
     }
@@ -54,10 +77,14 @@ public sealed class Building_SnowMeltHeatingPipe : Building_HeatConsumer, IHeati
 
     internal override void ReceiveHeat(float supplyFraction)
     {
-        if (!Spawned || !IsSwitchedOn || supplyFraction <= 0f)
+        float clampedSupply = Spawned && IsSwitchedOn ? Mathf.Clamp01(supplyFraction) : 0f;
+        lastHeatSupplyFraction = clampedSupply;
+        lastHeatSuppliedTick = Find.TickManager.TicksGame;
+
+        if (clampedSupply <= 0f)
             return;
 
-        float meltAmount = SnowMeltPerSecond * Mathf.Clamp01(supplyFraction);
+        float meltAmount = SnowMeltPerSecond * clampedSupply;
         if (meltAmount <= 0f)
             return;
 

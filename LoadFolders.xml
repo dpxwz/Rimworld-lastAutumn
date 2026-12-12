@@ -3,5 +3,6 @@
   <v1.7>
     <li>/</li>
     <li>1.7</li>
+    <li IfModActive="VanillaExpanded.Temperature">1.7/Compatibility/VanillaTemperatureExpanded</li>
   </v1.7>
 </loadFolders>
