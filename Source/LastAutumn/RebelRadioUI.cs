@@ -19,7 +19,11 @@ public sealed class Dialog_RebelRadio : Window
     private enum TextTone
     {
         Normal,
-        Prompt
+        Prompt,
+        Warning,
+        Success,
+        Muted,
+        Red
     }
 
     private sealed class TerminalEntry
@@ -181,23 +185,6 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_SwitchThePrince_Decline_Line3"
     };
 
-    private static readonly string[] Project144RaidOfferLineKeys =
-    {
-        "LastAutumn_Project144Raid_Offer_Line1",
-        "LastAutumn_Project144Raid_Offer_Line2",
-        "LastAutumn_Project144Raid_Offer_Line3",
-        "LastAutumn_Project144Raid_Offer_Line4",
-        "LastAutumn_Project144Raid_Offer_Line5",
-        "LastAutumn_Project144Raid_Offer_Line6",
-        "LastAutumn_Project144Raid_Offer_Line7"
-    };
-
-    private static readonly string[] Project144RaidAcceptLineKeys =
-    {
-        "LastAutumn_Project144Raid_Accept_Line1",
-        "LastAutumn_Project144Raid_Accept_Line2"
-    };
-
     private const int ActionButtonCount = 5;
     private const float HeaderHeight = 32f;
     private const float ButtonBarHeight = 52f;
@@ -210,10 +197,20 @@ public sealed class Dialog_RebelRadio : Window
     private static readonly Color TerminalBorderColor = new Color(0.32f, 0.40f, 0.44f, 0.90f);
     private static readonly Color TextNormalColor = new Color(0.86f, 0.91f, 0.90f);
     private static readonly Color TextPromptColor = new Color(0.95f, 0.98f, 1.00f);
+    private static readonly Color TextWarningColor = new Color(0.98f, 0.78f, 0.36f);
+    private static readonly Color TextSuccessColor = new Color(0.45f, 0.90f, 0.56f);
+    private static readonly Color TextMutedColor = new Color(0.58f, 0.65f, 0.68f);
+    private static readonly Color TextRedColor = new Color(0.96f, 0.32f, 0.32f);
     private static readonly Color ActiveOptionColor = new Color(0.36f, 0.72f, 1.00f);
     private static readonly Color ActiveOptionHoverColor = new Color(0.64f, 0.87f, 1.00f);
     private static readonly Color ActiveOptionHoverBgColor = new Color(0.16f, 0.42f, 0.72f, 0.28f);
     private static readonly Color ActiveOptionAccentColor = new Color(0.36f, 0.72f, 1.00f, 0.95f);
+    private static readonly Color RedOptionColor = new Color(0.98f, 0.38f, 0.38f);
+    private static readonly Color RedOptionHoverColor = new Color(1.00f, 0.66f, 0.66f);
+    private static readonly Color RedOptionHoverBgColor = new Color(0.72f, 0.16f, 0.18f, 0.30f);
+    private static readonly Color RedOptionAccentColor = new Color(0.98f, 0.38f, 0.38f, 0.95f);
+    private static readonly Color RedExpiredOptionColor = new Color(0.54f, 0.34f, 0.34f);
+    private static readonly Color RedExpiredChosenOptionColor = new Color(0.78f, 0.42f, 0.42f);
     private static readonly Color ExpiredOptionColor = new Color(0.40f, 0.45f, 0.50f);
     private static readonly Color ExpiredChosenOptionColor = new Color(0.46f, 0.63f, 0.78f);
 
@@ -263,6 +260,7 @@ public sealed class Dialog_RebelRadio : Window
         }
 
         AddText("LastAutumn_RebelRadioGreetingPlaceholder".Translate(), TextTone.Prompt);
+        AppendProject144Options(campaign);
     }
 
     private void PresentSpecialComms(LastAutumnCampaign campaign, PendingRebelSpecialComms comms)
@@ -270,49 +268,51 @@ public sealed class Dialog_RebelRadio : Window
         if (comms == null)
             return;
 
+        Action afterComms = () => AppendProject144Options(campaign);
         switch (comms.Kind)
         {
             case RebelSpecialCommsKind.IntroRebelRadio:
-                AddResumableCommsLines(campaign, comms, IntroRebelRadioLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, IntroRebelRadioLineKeys, TextTone.Normal, afterComms);
                 break;
 
             case RebelSpecialCommsKind.GhostParcelIntact:
-                AddResumableCommsLines(campaign, comms, GhostParcelIntactLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, GhostParcelIntactLineKeys, TextTone.Normal, afterComms);
                 break;
 
             case RebelSpecialCommsKind.GhostParcelOpened:
-                AddResumableCommsLines(campaign, comms, GhostParcelOpenedLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, GhostParcelOpenedLineKeys, TextTone.Normal, afterComms);
                 break;
 
             case RebelSpecialCommsKind.GhostParcelIncomplete:
-                AddResumableCommsLines(campaign, comms, GhostParcelIncompleteLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, GhostParcelIncompleteLineKeys, TextTone.Normal, afterComms);
                 break;
 
             case RebelSpecialCommsKind.WhoIsTheMoleAlert:
-                AddResumableCommsLines(campaign, comms, WhoIsTheMoleAlertLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, WhoIsTheMoleAlertLineKeys, TextTone.Normal, afterComms);
                 break;
 
             case RebelSpecialCommsKind.GrayAccompliceSucceeded:
-                AddResumableCommsLines(campaign, comms, GrayAccompliceSucceededLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, GrayAccompliceSucceededLineKeys, TextTone.Normal, afterComms);
                 break;
 
             case RebelSpecialCommsKind.WhoIsTheMoleSuccess:
-                AddResumableCommsLines(campaign, comms, WhoIsTheMoleSuccessLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, WhoIsTheMoleSuccessLineKeys, TextTone.Normal, afterComms);
                 break;
 
             case RebelSpecialCommsKind.WhoIsTheMoleFailed:
-                AddResumableCommsLines(campaign, comms, WhoIsTheMoleFailedLineKeys, TextTone.Normal);
+                AddResumableCommsLines(campaign, comms, WhoIsTheMoleFailedLineKeys, TextTone.Normal, afterComms);
                 break;
         }
     }
 
     private void AddResumableCommsLines(LastAutumnCampaign campaign, PendingRebelSpecialComms comms,
-        string[] lineKeys, TextTone tone)
+        string[] lineKeys, TextTone tone, Action onAllComplete = null)
     {
         int startIndex = comms.ResumeLineIndex;
         if (startIndex >= lineKeys.Length)
         {
             campaign.CompleteRebelSpecialComms(comms);
+            onAllComplete?.Invoke();
             return;
         }
 
@@ -325,9 +325,116 @@ public sealed class Dialog_RebelRadio : Window
                 if (comms.ResumeLineIndex < nextIndex)
                     comms.ResumeLineIndex = nextIndex;
                 if (isLast)
+                {
                     campaign.CompleteRebelSpecialComms(comms);
+                    onAllComplete?.Invoke();
+                }
             });
         }
+    }
+
+    private void AppendProject144Options(LastAutumnCampaign campaign)
+    {
+        if (campaign == null || LastAutumnCampaign.RebelsAreHostile)
+            return;
+
+        QuestPart_Project144Raid switchableC1 = campaign.FindSwitchableToC1Quest();
+        QuestPart_Project144Raid declinablePending = campaign.FindDeclinablePendingRebelProject144Quest();
+        if (switchableC1 == null && declinablePending == null)
+            return;
+
+        int groupId = BeginOptionGroup();
+        if (switchableC1 != null)
+        {
+            AddOption(groupId, "LastAutumn_Project144_RebelOptSwitchC1".Translate(),
+                () => HandlePromptSwitchToC1(campaign, switchableC1),
+                tone: TextTone.Red);
+        }
+
+        if (declinablePending != null)
+        {
+            AddOption(groupId, "LastAutumn_Project144_RebelOptDeclinePending".Translate(),
+                () => HandlePromptDeclinePendingProject144(campaign, declinablePending),
+                tone: TextTone.Normal);
+        }
+    }
+
+    private void HandlePromptSwitchToC1(LastAutumnCampaign campaign, QuestPart_Project144Raid questPart)
+    {
+        if (campaign == null || LastAutumnCampaign.RebelsAreHostile)
+            return;
+
+        if (questPart == null || !questPart.CanSwitchToC1)
+        {
+            AddText("LastAutumn_Project144_RebelSwitchC1Unavailable".Translate(), TextTone.Warning);
+            AppendProject144Options(campaign);
+            return;
+        }
+
+        AddText("LastAutumn_Project144_RebelSwitchC1Prompt".Translate(), TextTone.Warning);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_Project144_RebelOptSwitchC1Confirm".Translate(), () =>
+        {
+            if (LastAutumnCampaign.RebelsAreHostile)
+                return;
+
+            if (questPart.SwitchToBetrayKingdom())
+            {
+                AddText("LastAutumn_Project144_RebelSwitchC1Reply1".Translate(), TextTone.Normal);
+                AddText("LastAutumn_Project144_RebelSwitchC1Reply2".Translate(), TextTone.Success);
+            }
+            else
+            {
+                AddText("LastAutumn_Project144_RebelSwitchC1Unavailable".Translate(), TextTone.Warning);
+            }
+
+            AppendProject144Options(campaign);
+        }, tone: TextTone.Red);
+
+        AddOption(groupId, "LastAutumn_Project144_RebelOptSwitchC1Cancel".Translate(), () =>
+        {
+            AddText("LastAutumn_Project144_RebelSwitchC1Cancelled".Translate(), TextTone.Muted);
+            AppendProject144Options(campaign);
+        });
+    }
+
+    private void HandlePromptDeclinePendingProject144(LastAutumnCampaign campaign, QuestPart_Project144Raid questPart)
+    {
+        if (campaign == null || LastAutumnCampaign.RebelsAreHostile)
+            return;
+
+        if (questPart == null || !questPart.CanExplicitlyDecline)
+        {
+            AddText("LastAutumn_Project144_RebelDeclineUnavailable".Translate(), TextTone.Warning);
+            AppendProject144Options(campaign);
+            return;
+        }
+
+        string confirmKey = questPart.EntryVariant == Project144EntryVariant.EntryC
+            ? "LastAutumn_Project144DeclineConfirmEntryC"
+            : "LastAutumn_Project144DeclineConfirmEntryB";
+        AddText(confirmKey.Translate(), TextTone.Warning);
+
+        int groupId = BeginOptionGroup();
+        AddOption(groupId, "LastAutumn_Project144_RebelOptDeclineConfirm".Translate(), () =>
+        {
+            if (questPart.CanExplicitlyDecline)
+            {
+                questPart.ExecuteExplicitDecline();
+                AddText("LastAutumn_Project144_RebelDeclineConfirmedReply".Translate(), TextTone.Muted);
+            }
+            else
+            {
+                AddText("LastAutumn_Project144_RebelDeclineUnavailable".Translate(), TextTone.Warning);
+            }
+        }, tone: TextTone.Red);
+
+        AddOption(groupId, "LastAutumn_Project144_RebelOptDeclineCancel".Translate(), () =>
+        {
+            AddText("LastAutumn_Project144_RebelDeclineCancelledReply".Translate(), TextTone.Muted);
+            AppendProject144Options(campaign);
+        });
     }
 
     public override Vector2 InitialSize => new Vector2(
@@ -423,17 +530,27 @@ public sealed class Dialog_RebelRadio : Window
                 float rowHeight = textHeight + OptionVerticalPad * 2f;
                 Rect rowRect = new Rect(0f, curY, contentWidth, rowHeight);
 
+                bool isRed = entry.Tone == TextTone.Red;
                 bool hovered = isLatest && Mouse.IsOver(rowRect);
                 if (hovered)
                 {
-                    Widgets.DrawBoxSolid(rowRect, ActiveOptionHoverBgColor);
-                    Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y + 2f, 3f, rowRect.height - 4f), ActiveOptionAccentColor);
+                    Widgets.DrawBoxSolid(rowRect, isRed ? RedOptionHoverBgColor : ActiveOptionHoverBgColor);
+                    Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y + 2f, 3f, rowRect.height - 4f),
+                        isRed ? RedOptionAccentColor : ActiveOptionAccentColor);
                 }
 
                 if (isLatest)
-                    GUI.color = hovered ? ActiveOptionHoverColor : ActiveOptionColor;
+                {
+                    GUI.color = isRed
+                        ? (hovered ? RedOptionHoverColor : RedOptionColor)
+                        : (hovered ? ActiveOptionHoverColor : ActiveOptionColor);
+                }
                 else
-                    GUI.color = entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor;
+                {
+                    GUI.color = isRed
+                        ? (entry.WasChosen ? RedExpiredChosenOptionColor : RedExpiredOptionColor)
+                        : (entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor);
+                }
 
                 Rect labelRect = new Rect(rowRect.x + textPadLeft, rowRect.y + OptionVerticalPad, textWidth, textHeight);
                 Widgets.Label(labelRect, display);
@@ -463,7 +580,15 @@ public sealed class Dialog_RebelRadio : Window
                     : fullDisplay;
                 float h = Mathf.Max(22f, Text.CalcHeight(display, contentWidth));
                 Rect lineRect = new Rect(0f, curY, contentWidth, h);
-                GUI.color = entry.Tone == TextTone.Prompt ? TextPromptColor : TextNormalColor;
+                GUI.color = entry.Tone switch
+                {
+                    TextTone.Prompt => TextPromptColor,
+                    TextTone.Warning => TextWarningColor,
+                    TextTone.Success => TextSuccessColor,
+                    TextTone.Muted => TextMutedColor,
+                    TextTone.Red => TextRedColor,
+                    _ => TextNormalColor
+                };
                 Widgets.Label(lineRect, display);
                 GUI.color = Color.white;
                 curY += h + EntryGap;
@@ -558,14 +683,11 @@ public sealed class Dialog_RebelRadio : Window
             case RebelQuestOfferKind.SwitchThePrince:
                 PresentSwitchThePrinceOffer(campaign);
                 return;
-
-            case RebelQuestOfferKind.Project144Raid:
-                PresentProject144RaidOffer(campaign);
-                return;
         }
 
         AddText("LastAutumn_RebelRadioQueryingQuests".Translate(), TextTone.Normal);
         AddText("LastAutumn_RebelRadioNoQuest".Translate(), TextTone.Normal);
+        AppendProject144Options(campaign);
     }
 
     private void PresentGhostParcelOffer(LastAutumnCampaign campaign)
@@ -628,29 +750,13 @@ public sealed class Dialog_RebelRadio : Window
         });
     }
 
-    private void PresentProject144RaidOffer(LastAutumnCampaign campaign)
-    {
-        for (int i = 0; i < Project144RaidOfferLineKeys.Length; i++)
-            AddText(Project144RaidOfferLineKeys[i].Translate(), TextTone.Normal);
-
-        // Player can only accept and trigger the Project 144 Raid quest.
-        int groupId = BeginOptionGroup();
-        AddOption(groupId, "LastAutumn_Project144Raid_OptAccept".Translate(), () =>
-        {
-            for (int i = 0; i < Project144RaidAcceptLineKeys.Length; i++)
-                AddText(Project144RaidAcceptLineKeys[i].Translate(), TextTone.Normal);
-
-            campaign.TryStartProject144RaidQuest(radioComp?.parent?.Map);
-        });
-    }
-
     private int BeginOptionGroup()
     {
         activeOptionGroupId = nextOptionGroupId++;
         return activeOptionGroupId;
     }
 
-    private void AddOption(int groupId, string label, Action onClick)
+    private void AddOption(int groupId, string label, Action onClick, TextTone tone = TextTone.Normal)
     {
         if (label.NullOrEmpty())
             return;
@@ -659,7 +765,7 @@ public sealed class Dialog_RebelRadio : Window
         entries.Add(new TerminalEntry
         {
             Kind = EntryKind.Option,
-            Tone = TextTone.Normal,
+            Tone = tone,
             Text = label,
             GroupId = groupId,
             OnClick = onClick

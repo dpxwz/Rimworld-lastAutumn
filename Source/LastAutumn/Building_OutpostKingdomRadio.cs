@@ -14,6 +14,7 @@ public sealed class Building_OutpostKingdomRadio : Building, IHackable
 
     public void OnHacked(Pawn pawn = null)
     {
+        Map?.GetComponent<MapComponent_Project144Raid>()?.OnOutpostRadioHacked(this, pawn);
     }
 
     public void OnLockedOut(Pawn pawn = null)

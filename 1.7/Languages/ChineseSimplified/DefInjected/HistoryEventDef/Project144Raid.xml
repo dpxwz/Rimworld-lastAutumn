@@ -6,4 +6,9 @@
   <LastAutumn_Project144BetrayedRebelsHostile.label>背叛了起义军的144工程突袭计划</LastAutumn_Project144BetrayedRebelsHostile.label>
   <LastAutumn_Project144RaidSuccess.label>协助起义军攻占144工程</LastAutumn_Project144RaidSuccess.label>
   <LastAutumn_Project144RaidFailed.label>144工程突袭行动失败</LastAutumn_Project144RaidFailed.label>
+  <LastAutumn_Project144KingdomSuccess.label>协助王国完成144工程伏击行动</LastAutumn_Project144KingdomSuccess.label>
+  <LastAutumn_Project144KingdomFailed.label>144工程王国伏击行动失败</LastAutumn_Project144KingdomFailed.label>
+  <LastAutumn_Project144HoldFireViolated.label>在144工程违反王国信号前禁火令</LastAutumn_Project144HoldFireViolated.label>
+  <LastAutumn_Project144FacilitySabotage.label>在144工程破坏或骇入王国设施</LastAutumn_Project144FacilitySabotage.label>
+  <LastAutumn_Project144ExpiredPenalty.label>144工程行动逾期未能完成</LastAutumn_Project144ExpiredPenalty.label>
 </LanguageData>

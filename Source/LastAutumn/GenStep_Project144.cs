@@ -31,6 +31,12 @@ public sealed class GenStep_Project144 : GenStep
     public override void Generate(Map map, GenStepParams parms)
     {
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        QuestPart_Project144Raid questPart = (map.Parent as Site_Project144)?.FindQuestPart();
+        Project144RouteMode routeMode = questPart?.RouteMode ?? Project144RouteMode.RebelAssault;
+        Project144EntryVariant entryVariant = questPart?.EntryVariant ?? Project144EntryVariant.EntryB;
+        bool spawnEnergyTowerCores = routeMode == Project144RouteMode.RebelAssault ||
+                                     routeMode == Project144RouteMode.BetrayKingdom;
+        bool spawnDeadMansSwitch = routeMode == Project144RouteMode.RebelAssault;
         IntVec3 center = map.Center;
         TerrainDef gravel = TerrainDef.Named("Gravel");
         TerrainDef road = TerrainDef.Named("PackedDirt");
@@ -155,8 +161,8 @@ public sealed class GenStep_Project144 : GenStep
         for (int i = 0; i < powerAnchors.Count; i++)
             LayConduitLine(generatorAnchor, powerAnchors[i]);
 
-        // Spawn the 2 fixed Energy Tower Cores.
-        if (LastAutumnDefs.LastAutumn_EnergyTowerCore != null)
+        // Spawn the 2 fixed Energy Tower Cores ONLY on B (RebelAssault) and C1 (BetrayKingdom) routes.
+        if (spawnEnergyTowerCores && LastAutumnDefs.LastAutumn_EnergyTowerCore != null)
         {
             for (int i = 0; i < coreCells.Count; i++)
             {
@@ -239,10 +245,10 @@ public sealed class GenStep_Project144 : GenStep
             defenders.Add(defender);
         }
 
-        // Equip 1 randomly selected defender with the Dead Man's Switch waist apparel.
+        // Equip 1 randomly selected defender with the Dead Man's Switch waist apparel ONLY on B (RebelAssault) route.
         Pawn switchCarrier = null;
         Apparel_DeadMansSwitch deadMansSwitch = null;
-        if (defenders.Count > 0 && LastAutumnDefs.LastAutumn_DeadMansSwitch != null)
+        if (spawnDeadMansSwitch && defenders.Count > 0 && LastAutumnDefs.LastAutumn_DeadMansSwitch != null)
         {
             switchCarrier = defenders[Rand.Range(0, defenders.Count)];
             if (switchCarrier.apparel != null)
@@ -267,7 +273,16 @@ public sealed class GenStep_Project144 : GenStep
         }
 
         MapComponent_Project144Raid comp = map.GetComponent<MapComponent_Project144Raid>();
-        comp?.InitializeCompound(kingdom, energyTower, radios, defenders, switchCarrier, deadMansSwitch, patrolPoints);
+        comp?.InitializeCompound(
+            routeMode,
+            entryVariant,
+            kingdom,
+            energyTower,
+            radios,
+            defenders,
+            switchCarrier,
+            deadMansSwitch,
+            patrolPoints);
 
         if (defenders.Count > 0 && kingdom != null)
         {

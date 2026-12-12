@@ -199,6 +199,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_Pervitin;
     public static HediffDef LastAutumn_PervitinHigh;
     public static QuestScriptDef LastAutumn_Project144Raid;
+    public static QuestScriptDef LastAutumn_Project144Kingdom;
     public static WorldObjectDef LastAutumn_Project144Site;
     public static SitePartDef LastAutumn_Project144Part;
     public static ThingDef LastAutumn_Project144EnergyTower;
@@ -216,6 +217,11 @@ public static class LastAutumnDefs
     public static HistoryEventDef LastAutumn_Project144BetrayedRebelsHostile;
     public static HistoryEventDef LastAutumn_Project144RaidSuccess;
     public static HistoryEventDef LastAutumn_Project144RaidFailed;
+    public static HistoryEventDef LastAutumn_Project144KingdomSuccess;
+    public static HistoryEventDef LastAutumn_Project144KingdomFailed;
+    public static HistoryEventDef LastAutumn_Project144HoldFireViolated;
+    public static HistoryEventDef LastAutumn_Project144FacilitySabotage;
+    public static HistoryEventDef LastAutumn_Project144ExpiredPenalty;
     public static HistoryEventDef LastAutumn_RebelQuestKingdomSuspicion;
     public static ThingDef LastAutumn_Lockpick;
     public static ThingDef LastAutumn_ResearchManual;

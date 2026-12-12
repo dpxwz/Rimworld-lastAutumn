@@ -587,11 +587,11 @@ public sealed class Dialog_KingdomRadio : Window
         if (campaign == null)
             return;
 
-        QuestPart_Project144Raid betrayableProject144 = campaign.FindBetrayableProject144Quest();
+        QuestPart_Project144Raid switchableC2 = campaign.FindSwitchableToC2Quest();
         bool hasApplyBlueprint = campaign.CanShowApplyBoilerBlueprintOption;
         bool hasDepartmentOptions = !hasApplyBlueprint && campaign.CanShowRoyalHearingDepartmentOptions;
 
-        if (!hasApplyBlueprint && !hasDepartmentOptions && betrayableProject144 == null)
+        if (!hasApplyBlueprint && !hasDepartmentOptions && switchableC2 == null)
             return;
 
         int groupId = BeginOptionGroup();
@@ -620,15 +620,15 @@ public sealed class Dialog_KingdomRadio : Window
             }
         }
 
-        if (betrayableProject144 != null)
+        if (switchableC2 != null)
         {
-            AddOption(groupId, "LastAutumn_Project144_KingdomOptReport".Translate(),
-                () => HandlePromptReportRebelPlan(campaign, betrayableProject144),
+            AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2".Translate(),
+                () => HandlePromptSwitchToC2(campaign, switchableC2),
                 tone: TextTone.Red);
         }
     }
 
-    private void HandlePromptReportRebelPlan(LastAutumnCampaign campaign, QuestPart_Project144Raid questPart)
+    private void HandlePromptSwitchToC2(LastAutumnCampaign campaign, QuestPart_Project144Raid questPart)
     {
         if (campaign == null || !CompKingdomRadio.CheckCanContactKingdom())
         {
@@ -636,17 +636,18 @@ public sealed class Dialog_KingdomRadio : Window
             return;
         }
 
-        if (questPart == null || !questPart.CanBetrayToKingdom)
+        if (questPart == null || !questPart.CanSwitchToC2)
         {
-            AddText("LastAutumn_Project144_KingdomReportUnavailable".Translate(), TextTone.Warning);
+            AddText("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
             AppendRoyalHearingOptions(campaign);
             return;
         }
 
-        AddText("LastAutumn_Project144_KingdomReportConfirmPrompt".Translate(), TextTone.Warning);
+        AddText("LastAutumn_Project144_KingdomSwitchC2Prompt1".Translate(), TextTone.Warning);
+        AddText("LastAutumn_Project144_KingdomSwitchC2Prompt2".Translate(), TextTone.Warning);
 
         int groupId = BeginOptionGroup();
-        AddOption(groupId, "LastAutumn_Project144_KingdomOptReportConfirm".Translate(), () =>
+        AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2Confirm".Translate(), () =>
         {
             if (!CompKingdomRadio.CheckCanContactKingdom())
             {
@@ -654,25 +655,22 @@ public sealed class Dialog_KingdomRadio : Window
                 return;
             }
 
-            if (questPart.ExecuteBetrayal(out int actualGoodwillGain))
+            if (questPart.SwitchToBetrayRebels())
             {
-                AddText("LastAutumn_Project144_KingdomReportReply1".Translate(), TextTone.Normal);
-                AddText("LastAutumn_Project144_KingdomReportReply2".Translate(), TextTone.Normal);
-                AddText("LastAutumn_Project144_KingdomReportReply3".Translate(
-                    QuestNode_Project144Raid.BetrayalContributionReward,
-                    actualGoodwillGain), TextTone.Success);
+                AddText("LastAutumn_Project144_KingdomSwitchC2Reply1".Translate(), TextTone.Normal);
+                AddText("LastAutumn_Project144_KingdomSwitchC2Reply2".Translate(), TextTone.Success);
             }
             else
             {
-                AddText("LastAutumn_Project144_KingdomReportUnavailable".Translate(), TextTone.Warning);
+                AddText("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
             }
 
             AppendRoyalHearingOptions(campaign);
         }, tone: TextTone.Red);
 
-        AddOption(groupId, "LastAutumn_Project144_KingdomOptReportCancel".Translate(), () =>
+        AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2Cancel".Translate(), () =>
         {
-            AddText("LastAutumn_Project144_KingdomReportCancelled".Translate(), TextTone.Muted);
+            AddText("LastAutumn_Project144_KingdomSwitchC2Cancelled".Translate(), TextTone.Muted);
             AppendRoyalHearingOptions(campaign);
         });
     }

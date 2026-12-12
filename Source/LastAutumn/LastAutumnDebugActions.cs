@@ -99,6 +99,45 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = PlayWhiteoutAirRaidSiren
         };
+
+        var project144Menu = new DebugActionNode("Project 144...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 10,
+            labelGetter = () => "LastAutumn_DevProject144Menu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        project144Menu.AddChild(new DebugActionNode("Trigger Entry A")
+        {
+            labelGetter = () => "LastAutumn_DevProject144TriggerA".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryA)
+        });
+        project144Menu.AddChild(new DebugActionNode("Trigger Entry B")
+        {
+            labelGetter = () => "LastAutumn_DevProject144TriggerB".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryB)
+        });
+        project144Menu.AddChild(new DebugActionNode("Trigger Entry C")
+        {
+            labelGetter = () => "LastAutumn_DevProject144TriggerC".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryC)
+        });
+        project144Menu.AddChild(new DebugActionNode("Trigger Entry D")
+        {
+            labelGetter = () => "LastAutumn_DevProject144TriggerD".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryD)
+        });
+        project144Menu.AddChild(new DebugActionNode("Print Persistent Flags")
+        {
+            labelGetter = () => "LastAutumn_DevProject144PrintFlags".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PrintProject144PersistentFlags
+        });
+        yield return project144Menu;
     }
 
     [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]
@@ -188,6 +227,33 @@ internal static class LastAutumnDebugActions
     {
         Map map = ResolveTargetMap();
         map?.GetComponent<MapComponent_WhiteoutVisuals>()?.StartAirRaidSiren(waitForUnpause: false);
+    }
+
+    private static void TriggerProject144EntryForDebug(Project144EntryVariant variant)
+    {
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        if (campaign == null)
+            return;
+
+        Map map = ResolveTargetMap();
+        bool ok = campaign.TriggerProject144Entry(variant, map, resetForDebug: true);
+        Messages.Message(
+            ok
+                ? $"[Project 144 Debug] Triggered {variant}."
+                : $"[Project 144 Debug] Failed to trigger {variant}.",
+            ok ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput,
+            historical: false);
+    }
+
+    private static void PrintProject144PersistentFlags()
+    {
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        if (campaign == null)
+            return;
+
+        string summary = campaign.FormatProject144PersistentFlagsSummary();
+        Log.Message("[Last Autumn]\n" + summary);
+        Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Project 144 Persistent Flags"));
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)

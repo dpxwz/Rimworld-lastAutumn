@@ -1,18 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <!-- Rebel-side Project 144 offer (Entry B / Entry C rebel branch) -->
   <QuestScriptDef>
     <defName>LastAutumn_Project144Raid</defName>
-    <modExtensions>
-      <li Class="LastAutumn.RebelQuest" />
-    </modExtensions>
     <randomlySelectable>false</randomlySelectable>
-    <autoAccept>true</autoAccept>
+    <autoAccept>false</autoAccept>
     <endOnColonyMove>false</endOnColonyMove>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
     <root Class="QuestNode_Sequence">
       <nodes>
         <li Class="QuestNode_GetMap" />
-        <li Class="LastAutumn.QuestNode_Project144Raid" />
+        <li Class="LastAutumn.QuestNode_Project144Raid">
+          <defaultRouteMode>RebelAssault</defaultRouteMode>
+          <defaultEntryVariant>EntryB</defaultEntryVariant>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- Kingdom-side Project 144 offer (Entry A / Entry C kingdom branch) -->
+  <QuestScriptDef>
+    <defName>LastAutumn_Project144Kingdom</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>false</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="LastAutumn.QuestNode_Project144Raid">
+          <defaultRouteMode>KingdomAmbush</defaultRouteMode>
+          <defaultEntryVariant>EntryA</defaultEntryVariant>
+        </li>
       </nodes>
     </root>
   </QuestScriptDef>
@@ -319,5 +338,30 @@
   <HistoryEventDef>
     <defName>LastAutumn_Project144RaidFailed</defName>
     <label>failed the Project 144 raid operation</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144KingdomSuccess</defName>
+    <label>assisted the Kingdom ambush at Project 144</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144KingdomFailed</defName>
+    <label>failed the Kingdom ambush operation at Project 144</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144HoldFireViolated</defName>
+    <label>violated the Kingdom hold-fire order at Project 144</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144FacilitySabotage</defName>
+    <label>damaged Kingdom facilities at Project 144</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_Project144ExpiredPenalty</defName>
+    <label>let the Project 144 operation expire before the whiteout</label>
   </HistoryEventDef>
 </Defs>

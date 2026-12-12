@@ -1,73 +1,207 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_Project144RaidName>144工程洗劫</LastAutumn_Project144RaidName>
-  <LastAutumn_Project144RaidDescription>鼠族起义军截获了鼠族王国的绝密通讯，断定一场足以摧毁所有地下基地的超级暴风雪即将降临，唯一的出路就是抢先攻占王国控制的能量塔殖民地——144号工程。\n\n他们请求 {0} 协助此次突袭；作为回报，攻下 144 号工程后，你可以尽情洗劫其库存（包含两枚能量塔核心与其他物资）。\n\n在进入 144 号工程之前，如果你与鼠族王国尚未敌对，也可以通过王国通讯电台将起义军计划上报王国，换取大量王国贡献与王国好感度，但鼠族起义军将永久与你敌对。\n\n此行动必须在超级暴风雪降临前展开，逾期任务将自动失效。</LastAutumn_Project144RaidDescription>
+  <!-- Quests: Kingdom (A), Rebel (B), C1, C2 -->
+  <LastAutumn_Project144KingdomName>144工程伏击行动</LastAutumn_Project144KingdomName>
+  <LastAutumn_Project144KingdomDescription>鼠族王国司令部密令：起义军主力正企图突袭 144 号工程。王国决定以 144 号工程为诱饵，调派钻地伏击军将其一网打尽。\n\n王国要求 {0} 派兵进驻 144 号工程协防。进入地图后，在王国发出总攻信号前，即使遭到起义军攻击也绝不可还手（请提前关闭殖民者自动攻击并注意规避），亦不可攻击驻军或破坏任何王国设施。\n\n此行动必须在进入第五章（超级暴风雪）前完成，逾期将自动失效。</LastAutumn_Project144KingdomDescription>
+  <LastAutumn_Project144KingdomDescEntryC>鼠族王国司令部密令：起义军主力正企图突袭 144 号工程，王国决定设伏将其一网打尽，并要求 {0} 派兵协防。\n\n接取本任务后，起义军发来的 144 号工程突袭请求将自动关闭。在正式踏入 144 号工程地图前，你仍可通过起义军通讯电台暗中泄密（转为背叛王国路线）；一旦进图，立场将永久锁定。\n\n此行动必须在进入第五章（超级暴风雪）前完成，逾期将自动失效。</LastAutumn_Project144KingdomDescEntryC>
 
-  <LastAutumn_Project144Raid_Offer_Line1>来得正好。我们这次已经没有退路了。</LastAutumn_Project144Raid_Offer_Line1>
-  <LastAutumn_Project144Raid_Offer_Line2>我们截获了鼠族王国的绝密气象通讯——接下来会有一场史无前例的超级暴风雪，猛烈程度远远超出我们所有地下基地所能承载的极限。</LastAutumn_Project144Raid_Offer_Line2>
-  <LastAutumn_Project144Raid_Offer_Line3>如果继续躲在洞里，所有人都只有冻死一条路。</LastAutumn_Project144Raid_Offer_Line3>
-  <LastAutumn_Project144Raid_Offer_Line4>我们唯一的生路，就是在暴风雪到来之前，攻占一座鼠族王国控制的能量塔殖民地——144工程。</LastAutumn_Project144Raid_Offer_Line4>
-  <LastAutumn_Project144Raid_Offer_Line5>单凭我们自己很难在保住能量塔的前提下拿下那里，我们需要你们的协助。</LastAutumn_Project144Raid_Offer_Line5>
-  <LastAutumn_Project144Raid_Offer_Line6>作为回报，只要成功攻下144工程，那里库存的物资——包括两颗能量塔核心在内——全都任由你们洗劫。我们只要那座能量塔。</LastAutumn_Project144Raid_Offer_Line6>
-  <LastAutumn_Project144Raid_Offer_Line7>坐标马上同步过去，这件事关系到所有人的生死，拜托你们了。</LastAutumn_Project144Raid_Offer_Line7>
-  <LastAutumn_Project144Raid_OptAccept>明白了，把144工程的坐标发过来吧</LastAutumn_Project144Raid_OptAccept>
-  <LastAutumn_Project144Raid_Accept_Line1>好，坐标已经发过去了。我们的突击队已经在周边待命。</LastAutumn_Project144Raid_Accept_Line1>
-  <LastAutumn_Project144Raid_Accept_Line2>你们进入144工程后，我们会立刻通过加密频道同步现场情报。务必在暴风雪彻底降临前行动。</LastAutumn_Project144Raid_Accept_Line2>
+  <LastAutumn_Project144RaidName>144工程突袭</LastAutumn_Project144RaidName>
+  <LastAutumn_Project144RaidDescription>鼠族起义军截获了鼠族王国的绝密通讯，断定超级暴风雪即将降临，唯一的出路是抢先攻占 144 号工程。\n\n他们请求 {0} 协助此次突袭；攻下 144 号工程后，你可以洗劫北仓库库存（包含两枚能量塔核心与其他物资）。行动前破坏或骇入外哨电台可延缓并削弱王国的钻地伏击增援，但王国伏击军仍会抵达，请做好硬仗准备。\n\n如果你不愿参与，可以在此面板或起义军电台中明确点击「拒绝参与此次行动」。此行动必须在进入第五章前完成，逾期失效。</LastAutumn_Project144RaidDescription>
+  <LastAutumn_Project144RaidDescEntryC>鼠族起义军截获了鼠族王国的绝密通讯，请求 {0} 协助攻占 144 号工程；作为回报，北仓库的两枚能量塔核心与物资任由你洗劫。\n\n接取本任务后，王国发来的 144 号工程伏击密令将自动关闭。在正式踏入 144 号工程地图前，你仍可通过王国通讯电台自荐充当内应（转为背叛起义军路线）；一旦进图，立场将永久锁定。\n\n若不愿协助起义军，可点击「拒绝参与此次行动」仅关闭起义军请求。此行动必须在进入第五章前完成。</LastAutumn_Project144RaidDescEntryC>
 
-  <LastAutumn_Project144_KingdomOptReport>报告起义军计划</LastAutumn_Project144_KingdomOptReport>
-  <LastAutumn_Project144_KingdomReportConfirmPrompt>警告：将起义军计划袭击144工程的情报上报给鼠族王国后，任务将立刻结束；你将获得大量王国贡献与王国好感，但鼠族起义军的好感度将被永久锁定为敌对。</LastAutumn_Project144_KingdomReportConfirmPrompt>
-  <LastAutumn_Project144_KingdomOptReportConfirm>确认上报：将起义军袭击144工程的计划如实报告给王国</LastAutumn_Project144_KingdomOptReportConfirm>
-  <LastAutumn_Project144_KingdomOptReportCancel>暂不上报，先保持沉默</LastAutumn_Project144_KingdomOptReportCancel>
-  <LastAutumn_Project144_KingdomReportReply1>……确认收到。司令部已完整记录起义军对144工程的突袭计划与时间表。</LastAutumn_Project144_KingdomReportReply1>
-  <LastAutumn_Project144_KingdomReportReply2>防务部已立即向144工程下达戒备与增援指令。鼠族王国绝不会忘记你们在这关键时刻展现的忠诚。</LastAutumn_Project144_KingdomReportReply2>
-  <LastAutumn_Project144_KingdomReportReply3>已发放嘉奖：+{0} 王国贡献，+{1} 鼠族王国好感度。鼠族起义军已永久与我们敌对。</LastAutumn_Project144_KingdomReportReply3>
-  <LastAutumn_Project144_KingdomReportCancelled>已取消上报，通讯频道保持连接。</LastAutumn_Project144_KingdomReportCancelled>
-  <LastAutumn_Project144_KingdomReportUnavailable>当前已无法上报该计划。</LastAutumn_Project144_KingdomReportUnavailable>
+  <LastAutumn_Project144C1Name>144工程：反包围行动（背叛王国）</LastAutumn_Project144C1Name>
+  <LastAutumn_Project144C1Description>你已暗中将鼠族王国的伏击计划泄露给起义军。{0} 将继续伪装成王国协防部队进入 144 号工程。\n\n行动要点：\n1. 第一批起义军诱饵小队入场时，在王国伏击军破土前绝不可向起义军还手，也切勿提前攻击 144 驻军（提前暴露将错失全歼伏击军的丰厚嘉奖）。\n2. 待王国钻地伏击军落入圈套后，起义军第二批主力将从四面反包围，届时立刻反水歼灭所有王国部队！\n3. 占领后北仓库的两枚能量塔核心与库存归你所有。</LastAutumn_Project144C1Description>
+  <LastAutumn_Project144C1CounterAttackDescription>反包围已全面展开！起义军主力已从地图边缘杀入，鼠族王国已彻底与 {0} 决裂。\n\n当前目标：配合起义军消灭所有王国钻地伏击军与剩余 144 号工程驻军，并确保至少一名起义军战士存活！</LastAutumn_Project144C1CounterAttackDescription>
 
-  <LastAutumn_Project144BetrayalLetterLabel>已向王国上报起义军计划</LastAutumn_Project144BetrayalLetterLabel>
-  <LastAutumn_Project144BetrayalLetterText>你将鼠族起义军企图攻占144工程的计划上报给了鼠族王国。\n\n王国对你提供的关键情报极为满意，嘉奖了 {0} 点王国贡献与 +{1} 点王国阵营好感；但鼠族起义军也随即察觉了你的背叛，与你的关系已被永久锁定为敌对。</LastAutumn_Project144BetrayalLetterText>
+  <LastAutumn_Project144C2Name>144工程：内应剿匪（背叛起义军）</LastAutumn_Project144C2Name>
+  <LastAutumn_Project144C2Description>你已向鼠族王国自荐充当起义军内应。{0} 将以起义军协防者的身份进入 144 号工程，驻军已接到王国暗令不会主动攻击你。\n\n行动要点：\n1. 严禁攻击 144 号工程驻军，严禁破坏或骇入任何王国电台与设施。\n2. 此次突袭的起义军主力极为庞大；在王国信号发出前你可自行决定是否提前与其交火，不影响王国行动。\n3. 王国信号发出且钻地伏击军破土后，立刻全力配合王国歼灭全部起义军，并务必保住至少一名 144 驻军存活！</LastAutumn_Project144C2Description>
 
-  <LastAutumn_Project144ExpiredChapter5Label>任务过期：144工程洗劫</LastAutumn_Project144ExpiredChapter5Label>
-  <LastAutumn_Project144ExpiredChapter5Text>随着严寒步入最后关头，奇袭 144 号工程的窗口期已经彻底关闭，任务「144工程洗劫」已经失效。</LastAutumn_Project144ExpiredChapter5Text>
+  <!-- Explicit decline & Entry D -->
+  <LastAutumn_Project144DeclineBtn>拒绝参与此次行动</LastAutumn_Project144DeclineBtn>
+  <LastAutumn_Project144DeclineConfirmEntryB>确认拒绝参与起义军对 144 号工程的突袭行动？\n\n拒绝后，本任务将立刻关闭并结案：起义军将独自进攻 144 号工程并遭到王国伏击重创（不会强制与你敌对）。此操作不可撤销。</LastAutumn_Project144DeclineConfirmEntryB>
+  <LastAutumn_Project144DeclineConfirmEntryC>确认拒绝起义军的 144 号工程突袭请求？\n\n拒绝后，起义军任务将立刻关闭，且后续无法再触发双面间谍切换；但王国发来的 144 号工程伏击任务仍将保留，供你继续决定是否接取。</LastAutumn_Project144DeclineConfirmEntryC>
+
+  <LastAutumn_Project144DeclinedEntryBLabel>已拒绝起义军：144工程突袭惨败</LastAutumn_Project144DeclinedEntryBLabel>
+  <LastAutumn_Project144DeclinedEntryBText>你明确拒绝了鼠族起义军的协战请求。\n\n据后续传回的零星情报，起义军独自强攻 144 号工程时落入了鼠族王国早已布下的伏击圈，主力部队遭受重创，被迫退入荒原深处。你的殖民地置身事外，未卷入此次决战。</LastAutumn_Project144DeclinedEntryBText>
+
+  <LastAutumn_Project144DeclinedEntryCLabel>已拒绝起义军请求</LastAutumn_Project144DeclinedEntryCLabel>
+  <LastAutumn_Project144DeclinedEntryCText>你拒绝了鼠族起义军的 144 号工程突袭请求，起义军任务已关闭且双面间谍通道随之封闭。\n\n鼠族王国发来的 144 号工程伏击密令仍然有效，你可以自行决定是否接取。</LastAutumn_Project144DeclinedEntryCText>
+
+  <LastAutumn_Project144EntryDLetterLabel>远方战报：144工程血战落幕</LastAutumn_Project144EntryDLetterLabel>
+  <LastAutumn_Project144EntryDLetterText>无线电截获了来自 144 号工程方向的断续战报：鼠族起义军在暴风雪来临前孤注一掷突袭 144 号工程，却落入了鼠族王国预设的钻地伏击圈，主力部队遭到毁灭性打击。\n\n由于你与双方均无足够合作基础，你的殖民地并未被卷入这场决战，只能独自面对即将到来的白幕。</LastAutumn_Project144EntryDLetterText>
+
+  <!-- Radio C1 / C2 Switching -->
+  <LastAutumn_Project144_RebelOptSwitchC1>向起义军透露王国伏击计划（背叛王国 → 转为 C1）</LastAutumn_Project144_RebelOptSwitchC1>
+  <LastAutumn_Project144_RebelSwitchC1Prompt>警告：将鼠族王国的 144 号工程伏击计划泄露给起义军后，任务将立即转为「反包围行动（背叛王国）」并永久锁定，之后不可再反悔或转为王国线。确认泄密吗？</LastAutumn_Project144_RebelSwitchC1Prompt>
+  <LastAutumn_Project144_RebelOptSwitchC1Confirm>确认泄密：与起义军联手设下反包围圈（锁定 C1）</LastAutumn_Project144_RebelOptSwitchC1Confirm>
+  <LastAutumn_Project144_RebelOptSwitchC1Cancel>暂不泄密，保持现状</LastAutumn_Project144_RebelOptSwitchC1Cancel>
+  <LastAutumn_Project144_RebelSwitchC1Reply1>……竟然是诱饵陷阱？！幸好你及时把消息送了出来，否则我们整支主力都会葬送在 144 号工程。</LastAutumn_Project144_RebelSwitchC1Reply1>
+  <LastAutumn_Project144_RebelSwitchC1Reply2>计划立刻调整：你继续装作执行王国命令进驻 144，我们先派小股诱饵把王国伏击军骗出地面，再由大部队四面反包围！切记在伏击军出洞前不要暴露。</LastAutumn_Project144_RebelSwitchC1Reply2>
+  <LastAutumn_Project144_RebelSwitchC1Cancelled>已取消泄密操作，频道保持连接。</LastAutumn_Project144_RebelSwitchC1Cancelled>
+  <LastAutumn_Project144_RebelSwitchC1Unavailable>当前已无法切换至背叛王国路线。</LastAutumn_Project144_RebelSwitchC1Unavailable>
+
+  <LastAutumn_Project144_RebelOptDeclinePending>拒绝参与起义军 144 工程突袭行动</LastAutumn_Project144_RebelOptDeclinePending>
+  <LastAutumn_Project144_RebelOptDeclineConfirm>确认拒绝参与 144 工程突袭</LastAutumn_Project144_RebelOptDeclineConfirm>
+  <LastAutumn_Project144_RebelOptDeclineCancel>再考虑一下</LastAutumn_Project144_RebelOptDeclineCancel>
+  <LastAutumn_Project144_RebelDeclineConfirmedReply>……明白了。既然你们不愿淌这趟浑水，我们只能靠自己拼一把了。</LastAutumn_Project144_RebelDeclineConfirmedReply>
+  <LastAutumn_Project144_RebelDeclineCancelledReply>好，突袭请求暂时保留。</LastAutumn_Project144_RebelDeclineCancelledReply>
+  <LastAutumn_Project144_RebelDeclineUnavailable>当前没有可拒绝的 144 工程突袭请求。</LastAutumn_Project144_RebelDeclineUnavailable>
+
+  <LastAutumn_Project144_KingdomOptSwitchC2>向王国自荐充当起义军内应（背叛起义军 → 转为 C2）</LastAutumn_Project144_KingdomOptSwitchC2>
+  <LastAutumn_Project144_KingdomSwitchC2Prompt1>司令部冷冷地回应道：“你们竟然和叛军暗通款曲到如此地步？这笔账本该立刻清算。不过——既然叛军信任你们，司令部可以给你们一次戴罪立功的机会。”</LastAutumn_Project144_KingdomSwitchC2Prompt1>
+  <LastAutumn_Project144_KingdomSwitchC2Prompt2>警告：确认充当王国内应后，任务将立即转为「内应剿匪（背叛起义军）」并永久锁定，不可再反悔。进图后严禁攻击 144 驻军或破坏任何设施；待王国伏击信号响起，彻底剿灭起义军即可一笔勾销并获重赏！确认转为内应吗？</LastAutumn_Project144_KingdomSwitchC2Prompt2>
+  <LastAutumn_Project144_KingdomOptSwitchC2Confirm>确认充当内应：按王国指令在 144 工程反水剿匪（锁定 C2）</LastAutumn_Project144_KingdomOptSwitchC2Confirm>
+  <LastAutumn_Project144_KingdomOptSwitchC2Cancel>暂不表态，退出该选项</LastAutumn_Project144_KingdomOptSwitchC2Cancel>
+  <LastAutumn_Project144_KingdomSwitchC2Reply1>明智的选择。司令部已向 144 号工程驻军下达绝密暗令，他们不会主动向你开火。</LastAutumn_Project144_KingdomSwitchC2Reply1>
+  <LastAutumn_Project144_KingdomSwitchC2Reply2>记住：绝不许碰驻军一根毫毛，也不许破坏电台或设施。起义军这次派出的主力远比平时庞大，信号一响就立刻全力配合伏击军将其全歼！</LastAutumn_Project144_KingdomSwitchC2Reply2>
+  <LastAutumn_Project144_KingdomSwitchC2Cancelled>已取消操作，通讯频道保持连接。</LastAutumn_Project144_KingdomSwitchC2Cancelled>
+  <LastAutumn_Project144_KingdomSwitchC2Unavailable>当前已无法切换至背叛起义军路线。</LastAutumn_Project144_KingdomSwitchC2Unavailable>
+
+  <!-- Route switch / pre-entry collapse letters -->
+  <LastAutumn_Project144SwitchedToC1Label>路线已锁定：反包围行动（C1）</LastAutumn_Project144SwitchedToC1Label>
+  <LastAutumn_Project144SwitchedToC1Text>你已将鼠族王国的伏击计划秘密透露给起义军。任务目标已就地更新为「144工程：反包围行动」，且双面间谍选项已永久锁定。\n\n进图前请务必做好迎战王国伏击军的准备。</LastAutumn_Project144SwitchedToC1Text>
+
+  <LastAutumn_Project144SwitchedToC2Label>路线已锁定：内应剿匪（C2）</LastAutumn_Project144SwitchedToC2Label>
+  <LastAutumn_Project144SwitchedToC2Text>你已向鼠族王国自荐充当内应。任务目标已就地更新为「144工程：内应剿匪」，且双面间谍选项已永久锁定。\n\n144 驻军不会主动攻击你，请严守指令勿伤驻军或设施，静候王国反水信号。</LastAutumn_Project144SwitchedToC2Text>
+
+  <LastAutumn_Project144C1DowngradedToBLabel>伪装暴露：144工程转为直接强攻</LastAutumn_Project144C1DowngradedToBLabel>
+  <LastAutumn_Project144C1DowngradedToBText>由于你在出发前已与鼠族王国彻底反目，继续伪装协防已无可能。\n\n起义军取消了诱饵反包围方案，任务已自动降级为常规「144工程突袭」（纯 B 线，不再发放反包围额外嘉奖，且驻军已启动死人开关防卫）。</LastAutumn_Project144C1DowngradedToBText>
+
+  <LastAutumn_Project144C2DowngradedToALabel>内应暴露：144工程转为常规伏击</LastAutumn_Project144C2DowngradedToALabel>
+  <LastAutumn_Project144C2DowngradedToAText>由于你在出发前已与鼠族起义军彻底反目，卧底身份随之失效。\n\n王国司令部取消了内应方案，任务已自动降级为常规「144工程伏击行动」（纯 A 线，不再发放内应额外重赏）。</LastAutumn_Project144C2DowngradedToAText>
+
+  <LastAutumn_Project144PreEntryHostilityAbortLabel>任务中止：己方阵营关系破裂</LastAutumn_Project144PreEntryHostilityAbortLabel>
+  <LastAutumn_Project144PreEntryHostilityAbortText>在你进入 144 号工程之前，行动合作方已与你的殖民地转为敌对，本次 144 号工程行动被迫中止并判失败。</LastAutumn_Project144PreEntryHostilityAbortText>
+
+  <!-- Chapter 5 expiration -->
+  <LastAutumn_Project144ExpiredChapter5Label>任务过期：144工程窗口关闭</LastAutumn_Project144ExpiredChapter5Label>
+  <LastAutumn_Project144ExpiredChapter5Text>随着第五章超级暴风雪降临，144 号工程的决战窗口已经彻底关闭，任务自动失效。</LastAutumn_Project144ExpiredChapter5Text>
+  <LastAutumn_Project144ExpiredChapter5AcceptedText>随着第五章超级暴风雪降临，你已接取的 144 号工程行动逾期未能完成，行动强制失败并扣除合作方好感度 {0} 点。</LastAutumn_Project144ExpiredChapter5AcceptedText>
+  <LastAutumn_Project144ExpiredChapter5SkippedText>随着第五章超级暴风雪降临，144 号工程的战局已在你的缺席下落幕：起义军突袭惨败，窗口期彻底关闭。</LastAutumn_Project144ExpiredChapter5SkippedText>
+
+  <!-- Entry Briefings (A / B / C1 / C2) -->
+  <LastAutumn_Project144EntryBriefingALabel>王国战地密令：144工程伏击</LastAutumn_Project144EntryBriefingALabel>
+  <LastAutumn_Project144EntryBriefingAText>你的小队已进入 144 号工程，鼠族王国司令部立即发来战场纪律要求：\n\n1. 绝对禁火令：短时间准备后起义军将杀入营地。在王国发出总攻信号前，即使遭到起义军攻击也绝不可还手（请立即关闭殖民者的自动攻击并规避火力）！任何还手都会扣除王国好感并削减任务贡献，若导致王国翻脸将立刻失败。\n2. 严禁伤害驻军与设施：不得攻击 144 驻军，也不得破坏或骇入任何王国电台与建筑。\n3. 守住驻军：信号响起后，配合王国钻地伏击军全歼起义军，并务必保住至少一名 144 驻军存活！\n\n注意：胜负结算前无法重组远行队；全员提前撤离将直接失败。</LastAutumn_Project144EntryBriefingAText>
 
   <LastAutumn_Project144EntryBriefingLabel>起义军现场情报：144工程</LastAutumn_Project144EntryBriefingLabel>
-  <LastAutumn_Project144EntryBriefingText>你的小队已进入 144 号工程，鼠族起义军立即发来了现场简报：\n\n1. 死人开关：驻守此地的王国守军中，有一名随身佩戴着直连中央能量塔的“死人开关”。一旦该守军死亡，或开关从其身上被卸下，炸药会立刻引爆并彻底炸毁能量塔，行动也将功亏一篑。请务必找出并设法活捉或控制该目标。\n\n2. 王国通讯电台：营地内架设有多台王国通讯电台。如果在起义军发动进攻时仍有电台正常运行，守军便会立即向王都求援，暴露你的参与、导致鼠族王国转为敌对并招来王国钻地援军。\n\n3. 突袭在即：起义军突击队将在短暂准备后发起总攻。\n\n注意：在成功占领 144 号工程前无法重组远行队；若所有殖民者提前从地图边缘撤离，任务将直接失败。</LastAutumn_Project144EntryBriefingText>
+  <LastAutumn_Project144EntryBriefingText>你的小队已进入 144 号工程，鼠族起义军立即发来了现场简报：\n\n1. 死人开关：驻守此地的王国守军中，有一名随身佩戴着直连中央能量塔的“死人开关”。一旦该守军死亡或开关从其身上卸下，能量塔会立刻自爆、行动彻底失败。请务必将其击倒而非击杀。\n2. 4 座外哨电台与固定王国伏击：无论电台是否被摧毁，起义军发动总攻后王国伏击军都必然钻地增援！但每提前破坏或骇入 1 座电台，就能显著延缓伏击抵达时间并削弱其兵力（最多削弱 40%）。\n3. 突袭倒计时：起义军主力将在准备时间结束后发动总攻，请确保至少一名起义军存活并全歼守军与王国伏击军。\n\n注意：胜负结算前无法重组远行队；全员提前撤离将直接失败。</LastAutumn_Project144EntryBriefingText>
 
+  <LastAutumn_Project144EntryBriefingC1Label>起义军绝密简报：反包围演戏阶段</LastAutumn_Project144EntryBriefingC1Label>
+  <LastAutumn_Project144EntryBriefingC1Text>你的小队已伪装进入 144 号工程，起义军加密频道发来行动指令：\n\n1. 伪装与禁火：短时间准备后，起义军第一批诱饵小队将进场引蛇出洞。在王国钻地伏击军出现前，绝不可攻击诱饵起义军（请提前关闭自动攻击），也不可提前攻击 144 驻军或破坏设施！\n2. 严禁提前反水：若在伏击军入场前就提前攻击 144 驻军，虽仍可强行打赢，但会打草惊蛇并失去丰厚的反包围额外嘉奖。\n3. 静待反包围：王国伏击军破土后，起义军第二批主力将立即从四面杀入。届时全力歼灭全部王国伏击军与剩余驻军即可大获全胜！</LastAutumn_Project144EntryBriefingC1Text>
+
+  <LastAutumn_Project144EntryBriefingC2Label>王国绝密暗令：内应剿匪阶段</LastAutumn_Project144EntryBriefingC2Label>
+  <LastAutumn_Project144EntryBriefingC2Text>你的小队已潜入 144 号工程，王国暗线立即传回指令：\n\n1. 严禁攻击驻军与设施：144 驻军已接到暗令不会主动攻击你。绝不可攻击驻军，也绝不可破坏或骇入任何王国电台与建筑，违者将招致严厉好感惩罚甚至直接任务失败！\n2. 强敌压境：本次起义军主力兵力极其庞大，仅凭 144 驻军与伏击军无法挡住。在王国信号发出前，你可自由选择是否提前与起义军开火，不会影响王国行动。\n3. 信号与决战：王国发出总攻信号并派出钻地伏击军后，全力配合王国歼灭全部起义军，并务必保住至少一名 144 驻军存活！</LastAutumn_Project144EntryBriefingC2Text>
+
+  <!-- Combat Warnings & Discipline -->
   <LastAutumn_Project144CaughtTamperingMsg>警告：{0}看到了{1}的破解或破坏行为！鼠族王国好感度下降 {2} 点。</LastAutumn_Project144CaughtTamperingMsg>
+  <LastAutumn_Project144HoldFireViolatedMsg>违反禁火令！在王国发出总攻信号前不得攻击起义军，鼠族王国好感度下降 {0} 点！</LastAutumn_Project144HoldFireViolatedMsg>
+  <LastAutumn_Project144SabotageForbiddenMsg>违抗王国指令！不得破坏或骇入 144 号工程设施，鼠族王国好感度下降 {0} 点！</LastAutumn_Project144SabotageForbiddenMsg>
+  <LastAutumn_Project144C2DefenderAttackMsg>严重违纪！内应行动期间严禁攻击 144 号工程驻军，鼠族王国额外扣除好感度 {0} 点！</LastAutumn_Project144C2DefenderAttackMsg>
 
-  <LastAutumn_Project144AssaultExposedLabel>鼠族王国已察觉！援军即将抵达</LastAutumn_Project144AssaultExposedLabel>
-  <LastAutumn_Project144AssaultExposedText>鼠族起义军已对 144 号工程发动总攻！\n\n由于场内仍有 {0} 台王国通讯电台未被摧毁或破解，守军在遇袭瞬间发出了求援信号，鼠族王国已经察觉起义军的计划与你的参与。鼠族王国已转为敌对，王国钻地援军即将抵达！</LastAutumn_Project144AssaultExposedText>
+  <!-- Combat Phase Letters -->
+  <LastAutumn_Project144RebelsArrivedALabel>起义军突入 144 工程（保持静默！）</LastAutumn_Project144RebelsArrivedALabel>
+  <LastAutumn_Project144RebelsArrivedAText>鼠族起义军主力已冲入 144 号工程！\n\n在王国发出总攻信号前，严禁对起义军开火还手，请先稳住阵脚、避开火力，静候伏击信号！</LastAutumn_Project144RebelsArrivedAText>
 
-  <LastAutumn_Project144AssaultStartedLabel>起义军发动进攻</LastAutumn_Project144AssaultStartedLabel>
-  <LastAutumn_Project144AssaultStartedText>鼠族起义军突击队已从外围杀入 144 号工程！由于场内所有王国通讯电台均已失效，守军无法呼叫援军。协助起义军消灭或制服全部守军，同时务必确保携带死人开关的守军存活且未被卸下开关！</LastAutumn_Project144AssaultStartedText>
+  <LastAutumn_Project144RebelsArrivedC1Wave1Label>起义军诱饵小队入场</LastAutumn_Project144RebelsArrivedC1Wave1Label>
+  <LastAutumn_Project144RebelsArrivedC1Wave1Text>起义军第一批诱饵小队已杀入 144 号工程吸引火力！\n\n请继续按兵不动，切勿向诱饵小队还手，也切勿提前攻击 144 驻军，静待王国钻地伏击军落入圈套。</LastAutumn_Project144RebelsArrivedC1Wave1Text>
 
-  <LastAutumn_Project144TunnelIncomingLabel>鼠族王国钻地援军抵达</LastAutumn_Project144TunnelIncomingLabel>
-  <LastAutumn_Project144TunnelIncomingText>大地剧烈震动！鼠族王国的钻地袭击援军正在从地下突破进入144工程！</LastAutumn_Project144TunnelIncomingText>
+  <LastAutumn_Project144RebelsArrivedC2Label>起义军庞大主力突入 144 工程</LastAutumn_Project144RebelsArrivedC2Label>
+  <LastAutumn_Project144RebelsArrivedC2Text>规模惊人的鼠族起义军加强主力已从多个方向杀入 144 号工程！\n\n切勿伤害 144 驻军或设施；你可以等待王国伏击信号，或立即抢先与起义军交火为驻军分担压力！</LastAutumn_Project144RebelsArrivedC2Text>
+
+  <LastAutumn_Project144SignalALabel>王国总攻信号：解除禁火，伏击合围！</LastAutumn_Project144SignalALabel>
+  <LastAutumn_Project144SignalAText>鼠族王国司令部发出总攻信号！钻地伏击军正在破土而出，禁火令正式解除！\n\n立刻全力歼灭所有起义军，并保住至少一名 144 驻军存活！</LastAutumn_Project144SignalAText>
+
+  <LastAutumn_Project144SignalC1Label>王国伏击军正在破土而出！</LastAutumn_Project144SignalC1Label>
+  <LastAutumn_Project144SignalC1Text>鼠族王国上钩了！钻地伏击军正在从地下突破进入 144 号工程！起义军第二批主力将在伏击军出洞后立刻展开四面反包围，准备反水决战！</LastAutumn_Project144SignalC1Text>
+
+  <LastAutumn_Project144SignalC2Label>王国暗线信号：立刻反水，全面剿匪！</LastAutumn_Project144SignalC2Label>
+  <LastAutumn_Project144SignalC2Text>王国加密频道传来总攻密令：“开始攻击起义军！”\n\n王国钻地伏击军正在破土而出，起义军已彻底察觉你的背叛并永久转为敌对。立刻全力协同王国剿灭全部起义军，绝不可让 144 驻军全灭！</LastAutumn_Project144SignalC2Text>
+
+  <LastAutumn_Project144C1PrematureBetrayalLabel>提前反水：伪装暴露！</LastAutumn_Project144C1PrematureBetrayalLabel>
+  <LastAutumn_Project144C1PrematureBetrayalText>你在王国伏击军落网前就提前攻击了 144 驻军！王国立刻察觉了你的背叛并转为敌对，伏击军与起义军主力正紧急投入战场。\n\n打赢后你仍将站在起义军一方，但反包围的额外丰厚嘉奖已无法获得。</LastAutumn_Project144C1PrematureBetrayalText>
+
+  <LastAutumn_Project144C1Wave2EncirclementLabel>反包围开始！起义军主力杀入！</LastAutumn_Project144C1Wave2EncirclementLabel>
+  <LastAutumn_Project144C1Wave2EncirclementText>起义军第二批主力已从多个方向冲入 144 号工程，成功将王国伏击军反包围！\n\n鼠族王国已正式与你敌对。任务目标已更新：彻底消灭所有王国伏击军与剩余 144 驻军！</LastAutumn_Project144C1Wave2EncirclementText>
+
+  <LastAutumn_Project144AssaultExposedLabel>起义军发动总攻！王国伏击军即将抵达</LastAutumn_Project144AssaultExposedLabel>
+  <LastAutumn_Project144AssaultExposedText>鼠族起义军已对 144 号工程发动总攻！\n\n由于场内仍有 {0} 台王国通讯电台完好，王国钻地伏击军将以满编兵力火速抵达，且鼠族王国已彻底与你转为敌对！</LastAutumn_Project144AssaultExposedText>
+
+  <LastAutumn_Project144AssaultStartedWeakenedAmbushLabel>起义军发动总攻！王国伏击军已被削弱</LastAutumn_Project144AssaultStartedWeakenedAmbushLabel>
+  <LastAutumn_Project144AssaultStartedWeakenedAmbushText>鼠族起义军已对 144 号工程发动总攻，鼠族王国已正式转为敌对！\n\n得益于你提前瘫痪了 {0} 座外哨电台，王国钻地伏击军的抵达时间被拖延至 {1} 后，且预计兵力削弱了约 {2}%。请尽快压制守军，准备迎战伏击军并保住携带死人开关的目标！</LastAutumn_Project144AssaultStartedWeakenedAmbushText>
+
+  <LastAutumn_Project144TunnelIncomingLabel>鼠族王国钻地伏击军抵达</LastAutumn_Project144TunnelIncomingLabel>
+  <LastAutumn_Project144TunnelIncomingText>大地剧烈震动！鼠族王国的钻地伏击军正在从地下突破进入 144 号工程！</LastAutumn_Project144TunnelIncomingText>
+
+  <!-- Victory Letters -->
+  <LastAutumn_Project144VictoryALabel>144工程伏击胜利</LastAutumn_Project144VictoryALabel>
+  <LastAutumn_Project144VictoryAText>突袭 144 号工程的起义军主力已被彻底剿灭，且 144 驻军成功生还！\n\n鼠族王国对你的纪律与战功予以嘉奖：+{0} 王国贡献、+{1} 鼠族王国好感度。鼠族起义军主力遭受重创并已永久与你敌对。\n\n现在可以重组远征队返回基地。</LastAutumn_Project144VictoryAText>
+  <LastAutumn_Project144VictoryAViolatedText>突袭 144 号工程的起义军主力已被剿灭，144 驻军得以保全。\n\n由于你在信号发出前曾违反禁火纪律，司令部将本次贡献嘉奖减半：+{0} 王国贡献、+{1} 鼠族王国好感度。鼠族起义军已永久与你敌对。\n\n现在可以重组远征队返回基地。</LastAutumn_Project144VictoryAViolatedText>
 
   <LastAutumn_Project144VictoryLabel>144工程攻占成功</LastAutumn_Project144VictoryLabel>
-  <LastAutumn_Project144VictoryText>144工程的全部守军及王国援军（如有）均已被击杀、击倒或囚禁，起义军成功夺取了能量塔！\n\n现在你可以自由洗劫库存物资，并在准备就绪后重组远征队离开。鼠族起义军好感度提升 {0} 点。\n\n警告：在你离开地图前，死人开关依然处于激活状态——切勿让携带者死亡或将开关从其身上剥下！</LastAutumn_Project144VictoryText>
+  <LastAutumn_Project144VictoryText>144 工程的全部守军及王国钻地伏击军均已被彻底清除，起义军成功夺取了能量塔！\n\n鼠族起义军好感度提升 {0} 点，一批起义军补给空投已发往你的主基地，且现在你可以自由洗劫北仓库的两枚能量塔核心与库存物资。\n\n警告：在你离开地图前，死人开关依然处于激活状态——切勿让携带者死亡或将开关从其身上剥下！</LastAutumn_Project144VictoryText>
 
+  <LastAutumn_Project144VictoryC1FullLabel>反包围大捷：王国伏击军全军覆没！</LastAutumn_Project144VictoryC1FullLabel>
+  <LastAutumn_Project144VictoryC1FullText>完美的反包围战！你沉着演戏将王国钻地伏击军引入陷阱，并配合起义军主力将其连同 144 驻军一举全歼！\n\n起义军对你感激涕零：好感度大幅提升 {0} 点，一批丰厚的高价值起义军嘉奖物资已空投至你的主基地，且北仓库的两枚能量塔核心与库存全部归你所有！\n\n现在可以重组远征队满载而归。</LastAutumn_Project144VictoryC1FullText>
+
+  <LastAutumn_Project144VictoryC1PrematureLabel>144工程攻占成功（提前反水）</LastAutumn_Project144VictoryC1PrematureLabel>
+  <LastAutumn_Project144VictoryC1PrematureText>尽管你在伏击军落网前便提前暴露反水，但你与起义军最终仍清除了全部王国部队并夺取了 144 号工程！\n\n起义军按常规行动发放嘉奖：好感度提升 {0} 点，并向你的主基地空投了常规补给（未能触发完整反包围的额外重赏），北仓库的两枚能量塔核心与库存归你所有。</LastAutumn_Project144VictoryC1PrematureText>
+
+  <LastAutumn_Project144VictoryC2Label>内应剿匪大捷：起义军主力覆灭！</LastAutumn_Project144VictoryC2Label>
+  <LastAutumn_Project144VictoryC2Text>你成功潜伏至最后关头并配合王国钻地伏击军击溃了规模空前的起义军主力，同时保住了 144 号工程驻军！\n\n鼠族王国兑现承诺，对你过往与起义军的往来一笔勾销并颁发重赏：+{0} 王国贡献、+{1} 鼠族王国好感度！鼠族起义军已彻底覆灭并永久与你敌对。\n\n现在可以重组远征队返回基地。</LastAutumn_Project144VictoryC2Text>
+
+  <!-- Failure Letters -->
   <LastAutumn_Project144FailTowerDestroyedLabel>能量塔被炸毁！</LastAutumn_Project144FailTowerDestroyedLabel>
-  <LastAutumn_Project144FailTowerDetachedText>死人开关离开了携带者的身体，瞬间引爆并彻底炸毁了144工程的中央能量塔！\n\n起义军的努力功亏一篑，任务失败，鼠族起义军好感度下降 {0} 点。你可以在地图安全时重组远征队，或通过地图边界离开。</LastAutumn_Project144FailTowerDetachedText>
-  <LastAutumn_Project144FailTowerCarrierDeadText>携带死人开关的鼠族已经死亡，开关瞬间引爆并彻底炸毁了144工程的中央能量塔！\n\n起义军的努力功亏一篑，任务失败，鼠族起义军好感度下降 {0} 点。你可以在地图安全时重组远征队，或通过地图边界离开。</LastAutumn_Project144FailTowerCarrierDeadText>
-  <LastAutumn_Project144PostVictoryDetachedText>在你离开144工程前，死人开关离开了携带者的身体，瞬间引爆并炸毁了中央能量塔！</LastAutumn_Project144PostVictoryDetachedText>
-  <LastAutumn_Project144PostVictoryCarrierDeadText>在你离开144工程前，携带死人开关的鼠族死亡，开关瞬间引爆并炸毁了中央能量塔！</LastAutumn_Project144PostVictoryCarrierDeadText>
+  <LastAutumn_Project144FailTowerDetachedText>死人开关离开了携带者的身体，瞬间引爆并彻底炸毁了 144 工程的中央能量塔！\n\n起义军的努力功亏一篑，任务失败，鼠族起义军好感度下降 {0} 点。你可以在地图安全时重组远征队离开。</LastAutumn_Project144FailTowerDetachedText>
+  <LastAutumn_Project144FailTowerCarrierDeadText>携带死人开关的鼠族已经死亡，开关瞬间引爆并彻底炸毁了 144 工程的中央能量塔！\n\n起义军的努力功亏一篑，任务失败，鼠族起义军好感度下降 {0} 点。你可以在地图安全时重组远征队离开。</LastAutumn_Project144FailTowerCarrierDeadText>
+  <LastAutumn_Project144PostVictoryDetachedText>在你离开 144 工程前，死人开关离开了携带者的身体，瞬间引爆并炸毁了中央能量塔！</LastAutumn_Project144PostVictoryDetachedText>
+  <LastAutumn_Project144PostVictoryCarrierDeadText>在你离开 144 工程前，携带死人开关的鼠族死亡，开关瞬间引爆并炸毁了中央能量塔！</LastAutumn_Project144PostVictoryCarrierDeadText>
 
   <LastAutumn_Project144FailRebelsWipedLabel>任务失败：起义军全军覆没</LastAutumn_Project144FailRebelsWipedLabel>
-  <LastAutumn_Project144FailRebelsWipedText>参与进攻144工程的起义军部队已全部战死或倒地，本次行动失败。\n\n鼠族起义军好感度下降 {0} 点。你可以在地图安全时重组远征队，或通过地图边界离开。</LastAutumn_Project144FailRebelsWipedText>
+  <LastAutumn_Project144FailRebelsWipedText>参与 144 号工程战斗的起义军部队已全部战死或倒地，本次行动失败。\n\n鼠族起义军好感度下降 {0} 点。你可以在地图安全时重组远征队，或通过地图边界离开。</LastAutumn_Project144FailRebelsWipedText>
 
-  <LastAutumn_Project144FailAbandonedLabel>任务失败：提前撤离144工程</LastAutumn_Project144FailAbandonedLabel>
-  <LastAutumn_Project144FailAbandonedText>你的所有殖民者在攻占成功前便离开了144工程，任务失败。鼠族起义军好感度下降 {0} 点。</LastAutumn_Project144FailAbandonedText>
+  <LastAutumn_Project144FailDefendersWipedLabel>任务失败：144 驻军全军覆没</LastAutumn_Project144FailDefendersWipedLabel>
+  <LastAutumn_Project144FailDefendersWipedAText>144 号工程的王国驻军已全部战死或倒地，起义军趁势夺取了阵地，王国伏击行动宣告失败！\n\n鼠族王国对你的协防失职极为震怒，好感度下降 {0} 点。你可以在地图安全时重组远征队离开。</LastAutumn_Project144FailDefendersWipedAText>
+  <LastAutumn_Project144FailDefendersWipedC2Text>144 号工程的王国驻军已被加强版起义军彻底击溃，内应剿匪行动彻底失败！\n\n鼠族起义军已永久与你敌对，鼠族王国亦因行动失利扣除你的好感度 {0} 点。你可以在地图安全时重组远征队离开。</LastAutumn_Project144FailDefendersWipedC2Text>
 
-  <LastAutumn_Project144StatusVictory>144工程已攻占（已允许重组远征队）</LastAutumn_Project144StatusVictory>
-  <LastAutumn_Project144StatusFailed>144工程洗劫失败</LastAutumn_Project144StatusFailed>
-  <LastAutumn_Project144StatusReinforcementCountdown>鼠族王国钻地援军抵达倒计时：{0}</LastAutumn_Project144StatusReinforcementCountdown>
+  <LastAutumn_Project144FailKingdomHostileLabel>任务失败：鼠族王国已转为敌对</LastAutumn_Project144FailKingdomHostileLabel>
+  <LastAutumn_Project144FailKingdomHostileText>战斗期间你与鼠族王国的关系恶化至敌对状态，王国立即中止了合作并将你的部队视为敌人，本次 144 号工程任务失败！</LastAutumn_Project144FailKingdomHostileText>
+
+  <LastAutumn_Project144FailRebelsHostileLabel>任务失败：鼠族起义军已转为敌对</LastAutumn_Project144FailRebelsHostileLabel>
+  <LastAutumn_Project144FailRebelsHostileText>战斗期间你与鼠族起义军的关系恶化至敌对状态，联合作战彻底破裂，本次 144 号工程任务失败！</LastAutumn_Project144FailRebelsHostileText>
+
+  <LastAutumn_Project144FailAbandonedLabel>任务失败：提前撤离 144 工程</LastAutumn_Project144FailAbandonedLabel>
+  <LastAutumn_Project144FailAbandonedText>你的所有殖民者在行动成功前便撤离了 144 号工程，任务失败，鼠族起义军好感度下降 {0} 点。</LastAutumn_Project144FailAbandonedText>
+  <LastAutumn_Project144FailAbandonedKingdomText>你的所有殖民者在行动成功前便擅自撤离了 144 号工程，任务失败，鼠族王国好感度下降 {0} 点。</LastAutumn_Project144FailAbandonedKingdomText>
+
+  <!-- Status & Alerts -->
+  <LastAutumn_Project144StatusVictory>144工程战斗胜利（已允许重组远征队）</LastAutumn_Project144StatusVictory>
+  <LastAutumn_Project144StatusFailed>144工程行动失败</LastAutumn_Project144StatusFailed>
+  <LastAutumn_Project144StatusReinforcementCountdown>王国钻地伏击军抵达倒计时：{0}</LastAutumn_Project144StatusReinforcementCountdown>
   <LastAutumn_Project144StatusAssaultCountdown>距离起义军发动进攻：{0}｜未失效王国电台：{1}/4</LastAutumn_Project144StatusAssaultCountdown>
-  <LastAutumn_Project144StatusAssaultActive>起义军正在进攻144工程</LastAutumn_Project144StatusAssaultActive>
+  <LastAutumn_Project144StatusAssaultActive>起义军正在进攻 144 工程</LastAutumn_Project144StatusAssaultActive>
+  <LastAutumn_Project144StatusPrepCountdown>距离起义军抵达 144 工程：{0}</LastAutumn_Project144StatusPrepCountdown>
+  <LastAutumn_Project144StatusHoldFireAwaitingSignal>严格禁火中：等待王国总攻信号</LastAutumn_Project144StatusHoldFireAwaitingSignal>
+  <LastAutumn_Project144StatusAwaitingSignalC2>内应潜伏中：等待王国伏击信号（勿伤驻军/设施）</LastAutumn_Project144StatusAwaitingSignalC2>
+  <LastAutumn_Project144StatusC1AmbushIncoming>王国伏击军正在钻地抵达，等待起义军第二批主力反包围</LastAutumn_Project144StatusC1AmbushIncoming>
+  <LastAutumn_Project144StatusC1CounterAttack>反包围激战中：歼灭全部王国伏击军与剩余驻军</LastAutumn_Project144StatusC1CounterAttack>
+  <LastAutumn_Project144StatusCombatActive>总攻信号已发出：全力歼灭全部起义军</LastAutumn_Project144StatusCombatActive>
 
-  <LastAutumn_Project144ReinforcementAlertLabel>鼠族王国发现了起义军的计划和你在其中的参与，准备派出援军 ({0})</LastAutumn_Project144ReinforcementAlertLabel>
-  <LastAutumn_Project144ReinforcementAlertDesc>由于进攻开始时仍有王国通讯电台正常运行，鼠族王国发现了起义军的计划和你在其中的参与。王国钻地援军将在 {0} 后抵达144工程。</LastAutumn_Project144ReinforcementAlertDesc>
+  <LastAutumn_Project144ReinforcementAlertLabel>王国钻地伏击军即将抵达 ({0})</LastAutumn_Project144ReinforcementAlertLabel>
+  <LastAutumn_Project144ReinforcementAlertDesc>鼠族王国钻地伏击军将在 {0} 后破土进入 144 号工程，请做好迎战准备。</LastAutumn_Project144ReinforcementAlertDesc>
 
-  <LastAutumn_Project144AssaultAlertLabel>距离起义军进攻144工程：{0}</LastAutumn_Project144AssaultAlertLabel>
-  <LastAutumn_Project144AssaultAlertDesc>鼠族起义军突击队将在 {0} 后对144工程发动进攻。\n\n当前仍有 {1}/4 台王国通讯电台在运行。务必在进攻开始前摧毁或骇入全部4台电台，否则将触发鼠族王国钻地援军与巨额好感度惩罚。</LastAutumn_Project144AssaultAlertDesc>
+  <LastAutumn_Project144AssaultAlertLabel>距离起义军进攻 144 工程：{0}</LastAutumn_Project144AssaultAlertLabel>
+  <LastAutumn_Project144AssaultAlertDesc>鼠族起义军突击队将在 {0} 后对 144 工程发动进攻。\n\n当前仍有 {1}/4 台王国通讯电台在运行。王国伏击军必定会来增援，但每提前摧毁或骇入 1 台电台，都能延缓伏击抵达时间并削弱其兵力。</LastAutumn_Project144AssaultAlertDesc>
+
+  <LastAutumn_Project144PrepAlertLabel>距离起义军抵达 144 工程：{0}</LastAutumn_Project144PrepAlertLabel>
+  <LastAutumn_Project144PrepAlertDescA>鼠族起义军将在 {0} 后杀入 144 工程。请抓紧部署防线并提前关闭殖民者自动攻击：在王国发出总攻信号前严禁还手！</LastAutumn_Project144PrepAlertDescA>
+  <LastAutumn_Project144PrepAlertDescC1>起义军第一批诱饵小队将在 {0} 后进场。请关闭自动攻击，伏击军破土前切勿向起义军还手，也切勿提前攻击 144 驻军！</LastAutumn_Project144PrepAlertDescC1>
+  <LastAutumn_Project144PrepAlertDescC2>起义军加强主力将在 {0} 后杀入 144 工程。严禁攻击驻军或破坏设施，准备配合王国信号展开围剿！</LastAutumn_Project144PrepAlertDescC2>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevProject144Menu>144 工程测试...</LastAutumn_DevProject144Menu>
+  <LastAutumn_DevProject144TriggerA>触发 144 入口 A（纯王国伏击）</LastAutumn_DevProject144TriggerA>
+  <LastAutumn_DevProject144TriggerB>触发 144 入口 B（纯起义军突袭）</LastAutumn_DevProject144TriggerB>
+  <LastAutumn_DevProject144TriggerC>触发 144 入口 C（双边并发 + C1/C2 切换）</LastAutumn_DevProject144TriggerC>
+  <LastAutumn_DevProject144TriggerD>触发 144 入口 D（自动跳过简报）</LastAutumn_DevProject144TriggerD>
+  <LastAutumn_DevProject144PrintFlags>打印全部 144 持久化存档标记</LastAutumn_DevProject144PrintFlags>
 </LanguageData>
