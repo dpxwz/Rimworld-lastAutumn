@@ -4,4 +4,9 @@
     <defName>LastAutumn_RebelQuestKingdomSuspicion</defName>
     <label>suspected of contacting the Ratkin Rebel Army</label>
   </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_RebelContactCutOffHostile</defName>
+    <label>cut off the Ratkin Rebel Army's first transmission</label>
+  </HistoryEventDef>
 </Defs>

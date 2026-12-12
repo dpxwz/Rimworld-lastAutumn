@@ -223,6 +223,7 @@ public static class LastAutumnDefs
     public static HistoryEventDef LastAutumn_Project144FacilitySabotage;
     public static HistoryEventDef LastAutumn_Project144ExpiredPenalty;
     public static HistoryEventDef LastAutumn_RebelQuestKingdomSuspicion;
+    public static HistoryEventDef LastAutumn_RebelContactCutOffHostile;
     public static ThingDef LastAutumn_Lockpick;
     public static ThingDef LastAutumn_ResearchManual;
     public static ThingDef LastAutumn_SupplyCrate;

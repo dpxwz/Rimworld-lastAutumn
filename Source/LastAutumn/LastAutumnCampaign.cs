@@ -1385,6 +1385,11 @@ public sealed class LastAutumnCampaign : GameComponent
             if (!rebelDeliveryIssued && rebelDeliveryTick < 0)
                 rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
         }
+        else if (choice == RebelContactChoice.CutOff)
+        {
+            LockRebelsPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_RebelContactCutOffHostile);
+            Messages.Message("LastAutumn_RebelContactCutOffHostileMessage".Translate(), MessageTypeDefOf.NegativeEvent);
+        }
     }
     internal PendingKingdomSpecialComms GetOrScheduleActiveSpecialComms()
     {
@@ -1919,6 +1924,9 @@ public sealed class LastAutumnCampaign : GameComponent
 
         if (rebelContactChoice == RebelContactChoice.Accepted && !rebelDeliveryIssued && rebelDeliveryTick < 0)
             rebelDeliveryTick = Find.TickManager.TicksGame + RebelDeliveryDelayTicks;
+
+        if (rebelContactChoice == RebelContactChoice.CutOff && !rebelPermanentlyHostileToPlayer)
+            LockRebelsPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_RebelContactCutOffHostile);
 
         if (rebelContactChoice == RebelContactChoice.Accepted || rebelDeliveryIssued ||
             ghostParcelIssued || grayAccompliceIssued || blindSpotRelayIssued ||
