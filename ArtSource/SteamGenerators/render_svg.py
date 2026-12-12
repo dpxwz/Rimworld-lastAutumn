@@ -126,65 +126,28 @@ def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 
 def build_preview(img2x2_path: Path, img1x1_path: Path, out_path: Path) -> None:
-    # Build a RimWorld-style inspection board showing:
-    # 1. Both sprites on a shared 128px RimWorld soil/floor tile grid (1:1 scale)
-    # 2. A 2x zoomed detail view of the 1x1 sprite and dark/light background check
-    im2 = Image.open(img2x2_path).convert("RGBA")
-    im1 = Image.open(img1x1_path).convert("RGBA")
-
-    w, h = 1120, 620
-    canvas = Image.new("RGBA", (w, h), (31, 30, 26, 255))
+    large = Image.open(img2x2_path).convert("RGBA")
+    small = Image.open(img1x1_path).convert("RGBA")
+    canvas = Image.new("RGBA", (666, 408), "#25292a")
     draw = ImageDraw.Draw(canvas)
+    draw.text((24, 16), "蒸汽发电机    2×2  /  1×1", font=load_font(24), fill="#e2e6e5")
 
-    f_title = load_font(30)
-    f_sub = load_font(18)
-    f_small = load_font(15)
+    def panel(x, y, tile, ground, line):
+        draw.rectangle((x, y, x + 3 * tile, y + 2 * tile), fill=ground)
+        for i in range(4):
+            draw.line((x + tile*i, y, x + tile*i, y + tile*2), fill=line)
+        for i in range(3):
+            draw.line((x, y + tile*i, x + tile*3, y + tile*i), fill=line)
+        for sprite, cells, offset in ((large, 2, 0), (small, 1, 2)):
+            size = cells * tile
+            canvas.alpha_composite(sprite.resize((size, size), Image.Resampling.LANCZOS),
+                                   (x + offset * tile, y + (2 - cells) * tile))
 
-    draw.text((36, 22), "蒸汽发电机 SVG 美术素材预览 (2×2 & 1×1)", fill=(228, 212, 166, 255), font=f_title)
-    draw.text((860, 32), "128 px/格 · 暗黄蒸汽朋克", fill=(166, 152, 118, 255), font=f_small)
-
-    # Panel 1: 2x2 on 3x3 RimWorld tile grid (128px per tile -> 384x384)
-    p1x, p1y, tile = 36, 84, 128
-    g_w = tile * 3
-    draw.rectangle([p1x, p1y, p1x + g_w, p1y + g_w], fill=(122, 114, 94, 255))
-    for i in range(4):
-        draw.line([(p1x + i * tile, p1y), (p1x + i * tile, p1y + g_w)], fill=(144, 135, 112, 255), width=1)
-        draw.line([(p1x, p1y + i * tile), (p1x + g_w, p1y + i * tile)], fill=(144, 135, 112, 255), width=1)
-    # Place 2x2 centered across 2x2 tiles (offset half a tile)
-    canvas.alpha_composite(im2, (p1x + tile // 2, p1y + tile // 2))
-    draw.rectangle([p1x, p1y, p1x + g_w, p1y + g_w], outline=(78, 72, 58, 255), width=2)
-    draw.text((p1x + 92, p1y + g_w + 18), "大型蒸汽发电机 (2×2)", fill=(228, 212, 166, 255), font=f_sub)
-    draw.text((p1x + 136, p1y + g_w + 46), "256 × 256 px", fill=(166, 152, 118, 255), font=f_small)
-
-    # Panel 2: 1x1 on 3x3 RimWorld tile grid (exact same tile scale!)
-    p2x, p2y = p1x + g_w + 28, 84
-    draw.rectangle([p2x, p2y, p2x + g_w, p2y + g_w], fill=(122, 114, 94, 255))
-    for i in range(4):
-        draw.line([(p2x + i * tile, p2y), (p2x + i * tile, p2y + g_w)], fill=(144, 135, 112, 255), width=1)
-        draw.line([(p2x, p2y + i * tile), (p2x + g_w, p2y + i * tile)], fill=(144, 135, 112, 255), width=1)
-    canvas.alpha_composite(im1, (p2x + tile, p2y + tile))
-    draw.rectangle([p2x, p2y, p2x + g_w, p2y + g_w], outline=(78, 72, 58, 255), width=2)
-    draw.text((p2x + 92, p2y + g_w + 18), "小型蒸汽发电机 (1×1)", fill=(228, 212, 166, 255), font=f_sub)
-    draw.text((p2x + 136, p2y + g_w + 46), "128 × 128 px (同格距)", fill=(166, 152, 118, 255), font=f_small)
-
-    # Panel 3: 1x1 zoomed 2x + snow terrain check
-    p3x, p3y = p2x + g_w + 28, 84
-    p3w = 248
-    # Top half: 2x zoomed 1x1 on dark slate floor
-    draw.rectangle([p3x, p3y, p3x + p3w, p3y + 248], fill=(64, 62, 56, 255))
-    im1_2x = im1.resize((216, 216), Image.Resampling.LANCZOS)
-    canvas.alpha_composite(im1_2x, (p3x + 16, p3y + 16))
-    draw.rectangle([p3x, p3y, p3x + p3w, p3y + 248], outline=(78, 72, 58, 255), width=2)
-    draw.text((p3x + 50, p3y + 254), "1×1 细节放大", fill=(208, 194, 152, 255), font=f_small)
-
-    # Bottom half: both on snow terrain (Last Autumn frost theme!)
-    snow_y = p3y + 284
-    draw.rectangle([p3x, snow_y, p3x + p3w, snow_y + 180], fill=(208, 212, 214, 255))
-    canvas.alpha_composite(im2.resize((128, 128), Image.Resampling.LANCZOS), (p3x + 12, snow_y + 26))
-    canvas.alpha_composite(im1.resize((72, 72), Image.Resampling.LANCZOS), (p3x + 158, snow_y + 58))
-    draw.rectangle([p3x, snow_y, p3x + p3w, snow_y + 180], outline=(78, 72, 58, 255), width=2)
-    draw.text((p3x + 56, snow_y + 188), "雪地实景对照", fill=(208, 194, 152, 255), font=f_small)
-
+    panel(24, 72, 128, "#817969", "#a59c8b")
+    panel(448, 72, 64, "#777367", "#989687")
+    panel(448, 224, 64, "#cdd2d5", "#b1b9bc")
+    for x, label in ((24, "贴图原尺寸 · 128 px/格"), (448, "原版发电机比例 · 64 px/格")):
+        draw.text((x, 363), label, font=load_font(17), fill="#c1c9c9")
     canvas.save(out_path, compress_level=8)
     print(f"Saved preview board -> {out_path}")
 
