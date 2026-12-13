@@ -253,6 +253,15 @@
   <LastAutumn_RequiresNonHostileKingdom>Available only when the Ratkin Kingdom is not hostile.</LastAutumn_RequiresNonHostileKingdom>
   <LastAutumn_KingdomRadioTitle>Ratkin Kingdom communications</LastAutumn_KingdomRadioTitle>
   <LastAutumn_KingdomRadioStatus>Current temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_RadioTelemetryTemp>TEMP {0}</LastAutumn_RadioTelemetryTemp>
+  <LastAutumn_RadioTelemetryLight>LIGHT -{0}</LastAutumn_RadioTelemetryLight>
+  <LastAutumn_RadioTelemetryGoodwill>GOODWILL {0}</LastAutumn_RadioTelemetryGoodwill>
+  <LastAutumn_RadioTelemetryContribution>CONTRIB {0}</LastAutumn_RadioTelemetryContribution>
+  <LastAutumn_RadioTelemetryConcealment>CONCEAL {0}</LastAutumn_RadioTelemetryConcealment>
+  <LastAutumn_RebelTelemetryLinkOnline>LINK ENCRYPTED</LastAutumn_RebelTelemetryLinkOnline>
+  <LastAutumn_RebelTelemetryLinkLost>LINK LOST</LastAutumn_RebelTelemetryLinkLost>
+  <LastAutumn_RebelTelemetryChannel>CHANNEL HOP-ENC</LastAutumn_RebelTelemetryChannel>
+  <LastAutumn_RebelTelemetrySweepClear>OVERSIGHT CLEAR</LastAutumn_RebelTelemetrySweepClear>
   <LastAutumn_KingdomRadioGreeting1>...Connection established. Go ahead.</LastAutumn_KingdomRadioGreeting1>
   <LastAutumn_KingdomRadioGreeting2>...Connection established. How is progress?</LastAutumn_KingdomRadioGreeting2>
   <LastAutumn_KingdomRadioGreeting3>...Connection established.</LastAutumn_KingdomRadioGreeting3>

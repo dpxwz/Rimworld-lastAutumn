@@ -65,25 +65,65 @@ public sealed class CompKingdomRadio : ThingComp
         Find.WindowStack.Add(new Dialog_KingdomRadio(this));
     }
 
-    internal static string BuildStatusText(Map map)
+    internal readonly struct KingdomRadioTelemetry
+    {
+        public readonly float TemperatureOffset;
+        public readonly float SkyLightLoss;
+        public readonly int? Goodwill;
+        public readonly int Contribution;
+        public readonly bool ConcealmentEnabled;
+        public readonly float Concealment;
+
+        public KingdomRadioTelemetry(
+            float temperatureOffset,
+            float skyLightLoss,
+            int? goodwill,
+            int contribution,
+            bool concealmentEnabled,
+            float concealment)
+        {
+            TemperatureOffset = temperatureOffset;
+            SkyLightLoss = skyLightLoss;
+            Goodwill = goodwill;
+            Contribution = contribution;
+            ConcealmentEnabled = concealmentEnabled;
+            Concealment = concealment;
+        }
+    }
+
+    internal static KingdomRadioTelemetry CollectTelemetry(Map map)
     {
         bool iceAgeActive = GameCondition_IceAge.IsActiveOn(map);
         float temperatureOffset = iceAgeActive ? Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset : 0f;
         float skyLightLoss = iceAgeActive ? 1f - IceAgeClimate.SkyGlowMultiplier : 0f;
         Faction kingdom = LastAutumnCampaign.FindKingdom();
-        string goodwill = kingdom?.PlayerGoodwill.ToString()
-            ?? (string)"LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
         LastAutumnCampaign campaign = Current.Game.GetComponent<LastAutumnCampaign>();
         LastAutumnConcealment concealment = Current.Game.GetComponent<LastAutumnConcealment>();
-        string concealmentText = concealment?.Enabled == true
-            ? concealment.Concealment.ToStringPercent("F1")
+
+        return new KingdomRadioTelemetry(
+            temperatureOffset,
+            skyLightLoss,
+            kingdom?.PlayerGoodwill,
+            campaign?.KingdomContribution ?? 0,
+            concealment?.Enabled == true,
+            concealment?.Concealment ?? 0f);
+    }
+
+    internal static string BuildStatusText(Map map)
+    {
+        KingdomRadioTelemetry telemetry = CollectTelemetry(map);
+        string goodwill = telemetry.Goodwill.HasValue
+            ? telemetry.Goodwill.Value.ToString()
+            : (string)"LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
+        string concealmentText = telemetry.ConcealmentEnabled
+            ? telemetry.Concealment.ToStringPercent("F1")
             : "-";
 
         return "LastAutumn_KingdomRadioStatus".Translate(
-            temperatureOffset.ToStringTemperatureOffset("F0"),
-            skyLightLoss.ToStringPercent("F1"),
+            telemetry.TemperatureOffset.ToStringTemperatureOffset("F0"),
+            telemetry.SkyLightLoss.ToStringPercent("F1"),
             goodwill,
-            campaign.KingdomContribution,
+            telemetry.Contribution,
             concealmentText);
     }
 

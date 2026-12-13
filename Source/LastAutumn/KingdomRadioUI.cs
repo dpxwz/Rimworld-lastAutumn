@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -33,9 +32,13 @@ public sealed class Dialog_KingdomRadio : Window
     private sealed class TerminalEntry
     {
         public EntryKind Kind;
+        public RadioEntrySource Source;
         public TextTone Tone;
+        public string Timestamp;
+        public string SenderTag;
         public string Text;
         public int GroupId;
+        public int OptionIndex;
         public string DisabledReason;
         public Action OnClick;
         public bool WasChosen;
@@ -83,22 +86,13 @@ public sealed class Dialog_KingdomRadio : Window
 
     // Interactive latest printed options: bright terminal blue (or purple/red for special comms).
     private static readonly Color ActiveOptionColor = new Color(0.36f, 0.72f, 1.00f);
-    private static readonly Color ActiveOptionHoverColor = new Color(0.64f, 0.87f, 1.00f);
-    private static readonly Color ActiveOptionHoverBgColor = new Color(0.16f, 0.42f, 0.72f, 0.28f);
-    private static readonly Color ActiveOptionAccentColor = new Color(0.36f, 0.72f, 1.00f, 0.95f);
     private static readonly Color ActiveOptionDisabledColor = new Color(0.38f, 0.48f, 0.58f);
 
     private static readonly Color PurpleOptionColor = new Color(0.80f, 0.54f, 1.00f);
-    private static readonly Color PurpleOptionHoverColor = new Color(0.92f, 0.76f, 1.00f);
-    private static readonly Color PurpleOptionHoverBgColor = new Color(0.48f, 0.22f, 0.72f, 0.30f);
-    private static readonly Color PurpleOptionAccentColor = new Color(0.80f, 0.54f, 1.00f, 0.95f);
     private static readonly Color PurpleExpiredOptionColor = new Color(0.46f, 0.38f, 0.54f);
     private static readonly Color PurpleExpiredChosenOptionColor = new Color(0.62f, 0.46f, 0.76f);
 
     private static readonly Color RedOptionColor = new Color(0.98f, 0.38f, 0.38f);
-    private static readonly Color RedOptionHoverColor = new Color(1.00f, 0.66f, 0.66f);
-    private static readonly Color RedOptionHoverBgColor = new Color(0.72f, 0.16f, 0.18f, 0.30f);
-    private static readonly Color RedOptionAccentColor = new Color(0.98f, 0.38f, 0.38f, 0.95f);
     private static readonly Color RedExpiredOptionColor = new Color(0.54f, 0.34f, 0.34f);
     private static readonly Color RedExpiredChosenOptionColor = new Color(0.78f, 0.42f, 0.42f);
 
@@ -112,11 +106,13 @@ public sealed class Dialog_KingdomRadio : Window
     private readonly CompKingdomRadio radioComp;
     private readonly Map map;
     private readonly List<TerminalEntry> entries = new List<TerminalEntry>();
+    private readonly List<RadioTelemetryItem> telemetryScratch = new List<RadioTelemetryItem>(5);
 
     private Vector2 scrollPosition;
     private bool scrollToBottomPending;
     private int nextOptionGroupId = 1;
     private int activeOptionGroupId;
+    private int activeOptionGroupCount;
 
     private int revealEntryIndex;
     private float revealCharProgress;
@@ -222,11 +218,14 @@ public sealed class Dialog_KingdomRadio : Window
             if (Widgets.ButtonInvisible(penaltyRect) && deferredAction == null)
             {
                 SoundDefOf.Click.PlayOneShotOnCamera();
+                string clickedLabel = penaltyLabel;
                 deferredAction = () =>
                 {
                     CompletePendingReveal();
                     InvalidateActiveOptions();
-                    AppendActivePenalties(addSeparatorBefore: true);
+                    AddSeparatorIfNeeded();
+                    AddTx(clickedLabel);
+                    AppendActivePenalties(addSeparatorBefore: false);
                 };
             }
             rightX = penaltyRect.x - 10f;
@@ -242,11 +241,67 @@ public sealed class Dialog_KingdomRadio : Window
         Text.Anchor = TextAnchor.UpperLeft;
     }
 
+    private void DrawTelemetryStrip(Rect stripRect)
+    {
+        CompKingdomRadio.KingdomRadioTelemetry telemetry = CompKingdomRadio.CollectTelemetry(map);
+        telemetryScratch.Clear();
+
+        telemetryScratch.Add(new RadioTelemetryItem(
+            "LastAutumn_RadioTelemetryTemp".Translate(telemetry.TemperatureOffset.ToStringTemperatureOffset("F0")),
+            TextNormalColor));
+
+        telemetryScratch.Add(new RadioTelemetryItem(
+            "LastAutumn_RadioTelemetryLight".Translate(telemetry.SkyLightLoss.ToStringPercent("F1")),
+            TextNormalColor));
+
+        string goodwillValue = telemetry.Goodwill.HasValue
+            ? (telemetry.Goodwill.Value > 0 ? "+" + telemetry.Goodwill.Value : telemetry.Goodwill.Value.ToString())
+            : "-";
+        Color goodwillColor = TextNormalColor;
+        if (telemetry.Goodwill.HasValue)
+        {
+            if (telemetry.Goodwill.Value <= -50)
+                goodwillColor = TextErrorColor;
+            else if (telemetry.Goodwill.Value <= -25)
+                goodwillColor = TextWarningColor;
+            else if (telemetry.Goodwill.Value > 0)
+                goodwillColor = TextSuccessColor;
+        }
+        telemetryScratch.Add(new RadioTelemetryItem(
+            "LastAutumn_RadioTelemetryGoodwill".Translate(goodwillValue),
+            goodwillColor));
+
+        telemetryScratch.Add(new RadioTelemetryItem(
+            "LastAutumn_RadioTelemetryContribution".Translate(telemetry.Contribution),
+            TextPromptColor));
+
+        string concealValue = telemetry.ConcealmentEnabled
+            ? telemetry.Concealment.ToStringPercent("F1")
+            : "-";
+        Color concealColor = telemetry.ConcealmentEnabled && telemetry.Concealment < 0.5f
+            ? TextWarningColor
+            : TextNormalColor;
+        telemetryScratch.Add(new RadioTelemetryItem(
+            "LastAutumn_RadioTelemetryConcealment".Translate(concealValue),
+            concealColor));
+
+        RadioTerminalHelper.DrawTelemetryStrip(stripRect, telemetryScratch, CompKingdomRadio.BuildStatusText(map));
+    }
+
     private Action DrawTerminal(Rect outerRect)
     {
         Widgets.DrawBoxSolidWithOutline(outerRect, TerminalBgColor, TerminalBorderColor, 2);
 
-        Rect viewRect = outerRect.ContractedBy(TerminalPadding);
+        Rect innerBox = outerRect.ContractedBy(2f);
+        Rect telemetryRect = new Rect(innerBox.x, innerBox.y, innerBox.width, RadioTerminalHelper.TelemetryStripHeight);
+        DrawTelemetryStrip(telemetryRect);
+
+        float pad = TerminalPadding - 2f;
+        Rect viewRect = new Rect(
+            innerBox.x + pad,
+            telemetryRect.yMax + 8f,
+            innerBox.width - pad * 2f,
+            Mathf.Max(60f, innerBox.yMax - telemetryRect.yMax - 8f - pad));
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
 
@@ -285,20 +340,25 @@ public sealed class Dialog_KingdomRadio : Window
                     float progress = isCurrentReveal
                         ? Mathf.Clamp01(revealCharProgress / SeparatorRevealCharCost)
                         : 1f;
-                    DrawDashedSeparator(new Rect(0f, curY, contentWidth, SeparatorHeight), progress);
+                    RadioTerminalHelper.DrawDashedSeparator(
+                        new Rect(0f, curY, contentWidth, SeparatorHeight),
+                        SeparatorColor,
+                        progress);
                     curY += SeparatorHeight + EntryGap;
                     break;
                 }
 
                 case EntryKind.Text:
                 {
-                    string fullDisplay = FormatTextLine(entry.Text);
+                    string fullDisplay = FormatTextEntry(entry);
                     string display = isCurrentReveal
-                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        ? RadioTerminalHelper.SliceRevealText(fullDisplay, (int)revealCharProgress) + RadioTerminalHelper.TypingCursorGlyph
                         : fullDisplay;
                     float h = Mathf.Max(22f, Text.CalcHeight(display, contentWidth));
                     Rect lineRect = new Rect(0f, curY, contentWidth, h);
-                    GUI.color = GetToneColor(entry.Tone);
+                    GUI.color = entry.Source == RadioEntrySource.Tx
+                        ? RadioTerminalHelper.TextTxColor
+                        : GetToneColor(entry.Tone);
                     Widgets.Label(lineRect, display);
                     GUI.color = Color.white;
                     curY += h + EntryGap;
@@ -310,12 +370,12 @@ public sealed class Dialog_KingdomRadio : Window
                     bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
                     bool isClickable = isLatest && entry.DisabledReason.NullOrEmpty();
 
-                    string fullDisplay = FormatOptionLine(entry, isLatest);
+                    string fullDisplay = FormatOptionEntry(entry);
                     string display = isCurrentReveal
-                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        ? RadioTerminalHelper.SliceRevealText(fullDisplay, (int)revealCharProgress) + RadioTerminalHelper.TypingCursorGlyph
                         : fullDisplay;
-                    float textPadLeft = 10f;
-                    float textWidth = Mathf.Max(40f, contentWidth - textPadLeft - 6f);
+                    float textPadLeft = RadioTerminalHelper.OptionGutterWidth;
+                    float textWidth = Mathf.Max(40f, contentWidth - textPadLeft - 8f);
                     float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
                     float rowHeight = textHeight + OptionVerticalPad * 2f;
                     Rect rowRect = new Rect(0f, curY, contentWidth, rowHeight);
@@ -323,39 +383,45 @@ public sealed class Dialog_KingdomRadio : Window
                     bool isPurple = entry.Tone == TextTone.Purple;
                     bool isRed = entry.Tone == TextTone.Red;
                     bool hovered = isClickable && Mouse.IsOver(rowRect);
+                    Color activeColor = isPurple
+                        ? PurpleOptionColor
+                        : (isRed ? RedOptionColor : ActiveOptionColor);
+
+                    Color textColor;
+                    string gutterGlyph = null;
                     if (hovered)
                     {
-                        Color hoverBg = isPurple
-                            ? PurpleOptionHoverBgColor
-                            : (isRed ? RedOptionHoverBgColor : ActiveOptionHoverBgColor);
-                        Color accent = isPurple
-                            ? PurpleOptionAccentColor
-                            : (isRed ? RedOptionAccentColor : ActiveOptionAccentColor);
-                        Widgets.DrawBoxSolid(rowRect, hoverBg);
-                        Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y + 2f, 3f, rowRect.height - 4f), accent);
+                        Widgets.DrawBoxSolid(rowRect, new Color(activeColor.r, activeColor.g, activeColor.b, 0.92f));
+                        textColor = RadioTerminalHelper.InvertedOptionTextColor;
+                        gutterGlyph = "<b>></b>";
                     }
-
-                    if (isClickable)
+                    else if (isClickable)
                     {
-                        if (isPurple)
-                            GUI.color = hovered ? PurpleOptionHoverColor : PurpleOptionColor;
-                        else if (isRed)
-                            GUI.color = hovered ? RedOptionHoverColor : RedOptionColor;
-                        else
-                            GUI.color = hovered ? ActiveOptionHoverColor : ActiveOptionColor;
+                        textColor = activeColor;
                     }
                     else if (isLatest)
                     {
-                        GUI.color = ActiveOptionDisabledColor;
+                        textColor = ActiveOptionDisabledColor;
+                        gutterGlyph = "×";
                     }
                     else
                     {
                         if (isPurple)
-                            GUI.color = entry.WasChosen ? PurpleExpiredChosenOptionColor : PurpleExpiredOptionColor;
+                            textColor = entry.WasChosen ? PurpleExpiredChosenOptionColor : PurpleExpiredOptionColor;
                         else if (isRed)
-                            GUI.color = entry.WasChosen ? RedExpiredChosenOptionColor : RedExpiredOptionColor;
+                            textColor = entry.WasChosen ? RedExpiredChosenOptionColor : RedExpiredOptionColor;
                         else
-                            GUI.color = entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor;
+                            textColor = entry.WasChosen ? ExpiredChosenOptionColor : ExpiredOptionColor;
+
+                        if (entry.WasChosen)
+                            gutterGlyph = "✓";
+                    }
+
+                    GUI.color = textColor;
+                    if (!gutterGlyph.NullOrEmpty())
+                    {
+                        Rect gutterRect = new Rect(rowRect.x + 4f, rowRect.y + OptionVerticalPad, textPadLeft - 4f, textHeight);
+                        Widgets.Label(gutterRect, gutterGlyph);
                     }
 
                     Rect labelRect = new Rect(rowRect.x + textPadLeft, rowRect.y + OptionVerticalPad, textWidth, textHeight);
@@ -384,6 +450,12 @@ public sealed class Dialog_KingdomRadio : Window
                     break;
                 }
             }
+        }
+
+        if (!IsRevealing)
+        {
+            Rect promptRect = new Rect(0f, curY + 2f, contentWidth, RadioTerminalHelper.IdlePromptHeight);
+            RadioTerminalHelper.DrawIdlePrompt(promptRect, "PROJ-143 > ");
         }
 
         Widgets.EndScrollView();
@@ -422,6 +494,7 @@ public sealed class Dialog_KingdomRadio : Window
             return;
         }
 
+        AddTx(clickedEntry.Text);
         clickedEntry.OnClick?.Invoke();
     }
 
@@ -432,7 +505,7 @@ public sealed class Dialog_KingdomRadio : Window
         // 1. Exchange supplies (submenu)
         buttons.Add(new BottomButtonSpec(
             "LastAutumn_KingdomRadioExchangeSupplies".Translate(),
-            () => ShowExchangeMenu(campaign)));
+            () => ShowExchangeMenu(campaign, echoCommand: true)));
 
         // 2. Accept a quest (direct action)
         string questDisabled = campaign.KingdomQuestCooldownRemaining > 0
@@ -447,7 +520,7 @@ public sealed class Dialog_KingdomRadio : Window
         // 3. Submit supplies (submenu)
         buttons.Add(new BottomButtonSpec(
             "LastAutumn_KingdomRadioSubmitSupplies".Translate(),
-            ShowSubmitSupplyTypeMenu));
+            () => ShowSubmitSupplyTypeMenu(echoCommand: true)));
 
         // 4. Talent recruitment (opens dedicated recruitment window)
         buttons.Add(new BottomButtonSpec(
@@ -469,7 +542,7 @@ public sealed class Dialog_KingdomRadio : Window
         {
             buttons.Add(new BottomButtonSpec(
                 "LastAutumn_KingdomRadioExplainAuditorDeath".Translate(),
-                () => ShowExplainAuditorDeathMenu(activeAudit),
+                () => ShowExplainAuditorDeathMenu(activeAudit, echoCommand: true),
                 isUrgent: true));
         }
 
@@ -509,13 +582,15 @@ public sealed class Dialog_KingdomRadio : Window
                 if (disabled)
                 {
                     SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                    string label = spec.Label;
                     string reason = spec.DisabledReason;
                     deferredAction = () =>
                     {
                         CompletePendingReveal();
                         InvalidateActiveOptions();
                         AddSeparatorIfNeeded();
-                        AddText(reason, TextTone.Warning);
+                        AddTx(label);
+                        AddSystem(reason, TextTone.Warning);
                     };
                 }
                 else
@@ -534,18 +609,6 @@ public sealed class Dialog_KingdomRadio : Window
 
     private void PrintInitialStatus()
     {
-        string raw = CompKingdomRadio.BuildStatusText(map);
-        string[] lines = raw.Split(new[] { '\n' }, StringSplitOptions.None);
-
-        for (int i = 0; i < lines.Length; i++)
-        {
-            string trimmed = lines[i].Trim();
-            if (trimmed.Length == 0)
-                continue;
-
-            AddText(trimmed, TextTone.Normal);
-        }
-
         AppendActivePenalties(addSeparatorBefore: false);
 
         if (entries.Count > 0)
@@ -559,7 +622,7 @@ public sealed class Dialog_KingdomRadio : Window
             return;
         }
 
-        AddText(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
+        AddRx(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
         AppendRoyalHearingOptions(campaign);
     }
 
@@ -577,9 +640,9 @@ public sealed class Dialog_KingdomRadio : Window
             KingdomGoodwillPenalties.IsCampaignTowerSelfDestructActive
             ? TextTone.Error
             : TextTone.Warning;
-        AddText(KingdomGoodwillPenalties.GetTierTitle(tier), tone);
+        AddSystem(KingdomGoodwillPenalties.GetTierTitle(tier), tone);
         for (int i = 0; i < penaltyLines.Count; i++)
-            AddText("· " + penaltyLines[i], tone);
+            AddSystem("· " + penaltyLines[i], tone);
     }
 
     private void AppendRoyalHearingOptions(LastAutumnCampaign campaign)
@@ -638,13 +701,13 @@ public sealed class Dialog_KingdomRadio : Window
 
         if (questPart == null || !questPart.CanSwitchToC2)
         {
-            AddText("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
+            AddSystem("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
             AppendRoyalHearingOptions(campaign);
             return;
         }
 
-        AddText("LastAutumn_Project144_KingdomSwitchC2Prompt1".Translate(), TextTone.Warning);
-        AddText("LastAutumn_Project144_KingdomSwitchC2Prompt2".Translate(), TextTone.Warning);
+        AddRx("LastAutumn_Project144_KingdomSwitchC2Prompt1".Translate(), TextTone.Warning);
+        AddSystem("LastAutumn_Project144_KingdomSwitchC2Prompt2".Translate(), TextTone.Warning);
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2Confirm".Translate(), () =>
@@ -657,12 +720,12 @@ public sealed class Dialog_KingdomRadio : Window
 
             if (questPart.SwitchToBetrayRebels())
             {
-                AddText("LastAutumn_Project144_KingdomSwitchC2Reply1".Translate(), TextTone.Normal);
-                AddText("LastAutumn_Project144_KingdomSwitchC2Reply2".Translate(), TextTone.Success);
+                AddRx("LastAutumn_Project144_KingdomSwitchC2Reply1".Translate(), TextTone.Normal);
+                AddRx("LastAutumn_Project144_KingdomSwitchC2Reply2".Translate(), TextTone.Success);
             }
             else
             {
-                AddText("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
+                AddSystem("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
             }
 
             AppendRoyalHearingOptions(campaign);
@@ -670,7 +733,7 @@ public sealed class Dialog_KingdomRadio : Window
 
         AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2Cancel".Translate(), () =>
         {
-            AddText("LastAutumn_Project144_KingdomSwitchC2Cancelled".Translate(), TextTone.Muted);
+            AddSystem("LastAutumn_Project144_KingdomSwitchC2Cancelled".Translate(), TextTone.Muted);
             AppendRoyalHearingOptions(campaign);
         });
     }
@@ -684,12 +747,12 @@ public sealed class Dialog_KingdomRadio : Window
         }
 
         campaign.MarkRoyalHearingAppliedForBlueprint();
-        AddText("LastAutumn_RoyalHearing_ApplyReply1".Translate(), TextTone.Normal);
-        AddText("LastAutumn_RoyalHearing_ApplyReply2".Translate(), TextTone.Normal);
-        AddText("LastAutumn_RoyalHearing_ApplyReply3".Translate(), TextTone.Normal);
-        AddText("LastAutumn_RoyalHearing_ApplyReply4".Translate(), TextTone.Normal);
-        AddText("LastAutumn_RoyalHearing_ApplyReply5".Translate(), TextTone.Normal);
-        AddText("LastAutumn_RoyalHearing_ApplyReply6".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_RoyalHearing_ApplyReply1".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_RoyalHearing_ApplyReply2".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_RoyalHearing_ApplyReply3".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_RoyalHearing_ApplyReply4".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_RoyalHearing_ApplyReply5".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_RoyalHearing_ApplyReply6".Translate(), TextTone.Normal);
 
         AppendRoyalHearingOptions(campaign);
     }
@@ -705,7 +768,7 @@ public sealed class Dialog_KingdomRadio : Window
         Quest quest = campaign.TryStartRoyalHearingSubQuest(department, map);
         if (quest == null)
         {
-            AddText("LastAutumn_KingdomRadioNoQuest".Translate(), TextTone.Warning);
+            AddSystem("LastAutumn_KingdomRadioNoQuest".Translate(), TextTone.Warning);
         }
         else
         {
@@ -717,8 +780,8 @@ public sealed class Dialog_KingdomRadio : Window
                 _ => null
             };
             if (!string.IsNullOrEmpty(replyKey))
-                AddText(replyKey.Translate(), TextTone.Normal);
-            AddText("LastAutumn_KingdomRadioQuestReceived".Translate(quest.name), TextTone.Success);
+                AddSystem(replyKey.Translate(), TextTone.Normal);
+            AddSystem("LastAutumn_KingdomRadioQuestReceived".Translate(quest.name), TextTone.Success);
         }
 
         AppendRoyalHearingOptions(campaign);
@@ -744,7 +807,7 @@ public sealed class Dialog_KingdomRadio : Window
 
             case KingdomSpecialCommsKind.DeserterCompleted:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 if (comms.ResumeNodeId == PendingKingdomSpecialComms.DeserterCompletedRetryNodeId)
                     ShowDeserterCompletedRetry(campaign, comms, isResume: true);
                 else
@@ -753,13 +816,13 @@ public sealed class Dialog_KingdomRadio : Window
 
             case KingdomSpecialCommsKind.DeserterFailed:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 ShowDeserterFailedStart(campaign, comms);
                 break;
 
             case KingdomSpecialCommsKind.DeserterExpired:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 ShowDeserterExpiredStart(campaign, comms);
                 break;
 
@@ -772,34 +835,34 @@ public sealed class Dialog_KingdomRadio : Window
 
             case KingdomSpecialCommsKind.RoyalHearingHints:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 AddResumableCommsLines(campaign, comms, RoyalHearingHintsLineKeys, TextTone.Normal,
                     () => AppendRoyalHearingOptions(campaign));
                 break;
 
             case KingdomSpecialCommsKind.SnowpiercerCompleted:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 AddResumableCommsLines(campaign, comms, SnowpiercerCompletedLineKeys, TextTone.Normal,
                     () => AppendRoyalHearingOptions(campaign));
                 break;
 
             case KingdomSpecialCommsKind.ConcealmentBelowHalf:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 AddResumableCommsLines(campaign, comms, ConcealmentBelowHalfLineKeys, TextTone.Normal,
                     () => AppendRoyalHearingOptions(campaign));
                 break;
 
             case KingdomSpecialCommsKind.DoubleAgentProbe:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 ShowDoubleAgentProbeStart(campaign, comms);
                 break;
 
             case KingdomSpecialCommsKind.Chapter4DeadManSwitch:
                 if (isOpening)
-                    AddText("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
+                    AddRx("LastAutumn_KingdomRadioGreeting3".Translate(), TextTone.Prompt);
                 AddResumableCommsLines(campaign, comms, Chapter4DeadManSwitchLineKeys, TextTone.Normal,
                     () => AppendRoyalHearingOptions(campaign));
                 break;
@@ -889,16 +952,16 @@ public sealed class Dialog_KingdomRadio : Window
 
     private void ShowIntroMetaHintsStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
     {
-        AddText("LastAutumn_SpecialComms_IntroMetaHints_Intro1".Translate(), TextTone.Purple);
-        AddText("LastAutumn_SpecialComms_IntroMetaHints_Intro2".Translate(), TextTone.Purple);
-        AddText("LastAutumn_SpecialComms_IntroMetaHints_Intro3".Translate(), TextTone.Purple);
+        AddRx("LastAutumn_SpecialComms_IntroMetaHints_Intro1".Translate(), TextTone.Purple, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_IntroMetaHints_Intro2".Translate(), TextTone.Purple, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_IntroMetaHints_Intro3".Translate(), TextTone.Purple, senderTag: "???");
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_IntroMetaHints_Opt1".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1".Translate(), TextTone.Purple);
-            AddText("LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2".Translate(), TextTone.Purple);
+            AddRx("LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1".Translate(), TextTone.Purple, senderTag: "???");
+            AddRx("LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2".Translate(), TextTone.Purple, senderTag: "???");
         }, tone: TextTone.Purple);
 
         AddOption(groupId, "LastAutumn_SpecialComms_IntroMetaHints_Opt2".Translate(), () =>
@@ -910,11 +973,11 @@ public sealed class Dialog_KingdomRadio : Window
 
     private void ShowIntroMetaHintsDetail(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
     {
-        AddResumableCommsLines(campaign, comms, IntroMetaHintsDetailKeys, TextTone.Purple);
+        AddResumableCommsLines(campaign, comms, IntroMetaHintsDetailKeys, TextTone.Purple, senderTag: "???");
     }
 
     private void AddResumableCommsLines(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms,
-        string[] lineKeys, TextTone tone, Action onCompleted = null)
+        string[] lineKeys, TextTone tone, Action onCompleted = null, string senderTag = null)
     {
         int startIndex = comms.ResumeLineIndex;
         if (startIndex >= lineKeys.Length)
@@ -928,7 +991,7 @@ public sealed class Dialog_KingdomRadio : Window
         {
             int nextIndex = i + 1;
             bool isLast = nextIndex >= lineKeys.Length;
-            AddText(lineKeys[i].Translate(), tone, () =>
+            AddRx(lineKeys[i].Translate(), tone, () =>
             {
                 if (comms.ResumeLineIndex < nextIndex)
                     comms.ResumeLineIndex = nextIndex;
@@ -937,41 +1000,41 @@ public sealed class Dialog_KingdomRadio : Window
                     campaign.CompleteSpecialComms(comms);
                     onCompleted?.Invoke();
                 }
-            });
+            }, senderTag);
         }
     }
 
     private void ShowDoubleAgentProbeStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
     {
-        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro1".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro2".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro3".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro4".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Intro5".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Intro1".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Intro2".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Intro3".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Intro4".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Intro5".Translate(), TextTone.Normal);
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_DoubleAgentProbe_Opt1".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply2".Translate(), TextTone.Normal);
             AppendRoyalHearingOptions(campaign);
         });
 
         AddOption(groupId, "LastAutumn_SpecialComms_DoubleAgentProbe_Opt2".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply2".Translate(), TextTone.Normal);
             AppendRoyalHearingOptions(campaign);
         });
 
         AddOption(groupId, "LastAutumn_SpecialComms_DoubleAgentProbe_Opt3".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply2".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply3".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply3".Translate(), TextTone.Normal);
             AppendRoyalHearingOptions(campaign);
         });
     }
@@ -981,18 +1044,18 @@ public sealed class Dialog_KingdomRadio : Window
         string name = comms.SubjectName;
         string obj = comms.ObjectivePronoun;
 
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro1".Translate(name), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro2".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro3".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro4".Translate(name), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Intro5".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Intro1".Translate(name), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Intro2".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Intro3".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Intro4".Translate(name), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Intro5".Translate(), TextTone.Normal);
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt1".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2".Translate(), TextTone.Normal);
         });
 
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt2".Translate(name, obj), () =>
@@ -1008,29 +1071,29 @@ public sealed class Dialog_KingdomRadio : Window
         string obj = comms.ObjectivePronoun;
 
         if (!isResume)
-            AddText("LastAutumn_SpecialComms_StaticInterference".Translate(), TextTone.Warning);
+            AddSystem("LastAutumn_SpecialComms_StaticInterference".Translate(), TextTone.Warning);
 
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2".Translate(name), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2".Translate(name), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3".Translate(), TextTone.Normal);
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt2a".Translate(name), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2".Translate(), TextTone.Normal);
         });
 
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterCompleted_Opt2b".Translate(name, obj), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6".Translate(), TextTone.Normal);
         });
     }
 
@@ -1040,35 +1103,35 @@ public sealed class Dialog_KingdomRadio : Window
         string subj = comms.SubjectPronoun;
         string subjCap = comms.SubjectPronounCap;
 
-        AddText("LastAutumn_SpecialComms_DeserterFailed_Intro1".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterFailed_Intro2".Translate(name), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterFailed_Intro3".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterFailed_Intro1".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterFailed_Intro2".Translate(name), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterFailed_Intro3".Translate(), TextTone.Normal);
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterFailed_Opt1".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2".Translate(), TextTone.Normal);
         });
 
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterFailed_Opt2".Translate(subjCap, subj), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1".Translate(subjCap), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1".Translate(subjCap), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3".Translate(), TextTone.Normal);
         });
 
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterFailed_Opt3".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_StaticInterference".Translate(), TextTone.Warning);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5".Translate(), TextTone.Normal);
+            AddSystem("LastAutumn_SpecialComms_StaticInterference".Translate(), TextTone.Warning);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5".Translate(), TextTone.Normal);
         });
     }
 
@@ -1076,34 +1139,34 @@ public sealed class Dialog_KingdomRadio : Window
     {
         string name = comms.SubjectName;
 
-        AddText("LastAutumn_SpecialComms_DeserterExpired_Intro1".Translate(), TextTone.Normal);
-        AddText("LastAutumn_SpecialComms_DeserterExpired_Intro2".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterExpired_Intro1".Translate(), TextTone.Normal);
+        AddRx("LastAutumn_SpecialComms_DeserterExpired_Intro2".Translate(), TextTone.Normal);
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_DeserterExpired_Opt1".Translate(), () =>
         {
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3".Translate(), TextTone.Normal);
-            AddText("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4".Translate(name), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3".Translate(), TextTone.Normal);
+            AddRx("LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4".Translate(name), TextTone.Normal);
         });
     }
 
     private void ShowRebelContactStart(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
     {
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro1".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro2".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro3".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro4".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro5".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro6".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro7".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro8".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro9".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro10".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro11".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Intro12".Translate(), TextTone.Red);
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro1".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro2".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro3".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro4".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro5".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro6".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro7".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro8".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro9".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro10".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro11".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Intro12".Translate(), TextTone.Red, senderTag: "???");
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_RebelContact_OptCut".Translate(), () =>
@@ -1122,44 +1185,44 @@ public sealed class Dialog_KingdomRadio : Window
 
     private void ShowRebelContactOffer(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms)
     {
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer1".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer2".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer3".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer4".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer5".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer6".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer7".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer8".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer9".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer10".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer11".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer12".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer13".Translate(), TextTone.Red);
-        AddText("LastAutumn_SpecialComms_RebelContact_Offer14".Translate(), TextTone.Red);
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer1".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer2".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer3".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer4".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer5".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer6".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer7".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer8".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer9".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer10".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer11".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer12".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer13".Translate(), TextTone.Red, senderTag: "???");
+        AddRx("LastAutumn_SpecialComms_RebelContact_Offer14".Translate(), TextTone.Red, senderTag: "???");
 
         int groupId = BeginOptionGroup();
         AddOption(groupId, "LastAutumn_SpecialComms_RebelContact_OptAccept".Translate(), () =>
         {
             campaign.SetRebelContactChoice(RebelContactChoice.Accepted);
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_RebelContact_Accept1".Translate(), TextTone.Red);
-            AddText("LastAutumn_SpecialComms_RebelContact_Accept2".Translate(), TextTone.Red);
-            AddText("LastAutumn_SpecialComms_RebelContact_Accept3".Translate(), TextTone.Red);
+            AddRx("LastAutumn_SpecialComms_RebelContact_Accept1".Translate(), TextTone.Red, senderTag: "???");
+            AddRx("LastAutumn_SpecialComms_RebelContact_Accept2".Translate(), TextTone.Red, senderTag: "???");
+            AddRx("LastAutumn_SpecialComms_RebelContact_Accept3".Translate(), TextTone.Red, senderTag: "???");
         }, tone: TextTone.Red);
 
         AddOption(groupId, "LastAutumn_SpecialComms_RebelContact_OptDecline".Translate(), () =>
         {
             campaign.SetRebelContactChoice(RebelContactChoice.Declined);
             campaign.CompleteSpecialComms(comms);
-            AddText("LastAutumn_SpecialComms_RebelContact_Decline1".Translate(), TextTone.Red);
-            AddText("LastAutumn_SpecialComms_RebelContact_Decline2".Translate(), TextTone.Red);
-            AddText("LastAutumn_SpecialComms_RebelContact_Decline3".Translate(), TextTone.Red);
-            AddText("LastAutumn_SpecialComms_RebelContact_Decline4".Translate(), TextTone.Red);
-            AddText("LastAutumn_SpecialComms_RebelContact_Decline5".Translate(), TextTone.Red);
+            AddRx("LastAutumn_SpecialComms_RebelContact_Decline1".Translate(), TextTone.Red, senderTag: "???");
+            AddRx("LastAutumn_SpecialComms_RebelContact_Decline2".Translate(), TextTone.Red, senderTag: "???");
+            AddRx("LastAutumn_SpecialComms_RebelContact_Decline3".Translate(), TextTone.Red, senderTag: "???");
+            AddRx("LastAutumn_SpecialComms_RebelContact_Decline4".Translate(), TextTone.Red, senderTag: "???");
+            AddRx("LastAutumn_SpecialComms_RebelContact_Decline5".Translate(), TextTone.Red, senderTag: "???");
         }, tone: TextTone.Red);
     }
 
-    private void ShowExchangeMenu(LastAutumnCampaign campaign)
+    private void ShowExchangeMenu(LastAutumnCampaign campaign, bool echoCommand = true)
     {
         if (!CompKingdomRadio.CheckCanContactKingdom())
         {
@@ -1169,18 +1232,19 @@ public sealed class Dialog_KingdomRadio : Window
 
         int groupId = BeginOptionGroup();
         AddSeparatorIfNeeded();
-        AddText("LastAutumn_KingdomRadioExchangeSupplies".Translate(), TextTone.Prompt);
-        AddText("LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution), TextTone.Muted);
+        if (echoCommand)
+            AddTx("LastAutumn_KingdomRadioExchangeSupplies".Translate());
+        AddSystem("LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution), TextTone.Muted);
 
         KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
         if (penaltyTier == KingdomGoodwillPenaltyTier.Tier1)
         {
-            AddText("LastAutumn_KingdomRadioExchangePenaltyTier1".Translate(
+            AddSystem("LastAutumn_KingdomRadioExchangePenaltyTier1".Translate(
                 KingdomGoodwillPenalties.Tier1ContributionSurchargePercent), TextTone.Warning);
         }
         else if (penaltyTier == KingdomGoodwillPenaltyTier.Tier2)
         {
-            AddText("LastAutumn_KingdomRadioExchangePenaltyTier2".Translate(
+            AddSystem("LastAutumn_KingdomRadioExchangePenaltyTier2".Translate(
                 KingdomGoodwillPenalties.Tier2ContributionSurchargePercent), TextTone.Error);
         }
 
@@ -1206,9 +1270,9 @@ public sealed class Dialog_KingdomRadio : Window
             AddOption(groupId, label, () =>
             {
                 bool ok = CompKingdomRadio.TryExchangeSupplies(map, campaign, supply, amount, baseCost, out string feedback);
-                AddText(feedback, ok ? TextTone.Success : TextTone.Error);
+                AddSystem(feedback, ok ? TextTone.Success : TextTone.Error);
                 if (CompKingdomRadio.CheckCanContactKingdom())
-                    ShowExchangeMenu(campaign);
+                    ShowExchangeMenu(campaign, echoCommand: false);
             }, disabled);
         }
     }
@@ -1223,11 +1287,11 @@ public sealed class Dialog_KingdomRadio : Window
 
         InvalidateActiveOptions();
         AddSeparatorIfNeeded();
-        AddText("LastAutumn_KingdomRadioAcceptQuest".Translate(), TextTone.Prompt);
+        AddTx("LastAutumn_KingdomRadioAcceptQuest".Translate());
 
         if (campaign.KingdomQuestCooldownRemaining > 0)
         {
-            AddText("LastAutumn_KingdomRadioCooldown".Translate(
+            AddSystem("LastAutumn_KingdomRadioCooldown".Translate(
                 campaign.KingdomQuestCooldownRemaining.ToStringTicksToPeriod()), TextTone.Warning);
             return;
         }
@@ -1235,14 +1299,14 @@ public sealed class Dialog_KingdomRadio : Window
         Quest quest = campaign.RequestKingdomQuest(map, radioComp.parent.def.modContentPack);
         if (quest == null)
         {
-            AddText("LastAutumn_KingdomRadioNoQuest".Translate(), TextTone.Warning);
+            AddSystem("LastAutumn_KingdomRadioNoQuest".Translate(), TextTone.Warning);
             return;
         }
 
-        AddText("LastAutumn_KingdomRadioQuestReceived".Translate(quest.name), TextTone.Success);
+        AddSystem("LastAutumn_KingdomRadioQuestReceived".Translate(quest.name), TextTone.Success);
     }
 
-    private void ShowSubmitSupplyTypeMenu()
+    private void ShowSubmitSupplyTypeMenu(bool echoCommand = true)
     {
         if (!CompKingdomRadio.CheckCanContactKingdom())
         {
@@ -1252,7 +1316,9 @@ public sealed class Dialog_KingdomRadio : Window
 
         int groupId = BeginOptionGroup();
         AddSeparatorIfNeeded();
-        AddText("LastAutumn_KingdomRadioChooseSupply".Translate(), TextTone.Prompt);
+        if (echoCommand)
+            AddTx("LastAutumn_KingdomRadioSubmitSupplies".Translate());
+        AddSystem("LastAutumn_KingdomRadioChooseSupply".Translate(), TextTone.Prompt);
 
         AddOption(groupId, "LastAutumn_KingdomRadioSubmitSilver".Translate(),
             () => ShowSubmitSupplyAmountMenu(ThingDefOf.Silver, CompKingdomRadio.SilverUnitsPerPoint));
@@ -1280,7 +1346,7 @@ public sealed class Dialog_KingdomRadio : Window
         AddSeparatorIfNeeded();
 
         string prompt = "LastAutumn_KingdomRadioChooseAmount".Translate(supply.label, available);
-        AddMultilineText(prompt, TextTone.Prompt, TextTone.Muted);
+        AddMultilineSystem(prompt, TextTone.Prompt, TextTone.Muted);
 
         foreach (int points in CompKingdomRadio.ContributionTiers)
         {
@@ -1293,13 +1359,13 @@ public sealed class Dialog_KingdomRadio : Window
             AddOption(groupId, label, () =>
             {
                 bool ok = CompKingdomRadio.TrySubmitSupplies(map, supply, amount, points, out string feedback);
-                AddText(feedback, ok ? TextTone.Success : TextTone.Error);
+                AddSystem(feedback, ok ? TextTone.Success : TextTone.Error);
                 if (CompKingdomRadio.CheckCanContactKingdom())
                     ShowSubmitSupplyAmountMenu(supply, unitsPerPoint);
             }, disabled);
         }
 
-        AddOption(groupId, "LastAutumn_KingdomRadioBack".Translate(), ShowSubmitSupplyTypeMenu);
+        AddOption(groupId, "LastAutumn_KingdomRadioBack".Translate(), () => ShowSubmitSupplyTypeMenu(echoCommand: false));
     }
 
     private void OpenRecruitmentDialog()
@@ -1326,7 +1392,8 @@ public sealed class Dialog_KingdomRadio : Window
         {
             InvalidateActiveOptions();
             AddSeparatorIfNeeded();
-            AddText("LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3".Translate(), TextTone.Warning);
+            AddTx("LastAutumn_KingdomRadioCallCaravan".Translate());
+            AddSystem("LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3".Translate(), TextTone.Warning);
             return;
         }
 
@@ -1334,7 +1401,8 @@ public sealed class Dialog_KingdomRadio : Window
         {
             InvalidateActiveOptions();
             AddSeparatorIfNeeded();
-            AddText("LastAutumn_KingdomRadioNoMap".Translate(), TextTone.Warning);
+            AddTx("LastAutumn_KingdomRadioCallCaravan".Translate());
+            AddSystem("LastAutumn_KingdomRadioNoMap".Translate(), TextTone.Warning);
             return;
         }
 
@@ -1343,7 +1411,8 @@ public sealed class Dialog_KingdomRadio : Window
         {
             InvalidateActiveOptions();
             AddSeparatorIfNeeded();
-            AddText("LastAutumn_KingdomRadioGoodwillUnavailable".Translate(), TextTone.Error);
+            AddTx("LastAutumn_KingdomRadioCallCaravan".Translate());
+            AddSystem("LastAutumn_KingdomRadioGoodwillUnavailable".Translate(), TextTone.Error);
             return;
         }
 
@@ -1352,13 +1421,15 @@ public sealed class Dialog_KingdomRadio : Window
         {
             InvalidateActiveOptions();
             AddSeparatorIfNeeded();
-            AddText("LastAutumn_KingdomRadioNoCaravanKinds".Translate(), TextTone.Warning);
+            AddTx("LastAutumn_KingdomRadioCallCaravan".Translate());
+            AddSystem("LastAutumn_KingdomRadioNoCaravanKinds".Translate(), TextTone.Warning);
             return;
         }
 
         int groupId = BeginOptionGroup();
         AddSeparatorIfNeeded();
-        AddText("LastAutumn_KingdomRadioCallCaravanPrompt".Translate(), TextTone.Prompt);
+        AddTx("LastAutumn_KingdomRadioCallCaravan".Translate());
+        AddSystem("LastAutumn_KingdomRadioCallCaravanPrompt".Translate(), TextTone.Prompt);
 
         bool isFree = campaign.IsKingdomCaravanFree;
         int caravanCost = CompKingdomRadio.EffectiveCallCaravanCost;
@@ -1368,7 +1439,7 @@ public sealed class Dialog_KingdomRadio : Window
             TextTone surchargeTone = KingdomGoodwillPenalties.GetCurrentTier() >= KingdomGoodwillPenaltyTier.Tier2
                 ? TextTone.Error
                 : TextTone.Warning;
-            AddText("LastAutumn_KingdomRadioServiceSurchargeNotice".Translate(
+            AddSystem("LastAutumn_KingdomRadioServiceSurchargeNotice".Translate(
                 surchargePercent, CompKingdomRadio.CallCaravanCost, caravanCost), surchargeTone);
         }
 
@@ -1377,7 +1448,7 @@ public sealed class Dialog_KingdomRadio : Window
             : "LastAutumn_KingdomRadioCallCaravanFreeCooldown".Translate(
                 campaign.FreeKingdomCaravanCooldownRemaining.ToStringTicksToPeriod(),
                 caravanCost);
-        AddText(costStatus, TextTone.Muted);
+        AddSystem(costStatus, TextTone.Muted);
 
         string disabled = !isFree && campaign.KingdomContribution < caravanCost
             ? (string)"LastAutumn_KingdomRadioInsufficientContribution".Translate()
@@ -1393,12 +1464,12 @@ public sealed class Dialog_KingdomRadio : Window
             AddOption(groupId, label, () =>
             {
                 bool ok = CompKingdomRadio.TryRequestKingdomCaravan(map, campaign, localKind, out string feedback);
-                AddText(feedback, ok ? TextTone.Success : TextTone.Error);
+                AddSystem(feedback, ok ? TextTone.Success : TextTone.Error);
             }, disabled);
         }
     }
 
-    private void ShowExplainAuditorDeathMenu(QuestPart_WinterTax audit)
+    private void ShowExplainAuditorDeathMenu(QuestPart_WinterTax audit, bool echoCommand = true)
     {
         if (!CompKingdomRadio.CheckCanContactKingdom())
         {
@@ -1414,11 +1485,13 @@ public sealed class Dialog_KingdomRadio : Window
 
         int groupId = BeginOptionGroup();
         AddSeparatorIfNeeded();
+        if (echoCommand)
+            AddTx("LastAutumn_KingdomRadioExplainAuditorDeath".Translate());
 
         string prompt = "LastAutumn_WinterTaxRadioExplainPrompt".Translate(
             WinterTax.AuditorName(audit.Auditor),
             audit.ResponseTicksRemaining.ToStringTicksToPeriod());
-        AddMultilineText(prompt, TextTone.Warning, TextTone.Muted);
+        AddMultilineSystem(prompt, TextTone.Warning, TextTone.Muted);
 
         AddOption(groupId, "LastAutumn_WinterTaxRadioRefuseExplain".Translate(), () =>
         {
@@ -1428,7 +1501,7 @@ public sealed class Dialog_KingdomRadio : Window
             string auditorName = WinterTax.AuditorName(audit.Auditor);
             audit.RefuseToExplainDeath(map);
             if (!audit.ShouldShowRadioExplanationOption)
-                AddText("LastAutumn_KingdomRadioAuditorRefused".Translate(auditorName), TextTone.Warning);
+                AddSystem("LastAutumn_KingdomRadioAuditorRefused".Translate(auditorName), TextTone.Warning);
         });
 
         AddOption(groupId, "LastAutumn_WinterTaxRadioFakeDeath".Translate(),
@@ -1455,7 +1528,7 @@ public sealed class Dialog_KingdomRadio : Window
         string prompt = "LastAutumn_WinterTaxRadioFakePrompt".Translate(
             WinterTax.AuditorName(audit.Auditor),
             audit.ResponseTicksRemaining.ToStringTicksToPeriod());
-        AddMultilineText(prompt, TextTone.Warning, TextTone.Muted);
+        AddMultilineSystem(prompt, TextTone.Warning, TextTone.Muted);
 
         AddOption(groupId, "LastAutumn_WinterTaxRadioClaimRoofCollapse".Translate(), () =>
         {
@@ -1467,7 +1540,7 @@ public sealed class Dialog_KingdomRadio : Window
             if (!audit.ShouldShowRadioExplanationOption)
             {
                 string causeLabel = "LastAutumn_WinterTaxDeathCauseRoofCollapse".Translate();
-                AddText("LastAutumn_KingdomRadioAuditorReported".Translate(auditorName, causeLabel), TextTone.Success);
+                AddSystem("LastAutumn_KingdomRadioAuditorReported".Translate(auditorName, causeLabel), TextTone.Success);
             }
         });
 
@@ -1481,23 +1554,25 @@ public sealed class Dialog_KingdomRadio : Window
             if (!audit.ShouldShowRadioExplanationOption)
             {
                 string causeLabel = "LastAutumn_WinterTaxDeathCauseHypothermia".Translate();
-                AddText("LastAutumn_KingdomRadioAuditorReported".Translate(auditorName, causeLabel), TextTone.Success);
+                AddSystem("LastAutumn_KingdomRadioAuditorReported".Translate(auditorName, causeLabel), TextTone.Success);
             }
         });
 
         AddOption(groupId, "LastAutumn_KingdomRadioBack".Translate(),
-            () => ShowExplainAuditorDeathMenu(audit));
+            () => ShowExplainAuditorDeathMenu(audit, echoCommand: false));
     }
 
     private int BeginOptionGroup()
     {
         activeOptionGroupId = ++nextOptionGroupId;
+        activeOptionGroupCount = 0;
         return activeOptionGroupId;
     }
 
     private void InvalidateActiveOptions()
     {
         activeOptionGroupId = 0;
+        activeOptionGroupCount = 0;
     }
 
     private void AddSeparatorIfNeeded()
@@ -1513,7 +1588,24 @@ public sealed class Dialog_KingdomRadio : Window
         AppendEntry(new TerminalEntry { Kind = EntryKind.Separator });
     }
 
-    private void AddText(string text, TextTone tone = TextTone.Normal, Action onRevealComplete = null)
+    private void AddRx(string text, TextTone tone = TextTone.Normal, Action onRevealComplete = null,
+        string senderTag = null)
+    {
+        AddTextEntry(RadioEntrySource.Rx, text, tone, onRevealComplete, senderTag);
+    }
+
+    private void AddSystem(string text, TextTone tone = TextTone.Normal, Action onRevealComplete = null)
+    {
+        AddTextEntry(RadioEntrySource.System, text, tone, onRevealComplete);
+    }
+
+    private void AddTx(string text)
+    {
+        AddTextEntry(RadioEntrySource.Tx, text, TextTone.Prompt);
+    }
+
+    private void AddTextEntry(RadioEntrySource source, string text, TextTone tone = TextTone.Normal,
+        Action onRevealComplete = null, string senderTag = null)
     {
         if (text.NullOrEmpty())
             return;
@@ -1521,13 +1613,16 @@ public sealed class Dialog_KingdomRadio : Window
         AppendEntry(new TerminalEntry
         {
             Kind = EntryKind.Text,
+            Source = source,
             Tone = tone,
+            Timestamp = RadioTerminalHelper.CaptureTimestamp(map),
+            SenderTag = senderTag,
             Text = text,
             OnRevealComplete = onRevealComplete
         });
     }
 
-    private void AddMultilineText(string text, TextTone firstLineTone, TextTone subsequentLineTone)
+    private void AddMultilineSystem(string text, TextTone firstLineTone, TextTone subsequentLineTone)
     {
         if (text.NullOrEmpty())
             return;
@@ -1539,7 +1634,7 @@ public sealed class Dialog_KingdomRadio : Window
             if (trimmed.Length == 0)
                 continue;
 
-            AddText(trimmed, i == 0 ? firstLineTone : subsequentLineTone);
+            AddSystem(trimmed, i == 0 ? firstLineTone : subsequentLineTone);
         }
     }
 
@@ -1551,6 +1646,7 @@ public sealed class Dialog_KingdomRadio : Window
             Kind = EntryKind.Option,
             Tone = tone,
             GroupId = groupId,
+            OptionIndex = ++activeOptionGroupCount,
             Text = label,
             OnClick = onClick,
             DisabledReason = disabledReason
@@ -1656,137 +1752,14 @@ public sealed class Dialog_KingdomRadio : Window
                 return SeparatorRevealCharCost;
 
             case EntryKind.Text:
-                return Mathf.Max(1, CountVisibleChars(FormatTextLine(entry.Text)));
+                return Mathf.Max(1, RadioTerminalHelper.CountVisibleChars(FormatTextEntry(entry)));
 
             case EntryKind.Option:
-            {
-                bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
-                return Mathf.Max(1, CountVisibleChars(FormatOptionLine(entry, isLatest)));
-            }
+                return Mathf.Max(1, RadioTerminalHelper.CountVisibleChars(FormatOptionEntry(entry)));
 
             default:
                 return 1f;
         }
-    }
-
-    private static int CountVisibleChars(string fullText)
-    {
-        if (fullText.NullOrEmpty())
-            return 0;
-
-        int count = 0;
-        for (int i = 0; i < fullText.Length; i++)
-        {
-            if (TryReadRichTextTag(fullText, i, out int tagEnd, out _, out _))
-            {
-                i = tagEnd;
-                continue;
-            }
-
-            if (char.IsHighSurrogate(fullText[i]) && i + 1 < fullText.Length)
-                i++;
-            count++;
-        }
-
-        return count;
-    }
-
-    private static string SliceRevealText(string fullText, int charCount)
-    {
-        if (fullText.NullOrEmpty() || charCount <= 0)
-            return string.Empty;
-
-        int visible = 0;
-        var sb = new StringBuilder(fullText.Length);
-        var openTags = new Stack<string>();
-
-        for (int i = 0; i < fullText.Length; i++)
-        {
-            if (TryReadRichTextTag(fullText, i, out int tagEnd, out bool isClosing, out string closingTag))
-            {
-                sb.Append(fullText, i, tagEnd - i + 1);
-                if (isClosing)
-                {
-                    if (openTags.Count > 0)
-                        openTags.Pop();
-                }
-                else if (closingTag != null)
-                {
-                    openTags.Push(closingTag);
-                }
-
-                i = tagEnd;
-                continue;
-            }
-
-            if (visible >= charCount)
-                break;
-
-            sb.Append(fullText[i]);
-            if (char.IsHighSurrogate(fullText[i]) && i + 1 < fullText.Length)
-                sb.Append(fullText[++i]);
-            visible++;
-        }
-
-        while (openTags.Count > 0)
-            sb.Append(openTags.Pop());
-
-        return sb.ToString();
-    }
-
-    private static bool TryReadRichTextTag(string text, int startIndex, out int endIndex, out bool isClosing,
-        out string closingTag)
-    {
-        endIndex = -1;
-        isClosing = false;
-        closingTag = null;
-
-        if (text[startIndex] != '<')
-            return false;
-
-        int closeBracket = text.IndexOf('>', startIndex + 1);
-        if (closeBracket < 0 || closeBracket - startIndex > 24)
-            return false;
-
-        string inner = text.Substring(startIndex + 1, closeBracket - startIndex - 1);
-        if (inner == "b")
-        {
-            endIndex = closeBracket;
-            closingTag = "</b>";
-            return true;
-        }
-        if (inner == "/b")
-        {
-            endIndex = closeBracket;
-            isClosing = true;
-            return true;
-        }
-        if (inner == "i")
-        {
-            endIndex = closeBracket;
-            closingTag = "</i>";
-            return true;
-        }
-        if (inner == "/i")
-        {
-            endIndex = closeBracket;
-            isClosing = true;
-            return true;
-        }
-        if (inner.StartsWith("color=", StringComparison.Ordinal))
-        {
-            endIndex = closeBracket;
-            closingTag = "</color>";
-            return true;
-        }
-        if (inner == "/color")
-        {
-            endIndex = closeBracket;
-            isClosing = true;
-            return true;
-        }
-
-        return false;
     }
 
     private float MeasureEntriesHeight(float contentWidth)
@@ -1805,9 +1778,9 @@ public sealed class Dialog_KingdomRadio : Window
 
                 case EntryKind.Text:
                 {
-                    string fullDisplay = FormatTextLine(entry.Text);
+                    string fullDisplay = FormatTextEntry(entry);
                     string display = isCurrentReveal
-                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        ? RadioTerminalHelper.SliceRevealText(fullDisplay, (int)revealCharProgress) + RadioTerminalHelper.TypingCursorGlyph
                         : fullDisplay;
                     height += Mathf.Max(22f, Text.CalcHeight(display, contentWidth)) + EntryGap;
                     break;
@@ -1815,30 +1788,38 @@ public sealed class Dialog_KingdomRadio : Window
 
                 case EntryKind.Option:
                 {
-                    bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
-                    string fullDisplay = FormatOptionLine(entry, isLatest);
+                    string fullDisplay = FormatOptionEntry(entry);
                     string display = isCurrentReveal
-                        ? SliceRevealText(fullDisplay, (int)revealCharProgress)
+                        ? RadioTerminalHelper.SliceRevealText(fullDisplay, (int)revealCharProgress) + RadioTerminalHelper.TypingCursorGlyph
                         : fullDisplay;
-                    float textWidth = Mathf.Max(40f, contentWidth - 16f);
+                    float textWidth = Mathf.Max(40f, contentWidth - RadioTerminalHelper.OptionGutterWidth - 8f);
                     float textHeight = Mathf.Max(22f, Text.CalcHeight(display, textWidth));
                     height += textHeight + OptionVerticalPad * 2f + EntryGap;
                     break;
                 }
             }
         }
+
+        if (!IsRevealing)
+            height += RadioTerminalHelper.IdlePromptHeight + 2f;
+
         return height;
     }
 
-    private static string FormatTextLine(string text) => ">> " + text;
+    private static string FormatTextEntry(TerminalEntry entry) =>
+        RadioTerminalHelper.FormatMessageLine(
+            entry.Timestamp,
+            entry.Source,
+            entry.Text,
+            entry.SenderTag,
+            isPurple: entry.Tone == TextTone.Purple,
+            isRed: entry.Tone == TextTone.Red);
 
-    private static string FormatOptionLine(TerminalEntry entry, bool isLatest)
-    {
-        string prefix = !isLatest && entry.WasChosen ? ">> ✓ " : ">> ";
-        if (!entry.DisabledReason.NullOrEmpty())
-            return prefix + entry.Text + " (" + entry.DisabledReason + ")";
-        return prefix + entry.Text;
-    }
+    private static string FormatOptionEntry(TerminalEntry entry) =>
+        RadioTerminalHelper.FormatOptionText(
+            entry.OptionIndex,
+            entry.Text,
+            entry.DisabledReason);
 
     private static Color GetToneColor(TextTone tone) => tone switch
     {
@@ -1851,21 +1832,4 @@ public sealed class Dialog_KingdomRadio : Window
         TextTone.Red => TextRedColor,
         _ => TextNormalColor
     };
-
-    private static void DrawDashedSeparator(Rect rect, float revealProgress = 1f)
-    {
-        const float dashWidth = 10f;
-        const float dashGap = 7f;
-        const float lineHeight = 1.5f;
-        float y = rect.y + (rect.height - lineHeight) * 0.5f;
-        float maxX = rect.x + rect.width * Mathf.Clamp01(revealProgress);
-
-        for (float x = rect.x; x < maxX; x += dashWidth + dashGap)
-        {
-            float w = Mathf.Min(dashWidth, maxX - x);
-            if (w <= 0f)
-                break;
-            Widgets.DrawBoxSolid(new Rect(x, y, w, lineHeight), SeparatorColor);
-        }
-    }
 }
