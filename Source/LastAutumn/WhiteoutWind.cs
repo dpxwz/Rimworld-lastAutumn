@@ -78,9 +78,12 @@ public sealed partial class MapComponent_WhiteoutVisuals
             flow[i] = new Color32(solid[i] ? (byte)255 : (byte)Mathf.Max(0, wake), 128, 0, 255);
         }
 
-        // G = signed crosswind, B = windward pressure, A = channel between walls.
+        // B = windward pressure, A = channel between walls.
         for (int i = 0; i < solid.Length; i++)
         {
+            flow[i].a = 0;
+            if (solid[i])
+                continue;
             int north = Shelter(i + w) + Shelter(i + 2 * w) / 2;
             int south = Shelter(i - w) + Shelter(i - 2 * w) / 2;
             int pressure = 0;
@@ -90,9 +93,43 @@ public sealed partial class MapComponent_WhiteoutVisuals
                     pressure = 330 - 80 * d;
                     break;
                 }
-            flow[i].g = (byte)Mathf.Clamp(128 + (south - north) / 3, 1, 255);
             flow[i].b = (byte)pressure;
             flow[i].a = (byte)Mathf.Min(255, Mathf.Min(north, south));
+        }
+
+        // G drives animated curl. A shelter gradient alone also occurs along an
+        // entire straight wall, so seed it only at exposed ends and convex corners.
+        for (int i = 0; i < solid.Length; i++)
+        {
+            if (!solid[i])
+                continue;
+            int x = i % w;
+            bool westOpen = x > 0 && !solid[i - 1];
+            bool eastOpen = x + 1 < w && !solid[i + 1];
+            if (!westOpen && !eastOpen)
+                continue;
+            for (int sign = -1; sign <= 1; sign += 2)
+            {
+                int side = i + sign * w;
+                if ((uint)side >= (uint)solid.Length || solid[side])
+                    continue;
+                if (!(westOpen && !solid[side - 1]) && !(eastOpen && !solid[side + 1]))
+                    continue;
+                for (int distance = 1; distance <= 2; distance++)
+                {
+                    int row = i + sign * distance * w;
+                    if ((uint)row >= (uint)solid.Length || solid[row])
+                        break;
+                    for (int dx = -2; dx <= 2; dx++)
+                    {
+                        if ((uint)(x + dx) >= (uint)w || solid[row + dx])
+                            continue;
+                        int strength = (distance == 1 ? 104 : 54) / (1 + Mathf.Abs(dx));
+                        ref Color32 cell = ref flow[row + dx];
+                        cell.g = (byte)Mathf.Clamp(cell.g + sign * strength, 1, 255);
+                    }
+                }
+            }
         }
         windField.SetPixels32(flow);
         windField.Apply(false);
@@ -113,7 +150,7 @@ public sealed partial class MapComponent_WhiteoutVisuals
                 continue;
             }
             bool burst = openDoors.Add(door);
-            if (!view.Contains(door.Position) || (!burst && tick % 16 != 0))
+            if (!view.Contains(door.Position) || (!burst && tick % 12 != 0))
                 continue;
             IntVec3 axis = door.Rotation.FacingCell;
             foreach (IntVec3 threshold in door.OccupiedRect())
@@ -140,15 +177,18 @@ public sealed partial class MapComponent_WhiteoutVisuals
                 }
                 float angle = dir.ToVector3().AngleFlat();
                 float force = (0.75f - 0.28f * dir.x - 0.06f * dir.z) * (0.75f + currentGust * 0.5f);
-                for (int n = 0; n < (burst ? 5 : 1); n++)
+                for (int n = 0; n < (burst ? 8 : 1); n++)
                 {
+                    // A broad, slower cloud fills the threshold behind the faster jets.
+                    bool cloud = burst && n % 3 == 0;
                     var data = FleckMaker.GetDataStatic(threshold.ToVector3Shifted() + dir.ToVector3() * 0.55f,
-                        map, def, Rand.Range(0.75f, 1.25f));
-                    data.velocityAngle = angle + Rand.Range(-9f, 9f);
+                        map, def, cloud ? Rand.Range(1.35f, 1.65f) : Rand.Range(0.95f, 1.35f));
+                    data.velocityAngle = angle + Rand.Range(-14f, 14f);
                     data.rotation = angle - 90f;
                     data.rotationRate = Rand.Range(-12f, 12f);
-                    data.velocitySpeed = Mathf.Min(depth * 0.85f, Rand.Range(1.6f, 3.8f) * force);
-                    data.instanceColor = new Color(0.69f, 0.87f, 1f, Mathf.Clamp01(strength * force * 0.55f));
+                    float speed = cloud ? Rand.Range(1.1f, 2.1f) : Rand.Range(2.6f, 4.6f);
+                    data.velocitySpeed = Mathf.Min(depth * 0.85f, speed * force);
+                    data.instanceColor = new Color(0.80f, 0.92f, 1f, Mathf.Clamp01(strength * force * (burst ? 0.80f : 0.68f)));
                     map.flecks.CreateFleck(data);
                 }
             }
