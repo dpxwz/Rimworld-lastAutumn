@@ -6,6 +6,13 @@ using Verse.AI.Group;
 
 namespace LastAutumn;
 
+public sealed class SnowpiercerStations : DefModExtension
+{
+    public IntVec3 engineer;
+    public List<IntVec3> workers;
+    public List<IntVec3> guards;
+}
+
 public sealed class GenStep_Snowpiercer : GenStep
 {
     public override int SeedPart => 14304;
@@ -20,7 +27,8 @@ public sealed class GenStep_Snowpiercer : GenStep
 
         TerrainDef gravel = TerrainDef.Named("Gravel");
         TerrainDef trackBed = TerrainDef.Named("PackedDirt");
-        TerrainDef carFloor = TerrainDef.Named("MetalTile");
+        TerrainDef rail = TerrainDef.Named("MetalTile");
+        TerrainDef sleeper = TerrainDef.Named("WoodPlankFloor");
         TerrainDef rockFloor = TerrainDef.Named("Sandstone_Rough");
         ThingDef stone = ThingDef.Named("Sandstone");
 
@@ -29,7 +37,9 @@ public sealed class GenStep_Snowpiercer : GenStep
         {
             int z = cell.z - center.z;
             bool onRailCorridor = z >= -3 && z <= 3;
-            map.terrainGrid.SetTerrain(cell, onRailCorridor ? trackBed : gravel);
+            bool onRail = Mathf.Abs(z) == 1;
+            bool onSleeper = Mathf.Abs(z) <= 2 && (cell.x - center.x) % 3 == 0;
+            map.terrainGrid.SetTerrain(cell, onRail ? rail : onSleeper ? sleeper : onRailCorridor ? trackBed : gravel);
             map.snowGrid.SetDepth(cell, onRailCorridor ? 0.55f : 0.90f);
         }
 
@@ -39,70 +49,24 @@ public sealed class GenStep_Snowpiercer : GenStep
         Outcrop(-40, -30, 10, 6);
         Outcrop(42, -28, 10, 6);
 
-        // Placeholder 3-car train structure (west locomotive, center engineering car, east cargo car).
-        // Each carriage is roofed to shelter survivors from howling wind outdoors.
-        // West locomotive: x in [-21..-11], z in [-2..2] (11x5)
-        Carriage(-21, 2,
-            "###########",
-            "#..S...S..#",
-            "#.........+",
-            "#..S...S..#",
-            "###########");
-
-        // Center engineering & passenger car: x in [-9..9], z in [-2..2] (19x5)
-        Carriage(-9, 2,
-            "#########+#########",
-            "#.................#",
-            "+....T.......B....+",
-            "#.................#",
-            "#########+#########");
-
-        // East cargo car: x in [11..21], z in [-2..2] (11x5)
-        Carriage(11, 2,
-            "###########",
-            "#.........#",
-            "+.........+",
-            "#.........#",
-            "###########");
-
-        // Short connecting gangway tiles between cars.
-        foreach (int gx in new[] { -10, 10 })
-        {
-            for (int gz = -1; gz <= 1; gz++)
-            {
-                IntVec3 c = center + new IntVec3(gx, 0, gz);
-                if (!c.InBounds(map))
-                    continue;
-                map.terrainGrid.SetTerrain(c, carFloor);
-                map.roofGrid.SetRoof(c, RoofDefOf.RoofConstructed);
-                map.snowGrid.SetDepth(c, 0f);
-            }
-        }
-
-        // Spawn fixed quest loot: 1 complete blueprint (engineering car) + 2 energy tower cores (cargo car).
+        PrefabDef train = LastAutumnDefs.LastAutumn_SnowpiercerPrefab;
+        SnowpiercerStations stations = train.GetModExtension<SnowpiercerStations>();
+        IntVec3 root = PrefabUtility.GetRoot(train, center, Rot4.North);
         Thing blueprint = null;
-        ThingDef blueprintDef = LastAutumnDefs.LastAutumn_EnergyTowerBlueprintComplete
-            ?? DefDatabase<ThingDef>.GetNamedSilentFail("LastAutumn_EnergyTowerBlueprintComplete");
-        if (blueprintDef != null)
-        {
-            IntVec3 bpCell = FindStandableNear(center + new IntVec3(-2, 0, 1), 3);
-            blueprint = ThingMaker.MakeThing(blueprintDef);
-            GenSpawn.Spawn(blueprint, bpCell, map);
-        }
-
         var cores = new List<Thing>(2);
-        ThingDef coreDef = LastAutumnDefs.LastAutumn_EnergyTowerCore
-            ?? DefDatabase<ThingDef>.GetNamedSilentFail("LastAutumn_EnergyTowerCore");
-        if (coreDef != null)
+
+        // Unclaimed doors let rescuers board from either side, regardless of diplomacy.
+        CellRect footprint = FixedPrefabUtility.SpawnFixedPrefab(map, train, center, onSpawned: thing =>
         {
-            var coreOffsets = new[] { new IntVec3(15, 0, 1), new IntVec3(17, 0, -1) };
-            for (int i = 0; i < coreOffsets.Length; i++)
-            {
-                IntVec3 coreCell = FindStandableNear(center + coreOffsets[i], 3);
-                Thing core = ThingMaker.MakeThing(coreDef);
-                GenSpawn.Spawn(core, coreCell, map);
-                cores.Add(core);
-            }
+            if (thing.def == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintComplete)
+                blueprint = thing;
+            else if (thing.def == LastAutumnDefs.LastAutumn_EnergyTowerCore)
+                cores.Add(thing);
+        });
+        foreach (IntVec3 cell in footprint.ClipInsideMap(map))
+        {
+            if (cell.Roofed(map))
+                map.snowGrid.SetDepth(cell, 0f);
         }
 
         if (variant == SnowpiercerVariant.KingdomRescue)
@@ -110,23 +74,16 @@ public sealed class GenStep_Snowpiercer : GenStep
             PawnKindDef engineerKind = LastAutumnDefs.LastAutumn_SnowpiercerEngineer ?? LastAutumnDefs.RatkinColonist;
             PawnKindDef workerKind = LastAutumnDefs.LastAutumn_SnowpiercerWorker ?? LastAutumnDefs.RatkinColonist;
 
-            IntVec3 engineerCell = FindStandableNear(center + new IntVec3(-4, 0, 0), 4);
+            IntVec3 engineerCell = FindStandableNear(root + stations.engineer, 4);
             Pawn engineer = SpawnTrainPawn(engineerKind, kingdom, engineerCell, mustFight: false);
             if (engineer?.story != null)
                 engineer.story.title = "LastAutumn_EngineerTitle".Translate().RawText;
             SnowpiercerUtility.ApplyHandWarmerWarmth(engineer);
 
-            var workerOffsets = new[]
+            var workers = new List<Pawn>(stations.workers.Count);
+            foreach (IntVec3 station in stations.workers)
             {
-                new IntVec3(2, 0, 1),
-                new IntVec3(4, 0, -1),
-                new IntVec3(6, 0, 1),
-                new IntVec3(14, 0, 0)
-            };
-            var workers = new List<Pawn>(workerOffsets.Length);
-            for (int i = 0; i < workerOffsets.Length; i++)
-            {
-                IntVec3 wCell = FindStandableNear(center + workerOffsets[i], 4);
+                IntVec3 wCell = FindStandableNear(root + station, 4);
                 Pawn worker = SpawnTrainPawn(workerKind, kingdom, wCell, mustFight: false);
                 if (worker?.story != null)
                     worker.story.title = "LastAutumn_WorkerTitle".Translate().RawText;
@@ -149,21 +106,11 @@ public sealed class GenStep_Snowpiercer : GenStep
         {
             // Variants A & B: RatkinSoldier defenders with 12h hand warmer warmth.
             PawnKindDef soldierKind = LastAutumnDefs.RatkinSoldier ?? LastAutumnDefs.RatkinColonist;
-            var soldierOffsets = new[]
-            {
-                new IntVec3(-14, 0, 5),
-                new IntVec3(-4, 0, 5),
-                new IntVec3(6, 0, 5),
-                new IntVec3(-8, 0, -5),
-                new IntVec3(4, 0, -5),
-                new IntVec3(16, 0, -5)
-            };
-
             var soldiers = new List<Pawn>(QuestPart_Snowpiercer.HostileSoldierCount);
             for (int i = 0; i < QuestPart_Snowpiercer.HostileSoldierCount; i++)
             {
-                IntVec3 offset = soldierOffsets[i % soldierOffsets.Length];
-                IntVec3 sCell = FindStandableNear(center + offset, 6);
+                IntVec3 offset = stations.guards[i % stations.guards.Count];
+                IntVec3 sCell = FindStandableNear(root + offset, 6);
                 Pawn soldier = SpawnTrainPawn(soldierKind, kingdom, sCell, mustFight: true);
                 SnowpiercerUtility.ApplyHandWarmerWarmth(soldier);
                 if (soldier != null)
@@ -210,53 +157,6 @@ public sealed class GenStep_Snowpiercer : GenStep
             }
 
             return center;
-        }
-
-        void Carriage(int west, int north, params string[] rows)
-        {
-            for (int row = 0; row < rows.Length; row++)
-            {
-                for (int col = 0; col < rows[row].Length; col++)
-                {
-                    IntVec3 cell = center + new IntVec3(west + col, 0, north - row);
-                    if (!cell.InBounds(map))
-                        continue;
-
-                    map.terrainGrid.SetTerrain(cell, carFloor);
-                    map.roofGrid.SetRoof(cell, RoofDefOf.RoofConstructed);
-                    map.snowGrid.SetDepth(cell, 0f);
-
-                    switch (rows[row][col])
-                    {
-                        case '#':
-                            PlaceBuilding(ThingDefOf.Wall, cell, ThingDefOf.Steel);
-                            break;
-                        case '+':
-                            PlaceBuilding(ThingDef.Named("Door"), cell, ThingDefOf.Steel);
-                            break;
-                        case 'S':
-                            PlaceBuilding(ThingDef.Named("Steel") != null ? ThingDefOf.Column : ThingDefOf.Wall, cell, ThingDefOf.Steel);
-                            break;
-                        case 'T':
-                            PlaceBuilding(ThingDef.Named("Table1x2c"), cell, ThingDefOf.Steel);
-                            break;
-                        case 'B':
-                            PlaceBuilding(ThingDef.Named("Bed"), cell, ThingDefOf.Steel);
-                            break;
-                    }
-                }
-            }
-        }
-
-        void PlaceBuilding(ThingDef def, IntVec3 cell, ThingDef stuff = null)
-        {
-            if (def == null || cell.GetEdifice(map) != null)
-                return;
-
-            var building = (Building)ThingMaker.MakeThing(def, stuff);
-            if (kingdom != null && def.CanHaveFaction)
-                building.SetFactionDirect(kingdom);
-            GenSpawn.Spawn(building, cell, map, Rot4.North);
         }
 
         void Outcrop(int offsetX, int offsetZ, int radiusX, int radiusZ)

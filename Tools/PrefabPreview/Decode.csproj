@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <UseAppHost>false</UseAppHost>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir>C:/SteamLibrary/steamapps/common/RimWorld</RimWorldDir>
+  </PropertyGroup>
+  <Target Name="ResolveAssemblyReferences" />
+  <Target Name="ResolvePackageAssets" />
+  <ItemGroup>
+    <ReferencePath Include="$(RimWorldDir)/System.Private.CoreLib.dll" />
+    <ReferencePath Include="$(RimWorldDir)/System.Runtime.dll" />
+    <ReferencePath Include="$(RimWorldDir)/System.Collections.dll" />
+    <ReferencePath Include="$(RimWorldDir)/System.Linq.dll" />
+    <ReferencePath Include="$(RimWorldDir)/System.Private.Xml.dll" />
+    <ReferencePath Include="$(RimWorldDir)/System.Xml.ReaderWriter.dll" />
+    <ReferencePath Include="$(RimWorldDir)/System.Console.dll" />
+    <ReferencePath Include="$(RimWorldDir)/System.Runtime.Loader.dll" />
+    <ReferencePath Include="$(RimWorldDir)/Waylith.dll" />
+    <ReferencePath Include="$(RimWorldDir)/UnityStubs.dll" />
+  </ItemGroup>
+</Project>
