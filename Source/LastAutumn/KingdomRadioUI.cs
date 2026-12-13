@@ -117,6 +117,7 @@ public sealed class Dialog_KingdomRadio : Window
     private int revealEntryIndex;
     private float revealCharProgress;
     private float lastRevealUpdateTime;
+    private RadioBoot boot;
 
     private bool IsRevealing => revealEntryIndex < entries.Count;
 
@@ -133,6 +134,7 @@ public sealed class Dialog_KingdomRadio : Window
         soundAppear = SoundDefOf.CommsWindow_Open;
         soundClose = SoundDefOf.CommsWindow_Close;
 
+        boot = RadioBoot.Begin(rebel: false);
         lastRevealUpdateTime = Time.realtimeSinceStartup;
         PrintInitialStatus();
     }
@@ -149,6 +151,16 @@ public sealed class Dialog_KingdomRadio : Window
         {
             Close();
             return;
+        }
+
+        if (boot != null)
+        {
+            if (boot.Draw(inRect))
+                return;
+            boot = null;
+            lastRevealUpdateTime = Time.realtimeSinceStartup;
+            if (Event.current.type == EventType.Used)
+                return;
         }
 
         if (Event.current.type == EventType.Layout)

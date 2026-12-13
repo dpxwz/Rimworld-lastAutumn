@@ -107,6 +107,8 @@ public sealed class LastAutumnCampaign : GameComponent
     private List<ChapterDef> pendingCutscenes = new List<ChapterDef>();
     private HashSet<int> debugTriggeredQuestIds = new HashSet<int>();
     private int kingdomContribution;
+    private bool kingdomRadioBootSeen;
+    private bool rebelRadioBootSeen;
     private int nextKingdomQuestTick;
     private List<QuestScriptDef> recentKingdomQuests = new List<QuestScriptDef>();
     private int nextFreeBasicRecruitTick;
@@ -202,6 +204,15 @@ public sealed class LastAutumnCampaign : GameComponent
     public IReadOnlyList<IncidentDef> RandomIncidentPool => randomIncidentPool;
     public IReadOnlyList<IncidentDef> TimedIncidentPool => timedIncidentPool;
     internal int KingdomContribution => kingdomContribution;
+
+    internal bool TryBeginRadioBoot(bool rebel)
+    {
+        ref bool seen = ref (rebel ? ref rebelRadioBootSeen : ref kingdomRadioBootSeen);
+        if (seen)
+            return false;
+        seen = true;
+        return true;
+    }
     internal int KingdomQuestCooldownRemaining => Math.Max(0, nextKingdomQuestTick - Find.TickManager.TicksGame);
     internal int FreeBasicRecruitCooldownRemaining => Math.Max(0, nextFreeBasicRecruitTick - Find.TickManager.TicksGame);
     internal bool IsBasicRecruitmentFree => FreeBasicRecruitCooldownRemaining == 0;
@@ -1723,6 +1734,8 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref pendingCutscenes, "pendingCutscenes", LookMode.Def);
         Scribe_Collections.Look(ref debugTriggeredQuestIds, "debugTriggeredQuestIds", LookMode.Value);
         Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
+        Scribe_Values.Look(ref kingdomRadioBootSeen, "kingdomRadioBootSeen");
+        Scribe_Values.Look(ref rebelRadioBootSeen, "rebelRadioBootSeen");
         Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
         Scribe_Collections.Look(ref recentKingdomQuests, "recentKingdomQuests", LookMode.Def);
         Scribe_Values.Look(ref nextFreeBasicRecruitTick, "nextFreeBasicRecruitTick");
