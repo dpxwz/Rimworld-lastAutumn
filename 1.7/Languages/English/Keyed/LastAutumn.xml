@@ -387,7 +387,7 @@
   <LastAutumn_RecruitBasicStartFree>Roll {0} candidates (Free)</LastAutumn_RecruitBasicStartFree>
   <LastAutumn_RecruitBasicStartPaid>Spend {0} contribution to roll {1} candidates</LastAutumn_RecruitBasicStartPaid>
   <LastAutumn_RecruitAdvancedTitle>Advanced Talent Recruitment</LastAutumn_RecruitAdvancedTitle>
-  <LastAutumn_RecruitAdvancedDesc>Spend {0} Kingdom contribution and specify one skill to roll {1} ratkin candidates sharing the Ratkin Kingdom's culture. Their target skill is guaranteed to be level {2}–{3} with at least Minor passion. Choose at most 1; the selected recruit will arrive and join within 1–2 days.</LastAutumn_RecruitAdvancedDesc>
+  <LastAutumn_RecruitAdvancedDesc>Spend {0} Kingdom contribution and specify one skill to roll {1} ratkin candidates sharing your colony's primary ideoligion. Their target skill is guaranteed to be level {2}–{3} with at least Minor passion. Choose at most 1; the selected recruit will arrive and join within 1–2 days.</LastAutumn_RecruitAdvancedDesc>
   <LastAutumn_RecruitPickSkillPrompt>Choose a target skill:</LastAutumn_RecruitPickSkillPrompt>
   <LastAutumn_RecruitNeedMoreContribution>Insufficient Kingdom contribution (requires {0}, available {1})</LastAutumn_RecruitNeedMoreContribution>
   <LastAutumn_RecruitAdvancedStart>Spend {0} contribution for {1} ({2} candidates)</LastAutumn_RecruitAdvancedStart>

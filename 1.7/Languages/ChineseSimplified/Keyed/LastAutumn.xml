@@ -387,7 +387,7 @@
   <LastAutumn_RecruitBasicStartFree>免费刷新 {0} 名候选人</LastAutumn_RecruitBasicStartFree>
   <LastAutumn_RecruitBasicStartPaid>消耗 {0} 点王国贡献刷新 {1} 名候选人</LastAutumn_RecruitBasicStartPaid>
   <LastAutumn_RecruitAdvancedTitle>进阶人才招募</LastAutumn_RecruitAdvancedTitle>
-  <LastAutumn_RecruitAdvancedDesc>消耗 {0} 点王国贡献并指定一项能力，随机刷新 {1} 名与鼠族王国同文化的鼠族候选人。他们的指定能力必定在 {2}–{3} 级之间，且兴趣度至少为“好奇”。你至多可选择 1 名，入选者将在 1–2 天内抵达并加入殖民地。</LastAutumn_RecruitAdvancedDesc>
+  <LastAutumn_RecruitAdvancedDesc>消耗 {0} 点王国贡献并指定一项能力，随机刷新 {1} 名与你殖民地主文化相同的鼠族候选人。他们的指定能力必定在 {2}–{3} 级之间，且兴趣度至少为“好奇”。你至多可选择 1 名，入选者将在 1–2 天内抵达并加入殖民地。</LastAutumn_RecruitAdvancedDesc>
   <LastAutumn_RecruitPickSkillPrompt>请选择要指定的能力：</LastAutumn_RecruitPickSkillPrompt>
   <LastAutumn_RecruitNeedMoreContribution>王国贡献不足（需要 {0}，当前可用 {1}）</LastAutumn_RecruitNeedMoreContribution>
   <LastAutumn_RecruitAdvancedStart>消耗 {0} 贡献招募【{1}】人才（刷新 {2} 名）</LastAutumn_RecruitAdvancedStart>

@@ -126,7 +126,7 @@ public static class KingdomRecruitmentUtility
         var offer = new KingdomRecruitOffer { isAdvanced = false };
         for (int i = 0; i < BasicCandidateCount; i++)
         {
-            Pawn candidate = GenerateKingdomRatkin(map, targetSkill: null);
+            Pawn candidate = GenerateKingdomRatkin(map, isAdvanced: false, targetSkill: null);
             if (candidate != null)
                 offer.candidates.Add(candidate);
         }
@@ -182,7 +182,7 @@ public static class KingdomRecruitmentUtility
         };
         for (int i = 0; i < AdvancedCandidateCount; i++)
         {
-            Pawn candidate = GenerateKingdomRatkin(map, targetSkill);
+            Pawn candidate = GenerateKingdomRatkin(map, isAdvanced: true, targetSkill);
             if (candidate != null)
                 offer.candidates.Add(candidate);
         }
@@ -368,10 +368,12 @@ public static class KingdomRecruitmentUtility
         Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.PositiveEvent, pawns);
     }
 
-    private static Pawn GenerateKingdomRatkin(Map map, SkillDef targetSkill)
+    private static Pawn GenerateKingdomRatkin(Map map, bool isAdvanced, SkillDef targetSkill)
     {
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
-        Ideo kingdomIdeo = kingdom?.ideos?.PrimaryIdeo;
+        Ideo fixedIdeo = isAdvanced
+            ? Faction.OfPlayer?.ideos?.PrimaryIdeo
+            : kingdom?.ideos?.PrimaryIdeo;
         PawnKindDef kind = LastAutumnDefs.RatkinColonist
             ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("RatkinColonist")
             ?? Faction.OfPlayer.def.basicMemberKind;
@@ -400,12 +402,15 @@ public static class KingdomRecruitmentUtility
                 validatorPreGear: targetSkill == null
                     ? null
                     : p => p.skills?.GetSkill(targetSkill) is { TotallyDisabled: false },
-                fixedIdeo: kingdomIdeo,
+                fixedIdeo: fixedIdeo,
                 developmentalStages: DevelopmentalStage.Adult);
 
             pawn = PawnGenerator.GeneratePawn(request);
             if (pawn == null)
                 continue;
+
+            if (fixedIdeo != null && pawn.ideo != null && pawn.Ideo != fixedIdeo)
+                pawn.ideo.SetIdeo(fixedIdeo);
 
             if (targetSkill != null)
             {
