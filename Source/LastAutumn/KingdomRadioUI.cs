@@ -1263,6 +1263,7 @@ public sealed class Dialog_KingdomRadio : Window
         AddOffer(LastAutumnDefs.LastAutumn_PrefabricatedMaterial, amount: 100, baseCost: 10);
         AddOffer(LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef(), amount: 1, baseCost: 200);
         AddOffer(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler, amount: 1, baseCost: 100);
+        AddGoodwillOffer();
 
         void AddOffer(ThingDef supply, int amount, int baseCost)
         {
@@ -1282,6 +1283,38 @@ public sealed class Dialog_KingdomRadio : Window
             AddOption(groupId, label, () =>
             {
                 bool ok = CompKingdomRadio.TryExchangeSupplies(map, campaign, supply, amount, baseCost, out string feedback);
+                AddSystem(feedback, ok ? TextTone.Success : TextTone.Error);
+                if (CompKingdomRadio.CheckCanContactKingdom())
+                    ShowExchangeMenu(campaign, echoCommand: false);
+            }, disabled);
+        }
+
+        void AddGoodwillOffer()
+        {
+            Faction kingdom = LastAutumnCampaign.FindKingdom();
+            int effectiveCost = CompKingdomRadio.EffectiveGoodwillExchangeCost;
+            int baseGain = CompKingdomRadio.GoodwillExchangeBaseGain;
+            int expectedGain = CompKingdomRadio.EstimateGoodwillExchangeGain(kingdom);
+
+            string disabled;
+            if (kingdom == null || Faction.OfPlayer == null)
+                disabled = "LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
+            else if (!Faction.OfPlayer.CanChangeGoodwillFor(kingdom, baseGain))
+                disabled = "LastAutumn_KingdomRadioExchangeGoodwillLocked".Translate();
+            else if (Faction.OfPlayer.GoodwillWith(kingdom) >= CompKingdomRadio.GetMaxKingdomGoodwill(kingdom))
+                disabled = "LastAutumn_KingdomRadioExchangeGoodwillAtMax".Translate();
+            else if (campaign.KingdomContribution < effectiveCost)
+                disabled = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
+            else
+                disabled = null;
+
+            string label = expectedGain > 0 && expectedGain != baseGain
+                ? "LastAutumn_KingdomRadioExchangeGoodwillOfferAdjusted".Translate(effectiveCost, baseGain, expectedGain)
+                : "LastAutumn_KingdomRadioExchangeGoodwillOffer".Translate(effectiveCost, baseGain);
+
+            AddOption(groupId, label, () =>
+            {
+                bool ok = CompKingdomRadio.TryExchangeGoodwill(campaign, out string feedback);
                 AddSystem(feedback, ok ? TextTone.Success : TextTone.Error);
                 if (CompKingdomRadio.CheckCanContactKingdom())
                     ShowExchangeMenu(campaign, echoCommand: false);

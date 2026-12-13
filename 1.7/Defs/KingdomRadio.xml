@@ -45,4 +45,9 @@
       <Flammability>0</Flammability>
     </statBases>
   </ThingDef>
+
+  <HistoryEventDef>
+    <defName>LastAutumn_KingdomRadioExchangedGoodwill</defName>
+    <label>exchanged Kingdom contribution for goodwill</label>
+  </HistoryEventDef>
 </Defs>

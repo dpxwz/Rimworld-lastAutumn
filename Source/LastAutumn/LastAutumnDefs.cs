@@ -187,6 +187,7 @@ public static class LastAutumnDefs
     public static InteractionDef LastAutumn_CommissarInterrogation;
     public static HistoryEventDef LastAutumn_CommissarDied;
     public static HistoryEventDef LastAutumn_CommissarArrested;
+    public static HistoryEventDef LastAutumn_KingdomRadioExchangedGoodwill;
     public static QuestScriptDef LastAutumn_KingdomCommissars;
     public static PawnKindDef Ratkin_KingHamster;
     public static QuestScriptDef LastAutumn_Refugees;

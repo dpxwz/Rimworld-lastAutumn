@@ -275,6 +275,11 @@
   <LastAutumn_KingdomRadioInsufficientContribution>王国贡献不足</LastAutumn_KingdomRadioInsufficientContribution>
   <LastAutumn_KingdomRadioNoDropSpot>找不到合适的空投仓着陆点。</LastAutumn_KingdomRadioNoDropSpot>
   <LastAutumn_KingdomRadioExchangeDispatched>王国已通过空投仓发出{1} × {0}。</LastAutumn_KingdomRadioExchangeDispatched>
+  <LastAutumn_KingdomRadioExchangeGoodwillOffer>消耗 {0} 点王国贡献兑换 {1} 点鼠族王国好感</LastAutumn_KingdomRadioExchangeGoodwillOffer>
+  <LastAutumn_KingdomRadioExchangeGoodwillOfferAdjusted>消耗 {0} 点王国贡献兑换 {1} 点鼠族王国好感（预计实际 +{2}）</LastAutumn_KingdomRadioExchangeGoodwillOfferAdjusted>
+  <LastAutumn_KingdomRadioExchangeGoodwillAtMax>鼠族王国好感度已达上限</LastAutumn_KingdomRadioExchangeGoodwillAtMax>
+  <LastAutumn_KingdomRadioExchangeGoodwillLocked>当前无法提升鼠族王国好感度</LastAutumn_KingdomRadioExchangeGoodwillLocked>
+  <LastAutumn_KingdomRadioExchangeGoodwillSucceeded>已消耗 {0} 点王国贡献，与鼠族王国的好感度提升了 {1}（当前：{2}）。</LastAutumn_KingdomRadioExchangeGoodwillSucceeded>
   <LastAutumn_KingdomPenaltyTier1Title>【王国负好感惩罚生效：好感 ≤ -25】</LastAutumn_KingdomPenaltyTier1Title>
   <LastAutumn_KingdomPenaltyTier2Title>【王国负好感惩罚生效：好感 ≤ -50】</LastAutumn_KingdomPenaltyTier2Title>
   <LastAutumn_KingdomPenaltyHostileTitle>【王国负好感惩罚生效：敌对（好感 ≤ -75）】</LastAutumn_KingdomPenaltyHostileTitle>

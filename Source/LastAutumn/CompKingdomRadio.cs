@@ -12,6 +12,10 @@ public sealed class CompKingdomRadio : ThingComp
     internal const int HardtackUnitsPerPoint = 40;
     internal const int CallCaravanCost = 5;
     internal static int EffectiveCallCaravanCost => KingdomGoodwillPenalties.AdjustContributionCost(CallCaravanCost);
+    internal const int GoodwillExchangeBaseCost = 10;
+    internal const int GoodwillExchangeBaseGain = 10;
+    internal static int EffectiveGoodwillExchangeCost =>
+        KingdomGoodwillPenalties.AdjustContributionCost(GoodwillExchangeBaseCost);
     internal const int CallCaravanFreeCooldownTicks = 7 * GenDate.TicksPerDay;
     internal const int CallCaravanArrivalDelayTicks = 120000;
     internal const int CallCaravanRetryDurationTicks = 240000;
@@ -171,6 +175,104 @@ public sealed class CompKingdomRadio : ThingComp
         campaign.AddKingdomContribution(-effectiveCost);
         feedbackMessage = "LastAutumn_KingdomRadioExchangeDispatched".Translate(amount, supply.label);
         Messages.Message(feedbackMessage, new TargetInfo(landingCell, map), MessageTypeDefOf.PositiveEvent);
+        return true;
+    }
+
+    internal static int GetMaxKingdomGoodwill(Faction kingdom)
+    {
+        if (kingdom == null)
+            return 100;
+
+        return Find.GoodwillSituationManager != null
+            ? Find.GoodwillSituationManager.GetMaxGoodwill(kingdom)
+            : 100;
+    }
+
+    internal static int EstimateGoodwillExchangeGain(Faction kingdom)
+    {
+        if (kingdom == null || Faction.OfPlayer == null ||
+            !Faction.OfPlayer.CanChangeGoodwillFor(kingdom, GoodwillExchangeBaseGain))
+        {
+            return 0;
+        }
+
+        int currentGoodwill = Faction.OfPlayer.GoodwillWith(kingdom);
+        int maxGoodwill = GetMaxKingdomGoodwill(kingdom);
+        if (currentGoodwill >= maxGoodwill)
+            return 0;
+
+        int adjustedGain = Faction.OfPlayer.CalculateAdjustedGoodwillChange(kingdom, GoodwillExchangeBaseGain);
+        int newBaseGoodwill = Math.Max(-100, Math.Min(100, kingdom.BaseGoodwillWith(Faction.OfPlayer) + adjustedGain));
+        int newGoodwill = Math.Min(newBaseGoodwill, maxGoodwill);
+        return Math.Max(0, newGoodwill - currentGoodwill);
+    }
+
+    internal static bool TryExchangeGoodwill(LastAutumnCampaign campaign, out string feedbackMessage)
+    {
+        if (campaign == null)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        if (!CheckCanContactKingdom())
+        {
+            feedbackMessage = "LastAutumn_RequiresNonHostileKingdom".Translate();
+            return false;
+        }
+
+        Faction kingdom = LastAutumnCampaign.FindKingdom();
+        if (kingdom == null || Faction.OfPlayer == null)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        if (!Faction.OfPlayer.CanChangeGoodwillFor(kingdom, GoodwillExchangeBaseGain))
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioExchangeGoodwillLocked".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        int beforeGoodwill = Faction.OfPlayer.GoodwillWith(kingdom);
+        int maxGoodwill = GetMaxKingdomGoodwill(kingdom);
+        if (beforeGoodwill >= maxGoodwill)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioExchangeGoodwillAtMax".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        int effectiveCost = EffectiveGoodwillExchangeCost;
+        if (campaign.KingdomContribution < effectiveCost)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        bool affected = Faction.OfPlayer.TryAffectGoodwillWith(
+            kingdom,
+            GoodwillExchangeBaseGain,
+            canSendMessage: true,
+            canSendHostilityLetter: true,
+            reason: LastAutumnDefs.LastAutumn_KingdomRadioExchangedGoodwill);
+
+        int afterGoodwill = Faction.OfPlayer.GoodwillWith(kingdom);
+        int actualDelta = afterGoodwill - beforeGoodwill;
+        if (!affected || actualDelta <= 0)
+        {
+            feedbackMessage = "LastAutumn_KingdomRadioExchangeGoodwillLocked".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        campaign.AddKingdomContribution(-effectiveCost);
+        feedbackMessage = "LastAutumn_KingdomRadioExchangeGoodwillSucceeded".Translate(
+            effectiveCost, actualDelta, afterGoodwill);
         return true;
     }
 
