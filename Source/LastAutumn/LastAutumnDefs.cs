@@ -146,6 +146,7 @@ public static class LastAutumnDefs
     public static HediffDef LastAutumn_HowlingWind;
     public static WeatherDef LastAutumn_Whiteout;
     public static SoundDef LastAutumn_WhiteoutAirRaidSiren;
+    public static FleckDef LastAutumn_Fleck_DoorSnow;
     public static FleckDef LastAutumn_Fleck_Snowdrift;
     public static FleckDef LastAutumn_Fleck_FrostBreath;
     public static FleckDef LastAutumn_Fleck_IndoorSteam;

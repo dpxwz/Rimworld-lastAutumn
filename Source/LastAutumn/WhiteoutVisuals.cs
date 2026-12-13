@@ -7,7 +7,7 @@ using Verse.Sound;
 
 namespace LastAutumn;
 
-public sealed class MapComponent_WhiteoutVisuals : MapComponent
+public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
 {
     private const int MaxHeatZones = 12;
     private const int ArrivalSweepTicks = 360;
@@ -53,6 +53,10 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
     private Vector2 screenStreakPan;
 
     private int lastHeatRefreshTick = -9999;
+    private float frostGrowth;
+    public float FrostGrowth => frostGrowth;
+    public float Melt { get; private set; }
+    private readonly Vector4[] heatTargets = new Vector4[MaxHeatZones];
     private readonly Vector4[] heatZones = new Vector4[MaxHeatZones];
     private readonly List<HeatZoneCandidate> heatCandidates = new();
 
@@ -145,6 +149,10 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         smoothedWallActive = 0f;
         wallFrontX = -9999f;
         wallDirection = 1f;
+        frostGrowth = Melt = 0f;
+        openDoors.Clear();
+        lastHeatRefreshTick = -9999;
+        Array.Clear(heatZones, 0, MaxHeatZones);
         StopAirRaidSiren();
     }
 
@@ -223,6 +231,8 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
     public override void MapRemoved()
     {
         base.MapRemoved();
+        if (windField != null)
+            UnityEngine.Object.Destroy(windField);
         StopAirRaidSiren();
     }
 
@@ -372,6 +382,7 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         UpdateSnowWallState();
         UpdatePanOffsets(dt);
         RefreshHeatZonesIfNeeded();
+        AnimateHeatAndFrost();
 
         float effectiveLerp = EffectiveVisualAlpha(weatherLerpFactor, isCurrentWeather);
         if (effectiveLerp > 0.10f)
@@ -380,6 +391,32 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
             SpawnViewportParticles(effectiveLerp);
             SpawnIndoorSteamParticles(effectiveLerp);
         }
+    }
+
+    private void AnimateHeatAndFrost()
+    {
+        float warmth = 0f;
+        Vector3 camera = Find.CurrentMap == map && Find.CameraDriver != null ? Find.CameraDriver.MapPosition.ToVector3Shifted() : Vector3.zero;
+        for (int i = 0; i < MaxHeatZones; i++)
+        {
+            Vector4 target = heatTargets[i];
+            Vector4 h = heatZones[i];
+            if (target.z > 0f && (target.x != h.x || target.y != h.y))
+                h = new Vector4(target.x, target.y, target.z * 0.45f, 0f);
+            h.z = Mathf.Lerp(h.z, target.z, 0.025f);
+            h.w = Mathf.MoveTowards(h.w, target.w, 0.008f);
+            heatZones[i] = h;
+            if (h.w > 0f && h.z > 3f)
+            {
+                float dx = camera.x - h.x, dz = camera.z - h.y;
+                warmth = Mathf.Max(warmth, h.w * Mathf.Clamp01(1f - (dx * dx + dz * dz) / (h.z * h.z)));
+            }
+        }
+        if (!LastAutumnMod.Settings.whiteoutThermalFogClearing)
+            warmth = 0f;
+        float cold = Mathf.Clamp01(0.66f + currentGust * 0.34f - warmth);
+        Melt = Mathf.MoveTowards(Melt, cold < frostGrowth - 0.02f ? 1f : 0f, 0.012f);
+        frostGrowth = Mathf.MoveTowards(frostGrowth, cold, cold < frostGrowth ? 0.005f : 0.0016f);
     }
 
     private void UpdateGustState()
@@ -492,7 +529,7 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         lastHeatRefreshTick = now;
 
         for (int i = 0; i < MaxHeatZones; i++)
-            heatZones[i] = Vector4.zero;
+            heatTargets[i] = Vector4.zero;
 
         if (!LastAutumnMod.Settings.whiteoutThermalFogClearing)
             return;
@@ -555,8 +592,37 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         });
 
         int count = Math.Min(MaxHeatZones, heatCandidates.Count);
+        // Keep live zones in their slots when camera distance changes their priority.
+        // Reserve fading slots until all empty slots have been used.
         for (int i = 0; i < count; i++)
-            heatZones[i] = heatCandidates[i].Data;
+        {
+            Vector4 target = heatCandidates[i].Data;
+            for (int j = 0; j < MaxHeatZones; j++)
+            {
+                if (heatZones[j].x == target.x && heatZones[j].y == target.y)
+                {
+                    heatTargets[j] = target;
+                    break;
+                }
+            }
+        }
+        for (int i = 0; i < count; i++)
+        {
+            Vector4 target = heatCandidates[i].Data;
+            int slot = -1;
+            for (int j = 0; j < MaxHeatZones; j++)
+            {
+                if (heatTargets[j].x == target.x && heatTargets[j].y == target.y)
+                {
+                    slot = -1;
+                    break;
+                }
+                if (heatTargets[j].z == 0f && (slot < 0 || heatZones[j].w < heatZones[slot].w))
+                    slot = j;
+            }
+            if (slot >= 0)
+                heatTargets[slot] = target;
+        }
     }
 
     private void AddHeatCandidate(Vector3 center, float radius, float intensity, int priority, Vector3 camPos)
@@ -613,6 +679,10 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
 
         int tick = Find.TickManager.TicksGame;
         float intensity = LastAutumnMod.Settings.whiteoutVisualIntensity;
+
+        RefreshWind();
+        if (tick % 4 == 0)
+            SpawnDoorSnow(viewRect, tick, weatherLerpFactor * intensity);
 
         // 1. Ground-blowing snowdrift bands outdoors (accelerated during gusts & along snow-wall crest)
         if (driftDef != null && tick % 4 == 0)
@@ -690,7 +760,7 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
         {
             Vector4 h = heatZones[i];
             if (h.z <= 0.1f || h.w <= 0.01f)
-                break;
+                continue;
 
             float coreRadius = h.z * 0.52f;
             float dx = cell.x + 0.5f - h.x;
@@ -703,12 +773,16 @@ public sealed class MapComponent_WhiteoutVisuals : MapComponent
 
     private void SpawnSnowdriftAt(IntVec3 cell, FleckDef def, float weatherLerpFactor)
     {
+        Color32 wind = flow[cell.z * map.Size.x + cell.x];
+        if (wind.r > 95 || wind.b > 0)
+            return;
+        float bend = (wind.g - 128) / 127f;
         Vector3 pos = cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.45f, 0.45f), 0f, Rand.Range(-0.45f, 0.45f));
         float scale = Rand.Range(1.05f, 2.25f) * Mathf.Lerp(0.85f, 1.30f, currentGust);
         FleckCreationData data = FleckMaker.GetDataStatic(pos, map, def, scale);
         // Velocity angle: RimWorld uses 0° = +Z (North), 90° = +X (East), 270° = -X (West)
-        data.velocityAngle = Rand.Range(254f, 266f);
-        data.velocitySpeed = Rand.Range(7.5f, 12.5f) * Mathf.Lerp(0.85f, 1.35f, currentGust);
+        data.velocityAngle = Rand.Range(254f, 266f) + bend * 30f;
+        data.velocitySpeed = Rand.Range(7.5f, 12.5f) * (1f + wind.a / 510f) * Mathf.Lerp(0.85f, 1.35f, currentGust);
         data.rotation = Rand.Range(5f, 14f);
         data.rotationRate = Rand.Range(-4f, 4f);
         float alpha = Rand.Range(0.22f, 0.44f) * Mathf.Lerp(0.75f, 1.25f, currentGust) * weatherLerpFactor;
@@ -892,6 +966,8 @@ public sealed class WeatherOverlay_Whiteout : SkyOverlay
 {
     private const int MaxHeatZones = 12;
 
+    private static readonly int WindId = Shader.PropertyToID("_Wind");
+    private static readonly int IceId = Shader.PropertyToID("_Ice");
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private static readonly int WarmColorId = Shader.PropertyToID("_WarmColor");
     private static readonly int Pan0Id = Shader.PropertyToID("_Pan0");
@@ -990,6 +1066,9 @@ public sealed class WeatherOverlay_Whiteout : SkyOverlay
             Mathf.Lerp(overlayColor.g, 0.91f, 0.45f) * lum,
             Mathf.Lerp(overlayColor.b, 0.97f, 0.45f) * lum,
             0.54f * effectiveLerp);
+        Texture2D wind = state.WindField;
+        VeilMat.SetTexture(WindId, wind);
+        StreaksMat.SetTexture(WindId, wind);
         VeilMat.SetColor(ColorId, veilTint);
         VeilMat.SetVector(Pan0Id, new Vector4(state.VeilPan0.x, state.VeilPan0.y, 0.028f, 0.038f));
         VeilMat.SetVector(Pan1Id, new Vector4(state.VeilPan1.x, state.VeilPan1.y, 0.016f, 0.021f));
@@ -1014,7 +1093,8 @@ public sealed class WeatherOverlay_Whiteout : SkyOverlay
         StreaksMat.SetVector(Pan1Id, new Vector4(state.StreakPan1.x, state.StreakPan1.y, 0.088f, 0.112f));
         StreaksMat.SetVector(GustParamsId, new Vector4(gust, state.AnimTime, userIntensity, heatEnabled));
         StreaksMat.SetVector(SnowWallId, snowWall);
-        StreaksMat.SetVector(HeatZoneIds[0], heatZones[0]);
+        for (int i = 0; i < MaxHeatZones; i++)
+            StreaksMat.SetVector(HeatZoneIds[i], heatZones[i]);
 
         DrawWorldOverlay(map, StreaksMat, baseAlt + 0.016f);
 
@@ -1033,6 +1113,7 @@ public sealed class WeatherOverlay_Whiteout : SkyOverlay
                 1.00f * Mathf.Lerp(0.84f, 1f, sunGlow),
                 0.82f * effectiveLerp);
 
+            ScreenFrostMat.SetVector(IceId, new Vector4(state.AnimTime, state.FrostGrowth, Find.Camera.aspect, state.Melt));
             ScreenFrostMat.SetColor(ColorId, screenTint);
             ScreenFrostMat.SetVector(FrostParamsId, new Vector4(frostOpacity, gust, gust * zoomOutFactor, fgStreakOpacity));
             ScreenFrostMat.SetVector(StreakPanId, new Vector4(state.ScreenStreakPan.x, state.ScreenStreakPan.y, 1.35f, 1.05f));

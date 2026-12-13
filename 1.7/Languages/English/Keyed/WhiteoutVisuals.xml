@@ -4,16 +4,16 @@
   <LastAutumn_SettingsWhiteoutHeader>Whiteout Weather Visuals</LastAutumn_SettingsWhiteoutHeader>
   <LastAutumn_SettingsWhiteoutIntensity>Whiteout visual intensity: {0}</LastAutumn_SettingsWhiteoutIntensity>
   <LastAutumn_SettingsWhiteoutIntensityDesc>Scales the opacity of the outdoor whiteout veil, horizontal blizzard streaks, and screen frost edge.</LastAutumn_SettingsWhiteoutIntensityDesc>
-  <LastAutumn_SettingsScreenFrost>Screen-edge frost vignette</LastAutumn_SettingsScreenFrost>
-  <LastAutumn_SettingsScreenFrostDesc>Draws an icy rime border around the viewport edges during whiteout. Automatically fades when zooming in.</LastAutumn_SettingsScreenFrostDesc>
+  <LastAutumn_SettingsScreenFrost>Screen-edge ice crystals and thaw</LastAutumn_SettingsScreenFrost>
+  <LastAutumn_SettingsScreenFrostDesc>Growing crystals refract foreground snow, fade on zoom-in and melt near heat sources.</LastAutumn_SettingsScreenFrostDesc>
   <LastAutumn_SettingsGustShake>Peak gust camera micro-shake</LastAutumn_SettingsGustShake>
   <LastAutumn_SettingsGustShakeDesc>Adds a very subtle camera tremor during howling whiteout wind gusts (also respects RimWorld's screen shake setting).</LastAutumn_SettingsGustShakeDesc>
   <LastAutumn_SettingsSnowWall>Snow-wall arrival and retreat sweep</LastAutumn_SettingsSnowWall>
   <LastAutumn_SettingsSnowWallDesc>Plays a billowing snow wall sweeping across the map when a whiteout arrives or lifts.</LastAutumn_SettingsSnowWallDesc>
   <LastAutumn_SettingsThermalClearing>Heat-source fog clearing (Energy Tower / Steam Hubs)</LastAutumn_SettingsThermalClearing>
-  <LastAutumn_SettingsThermalClearingDesc>Active energy towers, steam hubs, and outdoor fires carve warm clearings into the surrounding whiteout veil.</LastAutumn_SettingsThermalClearingDesc>
-  <LastAutumn_SettingsWhiteoutParticles>Ground snowdrifts and outdoor pawn frost breath</LastAutumn_SettingsWhiteoutParticles>
-  <LastAutumn_SettingsWhiteoutParticlesDesc>Spawns wind-blown ground snowdrifts outdoors and visible frost breath / snow spray on exposed pawns.</LastAutumn_SettingsWhiteoutParticlesDesc>
+  <LastAutumn_SettingsThermalClearingDesc>Warm clearings bend with gusts and contract as heat sources shut down.</LastAutumn_SettingsThermalClearingDesc>
+  <LastAutumn_SettingsWhiteoutParticles>Ground snow, doorway gusts and frost breath</LastAutumn_SettingsWhiteoutParticles>
+  <LastAutumn_SettingsWhiteoutParticlesDesc>Adds drifting snow and visible breath outdoors. Snow blows into rooms through open exterior doors.</LastAutumn_SettingsWhiteoutParticlesDesc>
   <LastAutumn_SettingsIndoorSteam>Indoor steam and chill mist haze</LastAutumn_SettingsIndoorSteam>
   <LastAutumn_SettingsIndoorSteamDesc>During whiteout, drifts soft warm steam haze across heated rooms (and active radiators), shifting to cool icy mist in unheated freezing rooms. Clipped strictly to enclosed interiors.</LastAutumn_SettingsIndoorSteamDesc>
   <LastAutumn_SettingsWhiteoutSiren>Whiteout arrival air-raid siren</LastAutumn_SettingsWhiteoutSiren>

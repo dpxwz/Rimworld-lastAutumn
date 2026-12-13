@@ -12,23 +12,94 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
     vec4 _GustParams; // @default = vec4(0.25, 0.0, 1.0, 1.0)
     vec4 _SnowWall;   // @default = vec4(-9999.0, 22.0, 0.0, 1.0)
     vec4 _Heat0;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat1;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat2;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat3;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat4;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat5;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat6;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat7;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat8;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat9;      // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat10;     // @default = vec4(0.0, 0.0, 0.0, 0.0)
+    vec4 _Heat11;     // @default = vec4(0.0, 0.0, 0.0, 0.0)
 } u;
 
 layout(set = 2, binding = 1) uniform sampler2D _MainTex;
 layout(set = 2, binding = 2) uniform sampler2D _MainTex2;
 
+
+layout(set = 2, binding = 3) uniform sampler2D _Wind;
+
+// SetPixels32 converts the south-first game grid to top-first texture rows.
+vec2 flowPosition(float timeSec, out vec4 flow)
+{
+    vec2 uv = vWorldXZ / vec2(textureSize(_Wind, 0));
+    flow = texture(_Wind, vec2(uv.x, 1.0 - uv.y));
+    float bend = (flow.g * 255.0 - 128.0) / 127.0;
+    vec2 p = vWorldXZ;
+    float roll = sin(p.x * 1.65 + p.y * 0.7 + timeSec * 4.5);
+    // Rotate snow around exposed corners, reversing spin across the wake.
+    float phase = timeSec * 3.6 + dot(p, vec2(0.9, 1.2));
+    p += vec2(abs(bend) * cos(phase), bend * sin(phase)) * 0.46;
+    p.y -= bend * (1.1 + roll * 0.48);
+    p.x += flow.b * (0.7 + 0.38 * roll) + abs(bend) * cos(p.y * 2.0 + timeSec * 3.5) * 0.5;
+    return p;
+}
+
+// x = clearing, y = warm rim. Shift the core downwind and compress its leading face.
+vec2 dome(vec4 h, vec2 p, float gust, float ripple)
+{
+    if (h.w < 0.001 || h.z < 0.1) return vec2(0.0);
+    vec2 q = (p - h.xy) / h.z;
+    if (dot(q,q) > 3.24) return vec2(0.0);
+    vec2 axis = vec2(0.985, 0.173);
+    float along = dot(q, axis);
+    float side = dot(q, vec2(-axis.y, axis.x));
+    float pressure = 0.10 + gust * gust * 0.28;
+    float r = length(vec2(along / (1.0 - pressure * sign(along)), side * (1.0 + 0.1 * gust)));
+    r += ripple * (0.035 + h.w * 0.035) + 0.03 * sin(side * 9.0 + u._GustParams.y * 2.6);
+    float rim = smoothstep(0.52, 0.85, r) * (1.0 - smoothstep(0.85, 1.10, r));
+    return h.w * vec2(1.0 - smoothstep(0.35, 1.04, r), rim);
+}
+
+vec2 thermalField(float gust, float ripple)
+{
+    vec2 heat = vec2(0.0);
+    if (u._GustParams.w < 0.5) return heat;
+    heat = max(heat, dome(u._Heat0, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat1, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat2, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat3, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat4, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat5, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat6, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat7, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat8, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat9, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat10, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat11, vWorldXZ, gust, ripple));
+    heat.y *= 1.0 - smoothstep(0.5, 0.9, heat.x);
+    return heat;
+}
+
 void main()
 {
     float gust = clamp(u._GustParams.x, 0.0, 1.0);
     float intensity = u._GustParams.z;
-    float heatEnabled = u._GustParams.w;
+    vec4 flow;
+    vec2 p = flowPosition(u._GustParams.y, flow);
+    vec2 heat = thermalField(gust, sin(p.y * 1.4 + u._GustParams.y * 2.2));
+    p.y += heat.y * 0.48 * sin(p.x * 1.4 + u._GustParams.y * 4.2);
 
-    vec2 uv0 = vWorldXZ * u._Pan0.zw + u._Pan0.xy;
-    vec2 uv1 = vWorldXZ * u._Pan1.zw + u._Pan1.xy;
+    vec2 uv0 = p * u._Pan0.zw + u._Pan0.xy;
+    vec2 uv1 = p * u._Pan1.zw + u._Pan1.xy;
 
     vec4 s0 = texture(_MainTex, uv0);
     vec4 s1 = texture(_MainTex2, uv1);
 
+    // Blend a faster sample into narrow channels without introducing pan-wrap jumps.
+    s1 = mix(s1, texture(_MainTex2, uv1 + u._Pan1.xy), flow.a * 0.8);
     float streakAlpha = clamp(s0.a * 0.65 + s1.a * 0.55, 0.0, 1.0);
     streakAlpha *= mix(0.68, 1.38, gust);
 
@@ -45,14 +116,8 @@ void main()
         wallCoverage = mix(1.0, sweepMask, u._SnowWall.z);
     }
 
-    // Energy Tower core updraft slightly deflects / thins horizontal blowing streaks
-    float towerDeflect = 1.0;
-    if (heatEnabled > 0.5 && u._Heat0.z > 0.1 && u._Heat0.w > 0.001)
-    {
-        float dist = length(vWorldXZ - u._Heat0.xy);
-        float core = (1.0 - smoothstep(0.15, 0.85, dist / u._Heat0.z)) * u._Heat0.w;
-        towerDeflect = 1.0 - core * 0.58;
-    }
+    streakAlpha *= (1.0 - 0.83 * flow.r) * (1.0 + 0.35 * flow.a + 0.25 * flow.b);
+    float towerDeflect = 1.0 - heat.x * 0.70;
 
     vec3 rgb = mix(u._Color.rgb, vec3(0.96, 0.99, 1.00), s1.a * 0.35);
     float finalAlpha = clamp(streakAlpha * wallCoverage * towerDeflect * u._Color.a * intensity, 0.0, 0.78);

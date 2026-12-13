@@ -29,29 +29,59 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
 layout(set = 2, binding = 1) uniform sampler2D _MainTex;
 layout(set = 2, binding = 2) uniform sampler2D _MainTex2;
 
-void evalHeatZone(vec4 h, vec2 worldXZ, float turb, float timeSec, inout float clearMask, inout float warmHalo)
+
+layout(set = 2, binding = 3) uniform sampler2D _Wind;
+
+// SetPixels32 converts the south-first game grid to top-first texture rows.
+vec2 flowPosition(float timeSec, out vec4 flow)
 {
-    if (h.z <= 0.1 || h.w <= 0.001)
-    {
-        return;
-    }
+    vec2 uv = vWorldXZ / vec2(textureSize(_Wind, 0));
+    flow = texture(_Wind, vec2(uv.x, 1.0 - uv.y));
+    float bend = (flow.g * 255.0 - 128.0) / 127.0;
+    vec2 p = vWorldXZ;
+    float roll = sin(p.x * 1.65 + p.y * 0.7 + timeSec * 4.5);
+    // Rotate snow around exposed corners, reversing spin across the wake.
+    float phase = timeSec * 3.6 + dot(p, vec2(0.9, 1.2));
+    p += vec2(abs(bend) * cos(phase), bend * sin(phase)) * 0.46;
+    p.y -= bend * (1.1 + roll * 0.48);
+    p.x += flow.b * (0.7 + 0.38 * roll) + abs(bend) * cos(p.y * 2.0 + timeSec * 3.5) * 0.5;
+    return p;
+}
 
-    vec2 delta = worldXZ - h.xy;
-    // Slight downwind elongation of the heated steam plume (wind blows toward -X, -Z)
-    delta.x *= 0.92;
-    float dist = length(delta);
-    float shimmer = (turb - 0.5) * 2.6 + sin(timeSec * 2.1 + dist * 0.55) * 0.35;
-    float rNorm = (dist + shimmer) / h.z;
+// x = clearing, y = warm rim. Shift the core downwind and compress its leading face.
+vec2 dome(vec4 h, vec2 p, float gust, float ripple)
+{
+    if (h.w < 0.001 || h.z < 0.1) return vec2(0.0);
+    vec2 q = (p - h.xy) / h.z;
+    if (dot(q,q) > 3.24) return vec2(0.0);
+    vec2 axis = vec2(0.985, 0.173);
+    float along = dot(q, axis);
+    float side = dot(q, vec2(-axis.y, axis.x));
+    float pressure = 0.10 + gust * gust * 0.28;
+    float r = length(vec2(along / (1.0 - pressure * sign(along)), side * (1.0 + 0.1 * gust)));
+    r += ripple * (0.035 + h.w * 0.035) + 0.03 * sin(side * 9.0 + u._GustParams.y * 2.6);
+    float rim = smoothstep(0.52, 0.85, r) * (1.0 - smoothstep(0.85, 1.10, r));
+    return h.w * vec2(1.0 - smoothstep(0.35, 1.04, r), rim);
+}
 
-    // Inner clear core pushes back the whiteout fog organically
-    float clearing = (1.0 - smoothstep(0.28, 1.04, rNorm)) * h.w;
-    clearMask = max(clearMask, clearing);
-
-    // Warm orange-amber thermal rim where hot updraft meets the freezing whiteout wall
-    float rimInner = smoothstep(0.16, 0.62, rNorm);
-    float rimOuter = 1.0 - smoothstep(0.58, 1.18, rNorm);
-    float halo = rimInner * rimOuter * h.w;
-    warmHalo = max(warmHalo, halo);
+vec2 thermalField(float gust, float ripple)
+{
+    vec2 heat = vec2(0.0);
+    if (u._GustParams.w < 0.5) return heat;
+    heat = max(heat, dome(u._Heat0, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat1, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat2, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat3, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat4, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat5, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat6, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat7, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat8, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat9, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat10, vWorldXZ, gust, ripple));
+    heat = max(heat, dome(u._Heat11, vWorldXZ, gust, ripple));
+    heat.y *= 1.0 - smoothstep(0.5, 0.9, heat.x);
+    return heat;
 }
 
 void main()
@@ -59,19 +89,24 @@ void main()
     float gust = clamp(u._GustParams.x, 0.0, 1.0);
     float timeSec = u._GustParams.y;
     float intensity = u._GustParams.z;
-    float heatEnabled = u._GustParams.w;
+    vec4 flow;
+    vec2 p = flowPosition(timeSec, flow);
 
     // Dual-layer turbulent wind-sheared whiteout mist with subtle domain warp
-    vec2 uv2 = vWorldXZ * u._Pan1.zw + u._Pan1.xy;
+    vec2 uv2 = p * u._Pan1.zw + u._Pan1.xy;
     vec4 m2 = texture(_MainTex2, uv2);
 
     vec2 warp = vec2((m2.a - 0.5) * 0.085, (m2.r - 0.5) * 0.055);
-    vec2 uv1 = vWorldXZ * u._Pan0.zw + u._Pan0.xy + warp;
+    vec2 heat = thermalField(gust, m2.a * 2.0 - 1.0);
+    warp += heat.y * vec2(sin(p.y * 3.4 + timeSec * 4.0), cos(p.x * 2.5 + timeSec * 5.0)) * 0.021;
+    vec2 uv1 = p * u._Pan0.zw + u._Pan0.xy + warp;
     vec4 m1 = texture(_MainTex, uv1);
 
     float billow = clamp(m1.a * 0.60 + m2.a * 0.40, 0.0, 1.0);
     float baseDensity = mix(0.42, 1.00, billow);
     float gustDensity = baseDensity * mix(0.84, 1.24, gust);
+
+    gustDensity *= (1.0 - 0.59 * flow.r) * (1.0 + 0.52 * flow.b + 0.15 * flow.a);
 
     // Snow-wall arrival / retreat front sweep across the map
     float wallCoverage = 1.0;
@@ -94,38 +129,22 @@ void main()
         wallCoverage = mix(1.0, sweepMask, u._SnowWall.z);
 
         // Dense billowing wall crest right at the leading edge
-        float crestBand = exp(-pow(signedDist / (wallWidth * 0.42), 2.0));
+        float crestBand = exp(-pow(abs(signedDist) / (wallWidth * 0.42), 2.0));
         wallCrest = crestBand * u._SnowWall.z * (0.55 + 0.45 * billow);
     }
 
-    // Energy Tower & Steam Hub thermal fog-clearing + warm rim
-    float clearMask = 0.0;
-    float warmHalo = 0.0;
-    if (heatEnabled > 0.5)
-    {
-        evalHeatZone(u._Heat0,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat1,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat2,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat3,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat4,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat5,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat6,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat7,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat8,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat9,  vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat10, vWorldXZ, billow, timeSec, clearMask, warmHalo);
-        evalHeatZone(u._Heat11, vWorldXZ, billow, timeSec, clearMask, warmHalo);
-    }
+    float clearMask = heat.x;
+    float warmHalo = heat.y;
 
     // Mist color: pale glacial whiteout tinted subtly warm at active thermal clearings
     vec3 mistRgb = u._Color.rgb * mix(0.90, 1.06, billow);
     mistRgb = mix(mistRgb, vec3(0.95, 0.98, 1.00), clamp(wallCrest * 0.65, 0.0, 0.65));
-    mistRgb = mix(mistRgb, u._WarmColor.rgb, clamp(warmHalo * 0.46, 0.0, 0.46));
+    mistRgb = mix(mistRgb, u._WarmColor.rgb, clamp(warmHalo * 0.68, 0.0, 0.68));
 
     float alpha = (gustDensity * wallCoverage + wallCrest * 0.58) * u._Color.a * intensity;
     // Heat zones carve out up to 78% of the blinding whiteout veil while leaving a subtle warm shimmer
     alpha *= (1.0 - clearMask * 0.78);
-    alpha += warmHalo * 0.10 * wallCoverage * intensity;
+    alpha += warmHalo * u._Color.a * 0.35 * wallCoverage * intensity;
 
     outColor = vec4(mistRgb, clamp(alpha, 0.0, 0.86));
 }
