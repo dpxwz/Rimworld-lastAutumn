@@ -166,6 +166,7 @@ public sealed class QuestNode_StrandedPackAnimals : QuestNode
 
     protected override bool TestRunInt(Slate slate) =>
         ModsConfig.RoyaltyActive && LastAutumnDefs.Rakinia != null &&
+        HediffDefOf.Abasia != null &&
         slate.Get<Map>("map") is { IsPlayerHome: true } &&
         ChoosePackAnimalKind() != null;
 
@@ -205,9 +206,9 @@ public sealed class QuestNode_StrandedPackAnimals : QuestNode
         slate.Set("pickupLabel", "LastAutumn_StrandedPackAnimalsPickupLabel".Translate().RawText);
         slate.Set("pickupText", "LastAutumn_StrandedPackAnimalsPickupText".Translate(animalKind.label).RawText);
 
-        // Matches vanilla Hospitality_Worker animal factor: (0.5 + 0.1 * bodySize) * 25 per animal-day.
+        // Matches vanilla Hospitality_Worker paralyzed animal factor: (0.5 + 0.1 * bodySize) * 60 per animal-day.
         float bodySize = animalKind.RaceProps?.baseBodySize ?? 1.5f;
-        float perAnimalDay = (0.5f + 0.1f * bodySize) * 25f;
+        float perAnimalDay = (0.5f + 0.1f * bodySize) * 60f;
         float rewardValue = KingdomQuestRewards.CalculateHospitalityRewardValue(
             map, slate, guestCount: count, days: days, perGuestDayValue: perAnimalDay, pointsScale: 0.20f, minRewardValue: 400f);
         string success = KingdomQuestRewards.AddChoices(

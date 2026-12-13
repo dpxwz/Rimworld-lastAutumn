@@ -38,13 +38,10 @@
     <label>steam hub</label>
     <description>Build compact coal-fired steam hubs to act as secondary heat sources for outlying pipe networks.</description>
     <tab>LastAutumn_Research</tab>
-    <prerequisites>
-      <li>LastAutumn_AdvancedHeatingFacilities</li>
-    </prerequisites>
     <baseCost>400</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>2</researchViewX>
-    <researchViewY>0</researchViewY>
+    <researchViewY>3</researchViewY>
   </ResearchProjectDef>
 
   <ResearchProjectDef>

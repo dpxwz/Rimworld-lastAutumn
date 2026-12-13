@@ -52,11 +52,11 @@
 
   <!-- 7. 暴雪滞留驮兽寄养 -->
   <LastAutumn_StrandedPackAnimalsName>暴雪滞留驮兽寄养</LastAutumn_StrandedPackAnimalsName>
-  <LastAutumn_StrandedPackAnimalsDescription>鼠族王室物流队的一支补给车队因暴雪改道，随行的 {0} 只{1}无法继续行军。工程院后勤处请求你暂时照料它们 {2} 天，随后会派穿梭机接走。\n\n如果你接受任务，{0} 只{1}将被空投送至你的殖民地。你需要妥善喂养看管它们并在期限后送上接应穿梭机。\n\n注意：任何一只驮兽死亡、逃跑或失踪都会导致任务失败。</LastAutumn_StrandedPackAnimalsDescription>
+  <LastAutumn_StrandedPackAnimalsDescription>鼠族王室物流队的一支补给车队因暴雪改道，随行的 {0} 只{1}在风雪中突发麻痹症，无法继续行军。工程院后勤处请求你暂时照料它们 {2} 天，随后会派穿梭机接走。\n\n如果你接受任务，{0} 只{1}将被空投送至你的殖民地。它们正患有麻痹症、无法自行行动，必须被安置在床位上由殖民者照料喂食，期限后送上接应穿梭机。\n\n注意：任何一只驮兽死亡、逃跑或失踪都会导致任务失败。</LastAutumn_StrandedPackAnimalsDescription>
   <LastAutumn_StrandedPackAnimalsArrivalLabel>滞留驮兽抵达</LastAutumn_StrandedPackAnimalsArrivalLabel>
-  <LastAutumn_StrandedPackAnimalsArrivalText>王室物流队托付照料的 {0} 只{1}已抵达你的殖民地。请在接下来 {2} 天内妥善喂养并看管它们，等待穿梭机前来接走。</LastAutumn_StrandedPackAnimalsArrivalText>
+  <LastAutumn_StrandedPackAnimalsArrivalText>王室物流队托付照料的 {0} 只{1}已抵达你的殖民地。它们正患有麻痹症、无法自行行动，请尽快将其安置到床位上，并在接下来 {2} 天内妥善喂养看管，等待穿梭机前来接走。</LastAutumn_StrandedPackAnimalsArrivalText>
   <LastAutumn_StrandedPackAnimalsPickupLabel>接送驮兽的穿梭机抵达</LastAutumn_StrandedPackAnimalsPickupLabel>
-  <LastAutumn_StrandedPackAnimalsPickupText>鼠族王国的穿梭机已抵达。请在三天内安排殖民者将所有{0}牵引或装载上穿梭机，全员登机后穿梭机将立即起飞。</LastAutumn_StrandedPackAnimalsPickupText>
+  <LastAutumn_StrandedPackAnimalsPickupText>鼠族王国的穿梭机已抵达。请在三天内安排殖民者将所有{0}搬运或装载上穿梭机，全员登机后穿梭机将立即起飞。</LastAutumn_StrandedPackAnimalsPickupText>
 
   <!-- 8. 面子工程纪念碑 -->
   <LastAutumn_PropagandaMonumentName>面子工程纪念碑</LastAutumn_PropagandaMonumentName>

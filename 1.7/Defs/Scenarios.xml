@@ -42,6 +42,18 @@
           <def>StartingResearch</def>
           <project>ComplexFurniture</project>
         </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>AirConditioning</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>NutrientPaste</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>Hydroponics</project>
+        </li>
 
         <!-- Core Kingdom logistics gear -->
         <li Class="ScenPart_StartingThing_Defined">

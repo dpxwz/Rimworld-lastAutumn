@@ -52,9 +52,9 @@
 
   <!-- 7. Stranded pack animals -->
   <LastAutumn_StrandedPackAnimalsName>Stranded pack animals</LastAutumn_StrandedPackAnimalsName>
-  <LastAutumn_StrandedPackAnimalsDescription>A Royal logistics convoy had to reroute around a sudden blizzard, leaving {0} {1} unable to keep up. Academy logistics asks you to shelter the animals for {2} days until a shuttle can extract them.\n\nIf you accept, {0} {1} will arrive by drop pod. Keep them fed and safe for {2} days, then load them onto the pickup shuttle.\n\nBeware: If any animal dies, runs wild, or goes missing, the quest will fail.</LastAutumn_StrandedPackAnimalsDescription>
+  <LastAutumn_StrandedPackAnimalsDescription>A Royal logistics convoy had to reroute around a sudden blizzard, leaving {0} {1} stricken with paralytic abasia and unable to continue. Academy logistics asks you to care for the animals for {2} days until a shuttle can extract them.\n\nIf you accept, {0} {1} will arrive by drop pod. They are suffering from paralytic abasia and must be kept in bed and fed by your colonists for {2} days, then loaded onto the pickup shuttle.\n\nBeware: If any animal dies, runs wild, or goes missing, the quest will fail.</LastAutumn_StrandedPackAnimalsDescription>
   <LastAutumn_StrandedPackAnimalsArrivalLabel>Stranded pack animals arrived</LastAutumn_StrandedPackAnimalsArrivalLabel>
-  <LastAutumn_StrandedPackAnimalsArrivalText>The {0} {1} entrusted to your care by the Royal logistics convoy have arrived. Keep them fed and safe for the next {2} days until the pickup shuttle arrives.</LastAutumn_StrandedPackAnimalsArrivalText>
+  <LastAutumn_StrandedPackAnimalsArrivalText>The {0} {1} entrusted to your care by the Royal logistics convoy have arrived. They are suffering from paralytic abasia and cannot move on their own—rescue them to animal beds and keep them fed and safe for the next {2} days until the pickup shuttle arrives.</LastAutumn_StrandedPackAnimalsArrivalText>
   <LastAutumn_StrandedPackAnimalsPickupLabel>Animal pickup shuttle arrived</LastAutumn_StrandedPackAnimalsPickupLabel>
   <LastAutumn_StrandedPackAnimalsPickupText>The Ratkin Kingdom's shuttle has arrived. Have your colonists load all {0} aboard within three days; the shuttle will depart once all animals are aboard.</LastAutumn_StrandedPackAnimalsPickupText>
 

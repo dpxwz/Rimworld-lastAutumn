@@ -15,6 +15,11 @@
       <nodes>
         <li Class="QuestNode_GetMap" />
         <li Class="LastAutumn.QuestNode_StrandedPackAnimals" />
+        <li Class="QuestNode_AddHediff">
+          <pawns>$animals</pawns>
+          <hediffDef>Abasia</hediffDef>
+          <addToHyperlinks>true</addToHyperlinks>
+        </li>
         <li Class="QuestNode_LeaveOnCleanup">
           <pawns>$animals</pawns>
           <sendStandardLetter>false</sendStandardLetter>
