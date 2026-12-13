@@ -23,6 +23,11 @@ public static class LastAutumnDefs
     public static SitePartDef LastAutumn_Project141Ruins;
     public static PrefabDef LastAutumn_Project141RuinsPrefab;
     public static PrefabDef LastAutumn_SnowpiercerPrefab;
+    public static PrefabDef LastAutumn_SnowpiercerDecoyPrefab;
+    public static PrefabDef LastAutumn_BorderWeatherStationPrefab;
+    public static PrefabDef LastAutumn_TransferStationPrefab;
+    public static PrefabDef LastAutumn_Project144Prefab;
+    public static PrefabDef LastAutumn_LostConvoyPrefab;
     public static ThingDef LastAutumn_DamagedEnergyTower;
     public static JobDef LastAutumn_ExtractBoilerBlueprint;
     public static JobDef LastAutumn_TalkToProject141Negotiator;

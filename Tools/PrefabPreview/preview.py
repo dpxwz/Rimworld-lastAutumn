@@ -37,7 +37,7 @@ def definitions(game):
         fields = {}
         while node is not None:
             for key in ("size", "category", "interactionCellOffset", "rotatable", "defaultPlacingRot",
-                        "graphicData/texPath", "graphicData/drawSize", "altitudeLayer"):
+                        "graphicData/texPath", "graphicData/drawSize", "graphicData/drawOffset", "altitudeLayer"):
                 if node.find(key) is not None:
                     fields.setdefault(key.split("/")[-1], node.findtext(key))
             node = named.get(node.get("ParentName"))
@@ -134,7 +134,7 @@ def layout(prefab, defs):
             rect = footprint(x, z, numbers(info.get("size", "(1,1)")), r)
             left, bottom, w, h = rect
             objects.append((node, r, rect))
-            if info.get("category") != "Building" or info.get("altitudeLayer") in ("Conduits", "BuildingOnTop"):
+            if info.get("category") != "Building" or info.get("altitudeLayer") == "Conduits":
                 continue
             for i in range(left, left + w):
                 for j in range(bottom, bottom + h):
@@ -166,12 +166,24 @@ def render(prefab, defs, game, scale, mode, grid):
 
     for (x, z), name in floor.items():
         color = {"MetalTile": "#818c91", "WoodPlankFloor": "#b28c68",
-                 "SterileTile": "#bcc4c3", "Concrete": "#989894"}.get(name, "#999484")
+                 "SterileTile": "#bcc4c3", "Concrete": "#989894", "PackedDirt": "#927e63", "PavedTile": "#aaa69b"}.get(name, "#999484")
         draw.rectangle(box(x,z), color, "#616568")
         if name == "WoodPlankFloor":
             draw.line([point(x,z+.5), point(x+1,z+.5)], "#84664f")
     missing = set()
+    networks = {name: {(x,z) for node, _, (x,z,_,_) in objects if node.tag == name}
+                for name in ("PowerConduit", "LastAutumn_HeatingPipe")}
+    # Draw networks first so the machines and walls above them remain legible.
+    for name, cells in networks.items():
+        for x, z in cells:
+            for dx, dz in [(1,0), (0,1)]:
+                if (x+dx,z+dz) in cells:
+                    line = [point(x+.5,z+.5), point(x+dx+.5,z+dz+.5)]
+                    draw.line(line, "#35393a", max(3, scale//4))
+                    draw.line(line, "#b48664" if name.endswith("Pipe") else "#849ca4", max(1, scale//9))
     for node, r, (x,z,w,h) in objects:
+        if node.tag in networks:
+            continue
         name = node.tag
         center = point(x+w/2,z+h/2)
         if name in ("Wall", "Door"):
@@ -182,12 +194,15 @@ def render(prefab, defs, game, scale, mode, grid):
             draw.rectangle(box(x,z,inset=2), color)
             draw.line([point(x+.1,z+.9), point(x+.9,z+.9)], "#a1afb3", 2)
             if name == "Door":
-                vertical = occupied.get((x+1,z)) == "Wall"
+                vertical = occupied.get((x+1,z)) in ("Wall", "Door")
                 for t in (.2,.5,.8):
                     line = [(t,.08),(t,.92)] if vertical else [(.08,t),(.92,t)]
                     draw.line([point(x+a,z+b) for a,b in line], "#283238", 2)
         elif (name,r) in textures:
             sprite = textures[name,r]
+            if defs[name].get("drawOffset"):
+                dx, _, dz = map(float, defs[name]["drawOffset"].strip("()").split(","))
+                center = point(x+w/2+dx, z+h/2+dz)
             dimensions = defs[name].get("drawSize","(1,1)").strip("()").split(",")
             dw, dh = float(dimensions[0]), float(dimensions[-1])
             if r % 2:

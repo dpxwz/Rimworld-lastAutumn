@@ -1,0 +1,121 @@
+"""Check the five encounter layouts against the installed ThingDefs."""
+from collections import Counter
+import unittest
+import xml.etree.ElementTree as ET
+
+from preview import GAME, ROOT, definitions, layout, numbers, positions
+from test_train import flood
+
+SITES = {
+    "BorderWeatherStation": ("BlindSpotRelay", 2, 2),
+    "TransferStation": ("SwitchThePrince", 5, 5),
+    "Project144": ("Project144Raid", 15, 7),
+}
+DEFS = ROOT / "1.7/Defs"
+
+
+def cells(prefab, tag):
+    return {p for node in prefab.findall("things/" + tag) for p in positions(node)}
+
+
+def neighbors(p):
+    x, z = p
+    return {(x+1,z), (x-1,z), (x,z+1), (x,z-1)}
+
+
+class Sites(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.defs = definitions(GAME)
+        cls.prefabs = {name: ET.parse(DEFS / f"MapPrefabs/{name}Prefab.xml").find("PrefabDef")
+                       for name in (*SITES, "SnowpiercerDecoy", "LostConvoy")}
+
+    def test_map_bindings(self):
+        for name, (file, _, _) in SITES.items():
+            defs = ET.parse(DEFS / (file + ".xml"))
+            site = defs.find(f"WorldObjectDef[defName='LastAutumn_{name}Site']")
+            generator = defs.find(f"MapGeneratorDef[defName='{site.findtext('mapGenerator')}']")
+            self.assertEqual(generator.get("ParentName"), "MapCommonBase")
+            steps = [n.text for n in generator.findall("genSteps/li")]
+            self.assertEqual(steps, ["RocksFromGrid_NoMinerals", f"LastAutumn_{name}Layout"])
+            step = defs.find(f"GenStepDef[defName='{steps[-1]}']")
+            self.assertEqual(step.find("genStep").get("Class"), "LastAutumn.GenStep_" + name)
+
+    def test_layouts(self):
+        for name, prefab in self.prefabs.items():
+            with self.subTest(name=name):
+                self.assertEqual(prefab.findtext("defName"), f"LastAutumn_{name}Prefab")
+                _, buildings, objects, errors = layout(prefab, self.defs)
+                self.assertFalse(errors, errors)
+                w, h = numbers(prefab.findtext("size"))
+                for node, _, (x,z,dx,dz) in objects:
+                    self.assertTrue(0 <= x <= w-dx and 0 <= z <= h-dz, node.tag)
+                if name not in SITES:
+                    self.assertFalse(prefab.findall("modExtensions/li/guards"))
+                    self.assertFalse(cells(prefab, "LastAutumn_EnergyTowerCore"))
+                    continue
+                _, guards, rooms = SITES[name]
+                field = {(x,z) for x in range(-1,w+1) for z in range(-1,h+1)}
+                outside = flood((-1,-1), field - cells(prefab,"Wall") - cells(prefab,"Door"))
+                inside = field - outside - cells(prefab,"Wall") - cells(prefab,"Door")
+                remaining = inside.copy()
+                count = 0
+                while remaining:
+                    remaining -= flood(next(iter(remaining)), remaining)
+                    count += 1
+                self.assertEqual(count, rooms)
+                reachable = flood((w//2,-1), (field - buildings.keys()) | cells(prefab,"Door"))
+                for tag in ("guards", "patrol"):
+                    markers = [numbers(n.text)[::2] for n in prefab.findall(f"modExtensions/li/{tag}/li")]
+                    if tag == "guards":
+                        self.assertEqual(len(set(markers)), guards)
+                    self.assertTrue(markers)
+                    self.assertFalse(set(markers) - reachable)
+                for tag in ("LastAutumn_SupplyCrate", "LastAutumn_OutpostKingdomRadio",
+                            "LastAutumn_EnergyTowerCore", "LastAutumn_SteamHub"):
+                    for p in cells(prefab, tag):
+                        self.assertIn(p, inside)
+                        self.assertTrue(neighbors(p) & reachable, (tag,p))
+                for tag in ("LastAutumn_WeatherMonitoringDevice", "LastAutumn_Project144EnergyTower"):
+                    footprint = {p for p, building in buildings.items() if building == tag}
+                    self.assertTrue(footprint <= outside)
+                    if footprint:
+                        self.assertTrue(any(neighbors(p) & reachable for p in footprint))
+
+    def test_stations(self):
+        for name, radiator_count in (("TransferStation",5), ("BorderWeatherStation",2)):
+            prefab = self.prefabs[name]
+            pipes = cells(prefab,"LastAutumn_HeatingPipe")
+            radiators = cells(prefab,"LastAutumn_CastRadiatorSmall")
+            self.assertEqual(len(radiators), radiator_count)
+            hub, = cells(prefab,"LastAutumn_SteamHub")
+            self.assertIn(hub, pipes)
+            self.assertEqual(flood(hub,pipes), pipes)
+            self.assertTrue(radiators <= pipes)
+        transfer = self.prefabs["TransferStation"]
+        self.assertEqual(len(cells(transfer,"LastAutumn_SupplyCrate")), 4)
+        self.assertEqual(len(cells(transfer,"LastAutumn_OutpostKingdomRadio")), 1)
+        self.assertEqual(len(cells(self.prefabs["BorderWeatherStation"],"LastAutumn_WeatherMonitoringDevice")), 1)
+
+    def test_project144(self):
+        prefab = self.prefabs["Project144"]
+        self.assertEqual(cells(prefab,"LastAutumn_Project144EnergyTower"), {(23,22)})
+        self.assertEqual(len(cells(prefab,"LastAutumn_OutpostKingdomRadio")), 4)
+        network = cells(prefab,"PowerConduit")
+        self.assertEqual(flood(next(iter(network)),network), network)
+        self.assertEqual(len(cells(prefab,"ChemfuelPoweredGenerator")), 2)
+        for tag in ("ChemfuelPoweredGenerator","Heater","StandingLamp"):
+            self.assertTrue(cells(prefab,tag) <= network)
+        inventory = Counter()
+        for node in prefab.findall("things/*"):
+            if self.defs[node.tag].get("category") == "Item":
+                for x,z in positions(node):
+                    self.assertTrue(16 < x < 30 and 33 < z < 41, node.tag)
+                    inventory[node.tag] += int(node.findtext("stackCountRange","1").split("~")[0])
+        self.assertEqual(inventory, dict(LastAutumn_EnergyTowerCore=2, LastAutumn_Coal=150,
+                         LastAutumn_PrefabricatedMaterial=150, Steel=250, Gold=40, ComponentSpacer=6,
+                         ComponentIndustrial=20, MealSurvivalPack=30, MedicineIndustrial=15))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -54,11 +54,11 @@
     <gravShipsCanLandOn>true</gravShipsCanLandOn>
   </SitePartDef>
 
-  <MapGeneratorDef>
+  <MapGeneratorDef ParentName="MapCommonBase">
     <defName>LastAutumn_Project144Map</defName>
     <genSteps>
+      <li>RocksFromGrid_NoMinerals</li>
       <li>LastAutumn_Project144Layout</li>
-      <li>Fog</li>
     </genSteps>
   </MapGeneratorDef>
 

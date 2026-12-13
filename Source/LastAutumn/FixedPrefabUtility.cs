@@ -137,7 +137,7 @@ internal static class FixedPrefabUtility
         }
     }
 
-    private static void SpawnThingsInOrder(
+    internal static void SpawnThingsInOrder(
         Map map,
         PrefabDef prefab,
         IntVec3 center,

@@ -15,6 +15,23 @@ internal static class LostConvoyEncounter
         if (!center.IsValid)
             return manifest;
 
+        // MapGenerated can run after a gravship has landed. Never clear existing structures,
+        // cargo or pawns to place the wreckage on this already populated map.
+        FixedPrefabUtility.SpawnThingsInOrder(map, LastAutumnDefs.LastAutumn_LostConvoyPrefab,
+            center, Rot4.North, faction: null, shouldSpawn: CanPlaceWreckage, onSpawned: null);
+
+        bool CanPlaceWreckage(PrefabThingData data, IntVec3 anchor, Rot4 rot)
+        {
+            foreach (IntVec3 cell in GenAdj.OccupiedRect(anchor, rot, data.def.Size))
+            {
+                if (!cell.InBounds(map) || !cell.Standable(map) || cell.Roofed(map) ||
+                    cell.GetFirstItem(map) != null || cell.GetFirstPawn(map) != null ||
+                    cell.GetFirstBuilding(map) != null)
+                    return false;
+            }
+            return true;
+        }
+
         IntVec3 ScatterCell() => CellFinder.RandomClosewalkCellNear(center, map, 8,
             cell => cell.GetFirstItem(map) == null);
 

@@ -173,38 +173,14 @@ public sealed class GenStep_SnowpiercerDecoy : GenStep
     public override void Generate(Map map, GenStepParams parms)
     {
         IntVec3 center = map.Center;
-        SnowpiercerTrack.Lay(map, center.x - 16, 33, 0.70f);
-
-        // Only the buried track and wreckage mark the false signal.
-        var debrisWallOffsets = new[]
+        PrefabDef wreck = LastAutumnDefs.LastAutumn_SnowpiercerDecoyPrefab;
+        FixedPrefabUtility.SpawnFixedPrefab(map, wreck, center, autoRoofEnclosedRooms: false);
+        IntVec3 root = PrefabUtility.GetRoot(wreck, center, Rot4.North);
+        foreach (var (_, local) in wreck.GetTerrain())
         {
-            new IntVec3(-6, 0, 2), new IntVec3(-5, 0, 2), new IntVec3(-6, 0, 1),
-            new IntVec3(5, 0, -2), new IntVec3(6, 0, -2)
-        };
-        for (int i = 0; i < debrisWallOffsets.Length; i++)
-        {
-            IntVec3 cell = center + debrisWallOffsets[i];
-            if (cell.InBounds(map) && cell.GetEdifice(map) == null)
-            {
-                Thing wall = ThingMaker.MakeThing(ThingDefOf.Wall, ThingDefOf.Steel);
-                wall.HitPoints = Mathf.Max(1, wall.MaxHitPoints / 3);
-                GenSpawn.Spawn(wall, cell, map);
-            }
-        }
-
-        ThingDef slagDef = ThingDefOf.ChunkSlagSteel;
-        if (slagDef != null)
-        {
-            var slagOffsets = new[]
-            {
-                new IntVec3(-3, 0, 0), new IntVec3(2, 0, 1), new IntVec3(8, 0, -1), new IntVec3(-9, 0, -2)
-            };
-            for (int i = 0; i < slagOffsets.Length; i++)
-            {
-                IntVec3 cell = center + slagOffsets[i];
-                if (cell.InBounds(map) && cell.Standable(map))
-                    GenSpawn.Spawn(ThingMaker.MakeThing(slagDef), cell, map);
-            }
+            IntVec3 cell = root + local;
+            if (cell.InBounds(map))
+                map.snowGrid.SetDepth(cell, 0.70f);
         }
 
         SnowpiercerUtility.EnsurePermanentWhiteout(map);
