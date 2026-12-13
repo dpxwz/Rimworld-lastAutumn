@@ -25,30 +25,6 @@ public sealed class GenStep_Snowpiercer : GenStep
         QuestPart_Snowpiercer questPart = site?.FindQuestPart();
         SnowpiercerVariant variant = site?.variant ?? questPart?.variant ?? SnowpiercerVariant.KingdomRescue;
 
-        TerrainDef gravel = TerrainDef.Named("Gravel");
-        TerrainDef trackBed = TerrainDef.Named("PackedDirt");
-        TerrainDef rail = TerrainDef.Named("MetalTile");
-        TerrainDef sleeper = TerrainDef.Named("WoodPlankFloor");
-        TerrainDef rockFloor = TerrainDef.Named("Sandstone_Rough");
-        ThingDef stone = ThingDef.Named("Sandstone");
-
-        // Base snowy gravel across the map with an east-west railway embankment through the center.
-        foreach (IntVec3 cell in map.AllCells)
-        {
-            int z = cell.z - center.z;
-            bool onRailCorridor = z >= -3 && z <= 3;
-            bool onRail = Mathf.Abs(z) == 1;
-            bool onSleeper = Mathf.Abs(z) <= 2 && (cell.x - center.x) % 3 == 0;
-            map.terrainGrid.SetTerrain(cell, onRail ? rail : onSleeper ? sleeper : onRailCorridor ? trackBed : gravel);
-            map.snowGrid.SetDepth(cell, onRailCorridor ? 0.55f : 0.90f);
-        }
-
-        // Decorative snowy rock outcrops far from map edges so caravan exit routes stay clear.
-        Outcrop(-42, 30, 10, 6);
-        Outcrop(40, 28, 11, 6);
-        Outcrop(-40, -30, 10, 6);
-        Outcrop(42, -28, 10, 6);
-
         PrefabDef train = LastAutumnDefs.LastAutumn_SnowpiercerPrefab;
         SnowpiercerStations stations = train.GetModExtension<SnowpiercerStations>();
         IntVec3 root = PrefabUtility.GetRoot(train, center, Rot4.North);
@@ -56,13 +32,18 @@ public sealed class GenStep_Snowpiercer : GenStep
         var cores = new List<Thing>(2);
 
         // Unclaimed doors let rescuers board from either side, regardless of diplomacy.
-        CellRect footprint = FixedPrefabUtility.SpawnFixedPrefab(map, train, center, onSpawned: thing =>
+        CellRect footprint = FixedPrefabUtility.SpawnFixedPrefab(map, train, center, Rot4.North, clearMargin: 3, onSpawned: thing =>
         {
             if (thing.def == LastAutumnDefs.LastAutumn_EnergyTowerBlueprintComplete)
                 blueprint = thing;
             else if (thing.def == LastAutumnDefs.LastAutumn_EnergyTowerCore)
                 cores.Add(thing);
         });
+        // The outer three cells include the side doors and all six guard stations.
+        FixedPrefabUtility.EnsureSolidGround(map, footprint.ExpandedBy(3));
+        const int exposedLength = 12;
+        SnowpiercerTrack.Lay(map, footprint.minX - exposedLength, exposedLength, 0.55f);
+        SnowpiercerTrack.Lay(map, footprint.maxX + 1, exposedLength, 0.55f);
         foreach (IntVec3 cell in footprint.ClipInsideMap(map))
         {
             if (cell.Roofed(map))
@@ -124,8 +105,9 @@ public sealed class GenStep_Snowpiercer : GenStep
         }
 
         SnowpiercerUtility.EnsurePermanentWhiteout(map);
-        MapGenerator.UsedRects.Add(CellRect.CenteredOn(center, 52, 22));
-        MapGenerator.PlayerStartSpot = center + new IntVec3(0, 0, -16);
+        IntVec3 start = new IntVec3(center.x, 0, footprint.minZ - 2);
+        if (start.InBounds(map) && start.Standable(map))
+            MapGenerator.PlayerStartSpot = start;
 
         Pawn SpawnTrainPawn(PawnKindDef kind, Faction fac, IntVec3 cell, bool mustFight)
         {
@@ -158,23 +140,29 @@ public sealed class GenStep_Snowpiercer : GenStep
 
             return center;
         }
+    }
+}
 
-        void Outcrop(int offsetX, int offsetZ, int radiusX, int radiusZ)
+internal static class SnowpiercerTrack
+{
+    // Place only the exposed rails. Leave the surrounding biome and its snow intact.
+    internal static void Lay(Map map, int west, int length, float snowDepth)
+    {
+        IntVec3 center = map.Center;
+        CellRect strip = new CellRect(west, center.z - 2, length, 5).ClipInsideMap(map);
+        FixedPrefabUtility.ClearArea(map, strip);
+        FixedPrefabUtility.EnsureSolidGround(map, strip);
+        TerrainDef bed = TerrainDef.Named("PackedDirt");
+        TerrainDef rail = TerrainDef.Named("MetalTile");
+        TerrainDef sleeper = TerrainDef.Named("WoodPlankFloor");
+        foreach (IntVec3 cell in strip)
         {
-            for (int z = -radiusZ; z <= radiusZ; z++)
-            {
-                for (int x = -radiusX; x <= radiusX; x++)
-                {
-                    float dist = (float)(x * x) / (radiusX * radiusX) + (float)(z * z) / (radiusZ * radiusZ);
-                    IntVec3 cell = center + new IntVec3(offsetX + x, 0, offsetZ + z);
-                    if (dist > 1f || !cell.InBounds(map))
-                        continue;
-                    map.terrainGrid.SetTerrain(cell, rockFloor);
-                    if (dist < 0.6f && cell.GetEdifice(map) == null)
-                        GenSpawn.Spawn(stone, cell, map);
-                }
-            }
+            bool onRail = Mathf.Abs(cell.z - center.z) == 1;
+            bool onSleeper = (cell.x - center.x) % 3 == 0;
+            map.terrainGrid.SetTerrain(cell, onRail ? rail : onSleeper ? sleeper : bed);
+            map.snowGrid.SetDepth(cell, snowDepth);
         }
+        MapGenerator.UsedRects.Add(strip.ExpandedBy(1).ClipInsideMap(map));
     }
 }
 
@@ -185,18 +173,9 @@ public sealed class GenStep_SnowpiercerDecoy : GenStep
     public override void Generate(Map map, GenStepParams parms)
     {
         IntVec3 center = map.Center;
-        TerrainDef gravel = TerrainDef.Named("Gravel");
-        TerrainDef trackBed = TerrainDef.Named("PackedDirt");
+        SnowpiercerTrack.Lay(map, center.x - 16, 33, 0.70f);
 
-        foreach (IntVec3 cell in map.AllCells)
-        {
-            int z = cell.z - center.z;
-            bool buriedTrack = z >= -1 && z <= 1 && (cell.x - center.x) >= -16 && (cell.x - center.x) <= 16;
-            map.terrainGrid.SetTerrain(cell, buriedTrack ? trackBed : gravel);
-            map.snowGrid.SetDepth(cell, buriedTrack ? 0.70f : 0.95f);
-        }
-
-        // Scattered placeholder rail/wreckage debris so the snowfield looks like an abandoned false lead.
+        // Only the buried track and wreckage mark the false signal.
         var debrisWallOffsets = new[]
         {
             new IntVec3(-6, 0, 2), new IntVec3(-5, 0, 2), new IntVec3(-6, 0, 1),
@@ -229,7 +208,8 @@ public sealed class GenStep_SnowpiercerDecoy : GenStep
         }
 
         SnowpiercerUtility.EnsurePermanentWhiteout(map);
-        MapGenerator.UsedRects.Add(CellRect.CenteredOn(center, 24, 16));
-        MapGenerator.PlayerStartSpot = center + new IntVec3(0, 0, -14);
+        IntVec3 start = center + new IntVec3(0, 0, -2);
+        if (start.InBounds(map) && start.Standable(map))
+            MapGenerator.PlayerStartSpot = start;
     }
 }

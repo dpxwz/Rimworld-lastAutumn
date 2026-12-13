@@ -27,6 +27,18 @@ class Train(unittest.TestCase):
         cls.walkable = cls.floor.keys() - {p for p, name in cls.buildings.items() if name != "Door"}
         cls.reached = flood((42,3), cls.walkable)
 
+    def test_site_generators(self):
+        defs = ET.parse(ROOT / "1.7/Defs/Snowpiercer.xml")
+        for suffix in ("Snowpiercer", "SnowpiercerDecoy"):
+            name = "LastAutumn_" + suffix
+            site = defs.find(f"WorldObjectDef[defName='{name}Site']")
+            generator = defs.find(f"MapGeneratorDef[defName='{site.findtext('mapGenerator')}']")
+            self.assertEqual(generator.get("ParentName"), "MapCommonBase")
+            steps = [node.text for node in generator.findall("genSteps/li")]
+            self.assertEqual(steps, ["RocksFromGrid_NoMinerals", name + "Layout"])
+            step = defs.find(f"GenStepDef[defName='{steps[-1]}']")
+            self.assertEqual(step.find("genStep").get("Class"), "LastAutumn.GenStep_" + suffix)
+
     def test_shell(self):
         self.assertFalse(self.errors, self.errors)
         self.assertTrue(self.buildings.keys() <= self.floor.keys())

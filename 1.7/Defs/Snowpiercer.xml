@@ -149,11 +149,11 @@
     <gravShipsCanLandOn>true</gravShipsCanLandOn>
   </SitePartDef>
 
-  <MapGeneratorDef>
+  <MapGeneratorDef ParentName="MapCommonBase">
     <defName>LastAutumn_SnowpiercerMap</defName>
     <genSteps>
+      <li>RocksFromGrid_NoMinerals</li>
       <li>LastAutumn_SnowpiercerLayout</li>
-      <li>Fog</li>
     </genSteps>
   </MapGeneratorDef>
 
@@ -199,11 +199,11 @@
     <gravShipsCanLandOn>true</gravShipsCanLandOn>
   </SitePartDef>
 
-  <MapGeneratorDef>
+  <MapGeneratorDef ParentName="MapCommonBase">
     <defName>LastAutumn_SnowpiercerDecoyMap</defName>
     <genSteps>
+      <li>RocksFromGrid_NoMinerals</li>
       <li>LastAutumn_SnowpiercerDecoyLayout</li>
-      <li>Fog</li>
     </genSteps>
   </MapGeneratorDef>
 

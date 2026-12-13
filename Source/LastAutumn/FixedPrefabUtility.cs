@@ -47,7 +47,7 @@ internal static class FixedPrefabUtility
         return footprint;
     }
 
-    private static void ClearArea(Map map, CellRect rect)
+    internal static void ClearArea(Map map, CellRect rect)
     {
         CellRect clipped = rect.ClipInsideMap(map);
         var toDestroy = new List<Thing>();
@@ -104,7 +104,7 @@ internal static class FixedPrefabUtility
         }
     }
 
-    private static void EnsureSolidGround(Map map, CellRect footprint)
+    internal static void EnsureSolidGround(Map map, CellRect footprint)
     {
         CellRect clipped = footprint.ClipInsideMap(map);
         foreach (IntVec3 cell in clipped)
