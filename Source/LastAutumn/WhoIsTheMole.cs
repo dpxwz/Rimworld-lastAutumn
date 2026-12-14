@@ -315,10 +315,11 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_WhoIsTheMoleAlertLetterLabel".Translate(),
             "LastAutumn_WhoIsTheMoleAlertLetterText".Translate(),
-            LetterDefOf.NeutralEvent,
+            LetterDefOf.ThreatSmall,
             look,
             relatedFaction: LastAutumnCampaign.FindRebelFaction(),
             quest: quest);
+        Find.TickManager?.Pause();
     }
 
     private void SyncShuttleRequirements()
