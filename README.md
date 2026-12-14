@@ -55,12 +55,13 @@
 dotnet build Source/LastAutumn/LastAutumn.csproj -c Release
 ```
 
-项目直接引用本机 RimWorld 1.7 Waylith 运行库、创意工坊版 Harmony 和相邻 `Cutscene-framework` 项目的 DLL。路径不同可通过以下 MSBuild 属性覆盖默认配置。
+项目直接引用本机 RimWorld 1.7 Waylith 运行库、创意工坊版 Harmony、NewRatkinPlus 和相邻 `Cutscene-framework` 项目的 DLL。路径不同可通过以下 MSBuild 属性覆盖默认配置。
 
 | 属性 | 指向 |
 | --- | --- |
 | `RimWorldDir` | 包含 `Assembly-CSharp.dll` 的游戏目录 |
 | `HarmonyDll` | `0Harmony.dll` 的完整路径 |
+| `NewRatkinDll` | NewRatkinPlus 1.7 的 `NewRatkin.dll` 完整路径 |
 | `CutsceneFrameworkDll` | `CutsceneFramework.dll` 的完整路径 |
 
 输出为 `1.7/Assemblies/LastAutumn.dll`。构建后按安装步骤同步 Mod 文件并重启游戏。开发者模式下，「Debug Actions → The Last Autumn」可重播开场、调整隐蔽值或将全球地表温度增减 10°C。调试温度偏移可叠加并随存档保留，测试剧情分支时请使用独立存档。

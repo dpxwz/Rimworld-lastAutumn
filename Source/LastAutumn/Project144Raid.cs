@@ -1139,124 +1139,44 @@ public sealed class Apparel_DeadMansSwitch : Apparel
     }
 }
 
-[StaticConstructorOnStartup]
-public sealed class Project144TunnelSpawner : ThingWithComps
+public sealed class Project144TunnelSpawner : NewRatkin.GuerrillaTunnelSpawner
 {
-    private static readonly FloatRange DigDelayRangeSeconds = new FloatRange(12f, 16f);
-    private static readonly Material TunnelMaterial =
-        MaterialPool.MatFrom("Things/Filth/Grainy/GrainyA", ShaderDatabase.Transparent, new Color(0.47f, 0.38f, 0.32f, 0.7f));
-    private static readonly ThingDef[] TunnelFilthDefs =
-    {
-        ThingDefOf.Filth_Dirt,
-        ThingDefOf.Filth_Dirt,
-        ThingDefOf.Filth_Dirt,
-        ThingDefOf.Filth_RubbleRock
-    };
-
     public float reinforcementPoints;
-    private int emergeTick;
-    private Sustainer sustainer;
-
-    public override void SpawnSetup(Map map, bool respawningAfterLoad)
-    {
-        base.SpawnSetup(map, respawningAfterLoad);
-        if (!respawningAfterLoad)
-            emergeTick = Find.TickManager.TicksGame + DigDelayRangeSeconds.RandomInRange.SecondsToTicks();
-        CreateSustainer();
-    }
 
     protected override void Tick()
     {
         if (!Spawned)
             return;
 
-        sustainer?.Maintain();
-        Vector3 drawPos = Position.ToVector3Shifted();
+        Map map = Map;
+        IntVec3 cell = Position;
+        // The base tick destroys the spawner on emergence. Suppress its bomb-planting party.
+        spawnTunnel = false;
+        base.Tick();
+        if (!Destroyed)
+            return;
 
-        if (Rand.MTBEventOccurs(0.3f, 1f, 1.TicksToSeconds()) &&
-            CellFinder.TryFindRandomReachableNearbyCell(
-                Position, Map, 3f,
-                TraverseParms.For(TraverseMode.NoPassClosedDoors, Danger.Deadly, false),
-                null, null, out IntVec3 filthCell))
-        {
-            FilthMaker.TryMakeFilth(filthCell, Map, TunnelFilthDefs.RandomElement(), 1);
-        }
-
-        if (Rand.MTBEventOccurs(0.2f, 1f, 1.TicksToSeconds()))
-        {
-            FleckMaker.ThrowDustPuffThick(
-                new Vector3(drawPos.x, AltitudeLayer.MoteOverhead.AltitudeFor(), drawPos.z),
-                Map,
-                Rand.Range(1.5f, 3f),
-                new Color(1f, 1f, 1f, 2.5f));
-        }
-
-        if (Find.TickManager.TicksGame >= emergeTick)
-        {
-            sustainer?.End();
-            sustainer = null;
-            Map map = Map;
-            IntVec3 pos = Position;
-            float pts = reinforcementPoints;
-            Destroy(DestroyMode.Vanish);
-
-            if (LastAutumnDefs.LastAutumn_Project144DrillTunnel != null)
-            {
-                Thing tunnel = GenSpawn.Spawn(
-                    ThingMaker.MakeThing(LastAutumnDefs.LastAutumn_Project144DrillTunnel),
-                    pos, map, WipeMode.Vanish);
-                Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
-                if (kingdom != null && tunnel.def.CanHaveFaction)
-                    tunnel.SetFactionDirect(kingdom);
-            }
-
-            map?.GetComponent<MapComponent_Project144Raid>()?.SpawnKingdomReinforcementsFromTunnel(pos, pts);
-        }
-    }
-
-    public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
-    {
-        sustainer?.End();
-        sustainer = null;
-        base.DeSpawn(mode);
-    }
-
-    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
-    {
-        Rand.PushState();
-        Rand.Seed = thingIDNumber;
-        for (int i = 0; i < 6; i++)
-            DrawDustPart(Rand.Range(0f, 360f), Rand.Range(0.9f, 1.1f) * Rand.Sign * 4f, Rand.Range(1f, 1.5f));
-        Rand.PopState();
-    }
-
-    private void DrawDustPart(float initialAngle, float speedMultiplier, float scale)
-    {
-        float seconds = (Find.TickManager.TicksGame - emergeTick).TicksToSeconds();
-        Vector3 pos = Position.ToVector3ShiftedWithAltitude(AltitudeLayer.Filth);
-        pos.y += 0.046875f * Rand.Range(0f, 1f);
-
-        Matrix4x4 matrix = Matrix4x4.TRS(
-            pos,
-            Quaternion.Euler(0f, initialAngle + speedMultiplier * seconds, 0f),
-            Vector3.one * scale);
-        GenDraw.DrawMeshNowOrLater(MeshPool.plane10, matrix, TunnelMaterial, drawNow: false);
-    }
-
-    private void CreateSustainer()
-    {
-        LongEventHandler.ExecuteWhenFinished(() =>
-        {
-            if (Spawned)
-                sustainer = SoundDefOf.Tunnel.TrySpawnSustainer(SoundInfo.InMap(this, MaintenanceType.PerTick));
-        });
+        var tunnel = (NewRatkin.Building_GuerrillaTunnel)ThingMaker.MakeThing(NewRatkin.RatkinBuildingDefOf.RK_GuerrillaTunnel);
+        tunnel.canSpawnPawns = false;
+        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        if (kingdom != null)
+            tunnel.SetFactionDirect(kingdom);
+        GenSpawn.Spawn(tunnel, cell, map, WipeMode.Vanish);
+        map.GetComponent<MapComponent_Project144Raid>()?.SpawnKingdomReinforcementsFromTunnel(cell, reinforcementPoints);
     }
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref reinforcementPoints, "reinforcementPoints", 0f);
-        Scribe_Values.Look(ref emergeTick, "emergeTick", 0);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            // Preserve the remaining delay for saves made with the old spawner.
+            int emergeTick = 0;
+            Scribe_Values.Look(ref emergeTick, "emergeTick", 0);
+            if (emergeTick > 0)
+                AccessTools.Field(typeof(NewRatkin.GuerrillaTunnelSpawner), "secondarySpawnTick")?.SetValue(this, emergeTick);
+        }
     }
 }
 
@@ -2556,7 +2476,7 @@ public sealed class MapComponent_Project144Raid : MapComponent
 
         tunnelSpawnerActive = true;
 
-        if (!TryFindTunnelCellMatchingGuerrillaFormula(out IntVec3 tunnelCell))
+        if (!TryFindKingdomTunnelCell(out IntVec3 tunnelCell))
             tunnelCell = map.Center;
 
         float points = CalculateKingdomReinforcementPoints();
@@ -2577,40 +2497,11 @@ public sealed class MapComponent_Project144Raid : MapComponent
         }
     }
 
-    private bool TryFindTunnelCellMatchingGuerrillaFormula(out IntVec3 result)
+    private bool TryFindKingdomTunnelCell(out IntVec3 result)
     {
-        var candidates = new List<IntVec3>();
-        List<PowerNet> nets = map.powerNetManager?.AllNetsListForReading;
-        if (nets != null)
-        {
-            for (int i = 0; i < nets.Count; i++)
-            {
-                List<CompPowerTrader> powerComps = nets[i]?.powerComps;
-                if (powerComps == null)
-                    continue;
-
-                for (int j = 0; j < powerComps.Count; j++)
-                {
-                    Thing parent = powerComps[j]?.parent;
-                    if (parent == null || !parent.Spawned)
-                        continue;
-
-                    if (CellFinder.TryFindRandomCellNear(
-                            parent.Position, map, 3,
-                            vec => vec.InBounds(map) && !vec.UsesOutdoorTemperature(map) && vec.Standable(map),
-                            out IntVec3 temp))
-                    {
-                        candidates.Add(temp);
-                    }
-                }
-            }
-        }
-
-        if (candidates.Count > 0)
-        {
-            result = candidates.RandomElement();
+        if (map.powerNetManager?.AllNetsListForReading != null &&
+            NewRatkin.RatkinTunnelCellFinder.FindPowerPlantNearCell(out result, map))
             return true;
-        }
 
         IntVec3 anchor = energyTower?.Spawned == true ? energyTower.Position : map.Center;
         if (CellFinder.TryFindRandomCellNear(

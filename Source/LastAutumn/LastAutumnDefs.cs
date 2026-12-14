@@ -227,7 +227,6 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_Project144EnergyTower;
     public static ThingDef LastAutumn_DeadMansSwitch;
     public static ThingDef LastAutumn_Project144TunnelSpawner;
-    public static ThingDef LastAutumn_Project144DrillTunnel;
     public static DutyDef LastAutumn_Project144DefenderPatrol;
     public static DutyDef LastAutumn_Project144DefenderCombat;
     public static DutyDef LastAutumn_Project144RebelAssault;

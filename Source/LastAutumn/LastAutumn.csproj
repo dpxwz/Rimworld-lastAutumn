@@ -10,6 +10,7 @@
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\SteamLibrary\steamapps\common\RimWorld</RimWorldDir>
     <CutsceneFrameworkDll Condition="'$(CutsceneFrameworkDll)' == ''">$(MSBuildProjectDirectory)\..\..\..\Cutscene-framework\1.7\Assemblies\CutsceneFramework.dll</CutsceneFrameworkDll>
     <HarmonyDll Condition="'$(HarmonyDll)' == ''">C:\SteamLibrary\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <NewRatkinDll Condition="'$(NewRatkinDll)' == ''">C:\SteamLibrary\steamapps\workshop\content\294100\1578693166\1.7\Assemblies\NewRatkin.dll</NewRatkinDll>
   </PropertyGroup>
 
   <!-- Compile against the installed RimWorld 1.7 Waylith runtime instead of SDK reference assemblies. -->
@@ -30,5 +31,6 @@
     <ReferencePath Include="$(RimWorldDir)\Waylith.UnityCompat.dll" />
     <ReferencePath Include="$(CutsceneFrameworkDll)" />
     <ReferencePath Include="$(HarmonyDll)" />
+    <ReferencePath Include="$(NewRatkinDll)" />
   </ItemGroup>
 </Project>

@@ -192,7 +192,7 @@
     </apparel>
   </ThingDef>
 
-  <!-- Project 144 Kingdom drill-tunnel arrival spawner and shell (matches RatkinTunnel_Guerrilla presentation). -->
+  <!-- Project 144 Kingdom drill-tunnel arrival using NewRatkinPlus. -->
   <ThingDef ParentName="EtherealThingBase">
     <defName>LastAutumn_Project144TunnelSpawner</defName>
     <label>kingdom drill tunnel</label>
@@ -200,36 +200,6 @@
     <tickerType>Normal</tickerType>
     <drawerType>RealtimeOnly</drawerType>
     <alwaysFlee>true</alwaysFlee>
-  </ThingDef>
-
-  <ThingDef ParentName="BuildingNaturalBase">
-    <defName>LastAutumn_Project144DrillTunnel</defName>
-    <label>kingdom drill tunnel</label>
-    <description>A Ratkin Kingdom subterranean drill pod that bores up through the permafrost to deploy reinforcement troops.</description>
-    <thingClass>Building</thingClass>
-    <graphicData>
-      <texPath>Things/Building/RK_GuerrillaTunnel</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>4</drawSize>
-    </graphicData>
-    <rotatable>false</rotatable>
-    <altitudeLayer>Building</altitudeLayer>
-    <fillPercent>0.8</fillPercent>
-    <statBases>
-      <MaxHitPoints>840</MaxHitPoints>
-      <Flammability>0</Flammability>
-    </statBases>
-    <blockWind>false</blockWind>
-    <passability>PassThroughOnly</passability>
-    <pathCost>70</pathCost>
-    <building>
-      <deconstructible>false</deconstructible>
-      <claimable>false</claimable>
-      <neverBuildable>true</neverBuildable>
-    </building>
-    <killedLeavings>
-      <Steel>120</Steel>
-    </killedLeavings>
   </ThingDef>
 
   <!-- Duties for Project 144 defenders, rebel assault force, and Kingdom reinforcements. -->
