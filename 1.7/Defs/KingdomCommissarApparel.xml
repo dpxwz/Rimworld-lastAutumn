@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RK_ApparelMakeableBase">
+    <defName>LastAutumn_KingdomCommissarUniform</defName>
+    <label>Kingdom commissar elite uniform</label>
+    <description>A midnight-navy officer greatcoat with crimson lapels, gilded pauldrons, and braided gold cords worn by Ratkin Kingdom commissar commanders. Placeholder stats for in-game visual verification.</description>
+    <tradeTags>
+      <li>RK_TradeTag_Armor</li>
+    </tradeTags>
+    <thingCategories>
+      <li>RK_ApparelArmor</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarUniform/KingdomCommissarUniform</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>47290</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>110</Cloth>
+      <Steel>60</Steel>
+      <Gold>5</Gold>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <WorkToMake>28000</WorkToMake>
+      <Mass>4.5</Mass>
+      <Flammability>0.4</Flammability>
+      <ArmorRating_Sharp>0.65</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+      <Insulation_Cold>32</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <EquipDelay>3.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.20</SocialImpact>
+      <PainShockThreshold>0.12</PainShockThreshold>
+      <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_KingdomCommissar</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarUniform/KingdomCommissarUniform</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="RK_HatMakeableBase">
+    <defName>LastAutumn_KingdomCommissarCap</defName>
+    <label>Kingdom commissar peaked cap</label>
+    <description>A high-crowned midnight-navy officer peaked cap with a crimson band, braided gold chin-cord, and imperial crest. Placeholder stats for in-game visual verification.</description>
+    <tradeTags>
+      <li>RK_TradeTag_Armor</li>
+    </tradeTags>
+    <thingCategories>
+      <li>RK_ArmorHeadgear</li>
+    </thingCategories>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarCap/KingdomCommissarCap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>47291</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>40</Cloth>
+      <Steel>15</Steel>
+      <Gold>2</Gold>
+    </costList>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>0.4</Mass>
+      <Flammability>0.5</Flammability>
+      <ArmorRating_Sharp>0.38</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.22</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.15</ArmorRating_Heat>
+      <Insulation_Cold>12</Insulation_Cold>
+      <EquipDelay>1.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.18</SocialImpact>
+      <NegotiationAbility>0.10</NegotiationAbility>
+      <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+    </equippedStatOffsets>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_KingdomCommissar</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarCap/KingdomCommissarCap</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>
