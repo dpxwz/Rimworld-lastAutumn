@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 这套督军队制服与大檐军帽仅用于 Chapter 5 王国敌对时的精锐督军单位，不用于好感惩罚驻留监督员（LastAutumn_KingdomCommissar）。 -->
 <Defs>
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_KingdomCommissarUniform</defName>

@@ -38,7 +38,7 @@
       <ArmorRating_Sharp>0.42</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.22</ArmorRating_Blunt>
       <ArmorRating_Heat>0.18</ArmorRating_Heat>
-      <Insulation_Cold>42</Insulation_Cold>
+      <Insulation_Cold>46</Insulation_Cold>
       <Insulation_Heat>4</Insulation_Heat>
       <EquipDelay>2.4</EquipDelay>
     </statBases>
@@ -106,7 +106,7 @@
       <ArmorRating_Sharp>0.32</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
       <ArmorRating_Heat>0.15</ArmorRating_Heat>
-      <Insulation_Cold>22</Insulation_Cold>
+      <Insulation_Cold>24</Insulation_Cold>
       <EquipDelay>1.2</EquipDelay>
     </statBases>
     <equippedStatOffsets>

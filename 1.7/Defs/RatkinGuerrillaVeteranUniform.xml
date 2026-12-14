@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RatkinGuerrillaVeteranUniform</defName>
     <label>Ratkin guerrilla veteran uniform</label>
-    <description>A well-used field coat worn by Ratkin guerrilla veterans, with steel shoulder guards, a burgundy collar, and stitched repairs along the hem.</description>
+    <description>A heavy, battle-hardened winter greatcoat worn by Ratkin guerrilla veterans, fitted with a thick wolf-fur turn-down collar, oiled leather shoulder reinforcement, leather ammo pouches with a cross-strap, and stitched cloth repair patches along the hem.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>
@@ -27,7 +27,7 @@
       <displayPriority>47282</displayPriority>
     </recipeMaker>
     <costList>
-      <Steel>45</Steel>
+      <Steel>25</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <costStuffCount>100</costStuffCount>
@@ -36,24 +36,24 @@
       <li>Leathery</li>
     </stuffCategories>
     <statBases>
-      <MaxHitPoints>260</MaxHitPoints>
+      <MaxHitPoints>280</MaxHitPoints>
       <WorkToMake>22000</WorkToMake>
-      <Mass>4.2</Mass>
-      <Flammability>0.7</Flammability>
-      <StuffEffectMultiplierArmor>0.34</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>1.75</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0.05</StuffEffectMultiplierInsulation_Heat>
-      <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.08</ArmorRating_Heat>
-      <Insulation_Cold>16</Insulation_Cold>
-      <EquipDelay>3.2</EquipDelay>
+      <Mass>3.8</Mass>
+      <Flammability>0.6</Flammability>
+      <StuffEffectMultiplierArmor>0.38</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>1.45</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.08</StuffEffectMultiplierInsulation_Heat>
+      <ArmorRating_Sharp>0.26</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.14</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.10</ArmorRating_Heat>
+      <Insulation_Cold>24</Insulation_Cold>
+      <EquipDelay>3.0</EquipDelay>
     </statBases>
     <equippedStatOffsets>
       <PainShockThreshold>0.08</PainShockThreshold>
       <MentalBreakThreshold>-0.04</MentalBreakThreshold>
-      <CarryingCapacity>12</CarryingCapacity>
-      <MoveSpeed>-0.08</MoveSpeed>
+      <CarryingCapacity>15</CarryingCapacity>
+      <MoveSpeed>-0.04</MoveSpeed>
     </equippedStatOffsets>
     <apparel>
       <bodyPartGroups>

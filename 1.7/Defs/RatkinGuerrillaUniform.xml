@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RatkinGuerrillaUniform</defName>
     <label>Ratkin guerrilla uniform</label>
-    <description>A winter field coat with reinforced shoulders, a high burgundy collar, and two flap pockets.</description>
+    <description>A heavy closed-front olive-grey winter field greatcoat with a thick dark shearling turn-down collar, a worn leather waist belt, and two buttoned flap pockets.</description>
     <graphicData>
       <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaUniform/GuerrillaUniform</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -25,19 +25,19 @@
       <li>Leathery</li>
     </stuffCategories>
     <statBases>
-      <MaxHitPoints>220</MaxHitPoints>
-      <WorkToMake>12000</WorkToMake>
-      <Mass>2.6</Mass>
-      <StuffEffectMultiplierArmor>0.32</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>1.65</StuffEffectMultiplierInsulation_Cold>
+      <MaxHitPoints>230</MaxHitPoints>
+      <WorkToMake>13500</WorkToMake>
+      <Mass>2.8</Mass>
+      <StuffEffectMultiplierArmor>0.34</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>1.35</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>0.10</StuffEffectMultiplierInsulation_Heat>
-      <ArmorRating_Sharp>0.06</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.04</ArmorRating_Blunt>
-      <Insulation_Cold>12</Insulation_Cold>
+      <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.06</ArmorRating_Blunt>
+      <Insulation_Cold>20</Insulation_Cold>
       <EquipDelay>2.5</EquipDelay>
     </statBases>
     <equippedStatOffsets>
-      <HuntingStealth>0.05</HuntingStealth>
+      <HuntingStealth>0.08</HuntingStealth>
       <CarryingCapacity>10</CarryingCapacity>
     </equippedStatOffsets>
     <apparel>

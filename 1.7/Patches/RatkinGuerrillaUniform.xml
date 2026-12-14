@@ -3,6 +3,7 @@
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="Ratkin"]/alienRace/raceRestriction/apparelList</xpath>
     <value>
+      <li>LastAutumn_RatkinGuerrillaUnderlayer</li>
       <li>LastAutumn_RatkinGuerrillaUniform</li>
       <li>LastAutumn_RatkinGuerrillaVeteranUniform</li>
       <li>LastAutumn_RatkinGuerrillaStealthCoat</li>

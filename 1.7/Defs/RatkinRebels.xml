@@ -45,7 +45,7 @@
         </categories>
       </li>
     </backstoryFilters>
-    <allowedArrivalTemperatureRange>-60~45</allowedArrivalTemperatureRange>
+    <allowedArrivalTemperatureRange>-110~45</allowedArrivalTemperatureRange>
     <disallowedMemes>
       <li MayRequire="Ludeon.RimWorld.Ideology">Structure_Animist</li>
       <li MayRequire="Ludeon.RimWorld.Ideology">Nudism</li>
@@ -154,14 +154,20 @@
       <max>1.0</max>
     </gearHealthRange>
     <apparelMoney>
-      <min>800</min>
-      <max>2000</max>
+      <min>1600</min>
+      <max>3200</max>
     </apparelMoney>
+    <apparelRequired>
+      <li>LastAutumn_RatkinGuerrillaUnderlayer</li>
+      <li>LastAutumn_RatkinGuerrillaUniform</li>
+      <li>LastAutumn_RatkinGuerrillaHelmet</li>
+    </apparelRequired>
     <apparelTags>
+      <li>LastAutumn_Guerrilla</li>
       <li>RK_Combatant</li>
       <li>RK_Soldier</li>
     </apparelTags>
-    <apparelAllowHeadgearChance>0.5</apparelAllowHeadgearChance>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <weaponMoney>
       <min>1000</min>
       <max>2200</max>
@@ -213,9 +219,13 @@
       <max>8500</max>
     </apparelMoney>
     <apparelRequired>
-      <li>RK_BattleSuit</li>
+      <li>LastAutumn_RatkinGuerrillaUnderlayer</li>
+      <li>LastAutumn_RatkinGuerrillaVeteranUniform</li>
+      <li>LastAutumn_RatkinGuerrillaHelmet</li>
     </apparelRequired>
     <apparelTags>
+      <li>LastAutumn_GuerrillaVeteran</li>
+      <li>LastAutumn_GuerrillaOfficer</li>
       <li>RK_EliteSoldier</li>
       <li>RK_Soldier</li>
     </apparelTags>

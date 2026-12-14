@@ -61,7 +61,7 @@
       <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
       <ArmorRating_Heat>0.06</ArmorRating_Heat>
-      <Insulation_Cold>14</Insulation_Cold>
+      <Insulation_Cold>18</Insulation_Cold>
       <EquipDelay>1.5</EquipDelay>
     </statBases>
     <equippedStatOffsets>
@@ -119,7 +119,7 @@
       <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.60</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>0.15</StuffEffectMultiplierInsulation_Heat>
-      <Insulation_Cold>6</Insulation_Cold>
+      <Insulation_Cold>10</Insulation_Cold>
       <EquipDelay>0.8</EquipDelay>
     </statBases>
     <equippedStatOffsets>

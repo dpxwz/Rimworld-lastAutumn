@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RK_ApparelMakeableBase">
+    <defName>LastAutumn_RatkinGuerrillaUnderlayer</defName>
+    <label>Ratkin guerrilla thermal underlayer</label>
+    <description>A thick ribbed wool knit tunic joined to a diamond-quilted padded thermal liner. Worn beneath heavy field coats by Ratkin guerrilla fighters to retain body heat in extreme freezes while leaving room for middle-layer armor.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaUnderlayer/GuerrillaUnderlayer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_FunctionalApparel</researchPrerequisite>
+      <displayPriority>47275</displayPriority>
+    </recipeMaker>
+    <costStuffCount>65</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToMake>6500</WorkToMake>
+      <Mass>1.2</Mass>
+      <StuffEffectMultiplierArmor>0.24</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.65</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.15</StuffEffectMultiplierInsulation_Heat>
+      <Insulation_Cold>14</Insulation_Cold>
+      <EquipDelay>1.8</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MentalBreakThreshold>-0.02</MentalBreakThreshold>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_Guerrilla</li>
+        <li>LastAutumn_GuerrillaVeteran</li>
+        <li>LastAutumn_GuerrillaOfficer</li>
+        <li>LastAutumn_BlizzardSniper</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaUnderlayer/GuerrillaUnderlayer</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>
