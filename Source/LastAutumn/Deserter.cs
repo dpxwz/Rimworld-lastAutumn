@@ -25,7 +25,8 @@ public sealed class QuestNode_Deserter : QuestNode
         ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("RatkinColonist");
 
     internal static PawnKindDef ResolveSearcherPawnKind() =>
-        LastAutumnDefs.RatkinSoldier
+        KingdomCommissarUtility.ResolveCommissarKindDef()
+        ?? LastAutumnDefs.RatkinSoldier
         ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("RatkinSoldier")
         ?? LastAutumnDefs.RatkinMerchant
         ?? ResolveJoinerPawnKind();

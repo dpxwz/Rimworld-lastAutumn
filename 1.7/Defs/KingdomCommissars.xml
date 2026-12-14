@@ -1,41 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <PawnKindDef ParentName="RKBasePawnKind">
+  <PawnKindDef ParentName="RKCombatantBase">
     <defName>LastAutumn_KingdomCommissar</defName>
     <label>kingdom commissar</label>
-    <combatPower>75</combatPower>
+    <combatPower>90</combatPower>
     <isFighter>true</isFighter>
     <canBeScattered>false</canBeScattered>
     <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <minGenerationAge>18</minGenerationAge>
+    <itemQuality>Good</itemQuality>
     <backstoryFiltersOverride>
       <li>
         <categories>
-          <li>RatkinStory</li>
+          <li>RatkinSoldier</li>
+          <li>RatkinCombatant</li>
           <li>RatkinViolence</li>
         </categories>
+        <exclude>
+          <li>RatkinNonViolence</li>
+        </exclude>
       </li>
     </backstoryFiltersOverride>
+    <gearHealthRange>
+      <min>0.8</min>
+      <max>1.0</max>
+    </gearHealthRange>
     <apparelRequired>
-      <li>RK_Muffler</li>
-      <li>Apparel_Parka</li>
+      <li>LastAutumn_KingdomCommissarUnderlayer</li>
+      <li>LastAutumn_KingdomCommissarTrooperCoat</li>
+      <li>LastAutumn_KingdomCommissarTrooperHelmet</li>
     </apparelRequired>
     <apparelMoney>
-      <min>800</min>
-      <max>1800</max>
+      <min>2000</min>
+      <max>3800</max>
     </apparelMoney>
     <apparelTags>
-      <li>RK_Apparel_CommonClothes</li>
-      <li>RK_Noble</li>
+      <li>LastAutumn_KingdomCommissarTrooper</li>
     </apparelTags>
-    <apparelAllowHeadgearChance>0.8</apparelAllowHeadgearChance>
-    <apparelColor>(72, 78, 92)</apparelColor>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <weaponMoney>
-      <min>0</min>
-      <max>0</max>
+      <min>1000</min>
+      <max>2200</max>
     </weaponMoney>
-    <startingHediffs>
-      <li><def>LastAutumn_KingdomCommissarStatus</def></li>
-    </startingHediffs>
+    <weaponTags>
+      <li>RK_Rifle</li>
+      <li>RK_Combatant</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>8~13</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>6~10</range>
+      </li>
+    </skills>
     <modExtensions>
       <li Class="LastAutumn.QuestOnlyPawnKind"/>
     </modExtensions>
