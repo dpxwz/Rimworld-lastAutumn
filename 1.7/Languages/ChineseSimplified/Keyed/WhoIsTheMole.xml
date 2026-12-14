@@ -12,7 +12,8 @@
   <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5>一旦揪出内鬼，你可以直接逮捕或者就地处决。放心，王国绝不敢为了一个秘密探子撕破脸，不管内鬼出了什么事，这份实习委托都会照常进行，穿梭机接走其余三人后就会直接起飞</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5>
   <LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6>但千万别放着内鬼照常离开——要是让对方把证据带回王都，王国对你们的态度可就没法收场了</LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6>
 
-  <LastAutumn_WhoIsTheMoleIntelAppendix>【起义军密报】起义军线报称，这批工程院实习生中混进了一名王国内鬼，企图暗中收集你与起义军联络的证据。请密切留意他们的异常举动。\n\n你可以选择逮捕或直接处决内鬼——王国不敢为秘密探子公开翻脸，无论内鬼发生什么都不会导致实习任务失败，其余实习生登机后穿梭机仍会照常起飞。但如果放任内鬼带着情报返回王都，鼠族王国对你的好感度将大幅下降。</LastAutumn_WhoIsTheMoleIntelAppendix>
+  <LastAutumn_WhoIsTheMoleIntelAppendix>【起义军密报】起义军线报称，这批工程院实习生中混进了一名王国内鬼，企图暗中收集你与起义军联络的证据。\n\n甄别方法：密切留意四名实习生的日常动向，真内鬼会偷偷靠近起义军通讯电台记录频道、绘制供暖管道地图、在研究台检查科研进度，或潜入储藏区破坏武器。\n\n应对方法：揪出内鬼后，可直接将其逮捕或就地处决——王国不敢为秘密探子公开翻脸，对内鬼采取行动不会触发王国好感惩罚，也不会导致任务失败；其余三名无辜实习生仍需照常保护，登机后穿梭机仍会照常起飞。切勿将其驱逐出境或放任其乘穿梭机离开，否则内鬼将把证据带回王都，导致鼠族王国对你的好感度大幅下降。</LastAutumn_WhoIsTheMoleIntelAppendix>
+  <LastAutumn_WhoIsTheMoleQuestUpdated>任务记录已更新：「谁是内鬼？」——可随时在任务界面查看内鬼线索与应对方法。</LastAutumn_WhoIsTheMoleQuestUpdated>
 
   <LastAutumn_WhoIsTheMoleEscapedLabel>内鬼带走了情报</LastAutumn_WhoIsTheMoleEscapedLabel>
   <LastAutumn_WhoIsTheMoleEscapedShuttleText>混在工程院实习生中的王国内鬼 {0} 已乘坐穿梭机照常离开，并将你与起义军暗中联络的证据带回了王都！鼠族王国的好感度下降了 {1} 点。</LastAutumn_WhoIsTheMoleEscapedShuttleText>

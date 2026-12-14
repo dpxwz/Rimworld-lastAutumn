@@ -182,6 +182,7 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
     private bool outcomeCommsQueued;
 
     internal Pawn Mole => mole;
+    internal bool RadioIntelDelivered => radioIntelDelivered;
     internal int NextEspionageTick => nextEspionageTick;
     internal JobDef LastEspionageJobDef => lastEspionageJobDef;
     internal bool MoleEscapedPenaltyApplied => moleEscapedPenaltyApplied;
@@ -253,19 +254,21 @@ public sealed class QuestPart_WhoIsTheMole : QuestPartActivable
         }
     }
 
-    internal void NotifyIntelDelivered()
+    internal bool NotifyIntelDelivered()
     {
         if (radioIntelDelivered)
-            return;
+            return false;
 
         radioIntelDelivered = true;
         if (quest == null || quest.Historical)
-            return;
+            return false;
 
         quest.name = "LastAutumn_WhoIsTheMoleName".Translate().RawText;
         string baseDesc = "LastAutumn_AcademyInternsDescription".Translate(QuestNode_WhoIsTheMole.InternCount, stayDays).RawText;
         string intelNote = "LastAutumn_WhoIsTheMoleIntelAppendix".Translate(QuestNode_WhoIsTheMole.MoleEscapedGoodwillPenalty).RawText;
         quest.description = baseDesc + "\n\n" + intelNote;
+        Messages.Message("LastAutumn_WhoIsTheMoleQuestUpdated".Translate(), MessageTypeDefOf.NeutralEvent, historical: false);
+        return true;
     }
 
     internal void ScheduleNextEspionage(JobDef executedJobDef)
@@ -555,10 +558,33 @@ internal static class WhoIsTheMoleUtility
         return false;
     }
 
-    internal static void NotifyAllActiveQuestsIntelDelivered()
+    internal static bool NotifyAllActiveQuestsIntelDelivered()
     {
         if (Find.QuestManager == null)
-            return;
+            return false;
+
+        bool updated = false;
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest quest = quests[i];
+            if (quest == null || quest.State != QuestState.Ongoing ||
+                quest.root != LastAutumnDefs.LastAutumn_WhoIsTheMole)
+            {
+                continue;
+            }
+
+            if (quest.GetFirstPartOfType<QuestPart_WhoIsTheMole>()?.NotifyIntelDelivered() == true)
+                updated = true;
+        }
+
+        return updated;
+    }
+
+    internal static bool HasActiveIntelDeliveredQuest()
+    {
+        if (Find.QuestManager == null)
+            return false;
 
         List<Quest> quests = Find.QuestManager.QuestsListForReading;
         for (int i = 0; i < quests.Count; i++)
@@ -570,8 +596,11 @@ internal static class WhoIsTheMoleUtility
                 continue;
             }
 
-            quest.GetFirstPartOfType<QuestPart_WhoIsTheMole>()?.NotifyIntelDelivered();
+            if (quest.GetFirstPartOfType<QuestPart_WhoIsTheMole>()?.RadioIntelDelivered == true)
+                return true;
         }
+
+        return false;
     }
 
     internal static Thing FindRebelRadio(Map map)

@@ -292,7 +292,12 @@ public sealed class Dialog_RebelRadio : Window
                 break;
 
             case RebelSpecialCommsKind.WhoIsTheMoleAlert:
-                AddResumableCommsLines(campaign, comms, WhoIsTheMoleAlertLineKeys, TextTone.Normal, afterComms);
+                AddResumableCommsLines(campaign, comms, WhoIsTheMoleAlertLineKeys, TextTone.Normal, () =>
+                {
+                    if (WhoIsTheMoleUtility.HasActiveIntelDeliveredQuest())
+                        AddSystem("LastAutumn_WhoIsTheMoleQuestUpdated".Translate(), TextTone.Warning);
+                    afterComms();
+                });
                 break;
 
             case RebelSpecialCommsKind.GrayAccompliceSucceeded:
