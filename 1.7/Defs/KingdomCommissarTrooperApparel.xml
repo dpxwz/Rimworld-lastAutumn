@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RK_ApparelMakeableBase">
+    <defName>LastAutumn_KingdomCommissarUnderlayer</defName>
+    <label>Kingdom commissar thermal tunic</label>
+    <description>A standardized cold-weather inner tunic issued to Ratkin Kingdom disciplinary forces, pairing a thick steel-blue wool service shirt with a midnight-navy quilted thermal lower liner. Retains warmth in extreme freezes while leaving room for middle-layer armor.</description>
+    <tradeTags>
+      <li>RK_TradeTag_Armor</li>
+    </tradeTags>
+    <thingCategories>
+      <li>RK_ApparelArmor</li>
+    </thingCategories>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarUnderlayer/KingdomCommissarUnderlayer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_FunctionalApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>47288</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>70</Cloth>
+      <Steel>10</Steel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>170</MaxHitPoints>
+      <WorkToMake>7500</WorkToMake>
+      <Mass>1.3</Mass>
+      <Flammability>0.5</Flammability>
+      <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.10</ArmorRating_Heat>
+      <Insulation_Cold>26</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
+      <EquipDelay>1.8</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MentalBreakThreshold>-0.03</MentalBreakThreshold>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_KingdomCommissarTrooper</li>
+        <li>LastAutumn_KingdomCommissar</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarUnderlayer/KingdomCommissarUnderlayer</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="RK_ApparelMakeableBase">
+    <defName>LastAutumn_KingdomCommissarTrooperCoat</defName>
+    <label>Kingdom commissar trooper greatcoat</label>
+    <description>A standardized slate-navy double-breasted winter greatcoat worn by rank-and-file Ratkin Kingdom disciplinary troops. Fitted with a thick charcoal sheepskin turn-down collar, a crimson-piped storm capelet, reinforced wool lining, and a black leather service belt with a cartridge pouch.</description>
+    <tradeTags>
+      <li>RK_TradeTag_Armor</li>
+    </tradeTags>
+    <thingCategories>
+      <li>RK_ApparelArmor</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarTrooperCoat/KingdomCommissarTrooperCoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>47289</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>100</Cloth>
+      <Steel>35</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToMake>18000</WorkToMake>
+      <Mass>3.6</Mass>
+      <Flammability>0.45</Flammability>
+      <ArmorRating_Sharp>0.46</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.26</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.22</ArmorRating_Heat>
+      <Insulation_Cold>46</Insulation_Cold>
+      <Insulation_Heat>5</Insulation_Heat>
+      <EquipDelay>2.8</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <PainShockThreshold>0.06</PainShockThreshold>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+      <MoveSpeed>-0.05</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_KingdomCommissarTrooper</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarTrooperCoat/KingdomCommissarTrooperCoat</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="RK_HatMakeableBase">
+    <defName>LastAutumn_KingdomCommissarTrooperHelmet</defName>
+    <label>Kingdom commissar winter helmet</label>
+    <description>A matte slate-navy winter steel combat helmet issued to regular Ratkin Kingdom disciplinary troops, marked with a muted crimson band, fitted with storm goggles on a leather strap, and lined underneath with thick charcoal sheepskin ear and nape flaps.</description>
+    <tradeTags>
+      <li>RK_TradeTag_Armor</li>
+    </tradeTags>
+    <thingCategories>
+      <li>RK_ArmorHeadgear</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarTrooperHelmet/KingdomCommissarTrooperHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <researchPrerequisite>RK_Research_AdvancedApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="false">
+        <li>RK_FueledSmithy</li>
+        <li>RK_ElectricSmithy</li>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <displayPriority>47289</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Steel>40</Steel>
+      <Cloth>25</Cloth>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>190</MaxHitPoints>
+      <WorkToMake>10500</WorkToMake>
+      <Mass>1.3</Mass>
+      <Flammability>0.25</Flammability>
+      <ArmorRating_Sharp>0.48</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.28</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.18</ArmorRating_Heat>
+      <Insulation_Cold>20</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>1.4</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <PainShockThreshold>0.05</PainShockThreshold>
+    </equippedStatOffsets>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_KingdomCommissarTrooper</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/LastAutumn/KingdomCommissarTrooperHelmet/KingdomCommissarTrooperHelmet</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>

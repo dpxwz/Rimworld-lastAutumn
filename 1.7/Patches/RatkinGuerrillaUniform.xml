@@ -9,6 +9,13 @@
       <li>LastAutumn_RatkinGuerrillaStealthCoat</li>
       <li>LastAutumn_RatkinGuerrillaHelmet</li>
       <li>LastAutumn_RatkinGuerrillaOfficerCap</li>
+      <li>LastAutumn_BlizzardSniperCloak</li>
+      <li>LastAutumn_BlizzardSniperHood</li>
+      <li>LastAutumn_KingdomCommissarUnderlayer</li>
+      <li>LastAutumn_KingdomCommissarTrooperCoat</li>
+      <li>LastAutumn_KingdomCommissarTrooperHelmet</li>
+      <li>LastAutumn_KingdomCommissarUniform</li>
+      <li>LastAutumn_KingdomCommissarCap</li>
     </value>
   </Operation>
 </Patch>
