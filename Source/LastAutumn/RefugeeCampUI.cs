@@ -329,9 +329,8 @@ public sealed class Dialog_RefugeeCamp : Window
 
         string estText = camp.CivilianCount > 0
             ? "LastAutumn_RefugeeCampCivOutputEst".Translate(
-                Mathf.RoundToInt(camp.EstimatedCivilianYieldPerCycle),
-                RefugeeCampUtility.GetCivilianProductLabel(camp.CivilianProduct),
-                RefugeeCampUtility.ProductionCycleDays)
+                camp.EstimatedCivilianDelivery,
+                RefugeeCampUtility.GetCivilianProductLabel(camp.CivilianProduct))
             : "LastAutumn_RefugeeCampOutputPausedHint".Translate();
         Widgets.Label(new Rect(rect.x, y, rect.width, 36f), estText);
     }
@@ -374,15 +373,13 @@ public sealed class Dialog_RefugeeCamp : Window
         else if (camp.NobleProduct == RefugeeCampNobleProduct.Sculpture)
         {
             estText = "LastAutumn_RefugeeCampNobleSculptureEst".Translate(
-                Mathf.RoundToInt(camp.EstimatedNobleValuePerCycle),
-                RefugeeCampUtility.ProductionCycleDays);
+                Mathf.RoundToInt(camp.EstimatedSculptureValue));
         }
         else
         {
             estText = "LastAutumn_RefugeeCampNobleManualEst".Translate(
-                camp.EstimatedNobleManualsPerCycle.ToString("0.0"),
-                camp.NobleManualRemainder.ToStringPercent("F0"),
-                RefugeeCampUtility.ProductionCycleDays);
+                camp.EstimatedManualDelivery,
+                camp.NobleManualRemainder.ToStringPercent("F0"));
         }
         Widgets.Label(new Rect(rect.x, y, rect.width, 36f), estText);
     }
@@ -437,7 +434,8 @@ public sealed class Dialog_RefugeeCamp : Window
                 string role = RefugeeCampUtility.IsNobleRefugee(pawn)
                     ? "LastAutumn_RefugeeCampRoleNoble".Translate().RawText
                     : "LastAutumn_RefugeeCampRoleCivilian".Translate().RawText;
-                Widgets.Label(new Rect(row.x + 6f, row.y + 3f, row.width - 12f, 22f),
+                Widgets.InfoCardButton(row.xMax - 28f, row.center.y - 12f, pawn);
+                Widgets.Label(new Rect(row.x + 6f, row.y + 3f, row.width - 38f, 22f),
                     $"{pawn.Name?.ToStringFull ?? pawn.LabelCap.ToString()}  [{role}]");
             }
             else
@@ -614,8 +612,9 @@ public sealed class Dialog_RefugeeCampTransfer : Window
                     : "LastAutumn_RefugeeCampRoleCivilian".Translate().RawText;
                 label += $" [{role}]";
             }
-            Widgets.Label(new Rect(row.x + 4f, row.y + 4f, row.width - 110f, 22f), label);
+            Widgets.Label(new Rect(row.x + 4f, row.y + 4f, row.width - 138f, 22f), label);
             GUI.color = Color.white;
+            Widgets.InfoCardButton(row.xMax - 130f, row.center.y - 12f, pawn);
 
             Rect actionRect = new(row.xMax - 102f, row.y + 2f, 98f, 24f);
             if (allowed)
@@ -736,7 +735,8 @@ public sealed class Dialog_RefugeeCampTransfer : Window
             string role = RefugeeCampUtility.IsNobleRefugee(pawn)
                 ? "LastAutumn_RefugeeCampRoleNoble".Translate().RawText
                 : "LastAutumn_RefugeeCampRoleCivilian".Translate().RawText;
-            Widgets.Label(new Rect(row.x + 4f, row.y + 4f, row.width - 106f, 22f),
+            Widgets.InfoCardButton(row.xMax - 126f, row.center.y - 12f, pawn);
+            Widgets.Label(new Rect(row.x + 4f, row.y + 4f, row.width - 134f, 22f),
                 $"{pawn.Name?.ToStringShort ?? pawn.LabelCap.ToString()} [{role}]");
 
             if (Widgets.ButtonText(new Rect(row.xMax - 98f, row.y + 2f, 94f, 24f),
@@ -827,6 +827,8 @@ public sealed class Dialog_RefugeeCampTransfer : Window
             string role = RefugeeCampUtility.IsNobleRefugee(pawn)
                 ? "LastAutumn_RefugeeCampRoleNoble".Translate().RawText
                 : "LastAutumn_RefugeeCampRoleCivilian".Translate().RawText;
+            Widgets.InfoCardButton(row.x, row.center.y - 12f, pawn);
+            row.xMin += 28f;
             Widgets.CheckboxLabeled(row, $"{pawn.Name?.ToStringFull ?? pawn.LabelCap.ToString()}  [{role}]", ref next);
             if (next && !selected)
                 selectedExtractPawns.Add(pawn);

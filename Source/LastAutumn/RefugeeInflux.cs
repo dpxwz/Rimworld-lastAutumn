@@ -699,25 +699,23 @@ public sealed class ChoiceLetter_RefugeeWave : ChoiceLetter
             if (campsWithSpace.Count > 0)
             {
                 int total = civilianCount + nobleCount;
-                yield return new DiaOption("LastAutumn_RefugeeWaveOptionRouteCamp".Translate(campsWithSpace.Count))
+                var routeOption = new DiaOption("LastAutumn_RefugeeWaveOptionRouteCamp".Translate(campsWithSpace.Count));
+                routeOption.action = () =>
                 {
-                    action = () =>
+                    var menuOptions = new List<FloatMenuOption>();
+                    for (int i = 0; i < campsWithSpace.Count; i++)
                     {
-                        var menuOptions = new List<FloatMenuOption>();
-                        for (int i = 0; i < campsWithSpace.Count; i++)
-                        {
-                            WorldObject_RefugeeCamp camp = campsWithSpace[i];
-                            string optLabel = camp.RemainingCapacity >= total
-                                ? "LastAutumn_RefugeeWaveCampMenuFullFit".Translate(
-                                    camp.Label, camp.Level, camp.RemainingCapacity, camp.EffectiveTemperature.ToStringTemperature("F0"))
-                                : "LastAutumn_RefugeeWaveCampMenuPartialFit".Translate(
-                                    camp.Label, camp.Level, camp.RemainingCapacity, total - camp.RemainingCapacity);
-                            menuOptions.Add(new FloatMenuOption(optLabel, () => RouteToCamp(camp)));
-                        }
-                        Find.WindowStack.Add(new FloatMenu(menuOptions));
-                    },
-                    resolveTree = false
+                        WorldObject_RefugeeCamp camp = campsWithSpace[i];
+                        string optLabel = camp.RemainingCapacity >= total
+                            ? "LastAutumn_RefugeeWaveCampMenuFullFit".Translate(
+                                camp.Label, camp.Level, camp.RemainingCapacity, camp.EffectiveTemperature.ToStringTemperature("F0"))
+                            : "LastAutumn_RefugeeWaveCampMenuPartialFit".Translate(
+                                camp.Label, camp.Level, camp.RemainingCapacity, total - camp.RemainingCapacity);
+                        menuOptions.Add(new FloatMenuOption(optLabel, () => RouteToCamp(camp, routeOption.dialog)));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(menuOptions));
                 };
+                yield return routeOption;
             }
             else
             {
@@ -770,7 +768,7 @@ public sealed class ChoiceLetter_RefugeeWave : ChoiceLetter
         Find.LetterStack.RemoveLetter(this);
     }
 
-    private void RouteToCamp(WorldObject_RefugeeCamp camp)
+    private void RouteToCamp(WorldObject_RefugeeCamp camp, Window letterDialog)
     {
         if (resolved || camp == null || !camp.Spawned || camp.Destroyed)
             return;
@@ -804,7 +802,7 @@ public sealed class ChoiceLetter_RefugeeWave : ChoiceLetter
             : "LastAutumn_RefugeeWaveRoutedFullMsg".Translate(admitted, camp.Label);
         Messages.Message(msg, camp, MessageTypeDefOf.PositiveEvent);
 
-        Find.WindowStack.TryRemove(typeof(Dialog_NodeTree), doCloseSound: false);
+        letterDialog?.Close(doCloseSound: false);
         Find.LetterStack.RemoveLetter(this);
     }
 

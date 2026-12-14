@@ -552,10 +552,10 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
     private float freezingStress;
     private RefugeeCampCivilianProduct civilianProduct = RefugeeCampCivilianProduct.Steel;
     private RefugeeCampNobleProduct nobleProduct = RefugeeCampNobleProduct.Sculpture;
-    private float civilianProgress;
-    private float civilianYieldPoints;
-    private float nobleProgress;
-    private float nobleYieldPoints;
+    private double civilianProgress;
+    private double civilianYieldPoints;
+    private double nobleProgress;
+    private double nobleYieldPoints;
     private float nobleManualRemainder;
     private int accumulatedTicks;
     private int hoursSinceStarvationDeath;
@@ -596,8 +596,8 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
         get => nobleProduct;
         set => nobleProduct = value;
     }
-    internal float CivilianProgress => civilianProgress;
-    internal float NobleProgress => nobleProgress;
+    internal float CivilianProgress => (float)civilianProgress;
+    internal float NobleProgress => (float)nobleProgress;
     internal float NobleManualRemainder => nobleManualRemainder;
 
     internal float BaseTileTemperature => RefugeeCampUtility.GetBaseTileTemperature(Tile);
@@ -747,14 +747,21 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
     internal float CoalDaysRemaining =>
         DailyCoalConsumption > 0.0001f ? storedCoal / DailyCoalConsumption : float.PositiveInfinity;
 
-    internal float EstimatedCivilianYieldPerCycle =>
-        CivilianCount * OutputMultiplier * RefugeeCampUtility.GetBaseCivilianYieldPerCycle(civilianProduct);
+    // Only the unfinished part of this cycle uses today's population and camp tier.
+    private double ProjectedNoblePoints => nobleYieldPoints + (1d - nobleProgress) * NobleCount * OutputMultiplier;
 
-    internal float EstimatedNobleValuePerCycle =>
-        NobleCount * OutputMultiplier * RefugeeCampUtility.BaseNobleSculptureValuePerCycle;
+    internal int EstimatedCivilianDelivery =>
+        CivilianDeliveryCount(civilianYieldPoints + (1d - civilianProgress) * CivilianCount * OutputMultiplier);
 
-    internal float EstimatedNobleManualsPerCycle =>
-        NobleCount * OutputMultiplier * RefugeeCampUtility.BaseNobleResearchManualsPerCycle;
+    internal float EstimatedSculptureValue => (float)ProjectedNoblePoints * RefugeeCampUtility.BaseNobleSculptureValuePerCycle;
+
+    internal int EstimatedManualDelivery => Mathf.FloorToInt(ManualTotal(ProjectedNoblePoints));
+
+    private int CivilianDeliveryCount(double points) => Mathf.Max(1, Mathf.RoundToInt(
+        (float)(points * RefugeeCampUtility.GetBaseCivilianYieldPerCycle(civilianProduct))));
+
+    private float ManualTotal(double points) =>
+        nobleManualRemainder + (float)points * RefugeeCampUtility.BaseNobleResearchManualsPerCycle;
 
     internal bool TryAddRefugee(Pawn pawn)
     {
@@ -1034,7 +1041,7 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
         {
             if (civilianYieldPoints <= 0f)
                 civilianYieldPoints = CivilianCount * OutputMultiplier;
-            DeliverCivilianOutput();
+            DeliverCivilianOutput(civilianYieldPoints);
             civilianProgress = 0f;
             civilianYieldPoints = 0f;
         }
@@ -1043,7 +1050,7 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
         {
             if (nobleYieldPoints <= 0f)
                 nobleYieldPoints = NobleCount * OutputMultiplier;
-            DeliverNobleOutput();
+            DeliverNobleOutput(nobleYieldPoints);
             nobleProgress = 0f;
             nobleYieldPoints = 0f;
         }
@@ -1154,46 +1161,42 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
         if (eff <= 0f)
             return;
 
-        float hourStep = eff / RefugeeCampUtility.ProductionCycleHours;
+        double hourStep = (double)eff / RefugeeCampUtility.ProductionCycleHours;
         float tierMult = OutputMultiplier;
-
-        int civilians = CivilianCount;
-        if (civilians > 0)
-        {
-            civilianProgress += hourStep;
-            civilianYieldPoints += civilians * tierMult * hourStep;
-
-            if (civilianProgress >= 1f)
-            {
-                DeliverCivilianOutput();
-                civilianProgress = Mathf.Max(0f, civilianProgress - 1f);
-                civilianYieldPoints = 0f;
-            }
-        }
-
-        int nobles = NobleCount;
-        if (nobles > 0)
-        {
-            nobleProgress += hourStep;
-            nobleYieldPoints += nobles * tierMult * hourStep;
-
-            if (nobleProgress >= 1f)
-            {
-                DeliverNobleOutput();
-                nobleProgress = Mathf.Max(0f, nobleProgress - 1f);
-                nobleYieldPoints = 0f;
-            }
-        }
+        if (AdvanceProduction(ref civilianProgress, ref civilianYieldPoints, CivilianCount * tierMult, hourStep, out double civilians))
+            DeliverCivilianOutput(civilians);
+        if (AdvanceProduction(ref nobleProgress, ref nobleYieldPoints, NobleCount * tierMult, hourStep, out double nobles))
+            DeliverNobleOutput(nobles);
     }
 
-    private void DeliverCivilianOutput()
+    private static bool AdvanceProduction(ref double progress, ref double points, double rate, double step, out double completed)
+    {
+        completed = 0d;
+        if (rate <= 0d)
+            return false;
+
+        double remaining = 1d - progress;
+        if (step + 1e-12 < remaining)
+        {
+            progress += step;
+            points += rate * step;
+            return false;
+        }
+
+        // Credit the part of the final hour beyond the boundary to the next cycle.
+        completed = points + rate * remaining;
+        progress = Math.Max(0d, step - remaining);
+        points = rate * progress;
+        return true;
+    }
+
+    private void DeliverCivilianOutput(double points)
     {
         ThingDef def = RefugeeCampUtility.ResolveCivilianProductDef(civilianProduct);
         if (def == null)
             return;
 
-        int totalCount = Mathf.Max(1, Mathf.RoundToInt(
-            civilianYieldPoints * RefugeeCampUtility.GetBaseCivilianYieldPerCycle(civilianProduct)));
+        int totalCount = CivilianDeliveryCount(points);
 
         var things = CreateStackedThings(def, totalCount);
         if (things.Count == 0)
@@ -1205,11 +1208,11 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
             "LastAutumn_RefugeeCampDeliveryCivilianText".Translate(Label, totalCount, def.LabelCap));
     }
 
-    private void DeliverNobleOutput()
+    private void DeliverNobleOutput(double points)
     {
         if (nobleProduct == RefugeeCampNobleProduct.Sculpture)
         {
-            float targetValue = nobleYieldPoints * RefugeeCampUtility.BaseNobleSculptureValuePerCycle;
+            float targetValue = (float)points * RefugeeCampUtility.BaseNobleSculptureValuePerCycle;
             List<Thing> sculptures = RefugeeCampUtility.GenerateValueBoundSculptures(targetValue, GetResidentNobles());
             if (sculptures.Count == 0)
                 return;
@@ -1230,8 +1233,7 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
             if (manualDef == null)
                 return;
 
-            float totalManuals = nobleManualRemainder +
-                                 nobleYieldPoints * RefugeeCampUtility.BaseNobleResearchManualsPerCycle;
+            float totalManuals = ManualTotal(points);
             int wholeManuals = Mathf.FloorToInt(totalManuals);
             nobleManualRemainder = totalManuals - wholeManuals;
 
@@ -1481,9 +1483,9 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
 
         sb.Append("LastAutumn_RefugeeCampInspectOutput".Translate(
             RefugeeCampUtility.GetCivilianProductLabel(civilianProduct),
-            civilianProgress.ToStringPercent("F0"),
+            ((float)civilianProgress).ToStringPercent("F0"),
             RefugeeCampUtility.GetNobleProductLabel(nobleProduct),
-            nobleProgress.ToStringPercent("F0")));
+            ((float)nobleProgress).ToStringPercent("F0")));
 
         return sb.ToString().TrimEnd();
     }

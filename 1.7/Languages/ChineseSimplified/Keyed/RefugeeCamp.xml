@@ -78,9 +78,9 @@
   <LastAutumn_RefugeeCampProgressBar>交付进度：{0}（满周期 {1} 天自动发回主基地）</LastAutumn_RefugeeCampProgressBar>
   <LastAutumn_RefugeeCampPausedNoCivilians>已暂停（无在营平民）</LastAutumn_RefugeeCampPausedNoCivilians>
   <LastAutumn_RefugeeCampPausedNoNobles>已暂停（无在营贵族）</LastAutumn_RefugeeCampPausedNoNobles>
-  <LastAutumn_RefugeeCampCivOutputEst>预计满周期（{2} 天）交付约 {0} × {1}（不用于营地自消耗）。</LastAutumn_RefugeeCampCivOutputEst>
-  <LastAutumn_RefugeeCampNobleSculptureEst>预计满周期（{1} 天）交付总价值约 {0} 白银的随机材质与品质雕塑。</LastAutumn_RefugeeCampNobleSculptureEst>
-  <LastAutumn_RefugeeCampNobleManualEst>预计满周期（{2} 天）产出 {0} 本科研手册（已累积余数：{1}）。</LastAutumn_RefugeeCampNobleManualEst>
+  <LastAutumn_RefugeeCampCivOutputEst>本周期预计交付约 {0} × {1}（不用于营地自消耗）。</LastAutumn_RefugeeCampCivOutputEst>
+  <LastAutumn_RefugeeCampNobleSculptureEst>本周期预计交付总价值约 {0} 白银的随机材质与品质雕塑。</LastAutumn_RefugeeCampNobleSculptureEst>
+  <LastAutumn_RefugeeCampNobleManualEst>本周期预计交付 {0} 本科研手册（已累积余数：{1}）。</LastAutumn_RefugeeCampNobleManualEst>
   <LastAutumn_RefugeeCampOutputPausedHint>分配对应类型的难民进驻后将自动开始产出。</LastAutumn_RefugeeCampOutputPausedHint>
 
   <LastAutumn_RefugeeCampTabResidents>在营难民（{0}）</LastAutumn_RefugeeCampTabResidents>

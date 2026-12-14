@@ -78,9 +78,9 @@
   <LastAutumn_RefugeeCampProgressBar>Cycle progress: {0} (delivers every {1} days)</LastAutumn_RefugeeCampProgressBar>
   <LastAutumn_RefugeeCampPausedNoCivilians>Paused (no civilian refugees)</LastAutumn_RefugeeCampPausedNoCivilians>
   <LastAutumn_RefugeeCampPausedNoNobles>Paused (no noble refugees)</LastAutumn_RefugeeCampPausedNoNobles>
-  <LastAutumn_RefugeeCampCivOutputEst>Est. ~{0} × {1} per {2}-day cycle (delivered to main colony only).</LastAutumn_RefugeeCampCivOutputEst>
-  <LastAutumn_RefugeeCampNobleSculptureEst>Est. ~{0} silver worth of random-quality/material sculptures per {1}-day cycle.</LastAutumn_RefugeeCampNobleSculptureEst>
-  <LastAutumn_RefugeeCampNobleManualEst>Est. {0} research manuals per {2}-day cycle (carried progress: {1}).</LastAutumn_RefugeeCampNobleManualEst>
+  <LastAutumn_RefugeeCampCivOutputEst>Next delivery to main colony: ~{0} × {1}.</LastAutumn_RefugeeCampCivOutputEst>
+  <LastAutumn_RefugeeCampNobleSculptureEst>Next delivery: sculptures worth ~{0} silver (random quality and material).</LastAutumn_RefugeeCampNobleSculptureEst>
+  <LastAutumn_RefugeeCampNobleManualEst>Next delivery: {0} research manuals (carried progress: {1}).</LastAutumn_RefugeeCampNobleManualEst>
   <LastAutumn_RefugeeCampOutputPausedHint>Assign matching refugees to resume this production line.</LastAutumn_RefugeeCampOutputPausedHint>
 
   <LastAutumn_RefugeeCampTabResidents>Residents ({0})</LastAutumn_RefugeeCampTabResidents>
