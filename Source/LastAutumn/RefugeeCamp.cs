@@ -781,8 +781,21 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
 
     private static void EnsureWorldPawn(Pawn pawn)
     {
-        if (!Find.WorldPawns.Contains(pawn))
+        if (Find.WorldPawns.Contains(pawn))
+            return;
+
+        // Vanilla treats camp residents as free world pawns and randomly reassigns
+        // player pawns to another faction. Keep them in transit during registration.
+        bool wasTeleporting = pawn.teleporting;
+        pawn.teleporting = true;
+        try
+        {
             Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
+        }
+        finally
+        {
+            pawn.teleporting = wasTeleporting;
+        }
     }
 
     internal bool RemoveRefugeeForTransfer(Pawn pawn)
