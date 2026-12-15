@@ -23,11 +23,12 @@
   </ResearchProjectDef>
 
   <ThingDef Name="LastAutumn_BalloonBase" ParentName="BuildingBase" Abstract="True">
-    <size>(2,2)</size>
+    <size>(1,1)</size>
     <rotatable>false</rotatable>
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2,2)</drawSize>
+      <drawSize>(2.25, 4.5)</drawSize>
+      <drawOffset>(0, 0, 1.75)</drawOffset>
     </graphicData>
     <designationCategory>Misc</designationCategory>
     <altitudeLayer>Building</altitudeLayer>
@@ -80,13 +81,14 @@
   </ThingDef>
 
   <ThingDef Name="LastAutumn_BalloonFlight" ParentName="ShuttleSkyfallerBase" Abstract="True">
-    <size>(2,2)</size>
+    <size>(1,1)</size>
     <graphicData>
-      <drawSize>(2,2)</drawSize>
+      <drawSize>(2.25, 4.5)</drawSize>
+      <drawOffset>(0, 0, 1.75)</drawOffset>
       <color>(255,255,255)</color>
     </graphicData>
     <skyfaller>
-      <shadowSize>(1.8,1.8)</shadowSize>
+      <shadowSize>(1,1)</shadowSize>
       <motesPerCell>0</motesPerCell>
       <rotationCurve><points><li>(0,0)</li><li>(1,0)</li></points></rotationCurve>
       <zPositionCurve><points><li>(0,0)</li><li>(1,0)</li></points></zPositionCurve>
@@ -108,8 +110,6 @@
     <uiIconPath>Things/Building/LastAutumn/HotAirBalloon_MenuIcon</uiIconPath>
     <graphicData>
       <texPath>Things/Building/LastAutumn/HotAirBalloon</texPath>
-      <drawSize>(3.25, 4.5)</drawSize>
-      <drawOffset>(0, 0, 1.25)</drawOffset>
     </graphicData>
     <researchPrerequisites><li>LastAutumn_Ballooning</li></researchPrerequisites>
     <costList>
@@ -148,8 +148,6 @@
     <thingClass>PassengerShuttleIncoming</thingClass>
     <graphicData>
       <texPath>Things/Building/LastAutumn/HotAirBalloon</texPath>
-      <drawSize>(3.25, 4.5)</drawSize>
-      <drawOffset>(0, 0, 1.25)</drawOffset>
     </graphicData>
     <skyfaller><ticksToImpactRange>160~180</ticksToImpactRange></skyfaller>
   </ThingDef>
@@ -160,8 +158,6 @@
     <thingClass>PassengerShuttleLeaving</thingClass>
     <graphicData>
       <texPath>Things/Building/LastAutumn/HotAirBalloon</texPath>
-      <drawSize>(3.25, 4.5)</drawSize>
-      <drawOffset>(0, 0, 1.25)</drawOffset>
     </graphicData>
     <skyfaller>
       <reversed>true</reversed>
