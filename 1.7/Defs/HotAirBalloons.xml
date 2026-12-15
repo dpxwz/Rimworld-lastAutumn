@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>LastAutumn_Ballooning</defName>
+    <label>hot air balloons</label>
+    <description>Build coal-fired balloons to transport people and cargo over the frozen terrain.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>4</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>LastAutumn_AutomatedBallooning</defName>
+    <label>automated hot air balloons</label>
+    <description>Fit balloons with automatic controls for uncrewed flights and refugee camp supply runs.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites><li>LastAutumn_Ballooning</li></prerequisites>
+    <baseCost>600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>4</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef Name="LastAutumn_BalloonBase" ParentName="BuildingBase" Abstract="True">
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <designationCategory>Misc</designationCategory>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <preventDroppingThingsOn>true</preventDroppingThingsOn>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <placeWorkers><li>PlaceWorker_NotUnderRoof</li></placeWorkers>
+    <inspectorTabs><li>ITab_ContentsTransporter</li></inspectorTabs>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>80</Mass>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <isInert>true</isInert>
+    </building>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <massCapacity>250</massCapacity>
+        <max1PerGroup>true</max1PerGroup>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+        <showMassInInspectString>true</showMassInInspectString>
+      </li>
+      <li Class="LastAutumn.CompProperties_CoalRefuelable">
+        <fuelCapacity>120</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>120</initialConfigurableTargetFuelLevel>
+        <fuelFilter><thingDefs><li>LastAutumn_Coal</li></thingDefs></fuelFilter>
+        <fuelIconPath>Things/Item/LastAutumn/Coal</fuelIconPath>
+        <fuelLabel>coal</fuelLabel>
+        <fuelGizmoLabel>Coal</fuelGizmoLabel>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="LastAutumn_BalloonFlight" ParentName="ShuttleSkyfallerBase" Abstract="True">
+    <size>(2,2)</size>
+    <graphicData>
+      <drawSize>(2,2)</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <skyfaller>
+      <shadowSize>(1.8,1.8)</shadowSize>
+      <motesPerCell>0</motesPerCell>
+      <rotationCurve><points><li>(0,0)</li><li>(1,0)</li></points></rotationCurve>
+      <zPositionCurve><points><li>(0,0)</li><li>(1,0)</li></points></zPositionCurve>
+    </skyfaller>
+  </ThingDef>
+
+  <WorldObjectDef ParentName="ShuttleWorldObjectBase">
+    <defName>LastAutumn_FlyingBalloon</defName>
+    <label>hot air balloon</label>
+    <description>A coal-fired balloon in flight.</description>
+    <expandingIconTexture>Things/Building/LastAutumn/HotAirBalloon</expandingIconTexture>
+  </WorldObjectDef>
+
+  <ThingDef ParentName="LastAutumn_BalloonBase">
+    <defName>LastAutumn_HotAirBalloon</defName>
+    <label>hot air balloon</label>
+    <description>A reusable coal-fired balloon for carrying passengers and goods. At least one free colonist must be aboard to launch.</description>
+    <thingClass>LastAutumn.Building_HotAirBalloon</thingClass>
+    <graphicData><texPath>Things/Building/LastAutumn/HotAirBalloon</texPath></graphicData>
+    <researchPrerequisites><li>LastAutumn_Ballooning</li></researchPrerequisites>
+    <costList>
+      <Steel>80</Steel>
+      <Cloth>100</Cloth>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Shuttle">
+        <shipDef>LastAutumn_HotAirBalloonShip</shipDef>
+      </li>
+      <li Class="CompProperties_Launchable">
+        <compClass>LastAutumn.CompBalloonLaunchable</compClass>
+        <fuelPerTile>2</fuelPerTile>
+        <minFuelCost>10</minFuelCost>
+        <fixedLaunchDistanceMax>30</fixedLaunchDistanceMax>
+        <skyfallerLeaving>LastAutumn_HotAirBalloonLeaving</skyfallerLeaving>
+        <worldObjectDef>LastAutumn_FlyingBalloon</worldObjectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <TransportShipDef>
+    <defName>LastAutumn_HotAirBalloonShip</defName>
+    <label>hot air balloon</label>
+    <shipThing>LastAutumn_HotAirBalloon</shipThing>
+    <arrivingSkyfaller>LastAutumn_HotAirBalloonIncoming</arrivingSkyfaller>
+    <leavingSkyfaller>LastAutumn_HotAirBalloonLeaving</leavingSkyfaller>
+    <worldObject>LastAutumn_FlyingBalloon</worldObject>
+    <playerShuttle>true</playerShuttle>
+  </TransportShipDef>
+
+  <ThingDef ParentName="LastAutumn_BalloonFlight">
+    <defName>LastAutumn_HotAirBalloonIncoming</defName>
+    <label>hot air balloon (incoming)</label>
+    <thingClass>PassengerShuttleIncoming</thingClass>
+    <graphicData><texPath>Things/Building/LastAutumn/HotAirBalloon</texPath></graphicData>
+    <skyfaller><ticksToImpactRange>160~180</ticksToImpactRange></skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_BalloonFlight">
+    <defName>LastAutumn_HotAirBalloonLeaving</defName>
+    <label>hot air balloon (leaving)</label>
+    <thingClass>PassengerShuttleLeaving</thingClass>
+    <graphicData><texPath>Things/Building/LastAutumn/HotAirBalloon</texPath></graphicData>
+    <skyfaller>
+      <reversed>true</reversed>
+      <ticksToImpactRange>-40~-15</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_BalloonBase">
+    <defName>LastAutumn_AutomatedBalloon</defName>
+    <label>automated hot air balloon</label>
+    <description>A reusable coal-fired balloon for carrying passengers and goods. Automatic controls allow empty flights to player bases and refugee camps. Trading and attacking require a colonist aboard.</description>
+    <thingClass>LastAutumn.Building_AutomatedBalloon</thingClass>
+    <graphicData><texPath>Things/Building/LastAutumn/AutomatedBalloon</texPath></graphicData>
+    <researchPrerequisites><li>LastAutumn_AutomatedBallooning</li></researchPrerequisites>
+    <costList>
+      <Steel>100</Steel>
+      <Cloth>100</Cloth>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Shuttle">
+        <shipDef>LastAutumn_AutomatedBalloonShip</shipDef>
+      </li>
+      <li Class="CompProperties_Launchable">
+        <compClass>LastAutumn.CompBalloonLaunchable</compClass>
+        <fuelPerTile>2</fuelPerTile>
+        <minFuelCost>10</minFuelCost>
+        <fixedLaunchDistanceMax>30</fixedLaunchDistanceMax>
+        <skyfallerLeaving>LastAutumn_AutomatedBalloonLeaving</skyfallerLeaving>
+        <worldObjectDef>LastAutumn_FlyingBalloon</worldObjectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <TransportShipDef>
+    <defName>LastAutumn_AutomatedBalloonShip</defName>
+    <label>automated hot air balloon</label>
+    <shipThing>LastAutumn_AutomatedBalloon</shipThing>
+    <arrivingSkyfaller>LastAutumn_AutomatedBalloonIncoming</arrivingSkyfaller>
+    <leavingSkyfaller>LastAutumn_AutomatedBalloonLeaving</leavingSkyfaller>
+    <worldObject>LastAutumn_FlyingBalloon</worldObject>
+    <playerShuttle>true</playerShuttle>
+  </TransportShipDef>
+
+  <ThingDef ParentName="LastAutumn_BalloonFlight">
+    <defName>LastAutumn_AutomatedBalloonIncoming</defName>
+    <label>automated hot air balloon (incoming)</label>
+    <thingClass>PassengerShuttleIncoming</thingClass>
+    <graphicData><texPath>Things/Building/LastAutumn/AutomatedBalloon</texPath></graphicData>
+    <skyfaller><ticksToImpactRange>160~180</ticksToImpactRange></skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_BalloonFlight">
+    <defName>LastAutumn_AutomatedBalloonLeaving</defName>
+    <label>automated hot air balloon (leaving)</label>
+    <thingClass>PassengerShuttleLeaving</thingClass>
+    <graphicData><texPath>Things/Building/LastAutumn/AutomatedBalloon</texPath></graphicData>
+    <skyfaller>
+      <reversed>true</reversed>
+      <ticksToImpactRange>-40~-15</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+</Defs>

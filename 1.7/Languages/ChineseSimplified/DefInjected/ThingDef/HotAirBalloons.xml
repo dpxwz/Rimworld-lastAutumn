@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_HotAirBalloon.label>热气球</LastAutumn_HotAirBalloon.label>
+  <LastAutumn_HotAirBalloon.description>可反复使用的燃煤热气球，用于运送乘客和货物。起飞时至少需要一名自由殖民者在艇上。</LastAutumn_HotAirBalloon.description>
+  <LastAutumn_HotAirBalloonIncoming.label>热气球（降落中）</LastAutumn_HotAirBalloonIncoming.label>
+  <LastAutumn_HotAirBalloonLeaving.label>热气球（升空中）</LastAutumn_HotAirBalloonLeaving.label>
+  <LastAutumn_AutomatedBalloon.label>自动化热气球</LastAutumn_AutomatedBalloon.label>
+  <LastAutumn_AutomatedBalloon.description>可反复使用的燃煤热气球，用于运送乘客和货物。无需殖民者随行即可飞往己方基地或难民营。与派系交易或进攻派系仍需殖民者随行。</LastAutumn_AutomatedBalloon.description>
+  <LastAutumn_AutomatedBalloonIncoming.label>自动化热气球（降落中）</LastAutumn_AutomatedBalloonIncoming.label>
+  <LastAutumn_AutomatedBalloonLeaving.label>自动化热气球（升空中）</LastAutumn_AutomatedBalloonLeaving.label>
+</LanguageData>

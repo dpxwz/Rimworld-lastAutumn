@@ -475,6 +475,7 @@ public sealed class Dialog_RefugeeCampTransfer : Window
 {
     private readonly WorldObject_RefugeeCamp camp;
     private Caravan caravan;
+    internal Func<HashSet<Pawn>, Dictionary<Thing, int>, bool> BalloonDispatch;
     private readonly HashSet<Pawn> selectedExtractPawns = new();
     private readonly Dictionary<Thing, int> selectedExtractItems = new();
     private Vector2 leftScroll;
@@ -780,7 +781,7 @@ public sealed class Dialog_RefugeeCampTransfer : Window
     {
         Text.Font = GameFont.Medium;
         Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f),
-            "LastAutumn_RefugeeCampExtractTitle".Translate(camp.Label));
+            (BalloonDispatch == null ? "LastAutumn_RefugeeCampExtractTitle" : "LastAutumn_BalloonPickup").Translate(camp.Label));
         Text.Font = GameFont.Small;
 
         float y = inRect.y + 40f;
@@ -865,6 +866,13 @@ public sealed class Dialog_RefugeeCampTransfer : Window
         Widgets.EndScrollView();
 
         Rect confirmBtn = new(inRect.xMax - 220f, inRect.yMax - 36f, 220f, 34f);
+        if (BalloonDispatch != null)
+        {
+            if (Widgets.ButtonText(confirmBtn, "LastAutumn_BalloonDispatch".Translate()) &&
+                BalloonDispatch(selectedExtractPawns, selectedExtractItems))
+                Close();
+            return;
+        }
         if (Widgets.ButtonText(confirmBtn,
                 "LastAutumn_RefugeeCampConfirmExtract".Translate(selectedExtractPawns.Count),
                 active: selectedExtractPawns.Count > 0))

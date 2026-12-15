@@ -1597,6 +1597,16 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
     public override IEnumerable<FloatMenuOption> GetShuttleFloatMenuOptions(
         IEnumerable<IThingHolder> pods, Action<PlanetTile, TransportersArrivalAction> launchAction)
     {
+        foreach (IThingHolder pod in pods)
+        {
+            if (pod is CompTransporter { parent: Building_HotAirBalloon balloon })
+            {
+                foreach (FloatMenuOption option in BalloonCampTrip.Options(balloon, this, launchAction))
+                    yield return option;
+                yield break;
+            }
+        }
+
         foreach (FloatMenuOption option in base.GetShuttleFloatMenuOptions(pods, launchAction))
             yield return option;
 
