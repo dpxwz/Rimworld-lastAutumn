@@ -97,7 +97,7 @@
     <defName>LastAutumn_FlyingBalloon</defName>
     <label>hot air balloon</label>
     <description>A coal-fired balloon in flight.</description>
-    <expandingIconTexture>Things/Building/LastAutumn/HotAirBalloon</expandingIconTexture>
+    <expandingIconTexture>Things/Building/LastAutumn/HotAirBalloon_MenuIcon</expandingIconTexture>
   </WorldObjectDef>
 
   <ThingDef ParentName="LastAutumn_BalloonBase">
@@ -105,7 +105,12 @@
     <label>hot air balloon</label>
     <description>A reusable coal-fired balloon for carrying passengers and goods. At least one free colonist must be aboard to launch.</description>
     <thingClass>LastAutumn.Building_HotAirBalloon</thingClass>
-    <graphicData><texPath>Things/Building/LastAutumn/HotAirBalloon</texPath></graphicData>
+    <uiIconPath>Things/Building/LastAutumn/HotAirBalloon_MenuIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/HotAirBalloon</texPath>
+      <drawSize>(3.25, 4.5)</drawSize>
+      <drawOffset>(0, 0, 1.25)</drawOffset>
+    </graphicData>
     <researchPrerequisites><li>LastAutumn_Ballooning</li></researchPrerequisites>
     <costList>
       <Steel>80</Steel>
@@ -141,7 +146,11 @@
     <defName>LastAutumn_HotAirBalloonIncoming</defName>
     <label>hot air balloon (incoming)</label>
     <thingClass>PassengerShuttleIncoming</thingClass>
-    <graphicData><texPath>Things/Building/LastAutumn/HotAirBalloon</texPath></graphicData>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/HotAirBalloon</texPath>
+      <drawSize>(3.25, 4.5)</drawSize>
+      <drawOffset>(0, 0, 1.25)</drawOffset>
+    </graphicData>
     <skyfaller><ticksToImpactRange>160~180</ticksToImpactRange></skyfaller>
   </ThingDef>
 
@@ -149,7 +158,11 @@
     <defName>LastAutumn_HotAirBalloonLeaving</defName>
     <label>hot air balloon (leaving)</label>
     <thingClass>PassengerShuttleLeaving</thingClass>
-    <graphicData><texPath>Things/Building/LastAutumn/HotAirBalloon</texPath></graphicData>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/HotAirBalloon</texPath>
+      <drawSize>(3.25, 4.5)</drawSize>
+      <drawOffset>(0, 0, 1.25)</drawOffset>
+    </graphicData>
     <skyfaller>
       <reversed>true</reversed>
       <ticksToImpactRange>-40~-15</ticksToImpactRange>
