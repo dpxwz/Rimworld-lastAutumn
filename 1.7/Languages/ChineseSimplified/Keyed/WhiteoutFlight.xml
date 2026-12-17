@@ -5,4 +5,5 @@
   <LastAutumn_WhiteoutCannotLandShort>白幕期间无法降落</LastAutumn_WhiteoutCannotLandShort>
   <LastAutumn_WhiteoutHoldingInFlight>白幕期间无法降落，正在等待白幕散去。</LastAutumn_WhiteoutHoldingInFlight>
   <LastAutumn_WhiteoutHoldingMessage>{0}因白幕无法在{1}降落，将在白幕散去后降落。</LastAutumn_WhiteoutHoldingMessage>
+  <LastAutumn_WhiteoutPodsDiverted>白幕使空投仓偏离了航线，将在目标相邻的一格降落。原定行动已取消。</LastAutumn_WhiteoutPodsDiverted>
 </LanguageData>

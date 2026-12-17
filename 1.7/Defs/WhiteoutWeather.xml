@@ -3,7 +3,7 @@
   <WeatherDef>
     <defName>LastAutumn_Whiteout</defName>
     <label>whiteout</label>
-    <description>Blowing snow swallows the horizon. Deep snow slows movement, ruins ranged accuracy, extinguishes outdoor fire, and prevents shuttles and hot air balloons from taking off or landing.</description>
+    <description>Blowing snow swallows the horizon. Deep snow slows movement, ruins ranged accuracy, extinguishes outdoor fire, and prevents shuttles and hot air balloons from taking off or landing. Each group of transport pods has a 50% chance of drifting to a suitable adjacent tile.</description>
     <isBad>true</isBad>
     <temperatureRange>-999~-0.5</temperatureRange>
     <snowRate>2.4</snowRate>

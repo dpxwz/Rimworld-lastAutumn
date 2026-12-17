@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_Whiteout.label>白幕</LastAutumn_Whiteout.label>
-  <LastAutumn_Whiteout.description>漫天飞雪吞没了地平线，室外气温骤降。暴露在室外的生物会受到“狂风呼啸”影响，行动与视野严重受阻并伴随剧痛；白幕期间穿梭机和热气球无法起降，能量塔的维护值损耗也会大幅加快。</LastAutumn_Whiteout.description>
-  <LastAutumn_Whiteout.letterText>一道遮天蔽日的雪墙吞没了殖民地，室外气温急剧骤降。留在室外的人与动物都会受到“狂风呼啸”折磨，请尽快进入封闭的室内避风。此外，白幕期间穿梭机和热气球无法起降，能量塔的维护值损耗也会大幅加快。</LastAutumn_Whiteout.letterText>
+  <LastAutumn_Whiteout.description>漫天飞雪吞没了地平线，室外气温骤降。暴露在室外的生物会受到“狂风呼啸”影响，行动与视野严重受阻并伴随剧痛；白幕期间穿梭机和热气球无法起降，能量塔的维护值损耗也会大幅加快。发射地或目的地有白幕时，每批空投仓有50%的概率偏至目标相邻的可降落地块。无人接收且无法组建远行队时，物资将丢失。</LastAutumn_Whiteout.description>
+  <LastAutumn_Whiteout.letterText>一道遮天蔽日的雪墙吞没了殖民地，室外气温急剧骤降。留在室外的人与动物都会受到“狂风呼啸”折磨，请尽快进入封闭的室内避风。此外，白幕期间穿梭机和热气球无法起降，能量塔的维护值损耗也会大幅加快。发射地或目的地有白幕时，每批空投仓有50%的概率偏至目标相邻的可降落地块。无人接收且无法组建远行队时，物资将丢失。</LastAutumn_Whiteout.letterText>
   <LastAutumn_Whiteout.endMessage>白幕散去了。</LastAutumn_Whiteout.endMessage>
 </LanguageData>

@@ -86,6 +86,50 @@ internal static class WhiteoutFlightUtility
         IsShuttleOrBalloonFlight(flight) &&
         FindWhiteoutMapAt(flight.destinationTile) != null;
 
+    internal static void TryDivertPods(TravellingTransporters flight, ActiveTransporterInfo pod)
+    {
+        // FlyShipLeaving adds the whole launch group one pod at a time. Roll only on
+        // the first pod, after fuel has been paid and before the flight starts moving.
+        PlanetTile target = flight.destinationTile;
+        if (TransportersRef(flight).Count != 1 || !flight.IsPlayerControlled ||
+            pod.sentTransporterDef?.GetCompProperties<CompProperties_Launchable_TransportPod>() == null ||
+            IsShuttleOrBalloonFlight(flight) || !target.Valid || target.Layer != Find.WorldGrid.Surface ||
+            (FindWhiteoutMapAt(flight.Tile) == null && FindWhiteoutMapAt(target) == null) ||
+            !Rand.Chance(0.5f))
+            return;
+
+        List<PlanetTile> neighbors = new(6);
+        target.Layer.GetTileNeighbors(target, neighbors);
+        neighbors.RemoveAll(tile => !CanDivertTo(tile));
+        if (neighbors.Count == 0)
+            return;
+
+        flight.destinationTile = neighbors.RandomElement();
+        // A gift, attack, quest delivery or cell selection belongs to the original
+        // target. Null lets vanilla resolve the actual map, caravan or loss on arrival.
+        flight.arrivalAction = null;
+        Messages.Message("LastAutumn_WhiteoutPodsDiverted".Translate(),
+            new GlobalTargetInfo(flight.destinationTile), MessageTypeDefOf.NegativeEvent);
+    }
+
+    private static bool CanDivertTo(PlanetTile tile)
+    {
+        if (!tile.Valid || Find.World.Impassable(tile) || Find.WorldGrid[tile].WaterCovered)
+            return false;
+
+        foreach (WorldObject obj in Find.WorldObjects.ObjectsAt(tile))
+        {
+            // Never trigger negotiations, enter foreign maps or deliver to a quest by accident.
+            if (obj is PeaceTalks or WorldObject_RefugeeCamp or WorldObject_WinterClothingStation
+                or WorldObject_KingdomRendezvous)
+                return false;
+            if (obj is MapParent parent && (parent.Faction != Faction.OfPlayer || !parent.HasMap ||
+                                            parent.EnterCooldownBlocksEntering()))
+                return false;
+        }
+        return true;
+    }
+
     internal static bool IsRawWhiteoutReason(string reason)
     {
         if (reason.NullOrEmpty())
@@ -172,6 +216,14 @@ internal static class WhiteoutFlightPatches
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(WhiteoutFlightPatches)).Patch();
 
     // --- Takeoff restrictions ---
+
+    [HarmonyPostfix, HarmonyPatch(typeof(TravellingTransporters), nameof(TravellingTransporters.AddTransporter))]
+    private static void DivertPodsDuringWhiteout(TravellingTransporters __instance,
+        ActiveTransporterInfo contents, bool justLeftTheMap)
+    {
+        if (justLeftTheMap)
+            WhiteoutFlightUtility.TryDivertPods(__instance, contents);
+    }
 
     [HarmonyPostfix, HarmonyPatch(typeof(CompShuttle), nameof(CompShuttle.CanLaunch), MethodType.Getter)]
     private static void BlockShuttleLaunch(CompShuttle __instance, ref AcceptanceReport __result)
