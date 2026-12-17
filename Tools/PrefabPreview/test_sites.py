@@ -8,7 +8,7 @@ from test_train import flood
 
 SITES = {
     "BorderWeatherStation": ("BlindSpotRelay", 2, 2),
-    "TransferStation": ("SwitchThePrince", 5, 5),
+    "TransferStation": ("SwitchThePrince", 10, 11),
     "Project144": ("Project144Raid", 15, 7),
 }
 DEFS = ROOT / "1.7/Defs"
@@ -83,7 +83,7 @@ class Sites(unittest.TestCase):
                         self.assertTrue(any(neighbors(p) & reachable for p in footprint))
 
     def test_stations(self):
-        for name, radiator_count in (("TransferStation",5), ("BorderWeatherStation",2)):
+        for name, radiator_count in (("TransferStation",12), ("BorderWeatherStation",2)):
             prefab = self.prefabs[name]
             pipes = cells(prefab,"LastAutumn_HeatingPipe")
             radiators = cells(prefab,"LastAutumn_CastRadiatorSmall")
@@ -96,6 +96,45 @@ class Sites(unittest.TestCase):
         self.assertEqual(len(cells(transfer,"LastAutumn_SupplyCrate")), 4)
         self.assertEqual(len(cells(transfer,"LastAutumn_OutpostKingdomRadio")), 1)
         self.assertEqual(len(cells(self.prefabs["BorderWeatherStation"],"LastAutumn_WeatherMonitoringDevice")), 1)
+
+    def test_dispatch_office(self):
+        prefab = self.prefabs["TransferStation"]
+        floor, buildings, _, _ = layout(prefab, self.defs)
+        officer = numbers(prefab.findtext("modExtensions/li/guards/li"))[::2]
+        points = {numbers(n.text)[::2] for n in prefab.findall("modExtensions/li/officePatrol/li")}
+        wood = {p for p, tile in floor.items() if tile == "WoodPlankFloor"}
+        self.assertIn(officer, wood - buildings.keys())
+        self.assertGreater(len(points), 1)
+        self.assertTrue(points <= flood(officer, wood - buildings.keys()))
+
+    def test_transfer_clearance(self):
+        prefab = self.prefabs["TransferStation"]
+        w, h = numbers(prefab.findtext("size"))
+        self.assertTrue(50 <= w <= 75 and 50 <= h <= 75)
+        floor, buildings, _, _ = layout(prefab, self.defs)
+        areas = []
+        for node in prefab.findall("modExtensions/li/restrictedAreas/li"):
+            x, z, right, top = numbers(node.text)
+            areas.append({(i,j) for i in range(x,right+1) for j in range(z,top+1)})
+        restricted = set().union(*areas)
+        self.assertEqual(restricted, {p for p, tile in floor.items() if tile == "MetalTile"})
+        field = {(x,z) for x in range(w) for z in range(h)}
+        doors = cells(prefab, "Door")
+        red = {p for n in prefab.findall("things/Door[colorDef='Structure_Red']") for p in positions(n)}
+        self.assertEqual(red, {p for p in doors if neighbors(p) & restricted})
+        walkable = (field - buildings.keys()) | doors
+        start = (w//2, 0)
+        public = flood(start, walkable - restricted)
+        self.assertIn(numbers(prefab.findtext("modExtensions/li/guards/li"))[::2], public)
+        targets = cells(prefab, "LastAutumn_SupplyCrate") | cells(prefab, "LastAutumn_OutpostKingdomRadio")
+        targets |= cells(prefab, "LastAutumn_SteamHub")
+        patrol = {numbers(n.text)[::2] for n in prefab.findall("modExtensions/li/patrol/li")}
+        self.assertTrue(targets <= restricted)
+        for area in areas:
+            target, = targets & area
+            self.assertTrue(patrol & area)
+            reachable = flood(start, walkable - (restricted - area))
+            self.assertTrue(neighbors(target) & reachable)
 
     def test_project144(self):
         prefab = self.prefabs["Project144"]

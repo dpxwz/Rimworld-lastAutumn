@@ -167,6 +167,11 @@
   </DutyDef>
 
   <HistoryEventDef>
+    <defName>LastAutumn_TransferStationTrespass</defName>
+    <label>trespassed in a restricted area at the Kingdom transfer station</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
     <defName>LastAutumn_TransferStationCaughtTampering</defName>
     <label>caught tampering at Kingdom transfer station</label>
   </HistoryEventDef>

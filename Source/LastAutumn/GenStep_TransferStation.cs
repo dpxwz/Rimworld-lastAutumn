@@ -49,12 +49,11 @@ public sealed class GenStep_TransferStation : GenStep
             });
         }
 
-        // Spawn 5 RatkinSoldier guards belonging to the Ratkin Kingdom.
         PawnKindDef guardKind = LastAutumnDefs.RatkinSoldier
             ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("RatkinSoldier")
             ?? LastAutumnDefs.RatkinColonist;
 
-        var guards = new List<Pawn>(5);
+        var guards = new List<Pawn>(guardSpawns.Count);
         for (int i = 0; i < guardSpawns.Count; i++)
         {
             IntVec3 spawnCell = guardSpawns[i];

@@ -97,6 +97,7 @@ public static class LastAutumnDefs
     public static DutyDef LastAutumn_WeatherStationPatrol;
     public static DutyDef LastAutumn_WeatherStationCombat;
     public static DutyDef LastAutumn_WeatherStationFlee;
+    public static HistoryEventDef LastAutumn_TransferStationTrespass;
     public static HistoryEventDef LastAutumn_TransferStationCaughtTampering;
     public static HistoryEventDef LastAutumn_TransferStationOpenCrateSpotted;
     public static HistoryEventDef LastAutumn_TransferStationForgedOrderRejected;

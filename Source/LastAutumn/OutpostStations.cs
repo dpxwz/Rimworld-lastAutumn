@@ -5,11 +5,13 @@ using Verse;
 
 namespace LastAutumn;
 
-// Both lists use the prefab's southwest corner as their origin.
+// All positions and rectangles use the prefab's southwest corner as their origin.
 public sealed class OutpostStations : DefModExtension
 {
     public List<IntVec3> guards;
     public List<IntVec3> patrol;
+    public List<IntVec3> officePatrol;
+    public List<CellRect> restrictedAreas;
 
     internal static (List<IntVec3> guards, List<IntVec3> patrol) Spawn(
         Map map, PrefabDef prefab, Faction kingdom, Action<Thing> register, bool includeCores = true)

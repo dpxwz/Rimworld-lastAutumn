@@ -369,6 +369,12 @@ public sealed class MapComponent_TransferStation : MapComponent
     private Pawn officer;
     private List<IntVec3> patrolPoints = new();
 
+    private List<IntVec3> officePoints;
+    private bool trespassWarningGiven;
+    private int lastTrespassTick = -1000;
+    private readonly Dictionary<int, int> trespassTicks = new();
+    private readonly HashSet<int> seenTrespassers = new();
+
     private bool reroutingOrderConsumed;
     private StationOfficerTaskMode officerTaskMode;
     private int officerVerifyTicks;
@@ -401,7 +407,17 @@ public sealed class MapComponent_TransferStation : MapComponent
             ? LastAutumnDefs.LastAutumn_EnergyTowerBlueprintCore
             : null;
     internal Pawn Officer => officer;
-    internal IReadOnlyList<IntVec3> PatrolPoints => patrolPoints;
+    private static PrefabDef StationPrefab => LastAutumnDefs.LastAutumn_TransferStationPrefab;
+    private IntVec3 StationRoot => PrefabUtility.GetRoot(StationPrefab, map.Center, Rot4.North);
+
+    internal IReadOnlyList<IntVec3> PatrolPointsFor(Pawn pawn)
+    {
+        if (pawn != officer)
+            return patrolPoints;
+
+        return officePoints ??= StationPrefab.GetModExtension<OutpostStations>().officePatrol
+            .ConvertAll(cell => StationRoot + cell);
+    }
     internal IReadOnlyList<Pawn> Guards => guards;
     internal bool IsRadioIntact => outpostRadio != null && outpostRadio.IsIntact;
     internal bool IsRadioHacked => outpostRadio != null && outpostRadio.IsIntact && outpostRadio.IsHacked;
@@ -858,6 +874,7 @@ public sealed class MapComponent_TransferStation : MapComponent
             if (TryFindSeeingGuardForPawn(colonist, out Pawn spotter))
             {
                 lastIllegalActionWarnTick = ticks;
+                lastTrespassTick = ticks;
                 string spotterName = spotter.Name?.ToStringShort ?? spotter.LabelShort ?? "";
                 string colonistName = colonist.Name?.ToStringShort ?? colonist.LabelShort ?? "";
                 Faction fac = Kingdom;
@@ -882,6 +899,65 @@ public sealed class MapComponent_TransferStation : MapComponent
 
                 if (IsKingdomHostile)
                     TransitionGuardsToCombat();
+                return;
+            }
+        }
+
+        CheckTrespassing(colonists, ticks);
+    }
+
+    private bool IsRestricted(IntVec3 position)
+    {
+        IntVec3 root = StationRoot;
+        foreach (CellRect area in StationPrefab.GetModExtension<OutpostStations>().restrictedAreas)
+        {
+            if (!area.Contains(position - root))
+                continue;
+
+            // Clearance covers only the store the officer has opened for collection.
+            return !IsAuthorizedCrate(blueprintCrate) || !area.Contains(blueprintCrate.Position - root);
+        }
+        return false;
+    }
+
+    private void CheckTrespassing(List<Pawn> colonists, int ticks)
+    {
+        foreach (Pawn colonist in colonists)
+        {
+            int id = colonist.thingIDNumber;
+            if (colonist.Dead || colonist.Downed || !IsRestricted(colonist.Position) ||
+                !TryFindSeeingGuardForPawn(colonist, out Pawn spotter))
+            {
+                seenTrespassers.Remove(id);
+                continue;
+            }
+
+            bool fresh = seenTrespassers.Add(id);
+            int cooldown = fresh ? MapComponent_BorderWeatherStation.FreshSightCooldownTicks
+                                 : MapComponent_BorderWeatherStation.LingerRewarnTicks;
+            if (ticks - lastTrespassTick < MapComponent_BorderWeatherStation.GlobalTrespassGraceTicks ||
+                (trespassTicks.TryGetValue(id, out int last) && ticks - last < cooldown))
+                continue;
+
+            lastTrespassTick = trespassTicks[id] = ticks;
+            var targets = new LookTargets(spotter, colonist);
+            if (!trespassWarningGiven)
+            {
+                trespassWarningGiven = true;
+                Messages.Message("LastAutumn_TransferStationFirstSight".Translate(spotter.LabelShort, colonist.LabelShort),
+                    targets, MessageTypeDefOf.CautionInput);
+                continue;
+            }
+
+            int delta = LastAutumnCampaign.TryAffectFactionGoodwill(
+                Kingdom, -MapComponent_BorderWeatherStation.TrespassGoodwillPenalty,
+                reason: LastAutumnDefs.LastAutumn_TransferStationTrespass,
+                canSendMessage: true, canSendHostilityLetter: true, lookTarget: colonist);
+            Messages.Message("LastAutumn_TransferStationRepeatSight".Translate(
+                spotter.LabelShort, colonist.LabelShort, Math.Max(0, -delta)), targets, MessageTypeDefOf.ThreatSmall);
+            if (IsKingdomHostile)
+            {
+                TransitionGuardsToCombat();
                 return;
             }
         }
@@ -1418,6 +1494,8 @@ public sealed class MapComponent_TransferStation : MapComponent
         Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);
         Scribe_References.Look(ref officer, "officer");
         Scribe_Collections.Look(ref patrolPoints, "patrolPoints", LookMode.Value);
+        Scribe_Values.Look(ref trespassWarningGiven, "trespassWarningGiven");
+        Scribe_Values.Look(ref lastTrespassTick, "lastTrespassTick", -1000);
         Scribe_Values.Look(ref reroutingOrderConsumed, "reroutingOrderConsumed", false);
         Scribe_Values.Look(ref officerTaskMode, "officerTaskMode", StationOfficerTaskMode.None);
         Scribe_Values.Look(ref officerVerifyTicks, "officerVerifyTicks", 0);
@@ -1920,24 +1998,30 @@ public sealed class JobGiver_StationPatrol : ThinkNode_JobGiver
         if (map == null || comp == null)
             return null;
 
-        IReadOnlyList<IntVec3> points = comp.PatrolPoints;
+        // Verification can switch to unlocking within this same think-tree pass.
+        if (pawn == comp.Officer && comp.OfficerTaskMode != StationOfficerTaskMode.None)
+            return JobMaker.MakeJob(JobDefOf.Wait, 15);
+
+        IReadOnlyList<IntVec3> points = comp.PatrolPointsFor(pawn);
         if (points != null && points.Count > 0)
         {
-            for (int i = 0; i < 8; i++)
+            int start = Rand.Range(0, points.Count);
+            for (int i = 0; i < points.Count; i++)
             {
-                IntVec3 candidate = points[Rand.Range(0, points.Count)];
-                if (candidate.InBounds(map) && candidate.Standable(map) &&
+                IntVec3 candidate = points[(start + i) % points.Count];
+                if (candidate != pawn.Position && candidate.InBounds(map) && candidate.Standable(map) &&
                     pawn.CanReach(candidate, PathEndMode.OnCell, Danger.Some))
                 {
                     Job job = JobMaker.MakeJob(JobDefOf.GotoWander, candidate);
                     job.locomotionUrgency = LocomotionUrgency.Walk;
-                    job.expiryInterval = Rand.RangeInclusive(220, 420);
+                    job.expiryInterval = 1800;
                     return job;
                 }
             }
         }
 
-        return null;
+        // Keep the officer out of the duty's unrestricted wander fallback.
+        return pawn == comp.Officer ? JobMaker.MakeJob(JobDefOf.Wait, 60) : null;
     }
 }
 

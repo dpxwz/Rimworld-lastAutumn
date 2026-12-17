@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_TransferStationTrespass.label>擅闯王国物资中转站禁区</LastAutumn_TransferStationTrespass.label>
   <LastAutumn_TransferStationCaughtTampering.label>在王国物资中转站进行破坏或偷窃被发现</LastAutumn_TransferStationCaughtTampering.label>
   <LastAutumn_TransferStationOpenCrateSpotted.label>王国物资中转站物资箱被盗开</LastAutumn_TransferStationOpenCrateSpotted.label>
   <LastAutumn_TransferStationForgedOrderRejected.label>向王国物资中转站出示伪造改道令</LastAutumn_TransferStationForgedOrderRejected.label>
