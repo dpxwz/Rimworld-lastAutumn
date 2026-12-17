@@ -374,16 +374,20 @@ public sealed class Alert_ColdStress : Alert
         affectedPawns.Clear();
         HediffDef coldStressDef = LastAutumnDefs.LastAutumn_ColdStress;
         if (coldStressDef == null)
-            return false;
+            return AlertReport.Inactive;
 
         foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoSuspended)
         {
             Hediff hediff = pawn.health?.hediffSet?.GetFirstHediffOfDef(coldStressDef);
-            if (hediff != null && hediff.Severity >= ColdStressUtility.AlertSeverityThreshold)
+            if (hediff != null &&
+                hediff.Severity >= ColdStressUtility.AlertSeverityThreshold &&
+                hediff.Severity < ColdStressUtility.SevereThreshold)
+            {
                 affectedPawns.Add(pawn);
+            }
         }
 
-        return AlertReport.CulpritsAre(affectedPawns);
+        return affectedPawns.Count > 0 ? AlertReport.CulpritsAre(affectedPawns) : AlertReport.Inactive;
     }
 
     public override TaggedString GetExplanation()
@@ -399,6 +403,52 @@ public sealed class Alert_ColdStress : Alert
         }
 
         return "LastAutumn_ColdStressAlertDesc".Translate(
+            sb.ToString(),
+            ColdStressUtility.RecoveryTempThreshold.ToStringTemperature("F0"));
+    }
+}
+
+public sealed class Alert_ColdStressSevere : Alert_Critical
+{
+    private readonly List<Pawn> affectedPawns = new();
+
+    public Alert_ColdStressSevere()
+    {
+        defaultPriority = AlertPriority.Critical;
+    }
+
+    public override string GetLabel() => "LastAutumn_ColdStressSevereAlertLabel".Translate();
+
+    public override AlertReport GetReport()
+    {
+        affectedPawns.Clear();
+        HediffDef coldStressDef = LastAutumnDefs.LastAutumn_ColdStress;
+        if (coldStressDef == null)
+            return AlertReport.Inactive;
+
+        foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoSuspended)
+        {
+            Hediff hediff = pawn.health?.hediffSet?.GetFirstHediffOfDef(coldStressDef);
+            if (hediff != null && hediff.Severity >= ColdStressUtility.SevereThreshold)
+                affectedPawns.Add(pawn);
+        }
+
+        return affectedPawns.Count > 0 ? AlertReport.CulpritsAre(affectedPawns) : AlertReport.Inactive;
+    }
+
+    public override TaggedString GetExplanation()
+    {
+        StringBuilder sb = new();
+        for (int i = 0; i < affectedPawns.Count; i++)
+        {
+            Pawn pawn = affectedPawns[i];
+            if (i > 0)
+                sb.AppendLine();
+            sb.Append("  - ");
+            sb.Append(pawn.NameShortColored.Resolve());
+        }
+
+        return "LastAutumn_ColdStressSevereAlertDesc".Translate(
             sb.ToString(),
             ColdStressUtility.RecoveryTempThreshold.ToStringTemperature("F0"));
     }

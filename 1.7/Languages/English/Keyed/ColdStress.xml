@@ -9,6 +9,8 @@
   <LastAutumn_ColdStressTipStagnant>Not recovering at {0} (requires {1} or warmer to recover)</LastAutumn_ColdStressTipStagnant>
   <LastAutumn_ColdStressTipRecovering>Recovering in warm air ({0}): -{1}/h</LastAutumn_ColdStressTipRecovering>
   <LastAutumn_ColdStressTipWarmBed>Resting in a warm bed accelerates recovery (x1.5)</LastAutumn_ColdStressTipWarmBed>
-  <LastAutumn_ColdStressAlertLabel>Cold stress syndrome</LastAutumn_ColdStressAlertLabel>
-  <LastAutumn_ColdStressAlertDesc>These colonists are suffering from cold stress syndrome due to prolonged living in freezing air:\n\n{0}\n\nStandard winter clothing cannot prevent chronic cold stress. Heat your living and working rooms to at least {1} so they can recover.</LastAutumn_ColdStressAlertDesc>
+  <LastAutumn_ColdStressAlertLabel>Cold stress (moderate)</LastAutumn_ColdStressAlertLabel>
+  <LastAutumn_ColdStressAlertDesc>These colonists have reached moderate cold stress syndrome due to prolonged living in freezing air:\n\n{0}\n\nStandard winter clothing cannot prevent chronic cold stress. Heat your living and working rooms to at least {1} so they can recover.</LastAutumn_ColdStressAlertDesc>
+  <LastAutumn_ColdStressSevereAlertLabel>Severe cold stress</LastAutumn_ColdStressSevereAlertLabel>
+  <LastAutumn_ColdStressSevereAlertDesc>These colonists are suffering from severe cold stress syndrome:\n\n{0}\n\nTheir ability to retain warmth and resist disease is severely compromised, and they risk contracting the flu. Move them into rooms heated to at least {1} immediately.</LastAutumn_ColdStressSevereAlertDesc>
 </LanguageData>
