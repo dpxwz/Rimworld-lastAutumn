@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>LastAutumn_TravelWarmth</defName>
+    <label>travel warmth</label>
+    <description>Heat packs prepared for the journey provide temporary insulation and prevent extra hypothermia from walking through extreme snow.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.2</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-60</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-90</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-120</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-150</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.85</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-180</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.9</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-210</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.95</minSeverity>
+        <statOffsets>
+          <ComfyTemperatureMin>-300</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

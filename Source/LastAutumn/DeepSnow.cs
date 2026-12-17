@@ -249,8 +249,15 @@ internal static class DeepSnowUtility
 
     public static bool IsImmuneToExtremeSnowHypothermia(Pawn pawn)
     {
+        if (pawn?.health?.hediffSet == null)
+            return false;
+
+        HediffDef travelWarmth = LastAutumnDefs.LastAutumn_TravelWarmth;
+        if (travelWarmth != null && pawn.health.hediffSet.HasHediff(travelWarmth))
+            return true;
+
         HediffDef pervitinHighDef = LastAutumnDefs.LastAutumn_PervitinHigh;
-        if (pawn?.health?.hediffSet == null || pervitinHighDef == null)
+        if (pervitinHighDef == null)
             return false;
 
         Hediff pervitinHigh = pawn.health.hediffSet.GetFirstHediffOfDef(pervitinHighDef);
