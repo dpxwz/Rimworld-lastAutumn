@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>LastAutumn_IlluminationFlare</defName>
+    <label>illumination flare</label>
+    <thingClass>LastAutumn.IlluminationFlare</thingClass>
+    <category>Ethereal</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Mote/ExplosionFlash</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4</drawSize>
+      <color>(255,239,195)</color>
+    </graphicData>
+  </ThingDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>LastAutumn_FlareEmber</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Mote/FireGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>1.25</fadeOutTime>
+  </FleckDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_FlareRound</defName>
+    <label>flare round</label>
+    <thingClass>LastAutumn.Projectile_Flare</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Projectile/LauncherShot</texPath>
+    </graphicData>
+    <projectile>
+      <speed>40</speed>
+      <damageDef>Smoke</damageDef>
+      <damageAmountBase>0</damageAmountBase>
+      <explosionRadiusDisplayPadding>12</explosionRadiusDisplayPadding>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGun">
+    <defName>LastAutumn_FlareLauncher</defName>
+    <label>flare launcher</label>
+    <description>A test launcher that deploys an illumination flare above the selected cell. The flare descends for 12 seconds and burns on the ground for another 8 seconds.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/SmokeLauncher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,155,85)</color>
+    </graphicData>
+    <generateCommonality>0</generateCommonality>
+    <relicChance>0</relicChance>
+    <tradeability>None</tradeability>
+    <statBases>
+      <Mass>2</Mass>
+      <MarketValue>100</MarketValue>
+      <RangedWeapon_Cooldown>1</RangedWeapon_Cooldown>
+    </statBases>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_FlareRound</defaultProjectile>
+        <warmupTime>0.5</warmupTime>
+        <range>40</range>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <muzzleFlashScale>10</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetPawns>false</canTargetPawns>
+          <canTargetBuildings>false</canTargetBuildings>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+</Defs>
