@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ColdStressFluMessage>由于长期处于严寒环境，{0} 患上了流感。</LastAutumn_ColdStressFluMessage>
+  <LastAutumn_ColdStressTipAccumulating>低温积累中（当前环境 {0}）：+{1}/小时</LastAutumn_ColdStressTipAccumulating>
+  <LastAutumn_ColdStressTipColdSleep>在低温环境中睡眠会加速积累（×1.5）</LastAutumn_ColdStressTipColdSleep>
+  <LastAutumn_ColdStressTipVacuumImmune>真空抗性服装已完全隔绝低温积累（100% 免疫）</LastAutumn_ColdStressTipVacuumImmune>
+  <LastAutumn_ColdStressTipVacuumMitigated>真空抗性服装使积累速度降低 {0}</LastAutumn_ColdStressTipVacuumMitigated>
+  <LastAutumn_ColdStressTipHandWarmer>暖手宝余温使积累速度降低 {0}</LastAutumn_ColdStressTipHandWarmer>
+  <LastAutumn_ColdStressTipStagnant>当前环境（{0}）无法恢复，需处于 {1} 及以上室内回温</LastAutumn_ColdStressTipStagnant>
+  <LastAutumn_ColdStressTipRecovering>温暖环境恢复中（当前环境 {0}）：-{1}/小时</LastAutumn_ColdStressTipRecovering>
+  <LastAutumn_ColdStressTipWarmBed>在温暖室内的床铺休养可加速恢复（×1.5）</LastAutumn_ColdStressTipWarmBed>
+  <LastAutumn_ColdStressAlertLabel>低温综合征</LastAutumn_ColdStressAlertLabel>
+  <LastAutumn_ColdStressAlertDesc>以下殖民者因长期处于严寒空气中而患上了低温综合征：\n\n{0}\n\n普通防寒服无法阻止低温综合征的慢性积累。请为居住区和工作区供暖至 {1} 及以上以帮助他们恢复。</LastAutumn_ColdStressAlertDesc>
+</LanguageData>

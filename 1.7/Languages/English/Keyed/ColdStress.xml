@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ColdStressFluMessage>{0} has contracted the flu due to prolonged exposure to severe cold.</LastAutumn_ColdStressFluMessage>
+  <LastAutumn_ColdStressTipAccumulating>Accumulating in cold air ({0}): +{1}/h</LastAutumn_ColdStressTipAccumulating>
+  <LastAutumn_ColdStressTipColdSleep>Sleeping in cold air accelerates buildup (x1.5)</LastAutumn_ColdStressTipColdSleep>
+  <LastAutumn_ColdStressTipVacuumImmune>Sealed by vacuum-resistant apparel (100% immune to buildup)</LastAutumn_ColdStressTipVacuumImmune>
+  <LastAutumn_ColdStressTipVacuumMitigated>Vacuum-resistant apparel reduces buildup by {0}</LastAutumn_ColdStressTipVacuumMitigated>
+  <LastAutumn_ColdStressTipHandWarmer>Hand warmer warmth reduces buildup by {0}</LastAutumn_ColdStressTipHandWarmer>
+  <LastAutumn_ColdStressTipStagnant>Not recovering at {0} (requires {1} or warmer to recover)</LastAutumn_ColdStressTipStagnant>
+  <LastAutumn_ColdStressTipRecovering>Recovering in warm air ({0}): -{1}/h</LastAutumn_ColdStressTipRecovering>
+  <LastAutumn_ColdStressTipWarmBed>Resting in a warm bed accelerates recovery (x1.5)</LastAutumn_ColdStressTipWarmBed>
+  <LastAutumn_ColdStressAlertLabel>Cold stress syndrome</LastAutumn_ColdStressAlertLabel>
+  <LastAutumn_ColdStressAlertDesc>These colonists are suffering from cold stress syndrome due to prolonged living in freezing air:\n\n{0}\n\nStandard winter clothing cannot prevent chronic cold stress. Heat your living and working rooms to at least {1} so they can recover.</LastAutumn_ColdStressAlertDesc>
+</LanguageData>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ColdStress.label>低温综合征</LastAutumn_ColdStress.label>
+  <LastAutumn_ColdStress.labelNoun>低温综合征</LastAutumn_ColdStress.labelNoun>
+  <LastAutumn_ColdStress.description>长期在严寒空气中生活和呼吸引发的慢性生理耗竭。即便身穿厚重防寒服，也无法阻止冷空气损伤呼吸道、冻僵末梢与透支代谢；只有在温暖的室内（12°C 及以上）休养才能逐渐恢复。重度时可能诱发流感，并削弱自身御寒能力。</LastAutumn_ColdStress.description>
+  <LastAutumn_ColdStress.stages.0.label>潜伏</LastAutumn_ColdStress.stages.0.label>
+  <LastAutumn_ColdStress.stages.1.label>初期</LastAutumn_ColdStress.stages.1.label>
+  <LastAutumn_ColdStress.stages.2.label>中度</LastAutumn_ColdStress.stages.2.label>
+  <LastAutumn_ColdStress.stages.3.label>重度</LastAutumn_ColdStress.stages.3.label>
+  <LastAutumn_ColdStress.stages.3.extraTooltip>长期暴露于严寒中，可能偶发流感。</LastAutumn_ColdStress.stages.3.extraTooltip>
+  <LastAutumn_ColdStress.stages.4.label>危重</LastAutumn_ColdStress.stages.4.label>
+  <LastAutumn_ColdStress.stages.4.extraTooltip>极易诱发流感，必须尽快转移至温暖室内恢复。</LastAutumn_ColdStress.stages.4.extraTooltip>
+</LanguageData>

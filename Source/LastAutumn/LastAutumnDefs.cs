@@ -206,6 +206,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_HandWarmer;
     public static ThingDef LastAutumn_HandWarmerBelt;
     public static HediffDef LastAutumn_HandWarmerWarmth;
+    public static HediffDef LastAutumn_ColdStress;
     public static QuestScriptDef LastAutumn_Snowpiercer;
     public static QuestScriptDef LastAutumn_SnowpiercerRebel;
     public static QuestScriptDef LastAutumn_SnowpiercerIntercept;
