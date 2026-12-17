@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <ShaderDef>
+    <defName>LastAutumn_FlareCore</defName>
+    <shaderProgram>
+      <vertexShaderFileName>WhiteoutWorld.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>FlareCore.frag.glsl</fragmentShaderFileName>
+      <blendMode>Additive</blendMode>
+      <depthWrite>false</depthWrite>
+      <!-- Keep the incandescent center visible after the whiteout screen pass (3250). -->
+      <renderQueue>3260</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
   <ThingDef>
     <defName>LastAutumn_IlluminationFlare</defName>
     <label>illumination flare</label>
@@ -14,9 +26,8 @@
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
       <texPath>Things/Mote/ExplosionFlash</texPath>
-      <shaderType>MoteGlow</shaderType>
-      <drawSize>2.4</drawSize>
-      <color>(255,239,195)</color>
+      <shaderType>LastAutumn_FlareCore</shaderType>
+      <drawSize>5</drawSize>
     </graphicData>
   </ThingDef>
 
