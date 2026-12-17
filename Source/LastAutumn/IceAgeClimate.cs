@@ -29,8 +29,16 @@ internal static class IceAgeSkyGlow
 
     private static void Postfix(Map ___map, ref SkyTarget __result)
     {
-        if (GameCondition_IceAge.IsActiveOn(___map))
-            __result.glow *= IceAgeClimate.SkyGlowMultiplier;
+        if (!GameCondition_IceAge.IsActiveOn(___map))
+            return;
+
+        float multiplier = IceAgeClimate.SkyGlowMultiplier;
+        __result.glow *= multiplier;
+
+        // SkyManager renders the light overlay from sky RGB independently of gameplay glow.
+        __result.colors.sky.r *= multiplier;
+        __result.colors.sky.g *= multiplier;
+        __result.colors.sky.b *= multiplier;
     }
 }
 
