@@ -33,11 +33,12 @@
     <defName>LastAutumn_Whiteout</defName>
     <label>whiteout</label>
     <conditionClass>LastAutumn.GameCondition_Whiteout</conditionClass>
-    <description>Blowing snow has swallowed the horizon and sent outdoor temperatures plunging. Anyone caught outside suffers howling wind, severely impairing movement and sight while causing intense pain. Energy tower maintenance also decays far faster during a whiteout.</description>
-    <letterText>A wall of blinding snow has swept over the colony, sending outdoor temperatures plunging for weeks to come. Anyone caught outdoors will suffer howling wind, and the energy tower's maintenance will wear down far faster than usual. Get people and animals into enclosed shelter immediately.</letterText>
+    <description>Blowing snow has swallowed the horizon and sent outdoor temperatures plunging. Anyone caught outside suffers howling wind, severely impairing movement and sight while causing intense pain. Shuttles and hot air balloons cannot take off or land during a whiteout, and energy tower maintenance also decays far faster.</description>
+    <letterText>A wall of blinding snow has swept over the colony, sending outdoor temperatures plunging for weeks to come. Anyone caught outdoors will suffer howling wind, shuttles and hot air balloons cannot take off or land, and the energy tower's maintenance will wear down far faster than usual. Get people and animals into enclosed shelter immediately.</letterText>
     <letterDef>ThreatBig</letterDef>
     <endMessage>The whiteout has lifted.</endMessage>
     <allowUnderground>false</allowUnderground>
+    <preventShuttleLaunch>true</preventShuttleLaunch>
     <temperatureOffset>-50</temperatureOffset>
     <weatherDef>LastAutumn_Whiteout</weatherDef>
   </GameConditionDef>

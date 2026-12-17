@@ -102,6 +102,18 @@ public sealed class CompBalloonLaunchable : CompLaunchable
         return base.CompInspectStringExtra();
     }
 
+    private AcceptanceReport CanLaunchEmpty(Building_AutomatedBalloon balloon)
+    {
+        if (balloon.Spawned && balloon.Position.Roofed(balloon.Map))
+            return "CommandLaunchGroupFailUnderRoof".Translate();
+        if (FuelLevel < Props.minFuelCost)
+            return "CommandLaunchGroupFailNoFuel".Translate();
+        int remaining = Props.cooldownTicks - Find.TickManager.TicksGame + lastLaunchTick;
+        if (Props.cooldownTicks > 0 && lastLaunchTick > 0 && remaining > 0)
+            return "CommandLaunchGroupCooldown".Translate() + " (" + remaining.ToStringTicksToPeriod() + ")";
+        return balloon.ShuttleComp.CanLaunch;
+    }
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra())
@@ -110,8 +122,9 @@ public sealed class CompBalloonLaunchable : CompLaunchable
             if (gizmo is Command_Action command && command.icon == LaunchCommandTex &&
                 parent is Building_AutomatedBalloon balloon && !balloon.TransporterComp.LoadingInProgressOrReadyToLaunch)
             {
-                command.Disabled = FuelLevel < Props.minFuelCost;
-                command.disabledReason = command.Disabled ? "CommandLaunchGroupFailNoFuel".Translate().RawText : null;
+                AcceptanceReport emptyReport = CanLaunchEmpty(balloon);
+                command.Disabled = !emptyReport.Accepted;
+                command.disabledReason = emptyReport.Accepted ? null : emptyReport.Reason;
                 command.action = () =>
                 {
                     TransporterUtility.InitiateLoading(Gen.YieldSingle(balloon.TransporterComp));

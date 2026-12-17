@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_WhiteoutCannotLaunch>白幕期间无法起飞。</LastAutumn_WhiteoutCannotLaunch>
+  <LastAutumn_WhiteoutCannotLand>白幕期间无法降落。</LastAutumn_WhiteoutCannotLand>
+  <LastAutumn_WhiteoutCannotLandShort>白幕期间无法降落</LastAutumn_WhiteoutCannotLandShort>
+  <LastAutumn_WhiteoutHoldingInFlight>白幕期间无法降落，正在等待白幕散去。</LastAutumn_WhiteoutHoldingInFlight>
+  <LastAutumn_WhiteoutHoldingMessage>{0}因白幕无法在{1}降落，将在白幕散去后降落。</LastAutumn_WhiteoutHoldingMessage>
+</LanguageData>
