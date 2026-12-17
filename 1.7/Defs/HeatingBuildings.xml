@@ -243,6 +243,32 @@
     </graphicData>
   </ThingDef>
 
+  <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
+    <defName>LastAutumn_Fleck_PipeRuptureSteam</defName>
+    <randomGraphics>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>Mote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamI</texPath>
+        <drawSize>(1.5, 1.5)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <shaderType>Mote</shaderType>
+        <texPath>Things/Mote/LastAutumn/IndoorSteamII</texPath>
+        <drawSize>(1.5, 1.5)</drawSize>
+        <renderInstanced>true</renderInstanced>
+      </li>
+    </randomGraphics>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.24</solidTime>
+    <fadeOutTime>0.95</fadeOutTime>
+    <growthRate>0.85</growthRate>
+    <speedPerTime>-1.5</speedPerTime>
+  </FleckDef>
+
   <!-- Snow-melt heating pipe construction cost, durability, heat demand, and snow-melt rate are placeholders. -->
   <ThingDef ParentName="LastAutumn_HeatingPipeBase">
     <defName>LastAutumn_SnowMeltHeatingPipe</defName>

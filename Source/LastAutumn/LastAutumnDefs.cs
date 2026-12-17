@@ -71,6 +71,7 @@ public static class LastAutumnDefs
     public static QuestScriptDef LastAutumn_RoyalHearingEngineering;
     public static ThingDef LastAutumn_CastRadiatorSmall;
     public static ThingDef LastAutumn_HeatingPipe;
+    public static FleckDef LastAutumn_Fleck_PipeRuptureSteam;
     public static ThingDef LastAutumn_OutpostKingdomRadio;
     public static JobDef LastAutumn_TalkToStationOfficer;
     public static QuestScriptDef LastAutumn_SwitchThePrince;

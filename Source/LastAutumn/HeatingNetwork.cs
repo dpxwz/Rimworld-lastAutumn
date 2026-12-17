@@ -698,12 +698,17 @@ public sealed class HeatingNetwork : MapComponent
     // Room equalization runs in MapPreTick at tick 7 mod 120. TickManager
     // increments TicksGame before MapPostTick dispatches map components.
     private const int AfterRoomEqualization = 8;
+    private const int RuptureSteamInterval = 12;
     internal static bool IsRoomHeatingTick => GenTicks.TicksGame % 120 == AfterRoomEqualization;
 
     public override void MapComponentTick()
     {
         if (GenTicks.TicksGame % GenTicks.TicksPerRealSecond != AfterRoomEqualization)
+        {
+            if (GenTicks.TicksGame % RuptureSteamInterval == AfterRoomEqualization)
+                EmitRuptureSteam();
             return;
+        }
 
         RebuildChangedNetworks();
         tower?.ResetCurrentOutput();
@@ -818,8 +823,48 @@ public sealed class HeatingNetwork : MapComponent
         }
 
         activeConsumers.Clear();
+        EmitRuptureSteam();
         bool overlayVisible = SectionLayer_HeatingOverlay.ShouldShowOverlay(map);
         RefreshOverlayMeshes(overlayVisible);
+    }
+
+    private void EmitRuptureSteam()
+    {
+        FleckDef steamDef = LastAutumnDefs.LastAutumn_Fleck_PipeRuptureSteam;
+        if (steamDef == null || Find.CurrentMap != map || Find.CameraDriver == null)
+            return;
+
+        CellRect viewRect = Find.CameraDriver.CurrentViewRect.ExpandedBy(3);
+        Rand.PushState();
+        try
+        {
+            foreach (PipeNetwork network in networks)
+            {
+                // An infinite demand is the leak, and ActualSupply includes heat released from storage.
+                if (!float.IsPositiveInfinity(network.Demand) || network.ActualSupply <= 0f)
+                    continue;
+
+                foreach (Building_HeatingNode pipe in network.Pipes)
+                {
+                    if (!pipe.Spawned || !pipe.IsPipeRuptured || !viewRect.Contains(pipe.Position) || pipe.Position.Fogged(map))
+                        continue;
+
+                    // Keep each pipe's jet pointed in a stable direction until the steam disperses.
+                    float direction = Rand.RangeSeeded(0f, 360f, pipe.thingIDNumber);
+                    FleckCreationData data = FleckMaker.GetDataStatic(pipe.TrueCenter(), map, steamDef, Rand.Range(0.32f, 0.48f));
+                    data.velocityAngle = direction + Rand.Range(-16f, 16f);
+                    data.velocitySpeed = Rand.Range(2.2f, 3.2f);
+                    data.rotation = Rand.Range(0f, 360f);
+                    data.rotationRate = Rand.Range(-35f, 35f);
+                    data.instanceColor = new Color(0.95f, 0.98f, 1f, Rand.Range(0.78f, 0.95f));
+                    map.flecks.CreateFleck(data);
+                }
+            }
+        }
+        finally
+        {
+            Rand.PopState();
+        }
     }
 
     public override void MapComponentOnGUI()
