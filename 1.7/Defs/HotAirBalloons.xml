@@ -13,7 +13,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_AutomatedBallooning</defName>
     <label>automated hot air balloons</label>
-    <description>Fit balloons with automatic controls for uncrewed flights and refugee camp supply runs.</description>
+    <description>Fit balloons with automatic controls that allow takeoff in any weather except a whiteout.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites><li>LastAutumn_Ballooning</li></prerequisites>
     <baseCost>600</baseCost>
@@ -168,7 +168,7 @@
   <ThingDef ParentName="LastAutumn_BalloonBase">
     <defName>LastAutumn_AutomatedBalloon</defName>
     <label>automated hot air balloon</label>
-    <description>A reusable coal-fired balloon for carrying passengers and goods. Automatic controls allow empty flights to player bases and refugee camps, and let it launch in any weather except a whiteout. Trading and attacking require a colonist aboard.</description>
+    <description>A reusable coal-fired balloon for carrying passengers and goods. At least one free colonist must be aboard to launch. Automatic controls allow takeoff in any weather except a whiteout.</description>
     <thingClass>LastAutumn.Building_AutomatedBalloon</thingClass>
     <graphicData><texPath>Things/Building/LastAutumn/AutomatedBalloon</texPath></graphicData>
     <researchPrerequisites><li>LastAutumn_AutomatedBallooning</li></researchPrerequisites>

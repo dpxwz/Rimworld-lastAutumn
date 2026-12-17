@@ -1599,12 +1599,9 @@ public sealed class WorldObject_RefugeeCamp : WorldObject, IThingHolder
     {
         foreach (IThingHolder pod in pods)
         {
-            if (pod is CompTransporter { parent: Building_HotAirBalloon balloon })
-            {
-                foreach (FloatMenuOption option in BalloonCampTrip.Options(balloon, this, launchAction))
-                    yield return option;
+            // Balloons form a caravan at the camp. Never unload the vehicle as supplies.
+            if (pod is CompTransporter { parent: Building_HotAirBalloon })
                 yield break;
-            }
         }
 
         foreach (FloatMenuOption option in base.GetShuttleFloatMenuOptions(pods, launchAction))

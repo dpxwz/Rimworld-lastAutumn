@@ -10,8 +10,6 @@ namespace LastAutumn;
 
 public class Building_HotAirBalloon : Building_PassengerShuttle
 {
-    public virtual bool Automated => false;
-
     internal bool Crewed
     {
         get
@@ -67,22 +65,12 @@ public class Building_HotAirBalloon : Building_PassengerShuttle
         return command;
     }
 
-    internal bool Allowed(PlanetTile tile, TransportersArrivalAction action)
-    {
-        if (tile.Layer != Tile.Layer || action == null)
-            return false;
-        if (action is BalloonCampTrip trip)
-            return Spawned && trip.CanDepart(this, tile);
-        if (Crewed)
-            return true;
-        return Automated && action is TransportersArrivalAction_LandInSpecificCell &&
-            Find.Maps.Exists(m => m.Tile == tile && m.IsPlayerHome);
-    }
+    internal bool Allowed(PlanetTile tile, TransportersArrivalAction action) =>
+        Crewed && tile.Layer == Tile.Layer && action != null;
 }
 
 public sealed class Building_AutomatedBalloon : Building_HotAirBalloon
 {
-    public override bool Automated => true;
 }
 
 public sealed class CompBalloonLaunchable : CompLaunchable
@@ -90,53 +78,16 @@ public sealed class CompBalloonLaunchable : CompLaunchable
     public override AcceptanceReport CanLaunch(float? overrideFuelLevel = null)
     {
         var balloon = (Building_HotAirBalloon)parent;
-        if (!balloon.Automated && !balloon.Crewed)
+        if (!balloon.Crewed)
             return "LastAutumn_BalloonNeedsCrew".Translate();
         return base.CanLaunch(overrideFuelLevel);
     }
 
     public override string CompInspectStringExtra()
     {
-        if (parent is Building_HotAirBalloon { Automated: false, Crewed: false })
+        if (parent is Building_HotAirBalloon { Crewed: false })
             return "LastAutumn_BalloonNeedsCrew".Translate();
         return base.CompInspectStringExtra();
-    }
-
-    private AcceptanceReport CanLaunchEmpty(Building_AutomatedBalloon balloon)
-    {
-        if (balloon.Spawned && balloon.Position.Roofed(balloon.Map))
-            return "CommandLaunchGroupFailUnderRoof".Translate();
-        if (FuelLevel < Props.minFuelCost)
-            return "CommandLaunchGroupFailNoFuel".Translate();
-        int remaining = Props.cooldownTicks - Find.TickManager.TicksGame + lastLaunchTick;
-        if (Props.cooldownTicks > 0 && lastLaunchTick > 0 && remaining > 0)
-            return "CommandLaunchGroupCooldown".Translate() + " (" + remaining.ToStringTicksToPeriod() + ")";
-        return balloon.ShuttleComp.CanLaunch;
-    }
-
-    public override IEnumerable<Gizmo> CompGetGizmosExtra()
-    {
-        foreach (Gizmo gizmo in base.CompGetGizmosExtra())
-        {
-            // Empty flights have no loading job to create the transporter group.
-            if (gizmo is Command_Action command && command.icon == LaunchCommandTex &&
-                parent is Building_AutomatedBalloon balloon && !balloon.TransporterComp.LoadingInProgressOrReadyToLaunch)
-            {
-                AcceptanceReport emptyReport = CanLaunchEmpty(balloon);
-                command.Disabled = !emptyReport.Accepted;
-                command.disabledReason = emptyReport.Accepted ? null : emptyReport.Reason;
-                command.action = () =>
-                {
-                    TransporterUtility.InitiateLoading(Gen.YieldSingle(balloon.TransporterComp));
-                    AcceptanceReport report = CanLaunch();
-                    if (report)
-                        StartChoosingDestination(TryLaunch);
-                    else
-                        Messages.Message(report.Reason, MessageTypeDefOf.RejectInput, false);
-                };
-            }
-            yield return gizmo;
-        }
     }
 }
 
@@ -156,7 +107,7 @@ internal static class BalloonPatches
     {
         if (__instance.parent is not Building_HotAirBalloon balloon)
             return true;
-        __result = balloon.Automated || balloon.Crewed;
+        __result = balloon.Crewed;
         return false;
     }
 
@@ -204,24 +155,17 @@ internal static class BalloonPatches
     {
         if (__instance.parent is not Building_HotAirBalloon balloon)
             return;
-        if (tile.Layer == balloon.Tile.Layer)
+        if (!balloon.Crewed || tile.Layer != balloon.Tile.Layer)
         {
-            if (balloon.Crewed)
-                return;
-            if (Find.WorldObjects.WorldObjectAt<WorldObject_RefugeeCamp>(tile) is { } camp &&
-                camp.Faction == Faction.OfPlayer)
-            {
-                __result = BalloonCampTrip.Options(balloon, camp, launchAction);
-                return;
-            }
-            foreach (Map map in Find.Maps)
-                if (map.Tile == tile && map.IsPlayerHome)
-                {
-                    __result = map.Parent.GetShuttleFloatMenuOptions(Gen.YieldSingle(balloon.TransporterComp), launchAction);
-                    return;
-                }
+            string reason = balloon.Crewed ? "LastAutumn_BalloonInvalid" : "LastAutumn_BalloonNeedsCrew";
+            __result = Gen.YieldSingle(new FloatMenuOption(reason.Translate(), null));
         }
-        __result = Gen.YieldSingle(new FloatMenuOption("LastAutumn_BalloonInvalid".Translate(), null));
+        else if (Find.WorldObjects.WorldObjectAt<WorldObject_RefugeeCamp>(tile) is { } camp &&
+                 camp.Faction == Faction.OfPlayer && tile != balloon.Tile)
+        {
+            __result = Gen.YieldSingle(new FloatMenuOption("LastAutumn_RefugeeCampVisitOption".Translate(camp.Label),
+                () => launchAction(tile, new TransportersArrivalAction_FormCaravan("MessageShuttleArrived"))));
+        }
     }
 
     // Recheck at execution because passengers can leave while the target menu is open.

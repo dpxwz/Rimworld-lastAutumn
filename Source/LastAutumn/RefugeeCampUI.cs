@@ -475,7 +475,6 @@ public sealed class Dialog_RefugeeCampTransfer : Window
 {
     private readonly WorldObject_RefugeeCamp camp;
     private Caravan caravan;
-    internal Func<HashSet<Pawn>, Dictionary<Thing, int>, bool> BalloonDispatch;
     private readonly HashSet<Pawn> selectedExtractPawns = new();
     private readonly Dictionary<Thing, int> selectedExtractItems = new();
     private Vector2 leftScroll;
@@ -576,7 +575,7 @@ public sealed class Dialog_RefugeeCampTransfer : Window
         y += 34f;
 
         List<Pawn> pawns = new(caravan.PawnsListForReading);
-        List<Thing> items = CaravanInventoryUtility.AllInventoryItems(caravan);
+        List<Thing> items = TransferableItems();
 
         float rowH = 28f;
         float totalH = (pawns.Count + items.Count + 2) * rowH + 16f;
@@ -620,6 +619,13 @@ public sealed class Dialog_RefugeeCampTransfer : Window
             Rect actionRect = new(row.xMax - 102f, row.y + 2f, 98f, 24f);
             if (allowed)
             {
+                if (IsLastBalloonCrew(pawn))
+                {
+                    TooltipHandler.TipRegion(actionRect, "LastAutumn_BalloonNeedsCrew".Translate());
+                    Widgets.ButtonText(actionRect, "LastAutumn_RefugeeCampBtnEnterCamp".Translate(), active: false);
+                    cy += rowH;
+                    continue;
+                }
                 bool hasSpace = camp.RemainingCapacity > 0;
                 if (Widgets.ButtonText(actionRect,
                         hasSpace
@@ -781,7 +787,7 @@ public sealed class Dialog_RefugeeCampTransfer : Window
     {
         Text.Font = GameFont.Medium;
         Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f),
-            (BalloonDispatch == null ? "LastAutumn_RefugeeCampExtractTitle" : "LastAutumn_BalloonPickup").Translate(camp.Label));
+            "LastAutumn_RefugeeCampExtractTitle".Translate(camp.Label));
         Text.Font = GameFont.Small;
 
         float y = inRect.y + 40f;
@@ -866,13 +872,6 @@ public sealed class Dialog_RefugeeCampTransfer : Window
         Widgets.EndScrollView();
 
         Rect confirmBtn = new(inRect.xMax - 220f, inRect.yMax - 36f, 220f, 34f);
-        if (BalloonDispatch != null)
-        {
-            if (Widgets.ButtonText(confirmBtn, "LastAutumn_BalloonDispatch".Translate()) &&
-                BalloonDispatch(selectedExtractPawns, selectedExtractItems))
-                Close();
-            return;
-        }
         if (Widgets.ButtonText(confirmBtn,
                 "LastAutumn_RefugeeCampConfirmExtract".Translate(selectedExtractPawns.Count),
                 active: selectedExtractPawns.Count > 0))
@@ -888,6 +887,14 @@ public sealed class Dialog_RefugeeCampTransfer : Window
                 Close();
             }
         }
+    }
+
+    private List<Thing> TransferableItems()
+    {
+        var items = new List<Thing>(CaravanInventoryUtility.AllInventoryItems(caravan));
+        if (caravan.Shuttle is Building_HotAirBalloon balloon)
+            items.Remove(balloon);
+        return items;
     }
 
     private void DepositAllEligibleRefugeesFromCaravan()
@@ -914,7 +921,7 @@ public sealed class Dialog_RefugeeCampTransfer : Window
         if (caravan == null || caravan.Destroyed)
             return;
 
-        List<Thing> items = CaravanInventoryUtility.AllInventoryItems(caravan);
+        List<Thing> items = TransferableItems();
         for (int i = items.Count - 1; i >= 0; i--)
         {
             Thing item = items[i];
@@ -925,13 +932,23 @@ public sealed class Dialog_RefugeeCampTransfer : Window
         }
     }
 
+    private bool IsLastBalloonCrew(Pawn pawn) =>
+        caravan.Shuttle is Building_HotAirBalloon && pawn.IsFreeColonist &&
+        !caravan.PawnsListForReading.Exists(other => other != pawn && other.IsFreeColonist && !other.Dead);
+
     private void TransferPawnToCamp(Pawn pawn)
     {
-        if (caravan == null || pawn == null || camp.RemainingCapacity <= 0 || !RefugeeCampUtility.IsAllowedRefugee(pawn))
+        if (caravan == null || pawn == null || IsLastBalloonCrew(pawn) || camp.RemainingCapacity <= 0 || !RefugeeCampUtility.IsAllowedRefugee(pawn))
             return;
 
         bool isLastPawn = caravan.PawnsListForReading.Count <= 1;
-        // Move any items carried by this pawn directly into the camp before removing them from the caravan.
+        // Keep the balloon with the remaining crew when its carrier enters camp.
+        if (caravan.Shuttle is Building_HotAirBalloon balloon && pawn.inventory.innerContainer.Contains(balloon))
+        {
+            Pawn pilot = caravan.PawnsListForReading.Find(other => other != pawn && other.IsFreeColonist && !other.Dead);
+            if (pilot == null || !pawn.inventory.innerContainer.TryTransferToContainer(balloon, pilot.inventory.innerContainer))
+                return;
+        }
         if (pawn.inventory?.innerContainer != null)
         {
             ThingOwner<Thing> inv = pawn.inventory.innerContainer;

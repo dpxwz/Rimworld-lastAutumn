@@ -3,5 +3,5 @@
   <LastAutumn_Ballooning.label>热气球</LastAutumn_Ballooning.label>
   <LastAutumn_Ballooning.description>利用燃煤炉加热气囊中的空气，让乘客与货物越过冻土。</LastAutumn_Ballooning.description>
   <LastAutumn_AutomatedBallooning.label>自动化热气球</LastAutumn_AutomatedBallooning.label>
-  <LastAutumn_AutomatedBallooning.description>为热气球安装自动控制装置，无需殖民者随行即可往返基地和难民营。</LastAutumn_AutomatedBallooning.description>
+  <LastAutumn_AutomatedBallooning.description>为热气球安装自动控制装置，使其能在除白幕以外的所有天气起飞。</LastAutumn_AutomatedBallooning.description>
 </LanguageData>

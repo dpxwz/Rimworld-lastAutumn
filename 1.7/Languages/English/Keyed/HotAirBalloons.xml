@@ -5,12 +5,5 @@
   <LastAutumn_BalloonCoal>Coal to load: {0}</LastAutumn_BalloonCoal>
   <LastAutumn_BalloonCannotRefuel>The burner is full or there is no coal in the cargo.</LastAutumn_BalloonCannotRefuel>
   <LastAutumn_BalloonNeedsCrew>At least one free colonist must be aboard.</LastAutumn_BalloonNeedsCrew>
-  <LastAutumn_BalloonInvalid>Use a surface route. Uncrewed balloons can only visit your bases and refugee camps.</LastAutumn_BalloonInvalid>
-  <LastAutumn_BalloonRoundTripFuel>Not enough coal for the return flight.</LastAutumn_BalloonRoundTripFuel>
-  <LastAutumn_BalloonCamp>Supply {0} and collect passengers or cargo</LastAutumn_BalloonCamp>
-  <LastAutumn_BalloonPickup>Return cargo from {0} (optional)</LastAutumn_BalloonPickup>
-  <LastAutumn_BalloonDispatch>Deliver cargo and return</LastAutumn_BalloonDispatch>
-  <LastAutumn_BalloonLost>The balloon has no base to return to.</LastAutumn_BalloonLost>
-  <LastAutumn_BalloonPartial>Balloon returning from {0}. Some transfers could not be completed.</LastAutumn_BalloonPartial>
-  <LastAutumn_BalloonReturning>Balloon returning from {0}.</LastAutumn_BalloonReturning>
+  <LastAutumn_BalloonInvalid>Use a surface route.</LastAutumn_BalloonInvalid>
 </LanguageData>

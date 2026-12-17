@@ -5,12 +5,5 @@
   <LastAutumn_BalloonCoal>加煤量：{0}</LastAutumn_BalloonCoal>
   <LastAutumn_BalloonCannotRefuel>燃煤炉已满或货舱内没有煤炭。</LastAutumn_BalloonCannotRefuel>
   <LastAutumn_BalloonNeedsCrew>至少需要一名自由殖民者登上热气球。</LastAutumn_BalloonNeedsCrew>
-  <LastAutumn_BalloonInvalid>热气球只能在地表飞行。无人热气球只能前往己方基地或难民营。</LastAutumn_BalloonInvalid>
-  <LastAutumn_BalloonRoundTripFuel>煤炭不足以完成往返飞行。</LastAutumn_BalloonRoundTripFuel>
-  <LastAutumn_BalloonCamp>向{0}运送补给并接回人员或物资</LastAutumn_BalloonCamp>
-  <LastAutumn_BalloonPickup>从{0}接回的人员和物资（可不选）</LastAutumn_BalloonPickup>
-  <LastAutumn_BalloonDispatch>送达后自动返航</LastAutumn_BalloonDispatch>
-  <LastAutumn_BalloonLost>热气球已无可供返航的基地。</LastAutumn_BalloonLost>
-  <LastAutumn_BalloonPartial>热气球正从{0}返航。部分人员或物资未能转移。</LastAutumn_BalloonPartial>
-  <LastAutumn_BalloonReturning>热气球正从{0}返航。</LastAutumn_BalloonReturning>
+  <LastAutumn_BalloonInvalid>热气球只能在地表飞行。</LastAutumn_BalloonInvalid>
 </LanguageData>
