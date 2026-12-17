@@ -168,7 +168,7 @@
   <ThingDef ParentName="LastAutumn_BalloonBase">
     <defName>LastAutumn_AutomatedBalloon</defName>
     <label>automated hot air balloon</label>
-    <description>A reusable coal-fired balloon for carrying passengers and goods. Automatic controls allow empty flights to player bases and refugee camps. Trading and attacking require a colonist aboard.</description>
+    <description>A reusable coal-fired balloon for carrying passengers and goods. Automatic controls allow empty flights to player bases and refugee camps, and let it launch in any weather except a whiteout. Trading and attacking require a colonist aboard.</description>
     <thingClass>LastAutumn.Building_AutomatedBalloon</thingClass>
     <graphicData><texPath>Things/Building/LastAutumn/AutomatedBalloon</texPath></graphicData>
     <researchPrerequisites><li>LastAutumn_AutomatedBallooning</li></researchPrerequisites>

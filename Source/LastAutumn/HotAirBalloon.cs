@@ -160,6 +160,30 @@ internal static class BalloonPatches
         return false;
     }
 
+    // Automated balloons ignore non-whiteout weather launch blocks such as blizzards.
+    [HarmonyPrefix, HarmonyPatch(typeof(CompShuttle), nameof(CompShuttle.CanLaunch), MethodType.Getter)]
+    private static bool AutomatedBalloonCanLaunch(CompShuttle __instance, ref AcceptanceReport __result)
+    {
+        if (__instance.parent is not Building_AutomatedBalloon balloon)
+            return true;
+        if (balloon.Spawned)
+        {
+            if (WhiteoutFlightUtility.IsWhiteoutActive(balloon.Map))
+            {
+                __result = "LastAutumn_WhiteoutCannotLaunch".Translate();
+                return false;
+            }
+            foreach (GameCondition activeCondition in balloon.Map.GameConditionManager.ActiveConditions)
+                if (activeCondition.def.preventShuttleLaunch)
+                {
+                    __result = activeCondition.LabelCap;
+                    return false;
+                }
+        }
+        __result = true;
+        return false;
+    }
+
     [HarmonyPostfix, HarmonyPatch(typeof(CompShuttle), nameof(CompShuttle.IsPlayerShuttle), MethodType.Getter)]
     private static void PlayerShuttle(CompShuttle __instance, ref bool __result)
     {
