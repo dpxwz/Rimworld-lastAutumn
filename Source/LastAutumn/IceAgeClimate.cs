@@ -73,26 +73,30 @@ public sealed class IceAgeClimate : GameComponent
 
     private bool enabled;
     private int appliedCooling;
-    private int debugTemperatureOffset;
+    private int debugStepOffset;
 
     public IceAgeClimate(Game game)
     {
     }
 
-    internal int TemperatureOffset => debugTemperatureOffset - appliedCooling;
+    internal int TemperatureOffset => -appliedCooling;
+
+    internal int ProgressPercent => appliedCooling * 100 / MaximumCooling;
+
+    private static int CurrentSteps => Current.Game.GetComponent<IceAgeClimate>().appliedCooling;
 
     internal static float SkyGlowMultiplier =>
-        Math.Max(MinimumSkyGlowMultiplier, 1f - ElapsedClimateSteps * SkyGlowLossPerStep);
+        Math.Max(MinimumSkyGlowMultiplier, 1f - CurrentSteps * SkyGlowLossPerStep);
 
     internal static float PowerOutputMultiplier =>
-        Math.Max(MinimumPowerOutputMultiplier, 1f - ElapsedClimateSteps * PowerOutputLossPerStep);
+        Math.Max(MinimumPowerOutputMultiplier, 1f - CurrentSteps * PowerOutputLossPerStep);
 
     private static int ElapsedClimateSteps => Find.TickManager.TicksGame / TicksPerClimateStep;
 
     public override void ExposeData()
     {
         Scribe_Values.Look(ref appliedCooling, "appliedCooling", 0);
-        Scribe_Values.Look(ref debugTemperatureOffset, "debugTemperatureOffset", 0);
+        Scribe_Values.Look(ref debugStepOffset, "debugStepOffset", 0);
     }
 
     public override void FinalizeInit()
@@ -120,19 +124,25 @@ public sealed class IceAgeClimate : GameComponent
 
     private void UpdateClimate()
     {
-        int targetCooling = Math.Min(ElapsedClimateSteps, MaximumCooling);
+        int targetCooling = Math.Min(ElapsedClimateSteps + debugStepOffset, MaximumCooling);
         if (targetCooling > appliedCooling)
-            ApplyClimate(targetCooling, debugTemperatureOffset);
+            ApplyClimate(targetCooling);
     }
 
-    internal void AdjustTemperatureForDebug(int change)
+    internal void AdjustProgressForDebug(int percent)
     {
-        ApplyClimate(appliedCooling, debugTemperatureOffset + change);
+        int targetCooling = Math.Clamp(appliedCooling + percent * MaximumCooling / 100, 0, MaximumCooling);
+        if (targetCooling == appliedCooling)
+            return;
+
+        // Anchor to the current day even when rewinding long after reaching maximum cooling.
+        debugStepOffset = targetCooling - ElapsedClimateSteps;
+        ApplyClimate(targetCooling);
     }
 
-    private void ApplyClimate(int targetCooling, int targetDebugOffset)
+    private void ApplyClimate(int targetCooling)
     {
-        int change = targetDebugOffset - targetCooling - TemperatureOffset;
+        int change = appliedCooling - targetCooling;
         SurfaceLayer surface = Find.WorldGrid.Surface;
         foreach (Tile tile in surface.Tiles)
         {
@@ -140,9 +150,8 @@ public sealed class IceAgeClimate : GameComponent
             MinTemperature(tile) = null;
             MaxTemperature(tile) = null;
         }
-        // The game serializes tile temperatures. Store both offsets so only their differences are applied later.
+        // The game serializes tile temperatures. Only apply the difference from the saved cooling.
         appliedCooling = targetCooling;
-        debugTemperatureOffset = targetDebugOffset;
         Find.World.tileTemperatures.ClearCaches();
 
         List<BiomeDef> candidates = DefDatabase<BiomeDef>.AllDefsListForReading.FindAll(biome =>

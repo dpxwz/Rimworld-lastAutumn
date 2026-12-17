@@ -21,9 +21,9 @@
   <LastAutumn_WaitingForCoreParts>Waiting for any missing delivery of advanced components, the energy tower core, or the boiler blueprint.</LastAutumn_WaitingForCoreParts>
   <LastAutumn_DevAdvanceUpgrade>DEV: Advance to {0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>Skip materials and construction work to advance immediately. Any current upgrade project is canceled using the standard construction rules.</LastAutumn_DevAdvanceUpgradeDesc>
-  <LastAutumn_DevRaiseGlobalTemperature>Raise global temperature by 10 °C</LastAutumn_DevRaiseGlobalTemperature>
-  <LastAutumn_DevLowerGlobalTemperature>Lower global temperature by 10 °C</LastAutumn_DevLowerGlobalTemperature>
-  <LastAutumn_DevGlobalTemperatureOffset>Global temperature offset: {0} °C</LastAutumn_DevGlobalTemperatureOffset>
+  <LastAutumn_DevAdvanceIceAge>Advance Ice Age by 10%</LastAutumn_DevAdvanceIceAge>
+  <LastAutumn_DevRewindIceAge>Rewind Ice Age by 10%</LastAutumn_DevRewindIceAge>
+  <LastAutumn_DevIceAgeProgress>Ice Age progress: {0}%</LastAutumn_DevIceAgeProgress>
   <LastAutumn_DevRaiseConcealment>Raise concealment by 10%</LastAutumn_DevRaiseConcealment>
   <LastAutumn_DevLowerConcealment>Lower concealment by 10%</LastAutumn_DevLowerConcealment>
   <LastAutumn_DevSetConcealmentMax>Set concealment to 100%</LastAutumn_DevSetConcealmentMax>
