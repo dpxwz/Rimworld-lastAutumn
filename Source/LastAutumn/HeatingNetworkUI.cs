@@ -68,7 +68,7 @@ internal static class HeatingNetworkOverlayHUD
         CellRect viewRect = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
 
         // Always highlight starved/under-supplied consumers on screen; show full supply tags when overlay is active.
-        if (zoom <= CameraZoomRange.Far)
+        if (zoom <= CameraZoomRange.Far && Event.current.type == EventType.Repaint)
         {
             DrawConsumerMapBadges(map, network, viewRect, overlayVisible, zoom);
             if (overlayVisible)
@@ -319,22 +319,7 @@ internal static class HeatingNetworkOverlayHUD
 
     private static void DrawOverlayLegendBar(Map map, HeatingNetwork network)
     {
-        List<NetworkOverviewEntry> entries = network.BuildOverviewEntries();
-        float totalAvailable = 0f;
-        float totalDemand = 0f;
-        int totalCutOff = 0;
-        int totalInsufficient = 0;
-        int totalSupplied = 0;
-
-        for (int i = 0; i < entries.Count; i++)
-        {
-            NetworkSnapshot s = entries[i].Snapshot;
-            totalAvailable += s.AvailableSupply;
-            totalDemand += s.CurrentDemand;
-            totalCutOff += s.CutOffConsumerCount;
-            totalInsufficient += s.InsufficientConsumerCount;
-            totalSupplied += s.SuppliedConsumerCount;
-        }
+        var (totalAvailable, totalDemand, totalCutOff, totalInsufficient) = network.GetOverlayTotals();
 
         float panelW = 430f;
         float panelH = 62f;

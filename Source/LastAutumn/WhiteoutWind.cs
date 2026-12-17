@@ -24,6 +24,30 @@ public sealed partial class MapComponent_WhiteoutVisuals
         }
     }
 
+    private bool windBuildingsDirty = true;
+
+    private void InvalidateWindBuildings(Building building)
+    {
+        if (building is Building_Door || building.def.Fillage == FillCategory.Full)
+            windBuildingsDirty = true;
+    }
+
+    private void StopTrackingWind()
+    {
+        if (watchingWindBuildings)
+        {
+            map.events.BuildingSpawned -= InvalidateWindBuildings;
+            map.events.BuildingDespawned -= InvalidateWindBuildings;
+            watchingWindBuildings = false;
+        }
+        windBuildingsDirty = true;
+        doors.Clear();
+        openDoors.Clear();
+        nextWindScan = 0;
+    }
+
+    private bool watchingWindBuildings;
+
     private void RefreshWind()
     {
         int tick = Find.TickManager.TicksGame;
@@ -43,21 +67,45 @@ public sealed partial class MapComponent_WhiteoutVisuals
             };
         }
 
-        doors.Clear();
-        for (int i = 0; i < solid.Length; i++)
+        if (!watchingWindBuildings)
         {
-            Building b = map.edificeGrid[i];
-            bool blocks = b != null && b.def.Fillage == FillCategory.Full;
-            if (b is Building_Door door)
-            {
-                if (door.Position.z * w + door.Position.x == i)
-                    doors.Add(door);
-                blocks = !door.Open;
-            }
-            changed |= blocks != solid[i];
-            solid[i] = blocks;
+            map.events.BuildingSpawned += InvalidateWindBuildings;
+            map.events.BuildingDespawned += InvalidateWindBuildings;
+            watchingWindBuildings = true;
         }
-        openDoors.RemoveWhere(d => !d.Spawned || d.Map != map);
+
+        if (windBuildingsDirty || changed)
+        {
+            doors.Clear();
+            for (int i = 0; i < solid.Length; i++)
+            {
+                Building b = map.edificeGrid[i];
+                bool blocks = b != null && b.def.Fillage == FillCategory.Full;
+                if (b is Building_Door door)
+                {
+                    if (door.Position.z * w + door.Position.x == i)
+                        doors.Add(door);
+                    blocks = !door.Open;
+                }
+                changed |= blocks != solid[i];
+                solid[i] = blocks;
+            }
+            openDoors.RemoveWhere(d => !d.Spawned || d.Map != map);
+            windBuildingsDirty = false;
+        }
+        else
+        {
+            // Moving doors change shelter without spawning or despawning a building.
+            foreach (Building_Door door in doors)
+            {
+                bool blocks = !door.Open;
+                if (solid[door.Position.z * w + door.Position.x] == blocks)
+                    continue;
+                foreach (IntVec3 cell in door.OccupiedRect())
+                    solid[cell.z * w + cell.x] = blocks;
+                changed = true;
+            }
+        }
         if (!changed)
             return;
 

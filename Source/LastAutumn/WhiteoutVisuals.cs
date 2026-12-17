@@ -150,7 +150,9 @@ public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
         wallFrontX = -9999f;
         wallDirection = 1f;
         frostGrowth = Melt = 0f;
-        openDoors.Clear();
+        StopTrackingWind();
+        heatBuildings.Clear();
+        buildingRevision = null;
         lastHeatRefreshTick = -9999;
         Array.Clear(heatZones, 0, MaxHeatZones);
         StopAirRaidSiren();
@@ -230,6 +232,7 @@ public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
 
     public override void MapRemoved()
     {
+        StopTrackingWind();
         base.MapRemoved();
         if (windField != null)
             UnityEngine.Object.Destroy(windField);
@@ -521,6 +524,26 @@ public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
     private static Vector2 WrapOffset(Vector2 v) =>
         new(v.x - Mathf.Floor(v.x), v.y - Mathf.Floor(v.y));
 
+    private readonly List<Building> heatBuildings = new();
+    private int? buildingRevision;
+
+    // Both effects use the same ordered subset. Power, fuel, rooms and visibility remain live.
+    private List<Building> GetHeatBuildings()
+    {
+        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+        if (ListRevision<Building>.Changed(buildings, ref buildingRevision))
+        {
+            heatBuildings.Clear();
+            foreach (Building building in buildings)
+            {
+                if (building is Building_EnergyTower or Building_SteamHub or Building_Radiator ||
+                    building?.GetComp<CompHeatPusher>() != null)
+                    heatBuildings.Add(building);
+            }
+        }
+        return heatBuildings;
+    }
+
     private void RefreshHeatZonesIfNeeded()
     {
         int now = Find.TickManager.TicksGame;
@@ -540,7 +563,7 @@ public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
             ? Find.CameraDriver.MapPosition.ToVector3Shifted()
             : map.Center.ToVector3Shifted();
 
-        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+        List<Building> buildings = GetHeatBuildings();
         for (int i = 0; i < buildings.Count; i++)
         {
             Building b = buildings[i];
@@ -852,7 +875,7 @@ public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
         // 2. Gentle warm rising steam wisps around active radiators & indoor heat sources
         if (radiatorSteamDef != null && tick % 32 == 0)
         {
-            List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+            List<Building> buildings = GetHeatBuildings();
             int spawned = 0;
             for (int i = 0; i < buildings.Count && spawned < 5; i++)
             {

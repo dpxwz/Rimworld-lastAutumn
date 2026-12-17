@@ -200,6 +200,9 @@ public sealed class HeatingNetwork : MapComponent
 
     private sealed class PipeNetwork
     {
+        public int SnapshotFrame = -1;
+        public int SnapshotTick = -1;
+        public NetworkSnapshot UiSnapshot;
         public readonly List<IntVec3> Cells = new();
         public readonly HashSet<Building_HeatingNode> Nodes = new();
         public readonly List<Building_HeatSource> Sources = new();
@@ -330,38 +333,9 @@ public sealed class HeatingNetwork : MapComponent
             return;
 
         PipeNetwork network = cellNetworks[index];
-        if (network != null)
-        {
-            NetworkSnapshot snapshot = ComputeSnapshot(network);
-            pipeTone = GetPipeTone(snapshot);
-        }
-        else
-        {
-            pipeTone = OverlayPipeTone.Inactive;
-        }
-
-        // Priority for cells containing non-pipe devices: CutOff > Insufficient > OfflineSource > ActiveSource > Supplied > Inactive
-        OverlayDeviceTone best = OverlayDeviceTone.None;
-        foreach (Building_HeatingNode node in nodes)
-        {
-            if (node is Building_HeatingPipe)
-                continue;
-
-            OverlayDeviceTone tone = node switch
-            {
-                Building_HeatSource source => source.AvailableHeatOutputPerSecond > HeatEpsilon
-                    ? OverlayDeviceTone.SourceActive
-                    : OverlayDeviceTone.SourceOffline,
-                Building_HeatConsumer consumer => GetConsumerDeviceTone(GetConsumerSupplyInfo(consumer)),
-                Building_HeatStorage storage => GetStorageDeviceTone(storage),
-                _ => OverlayDeviceTone.ConsumerInactive
-            };
-
-            if (DeviceTonePriority(tone) > DeviceTonePriority(best))
-                best = tone;
-        }
-
-        deviceTone = best;
+        NetworkSnapshot snapshot = network != null ? GetUiSnapshot(network) : default;
+        pipeTone = network != null ? GetPipeTone(snapshot) : OverlayPipeTone.Inactive;
+        deviceTone = ComputeCellDeviceTone(index, network, snapshot);
     }
 
     public bool IsConnected(Building_HeatingPipe pipe) => IsConnected((Building_HeatingNode)pipe);
@@ -394,7 +368,7 @@ public sealed class HeatingNetwork : MapComponent
             return new ConsumerSupplyInfo(ConsumerSupplyState.NoPipe, 0f, 0f, 0f, 0f, false, false, false);
 
         nodeNetworks.TryGetValue(consumer, out PipeNetwork network);
-        NetworkSnapshot snapshot = network != null ? ComputeSnapshot(network) : default;
+        NetworkSnapshot snapshot = network != null ? GetUiSnapshot(network) : default;
         return ComputeConsumerInfoInNetwork(consumer, network, snapshot);
     }
 
@@ -522,6 +496,26 @@ public sealed class HeatingNetwork : MapComponent
         return line1 + "\n" + line2;
     }
 
+    // The legend needs totals only. Avoid copying and sorting every node for the dialog.
+    internal (float available, float demand, int cutOff, int insufficient) GetOverlayTotals()
+    {
+        RebuildChangedNetworks();
+        float available = 0f, demand = 0f;
+        int cutOff = 0, insufficient = 0;
+        foreach (PipeNetwork network in networks)
+        {
+            if (network.Sources.Count == 0 && network.Consumers.Count == 0 && network.Storages.Count == 0)
+                continue;
+
+            NetworkSnapshot snapshot = GetUiSnapshot(network);
+            available += snapshot.AvailableSupply;
+            demand += snapshot.CurrentDemand;
+            cutOff += snapshot.CutOffConsumerCount;
+            insufficient += snapshot.InsufficientConsumerCount;
+        }
+        return (available, demand, cutOff, insufficient);
+    }
+
     internal List<NetworkOverviewEntry> BuildOverviewEntries()
     {
         RebuildChangedNetworks();
@@ -543,7 +537,7 @@ public sealed class HeatingNetwork : MapComponent
                 continue;
             }
 
-            NetworkSnapshot snapshot = ComputeSnapshot(network);
+            NetworkSnapshot snapshot = GetUiSnapshot(network);
             Building_HeatingNode anchor = network.Towers.Count > 0 ? network.Towers[0]
                 : network.Sources.Count > 0 ? network.Sources[0]
                 : network.Consumers.Count > 0 ? network.Consumers[0]
@@ -825,7 +819,7 @@ public sealed class HeatingNetwork : MapComponent
 
         foreach (PipeNetwork network in networks)
         {
-            NetworkSnapshot snapshot = ComputeSnapshot(network);
+            NetworkSnapshot snapshot = GetUiSnapshot(network, refresh: true);
             OverlayPipeTone pipeTone = GetPipeTone(snapshot);
 
             foreach (IntVec3 cell in network.Cells)
@@ -914,6 +908,21 @@ public sealed class HeatingNetwork : MapComponent
             return new ConsumerSupplyInfo(ConsumerSupplyState.Insufficient, demand, received, snapshot.SupplyFraction, effectiveAvailable, true, true, consumer.IsStandbyForUI);
 
         return new ConsumerSupplyInfo(ConsumerSupplyState.Supplied, demand, demand, 1f, effectiveAvailable, true, true, consumer.IsStandbyForUI);
+    }
+
+    // Each rebuilt pipe network starts with an empty cache. Explicit mesh refreshes
+    // also cover same-frame changes such as toggling a tank while paused.
+    private NetworkSnapshot GetUiSnapshot(PipeNetwork network, bool refresh = false)
+    {
+        int frame = Time.frameCount;
+        int tick = GenTicks.TicksGame;
+        if (refresh || network.SnapshotFrame != frame || network.SnapshotTick != tick)
+        {
+            network.UiSnapshot = ComputeSnapshot(network);
+            network.SnapshotFrame = frame;
+            network.SnapshotTick = tick;
+        }
+        return network.UiSnapshot;
     }
 
     private NetworkSnapshot ComputeSnapshot(PipeNetwork network)

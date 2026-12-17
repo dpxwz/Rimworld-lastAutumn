@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -118,24 +119,54 @@ internal static class WinterTax
         return null;
     }
 
-    internal static QuestPart_WinterTax FindQuestPartForAuditor(Pawn pawn)
-    {
-        if (pawn == null)
-            return null;
+    // Keep the parts, not the pawn values. An auditor can arrive after the quest was added.
+    // A separate index per quest list also keeps game loads isolated.
+    private static readonly ConditionalWeakTable<List<Quest>, AuditorIndex> AuditorIndexes = new();
 
+    private sealed class AuditorIndex
+    {
+        private int? revision;
+        internal readonly List<QuestPart_WinterTax> Taxes = new();
+        internal readonly List<QuestPart_WinterTaxCorpseDelivery> Deliveries = new();
+
+        internal void Refresh(List<Quest> quests)
+        {
+            if (!ListRevision<Quest>.Changed(quests, ref revision))
+                return;
+
+            Taxes.Clear();
+            Deliveries.Clear();
+            for (int i = quests.Count - 1; i >= 0; i--)
+            {
+                Quest quest = quests[i];
+                if (quest == null)
+                    continue;
+                if (quest.TryGetFirstPartOfType(out QuestPart_WinterTax tax))
+                    Taxes.Add(tax);
+                if (quest.TryGetFirstPartOfType(out QuestPart_WinterTaxCorpseDelivery delivery))
+                    Deliveries.Add(delivery);
+            }
+        }
+    }
+
+    private static AuditorIndex CurrentAuditors()
+    {
         List<Quest> quests = Find.QuestManager?.QuestsListForReading;
         if (quests == null)
             return null;
+        AuditorIndex index = AuditorIndexes.GetValue(quests, static _ => new AuditorIndex());
+        index.Refresh(quests);
+        return index;
+    }
 
-        for (int i = quests.Count - 1; i >= 0; i--)
-        {
-            Quest quest = quests[i];
-            if (quest == null)
-                continue;
+    internal static QuestPart_WinterTax FindQuestPartForAuditor(Pawn pawn)
+    {
+        if (pawn == null || CurrentAuditors() is not { } index)
+            return null;
 
-            if (quest.TryGetFirstPartOfType(out QuestPart_WinterTax part) && part.Auditor == pawn)
+        foreach (QuestPart_WinterTax part in index.Taxes)
+            if (part.Auditor == pawn)
                 return part;
-        }
         return null;
     }
 
@@ -147,38 +178,25 @@ internal static class WinterTax
         if (pawn.kindDef == LastAutumnDefs.LastAutumn_RatkinAuditor && LastAutumnDefs.LastAutumn_RatkinAuditor != null)
             return true;
 
-        List<Quest> quests = Find.QuestManager?.QuestsListForReading;
-        if (quests == null)
+        if (CurrentAuditors() is not { } index)
             return false;
-
-        for (int i = 0; i < quests.Count; i++)
-        {
-            Quest quest = quests[i];
-            if (quest == null)
-                continue;
-
-            if (quest.TryGetFirstPartOfType(out QuestPart_WinterTax taxPart) && taxPart.Auditor == pawn)
+        foreach (QuestPart_WinterTax tax in index.Taxes)
+            if (tax.Auditor == pawn)
                 return true;
-            if (quest.TryGetFirstPartOfType(out QuestPart_WinterTaxCorpseDelivery corpsePart) && corpsePart.Auditor == pawn)
+        foreach (QuestPart_WinterTaxCorpseDelivery delivery in index.Deliveries)
+            if (delivery.Auditor == pawn)
                 return true;
-        }
         return false;
     }
 
     internal static QuestPart_WinterTaxCorpseDelivery FindActiveCorpseDelivery(Pawn auditor)
     {
-        List<Quest> quests = Find.QuestManager?.QuestsListForReading;
-        if (quests == null)
+        if (CurrentAuditors() is not { } index)
             return null;
 
-        for (int i = quests.Count - 1; i >= 0; i--)
-        {
-            if (quests[i]?.State == QuestState.Ongoing &&
-                quests[i].TryGetFirstPartOfType(out QuestPart_WinterTaxCorpseDelivery part) && part.Auditor == auditor)
-            {
+        foreach (QuestPart_WinterTaxCorpseDelivery part in index.Deliveries)
+            if (part.Auditor == auditor && part.quest?.State == QuestState.Ongoing)
                 return part;
-            }
-        }
         return null;
     }
 
