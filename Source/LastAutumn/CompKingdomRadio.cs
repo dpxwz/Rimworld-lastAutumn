@@ -132,11 +132,18 @@ public sealed class CompKingdomRadio : ThingComp
     }
 
     internal static bool TryExchangeSupplies(Map map, LastAutumnCampaign campaign, ThingDef supply, int amount, int baseCost,
-        out string feedbackMessage)
+        out string feedbackMessage, bool requireAlly = false)
     {
         if (!CheckCanContactKingdom())
         {
             feedbackMessage = "LastAutumn_RequiresNonHostileKingdom".Translate();
+            return false;
+        }
+
+        if (requireAlly && !LastAutumnCampaign.KingdomIsAlly)
+        {
+            feedbackMessage = "LastAutumn_RequiresAllyKingdom".Translate();
+            Messages.Message(feedbackMessage, MessageTypeDefOf.RejectInput, historical: false);
             return false;
         }
 

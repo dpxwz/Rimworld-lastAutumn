@@ -251,6 +251,7 @@
   <LastAutumn_KingdomRadioOpen>Contact the Ratkin Kingdom</LastAutumn_KingdomRadioOpen>
   <LastAutumn_KingdomRadioOpenDesc>Open communications with the Ratkin Kingdom.</LastAutumn_KingdomRadioOpenDesc>
   <LastAutumn_RequiresNonHostileKingdom>Available only when the Ratkin Kingdom is not hostile.</LastAutumn_RequiresNonHostileKingdom>
+  <LastAutumn_RequiresAllyKingdom>Available only when allied with the Ratkin Kingdom.</LastAutumn_RequiresAllyKingdom>
   <LastAutumn_KingdomRadioTitle>Ratkin Kingdom communications</LastAutumn_KingdomRadioTitle>
   <LastAutumn_KingdomRadioStatus>Current temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_RadioTelemetryTemp>TEMP {0}</LastAutumn_RadioTelemetryTemp>

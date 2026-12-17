@@ -1621,6 +1621,7 @@ public sealed class LastAutumnCampaign : GameComponent
     }
 
     internal static bool KingdomIsHostile => FindKingdom()?.HostileTo(Faction.OfPlayer) == true;
+    internal static bool KingdomIsAlly => FindKingdom()?.PlayerRelationKind == FactionRelationKind.Ally;
     internal static bool RebelsAreHostile => FindRebelFaction()?.HostileTo(Faction.OfPlayer) == true;
 
     internal static Faction FindKingdom()

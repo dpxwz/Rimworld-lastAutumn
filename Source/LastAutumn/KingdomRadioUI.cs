@@ -1263,9 +1263,11 @@ public sealed class Dialog_KingdomRadio : Window
         AddOffer(LastAutumnDefs.LastAutumn_PrefabricatedMaterial, amount: 100, baseCost: 10);
         AddOffer(LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef(), amount: 1, baseCost: 200);
         AddOffer(LastAutumnDefs.LastAutumn_EnergyTowerBlueprintBoiler, amount: 1, baseCost: 100);
+        if (LastAutumnCampaign.KingdomIsAlly)
+            AddOffer(LastAutumnDefs.ResolveEnergyTowerDecoderTechprintDef(), amount: 1, baseCost: 100, requireAlly: true);
         AddGoodwillOffer();
 
-        void AddOffer(ThingDef supply, int amount, int baseCost)
+        void AddOffer(ThingDef supply, int amount, int baseCost, bool requireAlly = false)
         {
             if (supply == null)
                 return;
@@ -1275,6 +1277,8 @@ public sealed class Dialog_KingdomRadio : Window
             string disabled;
             if (KingdomGoodwillPenalties.IsSupplyExchangeBlocked(supply, out string blockedReason))
                 disabled = blockedReason;
+            else if (requireAlly && !LastAutumnCampaign.KingdomIsAlly)
+                disabled = "LastAutumn_RequiresAllyKingdom".Translate();
             else if (campaign.KingdomContribution < effectiveCost)
                 disabled = "LastAutumn_KingdomRadioInsufficientContribution".Translate();
             else
@@ -1282,7 +1286,8 @@ public sealed class Dialog_KingdomRadio : Window
 
             AddOption(groupId, label, () =>
             {
-                bool ok = CompKingdomRadio.TryExchangeSupplies(map, campaign, supply, amount, baseCost, out string feedback);
+                bool ok = CompKingdomRadio.TryExchangeSupplies(
+                    map, campaign, supply, amount, baseCost, out string feedback, requireAlly);
                 AddSystem(feedback, ok ? TextTone.Success : TextTone.Error);
                 if (CompKingdomRadio.CheckCanContactKingdom())
                     ShowExchangeMenu(campaign, echoCommand: false);
