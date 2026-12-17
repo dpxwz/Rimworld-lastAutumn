@@ -209,10 +209,13 @@ public sealed class HeatingNetwork : MapComponent
         public readonly List<Building_HeatConsumer> Consumers = new();
         public readonly List<Building_HeatStorage> Storages = new();
         public readonly List<Building_EnergyTower> Towers = new();
+        public readonly List<Building_HeatingNode> Pipes = new();
         public int PipeCount;
         public float FixedSupply;
         public float ActualSupply;
         public float Demand;
+
+        public bool HasRupturedPipe => Pipes.Exists(static pipe => pipe.IsPipeRuptured);
 
         public float ReadFixedSupply()
         {
@@ -334,7 +337,8 @@ public sealed class HeatingNetwork : MapComponent
 
         PipeNetwork network = cellNetworks[index];
         NetworkSnapshot snapshot = network != null ? GetUiSnapshot(network) : default;
-        pipeTone = network != null ? GetPipeTone(snapshot) : OverlayPipeTone.Inactive;
+        pipeTone = nodes.Exists(static node => node.IsPipeRuptured) ? OverlayPipeTone.Outage :
+            network != null ? GetPipeTone(snapshot) : OverlayPipeTone.Inactive;
         deviceTone = ComputeCellDeviceTone(index, network, snapshot);
     }
 
@@ -735,6 +739,9 @@ public sealed class HeatingNetwork : MapComponent
                 activeConsumers.Add(consumer);
             }
 
+            if (network.HasRupturedPipe)
+                network.Demand = float.PositiveInfinity;
+
             float totalChargeDemand = 0f;
             for (int i = 0; i < network.Storages.Count; i++)
                 totalChargeDemand += network.Storages[i].MaxChargeIntakeThisSecond;
@@ -756,6 +763,19 @@ public sealed class HeatingNetwork : MapComponent
                 remainingAutoNeed = Mathf.Max(0f, remainingAutoNeed - produced);
             }
 
+            float totalAvailableDischarge = 0f;
+            for (int i = 0; i < network.Storages.Count; i++)
+                totalAvailableDischarge += network.Storages[i].MaxDischargeOutputThisSecond;
+
+            // Pipes in a connected network share its heat flow, even when a leak consumes the entire output.
+            bool hasHeatFlow = actualSupply > 0f || (network.Demand > actualSupply && totalAvailableDischarge > 0f);
+            foreach (Building_HeatingNode pipe in network.Pipes)
+                pipe.UpdatePipeIce(hasHeatFlow);
+
+            // A new rupture consumes heat immediately, before charging storage or serving consumers.
+            if (network.HasRupturedPipe)
+                network.Demand = float.PositiveInfinity;
+
             if (actualSupply >= network.Demand)
             {
                 float surplus = actualSupply - network.Demand;
@@ -774,10 +794,6 @@ public sealed class HeatingNetwork : MapComponent
             else
             {
                 float deficit = network.Demand - actualSupply;
-                float totalAvailableDischarge = 0f;
-                for (int i = 0; i < network.Storages.Count; i++)
-                    totalAvailableDischarge += network.Storages[i].MaxDischargeOutputThisSecond;
-
                 if (deficit > 0f && totalAvailableDischarge > 0f)
                 {
                     float dischargeFraction = Mathf.Min(1f, deficit / totalAvailableDischarge);
@@ -836,7 +852,9 @@ public sealed class HeatingNetwork : MapComponent
 
                 int index = map.cellIndices.CellToIndex(cell);
                 OverlayDeviceTone deviceTone = ComputeCellDeviceTone(index, network, snapshot);
-                byte encoded = (byte)(((byte)pipeTone << 4) | (byte)deviceTone);
+                OverlayPipeTone cellPipeTone = cellNodes[index].Exists(static node => node.IsPipeRuptured)
+                    ? OverlayPipeTone.Outage : pipeTone;
+                byte encoded = (byte)(((byte)cellPipeTone << 4) | (byte)deviceTone);
 
                 if (cellOverlayStates[index] != encoded)
                 {
@@ -961,6 +979,12 @@ public sealed class HeatingNetwork : MapComponent
                 activeConsumerCount++;
             else
                 inactiveConsumerCount++;
+        }
+
+        if (network.HasRupturedPipe)
+        {
+            currentDemand = float.PositiveInfinity;
+            peakDemand = float.PositiveInfinity;
         }
 
         float storedHeat = 0f;
@@ -1133,6 +1157,10 @@ public sealed class HeatingNetwork : MapComponent
 
     internal static string FormatHeat(float value)
     {
+        if (float.IsPositiveInfinity(value))
+            return "∞";
+        if (float.IsNegativeInfinity(value))
+            return "-∞";
         if (Mathf.Abs(value) < HeatEpsilon)
             return "0";
         return value.ToString("0.#");
@@ -1142,7 +1170,7 @@ public sealed class HeatingNetwork : MapComponent
     {
         if (Mathf.Abs(value) < HeatEpsilon)
             return "+0";
-        return value > 0f ? "+" + value.ToString("0.#") : value.ToString("0.#");
+        return value > 0f ? "+" + FormatHeat(value) : FormatHeat(value);
     }
 
     internal static string FormatPercent(float fraction) =>
@@ -1277,6 +1305,7 @@ public sealed class HeatingNetwork : MapComponent
                     if (node.IsPipe)
                     {
                         network.PipeCount++;
+                        network.Pipes.Add(node);
                     }
                 }
             }

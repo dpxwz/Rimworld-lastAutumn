@@ -11,8 +11,75 @@ internal interface IHeatingPipe
 
 public abstract class Building_HeatingNode : Building
 {
+    // HeatingNetwork updates each pipe once per simulated second (1,000 times per day).
+    private const float FreezePerDegreePerDay = 0.025f;
+    private const float ThawDays = 0.12f;
+    private const float RuptureThreshold = 0.5f;
+    private const float DaysPerNetworkTick = (float)GenTicks.TicksPerRealSecond / GenDate.TicksPerDay;
+
+    private float pipeIce;
+    private bool pipeRuptured;
+
     protected virtual bool ConnectsToHeatingNetwork => true;
     internal bool IsPipe => this is IHeatingPipe;
+    internal bool IsPipeRuptured => pipeRuptured && HitPoints < MaxHitPoints;
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        if (!IsPipe)
+            return;
+
+        Scribe_Values.Look(ref pipeIce, "pipeIce", 0f);
+        Scribe_Values.Look(ref pipeRuptured, "pipeRuptured", false);
+    }
+
+    internal void UpdatePipeIce(bool hasHeatFlow)
+    {
+        if (IsPipeRuptured)
+            return;
+
+        // A ruptured pipe can freeze again once it has been completely repaired.
+        pipeRuptured = false;
+        if (!hasHeatFlow)
+        {
+            if (pipeIce < 1f)
+            {
+                float degreesBelowFreezing = Mathf.Max(0f, -AmbientTemperature);
+                pipeIce = Mathf.Clamp01(pipeIce + degreesBelowFreezing * FreezePerDegreePerDay * DaysPerNetworkTick);
+            }
+            return;
+        }
+
+        if (pipeIce >= RuptureThreshold)
+        {
+            float severity = Mathf.InverseLerp(RuptureThreshold, 1f, pipeIce);
+            if (Rand.Chance(Mathf.Lerp(0.002f, 0.04f, severity)))
+            {
+                pipeIce = 0f;
+                pipeRuptured = true;
+                HitPoints = 1;
+                Map.listerBuildingsRepairable.Notify_BuildingTookDamage(this);
+                if (Faction?.IsPlayer == true)
+                    Messages.Message("LastAutumn_PipeRuptureMessage".Translate(LabelCap), this, MessageTypeDefOf.NegativeEvent);
+                return;
+            }
+        }
+
+        pipeIce = Mathf.Max(0f, pipeIce - DaysPerNetworkTick / ThawDays);
+    }
+
+    public override string GetInspectString()
+    {
+        string details = base.GetInspectString();
+        if (!IsPipe)
+            return details;
+
+        string iceStatus = "LastAutumn_PipeIceStatus".Translate(HeatingNetwork.FormatPercent(pipeIce));
+        if (IsPipeRuptured)
+            iceStatus += "\n" + "LastAutumn_PipeRuptureStatus".Translate();
+        return string.IsNullOrEmpty(details) ? iceStatus : details + "\n" + iceStatus;
+    }
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {

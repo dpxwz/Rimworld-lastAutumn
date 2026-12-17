@@ -246,6 +246,9 @@
   <LastAutumn_RemoveHeatingPipeDesc>Mark surface and underground heating pipes for deconstruction.</LastAutumn_RemoveHeatingPipeDesc>
   <LastAutumn_RadiatorNeedsWall>The mounting side must be backed by a wall along its full length.</LastAutumn_RadiatorNeedsWall>
   <LastAutumn_PipeAlreadyPresent>A heating pipe or heating pipe project already occupies this tile.</LastAutumn_PipeAlreadyPresent>
+  <LastAutumn_PipeIceStatus>Pipe freezing: {0}</LastAutumn_PipeIceStatus>
+  <LastAutumn_PipeRuptureStatus>Pipe ruptured. Draining all heat from the network until fully repaired.</LastAutumn_PipeRuptureStatus>
+  <LastAutumn_PipeRuptureMessage>{0} has ruptured after freezing! The heating network will lose all its heat until the pipe is completely repaired.</LastAutumn_PipeRuptureMessage>
   <LastAutumn_HeatingNodeAlreadyPresent>A heating building already provides piping on this tile.</LastAutumn_HeatingNodeAlreadyPresent>
   <LastAutumn_CannotUseCommsTowerCollapse>Cannot use (communications tower collapsed)</LastAutumn_CannotUseCommsTowerCollapse>
   <LastAutumn_KingdomRadioOpen>Contact the Ratkin Kingdom</LastAutumn_KingdomRadioOpen>

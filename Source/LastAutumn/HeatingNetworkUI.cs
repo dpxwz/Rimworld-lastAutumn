@@ -720,9 +720,10 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         Widgets.DrawBoxSolid(barRect, BarBgColor);
 
         float scaleMax = Mathf.Max(snap.AvailableSupply, snap.CurrentDemand, snap.PeakDemand, snap.RatedCapacity, 1f);
+        bool unboundedDemand = float.IsPositiveInfinity(snap.CurrentDemand);
 
         // Available supply fill
-        if (snap.AvailableSupply > 0.05f)
+        if (!unboundedDemand && snap.AvailableSupply > 0.05f)
         {
             float availW = Mathf.Clamp01(snap.AvailableSupply / scaleMax) * barRect.width;
             Color availTint = new Color(healthColor.r, healthColor.g, healthColor.b, 0.30f);
@@ -732,13 +733,13 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         // Actual demand fill
         if (snap.CurrentDemand > 0.05f)
         {
-            float demandW = Mathf.Clamp01(snap.CurrentDemand / scaleMax) * barRect.width;
+            float demandW = (unboundedDemand ? 1f : Mathf.Clamp01(snap.CurrentDemand / scaleMax)) * barRect.width;
             Color demandTint = new Color(healthColor.r, healthColor.g, healthColor.b, 0.85f);
             Widgets.DrawBoxSolid(new Rect(barRect.x, barRect.y + 3f, demandW, barRect.height - 6f), demandTint);
         }
 
         // Available capacity vertical tick marker
-        if (snap.AvailableSupply > 0.05f && snap.AvailableSupply < scaleMax - 0.05f)
+        if (!unboundedDemand && snap.AvailableSupply > 0.05f && snap.AvailableSupply < scaleMax - 0.05f)
         {
             float capX = barRect.x + Mathf.Clamp01(snap.AvailableSupply / scaleMax) * barRect.width;
             Widgets.DrawBoxSolid(new Rect(capX - 1f, barRect.y, 2f, barRect.height), SourceGoldColor);
