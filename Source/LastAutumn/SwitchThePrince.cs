@@ -169,6 +169,12 @@ public sealed class QuestPart_SwitchThePrince : QuestPartActivable
         }
     }
 
+    internal void HandleFlightDeparture(TravellingTransporters flight, ActiveTransporterInfo contents)
+    {
+        if (!rosterSettled && MapComponent_TransferStation.TryConsumeRosterFromFlight(contents))
+            SettleRosterOutcome(delivered: true, new GlobalTargetInfo(flight));
+    }
+
     internal void HandleStationMapExited(MapComponent_TransferStation comp, bool siteClosing)
     {
         if (rosterSettled || comp == null)
@@ -287,6 +293,13 @@ public sealed class Site_TransferStation : Site
             TransporterUtility.IncomingTransporterPreventingMapRemoval(Map))
         {
             return false;
+        }
+
+        // Passengers despawn before the launch animation hands them to TravellingTransporters.
+        foreach (Thing thing in Map.listerThings.ThingsInGroup(ThingRequestGroup.ActiveTransporter))
+        {
+            if (thing is FlyShipLeaving { createWorldObject: true })
+                return false;
         }
 
         Map.GetComponent<MapComponent_TransferStation>()?.CheckAllPlayerColonistsGone();
@@ -1164,6 +1177,29 @@ public sealed class MapComponent_TransferStation : MapComponent
                 ? (GlobalTargetInfo?)new GlobalTargetInfo(pawnCaravan)
                 : (carry.pawn.Spawned ? (GlobalTargetInfo?)new GlobalTargetInfo(carry.pawn) : null);
             return true;
+        }
+
+        return false;
+    }
+
+    internal static bool TryConsumeRosterFromFlight(ActiveTransporterInfo contents)
+    {
+        ThingDef rosterDef = LastAutumnDefs.LastAutumn_PersonnelRoster;
+        ThingOwner cargo = contents?.innerContainer;
+        if (cargo == null || rosterDef == null)
+            return false;
+
+        for (int i = 0; i < cargo.Count; i++)
+        {
+            Thing item = cargo[i];
+            if (item is Pawn pawn && TryConsumeRosterFromPawn(pawn, rosterDef))
+                return true;
+
+            if (item.def == rosterDef && !item.Destroyed)
+            {
+                ConsumeSingleThing(item);
+                return true;
+            }
         }
 
         return false;
@@ -2266,6 +2302,25 @@ internal static class TransferStationPatches
                 Pawn guardTarget = guards[i];
                 if (guardTarget != null && guardTarget.Spawned && !guardTarget.Dead && !__result.Contains(guardTarget))
                     __result.Add(guardTarget);
+            }
+        }
+    }
+
+    // Pawn.Map is already null when a launched passenger gets Pawn.ExitMap.
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(TravellingTransporters), nameof(TravellingTransporters.AddTransporter))]
+    private static void TrackFlightExit(TravellingTransporters __instance, ActiveTransporterInfo contents,
+        bool justLeftTheMap)
+    {
+        if (!justLeftTheMap || !__instance.IsPlayerControlled)
+            return;
+
+        foreach (Map map in Find.Maps)
+        {
+            if (map.Tile == __instance.Tile && map.Parent is Site_TransferStation station)
+            {
+                station.FindQuestPart()?.HandleFlightDeparture(__instance, contents);
+                return;
             }
         }
     }
