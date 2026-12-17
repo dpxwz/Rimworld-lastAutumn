@@ -33,6 +33,8 @@ public sealed class RadiatorProperties : DefModExtension
 public sealed class Building_Radiator : Building_HeatConsumer
 {
     private OverlayHandle? switchedOffOverlay;
+    private bool heating;
+    private float previousSecondSupply;
     private float lastHeatSupplyFraction;
     private int lastHeatSuppliedTick = -9999;
 
@@ -46,7 +48,15 @@ public sealed class Building_Radiator : Building_HeatConsumer
     private float StandbyHeatRequiredPerSecond => HeatRequiredPerSecond * TemperatureControl.Props.lowPowerConsumptionFactor;
     internal bool IsHotAndSupplied => Spawned && IsSwitchedOn && HasWallSupport &&
         lastHeatSupplyFraction > 0.05f && Find.TickManager.TicksGame - lastHeatSuppliedTick <= 120;
-    internal bool IsActivelyHeating => IsHotAndSupplied && NeedsHeat();
+    internal bool IsActivelyHeating => IsHotAndSupplied && heating;
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref heating, "radiatorHeating");
+        Scribe_Values.Look(ref lastHeatSupplyFraction, "radiatorSupplyFraction");
+        Scribe_Values.Look(ref lastHeatSuppliedTick, "radiatorSupplyTick", -9999);
+    }
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -58,11 +68,14 @@ public sealed class Building_Radiator : Building_HeatConsumer
     {
         base.DeSpawn(mode);
         switchedOffOverlay = null;
+        ResetHeating();
     }
 
     protected override void ReceiveCompSignal(string signal)
     {
         base.ReceiveCompSignal(signal);
+        if (signal == CompFlickable.FlickedOffSignal)
+            ResetHeating();
         if (signal is CompFlickable.FlickedOnSignal or CompFlickable.FlickedOffSignal)
             UpdateSwitchedOffOverlay();
     }
@@ -89,36 +102,54 @@ public sealed class Building_Radiator : Building_HeatConsumer
         {
             if (!IsSwitchedOn || !HasWallSupport)
                 return 0f;
-            return NeedsHeat() ? HeatRequiredPerSecond : StandbyHeatRequiredPerSecond;
+            return heating ? HeatRequiredPerSecond : StandbyHeatRequiredPerSecond;
         }
     }
 
     internal override float RatedHeatDemand => IsSwitchedOn && HasWallSupport ? HeatRequiredPerSecond : 0f;
     internal override bool IsSwitchedOffForUI => !IsSwitchedOn;
     internal override bool IsMissingSupportForUI => !HasWallSupport;
-    internal override bool IsStandbyForUI => IsSwitchedOn && HasWallSupport && !NeedsHeat();
+    internal override bool IsStandbyForUI => IsSwitchedOn && HasWallSupport && !heating;
 
-    private bool NeedsHeat()
+    private void ResetHeating()
     {
+        heating = false;
+        lastHeatSupplyFraction = 0f;
+        lastHeatSuppliedTick = -9999;
+    }
+
+    internal void SampleHeatDemand()
+    {
+        // Only a full-power request from the intervening network tick can
+        // contribute heat. Standby and missed deliveries carry no energy.
+        previousSecondSupply = heating && GenTicks.TicksGame - lastHeatSuppliedTick == GenTicks.TicksPerRealSecond
+            ? lastHeatSupplyFraction : 0f;
         Room room = Position.GetRoom(Map);
-        return room != null && !room.UsesOutdoorTemperature &&
+        heating = IsSwitchedOn && HasWallSupport && room != null && !room.UsesOutdoorTemperature &&
             room.Temperature < Mathf.Min(TemperatureControl.TargetTemperature, 120f);
     }
 
     internal override void ReceiveHeat(float supplyFraction)
     {
-        if (!IsSwitchedOn || supplyFraction <= 0f)
+        if (!IsSwitchedOn)
             return;
 
-        lastHeatSupplyFraction = supplyFraction;
-        lastHeatSuppliedTick = Find.TickManager.TicksGame;
+        if (supplyFraction > 0f)
+        {
+            lastHeatSupplyFraction = supplyFraction;
+            lastHeatSuppliedTick = GenTicks.TicksGame;
+        }
 
-        if (!NeedsHeat())
+        if (!heating || !HeatingNetwork.IsRoomHeatingTick)
+            return;
+
+        float suppliedSeconds = previousSecondSupply + supplyFraction;
+        if (suppliedSeconds <= 0f)
             return;
 
         CompTempControl control = TemperatureControl;
         float efficiency = Mathf.InverseLerp(120f, 20f, AmbientTemperature);
-        float energy = control.Props.energyPerSecond * efficiency * supplyFraction;
+        float energy = control.Props.energyPerSecond * efficiency * suppliedSeconds;
         float change = GenTemperature.ControlTemperatureTempChange(Position, Map, energy, control.TargetTemperature);
         if (change > 0f)
             Position.GetRoom(Map).Temperature += change;

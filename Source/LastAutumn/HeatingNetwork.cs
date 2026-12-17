@@ -691,9 +691,14 @@ public sealed class HeatingNetwork : MapComponent
         return true;
     }
 
+    // Room equalization runs in MapPreTick at tick 7 mod 120. TickManager
+    // increments TicksGame before MapPostTick dispatches map components.
+    private const int AfterRoomEqualization = 8;
+    internal static bool IsRoomHeatingTick => GenTicks.TicksGame % 120 == AfterRoomEqualization;
+
     public override void MapComponentTick()
     {
-        if ((GenTicks.TicksGame + map.uniqueID) % GenTicks.TicksPerRealSecond != 0)
+        if (GenTicks.TicksGame % GenTicks.TicksPerRealSecond != AfterRoomEqualization)
             return;
 
         RebuildChangedNetworks();
@@ -721,6 +726,8 @@ public sealed class HeatingNetwork : MapComponent
             activeConsumers.Clear();
             foreach (Building_HeatConsumer consumer in network.Consumers)
             {
+                if (consumer is Building_Radiator radiator && IsRoomHeatingTick)
+                    radiator.SampleHeatDemand();
                 float demand = consumer.CurrentHeatDemand;
                 if (demand <= 0f)
                     continue;
