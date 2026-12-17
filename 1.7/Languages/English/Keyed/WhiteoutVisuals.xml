@@ -4,8 +4,8 @@
   <LastAutumn_SettingsWhiteoutHeader>Whiteout Weather Visuals</LastAutumn_SettingsWhiteoutHeader>
   <LastAutumn_SettingsWhiteoutIntensity>Whiteout visual intensity: {0}</LastAutumn_SettingsWhiteoutIntensity>
   <LastAutumn_SettingsWhiteoutIntensityDesc>Scales the opacity of the outdoor whiteout veil, horizontal blizzard streaks, and screen frost edge.</LastAutumn_SettingsWhiteoutIntensityDesc>
-  <LastAutumn_SettingsScreenFrost>Screen-edge ice crystals and thaw</LastAutumn_SettingsScreenFrost>
-  <LastAutumn_SettingsScreenFrostDesc>Growing crystals refract foreground snow, fade on zoom-in and melt near heat sources.</LastAutumn_SettingsScreenFrostDesc>
+  <LastAutumn_SettingsScreenFrost>Screen-edge frost and thaw</LastAutumn_SettingsScreenFrost>
+  <LastAutumn_SettingsScreenFrostDesc>Frost builds up along the screen edges, fades on zoom-in and melts near heat sources.</LastAutumn_SettingsScreenFrostDesc>
   <LastAutumn_SettingsGustShake>Peak gust camera micro-shake</LastAutumn_SettingsGustShake>
   <LastAutumn_SettingsGustShakeDesc>Adds a very subtle camera tremor during howling whiteout wind gusts (also respects RimWorld's screen shake setting).</LastAutumn_SettingsGustShakeDesc>
   <LastAutumn_SettingsSnowWall>Snow-wall arrival and retreat sweep</LastAutumn_SettingsSnowWall>

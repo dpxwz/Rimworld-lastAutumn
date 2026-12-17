@@ -22,22 +22,6 @@ float seed(vec2 cell)
     return fract((v.x + v.y) * v.z);
 }
 
-// Fold six arms into a single 30-degree sector, then grow paired side branches.
-float crystal(vec2 p, float growth, float aa)
-{
-    vec2 cell = floor(p);
-    float id = seed(cell);
-    vec2 q = fract(p) - 0.5 + (vec2(id, seed(cell + 7.3)) - 0.5) * 0.22;
-    float radius = length(q);
-    float angle = mod(atan(q.y, q.x) + id * 4.0, 1.047198) - 0.523599;
-    vec2 arm = radius * vec2(cos(angle), abs(sin(angle)));
-    float tip = (0.23 + 0.15 * id) * smoothstep(id * 0.48, 0.55 + id * 0.45, growth);
-    float branch = abs(mod(arm.x - arm.y * 0.57735 + 0.035, 0.07) - 0.035);
-    float dist = min(arm.y, max(branch, arm.y - (tip - arm.x) * 0.65));
-    return (1.0 - smoothstep(0.003, 0.009 + aa, dist)) *
-           (1.0 - smoothstep(tip * 0.82, tip + aa, radius)) * smoothstep(0.0, 0.08, tip);
-}
-
 void main()
 {
     float frostOpacity = clamp(u._FrostParams.x, 0.0, 1.2);
@@ -56,15 +40,7 @@ void main()
     float edgeBias = smoothstep(0.32, 1.15, length(centered));
     vec2 sUv = vUv * u._StreakPan.zw + u._StreakPan.xy;
     float edge = max(abs(centered.x), abs(centered.y));
-    float border = smoothstep(0.97 - growth * 0.23, 1.02, edge);
     vec2 p = vUv * vec2(u._Ice.z, 1.0) * 8.0;
-    float aa = max(fwidth(p.y), 0.002);
-    float ice = 0.0;
-    if (border > 0.0)
-    {
-        float g = growth * (0.65 + 0.45 * border);
-        ice = max(crystal(p, g, aa), 0.65 * crystal(p * 1.85 + 3.71, g, aa * 1.85)) * border;
-    }
     // Refract the two foreground layers, keeping map labels and controls undistorted.
     float melt = 0.0;
     float impact = 0.0;
@@ -82,7 +58,7 @@ void main()
         impact = (1.0 - smoothstep(0.01, 0.055, length(chip))) * (1.0 - smoothstep(0.0, 0.4, fract(age)))
             * smoothstep(0.68, 0.98, gust) * edgeBias;
     }
-    ice += melt * 0.55;
+    float ice = melt * 0.55;
     vec2 normal = clamp(vec2(dFdx(ice), dFdy(ice)) * 2.0, -1.0, 1.0);
     vec2 offset = normal * vec2(0.009 / u._Ice.z, 0.009);
     frost = texture(_MainTex, clamp(frostUv + offset, 0.0, 1.0));

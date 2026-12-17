@@ -4,8 +4,8 @@
   <LastAutumn_SettingsWhiteoutHeader>白幕天气画面特效</LastAutumn_SettingsWhiteoutHeader>
   <LastAutumn_SettingsWhiteoutIntensity>白幕视觉强度：{0}</LastAutumn_SettingsWhiteoutIntensity>
   <LastAutumn_SettingsWhiteoutIntensityDesc>调节室外白幕浓雾、横向暴风雪丝与屏幕边缘霜雾的整体不透明度。</LastAutumn_SettingsWhiteoutIntensityDesc>
-  <LastAutumn_SettingsScreenFrost>屏幕边缘冰晶与融霜</LastAutumn_SettingsScreenFrost>
-  <LastAutumn_SettingsScreenFrostDesc>六角冰晶逐渐生长并折射前景风雪。拉近镜头时淡出，靠近热源时融化。</LastAutumn_SettingsScreenFrostDesc>
+  <LastAutumn_SettingsScreenFrost>屏幕边缘结霜与融霜</LastAutumn_SettingsScreenFrost>
+  <LastAutumn_SettingsScreenFrostDesc>屏幕边缘逐渐结霜。拉近镜头时淡出，靠近热源时融化。</LastAutumn_SettingsScreenFrostDesc>
   <LastAutumn_SettingsGustShake>强阵风镜头微颤</LastAutumn_SettingsGustShake>
   <LastAutumn_SettingsGustShakeDesc>在狂风阵风峰值期间触发极轻微的镜头微颤（同时遵循原版屏幕震动强度设置）。</LastAutumn_SettingsGustShakeDesc>
   <LastAutumn_SettingsSnowWall>白幕“雪墙横扫”入场与退散演出</LastAutumn_SettingsSnowWall>
