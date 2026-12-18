@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="ImmunityGainSpeedFactor" and not(parts)]</xpath>
+    <value><parts /></value>
+    <success>Always</success>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="Comfort" or defName="BedRestEffectiveness" or defName="ImmunityGainSpeedFactor" or defName="SurgerySuccessChanceFactor" or parts/li[@Class="StatPart_WorkTableTemperature"]]/parts</xpath>
+    <value>
+      <li Class="LastAutumn.StatPart_Freezing"><priority>-100</priority></li>
+    </value>
+  </Operation>
+</Patch>
