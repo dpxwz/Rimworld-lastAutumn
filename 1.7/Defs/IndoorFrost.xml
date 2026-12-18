@@ -1,0 +1,13 @@
+<Defs>
+  <ShaderDef>
+    <defName>LastAutumn_IndoorFrost</defName>
+    <shaderProgram>
+      <vertexShaderFileName>MapWorldUV.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>IndoorFrost.frag.glsl</fragmentShaderFileName>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <renderQueue>2403</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

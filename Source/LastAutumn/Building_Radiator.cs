@@ -61,11 +61,13 @@ public sealed class Building_Radiator : Building_HeatConsumer
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
+        map.GetComponent<MapComponent_IndoorFrost>().Radiators.Add(this);
         UpdateSwitchedOffOverlay();
     }
 
     public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
     {
+        Map.GetComponent<MapComponent_IndoorFrost>().Radiators.Remove(this);
         base.DeSpawn(mode);
         switchedOffOverlay = null;
         ResetHeating();
