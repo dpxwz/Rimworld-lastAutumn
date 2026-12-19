@@ -5,12 +5,18 @@
     <shaderProgram>
       <vertexShaderFileName>WhiteoutWorld.vert.glsl</vertexShaderFileName>
       <fragmentShaderFileName>FlareCore.frag.glsl</fragmentShaderFileName>
+      <flipTextureST>false</flipTextureST>
       <blendMode>Additive</blendMode>
       <depthWrite>false</depthWrite>
       <!-- Keep the incandescent center visible after the whiteout screen pass (3250). -->
       <renderQueue>3260</renderQueue>
     </shaderProgram>
   </ShaderDef>
+
+  <ShaderTypeDef>
+    <defName>LastAutumn_FlareCore</defName>
+    <shaderPath>Map/LastAutumn_FlareCore</shaderPath>
+  </ShaderTypeDef>
 
   <ThingDef>
     <defName>LastAutumn_IlluminationFlare</defName>
@@ -68,6 +74,7 @@
       <color>(255,155,85)</color>
     </graphicData>
     <generateCommonality>0</generateCommonality>
+    <smeltable>false</smeltable>
     <relicChance>0</relicChance>
     <tradeability>None</tradeability>
     <statBases>
