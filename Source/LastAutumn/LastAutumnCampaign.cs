@@ -77,6 +77,13 @@ public enum Project144BetrayalFlag
     BetrayedRebels
 }
 
+public enum FactionPowerShift
+{
+    Weakened = -1,
+    Normal = 0,
+    Empowered = 1
+}
+
 public sealed class LastAutumnCampaign : GameComponent
 {
     private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
@@ -173,10 +180,11 @@ public sealed class LastAutumnCampaign : GameComponent
     private Project144WorldOutcome project144WorldOutcome;
     private Project144ResolutionKind project144ResolutionKind;
     private Project144BetrayalFlag project144BetrayalFlag;
-    private bool project144KingdomAmbushDestroyed;
-    private bool project144RebelMainForceCrippled;
+    private FactionPowerShift project144KingdomPowerShift = FactionPowerShift.Normal;
+    private FactionPowerShift project144RebelPowerShift = FactionPowerShift.Normal;
     private bool project144PlayerViolatedHoldFire;
     private bool project144DowngradedByPostVictoryHostility;
+    private bool kingdomPermanentlyHostileToPlayer;
     private bool rebelPermanentlyHostileToPlayer;
     private bool whoIsTheMoleTriggered;
     private bool whoIsTheMoleRetired;
@@ -288,8 +296,8 @@ public sealed class LastAutumnCampaign : GameComponent
     public Project144WorldOutcome Project144WorldOutcome => project144WorldOutcome;
     public Project144ResolutionKind Project144ResolutionKind => project144ResolutionKind;
     public Project144BetrayalFlag Project144BetrayalFlag => project144BetrayalFlag;
-    public bool Project144KingdomAmbushDestroyed => project144KingdomAmbushDestroyed;
-    public bool Project144RebelMainForceCrippled => project144RebelMainForceCrippled;
+    public FactionPowerShift Project144KingdomPowerShift => project144KingdomPowerShift;
+    public FactionPowerShift Project144RebelPowerShift => project144RebelPowerShift;
     public bool Project144PlayerViolatedHoldFire => project144PlayerViolatedHoldFire;
     public bool Project144DowngradedByPostVictoryHostility => project144DowngradedByPostVictoryHostility;
     public Project144EndgameTrack EffectiveProject144EndgameTrack
@@ -303,6 +311,7 @@ public sealed class LastAutumnCampaign : GameComponent
             return project144EndgameTrack;
         }
     }
+    internal bool KingdomPermanentlyHostileToPlayer => kingdomPermanentlyHostileToPlayer;
     internal bool RebelPermanentlyHostileToPlayer => rebelPermanentlyHostileToPlayer;
 
     // Main rebel chain unlocks in linear order; Switch the Prince unlocks as a parallel side branch
@@ -794,8 +803,8 @@ public sealed class LastAutumnCampaign : GameComponent
         project144WorldOutcome = Project144WorldOutcome.Unknown;
         project144ResolutionKind = Project144ResolutionKind.None;
         project144BetrayalFlag = Project144BetrayalFlag.None;
-        project144KingdomAmbushDestroyed = false;
-        project144RebelMainForceCrippled = false;
+        project144KingdomPowerShift = FactionPowerShift.Normal;
+        project144RebelPowerShift = FactionPowerShift.Normal;
         project144PlayerViolatedHoldFire = false;
         project144DowngradedByPostVictoryHostility = false;
     }
@@ -900,8 +909,10 @@ public sealed class LastAutumnCampaign : GameComponent
             return;
         }
 
-        // Entry B explicit decline: close quest, send aftermath briefing, settle Neutral + KingdomWon + DeclinedByPlayer.
+        // Entry B explicit decline: close quest, lock Kingdom permanently hostile, send aftermath briefing,
+        // settle Rebel track (unless rebels are already hostile) + KingdomWon + DeclinedByPlayer.
         declinedPart.SilentCloseWithoutSettlement();
+        LockKingdomPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
 
         Find.LetterStack?.ReceiveLetter(
             "LastAutumn_Project144DeclinedEntryBLabel".Translate(),
@@ -912,11 +923,11 @@ public sealed class LastAutumnCampaign : GameComponent
             quest: declinedPart.quest);
 
         SettleProject144Outcome(
-            Project144EndgameTrack.Neutral,
+            RebelsAreHostile ? Project144EndgameTrack.Neutral : Project144EndgameTrack.Rebel,
             Project144WorldOutcome.KingdomWon,
             Project144ResolutionKind.DeclinedByPlayer,
             Project144BetrayalFlag.None,
-            Project144RouteMode.None);
+            Project144RouteMode.RebelAssault);
     }
 
     private QuestPart_Project144Raid FindPendingProject144Part(Project144RouteMode expectedRoute)
@@ -1110,7 +1121,6 @@ public sealed class LastAutumnCampaign : GameComponent
         Project144ResolutionKind resolutionKind,
         Project144BetrayalFlag betrayalFlag,
         Project144RouteMode chosenRoute,
-        bool kingdomAmbushDestroyed = false,
         bool playerViolatedHoldFire = false)
     {
         if (project144Resolved)
@@ -1123,11 +1133,51 @@ public sealed class LastAutumnCampaign : GameComponent
         project144WorldOutcome = worldOutcome;
         project144ResolutionKind = resolutionKind;
         project144BetrayalFlag = betrayalFlag;
-        project144KingdomAmbushDestroyed = kingdomAmbushDestroyed ||
-            resolutionKind == Project144ResolutionKind.VictoryC1_Full;
-        project144RebelMainForceCrippled = worldOutcome == Project144WorldOutcome.KingdomWon;
+        (project144KingdomPowerShift, project144RebelPowerShift) =
+            ResolveProject144PowerShifts(chosenRoute, resolutionKind);
         if (playerViolatedHoldFire)
             project144PlayerViolatedHoldFire = true;
+    }
+
+    internal static (FactionPowerShift kingdom, FactionPowerShift rebels) ResolveProject144PowerShifts(
+        Project144RouteMode chosenRoute,
+        Project144ResolutionKind resolutionKind)
+    {
+        switch (resolutionKind)
+        {
+            case Project144ResolutionKind.VictoryA:
+            case Project144ResolutionKind.VictoryC2:
+            case Project144ResolutionKind.DeclinedByPlayer:
+            case Project144ResolutionKind.SkippedEntryD:
+            case Project144ResolutionKind.ExpiredChapter5:
+            case Project144ResolutionKind.CancelledPreEntryHostility:
+            case Project144ResolutionKind.FailedRebelsWiped:
+                return (FactionPowerShift.Empowered, FactionPowerShift.Weakened);
+
+            case Project144ResolutionKind.VictoryB:
+            case Project144ResolutionKind.VictoryC1_Full:
+            case Project144ResolutionKind.FailedDefendersWiped:
+                return (FactionPowerShift.Weakened, FactionPowerShift.Empowered);
+
+            case Project144ResolutionKind.VictoryC1_Premature:
+                return (FactionPowerShift.Normal, FactionPowerShift.Empowered);
+
+            case Project144ResolutionKind.FailedTowerDestroyed:
+                return (FactionPowerShift.Weakened, FactionPowerShift.Weakened);
+
+            case Project144ResolutionKind.FailedAbandoned:
+                return chosenRoute is Project144RouteMode.KingdomAmbush or Project144RouteMode.BetrayRebels
+                    ? (FactionPowerShift.Weakened, FactionPowerShift.Empowered)
+                    : (FactionPowerShift.Empowered, FactionPowerShift.Weakened);
+
+            case Project144ResolutionKind.FailedFriendlyHostile:
+                return chosenRoute is Project144RouteMode.KingdomAmbush or Project144RouteMode.BetrayRebels
+                    ? (FactionPowerShift.Normal, FactionPowerShift.Weakened)
+                    : (FactionPowerShift.Empowered, FactionPowerShift.Weakened);
+
+            default:
+                return (FactionPowerShift.Normal, FactionPowerShift.Normal);
+        }
     }
 
     internal void MarkProject144HoldFireViolated()
@@ -1165,12 +1215,47 @@ public sealed class LastAutumnCampaign : GameComponent
             $"WorldOutcome: {project144WorldOutcome}\n" +
             $"ResolutionKind: {project144ResolutionKind}\n" +
             $"BetrayalFlag: {project144BetrayalFlag}\n" +
-            $"KingdomAmbushDestroyed: {project144KingdomAmbushDestroyed}\n" +
-            $"RebelMainForceCrippled: {project144RebelMainForceCrippled}\n" +
+            $"KingdomPowerShift: {project144KingdomPowerShift}\n" +
+            $"RebelPowerShift: {project144RebelPowerShift}\n" +
             $"PlayerViolatedHoldFire: {project144PlayerViolatedHoldFire}\n" +
             $"DowngradedByPostVictoryHostility: {project144DowngradedByPostVictoryHostility}\n" +
-            $"KingdomIsHostile: {KingdomIsHostile}\n" +
+            $"KingdomIsHostile: {KingdomIsHostile} (PermLocked={kingdomPermanentlyHostileToPlayer})\n" +
             $"RebelsAreHostile: {RebelsAreHostile} (PermLocked={rebelPermanentlyHostileToPlayer})";
+    }
+
+    internal void LockKingdomPermanentlyHostileToPlayer(HistoryEventDef reason = null)
+    {
+        Faction kingdom = GetOrCreateKingdom();
+        if (kingdom != null && !kingdom.IsPlayer && Faction.OfPlayer != null)
+        {
+            // Trigger vanilla hostility transition & notifications before locking goodwill changes.
+            if (!kingdomPermanentlyHostileToPlayer && !kingdom.HostileTo(Faction.OfPlayer))
+            {
+                Faction.OfPlayer.TryAffectGoodwillWith(
+                    kingdom,
+                    -QuestNode_Project144Raid.RadioExposedKingdomGoodwillPenalty,
+                    canSendMessage: true,
+                    canSendHostilityLetter: true,
+                    reason: reason);
+                if (!kingdom.HostileTo(Faction.OfPlayer))
+                {
+                    Faction.OfPlayer.TryAffectGoodwillWith(
+                        kingdom,
+                        -QuestNode_Project144Raid.RadioExposedKingdomGoodwillPenalty,
+                        canSendMessage: false,
+                        canSendHostilityLetter: false,
+                        reason: reason);
+                }
+            }
+            else if (reason != null && !kingdomPermanentlyHostileToPlayer)
+            {
+                Find.HistoryEventsManager?.RecordEvent(new HistoryEvent(reason));
+            }
+        }
+
+        kingdomPermanentlyHostileToPlayer = true;
+        if (kingdom != null && Faction.OfPlayer != null)
+            PermanentEnemyFactions.EnforceHostileRelation(kingdom, Faction.OfPlayer);
     }
 
     internal void LockRebelsPermanentlyHostileToPlayer(HistoryEventDef reason = null)
@@ -1799,10 +1884,11 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref project144WorldOutcome, "project144WorldOutcome", Project144WorldOutcome.Unknown);
         Scribe_Values.Look(ref project144ResolutionKind, "project144ResolutionKind", Project144ResolutionKind.None);
         Scribe_Values.Look(ref project144BetrayalFlag, "project144BetrayalFlag", Project144BetrayalFlag.None);
-        Scribe_Values.Look(ref project144KingdomAmbushDestroyed, "project144KingdomAmbushDestroyed");
-        Scribe_Values.Look(ref project144RebelMainForceCrippled, "project144RebelMainForceCrippled");
+        Scribe_Values.Look(ref project144KingdomPowerShift, "project144KingdomPowerShift", FactionPowerShift.Normal);
+        Scribe_Values.Look(ref project144RebelPowerShift, "project144RebelPowerShift", FactionPowerShift.Normal);
         Scribe_Values.Look(ref project144PlayerViolatedHoldFire, "project144PlayerViolatedHoldFire");
         Scribe_Values.Look(ref project144DowngradedByPostVictoryHostility, "project144DowngradedByPostVictoryHostility");
+        Scribe_Values.Look(ref kingdomPermanentlyHostileToPlayer, "kingdomPermanentlyHostileToPlayer");
         Scribe_Values.Look(ref rebelPermanentlyHostileToPlayer, "rebelPermanentlyHostileToPlayer");
         Scribe_Values.Look(ref whoIsTheMoleTriggered, "whoIsTheMoleTriggered");
         Scribe_Values.Look(ref whoIsTheMoleRetired, "whoIsTheMoleRetired");
@@ -1996,7 +2082,7 @@ public sealed class LastAutumnCampaign : GameComponent
             EnsureRebelGoodwillEnabled(FindRebelFaction());
         }
 
-        if (rebelPermanentlyHostileToPlayer)
+        if (rebelPermanentlyHostileToPlayer || kingdomPermanentlyHostileToPlayer)
             PermanentEnemyFactions.EnforceAllHostileRelations();
 
         if (currentChapter?.number >= 5)

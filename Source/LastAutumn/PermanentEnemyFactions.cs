@@ -33,9 +33,27 @@ public sealed class PermanentEnemyFactions : DefModExtension
         return (a.IsPlayer && b.def == rebelDef) || (b.IsPlayer && a.def == rebelDef);
     }
 
+    internal static bool IsKingdomLockedHostileToPlayer(Faction a, Faction b)
+    {
+        if (a == null || b == null || a == b)
+            return false;
+
+        if (!(Current.Game?.GetComponent<LastAutumnCampaign>()?.KingdomPermanentlyHostileToPlayer == true))
+            return false;
+
+        FactionDef kingdomDef = LastAutumnDefs.Rakinia
+            ?? DefDatabase<FactionDef>.GetNamedSilentFail("Rakinia");
+        if (kingdomDef == null)
+            return false;
+
+        return (a.IsPlayer && b.def == kingdomDef) || (b.IsPlayer && a.def == kingdomDef);
+    }
+
     internal static bool ArePermanentlyHostile(Faction a, Faction b) =>
         a != null && b != null && a != b &&
-        (ArePermanentlyHostile(a.def, b.def) || IsRebelLockedHostileToPlayer(a, b));
+        (ArePermanentlyHostile(a.def, b.def) ||
+         IsRebelLockedHostileToPlayer(a, b) ||
+         IsKingdomLockedHostileToPlayer(a, b));
 
     private static bool HasPermanentEnemy(FactionDef source, FactionDef target)
     {

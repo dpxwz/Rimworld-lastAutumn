@@ -569,7 +569,6 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
             Project144ResolutionKind.VictoryA,
             Project144BetrayalFlag.None,
             Project144RouteMode.KingdomAmbush,
-            kingdomAmbushDestroyed: false,
             playerViolatedHoldFire: violatedHoldFire);
 
         string textKey = violatedHoldFire
@@ -657,7 +656,6 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
             resolution,
             Project144BetrayalFlag.BetrayedKingdom,
             Project144RouteMode.BetrayKingdom,
-            kingdomAmbushDestroyed: !prematureBetrayal,
             playerViolatedHoldFire: violatedHoldFire);
 
         string labelKey = prematureBetrayal
@@ -726,7 +724,8 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
         string textKey,
         GlobalTargetInfo? lookTarget,
         bool allowReform,
-        bool violatedHoldFire = false)
+        bool violatedHoldFire = false,
+        bool c1TurnedOnKingdom = false)
     {
         if (site != null)
         {
@@ -743,16 +742,32 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
         Faction resolvedRebels = rebels ?? LastAutumnCampaign.FindRebelFaction();
 
         int appliedPenalty = 0;
+        bool isC1PreBetrayalFailure = routeMode == Project144RouteMode.BetrayKingdom &&
+                                      !c1TurnedOnKingdom &&
+                                      !LastAutumnCampaign.KingdomIsHostile;
         Faction relatedFaction = IsKingdomAlignedRoute ? resolvedKingdom : resolvedRebels;
 
-        if (routeMode == Project144RouteMode.BetrayRebels &&
-            resolutionKind == Project144ResolutionKind.FailedDefendersWiped)
+        // Enforce deterministic permanent hostility locks on settlement to close all Chapter 5 branch loopholes.
+        switch (routeMode)
         {
-            // Spec § 8.2: C2 defenders wiped -> rebels permanently hostile + Kingdom goodwill -30.
-            campaign?.LockRebelsPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_Project144BetrayedRebelsHostile);
+            case Project144RouteMode.KingdomAmbush:
+            case Project144RouteMode.BetrayRebels:
+                campaign?.LockRebelsPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_Project144BetrayedRebelsHostile);
+                break;
+
+            case Project144RouteMode.RebelAssault:
+                campaign?.LockKingdomPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
+                break;
+
+            case Project144RouteMode.BetrayKingdom:
+                if (isC1PreBetrayalFailure)
+                    campaign?.LockRebelsPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_Project144BetrayedRebelsHostile);
+                else
+                    campaign?.LockKingdomPermanentlyHostileToPlayer(LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
+                break;
         }
 
-        if (resolutionKind != Project144ResolutionKind.FailedFriendlyHostile)
+        if (resolutionKind != Project144ResolutionKind.FailedFriendlyHostile && !isC1PreBetrayalFailure)
         {
             int penaltyAmount = ResolveFailurePenaltyAmount(routeMode, resolutionKind);
             if (penaltyAmount > 0)
@@ -774,13 +789,25 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
             }
         }
 
+        Project144EndgameTrack endgameTrack = routeMode switch
+        {
+            Project144RouteMode.KingdomAmbush or Project144RouteMode.BetrayRebels =>
+                !LastAutumnCampaign.KingdomIsHostile ? Project144EndgameTrack.Kingdom : Project144EndgameTrack.Neutral,
+            Project144RouteMode.RebelAssault =>
+                !LastAutumnCampaign.RebelsAreHostile ? Project144EndgameTrack.Rebel : Project144EndgameTrack.Neutral,
+            Project144RouteMode.BetrayKingdom =>
+                isC1PreBetrayalFailure
+                    ? (!LastAutumnCampaign.KingdomIsHostile ? Project144EndgameTrack.Kingdom : Project144EndgameTrack.Neutral)
+                    : (!LastAutumnCampaign.RebelsAreHostile ? Project144EndgameTrack.Rebel : Project144EndgameTrack.Neutral),
+            _ => Project144EndgameTrack.Neutral
+        };
+
         campaign?.SettleProject144Outcome(
-            Project144EndgameTrack.Neutral,
+            endgameTrack,
             worldOutcome,
             resolutionKind,
             CurrentBetrayalFlag,
             routeMode,
-            kingdomAmbushDestroyed: false,
             playerViolatedHoldFire: violatedHoldFire);
 
         Find.LetterStack?.ReceiveLetter(
@@ -822,28 +849,8 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
 
     private void EnsureKingdomHostileAfterRebelVictory()
     {
-        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.GetOrCreateKingdom();
-        if (resolvedKingdom == null || resolvedKingdom.IsPlayer || Faction.OfPlayer == null)
-            return;
-
-        if (!resolvedKingdom.HostileTo(Faction.OfPlayer))
-        {
-            Faction.OfPlayer.TryAffectGoodwillWith(
-                resolvedKingdom,
-                -QuestNode_Project144Raid.RadioExposedKingdomGoodwillPenalty,
-                canSendMessage: true,
-                canSendHostilityLetter: true,
-                reason: LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
-            if (!resolvedKingdom.HostileTo(Faction.OfPlayer))
-            {
-                Faction.OfPlayer.TryAffectGoodwillWith(
-                    resolvedKingdom,
-                    -QuestNode_Project144Raid.RadioExposedKingdomGoodwillPenalty,
-                    canSendMessage: false,
-                    canSendHostilityLetter: false,
-                    reason: LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
-            }
-        }
+        Current.Game?.GetComponent<LastAutumnCampaign>()?.LockKingdomPermanentlyHostileToPlayer(
+            LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
     }
 
     private static void DropRebelVictorySupplyPack(bool isRichC1Pack)
@@ -1900,7 +1907,8 @@ public sealed class MapComponent_Project144Raid : MapComponent
                 "LastAutumn_Project144FailRebelsHostileText",
                 ResolvePrimaryLookTarget(),
                 allowReform: true,
-                violatedHoldFire: playerViolatedHoldFire);
+                violatedHoldFire: playerViolatedHoldFire,
+                c1TurnedOnKingdom: c1PrematureBetrayal || secondRebelWaveSpawned);
             return true;
         }
 
@@ -2086,7 +2094,8 @@ public sealed class MapComponent_Project144Raid : MapComponent
                         "LastAutumn_Project144FailRebelsWipedText",
                         ResolvePrimaryLookTarget(),
                         allowReform: true,
-                        violatedHoldFire: playerViolatedHoldFire);
+                        violatedHoldFire: playerViolatedHoldFire,
+                        c1TurnedOnKingdom: true);
                     return true;
                 }
 
@@ -2149,6 +2158,13 @@ public sealed class MapComponent_Project144Raid : MapComponent
         rebelAssaultTick = ticks + prepDelay;
 
         GetQuestPart()?.NotifySiteMapEntered();
+
+        // Route A immediately locks the rebels permanently hostile upon entering Project 144.
+        if (routeMode == Project144RouteMode.KingdomAmbush)
+        {
+            Current.Game?.GetComponent<LastAutumnCampaign>()?.LockRebelsPermanentlyHostileToPlayer(
+                LastAutumnDefs.LastAutumn_Project144BetrayedRebelsHostile);
+        }
 
         string labelKey;
         string textKey;
@@ -2447,26 +2463,8 @@ public sealed class MapComponent_Project144Raid : MapComponent
 
     private void ForceKingdomGoodwillDropOnExposure()
     {
-        Faction fac = Kingdom;
-        if (fac == null || fac.IsPlayer || Faction.OfPlayer == null || fac.HostileTo(Faction.OfPlayer))
-            return;
-
-        Faction.OfPlayer.TryAffectGoodwillWith(
-            fac,
-            -QuestNode_Project144Raid.RadioExposedKingdomGoodwillPenalty,
-            canSendMessage: true,
-            canSendHostilityLetter: true,
-            reason: LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
-
-        if (!fac.HostileTo(Faction.OfPlayer))
-        {
-            Faction.OfPlayer.TryAffectGoodwillWith(
-                fac,
-                -QuestNode_Project144Raid.RadioExposedKingdomGoodwillPenalty,
-                canSendMessage: false,
-                canSendHostilityLetter: false,
-                reason: LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
-        }
+        Current.Game?.GetComponent<LastAutumnCampaign>()?.LockKingdomPermanentlyHostileToPlayer(
+            LastAutumnDefs.LastAutumn_Project144ReinforcementsTriggered);
     }
 
     private void SpawnKingdomTunnelSpawner()
@@ -2716,7 +2714,7 @@ public sealed class MapComponent_Project144Raid : MapComponent
             return;
 
         outcomeSettled = true;
-        Project144WorldOutcome worldOutcome = routeMode == Project144RouteMode.KingdomAmbush
+        Project144WorldOutcome worldOutcome = routeMode is Project144RouteMode.KingdomAmbush or Project144RouteMode.BetrayRebels
             ? Project144WorldOutcome.RebelsWon
             : Project144WorldOutcome.KingdomWon;
         string textKey = routeMode is Project144RouteMode.KingdomAmbush or Project144RouteMode.BetrayRebels
@@ -2730,7 +2728,8 @@ public sealed class MapComponent_Project144Raid : MapComponent
             textKey,
             map.Parent != null ? (GlobalTargetInfo?)new GlobalTargetInfo(map.Parent) : null,
             allowReform: false,
-            violatedHoldFire: playerViolatedHoldFire);
+            violatedHoldFire: playerViolatedHoldFire,
+            c1TurnedOnKingdom: c1PrematureBetrayal || secondRebelWaveSpawned);
     }
 
     internal Pawn FindNearestHostileForDefender(Pawn searcher)
