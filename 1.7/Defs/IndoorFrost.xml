@@ -10,4 +10,15 @@
       <renderQueue>2403</renderQueue>
     </shaderProgram>
   </ShaderDef>
+  <ShaderDef>
+    <defName>LastAutumn_IndoorIcicles</defName>
+    <shaderProgram>
+      <vertexShaderFileName>MapWorldUV.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>IndoorIcicles.frag.glsl</fragmentShaderFileName>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <renderQueue>2901</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
 </Defs>

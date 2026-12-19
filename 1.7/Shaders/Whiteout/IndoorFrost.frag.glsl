@@ -23,18 +23,12 @@ float field(vec2 p)
                mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
 }
 
-// A tapered spine with paired oblique barbs. Fade detail at strategic zoom.
-float fern(vec2 p, float aa)
+// Small rooms should still have an exposed center before deep freeze.
+// The wall field saturates at 4 tiles, so the final stage reaches large halls too.
+float spread(float f)
 {
-    vec2 id = floor(p);
-    vec2 q = fract(p) - .5;
-    q.x *= hash(id) < .5 ? -1.0 : 1.0;
-    q.x += q.y * .42;
-    float width = max(0.0, .23 - abs(q.y) * .55);
-    float rib = abs(fract((q.y - abs(q.x) * .83) * 6.0) - .5) / 6.0;
-    float line = min(abs(q.x), max(rib, abs(q.x) - width));
-    return (1.0 - smoothstep(.009, .019 + aa, line)) *
-           (1.0 - smoothstep(.27, .43, abs(q.y))) * step(.42, hash(id + 13.0));
+    return .85 * f + 1.35 * max(0.0, f - .20) + .95 * max(0.0, f - .45)
+         + 8.65 * max(0.0, f - .75);
 }
 
 void main()
@@ -42,33 +36,33 @@ void main()
     float f = vColor.r;
     float d = vColor.g * 4.0;
     float pixel = max(fwidth(vUv.x), fwidth(vUv.y));
-    float detail = 1.0 - smoothstep(.025, .09, pixel);
-    float reach = 4.85 * f * f - .055;
-    if (f < .01 || d > reach + .78) discard;
+    float detail = 1.0 - smoothstep(.022, .085, pixel);
+    float reach = spread(f);
+    if (f < .01 || d > reach + .72) discard;
 
-    vec2 p = vUv;
-    float patches = field(p * 1.23);
-    float grain = field(p * 5.4);
-    float edge = reach - d + (patches - .5) * .83 + (grain - .5) * .36;
-    float branches = fern(mat2(.8, -.6, .6, .8) * p * 1.46, pixel) * detail;
-    float cover = smoothstep(-.10, .11, edge + .18 * branches) * smoothstep(.01, .17, f);
-    float thick = smoothstep(.45, 1.0, f);
-    float rim = 1.0 - smoothstep(.02, .36, d);
-    float fleck = smoothstep(.64, .70, grain * .65 + patches * .35);
-    vec3 col = mix(vec3(.87,.91,.89), vec3(.51,.68,.76), thick);
-    float alpha = .24 + .16 * f + .11 * rim + .06 * fleck;
-    float highlight = .43 * rim + .23 * fleck + .72 * branches;
-
-    // Broken angular seams in the deepest ice only.
-    if (f > .75 && detail > .0)
+    // Rotate the fields independently so the banks don't follow the tile grid.
+    vec2 p = mat2(.8, -.6, .6, .8) * vUv;
+    float drift = field(p * 1.52);
+    vec2 q = mat2(.96, .28, -.28, .96) * p + vec2(drift, -drift) * .19;
+    float grain = field(q * 5.8);
+    float edge = reach - d + .65 * (drift - .5) + .31 * (grain - .5);
+    float rim = 1.0 - smoothstep(.0, .38, d);
+    float deep = smoothstep(.75, 1.0, f);
+    float fringe = max(rim, (1.0 - smoothstep(.0, .34, abs(edge))) * (1.0 - deep));
+    float crystal = 0.0;
+    if (fringe * detail > .01)
     {
-        vec2 q = mat2(.94, -.34, .34, .94) * p + .16 * (grain - .5);
-        float seam = abs(fract(q.x * .54 + .32 * abs(fract(q.y * .72) - .5)) - .5);
-        float crack = (1.0 - smoothstep(.005, .012 + pixel * .5, seam))
-                    * smoothstep(.47, .69, patches) * detail * smoothstep(.75, 1.0, f);
-        highlight += crack;
-        alpha += .22 * crack;
+        // Thin intersecting ice grains confined to the advancing edge and wall foot.
+        float a = field(p * vec2(10.0, 31.0) + grain * 1.3);
+        float b = field(q * vec2(33.0, 11.0) - grain * 1.5);
+        crystal = smoothstep(.60, .82, max(a, b)) * fringe * detail;
     }
-    col = mix(col, vec3(.94,.97,.96), min(1.0, highlight));
-    outColor = vec4(col, cover * min(.64, alpha + .15 * branches)) * uMaterial._Color;
+    float cover = smoothstep(-.105, .13, edge + .06 * crystal) * smoothstep(.01, .19, f);
+    float bank = smoothstep(.36, .76, drift * .65 + grain * .35);
+    // Keep the center translucent and blue under the vanilla warm lighting pass.
+    vec3 col = mix(vec3(.32, .71, 1.0), vec3(.15, .53, .93), smoothstep(.20, 1.0, f));
+    float light = .15 * bank + .18 * rim + .09 * fringe + .39 * crystal;
+    col = mix(col, vec3(.70, .92, 1.0), min(1.0, light));
+    float alpha = .28 + .185 * f + .065 * deep + .075 * bank + .115 * rim + .16 * crystal;
+    outColor = vec4(col, cover * min(.73, alpha)) * uMaterial._Color;
 }

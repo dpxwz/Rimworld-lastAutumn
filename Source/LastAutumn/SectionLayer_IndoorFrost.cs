@@ -9,7 +9,8 @@ public sealed class SectionLayer_IndoorFrost : SectionLayer
 {
     private static readonly Material Floor = new(ShaderDatabase.LoadShader("LastAutumn_IndoorFrost"))
         { color = Color.white };
-    private static readonly Material Ice = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Transparent, Color.white);
+    private static readonly Material Ice = new(ShaderDatabase.LoadShader("LastAutumn_IndoorIcicles"))
+        { color = Color.white };
     private const int Side = Section.Size + 1;
     private readonly int sx, sz;
     private MapComponent_IndoorFrost frost;
@@ -140,44 +141,33 @@ public sealed class SectionLayer_IndoorFrost : SectionLayer
                 floor.tris.Add(start + 4);
             }
 
-            if (value > 2700 && Wall(c + IntVec3.North))
-                HangIce(ice ??= GetSubMesh(Ice), c, (value - 2700) / 3300f);
+            if ((nw.r > 115 || ne.r > 115) && Wall(c + IntVec3.North))
+                HangIce(ice ??= GetSubMesh(Ice), c, nw.r, ne.r);
         }
         FinalizeMesh(MeshParts.All);
         RefreshSubMeshBounds();
     }
 
-    private static void HangIce(LayerSubMesh mesh, IntVec3 c, float growth)
+    // One quad per wall segment. Shared end samples keep the ice lip continuous
+    // when a radiator clears just part of a wall, even across section boundaries.
+    private static void HangIce(LayerSubMesh mesh, IntVec3 c, byte left, byte right)
     {
+        int start = mesh.verts.Count;
         float y = AltitudeLayer.BuildingOnTop.AltitudeFor();
-        uint seed = (uint)(c.x * 73856093 ^ c.z * 19349663);
-        for (int k = 0; k < 5; k++)
-        {
-            seed = unchecked(seed * 1664525u + 1013904223u);
-            if ((seed >> 24) > 100 + growth * 125) continue;
-            float x = c.x + .1f + .2f * k + ((seed & 15) - 7f) * .004f;
-            float z = c.z + 1.055f;
-            float length = (.23f + ((seed >> 8) & 31) * .011f) * Mathf.Sqrt(growth);
-            float width = .042f + length * .07f;
-            byte alpha = (byte)(235 * Mathf.Min(1f, growth * 4f));
-            // Dark rim, blue shadow and a narrow lit facet.
-            Triangle(width + .017f, length + .028f, new Color32(49, 62, 71, alpha));
-            Triangle(width, length, new Color32(149, 184, 201, alpha));
-            Triangle(width * .48f, length * .79f, new Color32(228, 242, 243, alpha));
-
-            void Triangle(float half, float height, Color32 color)
-            {
-                int i = mesh.verts.Count;
-                mesh.verts.Add(new Vector3(x - half, y, z));
-                mesh.verts.Add(new Vector3(x + half, y, z));
-                mesh.verts.Add(new Vector3(x - .013f, y, z - height));
-                for (int j = 0; j < 3; j++)
-                {
-                    mesh.tris.Add(i + j);
-                    mesh.colors.Add(color);
-                    mesh.uvs.Add(Vector3.zero);
-                }
-            }
-        }
+        float top = c.z + 1.055f;
+        mesh.verts.Add(new Vector3(c.x, y, top - .75f));
+        mesh.verts.Add(new Vector3(c.x, y, top));
+        mesh.verts.Add(new Vector3(c.x + 1, y, top));
+        mesh.verts.Add(new Vector3(c.x + 1, y, top - .75f));
+        mesh.colors.Add(new Color32(left, 255, 0, 255));
+        mesh.colors.Add(new Color32(left, 0, 0, 255));
+        mesh.colors.Add(new Color32(right, 0, 0, 255));
+        mesh.colors.Add(new Color32(right, 255, 0, 255));
+        mesh.tris.Add(start);
+        mesh.tris.Add(start + 1);
+        mesh.tris.Add(start + 2);
+        mesh.tris.Add(start);
+        mesh.tris.Add(start + 2);
+        mesh.tris.Add(start + 3);
     }
 }
