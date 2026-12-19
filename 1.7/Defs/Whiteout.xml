@@ -13,7 +13,7 @@
     <letterDef>ThreatBig</letterDef>
     <baseChance>1</baseChance>
     <minRefireDays>30</minRefireDays>
-    <durationDays>14~21</durationDays>
+    <durationDays>28</durationDays>
   </IncidentDef>
 
   <IncidentDef>
