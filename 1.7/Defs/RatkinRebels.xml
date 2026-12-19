@@ -75,6 +75,7 @@
         <options>
           <RatkinRebel>20</RatkinRebel>
           <RatkinRebelElite>3</RatkinRebelElite>
+          <LastAutumn_BlizzardSniper>2</LastAutumn_BlizzardSniper>
         </options>
       </li>
       <li>
@@ -83,6 +84,7 @@
         <options>
           <RatkinRebel>20</RatkinRebel>
           <RatkinRebelElite>10</RatkinRebelElite>
+          <LastAutumn_BlizzardSniper>2</LastAutumn_BlizzardSniper>
         </options>
       </li>
       <li>
@@ -188,7 +190,7 @@
     </skills>
   </PawnKindDef>
 
-  <PawnKindDef ParentName="RKCombatantBase">
+  <PawnKindDef ParentName="RKCombatantBase" Name="LastAutumn_RebelEliteBase">
     <defName>RatkinRebelElite</defName>
     <label>ratkin rebel elite</label>
     <defaultFactionType>LastAutumn_RatkinRebelArmy</defaultFactionType>
@@ -261,5 +263,24 @@
         <range>8~12</range>
       </li>
     </skills>
+  </PawnKindDef>
+
+  <!-- Only eligible in hostile Chapter 5 raids. Keep the rifle out of shared RK weapon pools. -->
+  <PawnKindDef ParentName="LastAutumn_RebelEliteBase">
+    <defName>LastAutumn_BlizzardSniper</defName>
+    <label>ratkin rebel blizzard sniper</label>
+    <combatPower>145</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <apparelRequired Inherit="False">
+      <li>LastAutumn_RatkinGuerrillaUnderlayer</li>
+      <li>LastAutumn_BlizzardSniperCloak</li>
+      <li>LastAutumn_BlizzardSniperHood</li>
+    </apparelRequired>
+    <apparelTags Inherit="False">
+      <li>LastAutumn_BlizzardSniper</li>
+    </apparelTags>
+    <weaponTags Inherit="False">
+      <li>LastAutumn_BlizzardSniper</li>
+    </weaponTags>
   </PawnKindDef>
 </Defs>

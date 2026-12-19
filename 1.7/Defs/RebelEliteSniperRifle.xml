@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseGun">
+    <defName>LastAutumn_RebelEliteSniperRifle</defName>
+    <label>rebel elite sniper rifle</label>
+    <description>A heavy bolt-action rifle issued to the Ratkin Rebel Army's blizzard snipers. Its reinforced barrel and high-power scope allow precise shots at extreme range, but each shot takes time to line up and reload.\n\nThe rifle can target enemies through walls. Walls and closed doors always absorb part of the shot. Other buildings have a chance to absorb it equal to their cover effectiveness. Each building struck takes 1 damage per 40 maximum hit points, rounded up, up to the damage left in the round. The round loses that much damage and a proportional amount of armor penetration. It stops when spent or when it hits a pawn.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/RebelEliteSniperRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <smeltable>false</smeltable>
+    <tradeability>None</tradeability>
+    <relicChance>0</relicChance>
+    <weaponTags>
+      <li>LastAutumn_BlizzardSniper</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <statBases>
+      <MarketValue>2400</MarketValue>
+      <Mass>6.5</Mass>
+      <AccuracyTouch>0.55</AccuracyTouch>
+      <AccuracyShort>0.78</AccuracyShort>
+      <AccuracyMedium>0.95</AccuracyMedium>
+      <AccuracyLong>0.99</AccuracyLong>
+      <RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>LastAutumn.Verb_RebelSniper</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_RebelSniperRound</defaultProjectile>
+        <requireLineOfSight>false</requireLineOfSight>
+        <warmupTime>5.5</warmupTime>
+        <range>64.9</range>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities><li>Poke</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_RebelSniperRound</defName>
+    <label>rebel penetrator round</label>
+    <thingClass>LastAutumn.Bullet_RebelSniper</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>36</damageAmountBase>
+      <armorPenetrationBase>0.54</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>150</speed>
+    </projectile>
+  </ThingDef>
+</Defs>

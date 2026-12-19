@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RebelEliteSniperRifle.label>起义军精英狙击步枪</LastAutumn_RebelEliteSniperRifle.label>
+  <LastAutumn_RebelEliteSniperRifle.description>鼠族起义军为雪雾狙击手配发的重型栓动步枪。加厚的枪管和高倍率瞄准镜让射手能在极远距离精确射击，但每一枪都需要长时间瞄准和重新装填。\n\n可直接瞄准墙后的目标。子弹必定击中沿途的墙壁和关闭的门，击中其他建筑的概率等于其掩体系数。每击中一座建筑，按其最大耐久每40点造成1点伤害，不足40点向上取整，最多消耗子弹的剩余伤害。子弹威力等量降低，护甲穿透能力同比衰减。威力耗尽或击中生物时停止飞行。</LastAutumn_RebelEliteSniperRifle.description>
+  <LastAutumn_RebelEliteSniperRifle.tools.0.label>枪托</LastAutumn_RebelEliteSniperRifle.tools.0.label>
+  <LastAutumn_RebelEliteSniperRifle.tools.1.label>枪管</LastAutumn_RebelEliteSniperRifle.tools.1.label>
+  <LastAutumn_RebelSniperRound.label>起义军狙击穿透弹</LastAutumn_RebelSniperRound.label>
+</LanguageData>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Rebel elite sniper rifle</title>
+  <g stroke="#101214" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Heavy barrel, slotted muzzle brake and folded bipod -->
+    <path fill="#464c50" d="M74 62h44v4H74z"/>
+    <path fill="#32373b" d="M114 60.5h12v7h-12z"/>
+    <path stroke="#858e90" stroke-width="1.4" d="M118 62.5v3m4-3v3"/>
+    <path fill="#454b4c" d="M73 67h6v3l17 1v2H76l-3-2z"/>
+    <!-- Optic -->
+    <path fill="#575e62" d="M39 56h4v8h-4zm18 0h4v8h-4z"/>
+    <path fill="#41484b" d="M29 54h7l3 1.5h18L64 52h8v9h-8l-7-2H39l-3 2h-7z"/>
+    <path fill="#2b3034" d="M28 53.5h4v8h-4zm39-2h5v10h-5z"/>
+    <path fill="#676e71" d="M45 52h6v6h-6z"/>
+    <path stroke="#9bb9c3" stroke-width="1.5" d="M70 54v4"/>
+    <!-- Grip, trigger guard and magazine -->
+    <path fill="#3c4347" d="M32 68h8l-4 13-7-1z"/>
+    <path fill="none" d="M38 75h10l2-6m-8 1 1 2"/>
+    <path fill="#41484d" d="M51 68h11l2 10-10 1z"/>
+    <path stroke="#71787b" stroke-width="1.5" d="m55 71 1 5m3-5 1 5"/>
+    <!-- Snow-painted stock and handguard with a red identification wrap -->
+    <path fill="#9da7a8" d="M3 67h6l2-2h13l3 2h5l5-5h43l4 2v5L62 70H39l-9 3-25 10z"/>
+    <path fill="#d5dad5" stroke="none" d="M6 68h4l2-2h11l3 2h7l-4 2-22 8zm56-5h17l3 1.5v2L62 67z"/>
+    <path fill="#353b3e" d="M2 67h4l2 15-4 1z"/>
+    <path fill="#51585b" d="M36 62h26v7H32l1-3z"/>
+    <path fill="#939b9d" stroke="none" d="M39 63.5h18V66H37z"/>
+    <path stroke-width="2" d="m43 65-4 5m-1 0h2m26-5h2m4 0h2"/>
+    <path fill="#ae3833" stroke-width="1.4" d="m17 65 5-.1 2 10-5 2zm59-3h5v7h-5z"/>
+  </g>
+</svg>

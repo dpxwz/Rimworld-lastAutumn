@@ -180,6 +180,7 @@ public static class LastAutumnDefs
     public static PawnKindDef RatkinColonist;
     public static PawnKindDef RatkinRebel;
     public static PawnKindDef RatkinRebelElite;
+    public static PawnKindDef LastAutumn_BlizzardSniper;
     public static PawnKindDef RatkinRefugeeNoble;
     public static PawnKindDef RatkinRefugeeCivilian;
     public static PawnKindDef LastAutumn_RatkinAuditor;
