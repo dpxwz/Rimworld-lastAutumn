@@ -3,5 +3,5 @@
   <LastAutumn_IlluminationFlare.label>照明弹</LastAutumn_IlluminationFlare.label>
   <LastAutumn_FlareRound.label>照明弹弹药</LastAutumn_FlareRound.label>
   <LastAutumn_FlareLauncher.label>照明弹发射器</LastAutumn_FlareLauncher.label>
-  <LastAutumn_FlareLauncher.description>用于测试的发射器。在目标格上空释放一枚照明弹，缓慢下落12秒，落地后继续燃烧8秒。</LastAutumn_FlareLauncher.description>
+  <LastAutumn_FlareLauncher.description>用于测试的发射器。在目标格上空释放一枚照明弹，缓慢下落36秒，落地后继续燃烧8秒。</LastAutumn_FlareLauncher.description>
 </LanguageData>

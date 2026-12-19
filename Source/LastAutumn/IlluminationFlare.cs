@@ -18,9 +18,9 @@ public sealed class Projectile_Flare : Projectile
 
 public sealed class IlluminationFlare : Thing
 {
-    private const int DescentTicks = 720;
+    private const int StartHeight = 48;
+    private const int DescentTicks = StartHeight * 45;
     private const int BurnTicks = 480;
-    private const float StartHeight = 16f;
     private const float FullLightRadius = 12f;
 
     private int age;

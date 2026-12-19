@@ -25,6 +25,8 @@
     <category>Ethereal</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <drawerType>RealtimeOnly</drawerType>
+    <!-- The airborne flare can be in view while its landing cell is off screen. -->
+    <drawOffscreen>true</drawOffscreen>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
     <selectable>false</selectable>
@@ -68,7 +70,7 @@
   <ThingDef ParentName="BaseGun">
     <defName>LastAutumn_FlareLauncher</defName>
     <label>flare launcher</label>
-    <description>A test launcher that deploys an illumination flare above the selected cell. The flare descends for 12 seconds and burns on the ground for another 8 seconds.</description>
+    <description>A test launcher that deploys an illumination flare above the selected cell. The flare descends for 36 seconds and burns on the ground for another 8 seconds.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/SmokeLauncher</texPath>
       <graphicClass>Graphic_Single</graphicClass>
