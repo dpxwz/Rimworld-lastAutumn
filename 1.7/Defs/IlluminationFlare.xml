@@ -33,19 +33,20 @@
       <graphicClass>Graphic_Single</graphicClass>
       <texPath>Things/Mote/ExplosionFlash</texPath>
       <shaderType>LastAutumn_FlareCore</shaderType>
-      <drawSize>5</drawSize>
+      <drawSize>10</drawSize>
     </graphicData>
   </ThingDef>
 
   <FleckDef ParentName="FleckBase_Thrown">
-    <defName>LastAutumn_FlareEmber</defName>
+    <defName>LastAutumn_FlareSmoke</defName>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <graphicData>
-      <texPath>Things/Mote/FireGlow</texPath>
-      <shaderType>MoteGlow</shaderType>
+      <texPath>Things/Mote/LastAutumn/IndoorSteamIII</texPath>
+      <renderInstanced>true</renderInstanced>
     </graphicData>
-    <solidTime>0.12</solidTime>
-    <fadeOutTime>1.25</fadeOutTime>
+    <growthRate>0.17</growthRate>
+    <solidTime>1.8</solidTime>
+    <fadeOutTime>5.4</fadeOutTime>
   </FleckDef>
 
   <ThingDef ParentName="BaseBullet">

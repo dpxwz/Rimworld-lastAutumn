@@ -72,15 +72,23 @@ public sealed class IlluminationFlare : Thing
         if (age == DescentTicks)
             FleckMaker.ThrowDustPuffThick(pos, Map, 1.3f, new Color(1f, 0.82f, 0.56f, 0.6f));
 
-        if (age % 4 == 0)
-        {
-            bool falling = age < DescentTicks;
-            var ember = FleckMaker.GetDataStatic(pos, Map, LastAutumnDefs.LastAutumn_FlareEmber,
-                falling ? 0.65f : 0.38f);
-            ember.instanceColor = new Color(1f, 0.52f, 0.15f);
-            ember.velocityAngle = Mathf.Sin(age * 0.37f) * (falling ? 15f : 55f);
-            ember.velocitySpeed = falling ? 0.65f : 1.2f;
-            Map.flecks.CreateFleck(ember);
-        }
+        bool falling = age < DescentTicks;
+        if (age % (falling ? 4 : 7) == 0)
+            EmitSmoke(pos, falling);
+    }
+
+    private void EmitSmoke(Vector3 pos, bool falling)
+    {
+        // Neighboring puffs share a changing drift so the trail bends as it rises.
+        float phase = age * 0.042f + thingIDNumber % 97;
+        float drift = -16f + 12f * Mathf.Sin(phase) + 5f * Mathf.Sin(phase * 2.7f);
+        var smoke = FleckMaker.GetDataStatic(pos, Map, LastAutumnDefs.LastAutumn_FlareSmoke,
+            Rand.Range(0.35f, 0.52f));
+        smoke.instanceColor = new Color(0.91f, 0.90f, 0.88f, falling ? 0.47f : 0.33f);
+        smoke.velocityAngle = drift + Rand.Range(-4f, 4f);
+        smoke.velocitySpeed = (falling ? 0.69f : 0.94f) + Rand.Range(-0.06f, 0.06f);
+        smoke.rotation = Rand.Range(0f, 360f);
+        smoke.rotationRate = Rand.Range(-35f, 35f);
+        Map.flecks.CreateFleck(smoke);
     }
 }
