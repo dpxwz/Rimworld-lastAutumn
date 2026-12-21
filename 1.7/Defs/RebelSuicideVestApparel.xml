@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RK_ApparelBase">
+    <defName>Apparel_RebelSuicideVest</defName>
+    <label>rebel suicide vest</label>
+    <description>A heavy charcoal-olive winter field coat worn by Ratkin Rebel Army suicide bombers, rigged across the chest, waist, and back with strapped demolition charges, wired blasting bundles, and bright red armed indicator beacons.</description>
+    <tradeability>None</tradeability>
+    <tradeTags Inherit="False" />
+    <thingCategories>
+      <li>RK_ApparelArmor</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/RatkinInsurgency/RebelSuicideVest/RebelSuicideVest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(1, 1, 1)</color>
+    </colorGenerator>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <MarketValue>380</MarketValue>
+      <Mass>4.2</Mass>
+      <Flammability>1.0</Flammability>
+      <ArmorRating_Sharp>0.28</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.10</ArmorRating_Heat>
+      <Insulation_Cold>42</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>3.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <PainShockThreshold>0.06</PainShockThreshold>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>LastAutumn_RebelSuicideBomber</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/RebelSuicideVest/RebelSuicideVest</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+    </apparel>
+  </ThingDef>
+</Defs>

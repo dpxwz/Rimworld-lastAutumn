@@ -54,6 +54,7 @@
         <li>LastAutumn_GuerrillaVeteran</li>
         <li>LastAutumn_GuerrillaOfficer</li>
         <li>LastAutumn_BlizzardSniper</li>
+        <li>LastAutumn_RebelSuicideBomber</li>
       </tags>
       <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaUnderlayer/GuerrillaUnderlayer</wornGraphicPath>
       <useWornGraphicMask>false</useWornGraphicMask>
