@@ -18,8 +18,11 @@
   <LastAutumn_CounterBatteryAlertHint>点击警报可在敌方炮兵据点与主基地预计落弹区之间切换。全部据点瘫痪或弹尽后警报自动解除，无需清剿剩余护卫。</LastAutumn_CounterBatteryAlertHint>
 
   <LastAutumn_CounterBatteryTelegraphMessage>敌方炮兵已完成校射！主基地已标出 {0} 处预计落弹区，将在 {1} 后开火！</LastAutumn_CounterBatteryTelegraphMessage>
-  <LastAutumn_CounterBatteryBarrageFired>王国炮兵发动第 {0} 轮齐射（共 {1} 发炮弹正在飞向主基地）！</LastAutumn_CounterBatteryBarrageFired>
+  <LastAutumn_CounterBatteryTelegraphBlindMessage>敌方炮兵未能锁定有效工业或防线目标，将在 {1} 后向主基地外围空地放空炮击（{0} 处落点）！</LastAutumn_CounterBatteryTelegraphBlindMessage>
+  <LastAutumn_CounterBatteryBarrageFired>王国炮兵发动第 {0} 轮齐射（共 {1} 发炮弹正在从高空坠落）！</LastAutumn_CounterBatteryBarrageFired>
+  <LastAutumn_CounterBatteryBarrageBlindFired>王国炮兵未发现合法设施目标，第 {0} 轮向外围空地放空 {1} 发炮弹！</LastAutumn_CounterBatteryBarrageBlindFired>
   <LastAutumn_CounterBatteryImpactZoneLabel>预计炮击区（{0} · {1}）</LastAutumn_CounterBatteryImpactZoneLabel>
+  <LastAutumn_CounterBatteryBlindZoneLabel>外围放空区（{0} · {1}）</LastAutumn_CounterBatteryBlindZoneLabel>
   <LastAutumn_CounterBatterySiteNeutralized>{0}已失去炮击能力，该据点威胁永久解除！</LastAutumn_CounterBatterySiteNeutralized>
   <LastAutumn_CounterBatterySiteOutOfAmmo>{0}弹药耗尽，敌方炮兵已停火并开始撤离。</LastAutumn_CounterBatterySiteOutOfAmmo>
   <LastAutumn_CounterBatteryAllCleared>本波所有王国炮兵威胁均已解除！</LastAutumn_CounterBatteryAllCleared>
@@ -53,6 +56,8 @@
   <LastAutumn_DevCounterBatteryBudget8800>按预算触发：8800 点（2据点 4炮 18护卫 67弹）</LastAutumn_DevCounterBatteryBudget8800>
   <LastAutumn_DevCounterBatteryFastForwardTelegraph>快进至下轮炮击前 0.5 小时（触发落弹预告）</LastAutumn_DevCounterBatteryFastForwardTelegraph>
   <LastAutumn_DevCounterBatteryFastForwardFire>快进至 3 秒后立即炮击</LastAutumn_DevCounterBatteryFastForwardFire>
+  <LastAutumn_DevCounterBatteryTestSalvo>在镜头中心立即试射高空炮击（4发）</LastAutumn_DevCounterBatteryTestSalvo>
+  <LastAutumn_DevCounterBatteryTestSalvoFired>[反炮兵调试] 已在当前镜头中心投放 4 发高空俯冲炮弹！</LastAutumn_DevCounterBatteryTestSalvoFired>
   <LastAutumn_DevCounterBatteryPrintStatus>打印当前反炮兵波次状态</LastAutumn_DevCounterBatteryPrintStatus>
   <LastAutumn_DevCounterBatteryTriggered>[反炮兵调试] 已触发波次 #{0}（总点数 {1}，炮兵预算 {2}，据点数 {3}）。</LastAutumn_DevCounterBatteryTriggered>
   <LastAutumn_DevCounterBatteryTriggerFailed>[反炮兵调试] 触发失败：{0}</LastAutumn_DevCounterBatteryTriggerFailed>

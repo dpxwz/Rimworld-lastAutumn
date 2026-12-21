@@ -164,6 +164,12 @@
     <useHitPoints>false</useHitPoints>
     <selectable>false</selectable>
     <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(1.7, 1.7)</drawSize>
+    </graphicData>
   </ThingDef>
 
   <FleckDef ParentName="FleckBase_Thrown">
@@ -173,10 +179,10 @@
       <texPath>Things/Mote/LastAutumn/IndoorSteamIII</texPath>
       <renderInstanced>true</renderInstanced>
     </graphicData>
-    <fadeInTime>0.03</fadeInTime>
-    <solidTime>1.15</solidTime>
-    <fadeOutTime>2.65</fadeOutTime>
-    <growthRate>0.42</growthRate>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>1.45</solidTime>
+    <fadeOutTime>3.0</fadeOutTime>
+    <growthRate>0.48</growthRate>
   </FleckDef>
 
   <!-- Battery personnel duties -->

@@ -192,6 +192,12 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = FastForwardCounterBatteryFireForDebug
         });
+        counterBatteryMenu.AddChild(new DebugActionNode("Test High-Altitude Salvo at Camera (4 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryTestSalvo".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TestHighAltitudeSalvoAtCameraForDebug
+        });
         counterBatteryMenu.AddChild(new DebugActionNode("Print Counter-Battery Status")
         {
             labelGetter = () => "LastAutumn_DevCounterBatteryPrintStatus".Translate(),
@@ -394,6 +400,27 @@ internal static class LastAutumnDebugActions
 
         bool ok = manager.DebugFastForwardToImmediateFire(out string msg);
         Messages.Message(msg, ok ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    private static void TestHighAltitudeSalvoAtCameraForDebug()
+    {
+        Map map = Find.CurrentMap ?? ResolveTargetMap();
+        if (map == null)
+            return;
+
+        MapComponent_CounterBatteryVisuals visuals = map.GetComponent<MapComponent_CounterBatteryVisuals>();
+        if (visuals == null)
+        {
+            visuals = new MapComponent_CounterBatteryVisuals(map);
+            map.components.Add(visuals);
+        }
+
+        IntVec3 center = Find.CameraDriver != null
+            ? Find.CameraDriver.MapPosition.ClampInsideMap(map)
+            : map.Center;
+        visuals.QueueArtillerySalvo(center, shellCount: 4, siteTile: PlanetTile.Invalid, siteIndex: 0);
+        Messages.Message("LastAutumn_DevCounterBatteryTestSalvoFired".Translate(),
+            new LookTargets(center, map), MessageTypeDefOf.ThreatBig, historical: false);
     }
 
     private static void PrintCounterBatteryStatusForDebug()

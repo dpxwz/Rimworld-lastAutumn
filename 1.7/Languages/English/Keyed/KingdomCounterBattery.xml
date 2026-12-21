@@ -18,8 +18,11 @@
   <LastAutumn_CounterBatteryAlertHint>Click this alert to jump between active artillery batteries and predicted impact zones. The warning clears immediately once every battery is neutralized or out of shells—clearing remaining guards is not required.</LastAutumn_CounterBatteryAlertHint>
 
   <LastAutumn_CounterBatteryTelegraphMessage>Enemy artillery has locked coordinates! {0} predicted impact zone(s) marked at home—salvo arriving in {1}!</LastAutumn_CounterBatteryTelegraphMessage>
-  <LastAutumn_CounterBatteryBarrageFired>Kingdom artillery launched salvo #{0} ({1} incoming shell(s))!</LastAutumn_CounterBatteryBarrageFired>
+  <LastAutumn_CounterBatteryTelegraphBlindMessage>Enemy artillery found no valid industrial or defense facilities and will fire a blind salvo into open ground ({0} zone(s)) in {1}!</LastAutumn_CounterBatteryTelegraphBlindMessage>
+  <LastAutumn_CounterBatteryBarrageFired>Kingdom artillery launched salvo #{0} ({1} incoming shell(s) plunging from high altitude)!</LastAutumn_CounterBatteryBarrageFired>
+  <LastAutumn_CounterBatteryBarrageBlindFired>Kingdom artillery found no valid facilities and fired a blind salvo #{0} ({1} shell(s)) into open ground!</LastAutumn_CounterBatteryBarrageBlindFired>
   <LastAutumn_CounterBatteryImpactZoneLabel>Impact zone ({0} · {1})</LastAutumn_CounterBatteryImpactZoneLabel>
+  <LastAutumn_CounterBatteryBlindZoneLabel>Blind-fire zone ({0} · {1})</LastAutumn_CounterBatteryBlindZoneLabel>
   <LastAutumn_CounterBatterySiteNeutralized>{0} has lost all firing capability and is permanently neutralized!</LastAutumn_CounterBatterySiteNeutralized>
   <LastAutumn_CounterBatterySiteOutOfAmmo>{0} has exhausted its ammunition and is ceasing fire to withdraw.</LastAutumn_CounterBatterySiteOutOfAmmo>
   <LastAutumn_CounterBatteryAllCleared>All Kingdom artillery threats in this wave have been neutralized!</LastAutumn_CounterBatteryAllCleared>
@@ -53,6 +56,8 @@
   <LastAutumn_DevCounterBatteryBudget8800>Trigger Preset: 8800 pts (2 Sites / 4 Guns / 18 Guards / 67 Shells)</LastAutumn_DevCounterBatteryBudget8800>
   <LastAutumn_DevCounterBatteryFastForwardTelegraph>Fast-forward to 0.5h telegraph</LastAutumn_DevCounterBatteryFastForwardTelegraph>
   <LastAutumn_DevCounterBatteryFastForwardFire>Fast-forward to immediate barrage (3s)</LastAutumn_DevCounterBatteryFastForwardFire>
+  <LastAutumn_DevCounterBatteryTestSalvo>Test high-altitude plunging salvo at camera (4 shells)</LastAutumn_DevCounterBatteryTestSalvo>
+  <LastAutumn_DevCounterBatteryTestSalvoFired>[Counter-Battery Debug] Launched 4 high-altitude plunging shells at camera center!</LastAutumn_DevCounterBatteryTestSalvoFired>
   <LastAutumn_DevCounterBatteryPrintStatus>Print active counter-battery status</LastAutumn_DevCounterBatteryPrintStatus>
   <LastAutumn_DevCounterBatteryTriggered>[Counter-Battery Debug] Triggered Wave #{0} (Final={1}, Budget={2}, Sites={3}).</LastAutumn_DevCounterBatteryTriggered>
   <LastAutumn_DevCounterBatteryTriggerFailed>[Counter-Battery Debug] Failed: {0}</LastAutumn_DevCounterBatteryTriggerFailed>

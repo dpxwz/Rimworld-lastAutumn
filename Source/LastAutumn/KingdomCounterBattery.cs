@@ -228,6 +228,7 @@ public sealed class CounterBatterySiteRecord : IExposable
     public bool permanentlyNeutralized;
     public bool depletedAndWithdrawn;
     public IntVec3 lockedTargetCell = IntVec3.Invalid;
+    public bool lockedTargetIsBlindFire;
     public bool roundFired;
     public List<ArtilleryGunSlotState> gunSlots = new();
     public List<Pawn> registeredGunners = new();
@@ -332,6 +333,7 @@ public sealed class CounterBatterySiteRecord : IExposable
         Scribe_Values.Look(ref permanentlyNeutralized, "permanentlyNeutralized", false);
         Scribe_Values.Look(ref depletedAndWithdrawn, "depletedAndWithdrawn", false);
         Scribe_Values.Look(ref lockedTargetCell, "lockedTargetCell", IntVec3.Invalid);
+        Scribe_Values.Look(ref lockedTargetIsBlindFire, "lockedTargetIsBlindFire", false);
         Scribe_Values.Look(ref roundFired, "roundFired", false);
         Scribe_Collections.Look(ref gunSlots, "gunSlots", LookMode.Deep);
         Scribe_Collections.Look(ref registeredGunners, "registeredGunners", LookMode.Reference);
@@ -959,6 +961,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
 
         record.permanentlyNeutralized = true;
         record.lockedTargetCell = IntVec3.Invalid;
+        record.lockedTargetIsBlindFire = false;
 
         if (notify)
         {
@@ -980,6 +983,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
         record.depletedAndWithdrawn = true;
         record.remainingShells = 0;
         record.lockedTargetCell = IntVec3.Invalid;
+        record.lockedTargetIsBlindFire = false;
 
         if (notify)
         {
@@ -1048,6 +1052,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
 
         var selectedCenters = new List<IntVec3>(wave.sites.Count);
         var telegraphTargets = new List<GlobalTargetInfo>(wave.sites.Count);
+        int blindSites = 0;
 
         for (int i = 0; i < wave.sites.Count; i++)
         {
@@ -1056,11 +1061,21 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
             if (!record.CanParticipateInBarrage || record.GetOperationalFirepower(kingdom) <= 0)
             {
                 record.lockedTargetCell = IntVec3.Invalid;
+                record.lockedTargetIsBlindFire = false;
                 continue;
             }
 
             IntVec3 cell = SelectTargetCellForSite(wave.targetMap, selectedCenters);
+            bool blind = false;
+            if (!cell.IsValid)
+            {
+                cell = SelectBlindFireEmptyCell(wave.targetMap, selectedCenters);
+                blind = true;
+                blindSites++;
+            }
+
             record.lockedTargetCell = cell;
+            record.lockedTargetIsBlindFire = blind;
             if (cell.IsValid)
             {
                 selectedCenters.Add(cell);
@@ -1068,14 +1083,20 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
             }
         }
 
+        Log.Message(
+            $"[Last Autumn][Counter-Battery] Wave #{wave.waveId} Round {wave.currentRound} telegraph locked: " +
+            $"targets={telegraphTargets.Count}, blindSites={blindSites}, fireInTicks={wave.TicksUntilNextFire}.");
+
         if (telegraphTargets.Count > 0)
         {
-            Messages.Message(
-                "LastAutumn_CounterBatteryTelegraphMessage".Translate(
+            string msg = blindSites == telegraphTargets.Count
+                ? "LastAutumn_CounterBatteryTelegraphBlindMessage".Translate(
                     telegraphTargets.Count,
-                    CounterBatteryTuning.TelegraphLeadTicks.ToStringTicksToPeriod()),
-                new LookTargets(telegraphTargets),
-                MessageTypeDefOf.ThreatBig);
+                    CounterBatteryTuning.TelegraphLeadTicks.ToStringTicksToPeriod())
+                : "LastAutumn_CounterBatteryTelegraphMessage".Translate(
+                    telegraphTargets.Count,
+                    CounterBatteryTuning.TelegraphLeadTicks.ToStringTicksToPeriod());
+            Messages.Message(msg, new LookTargets(telegraphTargets), MessageTypeDefOf.ThreatBig);
         }
     }
 
@@ -1091,7 +1112,14 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
 
         Map homeMap = wave.targetMap;
         MapComponent_CounterBatteryVisuals visuals = homeMap?.GetComponent<MapComponent_CounterBatteryVisuals>();
+        if (homeMap != null && visuals == null)
+        {
+            visuals = new MapComponent_CounterBatteryVisuals(homeMap);
+            homeMap.components.Add(visuals);
+        }
+
         int totalShotsFired = 0;
+        int blindShotsFired = 0;
         var impactLookTargets = new List<GlobalTargetInfo>();
 
         for (int i = 0; i < wave.sites.Count; i++)
@@ -1117,24 +1145,40 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
             record.remainingShells -= shots;
             record.roundFired = true;
 
+            if (!record.lockedTargetCell.IsValid && homeMap != null)
+            {
+                record.lockedTargetCell = SelectBlindFireEmptyCell(homeMap, null);
+                record.lockedTargetIsBlindFire = true;
+            }
+
             if (record.lockedTargetCell.IsValid && homeMap != null && visuals != null)
             {
                 totalShotsFired += shots;
+                if (record.lockedTargetIsBlindFire)
+                    blindShotsFired += shots;
                 impactLookTargets.Add(new GlobalTargetInfo(record.lockedTargetCell, homeMap));
                 PlanetTile siteTile = record.worldSite != null ? record.worldSite.Tile : PlanetTile.Invalid;
                 visuals.QueueArtillerySalvo(record.lockedTargetCell, shots, siteTile, record.siteIndex);
             }
 
             record.lockedTargetCell = IntVec3.Invalid;
+            record.lockedTargetIsBlindFire = false;
 
             if (record.remainingShells <= 0)
                 HandleSiteDepleted(wave, record, notify: true);
         }
 
+        Log.Message(
+            $"[Last Autumn][Counter-Battery] Wave #{wave.waveId} Round {wave.currentRound} fired: " +
+            $"shots={totalShotsFired} (blind={blindShotsFired}), targets={impactLookTargets.Count}.");
+
         if (totalShotsFired > 0)
         {
+            string msg = blindShotsFired == totalShotsFired
+                ? "LastAutumn_CounterBatteryBarrageBlindFired".Translate(wave.currentRound, totalShotsFired)
+                : "LastAutumn_CounterBatteryBarrageFired".Translate(wave.currentRound, totalShotsFired);
             Messages.Message(
-                "LastAutumn_CounterBatteryBarrageFired".Translate(wave.currentRound, totalShotsFired),
+                msg,
                 impactLookTargets.Count > 0 ? new LookTargets(impactLookTargets) : LookTargets.Invalid,
                 MessageTypeDefOf.ThreatBig);
         }
@@ -1144,6 +1188,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
         {
             wave.sites[i].roundFired = false;
             wave.sites[i].lockedTargetCell = IntVec3.Invalid;
+            wave.sites[i].lockedTargetIsBlindFire = false;
         }
 
         CheckWaveCompletion(wave, kingdom, notifyCompletion: true);
@@ -1225,6 +1270,85 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
             return PickDensestTargetCell(tier3, alreadySelectedCenters);
 
         return IntVec3.Invalid;
+    }
+
+    /// <summary>
+    /// Selects a safe empty snowfield cell for blind-fire rounds when no eligible Tier 1/2/3 facilities exist,
+    /// staying well away from colonists, residential beds, and player buildings per TBD-3.4.
+    /// </summary>
+    internal static IntVec3 SelectBlindFireEmptyCell(Map homeMap, List<IntVec3> alreadySelectedCenters)
+    {
+        if (homeMap == null)
+            return IntVec3.Invalid;
+
+        List<Pawn> colonists = homeMap.mapPawns?.FreeColonistsSpawned ?? new List<Pawn>();
+        List<Building> buildings = homeMap.listerBuildings?.allBuildingsColonist ?? new List<Building>();
+
+        bool TrySample(int minClearanceFromColonySq, int minSeparationSq, out IntVec3 result)
+        {
+            for (int attempt = 0; attempt < 160; attempt++)
+            {
+                IntVec3 c = CellFinder.RandomCell(homeMap);
+                if (c.x < 10 || c.x >= homeMap.Size.x - 10 || c.z < 10 || c.z >= homeMap.Size.z - 10)
+                    continue;
+                if (!c.Standable(homeMap) || !IsCellOpenToArtillery(c, homeMap) || c.GetEdifice(homeMap) != null)
+                    continue;
+
+                bool blocked = false;
+                if (alreadySelectedCenters != null)
+                {
+                    for (int i = 0; i < alreadySelectedCenters.Count; i++)
+                    {
+                        if (c.DistanceToSquared(alreadySelectedCenters[i]) < minSeparationSq)
+                        {
+                            blocked = true;
+                            break;
+                        }
+                    }
+                }
+                if (blocked)
+                    continue;
+
+                for (int i = 0; i < colonists.Count; i++)
+                {
+                    if (c.DistanceToSquared(colonists[i].Position) < minClearanceFromColonySq)
+                    {
+                        blocked = true;
+                        break;
+                    }
+                }
+                if (blocked)
+                    continue;
+
+                for (int i = 0; i < buildings.Count; i++)
+                {
+                    if (c.DistanceToSquared(buildings[i].Position) < minClearanceFromColonySq)
+                    {
+                        blocked = true;
+                        break;
+                    }
+                }
+                if (blocked)
+                    continue;
+
+                result = c;
+                return true;
+            }
+
+            result = IntVec3.Invalid;
+            return false;
+        }
+
+        if (TrySample(14 * 14, CounterBatteryTuning.MultiSiteMinSeparationSq, out IntVec3 safeCell))
+            return safeCell;
+        if (TrySample(8 * 8, CounterBatteryTuning.MultiSiteFallbackSeparationSq, out IntVec3 fallbackCell))
+            return fallbackCell;
+
+        return CellFinder.TryFindRandomCellNear(homeMap.Center, homeMap, 30,
+            c => c.InBounds(homeMap) && c.Standable(homeMap) && IsCellOpenToArtillery(c, homeMap),
+            out IntVec3 anyOpen)
+            ? anyOpen
+            : IntVec3.Invalid;
     }
 
     private static bool IsEligibleTargetBuilding(Building building, Map map, out IntVec3 aimCell)
@@ -2406,35 +2530,35 @@ public sealed class IncomingArtilleryShell : Thing
     internal const int MinDescentTicks = 44;
     internal const int MaxDescentTicks = 56;
     private const float DescentExponent = 1.35f;
-    private const int TrailSubstepsPerTick = 4;
+    private const int TrailSubstepsPerTick = 5;
 
     private static readonly Graphic HeShellGraphic =
         GraphicDatabase.Get<Graphic_Single>(
             "Things/Projectile/ShellHighExplosive",
             ShaderDatabase.TransparentPostLight,
-            new Vector2(1.45f, 1.45f),
+            new Vector2(1.7f, 1.7f),
             Color.white);
 
     private static readonly Graphic IncendiaryShellGraphic =
         GraphicDatabase.Get<Graphic_Single>(
             "Things/Projectile/ShellIncendiary",
             ShaderDatabase.TransparentPostLight,
-            new Vector2(1.45f, 1.45f),
+            new Vector2(1.7f, 1.7f),
             Color.white);
 
     private static readonly Graphic TailGlowHeGraphic =
         GraphicDatabase.Get<Graphic_Single>(
             "Things/Mote/ExplosionFlash",
             ShaderDatabase.MoteGlow,
-            new Vector2(2.2f, 2.2f),
-            new Color(1f, 0.72f, 0.35f, 0.85f));
+            new Vector2(2.8f, 2.8f),
+            new Color(1f, 0.72f, 0.32f, 0.90f));
 
     private static readonly Graphic TailGlowIncendiaryGraphic =
         GraphicDatabase.Get<Graphic_Single>(
             "Things/Mote/ExplosionFlash",
             ShaderDatabase.MoteGlow,
-            new Vector2(2.8f, 2.8f),
-            new Color(1f, 0.45f, 0.16f, 0.92f));
+            new Vector2(3.4f, 3.4f),
+            new Color(1f, 0.45f, 0.14f, 0.95f));
 
     private int age;
     private int descentTicks = 50;
@@ -2555,11 +2679,11 @@ public sealed class IncomingArtilleryShell : Thing
                 continue;
 
             // High-contrast dark charcoal gunsmoke outer plume so the trail pops vividly over white snow.
-            float outerScale = Rand.Range(0.75f, 1.25f) * Mathf.Lerp(0.85f, 1.15f, progress);
+            float outerScale = Rand.Range(1.0f, 1.65f) * Mathf.Lerp(0.85f, 1.20f, progress);
             var darkSmoke = FleckMaker.GetDataStatic(pos, Map, smokeDef, outerScale);
             darkSmoke.instanceColor = isIncendiary
-                ? new Color(0.26f, 0.22f, 0.20f, 0.80f)
-                : new Color(0.28f, 0.29f, 0.32f, 0.78f);
+                ? new Color(0.22f, 0.18f, 0.16f, 0.86f)
+                : new Color(0.24f, 0.25f, 0.28f, 0.85f);
             darkSmoke.velocityAngle = Rand.Range(0f, 360f);
             darkSmoke.velocitySpeed = Rand.Range(0.12f, 0.38f);
             darkSmoke.rotation = Rand.Range(0f, 360f);
@@ -2843,10 +2967,14 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
                     continue;
 
                 Vector2 screenPos = GenMapUI.LabelDrawPosFor(site.lockedTargetCell);
-                string label = "LastAutumn_CounterBatteryImpactZoneLabel".Translate(
+                string key = site.lockedTargetIsBlindFire
+                    ? "LastAutumn_CounterBatteryBlindZoneLabel"
+                    : "LastAutumn_CounterBatteryImpactZoneLabel";
+                string label = key.Translate(
                     GameComponent_KingdomCounterBattery.GetSiteDisplayName(site),
                     timeLeft);
-                GenMapUI.DrawThingLabel(screenPos, label, new Color(1f, 0.35f, 0.25f));
+                GenMapUI.DrawThingLabel(screenPos, label,
+                    site.lockedTargetIsBlindFire ? new Color(1f, 0.72f, 0.28f) : new Color(1f, 0.35f, 0.25f));
             }
         }
 
