@@ -4,7 +4,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_KingdomCommissarUniform</defName>
     <label>Kingdom commissar elite uniform</label>
-    <description>A midnight-navy officer greatcoat with crimson lapels, gilded pauldrons, and braided gold cords worn by Ratkin Kingdom commissar commanders. Placeholder stats for in-game visual verification.</description>
+    <description>A midnight-navy officer greatcoat with crimson lapels, gilded pauldrons, and braided gold cords worn by Ratkin Kingdom commissar commanders.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>
@@ -38,7 +38,7 @@
       <WorkToMake>28000</WorkToMake>
       <Mass>4.5</Mass>
       <Flammability>0.4</Flammability>
-      <ArmorRating_Sharp>0.65</ArmorRating_Sharp>
+      <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
       <ArmorRating_Heat>0.30</ArmorRating_Heat>
       <Insulation_Cold>44</Insulation_Cold>
@@ -75,7 +75,7 @@
   <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_KingdomCommissarCap</defName>
     <label>Kingdom commissar peaked cap</label>
-    <description>A high-crowned midnight-navy officer peaked cap with a crimson band, braided gold chin-cord, and imperial crest. Placeholder stats for in-game visual verification.</description>
+    <description>A high-crowned midnight-navy officer peaked cap with a crimson band, braided gold chin-cord, and imperial crest.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>
@@ -107,7 +107,7 @@
       <WorkToMake>9000</WorkToMake>
       <Mass>0.4</Mass>
       <Flammability>0.5</Flammability>
-      <ArmorRating_Sharp>0.38</ArmorRating_Sharp>
+      <ArmorRating_Sharp>0.58</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.22</ArmorRating_Blunt>
       <ArmorRating_Heat>0.15</ArmorRating_Heat>
       <Insulation_Cold>18</Insulation_Cold>
