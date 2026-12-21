@@ -8,6 +8,7 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
+using Verse.Sound;
 
 namespace LastAutumn;
 
@@ -2396,19 +2397,280 @@ public sealed class LordToil_ArtilleryBatteryDefend : LordToil
     }
 }
 
+// --- High-Altitude Plunging Artillery Shell with Dense Smoke Trail ---
+
+[StaticConstructorOnStartup]
+public sealed class IncomingArtilleryShell : Thing
+{
+    internal const float DefaultStartHeight = 72f;
+    internal const int MinDescentTicks = 44;
+    internal const int MaxDescentTicks = 56;
+    private const float DescentExponent = 1.35f;
+    private const int TrailSubstepsPerTick = 4;
+
+    private static readonly Graphic HeShellGraphic =
+        GraphicDatabase.Get<Graphic_Single>(
+            "Things/Projectile/ShellHighExplosive",
+            ShaderDatabase.TransparentPostLight,
+            new Vector2(1.45f, 1.45f),
+            Color.white);
+
+    private static readonly Graphic IncendiaryShellGraphic =
+        GraphicDatabase.Get<Graphic_Single>(
+            "Things/Projectile/ShellIncendiary",
+            ShaderDatabase.TransparentPostLight,
+            new Vector2(1.45f, 1.45f),
+            Color.white);
+
+    private static readonly Graphic TailGlowHeGraphic =
+        GraphicDatabase.Get<Graphic_Single>(
+            "Things/Mote/ExplosionFlash",
+            ShaderDatabase.MoteGlow,
+            new Vector2(2.2f, 2.2f),
+            new Color(1f, 0.72f, 0.35f, 0.85f));
+
+    private static readonly Graphic TailGlowIncendiaryGraphic =
+        GraphicDatabase.Get<Graphic_Single>(
+            "Things/Mote/ExplosionFlash",
+            ShaderDatabase.MoteGlow,
+            new Vector2(2.8f, 2.8f),
+            new Color(1f, 0.45f, 0.16f, 0.92f));
+
+    private int age;
+    private int descentTicks = 50;
+    private float startHeight = DefaultStartHeight;
+    private float lateralOffsetX;
+    private bool isIncendiary;
+    private ThingDef projectileDef;
+    private bool whistlePlayed;
+
+    public static IncomingArtilleryShell SpawnAt(
+        Map map,
+        IntVec3 impactCell,
+        ThingDef shellProjectileDef,
+        bool incendiary,
+        float lateralSlantX)
+    {
+        if (map == null || !impactCell.InBounds(map) || LastAutumnDefs.LastAutumn_IncomingArtilleryShell == null)
+            return null;
+
+        var shell = (IncomingArtilleryShell)ThingMaker.MakeThing(LastAutumnDefs.LastAutumn_IncomingArtilleryShell);
+        shell.age = 0;
+        shell.descentTicks = Rand.RangeInclusive(MinDescentTicks, MaxDescentTicks);
+        shell.startHeight = DefaultStartHeight + Rand.Range(-6f, 8f);
+        shell.lateralOffsetX = lateralSlantX;
+        shell.isIncendiary = incendiary;
+        shell.projectileDef = shellProjectileDef;
+        shell.whistlePlayed = false;
+        GenSpawn.Spawn(shell, impactCell, map);
+        return shell;
+    }
+
+    public override Vector3 DrawPos => ComputeWorldPos(age);
+
+    private Vector3 ComputeWorldPos(float tickAge)
+    {
+        float t = Mathf.Clamp01(tickAge / Mathf.Max(1f, descentTicks));
+        float remaining = 1f - Mathf.Pow(t, DescentExponent);
+        Vector3 ground = base.DrawPos;
+        return new Vector3(
+            ground.x + lateralOffsetX * remaining,
+            AltitudeLayer.MoteOverhead.AltitudeFor(),
+            ground.z + startHeight * remaining);
+    }
+
+    private float ComputeFallAngle()
+    {
+        Vector3 dir = new Vector3(-lateralOffsetX, 0f, -startHeight);
+        return dir.sqrMagnitude > 0.001f ? dir.AngleFlat() : 180f;
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref age, "age", 0);
+        Scribe_Values.Look(ref descentTicks, "descentTicks", 50);
+        Scribe_Values.Look(ref startHeight, "startHeight", DefaultStartHeight);
+        Scribe_Values.Look(ref lateralOffsetX, "lateralOffsetX", 0f);
+        Scribe_Values.Look(ref isIncendiary, "isIncendiary", false);
+        Scribe_Defs.Look(ref projectileDef, "projectileDef");
+        Scribe_Values.Look(ref whistlePlayed, "whistlePlayed", false);
+    }
+
+    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+    {
+        float angle = ComputeFallAngle();
+        Vector3 tailDir = new Vector3(lateralOffsetX, 0f, startHeight).normalized;
+        Vector3 tailPos = drawLoc + tailDir * 0.65f;
+        tailPos.y = drawLoc.y - 0.01f;
+
+        Graphic glow = isIncendiary ? TailGlowIncendiaryGraphic : TailGlowHeGraphic;
+        glow?.Draw(tailPos, Rot4.North, this, angle);
+
+        Graphic shellGraphic = isIncendiary ? IncendiaryShellGraphic : HeShellGraphic;
+        shellGraphic?.Draw(drawLoc, Rot4.North, this, angle);
+    }
+
+    protected override void Tick()
+    {
+        base.Tick();
+        if (Map == null)
+        {
+            Destroy();
+            return;
+        }
+
+        if (!whistlePlayed)
+        {
+            whistlePlayed = true;
+            SoundDef preImpact = projectileDef?.projectile?.soundImpactAnticipate
+                ?? DefDatabase<SoundDef>.GetNamedSilentFail("MortarRound_PreImpact");
+            preImpact?.PlayOneShot(new TargetInfo(Position, Map));
+        }
+
+        Vector3 prevPos = ComputeWorldPos(age);
+        age++;
+        Vector3 curPos = ComputeWorldPos(age);
+
+        EmitSmokeTrail(prevPos, curPos);
+
+        if (age >= descentTicks)
+            ImpactAndDestroy();
+    }
+
+    private void EmitSmokeTrail(Vector3 fromPos, Vector3 toPos)
+    {
+        FleckDef smokeDef = LastAutumnDefs.LastAutumn_ArtilleryShellSmoke ?? LastAutumnDefs.LastAutumn_FlareSmoke;
+        if (smokeDef == null)
+            return;
+
+        float progress = Mathf.Clamp01(age / (float)Math.Max(1, descentTicks));
+        for (int s = 0; s < TrailSubstepsPerTick; s++)
+        {
+            float frac = (s + 0.5f) / TrailSubstepsPerTick;
+            Vector3 pos = Vector3.Lerp(fromPos, toPos, frac);
+            pos.x += Rand.Range(-0.18f, 0.18f);
+            pos.z += Rand.Range(-0.18f, 0.18f);
+            if (!pos.ToIntVec3().InBounds(Map))
+                continue;
+
+            // High-contrast dark charcoal gunsmoke outer plume so the trail pops vividly over white snow.
+            float outerScale = Rand.Range(0.75f, 1.25f) * Mathf.Lerp(0.85f, 1.15f, progress);
+            var darkSmoke = FleckMaker.GetDataStatic(pos, Map, smokeDef, outerScale);
+            darkSmoke.instanceColor = isIncendiary
+                ? new Color(0.26f, 0.22f, 0.20f, 0.80f)
+                : new Color(0.28f, 0.29f, 0.32f, 0.78f);
+            darkSmoke.velocityAngle = Rand.Range(0f, 360f);
+            darkSmoke.velocitySpeed = Rand.Range(0.12f, 0.38f);
+            darkSmoke.rotation = Rand.Range(0f, 360f);
+            darkSmoke.rotationRate = Rand.Range(-45f, 45f);
+            Map.flecks.CreateFleck(darkSmoke);
+
+            // Brighter inner exhaust core every other substep for depth & hot contrail feel.
+            if (s % 2 == 0)
+            {
+                var coreSmoke = FleckMaker.GetDataStatic(pos, Map, smokeDef, outerScale * 0.58f);
+                coreSmoke.instanceColor = isIncendiary
+                    ? new Color(0.95f, 0.56f, 0.24f, 0.62f)
+                    : new Color(0.76f, 0.78f, 0.82f, 0.58f);
+                coreSmoke.velocityAngle = Rand.Range(0f, 360f);
+                coreSmoke.velocitySpeed = Rand.Range(0.06f, 0.20f);
+                coreSmoke.rotation = Rand.Range(0f, 360f);
+                coreSmoke.rotationRate = Rand.Range(-30f, 30f);
+                Map.flecks.CreateFleck(coreSmoke);
+            }
+        }
+
+        // Occasional hot spark / fire glow trailing behind the plunging shell.
+        if (age % 2 == 0 && toPos.ToIntVec3().InBounds(Map))
+            FleckMaker.ThrowFireGlow(toPos, Map, isIncendiary ? 1.1f : 0.7f);
+    }
+
+    private void ImpactAndDestroy()
+    {
+        Map map = Map;
+        IntVec3 pos = Position;
+        ThingDef projDef = projectileDef
+            ?? DefDatabase<ThingDef>.GetNamedSilentFail(isIncendiary ? "Bullet_Shell_Incendiary" : "Bullet_Shell_HighExplosive");
+
+        Destroy();
+        if (map == null || !pos.InBounds(map))
+            return;
+
+        // Thick rock roof blocks overhead artillery shells just like vanilla mortars.
+        RoofDef roof = pos.GetRoof(map);
+        if (roof != null && roof.isThickRoof)
+        {
+            SoundDef hitThick = projDef?.projectile?.soundHitThickRoof
+                ?? DefDatabase<SoundDef>.GetNamedSilentFail("Artillery_HitThickRoof");
+            hitThick?.PlayOneShot(new TargetInfo(pos, map));
+            FleckMaker.ThrowDustPuffThick(pos.ToVector3Shifted(), map, 2.2f, new Color(0.65f, 0.65f, 0.68f, 0.85f));
+            return;
+        }
+
+        ProjectileProperties props = projDef?.projectile;
+        DamageDef damageDef = props?.damageDef ?? (isIncendiary ? DamageDefOf.Flame : DamageDefOf.Bomb);
+        float radius = props != null && props.explosionRadius > 0f ? props.explosionRadius : 2.9f;
+        int damageAmount = props != null ? props.GetDamageAmount((Thing)null) : -1;
+        float armorPen = props != null ? props.GetArmorPenetration(null) : -1f;
+        SoundDef soundExplode = props?.soundExplode;
+        ThingDef preSpawn = props?.preExplosionSpawnThingDef;
+        float preSpawnChance = props?.preExplosionSpawnChance ?? 0f;
+        int preSpawnCount = props?.preExplosionSpawnThingCount ?? 1;
+        ThingDef preSpawnSingle = props?.preExplosionSpawnSingleThingDef;
+        ThingDef postSpawn = props?.postExplosionSpawnThingDef;
+        float postSpawnChance = props?.postExplosionSpawnChance ?? 0f;
+        int postSpawnCount = props?.postExplosionSpawnThingCount ?? 1;
+        ThingDef postSpawnSingle = props?.postExplosionSpawnSingleThingDef;
+        float fireChance = props?.explosionChanceToStartFire ?? (isIncendiary ? 0.5f : 0f);
+        bool falloff = props?.explosionDamageFalloff ?? false;
+        float screenShake = props?.screenShakeFactor ?? 1f;
+
+        GenExplosion.DoExplosion(
+            center: pos,
+            map: map,
+            radius: radius,
+            damType: damageDef,
+            instigator: null,
+            damAmount: damageAmount,
+            armorPenetration: armorPen,
+            explosionSound: soundExplode,
+            weapon: null,
+            projectile: projDef,
+            intendedTarget: null,
+            postExplosionSpawnThingDef: postSpawn,
+            postExplosionSpawnChance: postSpawnChance,
+            postExplosionSpawnThingCount: postSpawnCount,
+            applyDamageToExplosionCellsNeighbors: props?.applyDamageToExplosionCellsNeighbors ?? false,
+            preExplosionSpawnThingDef: preSpawn,
+            preExplosionSpawnChance: preSpawnChance,
+            preExplosionSpawnThingCount: preSpawnCount,
+            chanceToStartFire: fireChance,
+            damageFalloff: falloff,
+            screenShakeFactor: screenShake,
+            postExplosionSpawnSingleThingDef: postSpawnSingle,
+            preExplosionSpawnSingleThingDef: preSpawnSingle);
+
+        // Impact smoke & dust cloud burst
+        FleckMaker.ThrowDustPuffThick(pos.ToVector3Shifted(), map, 2.6f, new Color(0.35f, 0.35f, 0.38f, 0.85f));
+    }
+}
+
 // --- Incoming Salvo Scheduler + Telegraph & Battlefield Tactical Overlays ---
 
 public sealed class PendingIncomingArtilleryShell : IExposable
 {
     public IntVec3 targetCell;
-    public IntVec3 originCell;
+    public float lateralSlantX;
+    public bool isIncendiary;
     public ThingDef projectileDef;
     public int launchTick;
 
     public void ExposeData()
     {
         Scribe_Values.Look(ref targetCell, "targetCell", IntVec3.Invalid);
-        Scribe_Values.Look(ref originCell, "originCell", IntVec3.Invalid);
+        Scribe_Values.Look(ref lateralSlantX, "lateralSlantX", 0f);
+        Scribe_Values.Look(ref isIncendiary, "isIncendiary", false);
         Scribe_Defs.Look(ref projectileDef, "projectileDef");
         Scribe_Values.Look(ref launchTick, "launchTick", 0);
     }
@@ -2441,20 +2703,22 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
             return;
 
         int now = Find.TickManager.TicksGame;
-        IntVec3 baseEdgeOrigin = ComputeIncomingEdgeCell(map, siteTile, siteIndex, targetCenter);
+        float baseSlantX = ComputeBatteryLateralSlant(map, siteTile, siteIndex);
 
         for (int i = 0; i < shellCount; i++)
         {
             IntVec3 scattered = PickScatteredCell(map, targetCenter, CounterBatteryTuning.ShellScatterRadius);
-            ThingDef projDef = Rand.Chance(CounterBatteryTuning.HighExplosiveShellChance) ? heDef : incendiaryDef;
-            IntVec3 jitteredOrigin = JitterEdgeCell(map, baseEdgeOrigin, 6);
+            bool incendiary = !Rand.Chance(CounterBatteryTuning.HighExplosiveShellChance);
+            ThingDef projDef = incendiary ? incendiaryDef : heDef;
+            float slant = Mathf.Clamp(baseSlantX + Rand.Range(-3.5f, 3.5f), -16f, 16f);
 
             pendingShells.Add(new PendingIncomingArtilleryShell
             {
                 targetCell = scattered,
-                originCell = jitteredOrigin,
+                lateralSlantX = slant,
+                isIncendiary = incendiary,
                 projectileDef = projDef,
-                launchTick = now + i * Rand.RangeInclusive(18, 36)
+                launchTick = now + i * Rand.RangeInclusive(14, 28)
             });
         }
     }
@@ -2477,16 +2741,12 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
             if (now < shell.launchTick)
                 continue;
 
-            IntVec3 origin = shell.originCell.InBounds(map) ? shell.originCell : new IntVec3(0, 0, map.Size.z / 2);
-            if (GenSpawn.Spawn(shell.projectileDef, origin, map) is Projectile projectile)
-            {
-                projectile.Launch(
-                    launcher: null,
-                    origin: origin.ToVector3Shifted(),
-                    usedTarget: shell.targetCell,
-                    intendedTarget: shell.targetCell,
-                    hitFlags: ProjectileHitFlags.None);
-            }
+            IncomingArtilleryShell.SpawnAt(
+                map,
+                shell.targetCell,
+                shell.projectileDef,
+                shell.isIncendiary,
+                shell.lateralSlantX);
 
             pendingShells.RemoveAt(i);
         }
@@ -2638,31 +2898,17 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
         return cells.Count > 0 ? cells.RandomElement() : center;
     }
 
-    private static IntVec3 ComputeIncomingEdgeCell(Map map, PlanetTile siteTile, int siteIndex, IntVec3 fallbackTarget)
+    private static float ComputeBatteryLateralSlant(Map map, PlanetTile siteTile, int siteIndex)
     {
-        int edge = siteIndex % 4;
         if (siteTile.Valid && map.Tile.Valid && siteTile != map.Tile)
         {
             Vector3 fromHome = Find.WorldGrid.GetTileCenter(siteTile) - Find.WorldGrid.GetTileCenter(map.Tile);
-            float absX = Mathf.Abs(fromHome.x);
-            float absZ = Mathf.Abs(fromHome.z);
-            edge = absX >= absZ ? (fromHome.x >= 0f ? 1 : 3) : (fromHome.z >= 0f ? 0 : 2);
+            float xDir = Mathf.Clamp(fromHome.x * 12f, -12f, 12f);
+            if (Mathf.Abs(xDir) >= 2f)
+                return xDir;
         }
 
-        return edge switch
-        {
-            0 => new IntVec3(Mathf.Clamp(fallbackTarget.x, 4, map.Size.x - 5), 0, map.Size.z - 2), // North
-            1 => new IntVec3(map.Size.x - 2, 0, Mathf.Clamp(fallbackTarget.z, 4, map.Size.z - 5)), // East
-            2 => new IntVec3(Mathf.Clamp(fallbackTarget.x, 4, map.Size.x - 5), 0, 1),              // South
-            _ => new IntVec3(1, 0, Mathf.Clamp(fallbackTarget.z, 4, map.Size.z - 5))               // West
-        };
-    }
-
-    private static IntVec3 JitterEdgeCell(Map map, IntVec3 edgeCell, int jitter)
-    {
-        int x = Mathf.Clamp(edgeCell.x + Rand.RangeInclusive(-jitter, jitter), 1, map.Size.x - 2);
-        int z = Mathf.Clamp(edgeCell.z + Rand.RangeInclusive(-jitter, jitter), 1, map.Size.z - 2);
-        return new IntVec3(x, 0, z);
+        return siteIndex % 2 == 0 ? 8f : -8f;
     }
 }
 

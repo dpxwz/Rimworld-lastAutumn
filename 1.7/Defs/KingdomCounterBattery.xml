@@ -151,6 +151,34 @@
     </preventsGenSteps>
   </GenStepDef>
 
+  <!-- High-altitude falling artillery shell visual + impact entity -->
+  <ThingDef>
+    <defName>LastAutumn_IncomingArtilleryShell</defName>
+    <label>incoming artillery shell</label>
+    <thingClass>LastAutumn.IncomingArtilleryShell</thingClass>
+    <category>Ethereal</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <rotatable>false</rotatable>
+  </ThingDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>LastAutumn_ArtilleryShellSmoke</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Mote/LastAutumn/IndoorSteamIII</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>1.15</solidTime>
+    <fadeOutTime>2.65</fadeOutTime>
+    <growthRate>0.42</growthRate>
+  </FleckDef>
+
   <!-- Battery personnel duties -->
   <DutyDef>
     <defName>LastAutumn_ArtilleryGunnerDefend</defName>

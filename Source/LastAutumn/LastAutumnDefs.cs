@@ -263,6 +263,8 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_OpenRatkinArmsCrate;
     public static ThingDef LastAutumn_KingdomHeavyMortar;
     public static ThingDef LastAutumn_ArtilleryAmmoCrate;
+    public static ThingDef LastAutumn_IncomingArtilleryShell;
+    public static FleckDef LastAutumn_ArtilleryShellSmoke;
     public static WorldObjectDef LastAutumn_KingdomArtillerySite;
     public static SitePartDef LastAutumn_KingdomArtilleryPart;
     public static PrefabDef LastAutumn_KingdomArtilleryBatteryPrefab;

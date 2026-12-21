@@ -5,4 +5,6 @@
 
   <LastAutumn_ArtilleryAmmoCrate.label>炮兵弹药箱</LastAutumn_ArtilleryAmmoCrate.label>
   <LastAutumn_ArtilleryAmmoCrate.description>堆放在炮位旁的重型炮弹补给箱。遭到攻击后可能引发剧烈殉爆，对周围的火炮与炮手造成重创。</LastAutumn_ArtilleryAmmoCrate.description>
+
+  <LastAutumn_IncomingArtilleryShell.label>来袭炮弹</LastAutumn_IncomingArtilleryShell.label>
 </LanguageData>
