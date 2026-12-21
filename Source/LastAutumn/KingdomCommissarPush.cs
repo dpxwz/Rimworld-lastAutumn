@@ -1268,11 +1268,18 @@ internal static class Chapter5WhiteoutMobilityMod
 {
     private static List<PawnCapacityModifier> cachedRegularRaiderMods;
     private static List<PawnCapacityModifier> cachedEliteCommissarMods;
+    private static List<PawnCapacityModifier> cachedSuicideBomberMods;
 
     internal static List<PawnCapacityModifier> AdjustHowlingWindCapMods(Pawn pawn, List<PawnCapacityModifier> baseMods)
     {
         if (pawn == null || baseMods == null || pawn.Faction == Faction.OfPlayer)
             return baseMods;
+
+        if (pawn.kindDef == LastAutumnDefs.LastAutumn_RebelSuicideBomber)
+        {
+            return cachedSuicideBomberMods ??= CloneWithMovingFactor(
+                baseMods, RebelSuicideBomberTuning.SuicideBomberHowlingWindMovingFactor);
+        }
 
         if (pawn.kindDef == LastAutumnDefs.LastAutumn_KingdomEliteCommissar)
         {

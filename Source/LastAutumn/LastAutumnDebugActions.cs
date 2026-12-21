@@ -333,6 +333,85 @@ internal static class LastAutumnDebugActions
             action = PrintSubterraneanStatusForDebug
         });
         yield return subterraneanMenu;
+
+        // Direct one-click button to trigger Rebel Suicide Bomber Assault (R-E2).
+        yield return new DebugActionNode("LastAutumn_TriggerRebelSuicideAssault")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 17,
+            labelGetter = () => "LastAutumn_DevTriggerRebelSuicideAssault".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerRebelSuicideAssaultForDebug
+        };
+
+        var suicideBomberMenu = new DebugActionNode("Rebel Suicide Bomber Debug...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 18,
+            labelGetter = () => "LastAutumn_DevSuicideAssaultMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        suicideBomberMenu.AddChild(new DebugActionNode("Trigger Budget 800 (0 Bombers / Main Force Only)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultBudget800".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerRebelSuicidePresetForDebug(800)
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Trigger Budget 1000 (1 Bomber / 150 + 850 Main)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultBudget1000".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerRebelSuicidePresetForDebug(1000)
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Trigger Budget 3000 (3 Bombers / 450 + 2550 Main)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultBudget3000".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerRebelSuicidePresetForDebug(3000)
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Trigger Budget 6000 (6 Bombers / 900 + 5100 Main)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultBudget6000".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerRebelSuicidePresetForDebug(6000)
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Trigger Budget 15000 (15 Bombers Cap / 2250 + 12750 Main)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultBudget15000".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerRebelSuicidePresetForDebug(15000)
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Trigger Budget 20000 (15 Bombers Cap / 2250 + 17750 Main)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultBudget20000".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerRebelSuicidePresetForDebug(20000)
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Down All Active Suicide Bombers (Test MakeDowned Detonation)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultDownAll".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = DownAllSuicideBombersForDebug
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Instant-Kill All Active Suicide Bombers (Test Kill Detonation)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultKillAll".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = KillAllSuicideBombersForDebug
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Force-Strip Vest on All Active Bombers (Test Unequip Detonation)")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultStripAll".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = StripAllSuicideBombersForDebug
+        });
+        suicideBomberMenu.AddChild(new DebugActionNode("Print Rebel Suicide Assault Status")
+        {
+            labelGetter = () => "LastAutumn_DevSuicideAssaultPrintStatus".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PrintRebelSuicideAssaultStatusForDebug
+        });
+        yield return suicideBomberMenu;
     }
 
     [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]
@@ -757,6 +836,150 @@ internal static class LastAutumnDebugActions
         string summary = comp != null ? comp.BuildDebugSummary() : "No MapComponent_KingdomSubterraneanAssault on home map.";
         Log.Message("[Last Autumn][Subterranean]\n" + summary);
         Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Subterranean Assault Status"));
+    }
+
+    private static void TriggerRebelSuicideAssaultForDebug()
+    {
+        GameComponent_RebelSuicideAssault manager = Current.Game?.GetComponent<GameComponent_RebelSuicideAssault>();
+        if (manager == null)
+            return;
+
+        Map homeMap = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap());
+        if (homeMap == null)
+        {
+            Messages.Message(
+                "LastAutumn_DevSuicideAssaultTriggerFailed".Translate("LastAutumn_SuicideAssaultFailNoHomeMap".Translate()),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+            return;
+        }
+
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        FactionPowerShift rebelShift = campaign?.Project144RebelPowerShift ?? FactionPowerShift.Normal;
+        float powerShiftMult = LastAutumnThreatPoints.GetPowerShiftMultiplier(rebelShift);
+
+        float evaluatedFloat = LastAutumnThreatPoints.EvaluateChapter5WavePoints(
+            homeMap, waveMultiplier: 1.0f, powerShiftMultiplier: powerShiftMult, out float rawPoints);
+        int evaluatedPoints = UnityEngine.Mathf.FloorToInt(evaluatedFloat);
+
+        // If the debug map has < 1000 Ch5 points (e.g. fresh test map), bump to 3000 so the one-click button always demonstrates dispersed suicide bombers.
+        bool usedDebugFloor = evaluatedPoints < 1000;
+        int finalPoints = usedDebugFloor ? RebelSuicideBomberTuning.DebugOneClickMinTestPoints : evaluatedPoints;
+
+        if (manager.TryTriggerWithBudget(
+                homeMap,
+                rawPoints: usedDebugFloor ? finalPoints / LastAutumnThreatPoints.Chapter5WhiteoutConcealmentMult : rawPoints,
+                waveMultiplier: 1.0f,
+                powerShiftMultiplier: usedDebugFloor ? 1.0f : powerShiftMult,
+                finalPoints: finalPoints,
+                allowSuicideBombers: true,
+                sendLetter: true,
+                ensureHostile: true,
+                out RebelSuicideAssaultResult result,
+                out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevSuicideAssaultTriggered".Translate(
+                    result.waveId,
+                    result.finalPoints,
+                    result.actualBomberCount,
+                    result.plannedBomberCount,
+                    result.bomberSpent,
+                    result.mainForcePawns.Count,
+                    result.mainForceSpent,
+                    result.mainForceBudget),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevSuicideAssaultTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void TriggerRebelSuicidePresetForDebug(int wavePoints)
+    {
+        GameComponent_RebelSuicideAssault manager = Current.Game?.GetComponent<GameComponent_RebelSuicideAssault>();
+        if (manager == null)
+            return;
+
+        Map map = ResolveTargetMap();
+        if (manager.TryTriggerWithBudget(
+                map,
+                rawPoints: wavePoints / LastAutumnThreatPoints.Chapter5WhiteoutConcealmentMult,
+                waveMultiplier: 1.0f,
+                powerShiftMultiplier: 1.0f,
+                finalPoints: wavePoints,
+                allowSuicideBombers: true,
+                sendLetter: true,
+                ensureHostile: true,
+                out RebelSuicideAssaultResult result,
+                out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevSuicideAssaultTriggered".Translate(
+                    result.waveId,
+                    result.finalPoints,
+                    result.actualBomberCount,
+                    result.plannedBomberCount,
+                    result.bomberSpent,
+                    result.mainForcePawns.Count,
+                    result.mainForceSpent,
+                    result.mainForceBudget),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevSuicideAssaultTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void DownAllSuicideBombersForDebug()
+    {
+        int count = GameComponent_RebelSuicideAssault.DebugDownAllActiveBombers();
+        Messages.Message(
+            count > 0
+                ? "LastAutumn_DevSuicideAssaultDownedCount".Translate(count)
+                : "LastAutumn_DevSuicideAssaultNoActiveBombers".Translate(),
+            count > 0 ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput,
+            historical: false);
+    }
+
+    private static void KillAllSuicideBombersForDebug()
+    {
+        int count = GameComponent_RebelSuicideAssault.DebugInstantKillAllActiveBombers();
+        Messages.Message(
+            count > 0
+                ? "LastAutumn_DevSuicideAssaultKilledCount".Translate(count)
+                : "LastAutumn_DevSuicideAssaultNoActiveBombers".Translate(),
+            count > 0 ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput,
+            historical: false);
+    }
+
+    private static void StripAllSuicideBombersForDebug()
+    {
+        int count = GameComponent_RebelSuicideAssault.DebugForceStripAllActiveBombers();
+        Messages.Message(
+            count > 0
+                ? "LastAutumn_DevSuicideAssaultStrippedCount".Translate(count)
+                : "LastAutumn_DevSuicideAssaultNoActiveBombers".Translate(),
+            count > 0 ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput,
+            historical: false);
+    }
+
+    private static void PrintRebelSuicideAssaultStatusForDebug()
+    {
+        GameComponent_RebelSuicideAssault manager = Current.Game?.GetComponent<GameComponent_RebelSuicideAssault>();
+        string summary = manager != null ? manager.BuildDebugSummary() : "No GameComponent_RebelSuicideAssault found.";
+        Log.Message("[Last Autumn][Rebel Suicide Assault]\n" + summary);
+        Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Rebel Suicide Assault Status"));
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)

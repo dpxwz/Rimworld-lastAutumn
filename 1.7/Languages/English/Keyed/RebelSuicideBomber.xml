@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Raid letters -->
+  <LastAutumn_SuicideAssaultLetterLabel>Rebel raid: Main force with suicide bombers</LastAutumn_SuicideAssaultLetterLabel>
+  <LastAutumn_SuicideAssaultLetterText>A Ratkin Rebel Army main force of {0} regular and elite fighters is advancing on Project 143, while {1} Pervitin-fueled suicide bombers are infiltrating independently from separate edges of the map ({2} raiders total)!\n\nEach suicide bomber operates as a solo breaching squad, refuses to flee, and advances along an independent breach route toward walls, turret clusters, and defensive gaps.\n\nTactical warning: Suicide bombers are guaranteed to detonate on close approach, critical injury near hostiles, incapacitation, death, or any attempt to remove their vests. Intercept and detonate them at range well outside your perimeter!</LastAutumn_SuicideAssaultLetterText>
+  <LastAutumn_SuicideAssaultNoBombersLetterLabel>Rebel raid: Regular infantry assault</LastAutumn_SuicideAssaultNoBombersLetterLabel>
+  <LastAutumn_SuicideAssaultNoBombersLetterText>A Ratkin Rebel Army assault force of {0} fighter(s) is advancing on Project 143. (Wave points or dispersed edge entries were insufficient to field suicide bombers.)</LastAutumn_SuicideAssaultNoBombersLetterText>
+
+  <!-- Map overlay, alert & inspect strings -->
+  <LastAutumn_SuicideBomberOverlayTag>Suicide Bomber</LastAutumn_SuicideBomberOverlayTag>
+  <LastAutumn_SuicideBomberPrimingTag>DETONATING!</LastAutumn_SuicideBomberPrimingTag>
+  <LastAutumn_SuicideBomberFuseMote>BEEP!</LastAutumn_SuicideBomberFuseMote>
+  <LastAutumn_SuicideBomberAlertLabel>Suicide bombers: {0}</LastAutumn_SuicideBomberAlertLabel>
+  <LastAutumn_SuicideBomberAlertExplanation>{0} armed Ratkin Rebel suicide bomber(s) are advancing independently from dispersed directions (blast radius {1} cells, 2.5x wall breach damage).\n\nThey never flee and will always detonate once on close proximity, incapacitation, death, or vest removal. Click to cycle through active suicide bombers.</LastAutumn_SuicideBomberAlertExplanation>
+  <LastAutumn_SuicideBomberInspectPriming>Demolition vest: Fuse triggered—detonating momentarily!</LastAutumn_SuicideBomberInspectPriming>
+  <LastAutumn_SuicideBomberInspectBreaching>Breach target: {0} (detonates on contact, downing, or death)</LastAutumn_SuicideBomberInspectBreaching>
+  <LastAutumn_SuicideBomberInspectAdvancing>Assaulting: Sprinting through open approach (never flees)</LastAutumn_SuicideBomberInspectAdvancing>
+  <LastAutumn_SuicideVestArmedInspect>Demolition charge: Armed (radius {0}, 2.5x breach damage, detonates if removed)</LastAutumn_SuicideVestArmedInspect>
+  <LastAutumn_SuicideVestSpentInspect>Demolition charge: Detonated</LastAutumn_SuicideVestSpentInspect>
+  <LastAutumn_SuicideHediffArmedTip>Armed charge: {0}-cell blast radius; detonates on proximity, downing, death, or strip.</LastAutumn_SuicideHediffArmedTip>
+  <LastAutumn_SuicideHediffPrimingTip>Fuse triggered! Detonating in 0.4 seconds!</LastAutumn_SuicideHediffPrimingTip>
+  <LastAutumn_SuicideHediffDetonatedTip>Charge already detonated.</LastAutumn_SuicideHediffDetonatedTip>
+
+  <!-- Failure messages -->
+  <LastAutumn_SuicideAssaultFailNoHomeMap>No player home map found.</LastAutumn_SuicideAssaultFailNoHomeMap>
+  <LastAutumn_SuicideAssaultFailZeroThreatScale>Difficulty threat scale is 0%; rebel suicide bomber assault skipped.</LastAutumn_SuicideAssaultFailZeroThreatScale>
+  <LastAutumn_SuicideAssaultFailLowBudget>Wave points too low ({0} &lt; minimum main force threshold {1}).</LastAutumn_SuicideAssaultFailLowBudget>
+  <LastAutumn_SuicideAssaultFailNoFaction>Ratkin Rebel Army faction not found.</LastAutumn_SuicideAssaultFailNoFaction>
+  <LastAutumn_SuicideAssaultFailNoEntryCell>No valid map edge entry cell found for the rebel assault.</LastAutumn_SuicideAssaultFailNoEntryCell>
+  <LastAutumn_SuicideAssaultFailNoPawns>Failed to generate any rebel assault pawns.</LastAutumn_SuicideAssaultFailNoPawns>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerRebelSuicideAssault>Trigger: Rebel Suicide Bomber Assault</LastAutumn_DevTriggerRebelSuicideAssault>
+  <LastAutumn_DevSuicideAssaultMenu>Rebel Suicide Bomber Debug...</LastAutumn_DevSuicideAssaultMenu>
+  <LastAutumn_DevSuicideAssaultBudget800>Trigger Preset: 800 pts (0 Bombers / Main Force Only)</LastAutumn_DevSuicideAssaultBudget800>
+  <LastAutumn_DevSuicideAssaultBudget1000>Trigger Preset: 1000 pts (1 Bomber / 150 + 850 Main)</LastAutumn_DevSuicideAssaultBudget1000>
+  <LastAutumn_DevSuicideAssaultBudget3000>Trigger Preset: 3000 pts (3 Bombers / 450 + 2550 Main)</LastAutumn_DevSuicideAssaultBudget3000>
+  <LastAutumn_DevSuicideAssaultBudget6000>Trigger Preset: 6000 pts (6 Bombers / 900 + 5100 Main)</LastAutumn_DevSuicideAssaultBudget6000>
+  <LastAutumn_DevSuicideAssaultBudget15000>Trigger Preset: 15000 pts (15 Bombers Cap / 2250 + 12750 Main)</LastAutumn_DevSuicideAssaultBudget15000>
+  <LastAutumn_DevSuicideAssaultBudget20000>Trigger Preset: 20000 pts (15 Bombers Cap / 2250 + 17750 Main)</LastAutumn_DevSuicideAssaultBudget20000>
+  <LastAutumn_DevSuicideAssaultDownAll>Anesthetize all active bombers (test MakeDowned detonation)</LastAutumn_DevSuicideAssaultDownAll>
+  <LastAutumn_DevSuicideAssaultKillAll>Instant-kill all active bombers (test Kill detonation)</LastAutumn_DevSuicideAssaultKillAll>
+  <LastAutumn_DevSuicideAssaultStripAll>Force-strip vests on active bombers (test Unequip detonation)</LastAutumn_DevSuicideAssaultStripAll>
+  <LastAutumn_DevSuicideAssaultPrintStatus>Print active rebel suicide assault status</LastAutumn_DevSuicideAssaultPrintStatus>
+  <LastAutumn_DevSuicideAssaultTriggered>[Suicide Bomber Debug] Triggered Wave #{0} (Final={1}, Bombers={2}/{3} spent {4}, Main={5} spent {6}/{7}).</LastAutumn_DevSuicideAssaultTriggered>
+  <LastAutumn_DevSuicideAssaultTriggerFailed>[Suicide Bomber Debug] Failed: {0}</LastAutumn_DevSuicideAssaultTriggerFailed>
+  <LastAutumn_DevSuicideAssaultDownedCount>[Suicide Bomber Debug] Applied anesthesia to {0} active suicide bomber(s).</LastAutumn_DevSuicideAssaultDownedCount>
+  <LastAutumn_DevSuicideAssaultKilledCount>[Suicide Bomber Debug] Instant-killed {0} active suicide bomber(s).</LastAutumn_DevSuicideAssaultKilledCount>
+  <LastAutumn_DevSuicideAssaultStrippedCount>[Suicide Bomber Debug] Force-stripped suicide vests from {0} active bomber(s).</LastAutumn_DevSuicideAssaultStrippedCount>
+  <LastAutumn_DevSuicideAssaultNoActiveBombers>[Suicide Bomber Debug] No active armed suicide bombers found.</LastAutumn_DevSuicideAssaultNoActiveBombers>
+</LanguageData>

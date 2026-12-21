@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 袭击信件 -->
+  <LastAutumn_SuicideAssaultLetterLabel>起义军袭击：主力推进与自爆步兵</LastAutumn_SuicideAssaultLetterLabel>
+  <LastAutumn_SuicideAssaultLetterText>一支包含 {0} 名常规与精锐战士的鼠族起义军主力部队正在逼近 143 号工程，同时有 {1} 名配发了柏飞丁与重型爆破背心的起义军自爆步兵从地图四周分散切入（本波共 {2} 人）！\n\n每名自爆步兵均为独立单人破墙小队，绝不溃逃，并会按各自独立的破墙路线逼近外墙、炮塔集群与防线缺口。\n\n战术警告：自爆步兵贴近目标、生命危急、倒地、阵亡或被强行剥离背心时均会 100% 引爆高爆破墙装药！请务必在远程将其拦截引爆在防线外围，切勿让其接近城墙、炮塔或殖民者。</LastAutumn_SuicideAssaultLetterText>
+  <LastAutumn_SuicideAssaultNoBombersLetterLabel>起义军袭击：常规步兵推进</LastAutumn_SuicideAssaultNoBombersLetterLabel>
+  <LastAutumn_SuicideAssaultNoBombersLetterText>一支包含 {0} 名战士的鼠族起义军部队正在向 143 号工程发起进攻。（本波点数不足或无合适分散入场点，未编入自爆步兵。）</LastAutumn_SuicideAssaultNoBombersLetterText>
+
+  <!-- 地图标注、警报与检查面板 -->
+  <LastAutumn_SuicideBomberOverlayTag>自爆步兵</LastAutumn_SuicideBomberOverlayTag>
+  <LastAutumn_SuicideBomberPrimingTag>引爆倒计时！</LastAutumn_SuicideBomberPrimingTag>
+  <LastAutumn_SuicideBomberFuseMote>引爆！</LastAutumn_SuicideBomberFuseMote>
+  <LastAutumn_SuicideBomberAlertLabel>自爆步兵：{0} 名</LastAutumn_SuicideBomberAlertLabel>
+  <LastAutumn_SuicideBomberAlertExplanation>当前场上共有 {0} 名携带待爆装药的起义军自爆步兵正在从不同方向独立破墙逼近（爆炸半径 {1} 格，对墙体 2.5 倍破墙伤害）。\n\n自爆步兵永不溃逃，且在贴近目标、倒地、死亡或被卸除背心时均必定引爆一次。点击警报可依次定位场上的自爆步兵。</LastAutumn_SuicideBomberAlertExplanation>
+  <LastAutumn_SuicideBomberInspectPriming>自爆装药：引信已触发，即将引爆！</LastAutumn_SuicideBomberInspectPriming>
+  <LastAutumn_SuicideBomberInspectBreaching>破墙目标：{0}（接近目标或倒地/阵亡即引爆）</LastAutumn_SuicideBomberInspectBreaching>
+  <LastAutumn_SuicideBomberInspectAdvancing>突击状态：沿通道高速逼近敌方目标（永不溃逃）</LastAutumn_SuicideBomberInspectAdvancing>
+  <LastAutumn_SuicideVestArmedInspect>引爆装药：已武装（爆炸半径 {0} 格，破墙倍率 2.5×，不可安全卸载）</LastAutumn_SuicideVestArmedInspect>
+  <LastAutumn_SuicideVestSpentInspect>引爆装药：已引爆</LastAutumn_SuicideVestSpentInspect>
+  <LastAutumn_SuicideHediffArmedTip>待爆装药：爆炸半径 {0} 格，贴近目标/倒地/死亡/卸载必爆。</LastAutumn_SuicideHediffArmedTip>
+  <LastAutumn_SuicideHediffPrimingTip>引信已触发！0.4 秒后剧烈爆炸！</LastAutumn_SuicideHediffPrimingTip>
+  <LastAutumn_SuicideHediffDetonatedTip>装药已引爆。</LastAutumn_SuicideHediffDetonatedTip>
+
+  <!-- 触发失败提示 -->
+  <LastAutumn_SuicideAssaultFailNoHomeMap>未找到主基地地图。</LastAutumn_SuicideAssaultFailNoHomeMap>
+  <LastAutumn_SuicideAssaultFailZeroThreatScale>当前难度威胁倍率为 0%，已跳过起义军自爆步兵袭击。</LastAutumn_SuicideAssaultFailZeroThreatScale>
+  <LastAutumn_SuicideAssaultFailLowBudget>当前袭击点数不足（{0} &lt; 最低主力门槛 {1}）。</LastAutumn_SuicideAssaultFailLowBudget>
+  <LastAutumn_SuicideAssaultFailNoFaction>未找到鼠族起义军阵营。</LastAutumn_SuicideAssaultFailNoFaction>
+  <LastAutumn_SuicideAssaultFailNoEntryCell>未能在主基地边缘找到合法的敌军入场格。</LastAutumn_SuicideAssaultFailNoEntryCell>
+  <LastAutumn_SuicideAssaultFailNoPawns>未能成功生成任何起义军进攻单位。</LastAutumn_SuicideAssaultFailNoPawns>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerRebelSuicideAssault>一键触发：起义军自爆步兵袭击</LastAutumn_DevTriggerRebelSuicideAssault>
+  <LastAutumn_DevSuicideAssaultMenu>起义军自爆步兵袭击调试...</LastAutumn_DevSuicideAssaultMenu>
+  <LastAutumn_DevSuicideAssaultBudget800>按点数触发：800 点（0 名自爆步兵 / 全部归主力）</LastAutumn_DevSuicideAssaultBudget800>
+  <LastAutumn_DevSuicideAssaultBudget1000>按点数触发：1000 点（1 名自爆步兵 / 150 + 850 主力）</LastAutumn_DevSuicideAssaultBudget1000>
+  <LastAutumn_DevSuicideAssaultBudget3000>按点数触发：3000 点（3 名自爆步兵 / 450 + 2550 主力）</LastAutumn_DevSuicideAssaultBudget3000>
+  <LastAutumn_DevSuicideAssaultBudget6000>按点数触发：6000 点（6 名自爆步兵 / 900 + 5100 主力）</LastAutumn_DevSuicideAssaultBudget6000>
+  <LastAutumn_DevSuicideAssaultBudget15000>按点数触发：15000 点（15 名上限 / 2250 + 12750 主力）</LastAutumn_DevSuicideAssaultBudget15000>
+  <LastAutumn_DevSuicideAssaultBudget20000>按点数触发：20000 点（15 名上限验证 / 2250 + 17750 主力）</LastAutumn_DevSuicideAssaultBudget20000>
+  <LastAutumn_DevSuicideAssaultDownAll>麻醉击倒全部在场自爆步兵（验证倒地必爆 EC-04）</LastAutumn_DevSuicideAssaultDownAll>
+  <LastAutumn_DevSuicideAssaultKillAll>一枪秒杀全部在场自爆步兵（验证秒杀必爆 EC-04）</LastAutumn_DevSuicideAssaultKillAll>
+  <LastAutumn_DevSuicideAssaultStripAll>强行卸除自爆背心（验证卸载兜底必爆 EC-04）</LastAutumn_DevSuicideAssaultStripAll>
+  <LastAutumn_DevSuicideAssaultPrintStatus>打印当前自爆步兵袭击状态</LastAutumn_DevSuicideAssaultPrintStatus>
+  <LastAutumn_DevSuicideAssaultTriggered>[自爆步兵调试] 已触发波次 #{0}（总点数 {1}，自爆步兵 {2}/{3} 名花 {4} 点，主力 {5} 人实花 {6}/{7} 点）。</LastAutumn_DevSuicideAssaultTriggered>
+  <LastAutumn_DevSuicideAssaultTriggerFailed>[自爆步兵调试] 触发失败：{0}</LastAutumn_DevSuicideAssaultTriggerFailed>
+  <LastAutumn_DevSuicideAssaultDownedCount>[自爆步兵调试] 已对 {0} 名在场自爆步兵施加麻醉倒地。</LastAutumn_DevSuicideAssaultDownedCount>
+  <LastAutumn_DevSuicideAssaultKilledCount>[自爆步兵调试] 已直接秒杀 {0} 名在场自爆步兵。</LastAutumn_DevSuicideAssaultKilledCount>
+  <LastAutumn_DevSuicideAssaultStrippedCount>[自爆步兵调试] 已强行卸除 {0} 名在场自爆步兵的背心。</LastAutumn_DevSuicideAssaultStrippedCount>
+  <LastAutumn_DevSuicideAssaultNoActiveBombers>[自爆步兵调试] 当前场上没有存活的待爆自爆步兵。</LastAutumn_DevSuicideAssaultNoActiveBombers>
+</LanguageData>

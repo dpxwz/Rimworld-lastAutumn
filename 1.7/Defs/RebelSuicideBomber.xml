@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Chapter 5 R-E2: High-explosive breach blast for Rebel Suicide Bombers (radius 3.9, building breach multiplier 2.5x, fire chance 0.35). -->
+  <DamageDef ParentName="Bomb">
+    <defName>LastAutumn_RebelSuicideBomb</defName>
+    <label>suicide demolition blast</label>
+    <deathMessage>{0} was blown apart by a rebel suicide bomber.</deathMessage>
+    <defaultDamage>140</defaultDamage>
+    <defaultStoppingPower>1.5</defaultStoppingPower>
+    <defaultArmorPenetration>0.45</defaultArmorPenetration>
+    <buildingDamageFactorImpassable>2.5</buildingDamageFactorImpassable>
+    <buildingDamageFactorPassable>2.5</buildingDamageFactorPassable>
+  </DamageDef>
+
+  <!-- Chapter 5 R-E2: Armed suicide charge state & four-point idempotent detonation controller. -->
+  <HediffDef>
+    <defName>LastAutumn_RebelSuicideCharge</defName>
+    <label>armed demolition vest</label>
+    <description>Wired demolition charges strapped across this fighter's torso, armed with dead-man and proximity triggers. Detonates automatically on close approach, incapacitation, death, or any attempt to strip the vest.</description>
+    <hediffClass>LastAutumn.Hediff_RebelSuicideCharge</hediffClass>
+    <defaultLabelColor>(0.95, 0.22, 0.18)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Chapter 5 R-E2: Solo breaching duty for suicide bombers (weaponless breaching path + target charge). -->
+  <DutyDef>
+    <defName>LastAutumn_RebelSuicideBreach</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="LastAutumn.JobGiver_RebelSuicideBreachApproach" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- Chapter 5 R-E2: Ratkin Rebel Suicide Bomber (strictly excluded from generic combat pools; solo-squad only). -->
+  <PawnKindDef ParentName="RKCombatantBase">
+    <defName>LastAutumn_RebelSuicideBomber</defName>
+    <label>ratkin rebel suicide bomber</label>
+    <defaultFactionType>LastAutumn_RatkinRebelArmy</defaultFactionType>
+    <combatPower>150</combatPower>
+    <isFighter>true</isFighter>
+    <canBeScattered>false</canBeScattered>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <minGenerationAge>18</minGenerationAge>
+    <itemQuality>Normal</itemQuality>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinCombatant</li>
+          <li>RatkinSoldier</li>
+          <li>RatkinViolence</li>
+        </categories>
+        <exclude>
+          <li>RatkinNonViolence</li>
+          <li>RatkinNoble</li>
+        </exclude>
+      </li>
+    </backstoryFiltersOverride>
+    <gearHealthRange>
+      <min>0.9</min>
+      <max>1.0</max>
+    </gearHealthRange>
+    <apparelRequired>
+      <li>LastAutumn_RatkinGuerrillaUnderlayer</li>
+      <li>Apparel_RebelSuicideVest</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>1200</min>
+      <max>2600</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>LastAutumn_RebelSuicideBomber</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <weaponMoney>
+      <min>0</min>
+      <max>0</max>
+    </weaponMoney>
+    <weaponTags Inherit="False" />
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>6~11</range>
+      </li>
+    </skills>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind" />
+    </modExtensions>
+  </PawnKindDef>
+</Defs>

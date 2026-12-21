@@ -51,5 +51,8 @@
       <wornGraphicPath>Things/Pawn/Apparel/RatkinInsurgency/RebelSuicideVest/RebelSuicideVest</wornGraphicPath>
       <useWornGraphicMask>false</useWornGraphicMask>
     </apparel>
+    <comps>
+      <li Class="LastAutumn.CompProperties_RebelSuicideCharge" />
+    </comps>
   </ThingDef>
 </Defs>
