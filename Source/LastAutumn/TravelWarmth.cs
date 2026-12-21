@@ -38,7 +38,7 @@ internal static class TravelWarmth
         }
     }
 
-    private static void Equip(Map map, List<Pawn> pawns, bool caravan)
+    internal static void Equip(Map map, List<Pawn> pawns, bool caravan, int? durationTicksOverride = null)
     {
         HediffDef def = LastAutumnDefs.LastAutumn_TravelWarmth;
         if (map == null || pawns == null || pawns.Count == 0 || def == null)
@@ -46,12 +46,24 @@ internal static class TravelWarmth
 
         float outdoor = map.mapTemperature.OutdoorTemp;
         bool extremeSnow = HasExtremeSnow(map);
+        int durationTicks = durationTicksOverride ?? (caravan ? 24 : 12) * GenDate.TicksPerHour;
         foreach (Pawn pawn in pawns)
         {
             if (pawn?.health?.hediffSet == null || pawn.Dead || pawn.Faction == Faction.OfPlayer ||
-                !pawn.RaceProps.IsFlesh || !(pawn.RaceProps.Humanlike || (caravan && pawn.RaceProps.Animal)) ||
-                pawn.health.hediffSet.HasHediff(def))
+                !pawn.RaceProps.IsFlesh || !(pawn.RaceProps.Humanlike || (caravan && pawn.RaceProps.Animal)))
                 continue;
+
+            Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+            if (existing != null)
+            {
+                if (durationTicksOverride.HasValue)
+                {
+                    HediffComp_Disappears existingDisappears = existing.TryGetComp<HediffComp_Disappears>();
+                    if (existingDisappears != null && existingDisappears.ticksToDisappear < durationTicks)
+                        existingDisappears.ticksToDisappear = durationTicks;
+                }
+                continue;
+            }
 
             float deficit = pawn.SafeTemperatureRange().min - outdoor;
             if (deficit <= 0f && (!extremeSnow || pawn.Flying))
@@ -66,7 +78,9 @@ internal static class TravelWarmth
                     break;
             }
             pawn.health.AddHediff(warmth);
-            warmth.TryGetComp<HediffComp_Disappears>().ticksToDisappear = (caravan ? 24 : 12) * GenDate.TicksPerHour;
+            HediffComp_Disappears disappears = warmth.TryGetComp<HediffComp_Disappears>();
+            if (disappears != null)
+                disappears.ticksToDisappear = durationTicks;
         }
     }
 

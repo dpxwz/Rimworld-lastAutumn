@@ -280,9 +280,69 @@ public sealed class GameCondition_Concealment : GameCondition
 [HarmonyPatch(typeof(StorytellerUtility), nameof(StorytellerUtility.DefaultThreatPointsNow))]
 internal static class LastAutumnThreatPoints
 {
+    internal const float Chapter5WhiteoutConcealmentMult = 2.0f;
+    internal const float Chapter5PowerShiftWeakenedMult = 0.85f;
+    internal const float Chapter5PowerShiftNormalMult = 1.00f;
+    internal const float Chapter5PowerShiftEmpoweredMult = 1.15f;
+
+    private static bool chapter5OverrideActive;
+    private static float chapter5WaveMultiplier = 1f;
+    private static float chapter5PowerShiftMultiplier = 1f;
+    private static float lastCapturedRawPoints;
+
     static LastAutumnThreatPoints()
     {
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(LastAutumnThreatPoints)).Patch();
+    }
+
+    internal static float GetPowerShiftMultiplier(FactionPowerShift shift) => shift switch
+    {
+        FactionPowerShift.Weakened => Chapter5PowerShiftWeakenedMult,
+        FactionPowerShift.Empowered => Chapter5PowerShiftEmpoweredMult,
+        _ => Chapter5PowerShiftNormalMult
+    };
+
+    /// <summary>
+    /// Evaluates Chapter 5 scripted wave threat points on the home map per §2.2:
+    /// detaches from concealment (fixed 2.0x), applies wave &amp; power-shift multipliers
+    /// before a single clamp to [minPoints, 20000]. Returns 0 when threatScale &lt;= 0.
+    /// </summary>
+    internal static float EvaluateChapter5WavePoints(
+        Map homeMap,
+        float waveMultiplier,
+        float powerShiftMultiplier,
+        out float rawPoints)
+    {
+        rawPoints = 0f;
+        if (homeMap == null)
+            return 0f;
+
+        if ((Find.Storyteller?.difficulty?.threatScale ?? 1f) <= 0f)
+            return 0f;
+
+        bool prevActive = chapter5OverrideActive;
+        float prevWave = chapter5WaveMultiplier;
+        float prevShift = chapter5PowerShiftMultiplier;
+        float prevRaw = lastCapturedRawPoints;
+
+        try
+        {
+            chapter5OverrideActive = true;
+            chapter5WaveMultiplier = Mathf.Max(0f, waveMultiplier);
+            chapter5PowerShiftMultiplier = Mathf.Max(0f, powerShiftMultiplier);
+            lastCapturedRawPoints = 0f;
+
+            float finalPoints = StorytellerUtility.DefaultThreatPointsNow(homeMap);
+            rawPoints = lastCapturedRawPoints;
+            return finalPoints;
+        }
+        finally
+        {
+            chapter5OverrideActive = prevActive;
+            chapter5WaveMultiplier = prevWave;
+            chapter5PowerShiftMultiplier = prevShift;
+            lastCapturedRawPoints = prevRaw;
+        }
     }
 
     private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -299,10 +359,18 @@ internal static class LastAutumnThreatPoints
 
     private static float ClampThreatPoints(float rawPoints, float minPoints, float maxPoints, IIncidentTarget target)
     {
+        if (chapter5OverrideActive)
+        {
+            lastCapturedRawPoints = rawPoints;
+            float effectiveMax = Mathf.Max(maxPoints, LastAutumnConcealment.ScenarioThreatPointsCap);
+            float scaled = rawPoints * Chapter5WhiteoutConcealmentMult * chapter5WaveMultiplier * chapter5PowerShiftMultiplier;
+            return Mathf.Clamp(scaled, minPoints, effectiveMax);
+        }
+
         if (!ScenPart_LastAutumn.IsEnabled)
             return Mathf.Clamp(rawPoints, minPoints, maxPoints);
 
-        float effectiveMax = Mathf.Max(maxPoints, LastAutumnConcealment.ScenarioThreatPointsCap);
+        float scenarioMax = Mathf.Max(maxPoints, LastAutumnConcealment.ScenarioThreatPointsCap);
         float scaledPoints = rawPoints;
         if (target is Map { IsPlayerHome: true })
         {
@@ -311,7 +379,7 @@ internal static class LastAutumnThreatPoints
                 scaledPoints *= tracker.ThreatPointsMultiplier;
         }
 
-        return Mathf.Clamp(scaledPoints, minPoints, effectiveMax);
+        return Mathf.Clamp(scaledPoints, minPoints, scenarioMax);
     }
 }
 

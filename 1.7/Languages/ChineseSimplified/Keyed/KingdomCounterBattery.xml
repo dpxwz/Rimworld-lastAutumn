@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 炮兵据点命名与发现信件 -->
+  <LastAutumn_CounterBatterySiteCodeA>甲</LastAutumn_CounterBatterySiteCodeA>
+  <LastAutumn_CounterBatterySiteCodeB>乙</LastAutumn_CounterBatterySiteCodeB>
+  <LastAutumn_CounterBatterySiteName>王国炮兵据点（{0}）</LastAutumn_CounterBatterySiteName>
+  <LastAutumn_CounterBatteryDiscoveryLabel>王国反炮兵威胁：发现敌方炮兵阵地</LastAutumn_CounterBatteryDiscoveryLabel>
+  <LastAutumn_CounterBatteryDiscoveryText>侦察观测到 {0} 处鼠族王国重型炮兵阵地正在周边雪原展开！\n\n预计首轮炮击将在 {1} 后开始，优先轰击 143 号工程的供暖、采煤与发电设施。\n\n已定位阵地：\n{2}\n\n你可以立即组织突击队出击，将敌方主炮耐久打至 25% 以下或击倒/击毙全部专职炮手即可永久瘫痪该处炮兵威胁；也可以选择留守基地，在每次炮击前 0.5 小时收到落弹区预告时提前疏散与抢修，直到敌军弹药耗尽自动撤离。</LastAutumn_CounterBatteryDiscoveryText>
+  <LastAutumn_CounterBatteryDiscoverySiteLine>· {0}：重型迫击炮 {1} 门，储备炮弹 {2} 发</LastAutumn_CounterBatteryDiscoverySiteLine>
+
+  <!-- 警报与状态提示 -->
+  <LastAutumn_CounterBatteryAlertLabel>反炮兵倒计时：{0}</LastAutumn_CounterBatteryAlertLabel>
+  <LastAutumn_CounterBatteryAlertImminent>炮击即将来袭：{0}</LastAutumn_CounterBatteryAlertImminent>
+  <LastAutumn_CounterBatteryAlertWaveHeader>第 {0} 轮炮击倒计时：{1}</LastAutumn_CounterBatteryAlertWaveHeader>
+  <LastAutumn_CounterBatteryAlertSiteStatus>· {0}：可用主炮 {1}/{2} · 合格炮手 {3}/{4} · 剩余弹药 {5} · 本轮火力 {6}</LastAutumn_CounterBatteryAlertSiteStatus>
+  <LastAutumn_CounterBatteryAlertSiteNeutralized>· {0}：已瘫痪（永久停火）</LastAutumn_CounterBatteryAlertSiteNeutralized>
+  <LastAutumn_CounterBatteryAlertSiteDepleted>· {0}：弹药耗尽（已停火撤离）</LastAutumn_CounterBatteryAlertSiteDepleted>
+  <LastAutumn_CounterBatteryAlertHint>点击警报可在敌方炮兵据点与主基地预计落弹区之间切换。全部据点瘫痪或弹尽后警报自动解除，无需清剿剩余护卫。</LastAutumn_CounterBatteryAlertHint>
+
+  <LastAutumn_CounterBatteryTelegraphMessage>敌方炮兵已完成校射！主基地已标出 {0} 处预计落弹区，将在 {1} 后开火！</LastAutumn_CounterBatteryTelegraphMessage>
+  <LastAutumn_CounterBatteryBarrageFired>王国炮兵发动第 {0} 轮齐射（共 {1} 发炮弹正在飞向主基地）！</LastAutumn_CounterBatteryBarrageFired>
+  <LastAutumn_CounterBatteryImpactZoneLabel>预计炮击区（{0} · {1}）</LastAutumn_CounterBatteryImpactZoneLabel>
+  <LastAutumn_CounterBatterySiteNeutralized>{0}已失去炮击能力，该据点威胁永久解除！</LastAutumn_CounterBatterySiteNeutralized>
+  <LastAutumn_CounterBatterySiteOutOfAmmo>{0}弹药耗尽，敌方炮兵已停火并开始撤离。</LastAutumn_CounterBatterySiteOutOfAmmo>
+  <LastAutumn_CounterBatteryAllCleared>本波所有王国炮兵威胁均已解除！</LastAutumn_CounterBatteryAllCleared>
+
+  <!-- 据点、火炮与专职炮手检查面板 / 地图标注 -->
+  <LastAutumn_CounterBatterySiteInspectActive>炮兵状态：可用主炮 {0}/{1} · 合格炮手 {2}/{3} · 剩余弹药 {4} · 当前火力 {5}\n下轮齐射倒计时：{6}</LastAutumn_CounterBatterySiteInspectActive>
+  <LastAutumn_CounterBatterySiteInspectNeutralized>炮兵状态：已瘫痪（永久停火）</LastAutumn_CounterBatterySiteInspectNeutralized>
+  <LastAutumn_CounterBatterySiteInspectDepleted>炮兵状态：弹药耗尽（已停火撤离）</LastAutumn_CounterBatterySiteInspectDepleted>
+  <LastAutumn_ArtilleryGunDisabledMote>火炮已瘫痪！</LastAutumn_ArtilleryGunDisabledMote>
+  <LastAutumn_ArtilleryGunDisabledMessage>一门王国重型迫击炮已被打至瘫痪，本次事件永久停用！</LastAutumn_ArtilleryGunDisabledMessage>
+  <LastAutumn_ArtilleryGunInspectDisabled>火炮状态：火炮已瘫痪（本次事件永久停用）</LastAutumn_ArtilleryGunInspectDisabled>
+  <LastAutumn_ArtilleryGunInspectOperational>火炮状态：运行中 · 耐久 {0}/{1}（降至 {2} 及以下即永久瘫痪）</LastAutumn_ArtilleryGunInspectOperational>
+  <LastAutumn_ArtilleryGunOverlayActive>主炮</LastAutumn_ArtilleryGunOverlayActive>
+  <LastAutumn_ArtilleryGunOverlayDisabled>火炮已瘫痪</LastAutumn_ArtilleryGunOverlayDisabled>
+  <LastAutumn_ArtilleryGunnerOverlayTag>专职炮手</LastAutumn_ArtilleryGunnerOverlayTag>
+  <LastAutumn_ArtilleryGunnerInspectTag>职责：专职炮手（操作阵地主炮）</LastAutumn_ArtilleryGunnerInspectTag>
+
+  <!-- 触发失败提示 -->
+  <LastAutumn_CounterBatteryFailNoHomeMap>未找到主基地地图。</LastAutumn_CounterBatteryFailNoHomeMap>
+  <LastAutumn_CounterBatteryFailZeroThreatScale>当前难度威胁倍率为 0%，已跳过反炮兵作战。</LastAutumn_CounterBatteryFailZeroThreatScale>
+  <LastAutumn_CounterBatteryFailLowBudget>当前炮兵预算不足（{0} &lt; 最低门槛 {1}）。</LastAutumn_CounterBatteryFailLowBudget>
+  <LastAutumn_CounterBatteryFailNoFaction>未找到鼠族王国阵营。</LastAutumn_CounterBatteryFailNoFaction>
+  <LastAutumn_CounterBatteryFailNoWorldTile>主基地周边未找到可达的炮兵据点地块。</LastAutumn_CounterBatteryFailNoWorldTile>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerCounterBattery>一键触发：王国反炮兵作战</LastAutumn_DevTriggerCounterBattery>
+  <LastAutumn_DevCounterBatteryMenu>反炮兵作战调试...</LastAutumn_DevCounterBatteryMenu>
+  <LastAutumn_DevCounterBatteryBudget805>按预算触发：805 点（最低档 / 1据点 2炮）</LastAutumn_DevCounterBatteryBudget805>
+  <LastAutumn_DevCounterBatteryBudget2200>按预算触发：2200 点（1据点 2炮 4护卫 16弹）</LastAutumn_DevCounterBatteryBudget2200>
+  <LastAutumn_DevCounterBatteryBudget4400>按预算触发：4400 点（1据点 3炮 8护卫 33弹）</LastAutumn_DevCounterBatteryBudget4400>
+  <LastAutumn_DevCounterBatteryBudget8800>按预算触发：8800 点（2据点 4炮 18护卫 67弹）</LastAutumn_DevCounterBatteryBudget8800>
+  <LastAutumn_DevCounterBatteryFastForwardTelegraph>快进至下轮炮击前 0.5 小时（触发落弹预告）</LastAutumn_DevCounterBatteryFastForwardTelegraph>
+  <LastAutumn_DevCounterBatteryFastForwardFire>快进至 3 秒后立即炮击</LastAutumn_DevCounterBatteryFastForwardFire>
+  <LastAutumn_DevCounterBatteryPrintStatus>打印当前反炮兵波次状态</LastAutumn_DevCounterBatteryPrintStatus>
+  <LastAutumn_DevCounterBatteryTriggered>[反炮兵调试] 已触发波次 #{0}（总点数 {1}，炮兵预算 {2}，据点数 {3}）。</LastAutumn_DevCounterBatteryTriggered>
+  <LastAutumn_DevCounterBatteryTriggerFailed>[反炮兵调试] 触发失败：{0}</LastAutumn_DevCounterBatteryTriggerFailed>
+  <LastAutumn_DevCounterBatteryNoActiveWave>[反炮兵调试] 当前没有进行中的反炮兵波次。</LastAutumn_DevCounterBatteryNoActiveWave>
+  <LastAutumn_DevCounterBatteryFastForwardedTelegraph>[反炮兵调试] 波次 #{0} 已快进至炮击前 {1} 并触发落弹区预告。</LastAutumn_DevCounterBatteryFastForwardedTelegraph>
+  <LastAutumn_DevCounterBatteryFastForwardedFire>[反炮兵调试] 波次 #{0} 将在 3 秒后发动炮击。</LastAutumn_DevCounterBatteryFastForwardedFire>
+</LanguageData>

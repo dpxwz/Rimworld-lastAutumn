@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Placeholder fixed prefab for Kingdom Counter-Battery Ops (K-E1). -->
+  <PrefabDef>
+    <defName>LastAutumn_KingdomArtilleryBatteryPrefab</defName>
+    <size>(25,25)</size>
+    <rotations>North</rotations>
+    <modExtensions>
+      <li Class="LastAutumn.ArtilleryBatteryPrefabExtension">
+        <!-- Ordered gun pits (2..4 active depending on site gun allocation). -->
+        <gunPositions>
+          <li>(7,0,16)</li>
+          <li>(16,0,16)</li>
+          <li>(7,0,7)</li>
+          <li>(16,0,7)</li>
+        </gunPositions>
+        <!-- Dedicated gunner positions paired 1-to-1 with gun pits. -->
+        <gunnerSpawns>
+          <li>(7,0,15)</li>
+          <li>(17,0,15)</li>
+          <li>(7,0,9)</li>
+          <li>(17,0,9)</li>
+        </gunnerSpawns>
+        <!-- Two volatile ammo crate stacks placed between gun pits. -->
+        <ammoCratePositions>
+          <li>(6,0,12)</li>
+          <li>(7,0,12)</li>
+          <li>(17,0,12)</li>
+          <li>(18,0,12)</li>
+        </ammoCratePositions>
+        <!-- Placeholder guard spawn points around sandbags and yard perimeter. -->
+        <guardSpawns>
+          <li>(6,0,20)</li>
+          <li>(9,0,20)</li>
+          <li>(15,0,20)</li>
+          <li>(18,0,20)</li>
+          <li>(6,0,4)</li>
+          <li>(9,0,4)</li>
+          <li>(15,0,4)</li>
+          <li>(18,0,4)</li>
+          <li>(4,0,6)</li>
+          <li>(4,0,9)</li>
+          <li>(4,0,15)</li>
+          <li>(4,0,18)</li>
+          <li>(20,0,6)</li>
+          <li>(20,0,9)</li>
+          <li>(20,0,15)</li>
+          <li>(20,0,18)</li>
+          <li>(12,0,19)</li>
+          <li>(12,0,5)</li>
+          <li>(10,0,12)</li>
+          <li>(14,0,12)</li>
+        </guardSpawns>
+      </li>
+    </modExtensions>
+    <things>
+      <!-- Field steam heat source & braziers -->
+      <LastAutumn_SteamHub>
+        <positions>
+          <li>(12,0,12)</li>
+        </positions>
+      </LastAutumn_SteamHub>
+      <Campfire>
+        <positions>
+          <li>(11,0,10)</li>
+          <li>(14,0,14)</li>
+        </positions>
+      </Campfire>
+
+      <!-- Outer perimeter sandbag fortification with cardinal approaches -->
+      <Sandbags>
+        <rects>
+          <li>(5,21,10,21)</li>
+          <li>(14,21,19,21)</li>
+          <li>(5,3,10,3)</li>
+          <li>(14,3,19,3)</li>
+          <li>(3,5,3,10)</li>
+          <li>(3,14,3,19)</li>
+          <li>(21,5,21,10)</li>
+          <li>(21,14,21,19)</li>
+        </rects>
+        <stuff>Cloth</stuff>
+      </Sandbags>
+
+      <!-- Inner sandbag cover shielding each mortar pit -->
+      <Sandbags>
+        <rects>
+          <li>(6,18,9,18)</li>
+          <li>(15,18,18,18)</li>
+          <li>(6,6,9,6)</li>
+          <li>(15,6,18,6)</li>
+        </rects>
+        <stuff>Cloth</stuff>
+      </Sandbags>
+
+      <!-- Corner barricades -->
+      <Barricade>
+        <positions>
+          <li>(4,0,20)</li>
+          <li>(20,0,20)</li>
+          <li>(4,0,4)</li>
+          <li>(20,0,4)</li>
+        </positions>
+        <stuff>Steel</stuff>
+      </Barricade>
+    </things>
+    <terrain>
+      <PackedDirt>
+        <rects>
+          <li>(1,1,23,23)</li>
+        </rects>
+      </PackedDirt>
+      <Concrete>
+        <rects>
+          <li>(5,5,19,19)</li>
+        </rects>
+      </Concrete>
+      <PavedTile>
+        <rects>
+          <li>(11,1,13,23)</li>
+          <li>(1,11,23,13)</li>
+        </rects>
+      </PavedTile>
+    </terrain>
+  </PrefabDef>
+</Defs>

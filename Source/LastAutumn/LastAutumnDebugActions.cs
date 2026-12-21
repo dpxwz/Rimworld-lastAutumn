@@ -138,6 +138,67 @@ internal static class LastAutumnDebugActions
             action = PrintProject144PersistentFlags
         });
         yield return project144Menu;
+
+        // Direct one-click button to trigger Kingdom Counter-Battery Ops (K-E1).
+        yield return new DebugActionNode("LastAutumn_TriggerCounterBatteryOps")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 11,
+            labelGetter = () => "LastAutumn_DevTriggerCounterBattery".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerCounterBatteryForDebug
+        };
+
+        var counterBatteryMenu = new DebugActionNode("Counter-Battery Ops Debug...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 12,
+            labelGetter = () => "LastAutumn_DevCounterBatteryMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 805 (Min / 1 Site / 2 Guns)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget805".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(805, forceFirst: true)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 2200 (1 Site / 2 Guns / 4 Guards / 16 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget2200".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(2200, forceFirst: true)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 4400 (1 Site / 3 Guns / 8 Guards / 33 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget4400".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(4400, forceFirst: false)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 8800 (2 Sites / 4 Guns / 18 Guards / 67 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget8800".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(8800, forceFirst: false)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Fast-Forward to 0.5h Telegraph")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryFastForwardTelegraph".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = FastForwardCounterBatteryTelegraphForDebug
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Fast-Forward to Barrage (3s)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryFastForwardFire".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = FastForwardCounterBatteryFireForDebug
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Print Counter-Battery Status")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryPrintStatus".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PrintCounterBatteryStatusForDebug
+        });
+        yield return counterBatteryMenu;
     }
 
     [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]
@@ -254,6 +315,96 @@ internal static class LastAutumnDebugActions
         string summary = campaign.FormatProject144PersistentFlagsSummary();
         Log.Message("[Last Autumn]\n" + summary);
         Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Project 144 Persistent Flags"));
+    }
+
+    private static void TriggerCounterBatteryForDebug()
+    {
+        GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
+        if (manager == null)
+            return;
+
+        Map map = ResolveTargetMap();
+        if (manager.TryTriggerCounterBatteryOps(map, waveMultiplier: 1.0f, spawnFlares: true,
+                out CounterBatteryWave wave, out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevCounterBatteryTriggered".Translate(
+                    wave.waveId, wave.finalPoints, wave.allocatedBudget, wave.sites.Count),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevCounterBatteryTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void TriggerCounterBatteryPresetForDebug(int budget, bool forceFirst)
+    {
+        GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
+        if (manager == null)
+            return;
+
+        Map map = ResolveTargetMap();
+        if (manager.TryTriggerWithBudget(
+                map,
+                rawPoints: budget / LastAutumnThreatPoints.Chapter5WhiteoutConcealmentMult,
+                waveMultiplier: 1.0f,
+                powerShiftMultiplier: 1.0f,
+                finalPoints: budget,
+                allocatedBudget: budget,
+                forceFirstOverride: forceFirst,
+                spawnFlares: true,
+                out CounterBatteryWave wave,
+                out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevCounterBatteryTriggered".Translate(
+                    wave.waveId, wave.finalPoints, wave.allocatedBudget, wave.sites.Count),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevCounterBatteryTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void FastForwardCounterBatteryTelegraphForDebug()
+    {
+        GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
+        if (manager == null)
+            return;
+
+        bool ok = manager.DebugFastForwardToTelegraph(out string msg);
+        Messages.Message(msg, ok ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    private static void FastForwardCounterBatteryFireForDebug()
+    {
+        GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
+        if (manager == null)
+            return;
+
+        bool ok = manager.DebugFastForwardToImmediateFire(out string msg);
+        Messages.Message(msg, ok ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    private static void PrintCounterBatteryStatusForDebug()
+    {
+        GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
+        if (manager == null)
+            return;
+
+        string summary = manager.BuildDebugSummary();
+        Log.Message("[Last Autumn][Counter-Battery]\n" + summary);
+        Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Counter-Battery Status"));
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)

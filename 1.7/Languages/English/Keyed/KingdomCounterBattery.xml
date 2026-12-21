@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Battery naming & discovery letter -->
+  <LastAutumn_CounterBatterySiteCodeA>Alpha</LastAutumn_CounterBatterySiteCodeA>
+  <LastAutumn_CounterBatterySiteCodeB>Beta</LastAutumn_CounterBatterySiteCodeB>
+  <LastAutumn_CounterBatterySiteName>Kingdom artillery battery ({0})</LastAutumn_CounterBatterySiteName>
+  <LastAutumn_CounterBatteryDiscoveryLabel>Counter-battery threat: Kingdom artillery spotted</LastAutumn_CounterBatteryDiscoveryLabel>
+  <LastAutumn_CounterBatteryDiscoveryText>Scouts have detected {0} Ratkin Kingdom heavy artillery position(s) deploying across the surrounding snowfield!\n\nThe first barrage will begin in {1}, targeting Project 143's heating, coal mining, and power infrastructure.\n\nDetected positions:\n{2}\n\nYou may dispatch an assault team to reduce each heavy mortar to 25% HP or neutralize all dedicated gunners to permanently silence a battery—or hunker down, evacuate telegraphed impact zones 0.5 hours before each salvo, and repair until the enemy exhausts their ammunition and withdraws.</LastAutumn_CounterBatteryDiscoveryText>
+  <LastAutumn_CounterBatteryDiscoverySiteLine>- {0}: {1} heavy mortar(s), {2} shell(s) stockpiled</LastAutumn_CounterBatteryDiscoverySiteLine>
+
+  <!-- Alert & status messages -->
+  <LastAutumn_CounterBatteryAlertLabel>Artillery barrage in: {0}</LastAutumn_CounterBatteryAlertLabel>
+  <LastAutumn_CounterBatteryAlertImminent>Artillery impact imminent: {0}</LastAutumn_CounterBatteryAlertImminent>
+  <LastAutumn_CounterBatteryAlertWaveHeader>Salvo #{0} countdown: {1}</LastAutumn_CounterBatteryAlertWaveHeader>
+  <LastAutumn_CounterBatteryAlertSiteStatus>- {0}: Guns {1}/{2} · Gunners {3}/{4} · Shells {5} · Active firepower {6}</LastAutumn_CounterBatteryAlertSiteStatus>
+  <LastAutumn_CounterBatteryAlertSiteNeutralized>- {0}: Neutralized (permanently silenced)</LastAutumn_CounterBatteryAlertSiteNeutralized>
+  <LastAutumn_CounterBatteryAlertSiteDepleted>- {0}: Out of ammo (withdrawing)</LastAutumn_CounterBatteryAlertSiteDepleted>
+  <LastAutumn_CounterBatteryAlertHint>Click this alert to jump between active artillery batteries and predicted impact zones. The warning clears immediately once every battery is neutralized or out of shells—clearing remaining guards is not required.</LastAutumn_CounterBatteryAlertHint>
+
+  <LastAutumn_CounterBatteryTelegraphMessage>Enemy artillery has locked coordinates! {0} predicted impact zone(s) marked at home—salvo arriving in {1}!</LastAutumn_CounterBatteryTelegraphMessage>
+  <LastAutumn_CounterBatteryBarrageFired>Kingdom artillery launched salvo #{0} ({1} incoming shell(s))!</LastAutumn_CounterBatteryBarrageFired>
+  <LastAutumn_CounterBatteryImpactZoneLabel>Impact zone ({0} · {1})</LastAutumn_CounterBatteryImpactZoneLabel>
+  <LastAutumn_CounterBatterySiteNeutralized>{0} has lost all firing capability and is permanently neutralized!</LastAutumn_CounterBatterySiteNeutralized>
+  <LastAutumn_CounterBatterySiteOutOfAmmo>{0} has exhausted its ammunition and is ceasing fire to withdraw.</LastAutumn_CounterBatterySiteOutOfAmmo>
+  <LastAutumn_CounterBatteryAllCleared>All Kingdom artillery threats in this wave have been neutralized!</LastAutumn_CounterBatteryAllCleared>
+
+  <!-- Site, mortar, and dedicated gunner inspect & overlays -->
+  <LastAutumn_CounterBatterySiteInspectActive>Battery status: Guns {0}/{1} · Gunners {2}/{3} · Shells {4} · Active firepower {5}\nNext salvo in: {6}</LastAutumn_CounterBatterySiteInspectActive>
+  <LastAutumn_CounterBatterySiteInspectNeutralized>Battery status: Neutralized (permanently silenced)</LastAutumn_CounterBatterySiteInspectNeutralized>
+  <LastAutumn_CounterBatterySiteInspectDepleted>Battery status: Out of ammo (withdrawing)</LastAutumn_CounterBatterySiteInspectDepleted>
+  <LastAutumn_ArtilleryGunDisabledMote>Artillery disabled!</LastAutumn_ArtilleryGunDisabledMote>
+  <LastAutumn_ArtilleryGunDisabledMessage>A Kingdom heavy mortar has been disabled for the rest of this operation!</LastAutumn_ArtilleryGunDisabledMessage>
+  <LastAutumn_ArtilleryGunInspectDisabled>Status: Artillery disabled (permanently out of action)</LastAutumn_ArtilleryGunInspectDisabled>
+  <LastAutumn_ArtilleryGunInspectOperational>Status: Operational · HP {0}/{1} (disabled at {2} HP or below)</LastAutumn_ArtilleryGunInspectOperational>
+  <LastAutumn_ArtilleryGunOverlayActive>Heavy Mortar</LastAutumn_ArtilleryGunOverlayActive>
+  <LastAutumn_ArtilleryGunOverlayDisabled>Artillery Disabled</LastAutumn_ArtilleryGunOverlayDisabled>
+  <LastAutumn_ArtilleryGunnerOverlayTag>Gunner</LastAutumn_ArtilleryGunnerOverlayTag>
+  <LastAutumn_ArtilleryGunnerInspectTag>Role: Dedicated artillery gunner</LastAutumn_ArtilleryGunnerInspectTag>
+
+  <!-- Failure messages -->
+  <LastAutumn_CounterBatteryFailNoHomeMap>No player home map found.</LastAutumn_CounterBatteryFailNoHomeMap>
+  <LastAutumn_CounterBatteryFailZeroThreatScale>Difficulty threat scale is 0%; counter-battery ops skipped.</LastAutumn_CounterBatteryFailZeroThreatScale>
+  <LastAutumn_CounterBatteryFailLowBudget>Artillery budget too low ({0} &lt; minimum {1}).</LastAutumn_CounterBatteryFailLowBudget>
+  <LastAutumn_CounterBatteryFailNoFaction>Ratkin Kingdom faction not found.</LastAutumn_CounterBatteryFailNoFaction>
+  <LastAutumn_CounterBatteryFailNoWorldTile>No reachable world tile found near the home base.</LastAutumn_CounterBatteryFailNoWorldTile>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerCounterBattery>Trigger: Kingdom Counter-Battery Ops</LastAutumn_DevTriggerCounterBattery>
+  <LastAutumn_DevCounterBatteryMenu>Counter-Battery Ops Debug...</LastAutumn_DevCounterBatteryMenu>
+  <LastAutumn_DevCounterBatteryBudget805>Trigger Preset: 805 pts (Min / 1 Site / 2 Guns)</LastAutumn_DevCounterBatteryBudget805>
+  <LastAutumn_DevCounterBatteryBudget2200>Trigger Preset: 2200 pts (1 Site / 2 Guns / 4 Guards / 16 Shells)</LastAutumn_DevCounterBatteryBudget2200>
+  <LastAutumn_DevCounterBatteryBudget4400>Trigger Preset: 4400 pts (1 Site / 3 Guns / 8 Guards / 33 Shells)</LastAutumn_DevCounterBatteryBudget4400>
+  <LastAutumn_DevCounterBatteryBudget8800>Trigger Preset: 8800 pts (2 Sites / 4 Guns / 18 Guards / 67 Shells)</LastAutumn_DevCounterBatteryBudget8800>
+  <LastAutumn_DevCounterBatteryFastForwardTelegraph>Fast-forward to 0.5h telegraph</LastAutumn_DevCounterBatteryFastForwardTelegraph>
+  <LastAutumn_DevCounterBatteryFastForwardFire>Fast-forward to immediate barrage (3s)</LastAutumn_DevCounterBatteryFastForwardFire>
+  <LastAutumn_DevCounterBatteryPrintStatus>Print active counter-battery status</LastAutumn_DevCounterBatteryPrintStatus>
+  <LastAutumn_DevCounterBatteryTriggered>[Counter-Battery Debug] Triggered Wave #{0} (Final={1}, Budget={2}, Sites={3}).</LastAutumn_DevCounterBatteryTriggered>
+  <LastAutumn_DevCounterBatteryTriggerFailed>[Counter-Battery Debug] Failed: {0}</LastAutumn_DevCounterBatteryTriggerFailed>
+  <LastAutumn_DevCounterBatteryNoActiveWave>[Counter-Battery Debug] No active counter-battery wave.</LastAutumn_DevCounterBatteryNoActiveWave>
+  <LastAutumn_DevCounterBatteryFastForwardedTelegraph>[Counter-Battery Debug] Wave #{0} fast-forwarded to {1} before barrage (telegraph active).</LastAutumn_DevCounterBatteryFastForwardedTelegraph>
+  <LastAutumn_DevCounterBatteryFastForwardedFire>[Counter-Battery Debug] Wave #{0} will fire in 3 seconds.</LastAutumn_DevCounterBatteryFastForwardedFire>
+</LanguageData>
