@@ -2526,11 +2526,13 @@ public sealed class LordToil_ArtilleryBatteryDefend : LordToil
 [StaticConstructorOnStartup]
 public sealed class IncomingArtilleryShell : Thing
 {
-    internal const float DefaultStartHeight = 72f;
-    internal const int MinDescentTicks = 44;
-    internal const int MaxDescentTicks = 56;
-    private const float DescentExponent = 1.35f;
-    private const int TrailSubstepsPerTick = 5;
+    internal const float DefaultStartHeight = 165f;
+    internal const float ViewportClearanceCells = 36f;
+    internal const float MapEdgeClearanceCells = 32f;
+    internal const float TargetPlungeSpeedCellsPerTick = 2.65f;
+    internal const int MinDescentTicks = 52;
+    internal const int MaxDescentTicks = 135;
+    private const float DescentExponent = 1.30f;
 
     private static readonly Graphic HeShellGraphic =
         GraphicDatabase.Get<Graphic_Single>(
@@ -2573,16 +2575,28 @@ public sealed class IncomingArtilleryShell : Thing
         IntVec3 impactCell,
         ThingDef shellProjectileDef,
         bool incendiary,
-        float lateralSlantX)
+        float lateralSlopeX)
     {
         if (map == null || !impactCell.InBounds(map) || LastAutumnDefs.LastAutumn_IncomingArtilleryShell == null)
             return null;
 
+        // Guarantee entry well above both the northern map border and the player's current fully-zoomed-out viewport.
+        float minAboveMapEdge = (map.Size.z - impactCell.z) + MapEdgeClearanceCells;
+        float minAboveCamera = 0f;
+        if (Find.CurrentMap == map && Find.CameraDriver != null)
+            minAboveCamera = (Find.CameraDriver.CurrentViewRect.maxZ - impactCell.z) + ViewportClearanceCells;
+
+        float startHeight = Mathf.Max(DefaultStartHeight, Mathf.Max(minAboveMapEdge, minAboveCamera)) + Rand.Range(0f, 18f);
+        int descentTicks = Mathf.Clamp(
+            Mathf.RoundToInt(startHeight / TargetPlungeSpeedCellsPerTick) + Rand.RangeInclusive(-4, 5),
+            MinDescentTicks,
+            MaxDescentTicks);
+
         var shell = (IncomingArtilleryShell)ThingMaker.MakeThing(LastAutumnDefs.LastAutumn_IncomingArtilleryShell);
         shell.age = 0;
-        shell.descentTicks = Rand.RangeInclusive(MinDescentTicks, MaxDescentTicks);
-        shell.startHeight = DefaultStartHeight + Rand.Range(-6f, 8f);
-        shell.lateralOffsetX = lateralSlantX;
+        shell.descentTicks = descentTicks;
+        shell.startHeight = startHeight;
+        shell.lateralOffsetX = lateralSlopeX * startHeight;
         shell.isIncendiary = incendiary;
         shell.projectileDef = shellProjectileDef;
         shell.whistlePlayed = false;
@@ -2669,9 +2683,11 @@ public sealed class IncomingArtilleryShell : Thing
             return;
 
         float progress = Mathf.Clamp01(age / (float)Math.Max(1, descentTicks));
-        for (int s = 0; s < TrailSubstepsPerTick; s++)
+        float stepDist = Vector3.Distance(fromPos, toPos);
+        int substeps = Mathf.Clamp(Mathf.CeilToInt(stepDist * 2.4f), 4, 12);
+        for (int s = 0; s < substeps; s++)
         {
-            float frac = (s + 0.5f) / TrailSubstepsPerTick;
+            float frac = (s + 0.5f) / substeps;
             Vector3 pos = Vector3.Lerp(fromPos, toPos, frac);
             pos.x += Rand.Range(-0.18f, 0.18f);
             pos.z += Rand.Range(-0.18f, 0.18f);
@@ -2827,19 +2843,19 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
             return;
 
         int now = Find.TickManager.TicksGame;
-        float baseSlantX = ComputeBatteryLateralSlant(map, siteTile, siteIndex);
+        float baseSlopeX = ComputeBatteryLateralSlope(map, siteTile, siteIndex);
 
         for (int i = 0; i < shellCount; i++)
         {
             IntVec3 scattered = PickScatteredCell(map, targetCenter, CounterBatteryTuning.ShellScatterRadius);
             bool incendiary = !Rand.Chance(CounterBatteryTuning.HighExplosiveShellChance);
             ThingDef projDef = incendiary ? incendiaryDef : heDef;
-            float slant = Mathf.Clamp(baseSlantX + Rand.Range(-3.5f, 3.5f), -16f, 16f);
+            float slope = Mathf.Clamp(baseSlopeX + Rand.Range(-0.04f, 0.04f), -0.18f, 0.18f);
 
             pendingShells.Add(new PendingIncomingArtilleryShell
             {
                 targetCell = scattered,
-                lateralSlantX = slant,
+                lateralSlantX = slope,
                 isIncendiary = incendiary,
                 projectileDef = projDef,
                 launchTick = now + i * Rand.RangeInclusive(14, 28)
@@ -3026,17 +3042,17 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
         return cells.Count > 0 ? cells.RandomElement() : center;
     }
 
-    private static float ComputeBatteryLateralSlant(Map map, PlanetTile siteTile, int siteIndex)
+    private static float ComputeBatteryLateralSlope(Map map, PlanetTile siteTile, int siteIndex)
     {
         if (siteTile.Valid && map.Tile.Valid && siteTile != map.Tile)
         {
             Vector3 fromHome = Find.WorldGrid.GetTileCenter(siteTile) - Find.WorldGrid.GetTileCenter(map.Tile);
-            float xDir = Mathf.Clamp(fromHome.x * 12f, -12f, 12f);
-            if (Mathf.Abs(xDir) >= 2f)
-                return xDir;
+            float xSlope = Mathf.Clamp(fromHome.x * 0.16f, -0.14f, 0.14f);
+            if (Mathf.Abs(xSlope) >= 0.03f)
+                return xSlope;
         }
 
-        return siteIndex % 2 == 0 ? 8f : -8f;
+        return siteIndex % 2 == 0 ? 0.10f : -0.10f;
     }
 }
 
