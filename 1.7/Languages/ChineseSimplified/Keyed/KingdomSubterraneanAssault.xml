@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Warning letter, emergence notification, and map overlays -->
+  <LastAutumn_SubterraneanWarningLabel>王国钻地突袭：检测到 {0} 处地下掘进点</LastAutumn_SubterraneanWarningLabel>
+  <LastAutumn_SubterraneanWarningText>地底传来剧烈震动！声呐监测到鼠族王国正在向基地同步钻进 {0} 处突击出口。\n\n预计全部钻机将在约 {1} 秒后同时破土而出，突击队破土后会立刻就近发动强攻！\n\n已探测到的破土点：\n{2}\n\n请立即调动预备队前往各破土点周边建立防线，准备迎战近距离突击兵。</LastAutumn_SubterraneanWarningText>
+  <LastAutumn_SubterraneanWarningExitLine>· 出口 #{0}：预计突击兵 {1} 名</LastAutumn_SubterraneanWarningExitLine>
+  <LastAutumn_SubterraneanEmergedMessage>王国钻地突击队已从 {0} 处出口同时破土而出（共 {1} 名突击兵）！</LastAutumn_SubterraneanEmergedMessage>
+  <LastAutumn_SubterraneanExitOverlayLabel>钻地破土点 #{0}（{1}秒）</LastAutumn_SubterraneanExitOverlayLabel>
+  <LastAutumn_SubterraneanSpawnerInspect>钻地破土点 #{0} · 预计破土倒计时：{1} 秒</LastAutumn_SubterraneanSpawnerInspect>
+
+  <!-- Failure messages -->
+  <LastAutumn_SubterraneanFailNoHomeMap>未找到主基地地图。</LastAutumn_SubterraneanFailNoHomeMap>
+  <LastAutumn_SubterraneanFailZeroThreatScale>当前难度威胁倍率为 0%，已跳过钻地作战。</LastAutumn_SubterraneanFailZeroThreatScale>
+  <LastAutumn_SubterraneanFailLowBudget>当前钻地预算不足（{0} &lt; 最低门槛 {1}）。</LastAutumn_SubterraneanFailLowBudget>
+  <LastAutumn_SubterraneanFailNoFaction>未找到鼠族王国阵营。</LastAutumn_SubterraneanFailNoFaction>
+  <LastAutumn_SubterraneanFailMissingDefs>缺少钻地生成器或鼠族钻机定义。</LastAutumn_SubterraneanFailMissingDefs>
+  <LastAutumn_SubterraneanFailNoSafeCell>当前地图未找到可安全投放钻机的落点。</LastAutumn_SubterraneanFailNoSafeCell>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerSubterraneanAssault>一键触发：王国多点钻地作战</LastAutumn_DevTriggerSubterraneanAssault>
+  <LastAutumn_DevSubterraneanMenu>多点钻地作战调试...</LastAutumn_DevSubterraneanMenu>
+  <LastAutumn_DevSubterraneanBudget120>按预算触发：120 点（1处 / 单人特例）</LastAutumn_DevSubterraneanBudget120>
+  <LastAutumn_DevSubterraneanBudget200>按预算触发：200 点（1处 / 最低标准 2人）</LastAutumn_DevSubterraneanBudget200>
+  <LastAutumn_DevSubterraneanBudget480>按预算触发：480 点（最多2处 / 标准双点）</LastAutumn_DevSubterraneanBudget480>
+  <LastAutumn_DevSubterraneanBudget960>按预算触发：960 点（2处 / 规格书 P=4000 算例）</LastAutumn_DevSubterraneanBudget960>
+  <LastAutumn_DevSubterraneanBudget1440>按预算触发：1440 点（3处 / 规格书 P=6000 算例）</LastAutumn_DevSubterraneanBudget1440>
+  <LastAutumn_DevSubterraneanBudget2400>按预算触发：2400 点（3处 / 高点数突击）</LastAutumn_DevSubterraneanBudget2400>
+  <LastAutumn_DevSubterraneanFastForward>快进当前钻地预警至 2 秒后破土</LastAutumn_DevSubterraneanFastForward>
+  <LastAutumn_DevSubterraneanPrintStatus>打印当前多点钻地作战状态</LastAutumn_DevSubterraneanPrintStatus>
+  <LastAutumn_DevSubterraneanTriggered>[钻地作战调试] 已触发波次 #{0}（总点数 {1}，钻地预算 {2}，花费 {3}，出口 {4} 处，突击兵 {5} 名）。</LastAutumn_DevSubterraneanTriggered>
+  <LastAutumn_DevSubterraneanTriggerFailed>[钻地作战调试] 触发失败：{0}</LastAutumn_DevSubterraneanTriggerFailed>
+  <LastAutumn_DevSubterraneanNoPendingWave>[钻地作战调试] 当前没有等待破土的钻地波次。</LastAutumn_DevSubterraneanNoPendingWave>
+  <LastAutumn_DevSubterraneanFastForwarded>[钻地作战调试] 波次 #{0} 已快进至 2 秒后同步破土。</LastAutumn_DevSubterraneanFastForwarded>
+</LanguageData>

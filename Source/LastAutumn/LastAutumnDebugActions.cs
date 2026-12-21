@@ -266,6 +266,73 @@ internal static class LastAutumnDebugActions
             action = PrintCommissarPushStatusForDebug
         });
         yield return commissarPushMenu;
+
+        // Direct one-click button to trigger Kingdom Multi-Point Subterranean Assault (K-E3).
+        yield return new DebugActionNode("LastAutumn_TriggerSubterraneanAssault")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 15,
+            labelGetter = () => "LastAutumn_DevTriggerSubterraneanAssault".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerSubterraneanAssaultForDebug
+        };
+
+        var subterraneanMenu = new DebugActionNode("Subterranean Assault Debug...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 16,
+            labelGetter = () => "LastAutumn_DevSubterraneanMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        subterraneanMenu.AddChild(new DebugActionNode("Trigger Budget 120 (1 Exit / Single Trooper)")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanBudget120".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerSubterraneanPresetForDebug(120, maxExits: 1)
+        });
+        subterraneanMenu.AddChild(new DebugActionNode("Trigger Budget 200 (1 Exit / 2 Troopers Min)")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanBudget200".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerSubterraneanPresetForDebug(200, maxExits: 1)
+        });
+        subterraneanMenu.AddChild(new DebugActionNode("Trigger Budget 480 (2 Exits / Standard)")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanBudget480".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerSubterraneanPresetForDebug(480, maxExits: 2)
+        });
+        subterraneanMenu.AddChild(new DebugActionNode("Trigger Budget 960 (2 Exits / P=4000 Example)")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanBudget960".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerSubterraneanPresetForDebug(960, maxExits: 2)
+        });
+        subterraneanMenu.AddChild(new DebugActionNode("Trigger Budget 1440 (3 Exits / P=6000 Example)")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanBudget1440".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerSubterraneanPresetForDebug(1440, maxExits: 3)
+        });
+        subterraneanMenu.AddChild(new DebugActionNode("Trigger Budget 2400 (3 Exits / High Points)")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanBudget2400".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerSubterraneanPresetForDebug(2400, maxExits: 3)
+        });
+        subterraneanMenu.AddChild(new DebugActionNode("Fast-Forward Active Drill Warning (2s)")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanFastForward".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = FastForwardSubterraneanForDebug
+        });
+        subterraneanMenu.AddChild(new DebugActionNode("Print Subterranean Assault Status")
+        {
+            labelGetter = () => "LastAutumn_DevSubterraneanPrintStatus".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PrintSubterraneanStatusForDebug
+        });
+        yield return subterraneanMenu;
     }
 
     [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]
@@ -592,6 +659,104 @@ internal static class LastAutumnDebugActions
         string summary = GameComponent_KingdomCommissarPush.BuildDebugSummary();
         Log.Message("[Last Autumn][Commissar Push]\n" + summary);
         Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Commissar Push Status"));
+    }
+
+    private static void EnsureKingdomHostileForDebugCombat()
+    {
+        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
+        if (kingdom != null && !kingdom.HostileTo(Faction.OfPlayer))
+        {
+            kingdom.TryAffectGoodwillWith(Faction.OfPlayer, -200, canSendMessage: false, canSendHostilityLetter: false);
+            Log.Message("[Last Autumn][Subterranean Debug] Set Ratkin Kingdom hostile to player so debug drill troopers engage immediately.");
+        }
+    }
+
+    private static void TriggerSubterraneanAssaultForDebug()
+    {
+        EnsureKingdomHostileForDebugCombat();
+        Map map = ResolveTargetMap();
+        if (MapComponent_KingdomSubterraneanAssault.TryTriggerSubterraneanAssault(
+                map,
+                waveMultiplier: 1.0f,
+                maxExits: SubterraneanAssaultTuning.DefaultMaxExits,
+                spawnFlares: true,
+                out SubterraneanAssaultWave wave,
+                out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevSubterraneanTriggered".Translate(
+                    wave.waveId, wave.finalPoints, wave.allocatedBudget, wave.totalPlannedSpent,
+                    wave.exits.Count, wave.TotalPlannedTroopers),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevSubterraneanTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void TriggerSubterraneanPresetForDebug(int drillBudget, int maxExits)
+    {
+        EnsureKingdomHostileForDebugCombat();
+        Map homeMap = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap());
+        MapComponent_KingdomSubterraneanAssault comp = MapComponent_KingdomSubterraneanAssault.GetOrCreate(homeMap);
+        if (comp == null)
+            return;
+
+        int simulatedFinalPoints = (drillBudget * 100) / SubterraneanAssaultTuning.DrillBudgetSharePercent;
+        if (comp.TryTriggerWithBudget(
+                rawPoints: simulatedFinalPoints / LastAutumnThreatPoints.Chapter5WhiteoutConcealmentMult,
+                waveMultiplier: 1.0f,
+                powerShiftMultiplier: 1.0f,
+                finalPoints: simulatedFinalPoints,
+                allocatedDrillBudget: drillBudget,
+                maxExits: maxExits,
+                spawnFlares: true,
+                out SubterraneanAssaultWave wave,
+                out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevSubterraneanTriggered".Translate(
+                    wave.waveId, wave.finalPoints, wave.allocatedBudget, wave.totalPlannedSpent,
+                    wave.exits.Count, wave.TotalPlannedTroopers),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevSubterraneanTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void FastForwardSubterraneanForDebug()
+    {
+        Map homeMap = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap());
+        MapComponent_KingdomSubterraneanAssault comp = homeMap?.GetComponent<MapComponent_KingdomSubterraneanAssault>();
+        if (comp == null)
+        {
+            Messages.Message("LastAutumn_DevSubterraneanNoPendingWave".Translate(),
+                MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        bool ok = comp.DebugFastForwardPendingWave(out string msg);
+        Messages.Message(msg, ok ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    private static void PrintSubterraneanStatusForDebug()
+    {
+        Map homeMap = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap());
+        MapComponent_KingdomSubterraneanAssault comp = homeMap?.GetComponent<MapComponent_KingdomSubterraneanAssault>();
+        string summary = comp != null ? comp.BuildDebugSummary() : "No MapComponent_KingdomSubterraneanAssault on home map.";
+        Log.Message("[Last Autumn][Subterranean]\n" + summary);
+        Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Subterranean Assault Status"));
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)
