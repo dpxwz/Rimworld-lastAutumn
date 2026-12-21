@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Chapter 5 K-E3 synchronized multi-point Kingdom drill-tunnel warning spawner. -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>LastAutumn_SubterraneanTunnelSpawner</defName>
+    <label>Kingdom subterranean drill</label>
+    <thingClass>LastAutumn.SubterraneanTunnelSpawner</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <alwaysFlee>true</alwaysFlee>
+  </ThingDef>
+</Defs>

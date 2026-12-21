@@ -270,6 +270,7 @@ public static class LastAutumnDefs
     public static PrefabDef LastAutumn_KingdomArtilleryBatteryPrefab;
     public static DutyDef LastAutumn_ArtilleryGunnerDefend;
     public static DutyDef LastAutumn_ArtilleryGuardDefend;
+    public static ThingDef LastAutumn_SubterraneanTunnelSpawner;
 
     static LastAutumnDefs()
     {

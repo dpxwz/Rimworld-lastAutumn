@@ -1146,29 +1146,17 @@ public sealed class Apparel_DeadMansSwitch : Apparel
     }
 }
 
-public sealed class Project144TunnelSpawner : NewRatkin.GuerrillaTunnelSpawner
+public sealed class Project144TunnelSpawner : LastAutumnTunnelSpawner
 {
     public float reinforcementPoints;
 
-    protected override void Tick()
+    protected override void OnTunnelEmerged(Map map, IntVec3 cell)
     {
-        if (!Spawned)
+        if (map == null)
             return;
 
-        Map map = Map;
-        IntVec3 cell = Position;
-        // The base tick destroys the spawner on emergence. Suppress its bomb-planting party.
-        spawnTunnel = false;
-        base.Tick();
-        if (!Destroyed)
-            return;
-
-        var tunnel = (NewRatkin.Building_GuerrillaTunnel)ThingMaker.MakeThing(NewRatkin.RatkinBuildingDefOf.RK_GuerrillaTunnel);
-        tunnel.canSpawnPawns = false;
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
-        if (kingdom != null)
-            tunnel.SetFactionDirect(kingdom);
-        GenSpawn.Spawn(tunnel, cell, map, WipeMode.Vanish);
+        SpawnSilentGuerrillaTunnel(map, cell, kingdom);
         map.GetComponent<MapComponent_Project144Raid>()?.SpawnKingdomReinforcementsFromTunnel(cell, reinforcementPoints);
     }
 
@@ -1182,7 +1170,7 @@ public sealed class Project144TunnelSpawner : NewRatkin.GuerrillaTunnelSpawner
             int emergeTick = 0;
             Scribe_Values.Look(ref emergeTick, "emergeTick", 0);
             if (emergeTick > 0)
-                AccessTools.Field(typeof(NewRatkin.GuerrillaTunnelSpawner), "secondarySpawnTick")?.SetValue(this, emergeTick);
+                SecondarySpawnTick = emergeTick;
         }
     }
 }

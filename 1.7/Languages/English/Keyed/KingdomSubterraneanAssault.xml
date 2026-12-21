@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Warning letter, emergence notification, and map overlays -->
+  <LastAutumn_SubterraneanWarningLabel>Subterranean assault: {0} Kingdom breach point(s) detected</LastAutumn_SubterraneanWarningLabel>
+  <LastAutumn_SubterraneanWarningText>The ground shudders underfoot! Seismic sensors have detected {0} synchronized Ratkin Kingdom drill breach point(s) tunneling toward the colony.\n\nAll drills will break through simultaneously in roughly {1} seconds, and the shock squads will immediately assault nearby targets!\n\nDetected breach points:\n{2}\n\nMove reserves into position around each breach point and brace for close-quarters combat.</LastAutumn_SubterraneanWarningText>
+  <LastAutumn_SubterraneanWarningExitLine>- Breach #{0}: {1} assault trooper(s) estimated</LastAutumn_SubterraneanWarningExitLine>
+  <LastAutumn_SubterraneanEmergedMessage>Kingdom subterranean assault teams have breached through {0} exit(s) ({1} trooper(s) total)!</LastAutumn_SubterraneanEmergedMessage>
+  <LastAutumn_SubterraneanExitOverlayLabel>Drill breach #{0} ({1}s)</LastAutumn_SubterraneanExitOverlayLabel>
+  <LastAutumn_SubterraneanSpawnerInspect>Drill breach #{0} · Emerging in {1}s</LastAutumn_SubterraneanSpawnerInspect>
+
+  <!-- Failure messages -->
+  <LastAutumn_SubterraneanFailNoHomeMap>No player home map found.</LastAutumn_SubterraneanFailNoHomeMap>
+  <LastAutumn_SubterraneanFailZeroThreatScale>Difficulty threat scale is 0%; subterranean assault skipped.</LastAutumn_SubterraneanFailZeroThreatScale>
+  <LastAutumn_SubterraneanFailLowBudget>Drill budget too low ({0} &lt; minimum {1}).</LastAutumn_SubterraneanFailLowBudget>
+  <LastAutumn_SubterraneanFailNoFaction>Ratkin Kingdom faction not found.</LastAutumn_SubterraneanFailNoFaction>
+  <LastAutumn_SubterraneanFailMissingDefs>Missing subterranean spawner or Ratkin drill tunnel defs.</LastAutumn_SubterraneanFailMissingDefs>
+  <LastAutumn_SubterraneanFailNoSafeCell>No safe breach cell found on the target map.</LastAutumn_SubterraneanFailNoSafeCell>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerSubterraneanAssault>Trigger: Kingdom Multi-Point Subterranean Assault</LastAutumn_DevTriggerSubterraneanAssault>
+  <LastAutumn_DevSubterraneanMenu>Subterranean Assault Debug...</LastAutumn_DevSubterraneanMenu>
+  <LastAutumn_DevSubterraneanBudget120>Trigger Preset: 120 pts (1 Exit / Single-Trooper Special)</LastAutumn_DevSubterraneanBudget120>
+  <LastAutumn_DevSubterraneanBudget200>Trigger Preset: 200 pts (1 Exit / 2 Troopers Min)</LastAutumn_DevSubterraneanBudget200>
+  <LastAutumn_DevSubterraneanBudget480>Trigger Preset: 480 pts (2 Exits / Standard Dual)</LastAutumn_DevSubterraneanBudget480>
+  <LastAutumn_DevSubterraneanBudget960>Trigger Preset: 960 pts (2 Exits / Spec P=4000 Example)</LastAutumn_DevSubterraneanBudget960>
+  <LastAutumn_DevSubterraneanBudget1440>Trigger Preset: 1440 pts (3 Exits / Spec P=6000 Example)</LastAutumn_DevSubterraneanBudget1440>
+  <LastAutumn_DevSubterraneanBudget2400>Trigger Preset: 2400 pts (3 Exits / High Points)</LastAutumn_DevSubterraneanBudget2400>
+  <LastAutumn_DevSubterraneanFastForward>Fast-forward active drill warning (2s)</LastAutumn_DevSubterraneanFastForward>
+  <LastAutumn_DevSubterraneanPrintStatus>Print subterranean assault status</LastAutumn_DevSubterraneanPrintStatus>
+  <LastAutumn_DevSubterraneanTriggered>[Subterranean Debug] Triggered Wave #{0} (Final={1}, DrillBudget={2}, Spent={3}, Exits={4}, Troopers={5}).</LastAutumn_DevSubterraneanTriggered>
+  <LastAutumn_DevSubterraneanTriggerFailed>[Subterranean Debug] Failed: {0}</LastAutumn_DevSubterraneanTriggerFailed>
+  <LastAutumn_DevSubterraneanNoPendingWave>[Subterranean Debug] No pending subterranean wave.</LastAutumn_DevSubterraneanNoPendingWave>
+  <LastAutumn_DevSubterraneanFastForwarded>[Subterranean Debug] Wave #{0} fast-forwarded to emerge in 2 seconds.</LastAutumn_DevSubterraneanFastForwarded>
+</LanguageData>
