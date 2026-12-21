@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 袭击信件 -->
+  <LastAutumn_CommissarPushLetterLabel>王国袭击：督军督战推进</LastAutumn_CommissarPushLetterLabel>
+  <LastAutumn_CommissarPushLetterText>一支由 {0} 名王国精英督军率领的正面突击部队（共 {1} 名士兵，总计 {2} 人）正顶着风雪向 143 号工程正面推进！\n\n只要敌阵中仍有任意一名王国精英督军保持站立并处于督战状态，该推进部队就会彻底拒绝溃逃。\n\n战术建议：优先集火击倒或击毙全部精英督军。一旦最后一名精英督军倒下，敌军士气将立即动摇；若此时敌军伤亡已达到溃逃阈值，残部会立刻全面溃散。</LastAutumn_CommissarPushLetterText>
+  <LastAutumn_CommissarPushFallbackLetterLabel>王国袭击：正面强攻</LastAutumn_CommissarPushFallbackLetterLabel>
+  <LastAutumn_CommissarPushFallbackLetterText>一支包含 {0} 名士兵的鼠族王国正面步兵部队正在向 143 号工程发起进攻。（本波正面预算低于督战推进门槛，敌军未编入精英督军。）</LastAutumn_CommissarPushFallbackLetterText>
+
+  <!-- 斩首反馈与士气溃散 -->
+  <LastAutumn_CommissarPushCommissarDown>一名王国精英督军已失去督战能力！敌阵中还剩 {0} 名精英督军。</LastAutumn_CommissarPushCommissarDown>
+  <LastAutumn_CommissarPushAllCommissarsDown>王国督军全灭，敌军士气动摇！</LastAutumn_CommissarPushAllCommissarsDown>
+  <LastAutumn_CommissarPushFleeing>失去督军约束后，{0}的推进部队士气崩溃，正在四散溃逃！</LastAutumn_CommissarPushFleeing>
+  <LastAutumn_CommissarPushGiveUp>{0}的进攻部队放弃了持续强攻，正在撤离地图。</LastAutumn_CommissarPushGiveUp>
+
+  <!-- 地图标注、警报与检查面板 -->
+  <LastAutumn_CommissarOverlayTag>精英督军</LastAutumn_CommissarOverlayTag>
+  <LastAutumn_CommissarAlertLabel>督军督战：{0} 名精英督军</LastAutumn_CommissarAlertLabel>
+  <LastAutumn_CommissarAlertWaveLine>· 督战波次 #{0}：剩余精英督军 {1}/{2} · 存活兵力 {3} · 当前伤亡 {4}（溃逃阈值 {5}）</LastAutumn_CommissarAlertWaveLine>
+  <LastAutumn_CommissarAlertHint>只要敌阵中仍有精英督军站立，该部王国士兵便不会溃逃。击倒、击毙或俘虏全部精英督军即可解除锁逃并触发士气动摇。点击警报可依次定位场上的精英督军。</LastAutumn_CommissarAlertHint>
+  <LastAutumn_CommissarInspectSelf>职责：王国精英督军（存活期间本队拒绝溃逃 · 剩余督军 {0} 名）</LastAutumn_CommissarInspectSelf>
+  <LastAutumn_CommissarInspectEnforced>督战状态：受精英督军督战，拒绝溃逃（剩余督军 {0} 名）</LastAutumn_CommissarInspectEnforced>
+  <LastAutumn_CommissarInspectMoraleBroken>督战状态：督军全灭，士气已动摇（当前伤亡 {0} / 溃逃阈值 {1}）</LastAutumn_CommissarInspectMoraleBroken>
+
+  <!-- 触发失败提示 -->
+  <LastAutumn_CommissarPushFailNoHomeMap>未找到主基地地图。</LastAutumn_CommissarPushFailNoHomeMap>
+  <LastAutumn_CommissarPushFailZeroThreatScale>当前难度威胁倍率为 0%，已跳过督军督战推进。</LastAutumn_CommissarPushFailZeroThreatScale>
+  <LastAutumn_CommissarPushFailLowBudget>当前正面预算不足（{0} &lt; 最低步兵门槛 {1}）。</LastAutumn_CommissarPushFailLowBudget>
+  <LastAutumn_CommissarPushFailNoFaction>未找到鼠族王国阵营。</LastAutumn_CommissarPushFailNoFaction>
+  <LastAutumn_CommissarPushFailNoEntryCell>未能在主基地边缘找到合法的敌军入场格。</LastAutumn_CommissarPushFailNoEntryCell>
+  <LastAutumn_CommissarPushFailNoPawns>未能成功生成任何王国进攻单位。</LastAutumn_CommissarPushFailNoPawns>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerCommissarPush>一键触发：王国督军督战推进</LastAutumn_DevTriggerCommissarPush>
+  <LastAutumn_DevCommissarPushMenu>督军督战推进调试...</LastAutumn_DevCommissarPushMenu>
+  <LastAutumn_DevCommissarPushBudget715>按预算触发：715 点（不足990，降级常规步兵）</LastAutumn_DevCommissarPushBudget715>
+  <LastAutumn_DevCommissarPushBudget990>按预算触发：990 点（最低督战档 / 2督军+8士兵）</LastAutumn_DevCommissarPushBudget990>
+  <LastAutumn_DevCommissarPushBudget2760>按预算触发：2760 点（K-E0 三路正面算例）</LastAutumn_DevCommissarPushBudget2760>
+  <LastAutumn_DevCommissarPushBudget3000>按预算触发：3000 点（K-E2 编制算例）</LastAutumn_DevCommissarPushBudget3000>
+  <LastAutumn_DevCommissarPushBudget6000>按预算触发：6000 点（高点数 6督军上限验证）</LastAutumn_DevCommissarPushBudget6000>
+  <LastAutumn_DevCommissarPushDownAllCommissars>击倒当前场上全部精英督军（测试斩首溃散）</LastAutumn_DevCommissarPushDownAllCommissars>
+  <LastAutumn_DevCommissarPushPrintStatus>打印当前督军督战推进状态</LastAutumn_DevCommissarPushPrintStatus>
+  <LastAutumn_DevCommissarPushTriggered>[督军推进调试] 已触发波次 #{0}（总点数 {1}，正面预算 {2}，实花 {3}，精英督军 {4} 名，普通/重甲士兵 {5} 名，督军占比 {6}）。</LastAutumn_DevCommissarPushTriggered>
+  <LastAutumn_DevCommissarPushTriggerFailed>[督军推进调试] 触发失败：{0}</LastAutumn_DevCommissarPushTriggerFailed>
+  <LastAutumn_DevCommissarPushDownedCount>[督军推进调试] 已击倒 {0} 名站立中的王国精英督军。</LastAutumn_DevCommissarPushDownedCount>
+  <LastAutumn_DevCommissarPushNoActiveCommissars>[督军推进调试] 当前场上没有站立中的王国精英督军。</LastAutumn_DevCommissarPushNoActiveCommissars>
+</LanguageData>

@@ -188,6 +188,7 @@ public static class LastAutumnDefs
     public static PawnKindDef LastAutumn_AcademyIntern;
     public static PawnKindDef LastAutumn_RatkinAgitator;
     public static PawnKindDef LastAutumn_KingdomCommissar;
+    public static PawnKindDef LastAutumn_KingdomEliteCommissar;
     public static HediffDef LastAutumn_KingdomCommissarStatus;
     public static InteractionDef LastAutumn_CommissarInterrogation;
     public static HistoryEventDef LastAutumn_CommissarDied;

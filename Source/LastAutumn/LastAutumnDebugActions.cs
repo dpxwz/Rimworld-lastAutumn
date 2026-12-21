@@ -205,6 +205,67 @@ internal static class LastAutumnDebugActions
             action = PrintCounterBatteryStatusForDebug
         });
         yield return counterBatteryMenu;
+
+        // Direct one-click button to trigger Kingdom Commissar-Driven Push (K-E2).
+        yield return new DebugActionNode("LastAutumn_TriggerCommissarPush")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 13,
+            labelGetter = () => "LastAutumn_DevTriggerCommissarPush".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerCommissarPushForDebug
+        };
+
+        var commissarPushMenu = new DebugActionNode("Commissar Push Debug...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 14,
+            labelGetter = () => "LastAutumn_DevCommissarPushMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        commissarPushMenu.AddChild(new DebugActionNode("Trigger Budget 715 (Fallback / Regular Infantry)")
+        {
+            labelGetter = () => "LastAutumn_DevCommissarPushBudget715".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCommissarPushPresetForDebug(715)
+        });
+        commissarPushMenu.AddChild(new DebugActionNode("Trigger Budget 990 (Min / 2 Commissars + 8 Soldiers)")
+        {
+            labelGetter = () => "LastAutumn_DevCommissarPushBudget990".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCommissarPushPresetForDebug(990)
+        });
+        commissarPushMenu.AddChild(new DebugActionNode("Trigger Budget 2760 (K-E0 3-Way Frontline Example)")
+        {
+            labelGetter = () => "LastAutumn_DevCommissarPushBudget2760".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCommissarPushPresetForDebug(2760)
+        });
+        commissarPushMenu.AddChild(new DebugActionNode("Trigger Budget 3000 (K-E2 Composition Example)")
+        {
+            labelGetter = () => "LastAutumn_DevCommissarPushBudget3000".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCommissarPushPresetForDebug(3000)
+        });
+        commissarPushMenu.AddChild(new DebugActionNode("Trigger Budget 6000 (High Budget / 6 Commissars Cap)")
+        {
+            labelGetter = () => "LastAutumn_DevCommissarPushBudget6000".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCommissarPushPresetForDebug(6000)
+        });
+        commissarPushMenu.AddChild(new DebugActionNode("Down All Active Elite Commissars")
+        {
+            labelGetter = () => "LastAutumn_DevCommissarPushDownAllCommissars".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = DownAllCommissarsForDebug
+        });
+        commissarPushMenu.AddChild(new DebugActionNode("Print Commissar Push Status")
+        {
+            labelGetter = () => "LastAutumn_DevCommissarPushPrintStatus".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PrintCommissarPushStatusForDebug
+        });
+        yield return commissarPushMenu;
     }
 
     [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]
@@ -432,6 +493,105 @@ internal static class LastAutumnDebugActions
         string summary = manager.BuildDebugSummary();
         Log.Message("[Last Autumn][Counter-Battery]\n" + summary);
         Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Counter-Battery Status"));
+    }
+
+    private static void TriggerCommissarPushForDebug()
+    {
+        GameComponent_KingdomCommissarPush manager = Current.Game?.GetComponent<GameComponent_KingdomCommissarPush>();
+        if (manager == null)
+            return;
+
+        Map map = ResolveTargetMap();
+        if (manager.TryTriggerCommissarPush(map, waveMultiplier: 1.0f, spawnFlares: true,
+                out CommissarPushResult result, out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevCommissarPushTriggered".Translate(
+                    result.waveId,
+                    result.finalPoints,
+                    result.frontBudget,
+                    result.spentPoints,
+                    result.commissarCount,
+                    result.escortCount,
+                    result.CommissarShare.ToStringPercent("F1")),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevCommissarPushTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void TriggerCommissarPushPresetForDebug(int frontBudget)
+    {
+        GameComponent_KingdomCommissarPush manager = Current.Game?.GetComponent<GameComponent_KingdomCommissarPush>();
+        if (manager == null)
+            return;
+
+        Map map = ResolveTargetMap();
+        if (manager.TryTriggerWithBudget(
+                map,
+                rawPoints: frontBudget / LastAutumnThreatPoints.Chapter5WhiteoutConcealmentMult,
+                waveMultiplier: 1.0f,
+                powerShiftMultiplier: 1.0f,
+                finalPoints: frontBudget,
+                frontBudget: frontBudget,
+                allowCommissars: true,
+                spawnFlares: true,
+                sendLetter: true,
+                ensureHostile: true,
+                out CommissarPushResult result,
+                out string failReason))
+        {
+            Messages.Message(
+                "LastAutumn_DevCommissarPushTriggered".Translate(
+                    result.waveId,
+                    result.finalPoints,
+                    result.frontBudget,
+                    result.spentPoints,
+                    result.commissarCount,
+                    result.escortCount,
+                    result.CommissarShare.ToStringPercent("F1")),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevCommissarPushTriggerFailed".Translate(failReason ?? "Unknown"),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void DownAllCommissarsForDebug()
+    {
+        int downed = GameComponent_KingdomCommissarPush.DebugDownAllStandingCommissars();
+        if (downed > 0)
+        {
+            Messages.Message(
+                "LastAutumn_DevCommissarPushDownedCount".Translate(downed),
+                MessageTypeDefOf.TaskCompletion,
+                historical: false);
+        }
+        else
+        {
+            Messages.Message(
+                "LastAutumn_DevCommissarPushNoActiveCommissars".Translate(),
+                MessageTypeDefOf.RejectInput,
+                historical: false);
+        }
+    }
+
+    private static void PrintCommissarPushStatusForDebug()
+    {
+        string summary = GameComponent_KingdomCommissarPush.BuildDebugSummary();
+        Log.Message("[Last Autumn][Commissar Push]\n" + summary);
+        Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Commissar Push Status"));
     }
 
     internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Raid letters -->
+  <LastAutumn_CommissarPushLetterLabel>Kingdom raid: Commissar-driven push</LastAutumn_CommissarPushLetterLabel>
+  <LastAutumn_CommissarPushLetterText>A Ratkin Kingdom frontal assault force led by {0} elite commissar(s) ({1} troops, {2} raiders total) is advancing on Project 143 through the snow!\n\nAs long as even one Kingdom elite commissar remains standing and in command, the entire assault force will refuse to flee.\n\nTactical note: Prioritize neutralizing every elite commissar. The moment the last elite commissar falls, enemy morale will waver—and if their casualties have already passed the rout threshold, the surviving raiders will panic and flee immediately.</LastAutumn_CommissarPushLetterText>
+  <LastAutumn_CommissarPushFallbackLetterLabel>Kingdom raid: Frontal assault</LastAutumn_CommissarPushFallbackLetterLabel>
+  <LastAutumn_CommissarPushFallbackLetterText>A Ratkin Kingdom frontal infantry force of {0} soldier(s) is assaulting Project 143. (Frontline budget was below the commissar-push threshold, so no elite commissars were assigned.)</LastAutumn_CommissarPushFallbackLetterText>
+
+  <!-- Decapitation & rout feedback -->
+  <LastAutumn_CommissarPushCommissarDown>A Kingdom elite commissar is out of action! {0} elite commissar(s) still enforcing discipline.</LastAutumn_CommissarPushCommissarDown>
+  <LastAutumn_CommissarPushAllCommissarsDown>All Kingdom elite commissars neutralized—enemy morale is wavering!</LastAutumn_CommissarPushAllCommissarsDown>
+  <LastAutumn_CommissarPushFleeing>With their commissars gone, the {0} assault force's morale has shattered and they are fleeing!</LastAutumn_CommissarPushFleeing>
+  <LastAutumn_CommissarPushGiveUp>The {0} assault force has given up the attack and is leaving the map.</LastAutumn_CommissarPushGiveUp>
+
+  <!-- Map overlay, alert & inspect strings -->
+  <LastAutumn_CommissarOverlayTag>Elite Commissar</LastAutumn_CommissarOverlayTag>
+  <LastAutumn_CommissarAlertLabel>Commissar push: {0} commissar(s)</LastAutumn_CommissarAlertLabel>
+  <LastAutumn_CommissarAlertWaveLine>- Push #{0}: Standing commissars {1}/{2} · Surviving raiders {3} · Casualties {4} (rout threshold {5})</LastAutumn_CommissarAlertWaveLine>
+  <LastAutumn_CommissarAlertHint>Kingdom assault troops refuse to flee while any elite commissar remains standing. Neutralizing every elite commissar lifts the lock and immediately re-checks morale. Click to cycle through standing elite commissars.</LastAutumn_CommissarAlertHint>
+  <LastAutumn_CommissarInspectSelf>Role: Kingdom elite commissar (prevents squad rout while standing · {0} remaining)</LastAutumn_CommissarInspectSelf>
+  <LastAutumn_CommissarInspectEnforced>Commissar discipline: Refuses to flee ({0} standing commissar(s) remaining)</LastAutumn_CommissarInspectEnforced>
+  <LastAutumn_CommissarInspectMoraleBroken>Commissar discipline broken: Morale wavering ({0} casualties / {1} rout threshold)</LastAutumn_CommissarInspectMoraleBroken>
+
+  <!-- Failure messages -->
+  <LastAutumn_CommissarPushFailNoHomeMap>No player home map found.</LastAutumn_CommissarPushFailNoHomeMap>
+  <LastAutumn_CommissarPushFailZeroThreatScale>Difficulty threat scale is 0%; commissar-driven push skipped.</LastAutumn_CommissarPushFailZeroThreatScale>
+  <LastAutumn_CommissarPushFailLowBudget>Frontline budget too low ({0} &lt; minimum infantry threshold {1}).</LastAutumn_CommissarPushFailLowBudget>
+  <LastAutumn_CommissarPushFailNoFaction>Ratkin Kingdom faction not found.</LastAutumn_CommissarPushFailNoFaction>
+  <LastAutumn_CommissarPushFailNoEntryCell>No valid map edge entry cell found for the assault force.</LastAutumn_CommissarPushFailNoEntryCell>
+  <LastAutumn_CommissarPushFailNoPawns>Failed to generate any Kingdom assault pawns.</LastAutumn_CommissarPushFailNoPawns>
+
+  <!-- Debug Actions -->
+  <LastAutumn_DevTriggerCommissarPush>Trigger: Kingdom Commissar Push</LastAutumn_DevTriggerCommissarPush>
+  <LastAutumn_DevCommissarPushMenu>Commissar Push Debug...</LastAutumn_DevCommissarPushMenu>
+  <LastAutumn_DevCommissarPushBudget715>Trigger Preset: 715 pts (Below 990 / Regular Infantry Fallback)</LastAutumn_DevCommissarPushBudget715>
+  <LastAutumn_DevCommissarPushBudget990>Trigger Preset: 990 pts (Min Push / 2 Commissars + 8 Soldiers)</LastAutumn_DevCommissarPushBudget990>
+  <LastAutumn_DevCommissarPushBudget2760>Trigger Preset: 2760 pts (K-E0 3-Way Frontline Example)</LastAutumn_DevCommissarPushBudget2760>
+  <LastAutumn_DevCommissarPushBudget3000>Trigger Preset: 3000 pts (K-E2 Composition Example)</LastAutumn_DevCommissarPushBudget3000>
+  <LastAutumn_DevCommissarPushBudget6000>Trigger Preset: 6000 pts (High Budget / 6 Commissars Cap)</LastAutumn_DevCommissarPushBudget6000>
+  <LastAutumn_DevCommissarPushDownAllCommissars>Down all standing elite commissars (test decapitation rout)</LastAutumn_DevCommissarPushDownAllCommissars>
+  <LastAutumn_DevCommissarPushPrintStatus>Print active commissar push status</LastAutumn_DevCommissarPushPrintStatus>
+  <LastAutumn_DevCommissarPushTriggered>[Commissar Push Debug] Triggered Wave #{0} (Final={1}, FrontBudget={2}, Spent={3}, Commissars={4}, Troops={5}, Share={6}).</LastAutumn_DevCommissarPushTriggered>
+  <LastAutumn_DevCommissarPushTriggerFailed>[Commissar Push Debug] Failed: {0}</LastAutumn_DevCommissarPushTriggerFailed>
+  <LastAutumn_DevCommissarPushDownedCount>[Commissar Push Debug] Downed {0} standing Kingdom elite commissar(s).</LastAutumn_DevCommissarPushDownedCount>
+  <LastAutumn_DevCommissarPushNoActiveCommissars>[Commissar Push Debug] No standing Kingdom elite commissars found.</LastAutumn_DevCommissarPushNoActiveCommissars>
+</LanguageData>
