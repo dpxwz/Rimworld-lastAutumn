@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_XueKnockback.label>重击</LastAutumn_XueKnockback.label>
+  <LastAutumn_XueKnockback.verbProperties.label>重击</LastAutumn_XueKnockback.verbProperties.label>
+  <LastAutumn_XueKnockback.description>击晕相邻敌人并将其直线击飞。体型越小，飞得越远。途中可撞飞另一人，也能撞穿墙壁。越早撞墙，伤害和眩晕越强。与转身投掷共用6秒冷却。</LastAutumn_XueKnockback.description>
+  <LastAutumn_XueThrow.label>转身投掷</LastAutumn_XueThrow.label>
+  <LastAutumn_XueThrow.verbProperties.label>转身投掷</LastAutumn_XueThrow.verbProperties.label>
+  <LastAutumn_XueThrow.description>抓住相邻敌人，转动90度后将其掷出。先选择敌人，再点击左侧或右侧的投掷方向。可撞飞另一人或撞穿墙壁。与重击共用6秒冷却。</LastAutumn_XueThrow.description>
+  <LastAutumn_XueWallJump.label>蹬墙跳</LastAutumn_XueWallJump.label>
+  <LastAutumn_XueWallJump.verbProperties.label>蹬墙跳</LastAutumn_XueWallJump.verbProperties.label>
+  <LastAutumn_XueWallJump.description>借助5格内的墙面或岩壁起跳，向外跃出最多15格。选定落点后自动选择最快的路线。落地时若手持鼠族匕首，立即攻击一名相邻敌人，按跳跃距离最多增加50%伤害。</LastAutumn_XueWallJump.description>
+</LanguageData>

@@ -28,6 +28,7 @@
     <ReferencePath Include="$(RimWorldDir)\System.Reflection.Primitives.dll" />
     <ReferencePath Include="$(RimWorldDir)\Assembly-CSharp.dll" />
     <ReferencePath Include="$(RimWorldDir)\UnityStubs.dll" />
+    <ReferencePath Include="$(RimWorldDir)\Waylith.dll" />
     <ReferencePath Include="$(RimWorldDir)\Waylith.UnityCompat.dll" />
     <ReferencePath Include="$(CutsceneFrameworkDll)" />
     <ReferencePath Include="$(HarmonyDll)" />

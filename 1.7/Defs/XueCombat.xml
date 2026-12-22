@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityGroupDef>
+    <defName>LastAutumn_XueStrikes</defName>
+    <label>concussive strikes</label>
+    <cooldownTicks>360</cooldownTicks>
+  </AbilityGroupDef>
+
+  <AbilityDef Name="LastAutumn_XueStrikeBase" Abstract="True">
+    <groupDef>LastAutumn_XueStrikes</groupDef>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>true</hostile>
+    <verbProperties>
+      <verbClass>LastAutumn.Verb_XueStrike</verbClass>
+      <range>1.42</range>
+      <warmupTime>0.3</warmupTime>
+      <defaultCooldownTime>0.45</defaultCooldownTime>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <neverTargetIncapacitated>true</neverTargetIncapacitated>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef ParentName="LastAutumn_XueStrikeBase">
+    <defName>LastAutumn_XueKnockback</defName>
+    <label>driving strike</label>
+    <description>Stun an adjacent enemy and knock them straight back. Lighter targets fly farther. Impacts can throw a second pawn or smash through walls. Shares a 6-second cooldown with pivot throw.</description>
+    <iconPath>UI/Abilities/Stun</iconPath>
+    <verbProperties><label>driving strike</label></verbProperties>
+  </AbilityDef>
+
+  <AbilityDef ParentName="LastAutumn_XueStrikeBase">
+    <defName>LastAutumn_XueThrow</defName>
+    <label>pivot throw</label>
+    <description>Grab an adjacent enemy and turn 90 degrees before throwing them. Select a target, then choose the left or right trajectory. Shares a 6-second cooldown with driving strike.</description>
+    <iconPath>UI/Abilities/SkipChaos</iconPath>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <label>pivot throw</label>
+      <warmupTime>0.2</warmupTime>
+    </verbProperties>
+    <comps>
+      <li Class="LastAutumn.CompProperties_XueThrow">
+        <destination>Selected</destination>
+        <canTargetBosses>true</canTargetBosses>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>LastAutumn_XueWallJump</defName>
+    <label>wall jump</label>
+    <description>Spring off a wall within 5 cells and leap up to 15 cells away from it. On landing, strike an adjacent enemy with the Ratkin dagger for up to 50% extra damage based on jump distance.</description>
+    <iconPath>UI/Abilities/Skip</iconPath>
+    <cooldownTicksRange>180</cooldownTicksRange>
+    <jobDef>CastJump</jobDef>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>LastAutumn.Verb_XueWallJump</verbClass>
+      <label>wall jump</label>
+      <range>20</range>
+      <warmupTime>0.2</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <ThingDef Name="LastAutumn_XueFlyerBase" Abstract="True">
+    <useHitPoints>false</useHitPoints>
+    <drawOffscreen>true</drawOffscreen>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <pawnFlyer>
+      <flightSpeed>22</flightSpeed>
+    </pawnFlyer>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_XueFlyerBase">
+    <defName>LastAutumn_XueJumpFlyer</defName>
+    <label>wall jump</label>
+    <thingClass>LastAutumn.XueJumpFlyer</thingClass>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_XueFlyerBase">
+    <defName>LastAutumn_XueKnockbackFlyer</defName>
+    <label>knocked back</label>
+    <thingClass>LastAutumn.XueKnockbackFlyer</thingClass>
+  </ThingDef>
+</Defs>

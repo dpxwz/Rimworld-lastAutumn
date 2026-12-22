@@ -181,6 +181,11 @@ public static class LastAutumnDefs
     public static PawnKindDef RatkinRebel;
     public static PawnKindDef RatkinRebelElite;
     public static PawnKindDef LastAutumn_RebelXue;
+    public static AbilityDef LastAutumn_XueKnockback;
+    public static AbilityDef LastAutumn_XueThrow;
+    public static AbilityDef LastAutumn_XueWallJump;
+    public static ThingDef LastAutumn_XueJumpFlyer;
+    public static ThingDef LastAutumn_XueKnockbackFlyer;
     public static ThingDef RK_Dagger;
     public static PawnKindDef LastAutumn_BlizzardSniper;
     public static DutyDef LastAutumn_BlizzardSniperHarass;
