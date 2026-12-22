@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef Name="LastAutumn_XueEnhancement" Abstract="True">
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <minSeverity>1</minSeverity>
+    <initialSeverity>1</initialSeverity>
+  </HediffDef>
+
+  <HediffDef ParentName="LastAutumn_XueEnhancement">
+    <defName>LastAutumn_EnhancedPhysique</defName>
+    <label>enhanced physique</label>
+    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly.</description>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>1</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+          <ImmunityGainSpeed>1.5</ImmunityGainSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="LastAutumn_XueEnhancement">
+    <defName>LastAutumn_RapidClotting</defName>
+    <label>rapid clotting</label>
+    <description>Blood clots almost immediately after an injury, limiting blood loss to a tenth of the normal rate.</description>
+    <stages>
+      <li><totalBleedFactor>0.1</totalBleedFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="LastAutumn_XueEnhancement">
+    <defName>LastAutumn_EnhancedHealing</defName>
+    <label>enhanced healing</label>
+    <description>Damaged tissue regenerates at a rate of 10 hit points per day. Once wounds have healed, missing body parts can regrow.</description>
+    <hediffClass>LastAutumn.Hediff_EnhancedHealing</hediffClass>
+    <stages>
+      <li><regeneration>10</regeneration></li>
+    </stages>
+  </HediffDef>
+</Defs>

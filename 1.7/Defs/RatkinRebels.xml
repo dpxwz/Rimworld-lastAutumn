@@ -263,6 +263,45 @@
     </skills>
   </PawnKindDef>
 
+  <PawnKindDef ParentName="LastAutumn_RebelEliteBase">
+    <defName>LastAutumn_RebelXue</defName>
+    <label>ratkin rebel Xue</label>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind" />
+    </modExtensions>
+    <fixedGender>Female</fixedGender>
+    <minGenerationAge>19</minGenerationAge>
+    <maxGenerationAge>19</maxGenerationAge>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <weaponMoney Inherit="False">0</weaponMoney>
+    <weaponTags Inherit="False" />
+    <forcedTraits>
+      <Brawler>0</Brawler>
+      <Nimble>0</Nimble>
+      <Tough>0</Tough>
+      <Nerves>1</Nerves>
+    </forcedTraits>
+    <skills Inherit="False">
+      <li><skill>Shooting</skill><range>4</range></li>
+      <li><skill>Melee</skill><range>20</range></li>
+      <li><skill>Construction</skill><range>5</range></li>
+      <li><skill>Mining</skill><range>3</range></li>
+      <li><skill>Cooking</skill><range>5</range></li>
+      <li><skill>Plants</skill><range>4</range></li>
+      <li><skill>Animals</skill><range>3</range></li>
+      <li><skill>Crafting</skill><range>6</range></li>
+      <li><skill>Artistic</skill><range>2</range></li>
+      <li><skill>Medicine</skill><range>12</range></li>
+      <li><skill>Social</skill><range>4</range></li>
+      <li><skill>Intellectual</skill><range>7</range></li>
+    </skills>
+    <startingHediffs>
+      <li><def>LastAutumn_EnhancedPhysique</def></li>
+      <li><def>LastAutumn_RapidClotting</def></li>
+      <li><def>LastAutumn_EnhancedHealing</def></li>
+    </startingHediffs>
+  </PawnKindDef>
+
   <!-- Spawned explicitly by the independent blizzard sniper event. -->
   <PawnKindDef ParentName="LastAutumn_RebelEliteBase">
     <defName>LastAutumn_BlizzardSniper</defName>

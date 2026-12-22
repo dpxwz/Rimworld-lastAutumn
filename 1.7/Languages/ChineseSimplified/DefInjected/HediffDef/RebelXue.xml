@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_EnhancedPhysique.label>强化体质</LastAutumn_EnhancedPhysique.label>
+  <LastAutumn_EnhancedPhysique.description>强化的肌肉和免疫系统让她跑得更快，近战时出手更重，也能更快抵御感染。</LastAutumn_EnhancedPhysique.description>
+  <LastAutumn_RapidClotting.label>高速凝血</LastAutumn_RapidClotting.label>
+  <LastAutumn_RapidClotting.description>受伤后，伤口处的血液几乎立即凝结，失血速度降至正常水平的十分之一。</LastAutumn_RapidClotting.description>
+  <LastAutumn_EnhancedHealing.label>强化愈合</LastAutumn_EnhancedHealing.label>
+  <LastAutumn_EnhancedHealing.description>受损组织每天额外恢复10点生命值。伤口愈合后，缺失的身体部位也能再生。</LastAutumn_EnhancedHealing.description>
+</LanguageData>
