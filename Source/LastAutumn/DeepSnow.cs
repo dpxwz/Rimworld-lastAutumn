@@ -354,7 +354,7 @@ internal static class SnowGrid_SetDepth_Patch
 [HarmonyPatch(typeof(PathGrid), nameof(PathGrid.CalculatedCostAt))]
 internal static class PathGrid_CalculatedCostAt_Patch
 {
-    private static void Postfix(Map ___map, PathGridDef ___def, IntVec3 c, ref int __result)
+    private static void Postfix(Map ___map, PathGridDef ___def, IntVec3 c, bool perceivedStatic, ref int __result)
     {
         if (__result >= 10000 || ___map == null || (___def != null && ___def.flying))
             return;
@@ -364,6 +364,8 @@ internal static class PathGrid_CalculatedCostAt_Patch
             return;
 
         int deepCost = deepSnow.GetMovementTicksAddOn(c);
+        if (!perceivedStatic && BlizzardSniperPatches.SniperStep)
+            deepCost = Mathf.RoundToInt(deepCost * 0.30f);
         if (deepCost > __result)
             __result = deepCost;
     }

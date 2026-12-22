@@ -412,6 +412,61 @@ internal static class LastAutumnDebugActions
             action = PrintRebelSuicideAssaultStatusForDebug
         });
         yield return suicideBomberMenu;
+
+        yield return new DebugActionNode("LastAutumn_TriggerBlizzardSniperAssault")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 19,
+            labelGetter = () => "LastAutumn_DevSnipersTrigger".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerSnipersForDebug(0)
+        };
+        var snipers = new DebugActionNode("Blizzard Sniper Debug...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 20,
+            labelGetter = () => "LastAutumn_DevSnipersMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        foreach (int count in new[] { 1, 3, 5 })
+            snipers.AddChild(new DebugActionNode($"Trigger {count} snipers")
+            {
+                labelGetter = () => "LastAutumn_DevSnipersCount".Translate(count),
+                action = () => TriggerSnipersForDebug(count)
+            });
+        foreach (string command in new[] { "Withdraw", "Expire", "Status" })
+            snipers.AddChild(new DebugActionNode(command)
+            {
+                labelGetter = () => ("LastAutumn_DevSnipers" + command).Translate(),
+                action = () => ManageSnipersForDebug(command)
+            });
+        yield return snipers;
+    }
+
+    private static void TriggerSnipersForDebug(int count)
+    {
+        if (!BlizzardSniperAssault.TryTrigger(ResolveTargetMap(), out string failure, debug: true, preset: count))
+            Messages.Message(failure, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    private static void ManageSnipersForDebug(string command)
+    {
+        Map home = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap());
+        var squads = BlizzardSniperAssault.Squads(home);
+        if (squads.Count == 0)
+        {
+            Messages.Message("LastAutumn_DevSnipersNone".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        if (command == "Status")
+        {
+            string status = string.Join("\n", squads.ConvertAll(s => s.Summary()));
+            Log.Message("[Last Autumn] Blizzard snipers\n" + status);
+            Find.WindowStack.Add(new Dialog_MessageBox(status));
+            return;
+        }
+        foreach (var squad in squads)
+            squad.Withdraw(expire: command == "Expire");
     }
 
     [DebugAction(Category, "Reveal mole", allowedGameStates = AllowedGameStates.Playing)]

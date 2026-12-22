@@ -4,6 +4,7 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI.Group;
 
 namespace LastAutumn;
 
@@ -34,6 +35,11 @@ public sealed class Verb_RebelSniper : Verb_Shoot
         if (Projectile == null || !TryFindShootLineFromTo(caster.Position, currentTarget, out ShootLine line))
             return false;
 
+        var squad = (caster as Pawn)?.GetLord()?.LordJob as LordJob_BlizzardSniperHarass;
+        if (squad != null && (squad.Leaving(CasterPawn) || LordJob_BlizzardSniperHarass.Injured(CasterPawn) ||
+            !JobGiver_BlizzardSniperKite.CanShoot(CasterPawn, currentTarget.Pawn, this, out _)))
+            return false;
+
         // Roll aim normally. Cover is rolled once, when the round reaches each building.
         ShotReport report = ShotReport.HitReportFor(caster, this, currentTarget);
         bool onTarget = Rand.Chance(report.AimOnTargetChance_IgnoringPosture);
@@ -53,6 +59,7 @@ public sealed class Verb_RebelSniper : Verb_Shoot
             currentTarget, flags, preventFriendlyFire, EquipmentSource);
         if (CasterIsPawn)
             CasterPawn.records.Increment(RecordDefOf.ShotsFired);
+        squad?.ShotFired(CasterPawn);
         return true;
     }
 }
@@ -102,34 +109,100 @@ public sealed class Bullet_RebelSniper : Bullet
             ImpactSomething();
     }
 
-    // Walk the actual grid crossings in order, even when several ticks are batched offscreen.
-    private bool Traverse(Vector3 from, Vector3 to)
+    // Share the grid crossing order between prediction and live, potentially batched, flight.
+    private struct Ray
     {
-        IntVec3 cell = from.ToIntVec3();
-        IntVec3 end = to.ToIntVec3();
-        Vector3 travel = to - from;
-        int dx = Math.Sign(travel.x), dz = Math.Sign(travel.z);
-        Vector3 previous = from;
-        while (cell != end)
+        private readonly Vector3 from, travel;
+        private readonly IntVec3 end;
+        private readonly int dx, dz;
+        public IntVec3 cell;
+
+        public Ray(Vector3 from, Vector3 to)
         {
+            this.from = from;
+            travel = to - from;
+            dx = Math.Sign(travel.x);
+            dz = Math.Sign(travel.z);
+            cell = from.ToIntVec3();
+            end = to.ToIntVec3();
+        }
+
+        public bool Next(out Vector3 crossing)
+        {
+            crossing = default;
+            if (cell == end)
+                return false;
             float tx = cell.x == end.x ? float.PositiveInfinity :
                 (cell.x + (dx > 0 ? 1 : 0) - from.x) / travel.x;
             float tz = cell.z == end.z ? float.PositiveInfinity :
                 (cell.z + (dz > 0 ? 1 : 0) - from.z) / travel.z;
-            Vector3 crossing = from + travel * Mathf.Min(tx, tz);
-            if (ShieldIntercepted(previous, crossing))
-                return true;
-            previous = crossing;
+            crossing = from + travel * Mathf.Min(tx, tz);
             if (tx <= tz)
                 cell.x += dx;
             if (tz <= tx)
                 cell.z += dz;
-            if (!cell.InBounds(Map))
+            return true;
+        }
+    }
+
+    private static float StrikeChance(Building b) =>
+        b.def.IsWall || b is Building_Door or Mineable ? 1f : b.BaseBlockChance();
+
+    private static int Cost(Building b) => 1 + (b.MaxHitPoints - 1) / HitPointsPerDamage;
+
+    // Only guaranteed intersections can rule out a shot. Probabilistic cover affects ranking
+    // without consuming random numbers or making a second hit roll on the shooter's behalf.
+    internal static float PredictedLoss(Map map, IntVec3 source, IntVec3 target, int damage)
+    {
+        var ray = new Ray(source.ToVector3Shifted(), target.ToVector3Shifted());
+        List<int> seen = null;
+        int guaranteed = 0;
+        float risk = 0;
+        while (ray.Next(out _))
+        {
+            foreach (Thing thing in ray.cell.GetThingList(map))
+            {
+                if (thing is not Building b || b is Building_Door { Open: true })
+                    continue;
+                float chance = StrikeChance(b);
+                if (chance <= 0)
+                    continue;
+                if (b.def.size != IntVec2.One)
+                {
+                    seen ??= new List<int>();
+                    if (seen.Contains(b.thingIDNumber))
+                        continue;
+                    seen.Add(b.thingIDNumber);
+                }
+                int cost = b.def.useHitPoints ? Cost(b) : damage;
+                if (chance >= 1f)
+                {
+                    guaranteed += cost;
+                    if (guaranteed >= damage)
+                        return float.PositiveInfinity;
+                }
+                else
+                    risk += chance * Math.Min(cost, damage);
+            }
+        }
+        return guaranteed + risk;
+    }
+
+    private bool Traverse(Vector3 from, Vector3 to)
+    {
+        var ray = new Ray(from, to);
+        Vector3 previous = from;
+        while (ray.Next(out Vector3 crossing))
+        {
+            if (ShieldIntercepted(previous, crossing))
+                return true;
+            previous = crossing;
+            if (!ray.cell.InBounds(Map))
             {
                 Destroy();
                 return true;
             }
-            if (InterceptInCell(cell))
+            if (InterceptInCell(ray.cell))
                 return true;
         }
         return ShieldIntercepted(previous, to);
@@ -193,8 +266,7 @@ public sealed class Bullet_RebelSniper : Bullet
 
     private bool StrikesBuilding(Building building)
     {
-        bool solid = building.def.IsWall || building is Building_Door or Mineable;
-        float chance = solid ? 1f : building.BaseBlockChance();
+        float chance = StrikeChance(building);
         if (chance <= 0f)
             return false;
         if (building.def.size != IntVec2.One)
@@ -215,7 +287,7 @@ public sealed class Bullet_RebelSniper : Bullet
             Destroy();
             return true;
         }
-        int cost = 1 + (building.MaxHitPoints - 1) / HitPointsPerDamage;
+        int cost = Cost(building);
         if (cost >= remainingDamage)
         {
             Position = cell;

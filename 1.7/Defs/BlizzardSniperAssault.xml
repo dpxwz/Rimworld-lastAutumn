@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DutyDef>
+    <defName>LastAutumn_BlizzardSniperHarass</defName>
+    <thinkNode Class="LastAutumn.JobGiver_BlizzardSniperKite" />
+  </DutyDef>
+  <HediffDef>
+    <defName>LastAutumn_SniperSupplies</defName>
+    <label>snowfield supplies</label>
+    <description>Field rations and stimulants keep this sniper fed and rested, and prevent further cold stress during the mission.</description>
+    <hediffClass>Hediff</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li>
+        <hungerRateFactor>0</hungerRateFactor>
+        <restFallFactor>0</restFallFactor>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

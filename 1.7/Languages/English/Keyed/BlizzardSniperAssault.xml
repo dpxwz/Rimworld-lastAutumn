@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SnipersLabel>Blizzard snipers</LastAutumn_SnipersLabel>
+  <LastAutumn_SnipersLetter>Rebel snipers have taken up scattered positions around the colony. They can locate targets through walls, and their heavy rifles can pierce several thin walls in a single shot.\n\nGet exposed colonists behind thick cover. The snipers move after one or two shots. Watch for crossfire if you pursue them.</LastAutumn_SnipersLetter>
+  <LastAutumn_SnipersActive>A blizzard sniper squad is already on this map.</LastAutumn_SnipersActive>
+  <LastAutumn_SnipersZero>No threat points available for blizzard snipers.</LastAutumn_SnipersZero>
+  <LastAutumn_SnipersNoEnemy>No hostile rebel faction found.</LastAutumn_SnipersNoEnemy>
+  <LastAutumn_SnipersNoSpawn>Could not generate blizzard snipers.</LastAutumn_SnipersNoSpawn>
+  <LastAutumn_DevSnipersTrigger>Trigger blizzard sniper assault (makes rebels hostile)</LastAutumn_DevSnipersTrigger>
+  <LastAutumn_DevSnipersMenu>Blizzard sniper debug…</LastAutumn_DevSnipersMenu>
+  <LastAutumn_DevSnipersCount>Send a squad of {0} (makes rebels hostile)</LastAutumn_DevSnipersCount>
+  <LastAutumn_DevSnipersWithdraw>Force all squads to withdraw</LastAutumn_DevSnipersWithdraw>
+  <LastAutumn_DevSnipersExpire>Expire all missions now</LastAutumn_DevSnipersExpire>
+  <LastAutumn_DevSnipersStatus>Show and log squad status</LastAutumn_DevSnipersStatus>
+  <LastAutumn_DevSnipersNone>No active blizzard sniper squads.</LastAutumn_DevSnipersNone>
+</LanguageData>

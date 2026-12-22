@@ -38,14 +38,15 @@ internal static class TravelWarmth
         }
     }
 
-    internal static void Equip(Map map, List<Pawn> pawns, bool caravan, int? durationTicksOverride = null)
+    internal static void Equip(Map map, List<Pawn> pawns, bool caravan, int? durationTicksOverride = null,
+        bool maintainInsulation = false)
     {
         HediffDef def = LastAutumnDefs.LastAutumn_TravelWarmth;
         if (map == null || pawns == null || pawns.Count == 0 || def == null)
             return;
 
         float outdoor = map.mapTemperature.OutdoorTemp;
-        bool extremeSnow = HasExtremeSnow(map);
+        bool extremeSnow = maintainInsulation || HasExtremeSnow(map);
         int durationTicks = durationTicksOverride ?? (caravan ? 24 : 12) * GenDate.TicksPerHour;
         foreach (Pawn pawn in pawns)
         {
@@ -56,6 +57,11 @@ internal static class TravelWarmth
             Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
             if (existing != null)
             {
+                if (maintainInsulation)
+                {
+                    float offset = existing.CurStage.statOffsets.GetStatOffsetFromList(StatDefOf.ComfyTemperatureMin);
+                    RaiseInsulation(existing, pawn.SafeTemperatureRange().min - offset - outdoor);
+                }
                 if (durationTicksOverride.HasValue)
                 {
                     HediffComp_Disappears existingDisappears = existing.TryGetComp<HediffComp_Disappears>();
@@ -69,18 +75,24 @@ internal static class TravelWarmth
             if (deficit <= 0f && (!extremeSnow || pawn.Flying))
                 continue;
 
-            // Pick the smallest sufficient stage, allowing for a further 10°C nighttime drop.
             Hediff warmth = HediffMaker.MakeHediff(def, pawn);
-            foreach (HediffStage stage in def.stages)
-            {
-                warmth.Severity = System.Math.Max(def.initialSeverity, stage.minSeverity);
-                if (-stage.statOffsets.GetStatOffsetFromList(StatDefOf.ComfyTemperatureMin) >= deficit + 10f)
-                    break;
-            }
+            RaiseInsulation(warmth, deficit);
             pawn.health.AddHediff(warmth);
             HediffComp_Disappears disappears = warmth.TryGetComp<HediffComp_Disappears>();
             if (disappears != null)
                 disappears.ticksToDisappear = durationTicks;
+        }
+    }
+
+    private static void RaiseInsulation(Hediff warmth, float deficit)
+    {
+        // Keep a 10°C margin and never downgrade an existing heat pack.
+        foreach (HediffStage stage in warmth.def.stages)
+        {
+            if (warmth.Severity < stage.minSeverity)
+                warmth.Severity = stage.minSeverity;
+            if (-stage.statOffsets.GetStatOffsetFromList(StatDefOf.ComfyTemperatureMin) >= deficit + 10f)
+                break;
         }
     }
 

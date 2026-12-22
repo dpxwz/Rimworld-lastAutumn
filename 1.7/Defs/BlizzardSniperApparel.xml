@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_BlizzardSniperCloak</defName>
     <label>blizzard sniper cloak</label>
-    <description>A snow-white insulated hooded winter cloak tailored for elite Ratkin rebel marksmen operating in severe whiteouts. Placeholder stats for in-game visual verification.</description>
+    <description>A snow-white insulated winter cloak tailored for elite Ratkin rebel marksmen operating in severe whiteouts.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>
@@ -71,7 +71,7 @@
   <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_BlizzardSniperHood</defName>
     <label>blizzard sniper hood</label>
-    <description>A snow-white insulated sniper hood fitted with tinted winter storm goggles to keep vision clear in driving blizzards. Placeholder stats for in-game visual verification.</description>
+    <description>A snow-white insulated sniper hood with tinted goggles. The rebel army's blizzard snipers use it to keep their vision clear in howling winds.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>

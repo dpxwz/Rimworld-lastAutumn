@@ -129,6 +129,8 @@ internal static class ColdStressUtility
         coldSleep = false;
         vacuumResistance = 0f;
         handWarmer = false;
+        if (pawn?.health?.hediffSet?.HasHediff(LastAutumnDefs.LastAutumn_SniperSupplies) == true)
+            return 0f;
 
         float rate = ComputeBaseAccumulationPerHour(ambientTemp);
         if (rate <= 0f)

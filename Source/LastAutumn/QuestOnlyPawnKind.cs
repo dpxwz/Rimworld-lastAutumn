@@ -31,7 +31,7 @@ internal static class QuestOnlyPawnKindPatches
 
     internal static List<PawnKindDef> GetRandomPoolPawnKinds() =>
         DefDatabase<PawnKindDef>.AllDefsListForReading.FindAll(static kind =>
-            kind != LastAutumnDefs.LastAutumn_BlizzardSniper && !QuestOnlyPawnKind.IsExcluded(kind));
+            !QuestOnlyPawnKind.IsExcluded(kind));
 
     [HarmonyPatch]
     private static class RandomPawnKindPoolPatches
@@ -97,12 +97,6 @@ internal static class QuestOnlyPawnKindPatches
                 return;
             if (QuestOnlyPawnKind.IsExcluded(o?.kind))
                 __result = false;
-            else if (o?.kind != null && o.kind == LastAutumnDefs.LastAutumn_BlizzardSniper)
-                __result = groupParms?.raidStrategy != null &&
-                    groupParms.groupKind == PawnGroupKindDefOf.Combat &&
-                    groupParms.faction?.def == LastAutumnDefs.LastAutumn_RatkinRebelArmy &&
-                    Current.Game?.GetComponent<LastAutumnCampaign>()?.CurrentChapter?.number == 5 &&
-                    groupParms.faction.HostileTo(Faction.OfPlayer);
         }
     }
 }

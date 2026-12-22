@@ -75,7 +75,6 @@
         <options>
           <RatkinRebel>20</RatkinRebel>
           <RatkinRebelElite>3</RatkinRebelElite>
-          <LastAutumn_BlizzardSniper>2</LastAutumn_BlizzardSniper>
         </options>
       </li>
       <li>
@@ -84,7 +83,6 @@
         <options>
           <RatkinRebel>20</RatkinRebel>
           <RatkinRebelElite>10</RatkinRebelElite>
-          <LastAutumn_BlizzardSniper>2</LastAutumn_BlizzardSniper>
         </options>
       </li>
       <li>
@@ -265,12 +263,14 @@
     </skills>
   </PawnKindDef>
 
-  <!-- Only eligible in hostile Chapter 5 raids. Keep the rifle out of shared RK weapon pools. -->
+  <!-- Spawned explicitly by the independent blizzard sniper event. -->
   <PawnKindDef ParentName="LastAutumn_RebelEliteBase">
     <defName>LastAutumn_BlizzardSniper</defName>
     <label>ratkin rebel blizzard sniper</label>
     <combatPower>145</combatPower>
-    <maxPerGroup>1</maxPerGroup>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind" />
+    </modExtensions>
     <apparelRequired Inherit="False">
       <li>LastAutumn_RatkinGuerrillaUnderlayer</li>
       <li>LastAutumn_BlizzardSniperCloak</li>

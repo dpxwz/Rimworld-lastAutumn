@@ -1269,11 +1269,20 @@ internal static class Chapter5WhiteoutMobilityMod
     private static List<PawnCapacityModifier> cachedRegularRaiderMods;
     private static List<PawnCapacityModifier> cachedEliteCommissarMods;
     private static List<PawnCapacityModifier> cachedSuicideBomberMods;
+    private static List<PawnCapacityModifier> cachedSniperMods;
+    private static List<PawnCapacityModifier> cachedHoodedSniperMods;
 
     internal static List<PawnCapacityModifier> AdjustHowlingWindCapMods(Pawn pawn, List<PawnCapacityModifier> baseMods)
     {
         if (pawn == null || baseMods == null || pawn.Faction == Faction.OfPlayer)
             return baseMods;
+
+        if (BlizzardSniperAssault.IsMember(pawn))
+        {
+            if (pawn.apparel.WornApparel.Any(a => a.def == LastAutumnDefs.LastAutumn_BlizzardSniperHood))
+                return cachedHoodedSniperMods ??= CloneWithMovingFactor(baseMods, 0.80f, protectSight: true);
+            return cachedSniperMods ??= CloneWithMovingFactor(baseMods, 0.80f);
+        }
 
         if (pawn.kindDef == LastAutumnDefs.LastAutumn_RebelSuicideBomber)
         {
@@ -1300,12 +1309,14 @@ internal static class Chapter5WhiteoutMobilityMod
 
     private static List<PawnCapacityModifier> CloneWithMovingFactor(
         List<PawnCapacityModifier> source,
-        float movingPostFactor)
+        float movingPostFactor, bool protectSight = false)
     {
         var clone = new List<PawnCapacityModifier>(source.Count);
         for (int i = 0; i < source.Count; i++)
         {
             PawnCapacityModifier src = source[i];
+            if (protectSight && src.capacity == PawnCapacityDefOf.Sight)
+                continue;
             clone.Add(new PawnCapacityModifier
             {
                 capacity = src.capacity,

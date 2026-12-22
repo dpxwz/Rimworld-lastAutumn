@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_SnipersLabel>雪雾狙击手</LastAutumn_SnipersLabel>
+  <LastAutumn_SnipersLetter>起义军狙击手已在聚居地外围分散潜伏。他们能隔着墙壁锁定目标，重型步枪的子弹甚至可以穿透多层薄墙。\n\n让外出人员尽快返回厚实的掩体后方。狙击手每开一两枪就会转移阵地，追击时当心其他方向的火力。</LastAutumn_SnipersLetter>
+  <LastAutumn_SnipersActive>这张地图上已有雪雾狙击小队。</LastAutumn_SnipersActive>
+  <LastAutumn_SnipersZero>袭击点数为零，已跳过雪雾狙击。</LastAutumn_SnipersZero>
+  <LastAutumn_SnipersNoEnemy>未找到与玩家敌对的起义军。</LastAutumn_SnipersNoEnemy>
+  <LastAutumn_SnipersNoSpawn>未能生成雪雾狙击手。</LastAutumn_SnipersNoSpawn>
+  <LastAutumn_DevSnipersTrigger>一键触发雪雾狙击袭击（起义军转为敌对）</LastAutumn_DevSnipersTrigger>
+  <LastAutumn_DevSnipersMenu>雪雾狙击手调试…</LastAutumn_DevSnipersMenu>
+  <LastAutumn_DevSnipersCount>派出 {0} 名狙击手（起义军转为敌对）</LastAutumn_DevSnipersCount>
+  <LastAutumn_DevSnipersWithdraw>强制所有小队撤离</LastAutumn_DevSnipersWithdraw>
+  <LastAutumn_DevSnipersExpire>将所有小队的任务截止时间提前到现在</LastAutumn_DevSnipersExpire>
+  <LastAutumn_DevSnipersStatus>查看并记录小队状态</LastAutumn_DevSnipersStatus>
+  <LastAutumn_DevSnipersNone>当前没有雪雾狙击小队。</LastAutumn_DevSnipersNone>
+</LanguageData>

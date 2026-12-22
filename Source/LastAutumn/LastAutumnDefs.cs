@@ -181,6 +181,10 @@ public static class LastAutumnDefs
     public static PawnKindDef RatkinRebel;
     public static PawnKindDef RatkinRebelElite;
     public static PawnKindDef LastAutumn_BlizzardSniper;
+    public static DutyDef LastAutumn_BlizzardSniperHarass;
+    public static HediffDef LastAutumn_SniperSupplies;
+    public static ThingDef LastAutumn_BlizzardSniperHood;
+    public static ThingDef LastAutumn_RebelEliteSniperRifle;
     public static PawnKindDef LastAutumn_RebelSuicideBomber;
     public static ThingDef Apparel_RebelSuicideVest;
     public static HediffDef LastAutumn_RebelSuicideCharge;
