@@ -38,10 +38,12 @@ public sealed class Hediff_EnhancedPhysique : Hediff
         Ability strike = pawn.abilities.GetAbility(LastAutumnDefs.LastAutumn_XueKnockback, true);
         Ability pivot = pawn.abilities.GetAbility(LastAutumnDefs.LastAutumn_XueThrow, true);
         Ability jump = pawn.abilities.GetAbility(LastAutumnDefs.LastAutumn_XueWallJump, true);
+        Ability shield = pawn.abilities.GetAbility(LastAutumnDefs.LastAutumn_XueHumanShield, true);
         bool canHit = strike != null && strike.CanCast;
         bool canTurn = pivot != null && pivot.CanCast;
         bool canJump = jump != null && jump.CanCast;
-        if (!canHit && !canTurn && !canJump)
+        bool canGrab = shield != null && shield.CanCast;
+        if (!canHit && !canTurn && !canJump && !canGrab)
             return null;
 
         IntVec3 from = pawn.Position;
@@ -58,6 +60,9 @@ public sealed class Hediff_EnhancedPhysique : Hediff
             if (!XueStrike.InReach(pawn, from, target))
                 continue;
             engaged = true;
+            if (canGrab && shield.verb.CanHitTargetFrom(from, target) &&
+                ShieldTarget(shield.CompOfType<XueShieldTarget>(), target) is Pawn second)
+                return shield.GetJob(target, second);
             float score = BestStrike(from, target, canHit, canTurn, out int direction);
             if (score > best)
             {
@@ -100,6 +105,25 @@ public sealed class Hediff_EnhancedPhysique : Hediff
             }
         }
         return landing.IsValid ? jump.GetJob(landing, LocalTargetInfo.Invalid) : null;
+    }
+
+    private Pawn ShieldTarget(XueShieldTarget selector, Pawn victim)
+    {
+        Pawn best = null;
+        float bestScore = float.MinValue;
+        foreach (Pawn other in pawn.Map.mapPawns.AllPawnsSpawned)
+        {
+            if (!selector.CanPursue(victim, other))
+                continue;
+            float score = (other.equipment?.Primary?.def.IsRangedWeapon == true ? 12f : 0f) +
+                (pawn.mindState.enemyTarget == other ? 4f : 0f) - pawn.Position.DistanceTo(other.Position);
+            if (score > bestScore)
+            {
+                best = other;
+                bestScore = score;
+            }
+        }
+        return best;
     }
 
     private float BestStrike(IntVec3 from, Pawn target, bool direct, bool pivot, out int turn)

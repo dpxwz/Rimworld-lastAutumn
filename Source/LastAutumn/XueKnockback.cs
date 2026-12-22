@@ -166,6 +166,7 @@ public sealed class XueKnockbackFlyer : XueFlight
 {
     private const int SpinTicks = 21;
     private Pawn attacker;
+    private IntVec3 throwTarget;
     private IntVec3 pivot;
     private int turn;
     private KnockbackPath path;
@@ -173,13 +174,15 @@ public sealed class XueKnockbackFlyer : XueFlight
     private bool secondary;
     private Vector3 segmentStart;
 
-    internal static void Start(Pawn caster, Pawn victim, IntVec3 direction, int turn, float energy, bool transfer)
+    internal static void Start(Pawn caster, Pawn victim, IntVec3 direction, int turn, float energy, bool transfer,
+        IntVec3? throwTarget = null)
     {
         SoundDefOf.Pawn_Melee_Punch_HitPawn.PlayOneShot(new TargetInfo(victim.Position, victim.Map));
         victim.stances.stunner.StunFor(transfer ? 90 : 45, caster, addBattleLog: false);
         victim.stances.CancelBusyStanceHard();
         var flight = Launch<XueKnockbackFlyer>(victim, LastAutumnDefs.LastAutumn_XueKnockbackFlyer);
         flight.attacker = caster;
+        flight.throwTarget = throwTarget ?? IntVec3.Invalid;
         flight.secondary = !transfer;
         flight.turn = turn;
         flight.pivot = turn == 0 ? flight.origin : caster.Position;
@@ -212,6 +215,8 @@ public sealed class XueKnockbackFlyer : XueFlight
         // Commit collisions at the leading edge of each segment, then interpolate to its center.
         if (progress <= 0f)
         {
+            if (path.transfer && throwTarget.IsValid && path.cell != throwTarget)
+                path.dir = XueShieldTarget.Next(origin, path.cell, throwTarget);
             if (!path.Step(Map, attacker, FlyingPawn, true, false))
                 return false;
             progress += path.StepLength;
@@ -243,6 +248,7 @@ public sealed class XueKnockbackFlyer : XueFlight
     {
         base.ExposeData();
         Scribe_References.Look(ref attacker, "attacker");
+        Scribe_Values.Look(ref throwTarget, "throwTarget", IntVec3.Invalid);
         Scribe_Values.Look(ref pivot, "pivot");
         Scribe_Values.Look(ref turn, "turn");
         Scribe_Values.Look(ref progress, "progress");

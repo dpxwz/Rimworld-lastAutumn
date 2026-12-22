@@ -72,6 +72,44 @@
     </verbProperties>
   </AbilityDef>
 
+  <AbilityDef>
+    <defName>LastAutumn_XueHumanShield</defName>
+    <label>human shield</label>
+    <description>Grab an adjacent enemy, then pursue a second enemy within 16 cells. The captive takes all incoming hits for up to 6 seconds. Within 4 cells of the second enemy, throw the captive at them, knocking both back on impact. A stun or a lost target ends the hold.</description>
+    <iconPath>UI/Abilities/Beckon</iconPath>
+    <jobDef>LastAutumn_XueShieldRush</jobDef>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <showPsycastEffects>false</showPsycastEffects>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>LastAutumn.Verb_XueHumanShield</verbClass>
+      <label>human shield</label>
+      <range>1.42</range>
+      <warmupTime>0.3</warmupTime>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <neverTargetIncapacitated>true</neverTargetIncapacitated>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="LastAutumn.CompProperties_XueShieldTarget">
+        <destination>Selected</destination>
+        <range>16</range>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <JobDef>
+    <defName>LastAutumn_XueShieldRush</defName>
+    <driverClass>LastAutumn.JobDriver_XueShieldRush</driverClass>
+    <reportString>Using TargetA as a shield to close in on TargetB.</reportString>
+    <suspendable>false</suspendable>
+    <casualInterruptible>false</casualInterruptible>
+    <neverShowWeapon>true</neverShowWeapon>
+    <collideWithPawns>true</collideWithPawns>
+  </JobDef>
+
   <ThingDef Name="LastAutumn_XueFlyerBase" Abstract="True">
     <useHitPoints>false</useHitPoints>
     <drawOffscreen>true</drawOffscreen>

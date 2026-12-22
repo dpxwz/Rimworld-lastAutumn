@@ -183,6 +183,7 @@ public static class LastAutumnDefs
     public static PawnKindDef LastAutumn_RebelXue;
     public static AbilityDef LastAutumn_XueKnockback;
     public static AbilityDef LastAutumn_XueThrow;
+    public static AbilityDef LastAutumn_XueHumanShield;
     public static AbilityDef LastAutumn_XueWallJump;
     public static ThingDef LastAutumn_XueJumpFlyer;
     public static ThingDef LastAutumn_XueKnockbackFlyer;

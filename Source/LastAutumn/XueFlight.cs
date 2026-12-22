@@ -19,7 +19,6 @@ public abstract class XueFlight : PawnFlyer
     protected float height;
     protected float tilt;
     protected bool trail;
-    private PawnRenderTree tree;
 
     public override Vector3 DrawPos => ground + Vector3.forward * height + Altitudes.AltIncVect * height;
 
@@ -96,11 +95,18 @@ public abstract class XueFlight : PawnFlyer
     public override void DynamicDrawPhaseAt(DrawPhase phase, Vector3 drawLoc, bool flip = false)
     {
         Pawn pawn = FlyingPawn;
-        if (phase != DrawPhase.Draw || pawn == null)
+        if (pawn == null)
             return;
-        const PawnRenderFlags flags = PawnRenderFlags.Clothes | PawnRenderFlags.Headgear;
-        tree ??= new PawnRenderTree(pawn);
-        tree.EnsureInitialized(flags);
+        // PawnRenderNode.Init registers apparel parent tags on the pawn's renderer.
+        // A separate tree cannot find those parents when attaching worn graphics.
+        PawnRenderer renderer = pawn.Drawer.renderer;
+        if (phase == DrawPhase.EnsureInitialized)
+            renderer.EnsureGraphicsInitialized();
+        if (phase != DrawPhase.Draw || pawn.IsHiddenFromPlayer())
+            return;
+        PawnRenderTree tree = renderer.renderTree;
+        if (!tree.Resolved)
+            renderer.EnsureGraphicsInitialized();
         if (!tree.Resolved)
             return;
 
@@ -121,12 +127,12 @@ public abstract class XueFlight : PawnFlyer
 
         void DrawBody(Vector3 at, Color color)
         {
-            var parms = new PawnDrawParms
-            {
-                pawn = pawn, matrix = Matrix4x4.TRS(at, rotation, Vector3.one),
-                facing = Rotation, rotDrawMode = RotDrawMode.Fresh, posture = PawnPosture.Standing,
-                flags = flags, tint = color
-            };
+            PawnDrawParms parms = PawnDrawParms.DefaultFor(pawn);
+            parms.matrix = Matrix4x4.TRS(at, rotation, Vector3.one);
+            parms.facing = Rotation;
+            parms.flags |= PawnRenderFlags.Clothes | PawnRenderFlags.Headgear | PawnRenderFlags.NeverAimWeapon;
+            parms.tint = color;
+            parms.crawling = parms.swimming = false;
             tree.ParallelPreDraw(parms);
             tree.Draw(parms);
         }
