@@ -4,8 +4,7 @@ using Verse.AI;
 
 namespace LastAutumn;
 
-// Only this hediff runs the tactical selector. Normal combat jobs still handle walking,
-// ordinary dagger attacks, and target acquisition outside the ability envelope.
+// The hediff selects a quarry and tactics. Vanilla jobs handle walking and dagger swings.
 public sealed partial class Hediff_EnhancedPhysique : Hediff
 {
     private int nextWallSearch;
@@ -15,6 +14,7 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
     public override void PostRemoved()
     {
         base.PostRemoved();
+        quarry = null;
         XueSnowVeil.Clear(pawn);
     }
 
@@ -23,11 +23,20 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         base.PostTick();
         ResolveCounter();
         XueSnowVeil.Update(pawn);
-        if (!pawn.Spawned || pawn.Downed || pawn.Dead || pawn.Faction == null || pawn.IsPlayerControlled ||
+        if (!pawn.Spawned)
+            return;
+        if (pawn.Downed || pawn.Dead || pawn.Faction == null || pawn.IsPlayerControlled ||
             !pawn.Faction.HostileTo(Faction.OfPlayer) || pawn.IsPrisoner || pawn.InMentalState ||
-            pawn.stances.stunner.Stunned || !pawn.Awake() || pawn.CurJob?.exitMapOnArrival == true)
+            pawn.CurJob?.exitMapOnArrival == true)
+        {
+            quarry = null;
+            nextScan = 0;
+            return;
+        }
+        if (pawn.stances.stunner.Stunned || !pawn.Awake())
             return;
 
+        bool changed = UpdateHunt();
         JobDef job = pawn.CurJobDef;
         if (job != null && job != JobDefOf.AttackMelee && job != JobDefOf.AttackStatic && job != JobDefOf.Goto && job != JobDefOf.Wait &&
             job != JobDefOf.Wait_Combat && job != JobDefOf.GotoWander)
@@ -35,7 +44,7 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
 
         // Catch the last recovery tick before an ongoing AttackMelee job starts its next swing.
         bool recovering = pawn.stances.curStance is Stance_Cooldown { ticksLeft: 1 };
-        if (!recovering && (pawn.stances.FullBodyBusy || !pawn.IsHashIntervalTick(10)))
+        if (!recovering && (pawn.stances.FullBodyBusy || (!changed && !pawn.IsHashIntervalTick(10))))
             return;
         if (pawn.WorkTagIsDisabled(WorkTags.Violent))
             return;
@@ -57,7 +66,7 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         bool canGrab = shield != null && shield.CanCast;
         IntVec3 from = pawn.Position;
         MapComponent_DeepSnow snow = pawn.Map.GetComponent<MapComponent_DeepSnow>();
-        int threats = AdjacentThreats(out bool engaged, out bool fightingGunner);
+        int threats = AdjacentThreats(out bool engaged);
         if (threats == 3 && Verb_XueGrenade.DefensiveFlash(pawn) is Job flash)
             return flash;
         if (threats >= 3 && canJump && Reposition(jump, snow, threats) is Job escape)
@@ -65,60 +74,62 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         if (threats >= 4 && Verb_XueGrenade.DefensiveFlash(pawn) is Job emergencyFlash)
             return emergencyFlash;
 
-        Pawn gunner = FindGunner();
-        if (gunner != null)
-            pawn.mindState.enemyTarget = gunner;
+        bool inReach = XueStrike.InReach(pawn, from, quarry);
+        bool chase = quarry?.Spawned == true && (inReach || !Regrouping || SafePursuit(quarry));
+        if (chase)
+            pawn.mindState.enemyTarget = quarry;
         if (!engaged && Regrouping)
-            return Regroup(gunner);
-        if (engaged && threats < 3 && canJump && gunner != null && !fightingGunner &&
-            Reposition(jump, snow, threats, flankOnly: true) is Job flank)
-            return flank;
+            return Regroup(chase ? quarry : null);
 
-        Pawn victim = null;
-        int turn = 0;
-        float best = -1f;
-        foreach (IntVec3 offset in GenAdj.AdjacentCells)
-        {
-            IntVec3 cell = from + offset;
-            if (!cell.InBounds(pawn.Map))
-                continue;
-            Pawn target = cell.GetFirstPawn(pawn.Map);
-            if (!XueStrike.InReach(pawn, from, target))
-                continue;
-            if (canGrab && shield.verb.CanHitTargetFrom(from, target) &&
-                ShieldTarget(shield.CompOfType<XueShieldTarget>(), target) is Pawn second)
-                return shield.GetJob(target, second);
-            float score = BestStrike(from, target, canHit, canTurn, out int direction);
-            if (Ranged(target))
-                score += 20f;
-            if (score > best)
-            {
-                best = score;
-                victim = target;
-                turn = direction;
-            }
-        }
-        if (victim != null)
-            return turn == 0 ? strike.GetJob(victim, LocalTargetInfo.Invalid) :
-                pivot.GetJob(victim, from + XueStrike.Direction(victim.Position - from, turn));
+        // Interrupt a duel to get to the quarry. If the jump is unavailable,
+        // use a blocker as a shield or throw them out of the way.
+        if (engaged && chase && !inReach && canJump && threats < 3 &&
+            HuntJump(jump, snow, true, canHit, canTurn) is Job breakout)
+            return breakout;
+
         if (engaged)
         {
+            Pawn victim = null;
+            int turn = 0;
+            float best = -1f;
+            foreach (IntVec3 offset in GenAdj.AdjacentCells)
+            {
+                IntVec3 cell = from + offset;
+                if (!cell.InBounds(pawn.Map))
+                    continue;
+                Pawn target = cell.GetFirstPawn(pawn.Map);
+                if (!XueStrike.InReach(pawn, from, target))
+                    continue;
+                if (canGrab && target != quarry && shield.verb.CanHitTargetFrom(from, target) &&
+                    ShieldTarget(shield.CompOfType<XueShieldTarget>(), target) is Pawn second)
+                    return shield.GetJob(target, second);
+                if (inReach && target != quarry)
+                    continue;
+                float score = BestStrike(from, target, canHit, canTurn, out int direction);
+                if (Ranged(target))
+                    score += 20f;
+                if (score > best)
+                {
+                    best = score;
+                    victim = target;
+                    turn = direction;
+                }
+            }
+            if (victim != null)
+                return turn == 0 ? strike.GetJob(victim, LocalTargetInfo.Invalid) :
+                    pivot.GetJob(victim, from + XueStrike.Direction(victim.Position - from, turn));
             if (threats == 2 && canJump && Reposition(jump, snow, threats) is Job sidestep)
                 return sidestep;
-            if (gunner != null && XueStrike.InReach(pawn, from, gunner))
-                return Pursue(gunner);
+            if (chase && !inReach && threats == 2 && Verb_XueGrenade.DefensiveFlash(pawn) is Job cover)
+                return cover;
+            if (chase)
+                return Pursue(quarry);
             return Regrouping ? HoldPosition() : null;
         }
 
-        // A single step through heavy snow can span several AI decisions.
-        if (pawn.CurJob is Job current && current.def == JobDefOf.Goto &&
-            from.AdjacentTo8Way(current.targetA.Cell) && XueSnowVeil.Covered(snow, current.targetA.Cell))
-            return null;
-
-        Pawn focus = gunner ?? pawn.mindState.enemyTarget as Pawn ?? pawn.CurJob?.targetA.Pawn;
-        bool approachingWall = canJump && pawn.CurJobDef == JobDefOf.Goto &&
-            pawn.CurJob?.targetB.Thing == focus && XueStrike.Enemy(pawn, focus);
-        // Finish a committed wall approach even when a grenade comes into range en route.
+        // Keep following a committed approach, but don't let an old job override a new lock.
+        bool approachingWall = canJump && chase && pawn.CurJobDef == JobDefOf.Goto &&
+            pawn.CurJob?.targetB.Thing == quarry;
         Job grenade = null;
         if (!approachingWall)
         {
@@ -126,83 +137,53 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
             if (priority)
                 return grenade;
         }
-        if (canJump && JumpJob(jump, canHit, canTurn, snow) is Job leap)
-            return leap;
-
-        if (canJump && XueStrike.Enemy(pawn, focus))
+        if (!chase)
+            return grenade;
+        if (canJump)
         {
+            if (HuntJump(jump, snow, false, canHit, canTurn) is Job leap)
+                return leap;
             if (approachingWall && GenTicks.TicksGame < nextWallSearch)
                 return null;
-            if (GenTicks.TicksGame >= nextWallSearch)
-            {
-                nextWallSearch = GenTicks.TicksGame + 60;
-                IntVec3 foot = WallRoute.Approach(pawn, focus, snow);
-                if (foot.IsValid)
-                {
-                    if (pawn.CurJobDef == JobDefOf.Goto && pawn.CurJob?.targetA.Cell == foot)
-                        return null;
-                    return JobMaker.MakeJob(JobDefOf.Goto, foot, focus);
-                }
-            }
         }
-        if (approachingWall)
-            grenade = Verb_XueGrenade.Choose(pawn, out _);
-        return XueSnowVeil.Approach(pawn, snow) ?? grenade ?? (gunner != null ? Pursue(gunner) : null);
-    }
-
-    private Pawn FindGunner()
-    {
-        Pawn best = null;
-        float bestScore = float.MinValue;
-        foreach (Pawn other in pawn.Map.mapPawns.AllPawnsSpawned)
-        {
-            if (!pawn.Position.InHorDistOf(other.Position, 36f) || !Ranged(other) || !XueStrike.Enemy(pawn, other) ||
-                (Regrouping && !SafePursuit(other)))
-                continue;
-            bool locked = pawn.mindState.enemyTarget == other || pawn.CurJob?.targetA.Thing == other;
-            if (!locked && !GenSight.LineOfSight(pawn.Position, other.Position, pawn.Map))
-                continue;
-            float score = (locked ? 5f : 0f) - pawn.Position.DistanceTo(other.Position);
-            if (score <= bestScore || !pawn.CanReach(other, PathEndMode.Touch, Danger.Deadly))
-                continue;
-            best = other;
-            bestScore = score;
-        }
-        return best;
-    }
-
-    private Job Pursue(Pawn gunner)
-    {
-        if (pawn.CurJobDef == JobDefOf.AttackMelee && pawn.CurJob?.targetA.Thing == gunner)
+        if (pawn.CurJob is Job current && current.def == JobDefOf.Goto &&
+            from.AdjacentTo8Way(current.targetA.Cell) && XueSnowVeil.Covered(snow, current.targetA.Cell))
             return null;
-        Job attack = JobMaker.MakeJob(JobDefOf.AttackMelee, gunner);
+        return XueSnowVeil.Approach(pawn, snow) ?? grenade ?? Pursue(quarry);
+    }
+
+    private Job Pursue(Pawn target)
+    {
+        if (pawn.CurJobDef == JobDefOf.AttackMelee && pawn.CurJob?.targetA.Thing == target)
+            return null;
+        Job attack = JobMaker.MakeJob(JobDefOf.AttackMelee, target);
         attack.expiryInterval = 300;
         return attack;
     }
 
-    private Job JumpJob(Ability jump, bool canHit, bool canTurn, MapComponent_DeepSnow snow)
+    private Job HuntJump(Ability jump, MapComponent_DeepSnow snow, bool disengaging, bool canHit, bool canTurn)
     {
         IntVec3 from = pawn.Position;
+        float distance = from.DistanceTo(quarry.Position);
+        if (distance < 3f)
+            return null;
         var search = new WallJumpSearch(pawn);
         IntVec3 landing = IntVec3.Invalid;
         float best = float.MinValue;
-        foreach (Pawn target in pawn.Map.mapPawns.AllPawnsSpawned)
+        if (distance <= WallRoute.MaxRange + 1.5f)
         {
-            float distance = from.DistanceTo(target.Position);
-            if (distance < 3f || distance > WallRoute.MaxRange + 1.5f || !XueStrike.Enemy(pawn, target))
-                continue;
-            bool pursuing = pawn.mindState.enemyTarget == target || pawn.CurJob?.targetA.Thing == target;
-            if (!pursuing && !GenSight.LineOfSight(from, target.Position, pawn.Map))
-                continue;
             foreach (IntVec3 offset in GenAdj.AdjacentCells)
             {
-                IntVec3 cell = target.Position + offset;
-                if (!XueStrike.InReach(pawn, cell, target) || !search.Best(cell, out WallRoute route))
+                IntVec3 cell = quarry.Position + offset;
+                if (!cell.InBounds(pawn.Map) || !XueStrike.InReach(pawn, cell, quarry) ||
+                    !search.Best(cell, out WallRoute route))
                     continue;
-                float followUp = canHit || canTurn ? BestStrike(cell, target, canHit, canTurn, out _) : 0f;
-                float score = followUp + (pursuing ? 12f : 0f) + (Ranged(target) ? 35f : 0f)
-                    + (XueSnowVeil.Covered(snow, cell) ? 15f : 0f)
-                    - route.Duration * 0.15f - distance * 0.3f;
+                int guards = NearbyGuards(cell);
+                if (guards >= 2)
+                    continue;
+                float followUp = canHit || canTurn ? BestStrike(cell, quarry, canHit, canTurn, out _) : 0f;
+                float score = followUp + (XueSnowVeil.Covered(snow, cell) ? 15f : 0f)
+                    - route.Duration * 0.15f - guards * 40f;
                 if (score > best)
                 {
                     best = score;
@@ -210,26 +191,92 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
                 }
             }
         }
-        return landing.IsValid ? jump.GetJob(landing, LocalTargetInfo.Invalid) : null;
+        // Walk to a useful wall before spending the jump on a short hop, unless pinned.
+        if (!landing.IsValid && !disengaging && GenTicks.TicksGame >= nextWallSearch)
+        {
+            nextWallSearch = GenTicks.TicksGame + 60;
+            IntVec3 foot = WallRoute.Approach(pawn, quarry, snow);
+            if (foot.IsValid)
+            {
+                if (pawn.CurJobDef == JobDefOf.Goto && pawn.CurJob.targetB.Thing == quarry &&
+                    pawn.CurJob.targetA.Cell == foot)
+                    return null;
+                return JobMaker.MakeJob(JobDefOf.Goto, foot, quarry);
+            }
+        }
+        if (!landing.IsValid && GenTicks.TicksGame >= nextTravelJump &&
+            (disengaging || pawn.CurJobDef != JobDefOf.Goto || pawn.CurJob.targetB.Thing != quarry))
+        {
+            nextTravelJump = GenTicks.TicksGame + 60;
+            landing = TravelLanding(search, snow);
+        }
+        return landing.IsValid ? jump.GetJob(landing, disengaging ? from : LocalTargetInfo.Invalid) : null;
+    }
+
+    private int NearbyGuards(IntVec3 cell)
+    {
+        int count = 0;
+        foreach (IntVec3 offset in GenAdj.AdjacentCells)
+        {
+            IntVec3 next = cell + offset;
+            if (!next.InBounds(pawn.Map))
+                continue;
+            Pawn other = next.GetFirstPawn(pawn.Map);
+            if (other != quarry && XueStrike.InReach(pawn, cell, other) && Active(other))
+                count++;
+        }
+        return count;
+    }
+
+    // Project legal jumps onto the actual walking route so a detour around a
+    // wall can still make progress even when it leads away from the target.
+    private IntVec3 TravelLanding(WallJumpSearch search, MapComponent_DeepSnow snow)
+    {
+        using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, quarry,
+            TraverseParms.For(pawn, Danger.Deadly), peMode: PathEndMode.Touch);
+        if (!path.Found)
+            return IntVec3.Invalid;
+        IntVec3 best = IntVec3.Invalid;
+        float bestScore = 0f;
+        var nodes = path.NodesReversed;
+        for (int i = 0; i < nodes.Count - 4; i++)
+        {
+            int progress = nodes.Count - 1 - i;
+            if (progress + 5f <= bestScore)
+                break;
+            IntVec3 node = nodes[i];
+            if (!pawn.Position.InHorDistOf(node, WallRoute.MaxRange + 1.5f))
+                continue;
+            foreach (IntVec3 offset in GenAdj.AdjacentCellsAndInside)
+            {
+                IntVec3 cell = node + offset;
+                if ((offset != IntVec3.Zero && (progress < 5 || XueStrike.CornerBlocked(node, offset, pawn.Map))) ||
+                    !search.Best(cell, out WallRoute route) || NearbyGuards(cell) > 0)
+                    continue;
+                float score = progress - offset.LengthHorizontal - route.Duration * 0.04f +
+                    (XueSnowVeil.Covered(snow, cell) ? 3f : 0f);
+                if (score + 2f <= bestScore)
+                    continue;
+                if (WallRoute.FindLaunchWalls(cell, pawn))
+                    score += 2f;
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = cell;
+                }
+            }
+        }
+        return best;
     }
 
     private Pawn ShieldTarget(XueShieldTarget selector, Pawn victim)
     {
-        Pawn best = null;
-        float bestScore = float.MinValue;
+        if (quarry != null)
+            return (!Regrouping || SafePursuit(quarry)) && selector.CanPursue(victim, quarry) ? quarry : null;
         foreach (Pawn other in pawn.Map.mapPawns.AllPawnsSpawned)
-        {
-            if (!selector.CanPursue(victim, other) || (Regrouping && !SafePursuit(other)))
-                continue;
-            float score = (Ranged(other) ? 20f : 0f) +
-                (pawn.mindState.enemyTarget == other ? 4f : 0f) - pawn.Position.DistanceTo(other.Position);
-            if (score > bestScore)
-            {
-                best = other;
-                bestScore = score;
-            }
-        }
-        return best;
+            if (selector.CanPursue(victim, other) && (!Regrouping || SafePursuit(other)))
+                return other;
+        return null;
     }
 
     private float BestStrike(IntVec3 from, Pawn target, bool direct, bool pivot, out int turn)

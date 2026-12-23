@@ -6,4 +6,32 @@
   <LastAutumn_DevXueNoEntry>未能在地图边缘找到通往基地的入场点。</LastAutumn_DevXueNoEntry>
   <LastAutumn_DevXueNoEnemy>找不到可用于测试袭击的敌对派系。</LastAutumn_DevXueNoEnemy>
   <LastAutumn_DevXueNoSpawn>未能生成瑞莱茵 雪。</LastAutumn_DevXueNoSpawn>
+  <LastAutumn_HuntScores>雪：查看猎杀目标评分</LastAutumn_HuntScores>
+  <LastAutumn_HuntOrder>按人形、其他非动物、动物的顺序选择目标，同类按当前得分降序排列。锁定期结束后，同类目标需领先至少20分才能取代当前目标。</LastAutumn_HuntOrder>
+  <LastAutumn_HuntStatus>当前目标为{0}，最低锁定时间还剩{1}秒。</LastAutumn_HuntStatus>
+  <LastAutumn_HuntEmpty>当前没有可达的猎杀目标。</LastAutumn_HuntEmpty>
+  <LastAutumn_HuntNoHunter>当前地图上没有敌对的雪。</LastAutumn_HuntNoHunter>
+  <LastAutumn_HuntLocked>[已锁定]</LastAutumn_HuntLocked>
+  <LastAutumn_HuntInjury>伤势</LastAutumn_HuntInjury>
+  <LastAutumn_HuntBleeding>出血</LastAutumn_HuntBleeding>
+  <LastAutumn_HuntMoving>行动受损</LastAutumn_HuntMoving>
+  <LastAutumn_HuntConsciousness>意识受损</LastAutumn_HuntConsciousness>
+  <LastAutumn_HuntStun>眩晕</LastAutumn_HuntStun>
+  <LastAutumn_HuntSleeping>睡眠</LastAutumn_HuntSleeping>
+  <LastAutumn_HuntNonviolent>无法从事暴力工作</LastAutumn_HuntNonviolent>
+  <LastAutumn_HuntUnarmed>徒手</LastAutumn_HuntUnarmed>
+  <LastAutumn_HuntRanged>远程武器</LastAutumn_HuntRanged>
+  <LastAutumn_HuntMelee>格斗等级</LastAutumn_HuntMelee>
+  <LastAutumn_HuntTough>坚韧</LastAutumn_HuntTough>
+  <LastAutumn_HuntWimp>娇弱</LastAutumn_HuntWimp>
+  <LastAutumn_HuntArmor>锐器防护</LastAutumn_HuntArmor>
+  <LastAutumn_HuntWeapon>强力近战武器</LastAutumn_HuntWeapon>
+  <LastAutumn_HuntIsolated>孤立</LastAutumn_HuntIsolated>
+  <LastAutumn_HuntSupport>附近保护者</LastAutumn_HuntSupport>
+  <LastAutumn_HuntGuards>高威胁近卫</LastAutumn_HuntGuards>
+  <LastAutumn_HuntJump>可跳跃突袭</LastAutumn_HuntJump>
+  <LastAutumn_HuntSnow>附近深雪</LastAutumn_HuntSnow>
+  <LastAutumn_HuntDistance>距离</LastAutumn_HuntDistance>
+  <LastAutumn_HuntFinish>锁定目标重伤</LastAutumn_HuntFinish>
+  <LastAutumn_HuntStalled>追击受阻</LastAutumn_HuntStalled>
 </LanguageData>

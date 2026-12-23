@@ -21,9 +21,9 @@ public sealed partial class Hediff_EnhancedPhysique
     private static bool Active(Pawn other) =>
         other.stances?.stunner.Stunned != true && other.Awake() && !other.WorkTagIsDisabled(WorkTags.Violent);
 
-    private int AdjacentThreats(out bool engaged, out bool fightingGunner)
+    private int AdjacentThreats(out bool engaged)
     {
-        engaged = fightingGunner = false;
+        engaged = false;
         int count = 0;
         foreach (IntVec3 offset in GenAdj.AdjacentCells)
         {
@@ -37,12 +37,11 @@ public sealed partial class Hediff_EnhancedPhysique
             if (!Active(other))
                 continue;
             count++;
-            fightingGunner |= Ranged(other);
         }
         return count;
     }
 
-    private Job Reposition(Ability jump, MapComponent_DeepSnow snow, int threats, bool flankOnly = false)
+    private Job Reposition(Ability jump, MapComponent_DeepSnow snow, int threats)
     {
         Map map = pawn.Map;
         IntVec3 from = pawn.Position;
@@ -61,25 +60,11 @@ public sealed partial class Hediff_EnhancedPhysique
         IntVec3 best = IntVec3.Invalid;
         float bestScore = float.MinValue;
         var search = new WallJumpSearch(pawn);
-        if (flankOnly)
-        {
-            // A duel only warrants a detour for an exposed shooter.
-            foreach (Pawn shooter in shooters)
-                foreach (IntVec3 offset in GenAdj.AdjacentCells)
-                {
-                    IntVec3 cell = shooter.Position + offset;
-                    if (XueStrike.InReach(pawn, cell, shooter) && search.Best(cell, out WallRoute route))
-                        Consider(cell, route.Kicks);
-                }
-        }
-        else
-        {
-            var zones = new List<IntVec3>[] { new(), new(), new() };
-            search.Preview(zones, new HashSet<IntVec3>());
-            for (int kicks = 0; kicks < zones.Length; kicks++)
-                foreach (IntVec3 cell in zones[kicks])
-                    Consider(cell, kicks);
-        }
+        var zones = new List<IntVec3>[] { new(), new(), new() };
+        search.Preview(zones, new HashSet<IntVec3>());
+        for (int kicks = 0; kicks < zones.Length; kicks++)
+            foreach (IntVec3 cell in zones[kicks])
+                Consider(cell, kicks);
         // CastJump uses A only. B marks the origin of an AI disengagement for the flyer.
         return best.IsValid ? jump.GetJob(best, from) : null;
 
@@ -108,10 +93,11 @@ public sealed partial class Hediff_EnhancedPhysique
             }
 
             bool isolated = gunner != null && close == 1;
-            if (flankOnly ? !isolated : adjacent >= threats)
+            if (adjacent >= threats)
                 return;
 
             float score = (isolated ? 40f : -40f * adjacent - 10f * close)
+                + (close <= 1 && XueStrike.InReach(pawn, cell, quarry) ? 60f : 0f)
                 + (XueSnowVeil.Covered(snow, cell) ? 35f : 0f)
                 + 3f * Mathf.Sqrt(nearestMeleeSquared) - distance * 0.35f - 2f * kicks;
             int exits = 0;
@@ -148,12 +134,12 @@ public sealed partial class Hediff_EnhancedPhysique
         return (danger.ToVector3() - delta.ToVector3() * t).sqrMagnitude > 9f;
     }
 
-    private Job Regroup(Pawn gunner)
+    private Job Regroup(Pawn target)
     {
         if (Verb_XueGrenade.Choose(pawn, out _) is Job grenade)
             return grenade;
-        if (gunner != null)
-            return Pursue(gunner);
+        if (target != null)
+            return Pursue(target);
         foreach (Pawn enemy in pawn.Map.mapPawns.AllPawnsSpawned)
         {
             if (!pawn.Position.InHorDistOf(enemy.Position, 8f) || !XueStrike.Enemy(pawn, enemy) ||

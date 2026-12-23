@@ -405,6 +405,8 @@ internal static class XueLandingStrike
             pawn.WorkTagIsDisabled(WorkTags.Violent))
             return;
         Pawn enemy = null;
+        Pawn quarry = (pawn.health.hediffSet.GetFirstHediffOfDef(LastAutumnDefs.LastAutumn_EnhancedPhysique)
+            as Hediff_EnhancedPhysique)?.Quarry;
         int best = -1;
         foreach (IntVec3 offset in GenAdj.AdjacentCells)
         {
@@ -414,7 +416,8 @@ internal static class XueLandingStrike
             Pawn other = cell.GetFirstPawn(pawn.Map);
             if (!XueStrike.InReach(pawn, pawn.Position, other))
                 continue;
-            int score = (Hediff_EnhancedPhysique.Ranged(other) ? 2 : 0) + (other == pawn.mindState.enemyTarget ? 1 : 0);
+            int score = (other == quarry ? 4 : 0) + (Hediff_EnhancedPhysique.Ranged(other) ? 2 : 0)
+                + (other == pawn.mindState.enemyTarget ? 1 : 0);
             if (score > best)
             {
                 enemy = other;

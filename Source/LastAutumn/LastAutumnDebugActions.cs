@@ -451,6 +451,14 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = TriggerXueAssaultForDebug
         };
+        yield return new DebugActionNode("LastAutumn_XueHuntScores")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 22,
+            labelGetter = () => "LastAutumn_HuntScores".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => MapComponent_XueHunt.ShowScores(ResolveTargetMap())
+        };
     }
 
     private static void TriggerXueAssaultForDebug()

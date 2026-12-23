@@ -6,4 +6,32 @@
   <LastAutumn_DevXueNoEntry>No entry point with a route to the colony was found at the map edge.</LastAutumn_DevXueNoEntry>
   <LastAutumn_DevXueNoEnemy>No hostile faction is available for the test raid.</LastAutumn_DevXueNoEnemy>
   <LastAutumn_DevXueNoSpawn>Failed to generate Xue.</LastAutumn_DevXueNoSpawn>
+  <LastAutumn_HuntScores>Xue: inspect hunt scores</LastAutumn_HuntScores>
+  <LastAutumn_HuntOrder>Humanlikes take priority, followed by other non-animals and then animals. Scores are ranked within each group. Once the lock expires, switching within a group requires a lead of at least 20 points.</LastAutumn_HuntOrder>
+  <LastAutumn_HuntStatus>Current target is {0}. Minimum lock remaining is {1} s.</LastAutumn_HuntStatus>
+  <LastAutumn_HuntEmpty>No accessible targets.</LastAutumn_HuntEmpty>
+  <LastAutumn_HuntNoHunter>No hostile Xue on this map.</LastAutumn_HuntNoHunter>
+  <LastAutumn_HuntLocked>[Locked]</LastAutumn_HuntLocked>
+  <LastAutumn_HuntInjury>Injury</LastAutumn_HuntInjury>
+  <LastAutumn_HuntBleeding>Bleeding</LastAutumn_HuntBleeding>
+  <LastAutumn_HuntMoving>Impaired movement</LastAutumn_HuntMoving>
+  <LastAutumn_HuntConsciousness>Impaired consciousness</LastAutumn_HuntConsciousness>
+  <LastAutumn_HuntStun>Stunned</LastAutumn_HuntStun>
+  <LastAutumn_HuntSleeping>Sleeping</LastAutumn_HuntSleeping>
+  <LastAutumn_HuntNonviolent>Incapable of violence</LastAutumn_HuntNonviolent>
+  <LastAutumn_HuntUnarmed>Unarmed</LastAutumn_HuntUnarmed>
+  <LastAutumn_HuntRanged>Ranged weapon</LastAutumn_HuntRanged>
+  <LastAutumn_HuntMelee>Melee skill</LastAutumn_HuntMelee>
+  <LastAutumn_HuntTough>Tough</LastAutumn_HuntTough>
+  <LastAutumn_HuntWimp>Wimp</LastAutumn_HuntWimp>
+  <LastAutumn_HuntArmor>Sharp armor</LastAutumn_HuntArmor>
+  <LastAutumn_HuntWeapon>Dangerous melee weapon</LastAutumn_HuntWeapon>
+  <LastAutumn_HuntIsolated>Isolated</LastAutumn_HuntIsolated>
+  <LastAutumn_HuntSupport>Nearby defenders</LastAutumn_HuntSupport>
+  <LastAutumn_HuntGuards>Dangerous guards</LastAutumn_HuntGuards>
+  <LastAutumn_HuntJump>Jump in reach</LastAutumn_HuntJump>
+  <LastAutumn_HuntSnow>Nearby deep snow</LastAutumn_HuntSnow>
+  <LastAutumn_HuntDistance>Distance</LastAutumn_HuntDistance>
+  <LastAutumn_HuntFinish>Wounded quarry</LastAutumn_HuntFinish>
+  <LastAutumn_HuntStalled>Stalled pursuit</LastAutumn_HuntStalled>
 </LanguageData>
