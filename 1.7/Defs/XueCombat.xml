@@ -148,6 +148,24 @@
     </comps>
   </AbilityDef>
 
+  <AbilityDef ParentName="LastAutumn_XueGrenadeBase">
+    <defName>LastAutumn_XueFlashbang</defName>
+    <label>flashbang</label>
+    <description>Throw a flashbang without changing weapons. After a short delay, the flash stuns non-mechanical pawns within 4.5 cells for 3 seconds, including allies. Walls block the flash. The thrower is immune.</description>
+    <iconPath>UI/Abilities/BlindingPulse</iconPath>
+    <cooldownTicksRange>840</cooldownTicksRange>
+    <verbProperties>
+      <label>throw flashbang</label>
+      <warmupTime>0.7</warmupTime>
+      <defaultCooldownTime>0.5</defaultCooldownTime>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>LastAutumn_Proj_XueFlashbang</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
   <JobDef>
     <defName>LastAutumn_XueShieldRush</defName>
     <driverClass>LastAutumn.JobDriver_XueShieldRush</driverClass>
@@ -177,5 +195,20 @@
     <defName>LastAutumn_XueKnockbackFlyer</defName>
     <label>knocked back</label>
     <thingClass>LastAutumn.XueKnockbackFlyer</thingClass>
+  </ThingDef>
+  <ThingDef ParentName="BaseGrenadeProjectile">
+    <defName>LastAutumn_Proj_XueFlashbang</defName>
+    <label>flashbang</label>
+    <thingClass>LastAutumn.Projectile_XueFlashbang</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Grenade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(225,240,255)</color>
+    </graphicData>
+    <projectile>
+      <damageDef>Stun</damageDef>
+      <explosionRadius>4.5</explosionRadius>
+      <explosionDelay>30</explosionDelay>
+    </projectile>
   </ThingDef>
 </Defs>

@@ -8,6 +8,10 @@ namespace LastAutumn;
 // ordinary dagger attacks, and target acquisition outside the ability envelope.
 public sealed class Hediff_EnhancedPhysique : Hediff
 {
+    private int nextWallSearch;
+
+    internal static bool Ranged(Pawn target) => target?.equipment?.Primary?.def.IsRangedWeapon == true;
+
     public override void PostRemoved()
     {
         base.PostRemoved();
@@ -24,7 +28,7 @@ public sealed class Hediff_EnhancedPhysique : Hediff
             return;
 
         JobDef job = pawn.CurJobDef;
-        if (job != null && job != JobDefOf.AttackMelee && job != JobDefOf.Goto && job != JobDefOf.Wait &&
+        if (job != null && job != JobDefOf.AttackMelee && job != JobDefOf.AttackStatic && job != JobDefOf.Goto && job != JobDefOf.Wait &&
             job != JobDefOf.Wait_Combat && job != JobDefOf.GotoWander)
             return;
 
@@ -51,6 +55,9 @@ public sealed class Hediff_EnhancedPhysique : Hediff
         bool canJump = jump != null && jump.CanCast;
         bool canGrab = shield != null && shield.CanCast;
         IntVec3 from = pawn.Position;
+        Pawn gunner = FindGunner();
+        if (gunner != null)
+            pawn.mindState.enemyTarget = gunner;
         Pawn victim = null;
         int turn = 0;
         float best = -1f;
@@ -68,6 +75,8 @@ public sealed class Hediff_EnhancedPhysique : Hediff
                 ShieldTarget(shield.CompOfType<XueShieldTarget>(), target) is Pawn second)
                 return shield.GetJob(target, second);
             float score = BestStrike(from, target, canHit, canTurn, out int direction);
+            if (Ranged(target))
+                score += 20f;
             if (score > best)
             {
                 best = score;
@@ -79,7 +88,7 @@ public sealed class Hediff_EnhancedPhysique : Hediff
             return turn == 0 ? strike.GetJob(victim, LocalTargetInfo.Invalid) :
                 pivot.GetJob(victim, from + XueStrike.Direction(victim.Position - from, turn));
         if (engaged)
-            return null;
+            return gunner != null && XueStrike.InReach(pawn, from, gunner) ? Pursue(gunner) : null;
 
         // A single step through heavy snow can span several AI decisions.
         MapComponent_DeepSnow snow = pawn.Map.GetComponent<MapComponent_DeepSnow>();
@@ -87,12 +96,68 @@ public sealed class Hediff_EnhancedPhysique : Hediff
             from.AdjacentTo8Way(current.targetA.Cell) && XueSnowVeil.Covered(snow, current.targetA.Cell))
             return null;
 
-        Job grenade = Verb_XueGrenade.Choose(pawn, out bool priority);
-        if (priority)
-            return grenade;
+        Pawn focus = gunner ?? pawn.mindState.enemyTarget as Pawn ?? pawn.CurJob?.targetA.Pawn;
+        bool approachingWall = canJump && pawn.CurJobDef == JobDefOf.Goto &&
+            pawn.CurJob?.targetB.Thing == focus && XueStrike.Enemy(pawn, focus);
+        // Finish a committed wall approach even when a grenade comes into range en route.
+        Job grenade = null;
+        if (!approachingWall)
+        {
+            grenade = Verb_XueGrenade.Choose(pawn, out bool priority);
+            if (priority)
+                return grenade;
+        }
         if (canJump && JumpJob(jump, canHit, canTurn, snow) is Job leap)
             return leap;
-        return XueSnowVeil.Approach(pawn, snow) ?? grenade;
+
+        if (canJump && XueStrike.Enemy(pawn, focus))
+        {
+            if (approachingWall && GenTicks.TicksGame < nextWallSearch)
+                return null;
+            if (GenTicks.TicksGame >= nextWallSearch)
+            {
+                nextWallSearch = GenTicks.TicksGame + 60;
+                IntVec3 foot = WallRoute.Approach(pawn, focus, snow);
+                if (foot.IsValid)
+                {
+                    if (pawn.CurJobDef == JobDefOf.Goto && pawn.CurJob?.targetA.Cell == foot)
+                        return null;
+                    return JobMaker.MakeJob(JobDefOf.Goto, foot, focus);
+                }
+            }
+        }
+        if (approachingWall)
+            grenade = Verb_XueGrenade.Choose(pawn, out _);
+        return XueSnowVeil.Approach(pawn, snow) ?? grenade ?? (gunner != null ? Pursue(gunner) : null);
+    }
+
+    private Pawn FindGunner()
+    {
+        Pawn best = null;
+        float bestScore = float.MinValue;
+        foreach (Pawn other in pawn.Map.mapPawns.AllPawnsSpawned)
+        {
+            if (!pawn.Position.InHorDistOf(other.Position, 36f) || !Ranged(other) || !XueStrike.Enemy(pawn, other))
+                continue;
+            bool locked = pawn.mindState.enemyTarget == other || pawn.CurJob?.targetA.Thing == other;
+            if (!locked && !GenSight.LineOfSight(pawn.Position, other.Position, pawn.Map))
+                continue;
+            float score = (locked ? 5f : 0f) - pawn.Position.DistanceTo(other.Position);
+            if (score <= bestScore || !pawn.CanReach(other, PathEndMode.Touch, Danger.Deadly))
+                continue;
+            best = other;
+            bestScore = score;
+        }
+        return best;
+    }
+
+    private Job Pursue(Pawn gunner)
+    {
+        if (pawn.CurJobDef == JobDefOf.AttackMelee && pawn.CurJob?.targetA.Thing == gunner)
+            return null;
+        Job attack = JobMaker.MakeJob(JobDefOf.AttackMelee, gunner);
+        attack.expiryInterval = 300;
+        return attack;
     }
 
     private Job JumpJob(Ability jump, bool canHit, bool canTurn, MapComponent_DeepSnow snow)
@@ -117,7 +182,8 @@ public sealed class Hediff_EnhancedPhysique : Hediff
                 if (!WallRoute.Best(pawn, cell, options, out WallRoute route) || !XueStrike.InReach(pawn, cell, target))
                     continue;
                 float followUp = canHit || canTurn ? BestStrike(cell, target, canHit, canTurn, out _) : 0f;
-                float score = followUp + (pursuing ? 12f : 0f) + (XueSnowVeil.Covered(snow, cell) ? 15f : 0f)
+                float score = followUp + (pursuing ? 12f : 0f) + (Ranged(target) ? 35f : 0f)
+                    + (XueSnowVeil.Covered(snow, cell) ? 15f : 0f)
                     - route.Duration * 0.15f - distance * 0.3f;
                 if (score > best)
                 {
@@ -137,7 +203,7 @@ public sealed class Hediff_EnhancedPhysique : Hediff
         {
             if (!selector.CanPursue(victim, other))
                 continue;
-            float score = (other.equipment?.Primary?.def.IsRangedWeapon == true ? 12f : 0f) +
+            float score = (Ranged(other) ? 20f : 0f) +
                 (pawn.mindState.enemyTarget == other ? 4f : 0f) - pawn.Position.DistanceTo(other.Position);
             if (score > bestScore)
             {

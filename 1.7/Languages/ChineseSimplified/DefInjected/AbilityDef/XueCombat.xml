@@ -18,4 +18,7 @@
   <LastAutumn_XueFragGrenade.label>破片手雷</LastAutumn_XueFragGrenade.label>
   <LastAutumn_XueFragGrenade.verbProperties.label>投掷破片手雷</LastAutumn_XueFragGrenade.verbProperties.label>
   <LastAutumn_XueFragGrenade.description>无需切换武器，投出一枚破片手雷。落地后延时爆炸，伤害附近的角色和建筑，也会误伤友军。</LastAutumn_XueFragGrenade.description>
+  <LastAutumn_XueFlashbang.label>闪光弹</LastAutumn_XueFlashbang.label>
+  <LastAutumn_XueFlashbang.verbProperties.label>投掷闪光弹</LastAutumn_XueFlashbang.verbProperties.label>
+  <LastAutumn_XueFlashbang.description>无需切换武器，投出一枚闪光弹。落地0.5秒后引爆，使4.5格内未被墙壁遮挡的非机械角色眩晕3秒。投掷者自身免疫，友军也会被闪光波及。</LastAutumn_XueFlashbang.description>
 </LanguageData>

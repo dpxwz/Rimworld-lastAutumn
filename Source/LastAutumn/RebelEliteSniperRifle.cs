@@ -81,6 +81,12 @@ public sealed class Bullet_RebelSniper : Bullet
         Thing equipment = null, ThingDef targetCoverDef = null)
     {
         base.Launch(launcher, origin, usedTarget, intendedTarget, hitFlags, preventFriendlyFire, equipment, targetCoverDef);
+        if (initialDamage > 0)
+        {
+            // A parried round can hit the same cover again, but keeps its penetration losses.
+            checkedBuildings?.Clear();
+            return;
+        }
         initialDamage = remainingDamage = base.DamageAmount;
         initialPenetration = base.ArmorPenetration;
     }

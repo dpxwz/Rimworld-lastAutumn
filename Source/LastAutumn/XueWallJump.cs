@@ -3,6 +3,7 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 using Verse.Sound;
 
 namespace LastAutumn;
@@ -80,6 +81,50 @@ internal readonly struct WallRoute
             best = candidate;
         }
         return time < int.MaxValue;
+    }
+
+    // Head for the foot of a wall. The regular jump selector takes over as soon
+    // as the approach is within reach, and revalidates the wall and landing.
+    internal static IntVec3 Approach(Pawn pawn, Pawn target, MapComponent_DeepSnow snow)
+    {
+        IntVec3 start = pawn.Position;
+        Map map = pawn.Map;
+        float distance = start.DistanceTo(target.Position);
+        if (distance < 6f || distance > Range + 13f)
+            return IntVec3.Invalid;
+
+        IntVec3 best = IntVec3.Invalid;
+        float bestCost = distance;
+        int count = GenRadial.NumCellsInRadius(13f);
+        for (int i = 1; i < count; i++)
+        {
+            IntVec3 wall = start + GenRadial.RadialPattern[i];
+            if (!wall.InBounds(map) || !Support(wall, map))
+                continue;
+            foreach (IntVec3 normal in GenAdj.CardinalDirections)
+            {
+                IntVec3 foot = wall + normal;
+                if (foot == start || !XueFlight.Free(foot, map))
+                    continue;
+                float walk = start.DistanceTo(foot);
+                if (walk >= bestCost || !GenSight.LineOfSight(start, foot, map, skipFirstCell: true))
+                    continue;
+                foreach (IntVec3 offset in GenAdj.AdjacentCells)
+                {
+                    IntVec3 end = target.Position + offset;
+                    if (!Outward(normal, end - foot) || !XueFlight.Free(end, map) ||
+                        !XueStrike.InReach(pawn, end, target) || !JumpUtility.ValidJumpTarget(pawn, map, end) ||
+                        !GenSight.LineOfSight(foot, end, map, skipFirstCell: true))
+                        continue;
+                    float cost = walk + 0.25f * foot.DistanceTo(end) - (XueSnowVeil.Covered(snow, end) ? 1f : 0f);
+                    if (cost >= bestCost || !pawn.CanReach(foot, PathEndMode.OnCell, Danger.Deadly))
+                        continue;
+                    bestCost = cost;
+                    best = foot;
+                }
+            }
+        }
+        return best;
     }
 }
 
@@ -183,14 +228,21 @@ internal static class XueLandingStrike
             pawn.WorkTagIsDisabled(WorkTags.Violent))
             return;
         Pawn enemy = null;
+        int best = -1;
         foreach (IntVec3 offset in GenAdj.AdjacentCells)
         {
             IntVec3 cell = pawn.Position + offset;
             if (!cell.InBounds(pawn.Map))
                 continue;
             Pawn other = cell.GetFirstPawn(pawn.Map);
-            if (XueStrike.InReach(pawn, pawn.Position, other) && (enemy == null || other == pawn.mindState.enemyTarget))
+            if (!XueStrike.InReach(pawn, pawn.Position, other))
+                continue;
+            int score = (Hediff_EnhancedPhysique.Ranged(other) ? 2 : 0) + (other == pawn.mindState.enemyTarget ? 1 : 0);
+            if (score > best)
+            {
                 enemy = other;
+                best = score;
+            }
         }
         if (enemy == null)
             return;

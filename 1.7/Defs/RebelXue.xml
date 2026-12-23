@@ -17,9 +17,10 @@
       <li>LastAutumn_XueHumanShield</li>
       <li>LastAutumn_XueEMPGrenade</li>
       <li>LastAutumn_XueFragGrenade</li>
+      <li>LastAutumn_XueFlashbang</li>
     </abilities>
     <label>enhanced physique</label>
-    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly. Deep or extreme snow conceals her from enemies until she leaves it. She carries EMP and frag grenades ready to throw.</description>
+    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly. Deep or extreme snow conceals her. While conscious and able to act, she has a 90% chance to deflect incoming bullets back at the shooter. Explosives cannot be deflected. She carries EMP grenades, frag grenades and flashbangs.</description>
     <stages>
       <li>
         <statOffsets>
