@@ -24,10 +24,27 @@ public sealed class Verb_XueGrenade : Verb_CastAbility
         if (!ability.CanCast || !currentTarget.IsValid || !CanHitTargetFrom(caster.Position, currentTarget))
             return false;
         // The target and nearby friendlies can move during the windup.
-        if (!CasterPawn.IsPlayerControlled && CasterPawn.CurJob?.playerForced != true &&
-            (!Candidate(currentTarget.Thing) || Value(currentTarget.Cell) <= 0))
-            return false;
+        if (!CasterPawn.IsPlayerControlled && CasterPawn.CurJob?.playerForced != true)
+        {
+            if (Flash && !currentTarget.HasThing && currentTarget.Cell == caster.Position)
+            {
+                if (Value(currentTarget.Cell) < 2)
+                    return false;
+            }
+            else if (!Candidate(currentTarget.Thing) || Value(currentTarget.Cell) <= 0)
+                return false;
+        }
         return base.TryCastShot();
+    }
+
+    internal static Job DefensiveFlash(Pawn pawn)
+    {
+        Ability flash = pawn.abilities.GetAbility(LastAutumnDefs.LastAutumn_XueFlashbang, true);
+        // Target the cell, not the caster. Value excludes the immune thrower and vetoes friendly fire.
+        if (flash != null && flash.CanCast && flash.verb is Verb_XueGrenade verb &&
+            verb.CanHitTargetFrom(pawn.Position, pawn.Position) && verb.Value(pawn.Position) >= 2)
+            return flash.GetJob(pawn.Position, LocalTargetInfo.Invalid);
+        return null;
     }
 
     private static bool EMPVulnerable(Pawn target)

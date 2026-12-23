@@ -19,6 +19,8 @@ public sealed partial class Hediff_EnhancedPhysique
         base.ExposeData();
         Scribe_Values.Look(ref counterReadyTick, "counterReadyTick");
         Scribe_References.Look(ref counterTarget, "counterTarget");
+        Scribe_Values.Look(ref dangerOrigin, "dangerOrigin");
+        Scribe_Values.Look(ref regroupUntil, "regroupUntil");
     }
 
     internal bool TryBlock(Pawn attacker)

@@ -56,13 +56,27 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         bool canJump = jump != null && jump.CanCast;
         bool canGrab = shield != null && shield.CanCast;
         IntVec3 from = pawn.Position;
+        MapComponent_DeepSnow snow = pawn.Map.GetComponent<MapComponent_DeepSnow>();
+        int threats = AdjacentThreats(out bool engaged, out bool fightingGunner);
+        if (threats == 3 && Verb_XueGrenade.DefensiveFlash(pawn) is Job flash)
+            return flash;
+        if (threats >= 3 && canJump && Reposition(jump, snow, threats) is Job escape)
+            return escape;
+        if (threats >= 4 && Verb_XueGrenade.DefensiveFlash(pawn) is Job emergencyFlash)
+            return emergencyFlash;
+
         Pawn gunner = FindGunner();
         if (gunner != null)
             pawn.mindState.enemyTarget = gunner;
+        if (!engaged && Regrouping)
+            return Regroup(gunner);
+        if (engaged && threats < 3 && canJump && gunner != null && !fightingGunner &&
+            Reposition(jump, snow, threats, flankOnly: true) is Job flank)
+            return flank;
+
         Pawn victim = null;
         int turn = 0;
         float best = -1f;
-        bool engaged = false;
         foreach (IntVec3 offset in GenAdj.AdjacentCells)
         {
             IntVec3 cell = from + offset;
@@ -71,7 +85,6 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
             Pawn target = cell.GetFirstPawn(pawn.Map);
             if (!XueStrike.InReach(pawn, from, target))
                 continue;
-            engaged = true;
             if (canGrab && shield.verb.CanHitTargetFrom(from, target) &&
                 ShieldTarget(shield.CompOfType<XueShieldTarget>(), target) is Pawn second)
                 return shield.GetJob(target, second);
@@ -89,10 +102,15 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
             return turn == 0 ? strike.GetJob(victim, LocalTargetInfo.Invalid) :
                 pivot.GetJob(victim, from + XueStrike.Direction(victim.Position - from, turn));
         if (engaged)
-            return gunner != null && XueStrike.InReach(pawn, from, gunner) ? Pursue(gunner) : null;
+        {
+            if (threats == 2 && canJump && Reposition(jump, snow, threats) is Job sidestep)
+                return sidestep;
+            if (gunner != null && XueStrike.InReach(pawn, from, gunner))
+                return Pursue(gunner);
+            return Regrouping ? HoldPosition() : null;
+        }
 
         // A single step through heavy snow can span several AI decisions.
-        MapComponent_DeepSnow snow = pawn.Map.GetComponent<MapComponent_DeepSnow>();
         if (pawn.CurJob is Job current && current.def == JobDefOf.Goto &&
             from.AdjacentTo8Way(current.targetA.Cell) && XueSnowVeil.Covered(snow, current.targetA.Cell))
             return null;
@@ -138,7 +156,8 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         float bestScore = float.MinValue;
         foreach (Pawn other in pawn.Map.mapPawns.AllPawnsSpawned)
         {
-            if (!pawn.Position.InHorDistOf(other.Position, 36f) || !Ranged(other) || !XueStrike.Enemy(pawn, other))
+            if (!pawn.Position.InHorDistOf(other.Position, 36f) || !Ranged(other) || !XueStrike.Enemy(pawn, other) ||
+                (Regrouping && !SafePursuit(other)))
                 continue;
             bool locked = pawn.mindState.enemyTarget == other || pawn.CurJob?.targetA.Thing == other;
             if (!locked && !GenSight.LineOfSight(pawn.Position, other.Position, pawn.Map))
@@ -200,7 +219,7 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         float bestScore = float.MinValue;
         foreach (Pawn other in pawn.Map.mapPawns.AllPawnsSpawned)
         {
-            if (!selector.CanPursue(victim, other))
+            if (!selector.CanPursue(victim, other) || (Regrouping && !SafePursuit(other)))
                 continue;
             float score = (Ranged(other) ? 20f : 0f) +
                 (pawn.mindState.enemyTarget == other ? 4f : 0f) - pawn.Position.DistanceTo(other.Position);

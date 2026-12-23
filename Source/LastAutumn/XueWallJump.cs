@@ -63,6 +63,30 @@ internal readonly struct WallRoute
         return b != null && b is not Building_Door && (b.def.IsWall || b.def.building?.isNaturalRock == true);
     }
 
+    // Landing evaluation needs only the first usable face. Route planning collects them all.
+    internal static bool FindLaunchWalls(IntVec3 start, Pawn pawn, List<WallRoute> routes = null)
+    {
+        Map map = pawn.Map;
+        int count = GenRadial.NumCellsInRadius(Reach);
+        for (int i = 1; i < count; i++)
+        {
+            IntVec3 wall = start + GenRadial.RadialPattern[i];
+            if (!wall.InBounds(map) || !Support(wall, map))
+                continue;
+            foreach (IntVec3 normal in GenAdj.CardinalDirections)
+            {
+                var kick = new WallKick(wall, wall + normal);
+                if (!kick.Faces(start) || !XueFlight.Free(kick.foot, map, pawn) ||
+                    !GenSight.LineOfSight(start, kick.foot, map, skipFirstCell: true))
+                    continue;
+                if (routes == null)
+                    return true;
+                routes.Add(new WallRoute(start, kick.foot, kick));
+            }
+        }
+        return routes?.Count > 0;
+    }
+
     internal static bool Outward(IntVec3 normal, IntVec3 delta)
     {
         int squared = delta.LengthHorizontalSquared;
@@ -206,8 +230,12 @@ internal sealed class WallJumpSearch
     private List<WallRoute> FindKicks(List<WallRoute> previous)
     {
         var routes = new List<WallRoute>();
-        float radius = previous == null ? WallRoute.Reach : WallRoute.Reach + WallRoute.Range + 1f;
-        int count = GenRadial.NumCellsInRadius(radius);
+        if (previous == null)
+        {
+            WallRoute.FindLaunchWalls(start, pawn, routes);
+            return routes;
+        }
+        int count = GenRadial.NumCellsInRadius(WallRoute.Reach + WallRoute.Range + 1f);
         for (int i = 1; i < count; i++)
         {
             IntVec3 wall = start + GenRadial.RadialPattern[i];
@@ -219,12 +247,7 @@ internal sealed class WallJumpSearch
                 if (!XueFlight.Free(foot, map, pawn))
                     continue;
                 var kick = new WallKick(wall, foot);
-                if (previous == null)
-                {
-                    if (kick.Faces(start) && Clear(start, foot))
-                        routes.Add(new WallRoute(start, foot, kick));
-                }
-                else if (Fastest(previous, foot, kick, out WallRoute path))
+                if (Fastest(previous, foot, kick, out WallRoute path))
                     routes.Add(new WallRoute(start, foot, path.first, kick));
             }
         }
@@ -256,11 +279,15 @@ public sealed class XueJumpFlyer : XueFlight
     private WallKick first, second;
     private IntVec3 end;
     private bool completed;
+    private bool disengaging;
 
     internal static void Start(Pawn pawn, WallRoute route)
     {
+        bool disengaging = pawn.CurJob is Job job && job.def == JobDefOf.CastJump &&
+            job.targetB.IsValid && job.targetB.Cell == pawn.Position;
         FleckMaker.ThrowDustPuff(pawn.DrawPos, pawn.Map, 1.2f);
         var jump = Launch<XueJumpFlyer>(pawn, LastAutumnDefs.LastAutumn_XueJumpFlyer);
+        jump.disengaging = disengaging;
         jump.first = route.first;
         jump.second = route.second;
         jump.end = route.end;
@@ -327,6 +354,9 @@ public sealed class XueJumpFlyer : XueFlight
 
     protected override void OnLanded(Pawn pawn)
     {
+        if (disengaging && pawn.Position.DistanceToSquared(origin) >= 9 &&
+            pawn.health.hediffSet.GetFirstHediffOfDef(LastAutumnDefs.LastAutumn_EnhancedPhysique) is Hediff_EnhancedPhysique ai)
+            ai.AfterEscape(origin);
         if (pawn.Downed || pawn.stances.stunner.Stunned)
             return;
         if (completed && pawn.Position == end)
@@ -344,6 +374,7 @@ public sealed class XueJumpFlyer : XueFlight
         first.Expose("first");
         second.Expose("second");
         Scribe_Values.Look(ref end, "end");
+        Scribe_Values.Look(ref disengaging, "disengaging");
     }
 }
 
