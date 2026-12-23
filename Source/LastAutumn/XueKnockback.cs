@@ -164,7 +164,7 @@ internal struct KnockbackPath
 
 public sealed class XueKnockbackFlyer : XueFlight
 {
-    private const int SpinTicks = 21;
+    private const int SpinTicks = 11;
     private Pawn attacker;
     private IntVec3 throwTarget;
     private IntVec3 pivot;

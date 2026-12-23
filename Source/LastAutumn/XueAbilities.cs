@@ -94,46 +94,55 @@ public sealed class XueThrowDirection : CompAbilityEffect_WithDest, ITargetingSo
 
 public sealed class Verb_XueWallJump : Verb_CastAbility
 {
-    private readonly List<IntVec3> reachable = new();
+    private readonly List<IntVec3>[] reachable = { new(), new(), new() };
+    private readonly HashSet<IntVec3> previewCells = new();
+    private static readonly Color[] Colors = { Color.green, Color.cyan, new(1f, 0.55f, 0.1f) };
     private int previewTick = -1;
     private IntVec3 previewFrom;
+    private Map previewMap;
 
     public override bool MultiSelect => false;
-    public override float EffectiveRange => WallRoute.Reach + WallRoute.Range;
+    public override float EffectiveRange => WallRoute.MaxRange;
 
     public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ) =>
         targ.IsValid && !targ.HasThing && root == caster.Position &&
-        WallRoute.Best(CasterPawn, targ.Cell, WallRoute.Supports(CasterPawn), out _);
+        new WallJumpSearch(CasterPawn).Best(targ.Cell, out _);
 
     public override void DrawHighlight(LocalTargetInfo target)
     {
-        var options = WallRoute.Supports(CasterPawn);
-        if (previewFrom != caster.Position || previewTick < 0 || GenTicks.TicksGame - previewTick >= 12)
+        var search = new WallJumpSearch(CasterPawn);
+        if (previewMap != caster.Map || previewFrom != caster.Position || GenTicks.TicksGame - previewTick >= 12)
         {
+            previewMap = caster.Map;
             previewTick = GenTicks.TicksGame;
             previewFrom = caster.Position;
-            reachable.Clear();
-            int count = GenRadial.NumCellsInRadius(EffectiveRange);
-            for (int i = 1; i < count && options.Count > 0; i++)
-            {
-                IntVec3 c = previewFrom + GenRadial.RadialPattern[i];
-                if (WallRoute.Best(CasterPawn, c, options, out _))
-                    reachable.Add(c);
-            }
+            search.Preview(reachable, previewCells);
         }
-        if (reachable.Count > 0)
-            GenDraw.DrawFieldEdges(reachable, Color.cyan);
-        if (!target.IsValid || !WallRoute.Best(CasterPawn, target.Cell, options, out WallRoute route))
+        for (int i = 0; i < reachable.Length; i++)
+            if (reachable[i].Count > 0)
+                GenDraw.DrawFieldEdges(reachable[i], Colors[i]);
+        if (!target.IsValid || target.HasThing || !search.Best(target.Cell, out WallRoute route))
             return;
-        GenDraw.DrawTargetHighlight(route.wall);
-        XueStrike.Line(caster.Position, route.foot, SimpleColor.Cyan);
-        XueStrike.Line(route.foot, route.end, SimpleColor.Yellow);
+
+        IntVec3 from = caster.Position;
+        DrawKick(route.first);
+        DrawKick(route.second);
+        XueStrike.Line(from, route.end, SimpleColor.Yellow);
         GenDraw.DrawTargetHighlight(route.end);
+
+        void DrawKick(WallKick kick)
+        {
+            if (!kick.Active)
+                return;
+            GenDraw.DrawTargetHighlight(kick.wall);
+            XueStrike.Line(from, kick.foot, SimpleColor.Cyan);
+            from = kick.foot;
+        }
     }
 
     protected override bool TryCastShot()
     {
-        if (!ability.CanCast || !WallRoute.Best(CasterPawn, currentTarget.Cell, WallRoute.Supports(CasterPawn), out WallRoute route)
+        if (!ability.CanCast || !new WallJumpSearch(CasterPawn).Best(currentTarget.Cell, out WallRoute route)
             || !base.TryCastShot())
             return false;
         XueJumpFlyer.Start(CasterPawn, route);

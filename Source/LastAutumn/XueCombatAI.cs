@@ -164,15 +164,13 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
     private Job JumpJob(Ability jump, bool canHit, bool canTurn, MapComponent_DeepSnow snow)
     {
         IntVec3 from = pawn.Position;
-        var options = WallRoute.Supports(pawn);
-        if (options.Count == 0)
-            return null;
+        var search = new WallJumpSearch(pawn);
         IntVec3 landing = IntVec3.Invalid;
         float best = float.MinValue;
         foreach (Pawn target in pawn.Map.mapPawns.AllPawnsSpawned)
         {
             float distance = from.DistanceTo(target.Position);
-            if (distance < 3f || distance > 21.5f || !XueStrike.Enemy(pawn, target))
+            if (distance < 3f || distance > WallRoute.MaxRange + 1.5f || !XueStrike.Enemy(pawn, target))
                 continue;
             bool pursuing = pawn.mindState.enemyTarget == target || pawn.CurJob?.targetA.Thing == target;
             if (!pursuing && !GenSight.LineOfSight(from, target.Position, pawn.Map))
@@ -180,7 +178,7 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
             foreach (IntVec3 offset in GenAdj.AdjacentCells)
             {
                 IntVec3 cell = target.Position + offset;
-                if (!WallRoute.Best(pawn, cell, options, out WallRoute route) || !XueStrike.InReach(pawn, cell, target))
+                if (!XueStrike.InReach(pawn, cell, target) || !search.Best(cell, out WallRoute route))
                     continue;
                 float followUp = canHit || canTurn ? BestStrike(cell, target, canHit, canTurn, out _) : 0f;
                 float score = followUp + (pursuing ? 12f : 0f) + (Ranged(target) ? 35f : 0f)

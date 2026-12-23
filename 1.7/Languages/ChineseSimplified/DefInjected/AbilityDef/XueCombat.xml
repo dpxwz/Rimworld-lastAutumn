@@ -8,7 +8,7 @@
   <LastAutumn_XueThrow.description>抓住相邻敌人，转动90度后将其掷出。先选择敌人，再点击左侧或右侧的投掷方向。可撞飞另一人或撞穿墙壁。与重击共用6秒冷却。</LastAutumn_XueThrow.description>
   <LastAutumn_XueWallJump.label>蹬墙跳</LastAutumn_XueWallJump.label>
   <LastAutumn_XueWallJump.verbProperties.label>蹬墙跳</LastAutumn_XueWallJump.verbProperties.label>
-  <LastAutumn_XueWallJump.description>借助5格内的墙面或岩壁起跳，向外跃出最多15格。选定落点后自动选择最快的路线。落地时若手持鼠族匕首，立即攻击一名相邻敌人，按跳跃距离最多增加50%伤害。</LastAutumn_XueWallJump.description>
+  <LastAutumn_XueWallJump.description>起跳最多5格，途中可借墙面或岩壁蹬墙至多两次，每次向外跃出最多15格。绿色区域可直接落地，青色需蹬墙一次，橙色需蹬墙两次。优先选择蹬墙次数最少的路线，次数相同时选最快的路线。落地时若手持鼠族匕首，立即攻击一名相邻敌人，按最后一段跳跃距离最多增加50%伤害。</LastAutumn_XueWallJump.description>
   <LastAutumn_XueHumanShield.label>人肉盾牌</LastAutumn_XueHumanShield.label>
   <LastAutumn_XueHumanShield.verbProperties.label>人肉盾牌</LastAutumn_XueHumanShield.verbProperties.label>
   <LastAutumn_XueHumanShield.description>先选一名相邻敌人作为盾牌，再锁定16格内的另一名敌人。雪会抓住盾牌，向第二个目标追击。期间由盾牌承受雪受到的全部伤害，最多持续6秒。接近至4格内且路线畅通时，雪会将盾牌掷向目标，碰撞后击飞两人。雪被击晕或失去目标时会松手。</LastAutumn_XueHumanShield.description>

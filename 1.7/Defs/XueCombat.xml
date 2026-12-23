@@ -39,7 +39,8 @@
     <stunTargetWhileCasting>true</stunTargetWhileCasting>
     <verbProperties>
       <label>pivot throw</label>
-      <warmupTime>0.2</warmupTime>
+      <warmupTime>0.1</warmupTime>
+      <defaultCooldownTime>0.225</defaultCooldownTime>
     </verbProperties>
     <comps>
       <li Class="LastAutumn.CompProperties_XueThrow">
@@ -52,7 +53,7 @@
   <AbilityDef>
     <defName>LastAutumn_XueWallJump</defName>
     <label>wall jump</label>
-    <description>Spring off a wall within 5 cells and leap up to 15 cells away from it. On landing, strike an adjacent enemy with the Ratkin dagger for up to 50% extra damage based on jump distance.</description>
+    <description>Jump up to 5 cells, then kick off walls or rock faces up to twice for up to 15 cells per kick. Landing zones show the fewest kicks needed: green for none, cyan for one, orange for two. Ties favor the fastest route. On landing, strike an adjacent enemy with the Ratkin dagger for up to 50% extra damage based on the final leap.</description>
     <iconPath>UI/Abilities/Skip</iconPath>
     <cooldownTicksRange>180</cooldownTicksRange>
     <jobDef>CastJump</jobDef>
@@ -61,7 +62,7 @@
     <verbProperties>
       <verbClass>LastAutumn.Verb_XueWallJump</verbClass>
       <label>wall jump</label>
-      <range>20</range>
+      <range>35</range>
       <warmupTime>0.2</warmupTime>
       <requireLineOfSight>false</requireLineOfSight>
       <targetParams>
@@ -85,7 +86,7 @@
       <verbClass>LastAutumn.Verb_XueHumanShield</verbClass>
       <label>human shield</label>
       <range>1.42</range>
-      <warmupTime>0.3</warmupTime>
+      <warmupTime>0.15</warmupTime>
       <targetParams>
         <canTargetPawns>true</canTargetPawns>
         <canTargetBuildings>false</canTargetBuildings>
@@ -107,8 +108,8 @@
     <verbProperties>
       <verbClass>LastAutumn.Verb_XueGrenade</verbClass>
       <range>12.9</range>
-      <warmupTime>1.5</warmupTime>
-      <defaultCooldownTime>2.66</defaultCooldownTime>
+      <warmupTime>0.75</warmupTime>
+      <defaultCooldownTime>1.33</defaultCooldownTime>
       <noiseRadius>4</noiseRadius>
       <soundCast>ThrowGrenade</soundCast>
       <targetParams>
@@ -156,8 +157,8 @@
     <cooldownTicksRange>840</cooldownTicksRange>
     <verbProperties>
       <label>throw flashbang</label>
-      <warmupTime>0.7</warmupTime>
-      <defaultCooldownTime>0.5</defaultCooldownTime>
+      <warmupTime>0.35</warmupTime>
+      <defaultCooldownTime>0.25</defaultCooldownTime>
     </verbProperties>
     <comps>
       <li Class="CompProperties_AbilityLaunchProjectile">

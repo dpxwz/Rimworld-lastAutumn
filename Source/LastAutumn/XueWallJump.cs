@@ -8,23 +8,54 @@ using Verse.Sound;
 
 namespace LastAutumn;
 
+internal struct WallKick
+{
+    internal IntVec3 wall, foot;
+    internal bool Active => wall != foot;
+    internal Vector3 Contact => foot.ToVector3Shifted() + (wall - foot).ToVector3() * 0.42f;
+
+    internal WallKick(IntVec3 wall, IntVec3 foot)
+    {
+        this.wall = wall;
+        this.foot = foot;
+    }
+
+    internal bool Faces(IntVec3 from)
+    {
+        IntVec3 normal = foot - wall, delta = from - foot;
+        return delta.x * normal.x + delta.z * normal.z >= 0;
+    }
+
+    internal void Expose(string prefix)
+    {
+        Scribe_Values.Look(ref wall, prefix + "Wall");
+        Scribe_Values.Look(ref foot, prefix + "Foot");
+    }
+}
+
 internal readonly struct WallRoute
 {
     internal const float Reach = 5f;
     internal const float Range = 15f;
+    internal const float MaxRange = Reach + 2f * Range;
     internal const int Hold = 7;
-    internal readonly IntVec3 wall, foot, end;
-    internal readonly int approach, leap;
-    internal int Duration => approach + Hold + leap;
+    internal readonly WallKick first, second;
+    internal readonly IntVec3 end;
+    internal readonly int firstRelease, secondRelease, Duration;
+    internal int Kicks => second.Active ? 2 : first.Active ? 1 : 0;
+    internal WallKick Last => second.Active ? second : first;
 
-    internal WallRoute(IntVec3 origin, IntVec3 wall, IntVec3 foot, IntVec3 end)
+    internal WallRoute(IntVec3 origin, IntVec3 end, WallKick first = default, WallKick second = default)
     {
-        this.wall = wall;
-        this.foot = foot;
+        this.first = first;
+        this.second = second;
         this.end = end;
-        approach = Mathf.RoundToInt(origin.DistanceTo(foot) * 60f / 16f);
-        leap = Mathf.CeilToInt(foot.DistanceTo(end) * 60f / 24f);
+        firstRelease = first.Active ? Mathf.RoundToInt(origin.DistanceTo(first.foot) * 60f / 16f) + Hold : 0;
+        secondRelease = second.Active ? firstRelease + LeapTicks(first.foot, second.foot) + Hold : firstRelease;
+        Duration = secondRelease + LeapTicks(first.Active ? Last.foot : origin, end);
     }
+
+    internal static int LeapTicks(IntVec3 from, IntVec3 to) => Mathf.CeilToInt(from.DistanceTo(to) * 60f / 24f);
 
     internal static bool Support(IntVec3 wall, Map map)
     {
@@ -34,53 +65,11 @@ internal readonly struct WallRoute
 
     internal static bool Outward(IntVec3 normal, IntVec3 delta)
     {
-        float distance = delta.LengthHorizontal;
-        return distance >= 1f && distance <= Range &&
-            normal.x * delta.x + normal.z * delta.z >= 0.25881905f * distance; // cos(75 degrees)
-    }
-
-    // Build this short list once for all landing cells in a targeting preview or AI decision.
-    internal static List<WallRoute> Supports(Pawn pawn)
-    {
-        var options = new List<WallRoute>();
-        Map map = pawn.Map;
-        IntVec3 start = pawn.Position;
-        int count = GenRadial.NumCellsInRadius(Reach);
-        for (int i = 1; i < count; i++)
-        {
-            IntVec3 wall = start + GenRadial.RadialPattern[i];
-            if (!wall.InBounds(map) || !Support(wall, map))
-                continue;
-            foreach (IntVec3 normal in GenAdj.CardinalDirections)
-            {
-                IntVec3 foot = wall + normal;
-                IntVec3 incoming = start - foot;
-                if (incoming.x * normal.x + incoming.z * normal.z < 0 || !XueFlight.Free(foot, map, pawn) ||
-                    !GenSight.LineOfSight(start, foot, map, skipFirstCell: true))
-                    continue;
-                options.Add(new WallRoute(start, wall, foot, foot));
-            }
-        }
-        return options;
-    }
-
-    internal static bool Best(Pawn pawn, IntVec3 end, List<WallRoute> options, out WallRoute best)
-    {
-        best = default;
-        if (end == pawn.Position || !XueFlight.Free(end, pawn.Map) || !JumpUtility.ValidJumpTarget(pawn, pawn.Map, end))
+        int squared = delta.LengthHorizontalSquared;
+        if (squared == 0 || squared > Range * Range)
             return false;
-        int time = int.MaxValue;
-        foreach (WallRoute option in options)
-        {
-            if (!Outward(option.foot - option.wall, end - option.foot))
-                continue;
-            var candidate = new WallRoute(pawn.Position, option.wall, option.foot, end);
-            if (candidate.Duration >= time || !GenSight.LineOfSight(option.foot, end, pawn.Map, skipFirstCell: true))
-                continue;
-            time = candidate.Duration;
-            best = candidate;
-        }
-        return time < int.MaxValue;
+        float dot = normal.x * delta.x + normal.z * delta.z;
+        return dot > 0f && dot * dot >= 0.0669873f * squared; // cos²(75 degrees)
     }
 
     // Head for the foot of a wall. The regular jump selector takes over as soon
@@ -128,48 +117,179 @@ internal readonly struct WallRoute
     }
 }
 
+// A search is shared by all candidate landings for one preview or AI decision.
+internal sealed class WallJumpSearch
+{
+    private readonly Pawn pawn;
+    private readonly Map map;
+    private readonly IntVec3 start;
+    private List<WallRoute> singles, doubles;
+
+    internal WallJumpSearch(Pawn pawn)
+    {
+        this.pawn = pawn;
+        map = pawn.Map;
+        start = pawn.Position;
+    }
+
+    private bool CanLand(IntVec3 end) => end != start && XueFlight.Free(end, map) &&
+        JumpUtility.ValidJumpTarget(pawn, map, end);
+
+    private bool Clear(IntVec3 from, IntVec3 end) => GenSight.LineOfSight(from, end, map, skipFirstCell: true);
+
+    // Expand each launch cone once, in kick order. The overlay only needs
+    // the minimum number of kicks, not the fastest path to every cell.
+    internal void Preview(List<IntVec3>[] zones, HashSet<IntVec3> seen)
+    {
+        seen.Clear();
+        foreach (var zone in zones)
+            zone.Clear();
+        AddZone(default);
+        singles ??= FindKicks(null);
+        if (singles.Count == 0)
+            return;
+        foreach (WallRoute path in singles)
+            AddZone(path);
+        doubles ??= FindKicks(singles);
+        foreach (WallRoute path in doubles)
+            AddZone(path);
+
+        void AddZone(WallRoute path)
+        {
+            WallKick kick = path.Last;
+            IntVec3 from = kick.Active ? kick.foot : start;
+            List<IntVec3> zone = zones[path.Kicks];
+            int count = GenRadial.NumCellsInRadius(kick.Active ? WallRoute.Range : WallRoute.Reach);
+            for (int i = 1; i < count; i++)
+            {
+                IntVec3 delta = GenRadial.RadialPattern[i];
+                if (kick.Active && !WallRoute.Outward(kick.foot - kick.wall, delta))
+                    continue;
+                IntVec3 end = from + delta;
+                if (!seen.Contains(end) && CanLand(end) && Clear(from, end))
+                {
+                    seen.Add(end);
+                    zone.Add(end);
+                }
+            }
+        }
+    }
+
+    internal bool Best(IntVec3 end, out WallRoute route)
+    {
+        route = default;
+        int squared = start.DistanceToSquared(end);
+        if (squared > WallRoute.MaxRange * WallRoute.MaxRange || !CanLand(end))
+            return false;
+
+        if (squared <= WallRoute.Reach * WallRoute.Reach && Clear(start, end))
+        {
+            route = new WallRoute(start, end);
+            return true;
+        }
+
+        singles ??= FindKicks(null);
+        if (singles.Count == 0)
+            return false;
+        if (!Fastest(singles, end, default, out WallRoute path))
+        {
+            doubles ??= FindKicks(singles);
+            if (!Fastest(doubles, end, default, out path))
+                return false;
+        }
+        route = new WallRoute(start, end, path.first, path.second);
+        return true;
+    }
+
+    // Keep only the fastest arrival at each wall face. All onward jumps from
+    // that face have the same launch cone, regardless of the first wall.
+    private List<WallRoute> FindKicks(List<WallRoute> previous)
+    {
+        var routes = new List<WallRoute>();
+        float radius = previous == null ? WallRoute.Reach : WallRoute.Reach + WallRoute.Range + 1f;
+        int count = GenRadial.NumCellsInRadius(radius);
+        for (int i = 1; i < count; i++)
+        {
+            IntVec3 wall = start + GenRadial.RadialPattern[i];
+            if (!wall.InBounds(map) || !WallRoute.Support(wall, map))
+                continue;
+            foreach (IntVec3 normal in GenAdj.CardinalDirections)
+            {
+                IntVec3 foot = wall + normal;
+                if (!XueFlight.Free(foot, map, pawn))
+                    continue;
+                var kick = new WallKick(wall, foot);
+                if (previous == null)
+                {
+                    if (kick.Faces(start) && Clear(start, foot))
+                        routes.Add(new WallRoute(start, foot, kick));
+                }
+                else if (Fastest(previous, foot, kick, out WallRoute path))
+                    routes.Add(new WallRoute(start, foot, path.first, kick));
+            }
+        }
+        return routes;
+    }
+
+    private bool Fastest(List<WallRoute> routes, IntVec3 end, WallKick next, out WallRoute best)
+    {
+        best = default;
+        int time = int.MaxValue;
+        foreach (WallRoute path in routes)
+        {
+            WallKick last = path.Last;
+            if (!WallRoute.Outward(last.foot - last.wall, end - last.foot) ||
+                (next.Active && !next.Faces(last.foot)))
+                continue;
+            int arrival = path.Duration + WallRoute.LeapTicks(last.foot, end);
+            if (arrival >= time || !Clear(last.foot, end))
+                continue;
+            time = arrival;
+            best = path;
+        }
+        return time < int.MaxValue;
+    }
+}
+
 public sealed class XueJumpFlyer : XueFlight
 {
-    private IntVec3 wall, foot, end;
+    private WallKick first, second;
+    private IntVec3 end;
     private bool completed;
 
     internal static void Start(Pawn pawn, WallRoute route)
     {
         FleckMaker.ThrowDustPuff(pawn.DrawPos, pawn.Map, 1.2f);
         var jump = Launch<XueJumpFlyer>(pawn, LastAutumnDefs.LastAutumn_XueJumpFlyer);
-        jump.wall = route.wall;
-        jump.foot = route.foot;
+        jump.first = route.first;
+        jump.second = route.second;
         jump.end = route.end;
     }
 
     protected override bool Advance()
     {
-        var route = new WallRoute(origin, wall, foot, end);
-        int elapsed = ticksFlying - route.approach;
-        Vector3 contact = foot.ToVector3Shifted() + (wall - foot).ToVector3() * 0.42f;
-        if (elapsed <= WallRoute.Hold)
+        var route = new WallRoute(origin, end, first, second);
+        if (ticksFlying <= route.firstRelease)
         {
-            if (!WallRoute.Support(wall, Map) || !Free(foot, Map))
+            if (!TouchWall(first, default, ticksFlying, route.firstRelease))
                 return false;
-            float t = route.approach == 0 ? 1f : Mathf.Clamp01(ticksFlying / (float)route.approach);
-            Rotation = Rot4.FromIntVec3(wall - foot);
-            float angle = Rotation == Rot4.East ? -78f : Rotation == Rot4.West ? 78f :
-                Rotation == Rot4.North ? 164f : 12f;
-            Move(Vector3.Lerp(startVec, contact, t), 0.55f * t, angle * t);
-            if (elapsed == WallRoute.Hold)
-            {
-                FleckMaker.ThrowDustPuff(contact, Map, 1.8f);
-                SoundDefOf.Pawn_Melee_Punch_HitBuilding_Generic.PlayOneShot(new TargetInfo(wall, Map));
-            }
+        }
+        else if (ticksFlying <= route.secondRelease)
+        {
+            if (!TouchWall(second, first, ticksFlying - route.firstRelease, route.secondRelease - route.firstRelease))
+                return false;
         }
         else
         {
-            float t = Mathf.Clamp01((elapsed - WallRoute.Hold) / (float)route.leap);
-            Vector3 delta = (end - foot).ToVector3();
+            float t = (ticksFlying - route.secondRelease) / (float)(route.Duration - route.secondRelease);
+            IntVec3 from = first.Active ? route.Last.foot : origin;
+            Vector3 delta = (end - from).ToVector3();
             Rotation = Rot4.FromAngleFlat(delta.AngleFlat());
             trail = t < 0.92f;
-            Move(Vector3.Lerp(contact, end.ToVector3Shifted(), t),
-                (1f - t) * 0.55f + 3.4f * t * (1f - t), Mathf.Sign(delta.x) * 35f * (1f - t));
+            float lift = first.Active ? 0.55f : 0f;
+            Move(Vector3.Lerp(from.ToVector3Shifted(), end.ToVector3Shifted(), t),
+                (1f - t) * lift + 3.4f * t * (1f - t), Mathf.Sign(delta.x) * 35f * (1f - t));
+            ground = Vector3.Lerp(first.Active ? route.Last.Contact : startVec, end.ToVector3Shifted(), t);
         }
 
         if (!Position.CanBeSeenOverFast(Map) || Position.GetEdifice(Map) is Building_Door { Open: false })
@@ -182,12 +302,38 @@ public sealed class XueJumpFlyer : XueFlight
         return false;
     }
 
+    private bool TouchWall(WallKick kick, WallKick previous, int elapsed, int release)
+    {
+        if (!WallRoute.Support(kick.wall, Map) || !Free(kick.foot, Map))
+            return false;
+        int travel = release - WallRoute.Hold;
+        float t = travel == 0 ? 1f : Mathf.Clamp01(elapsed / (float)travel);
+        Rotation = Rot4.FromIntVec3(kick.wall - kick.foot);
+        float angle = Rotation == Rot4.East ? -78f : Rotation == Rot4.West ? 78f :
+            Rotation == Rot4.North ? 164f : 12f;
+        trail = previous.Active && t < 0.92f;
+        float lift = previous.Active ? 0.55f + 3.4f * t * (1f - t) : 0.55f * t;
+        // Collision follows cell centers. Only the drawn pawn leans into each wall.
+        IntVec3 from = previous.Active ? previous.foot : origin;
+        Move(Vector3.Lerp(from.ToVector3Shifted(), kick.foot.ToVector3Shifted(), t), lift, angle * t);
+        ground = Vector3.Lerp(previous.Active ? previous.Contact : startVec, kick.Contact, t);
+        if (elapsed == release)
+        {
+            FleckMaker.ThrowDustPuff(kick.Contact, Map, 1.8f);
+            SoundDefOf.Pawn_Melee_Punch_HitBuilding_Generic.PlayOneShot(new TargetInfo(kick.wall, Map));
+        }
+        return true;
+    }
+
     protected override void OnLanded(Pawn pawn)
     {
         if (pawn.Downed || pawn.stances.stunner.Stunned)
             return;
         if (completed && pawn.Position == end)
-            XueLandingStrike.TryAttack(pawn, foot.DistanceTo(end));
+        {
+            IntVec3 from = second.Active ? second.foot : first.Active ? first.foot : origin;
+            XueLandingStrike.TryAttack(pawn, from.DistanceTo(end));
+        }
         if (!pawn.stances.FullBodyBusy)
             pawn.stances.SetStance(new Stance_Cooldown(12, null, null));
     }
@@ -195,8 +341,8 @@ public sealed class XueJumpFlyer : XueFlight
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref wall, "wall");
-        Scribe_Values.Look(ref foot, "foot");
+        first.Expose("first");
+        second.Expose("second");
         Scribe_Values.Look(ref end, "end");
     }
 }
