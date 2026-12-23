@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_EnhancedPhysique.label>强化体质</LastAutumn_EnhancedPhysique.label>
-  <LastAutumn_EnhancedPhysique.description>强化的肌肉和免疫系统让她跑得更快，近战时出手更重，也能更快抵御感染。</LastAutumn_EnhancedPhysique.description>
+  <LastAutumn_EnhancedPhysique.description>强化的肌肉和免疫系统让她跑得更快，近战时出手更重，也能更快抵御感染。她能在深厚或极厚的积雪中隐形，并随身携带EMP手雷和破片手雷。</LastAutumn_EnhancedPhysique.description>
+  <LastAutumn_XueSnowVeil.label>深雪隐形</LastAutumn_XueSnowVeil.label>
+  <LastAutumn_XueSnowVeil.description>深雪遮住了她的身影，敌人无法直接瞄准她。离开深雪或积雪被清除后显形。爆炸仍能伤到她。</LastAutumn_XueSnowVeil.description>
+  <LastAutumn_XueSnowVeilPlayer.label>深雪隐形</LastAutumn_XueSnowVeilPlayer.label>
+  <LastAutumn_XueSnowVeilPlayer.description>深雪遮住了她的身影，敌人无法直接瞄准她。离开深雪或积雪被清除后显形。爆炸仍能伤到她。</LastAutumn_XueSnowVeilPlayer.description>
   <LastAutumn_RapidClotting.label>高速凝血</LastAutumn_RapidClotting.label>
   <LastAutumn_RapidClotting.description>受伤后，伤口处的血液几乎立即凝结，失血速度降至正常水平的十分之一。</LastAutumn_RapidClotting.description>
   <LastAutumn_EnhancedHealing.label>强化愈合</LastAutumn_EnhancedHealing.label>

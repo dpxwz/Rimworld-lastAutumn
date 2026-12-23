@@ -12,4 +12,10 @@
   <LastAutumn_XueHumanShield.label>人肉盾牌</LastAutumn_XueHumanShield.label>
   <LastAutumn_XueHumanShield.verbProperties.label>人肉盾牌</LastAutumn_XueHumanShield.verbProperties.label>
   <LastAutumn_XueHumanShield.description>先选一名相邻敌人作为盾牌，再锁定16格内的另一名敌人。雪会抓住盾牌，向第二个目标追击。期间由盾牌承受雪受到的全部伤害，最多持续6秒。接近至4格内且路线畅通时，雪会将盾牌掷向目标，碰撞后击飞两人。雪被击晕或失去目标时会松手。</LastAutumn_XueHumanShield.description>
+  <LastAutumn_XueEMPGrenade.label>EMP手雷</LastAutumn_XueEMPGrenade.label>
+  <LastAutumn_XueEMPGrenade.verbProperties.label>投掷EMP手雷</LastAutumn_XueEMPGrenade.verbProperties.label>
+  <LastAutumn_XueEMPGrenade.description>无需切换武器，投出一枚EMP手雷。落地后延时爆炸，击晕机械目标并瘫痪护盾。友军也会受到影响。</LastAutumn_XueEMPGrenade.description>
+  <LastAutumn_XueFragGrenade.label>破片手雷</LastAutumn_XueFragGrenade.label>
+  <LastAutumn_XueFragGrenade.verbProperties.label>投掷破片手雷</LastAutumn_XueFragGrenade.verbProperties.label>
+  <LastAutumn_XueFragGrenade.description>无需切换武器，投出一枚破片手雷。落地后延时爆炸，伤害附近的角色和建筑，也会误伤友军。</LastAutumn_XueFragGrenade.description>
 </LanguageData>

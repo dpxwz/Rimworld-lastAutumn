@@ -8,9 +8,16 @@ namespace LastAutumn;
 // ordinary dagger attacks, and target acquisition outside the ability envelope.
 public sealed class Hediff_EnhancedPhysique : Hediff
 {
+    public override void PostRemoved()
+    {
+        base.PostRemoved();
+        XueSnowVeil.Clear(pawn);
+    }
+
     public override void PostTick()
     {
         base.PostTick();
+        XueSnowVeil.Update(pawn);
         if (!pawn.Spawned || pawn.Downed || pawn.Dead || pawn.Faction == null || pawn.IsPlayerControlled ||
             !pawn.Faction.HostileTo(Faction.OfPlayer) || pawn.IsPrisoner || pawn.InMentalState ||
             pawn.stances.stunner.Stunned || !pawn.Awake() || pawn.CurJob?.exitMapOnArrival == true)
@@ -43,9 +50,6 @@ public sealed class Hediff_EnhancedPhysique : Hediff
         bool canTurn = pivot != null && pivot.CanCast;
         bool canJump = jump != null && jump.CanCast;
         bool canGrab = shield != null && shield.CanCast;
-        if (!canHit && !canTurn && !canJump && !canGrab)
-            return null;
-
         IntVec3 from = pawn.Position;
         Pawn victim = null;
         int turn = 0;
@@ -74,14 +78,31 @@ public sealed class Hediff_EnhancedPhysique : Hediff
         if (victim != null)
             return turn == 0 ? strike.GetJob(victim, LocalTargetInfo.Invalid) :
                 pivot.GetJob(victim, from + XueStrike.Direction(victim.Position - from, turn));
-        if (engaged || !canJump)
+        if (engaged)
             return null;
 
+        // A single step through heavy snow can span several AI decisions.
+        MapComponent_DeepSnow snow = pawn.Map.GetComponent<MapComponent_DeepSnow>();
+        if (pawn.CurJob is Job current && current.def == JobDefOf.Goto &&
+            from.AdjacentTo8Way(current.targetA.Cell) && XueSnowVeil.Covered(snow, current.targetA.Cell))
+            return null;
+
+        Job grenade = Verb_XueGrenade.Choose(pawn, out bool priority);
+        if (priority)
+            return grenade;
+        if (canJump && JumpJob(jump, canHit, canTurn, snow) is Job leap)
+            return leap;
+        return XueSnowVeil.Approach(pawn, snow) ?? grenade;
+    }
+
+    private Job JumpJob(Ability jump, bool canHit, bool canTurn, MapComponent_DeepSnow snow)
+    {
+        IntVec3 from = pawn.Position;
         var options = WallRoute.Supports(pawn);
         if (options.Count == 0)
             return null;
         IntVec3 landing = IntVec3.Invalid;
-        best = float.MinValue;
+        float best = float.MinValue;
         foreach (Pawn target in pawn.Map.mapPawns.AllPawnsSpawned)
         {
             float distance = from.DistanceTo(target.Position);
@@ -96,7 +117,8 @@ public sealed class Hediff_EnhancedPhysique : Hediff
                 if (!WallRoute.Best(pawn, cell, options, out WallRoute route) || !XueStrike.InReach(pawn, cell, target))
                     continue;
                 float followUp = canHit || canTurn ? BestStrike(cell, target, canHit, canTurn, out _) : 0f;
-                float score = followUp + (pursuing ? 12f : 0f) - route.Duration * 0.15f - distance * 0.3f;
+                float score = followUp + (pursuing ? 12f : 0f) + (XueSnowVeil.Covered(snow, cell) ? 15f : 0f)
+                    - route.Duration * 0.15f - distance * 0.3f;
                 if (score > best)
                 {
                     best = score;

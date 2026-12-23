@@ -100,6 +100,54 @@
     </comps>
   </AbilityDef>
 
+  <AbilityDef Name="LastAutumn_XueGrenadeBase" Abstract="True">
+    <showPsycastEffects>false</showPsycastEffects>
+    <showCastingProgressBar>true</showCastingProgressBar>
+    <hostile>true</hostile>
+    <verbProperties>
+      <verbClass>LastAutumn.Verb_XueGrenade</verbClass>
+      <range>12.9</range>
+      <warmupTime>1.5</warmupTime>
+      <defaultCooldownTime>2.66</defaultCooldownTime>
+      <noiseRadius>4</noiseRadius>
+      <soundCast>ThrowGrenade</soundCast>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+      <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef ParentName="LastAutumn_XueGrenadeBase">
+    <defName>LastAutumn_XueEMPGrenade</defName>
+    <label>EMP grenade</label>
+    <description>Throw an EMP grenade without changing weapons. The delayed blast stuns mechanical targets and disrupts shields. Also affects allies.</description>
+    <iconPath>Things/Item/Equipment/WeaponRanged/EMPGrenades</iconPath>
+    <cooldownTicksRange>720</cooldownTicksRange>
+    <verbProperties><label>throw EMP grenade</label></verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>Proj_GrenadeEMP</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="LastAutumn_XueGrenadeBase">
+    <defName>LastAutumn_XueFragGrenade</defName>
+    <label>frag grenade</label>
+    <description>Throw a fragmentation grenade without changing weapons. The delayed blast damages nearby pawns and buildings, including allies.</description>
+    <iconPath>Things/Item/Equipment/WeaponRanged/Grenades</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <verbProperties><label>throw frag grenade</label></verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>Proj_GrenadeFrag</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
   <JobDef>
     <defName>LastAutumn_XueShieldRush</defName>
     <driverClass>LastAutumn.JobDriver_XueShieldRush</driverClass>

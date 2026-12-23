@@ -27,6 +27,8 @@ public abstract class XueFlight : PawnFlyer
         Map map = pawn.Map;
         IntVec3 start = pawn.Position;
         bool selected = Find.Selector.IsSelected(pawn);
+        // A flyer is no longer standing in the snow, even before the next health tick.
+        XueSnowVeil.Clear(pawn);
         T flyer = (T)MakeFlyer(def, pawn, start, null, null, flyWithCarriedThing: true);
         flyer.origin = flyer.safeCell = flyer.previousCell = start;
         flyer.ground = flyer.startVec;

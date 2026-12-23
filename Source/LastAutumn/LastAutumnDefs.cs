@@ -185,6 +185,10 @@ public static class LastAutumnDefs
     public static AbilityDef LastAutumn_XueThrow;
     public static AbilityDef LastAutumn_XueHumanShield;
     public static AbilityDef LastAutumn_XueWallJump;
+    public static AbilityDef LastAutumn_XueEMPGrenade;
+    public static AbilityDef LastAutumn_XueFragGrenade;
+    public static HediffDef LastAutumn_XueSnowVeil;
+    public static HediffDef LastAutumn_XueSnowVeilPlayer;
     public static ThingDef LastAutumn_XueJumpFlyer;
     public static ThingDef LastAutumn_XueKnockbackFlyer;
     public static ThingDef RK_Dagger;

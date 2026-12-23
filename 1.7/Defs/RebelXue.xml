@@ -15,9 +15,11 @@
       <li>LastAutumn_XueThrow</li>
       <li>LastAutumn_XueWallJump</li>
       <li>LastAutumn_XueHumanShield</li>
+      <li>LastAutumn_XueEMPGrenade</li>
+      <li>LastAutumn_XueFragGrenade</li>
     </abilities>
     <label>enhanced physique</label>
-    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly.</description>
+    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly. Deep or extreme snow conceals her from enemies until she leaves it. She carries EMP and frag grenades ready to throw.</description>
     <stages>
       <li>
         <statOffsets>
@@ -29,6 +31,35 @@
         </statFactors>
       </li>
     </stages>
+  </HediffDef>
+
+  <HediffDef Name="LastAutumn_XueSnowVeilBase" Abstract="True">
+    <label>snow veil</label>
+    <description>Deep snow conceals her from enemy sight. Clearing the snow or leaving it reveals her. Explosions can still hit her.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef ParentName="LastAutumn_XueSnowVeilBase">
+    <defName>LastAutumn_XueSnowVeil</defName>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility">
+        <fadeDurationTicks>1</fadeDurationTicks>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="LastAutumn_XueSnowVeilBase">
+    <defName>LastAutumn_XueSnowVeilPlayer</defName>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility">
+        <visibleToPlayer>true</visibleToPlayer>
+        <fadeDurationTicks>1</fadeDurationTicks>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
   </HediffDef>
 
   <HediffDef ParentName="LastAutumn_XueEnhancement">
