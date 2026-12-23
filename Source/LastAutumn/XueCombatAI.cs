@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -10,6 +11,7 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
     private int nextWallSearch;
     private IntVec3 blockingDoor = IntVec3.Invalid;
     private IntVec3 doorApproach;
+    private readonly List<IntVec3> beyondDoor = new();
     private bool DoorStillClosed => blockingDoor.InBounds(pawn.Map) &&
         blockingDoor.GetEdifice(pawn.Map) is Building_Door { Open: false };
 
@@ -161,6 +163,7 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
     private void PlanDoorApproach(Pawn target)
     {
         blockingDoor = IntVec3.Invalid;
+        beyondDoor.Clear();
         if (target == null || pawn.CanReach(target, PathEndMode.Touch, Danger.Deadly))
             return;
         using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, target,
@@ -175,6 +178,12 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
                 continue;
             blockingDoor = nodes[i];
             doorApproach = i + 1 < nodes.Count ? nodes[i + 1] : pawn.Position;
+            for (int j = i - 1; j >= 0 && i - j <= WallRoute.Range; j--)
+            {
+                if (nodes[j].GetEdifice(pawn.Map) is Building_Door { Open: false })
+                    break;
+                beyondDoor.Add(nodes[j]);
+            }
             break;
         }
     }
@@ -201,13 +210,12 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         IntVec3 from = pawn.Position;
         float distance = from.DistanceTo(quarry.Position);
         var search = new WallJumpSearch(pawn);
-        if (DoorStillClosed && search.Best(blockingDoor, out _) && NearbyGuards(blockingDoor) < 2)
-            return jump.GetJob(blockingDoor, disengaging ? from : LocalTargetInfo.Invalid);
-        if (distance < 3f)
+        bool blocked = DoorStillClosed;
+        if (distance < 3f && !blocked)
             return null;
         IntVec3 landing = IntVec3.Invalid;
         float best = float.MinValue;
-        if (distance <= WallRoute.MaxRange + 1.5f)
+        if (distance >= 3f && distance <= WallRoute.MaxRange + 1.5f)
         {
             foreach (IntVec3 offset in GenAdj.AdjacentCells)
             {
@@ -227,6 +235,23 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
                     landing = cell;
                 }
             }
+        }
+        // If the quarry is further away, carry the kick through the doorway
+        // along the pursuit path. A direct door landing remains the fallback.
+        if (!landing.IsValid && blocked && search.Best(blockingDoor, out _))
+        {
+            for (int i = beyondDoor.Count - 1; i >= 0; i--)
+            {
+                IntVec3 cell = beyondDoor[i];
+                if (search.Best(cell, out WallRoute route) &&
+                    (route.first.foot == blockingDoor || route.second.foot == blockingDoor) && NearbyGuards(cell) == 0)
+                {
+                    landing = cell;
+                    break;
+                }
+            }
+            if (!landing.IsValid && NearbyGuards(blockingDoor) < 2)
+                landing = blockingDoor;
         }
         // Walk to a useful wall before spending the jump on a short hop, unless pinned.
         if (!landing.IsValid && !disengaging && GenTicks.TicksGame >= nextWallSearch)

@@ -26,6 +26,24 @@ internal struct WallKick
         return delta.x * normal.x + delta.z * normal.z >= 0;
     }
 
+    // A single-cell door updates its rotation when drawn. Use the same calculation
+    // off screen so AI and player jumps agree on which walls flank the opening.
+    internal Building_Door SideDoor(IntVec3 adjacent, Map map)
+    {
+        if (!adjacent.InBounds(map) || adjacent.GetEdifice(map) is not Building_Door { Open: false } door)
+            return null;
+        Rot4 rotation = door.def.size == IntVec2.One
+            ? DoorUtility.DoorRotationAt(door.Position, map, door.def.building.preferConnectingToFences)
+            : door.Rotation;
+        return rotation.IsHorizontal == (adjacent.x == wall.x) ? door : null;
+    }
+
+    internal bool CanTouch(Pawn pawn, Map map) =>
+        XueFlight.Free(foot, map, pawn) || (SideDoor(foot, map) != null && WallRoute.CanLand(pawn, map, foot));
+
+    // CanTouch already verified the orientation when adding this kick to the search.
+    internal bool InDoorway(Map map) => foot.GetEdifice(map) is Building_Door { Open: false };
+
     internal void Expose(string prefix)
     {
         Scribe_Values.Look(ref wall, prefix + "Wall");
@@ -63,8 +81,7 @@ internal readonly struct WallRoute
         return b != null && b is not Building_Door && (b.def.IsWall || b.def.building?.isNaturalRock == true);
     }
 
-    // Only the last cell can be a closed door. Keep ordinary jump, visibility
-    // and occupancy rules for every other cell and for both wall contacts.
+    // Door landings and contacts inside a doorway share the same safety checks.
     internal static bool CanLand(Pawn pawn, Map map, IntVec3 cell)
     {
         if (!cell.InBounds(map))
@@ -88,7 +105,7 @@ internal readonly struct WallRoute
             foreach (IntVec3 normal in GenAdj.CardinalDirections)
             {
                 var kick = new WallKick(wall, wall + normal);
-                if (!kick.Faces(start) || !XueFlight.Free(kick.foot, map, pawn) ||
+                if (!kick.Faces(start) || !kick.CanTouch(pawn, map) ||
                     !GenSight.LineOfSight(start, kick.foot, map, skipFirstCell: true))
                     continue;
                 if (routes == null)
@@ -99,12 +116,15 @@ internal readonly struct WallRoute
         return routes?.Count > 0;
     }
 
-    internal static bool Outward(IntVec3 normal, IntVec3 delta)
+    internal static bool Outward(IntVec3 normal, IntVec3 delta, bool doorway = false)
     {
         int squared = delta.LengthHorizontalSquared;
         if (squared == 0 || squared > Range * Range)
             return false;
         float dot = normal.x * delta.x + normal.z * delta.z;
+        // A push off the jamb can go straight along the passage, tangent to the wall.
+        if (doorway)
+            return dot >= 0f;
         return dot > 0f && dot * dot >= 0.0669873f * squared; // cos²(75 degrees)
     }
 
@@ -193,12 +213,13 @@ internal sealed class WallJumpSearch
         {
             WallKick kick = path.Last;
             IntVec3 from = kick.Active ? kick.foot : start;
+            bool doorway = kick.Active && kick.InDoorway(map);
             List<IntVec3> zone = zones[path.Kicks];
             int count = GenRadial.NumCellsInRadius(kick.Active ? WallRoute.Range : WallRoute.Reach);
             for (int i = 1; i < count; i++)
             {
                 IntVec3 delta = GenRadial.RadialPattern[i];
-                if (kick.Active && !WallRoute.Outward(kick.foot - kick.wall, delta))
+                if (kick.Active && !WallRoute.Outward(kick.foot - kick.wall, delta, doorway))
                     continue;
                 IntVec3 end = from + delta;
                 if (!seen.Contains(end) && CanLand(end) && Clear(from, end))
@@ -255,10 +276,8 @@ internal sealed class WallJumpSearch
             foreach (IntVec3 normal in GenAdj.CardinalDirections)
             {
                 IntVec3 foot = wall + normal;
-                if (!XueFlight.Free(foot, map, pawn))
-                    continue;
                 var kick = new WallKick(wall, foot);
-                if (Fastest(previous, foot, kick, out WallRoute path))
+                if (kick.CanTouch(pawn, map) && Fastest(previous, foot, kick, out WallRoute path))
                     routes.Add(new WallRoute(start, foot, path.first, kick));
             }
         }
@@ -272,7 +291,7 @@ internal sealed class WallJumpSearch
         foreach (WallRoute path in routes)
         {
             WallKick last = path.Last;
-            if (!WallRoute.Outward(last.foot - last.wall, end - last.foot) ||
+            if (!WallRoute.Outward(last.foot - last.wall, end - last.foot, last.InDoorway(map)) ||
                 (next.Active && !next.Faces(last.foot)))
                 continue;
             int arrival = path.Duration + WallRoute.LeapTicks(last.foot, end);
@@ -335,19 +354,18 @@ public sealed class XueJumpFlyer : XueFlight
 
         if (Position.GetEdifice(Map) is Building_Door { Open: false } door)
         {
-            if (Position != end || ticksFlying <= route.secondRelease)
+            // Interpolation enters a doorway slightly before the actual contact.
+            if (ticksFlying <= route.firstRelease)
+                return Position == first.foot && ticksFlying < route.firstRelease - WallRoute.Hold;
+            if (ticksFlying <= route.secondRelease)
+                return Position == second.foot && ticksFlying < route.secondRelease - WallRoute.Hold;
+            if (Position != end)
                 return false;
-            // Interpolation enters the destination cell before the landing tick.
             if (ticksFlying < route.Duration)
                 return true;
             if (!WallRoute.CanLand(FlyingPawn, Map, end))
                 return false;
-            door.TakeDamage(new DamageInfo(DamageDefOf.Crush, 1f, instigator: FlyingPawn));
-            if (door.Spawned && !door.Destroyed)
-            {
-                HoldOpen(door) = true;
-                door.StartManualOpenBy(FlyingPawn);
-            }
+            ForceOpen(door);
         }
         if (!Position.CanBeSeenOverFast(Map))
             return false;
@@ -359,9 +377,19 @@ public sealed class XueJumpFlyer : XueFlight
         return false;
     }
 
+    private void ForceOpen(Building_Door door)
+    {
+        door.TakeDamage(new DamageInfo(DamageDefOf.Crush, 1f, instigator: FlyingPawn));
+        if (door.Spawned && !door.Destroyed)
+        {
+            HoldOpen(door) = true;
+            door.StartManualOpenBy(FlyingPawn);
+        }
+    }
+
     private bool TouchWall(WallKick kick, WallKick previous, int elapsed, int release)
     {
-        if (!WallRoute.Support(kick.wall, Map) || !Free(kick.foot, Map))
+        if (!WallRoute.Support(kick.wall, Map) || !kick.CanTouch(FlyingPawn, Map))
             return false;
         int travel = release - WallRoute.Hold;
         float t = travel == 0 ? 1f : Mathf.Clamp01(elapsed / (float)travel);
@@ -374,6 +402,12 @@ public sealed class XueJumpFlyer : XueFlight
         IntVec3 from = previous.Active ? previous.foot : origin;
         Move(Vector3.Lerp(from.ToVector3Shifted(), kick.foot.ToVector3Shifted(), t), lift, angle * t);
         ground = Vector3.Lerp(previous.Active ? previous.Contact : startVec, kick.Contact, t);
+        if (elapsed == Mathf.Max(1, travel))
+        {
+            foreach (IntVec3 offset in GenAdj.CardinalDirections)
+                if (kick.SideDoor(kick.wall + offset, Map) is Building_Door door)
+                    ForceOpen(door);
+        }
         if (elapsed == release)
         {
             FleckMaker.ThrowDustPuff(kick.Contact, Map, 1.8f);

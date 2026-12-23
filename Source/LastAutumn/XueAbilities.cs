@@ -135,6 +135,9 @@ public sealed class Verb_XueWallJump : Verb_CastAbility
             if (!kick.Active)
                 return;
             GenDraw.DrawTargetHighlight(kick.wall);
+            foreach (IntVec3 offset in GenAdj.CardinalDirections)
+                if (kick.SideDoor(kick.wall + offset, caster.Map) is Building_Door door)
+                    GenDraw.DrawTargetHighlight(door);
             XueStrike.Line(from, kick.foot, SimpleColor.Cyan);
             from = kick.foot;
         }
