@@ -8,6 +8,10 @@ namespace LastAutumn;
 public sealed partial class Hediff_EnhancedPhysique : Hediff
 {
     private int nextWallSearch;
+    private IntVec3 blockingDoor = IntVec3.Invalid;
+    private IntVec3 doorApproach;
+    private bool DoorStillClosed => blockingDoor.InBounds(pawn.Map) &&
+        blockingDoor.GetEdifice(pawn.Map) is Building_Door { Open: false };
 
     internal static bool Ranged(Pawn target) => target?.equipment?.Primary?.def.IsRangedWeapon == true;
 
@@ -152,8 +156,39 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         return XueSnowVeil.Approach(pawn, snow) ?? grenade ?? Pursue(quarry);
     }
 
+    // Only plan through doors for the selected quarry. Ordinary movement
+    // stops on the near side, and the jump itself opens the door.
+    private void PlanDoorApproach(Pawn target)
+    {
+        blockingDoor = IntVec3.Invalid;
+        if (target == null || pawn.CanReach(target, PathEndMode.Touch, Danger.Deadly))
+            return;
+        using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, target,
+            TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassDoors), peMode: PathEndMode.Touch);
+        if (!path.Found)
+            return;
+        var nodes = path.NodesReversed;
+        for (int i = nodes.Count - 1; i >= 0; i--)
+        {
+            if (nodes[i] == pawn.Position || nodes[i].GetEdifice(pawn.Map) is not Building_Door { Open: false } door ||
+                door.CanPhysicallyPass(pawn))
+                continue;
+            blockingDoor = nodes[i];
+            doorApproach = i + 1 < nodes.Count ? nodes[i + 1] : pawn.Position;
+            break;
+        }
+    }
+
     private Job Pursue(Pawn target)
     {
+        if (target == quarry && DoorStillClosed)
+        {
+            if (pawn.Position == doorApproach)
+                return pawn.CurJobDef == JobDefOf.Wait_Combat ? null : JobMaker.MakeJob(JobDefOf.Wait_Combat, 30);
+            if (pawn.CurJobDef == JobDefOf.Goto && pawn.CurJob.targetA.Cell == doorApproach)
+                return null;
+            return JobMaker.MakeJob(JobDefOf.Goto, doorApproach);
+        }
         if (pawn.CurJobDef == JobDefOf.AttackMelee && pawn.CurJob?.targetA.Thing == target)
             return null;
         Job attack = JobMaker.MakeJob(JobDefOf.AttackMelee, target);
@@ -165,9 +200,11 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
     {
         IntVec3 from = pawn.Position;
         float distance = from.DistanceTo(quarry.Position);
+        var search = new WallJumpSearch(pawn);
+        if (DoorStillClosed && search.Best(blockingDoor, out _) && NearbyGuards(blockingDoor) < 2)
+            return jump.GetJob(blockingDoor, disengaging ? from : LocalTargetInfo.Invalid);
         if (distance < 3f)
             return null;
-        var search = new WallJumpSearch(pawn);
         IntVec3 landing = IntVec3.Invalid;
         float best = float.MinValue;
         if (distance <= WallRoute.MaxRange + 1.5f)
@@ -232,8 +269,9 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
     // wall can still make progress even when it leads away from the target.
     private IntVec3 TravelLanding(WallJumpSearch search, MapComponent_DeepSnow snow)
     {
-        using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, quarry,
-            TraverseParms.For(pawn, Danger.Deadly), peMode: PathEndMode.Touch);
+        bool approachingDoor = DoorStillClosed;
+        using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, approachingDoor ? doorApproach : quarry,
+            TraverseParms.For(pawn, Danger.Deadly), peMode: approachingDoor ? PathEndMode.OnCell : PathEndMode.Touch);
         if (!path.Found)
             return IntVec3.Invalid;
         IntVec3 best = IntVec3.Invalid;

@@ -63,6 +63,18 @@ internal readonly struct WallRoute
         return b != null && b is not Building_Door && (b.def.IsWall || b.def.building?.isNaturalRock == true);
     }
 
+    // Only the last cell can be a closed door. Keep ordinary jump, visibility
+    // and occupancy rules for every other cell and for both wall contacts.
+    internal static bool CanLand(Pawn pawn, Map map, IntVec3 cell)
+    {
+        if (!cell.InBounds(map))
+            return false;
+        if (cell.GetEdifice(map) is Building_Door { Open: false })
+            return !cell.Fogged(map) && !cell.Impassable(map) && cell.WalkableBy(map, pawn) &&
+                cell.Walkable(map) && cell.GetFirstPawn(map) == null;
+        return XueFlight.Free(cell, map) && JumpUtility.ValidJumpTarget(pawn, map, cell);
+    }
+
     // Landing evaluation needs only the first usable face. Route planning collects them all.
     internal static bool FindLaunchWalls(IntVec3 start, Pawn pawn, List<WallRoute> routes = null)
     {
@@ -125,8 +137,8 @@ internal readonly struct WallRoute
                 foreach (IntVec3 offset in GenAdj.AdjacentCells)
                 {
                     IntVec3 end = target.Position + offset;
-                    if (!Outward(normal, end - foot) || !XueFlight.Free(end, map) ||
-                        !XueStrike.InReach(pawn, end, target) || !JumpUtility.ValidJumpTarget(pawn, map, end) ||
+                    if (!Outward(normal, end - foot) || !CanLand(pawn, map, end) ||
+                        !XueStrike.InReach(pawn, end, target) ||
                         !GenSight.LineOfSight(foot, end, map, skipFirstCell: true))
                         continue;
                     float cost = walk + 0.25f * foot.DistanceTo(end) - (XueSnowVeil.Covered(snow, end) ? 1f : 0f);
@@ -156,8 +168,7 @@ internal sealed class WallJumpSearch
         start = pawn.Position;
     }
 
-    private bool CanLand(IntVec3 end) => end != start && XueFlight.Free(end, map) &&
-        JumpUtility.ValidJumpTarget(pawn, map, end);
+    private bool CanLand(IntVec3 end) => end != start && WallRoute.CanLand(pawn, map, end);
 
     private bool Clear(IntVec3 from, IntVec3 end) => GenSight.LineOfSight(from, end, map, skipFirstCell: true);
 
@@ -276,6 +287,9 @@ internal sealed class WallJumpSearch
 
 public sealed class XueJumpFlyer : XueFlight
 {
+    private static readonly AccessTools.FieldRef<Building_Door, bool> HoldOpen =
+        AccessTools.FieldRefAccess<Building_Door, bool>("holdOpenInt");
+
     private WallKick first, second;
     private IntVec3 end;
     private bool completed;
@@ -319,7 +333,23 @@ public sealed class XueJumpFlyer : XueFlight
             ground = Vector3.Lerp(first.Active ? route.Last.Contact : startVec, end.ToVector3Shifted(), t);
         }
 
-        if (!Position.CanBeSeenOverFast(Map) || Position.GetEdifice(Map) is Building_Door { Open: false })
+        if (Position.GetEdifice(Map) is Building_Door { Open: false } door)
+        {
+            if (Position != end || ticksFlying <= route.secondRelease)
+                return false;
+            // Interpolation enters the destination cell before the landing tick.
+            if (ticksFlying < route.Duration)
+                return true;
+            if (!WallRoute.CanLand(FlyingPawn, Map, end))
+                return false;
+            door.TakeDamage(new DamageInfo(DamageDefOf.Crush, 1f, instigator: FlyingPawn));
+            if (door.Spawned && !door.Destroyed)
+            {
+                HoldOpen(door) = true;
+                door.StartManualOpenBy(FlyingPawn);
+            }
+        }
+        if (!Position.CanBeSeenOverFast(Map))
             return false;
         if (Free(Position, Map))
             RememberLanding(Position);

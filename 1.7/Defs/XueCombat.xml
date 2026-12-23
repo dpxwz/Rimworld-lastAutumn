@@ -53,7 +53,7 @@
   <AbilityDef>
     <defName>LastAutumn_XueWallJump</defName>
     <label>wall jump</label>
-    <description>Jump up to 5 cells, then kick off walls or rock faces up to twice for up to 15 cells per kick. Landing zones show the fewest kicks needed: green for none, cyan for one, orange for two. Ties favor the fastest route. On landing, strike an adjacent enemy with the Ratkin dagger for up to 50% extra damage based on the final leap.</description>
+    <description>Jump up to 5 cells, then kick off walls or rock faces up to twice for up to 15 cells per kick. Landing zones show the fewest kicks needed: green for none, cyan for one, orange for two. Ties favor the fastest route. Landing on a closed door deals 1 damage, opens it and sets it to stay open. On landing, strike an adjacent enemy with the Ratkin dagger for up to 50% extra damage based on the final leap.</description>
     <iconPath>UI/Abilities/Skip</iconPath>
     <cooldownTicksRange>180</cooldownTicksRange>
     <jobDef>CastJump</jobDef>

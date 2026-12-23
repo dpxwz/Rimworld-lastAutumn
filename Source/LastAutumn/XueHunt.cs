@@ -77,6 +77,7 @@ public sealed partial class Hediff_EnhancedPhysique
             best = current;
         if (best.target != null)
             pawn.Map.GetComponent<MapComponent_XueHunt>()?.Track(this);
+        PlanDoorApproach(best.target);
         if (best.target == quarry)
             return false;
 
@@ -137,7 +138,9 @@ public sealed partial class Hediff_EnhancedPhysique
                     XueStrike.InReach(pawn, cell, target) && search.Best(cell, out _))
                     canJump = true;
             }
-            if (!adjacent && !canJump && !pawn.CanReach(target, PathEndMode.Touch, Danger.Deadly))
+            // Even while the jump recharges, a closed door need not cut off a hunt.
+            if (!adjacent && !canJump && !pawn.CanReach(target, PathEndMode.Touch, Danger.Deadly,
+                mode: jump != null ? TraverseMode.PassDoors : TraverseMode.ByPawn))
                 continue;
             results.Add(Rate(target, distance, canJump, covered, explain));
         }
