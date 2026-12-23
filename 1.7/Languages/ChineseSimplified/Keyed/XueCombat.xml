@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_XueCounter>格挡反击</LastAutumn_XueCounter>
+  <LastAutumn_DevXueAssault>一键触发 Boss 袭击（瑞莱茵 雪）</LastAutumn_DevXueAssault>
+  <LastAutumn_DevXueAssaultStarted>瑞莱茵 雪（{0}）已从地图边缘发起单人袭击。</LastAutumn_DevXueAssaultStarted>
+  <LastAutumn_DevXueNoEntry>未能在地图边缘找到通往基地的入场点。</LastAutumn_DevXueNoEntry>
+  <LastAutumn_DevXueNoEnemy>找不到可用于测试袭击的敌对派系。</LastAutumn_DevXueNoEnemy>
+  <LastAutumn_DevXueNoSpawn>未能生成瑞莱茵 雪。</LastAutumn_DevXueNoSpawn>
 </LanguageData>

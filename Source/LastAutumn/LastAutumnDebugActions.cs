@@ -4,6 +4,7 @@ using LudeonTK;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Verse.AI.Group;
 
 namespace LastAutumn;
 
@@ -441,6 +442,53 @@ internal static class LastAutumnDebugActions
                 action = () => ManageSnipersForDebug(command)
             });
         yield return snipers;
+
+        yield return new DebugActionNode("LastAutumn_TriggerXueAssault")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 21,
+            labelGetter = () => "LastAutumn_DevXueAssault".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerXueAssaultForDebug
+        };
+    }
+
+    private static void TriggerXueAssaultForDebug()
+    {
+        Map map = ResolveTargetMap();
+        if (map == null || !RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 cell, map, 0f,
+                extraValidator: c => c.GetFirstPawn(map) == null))
+        {
+            Messages.Message("LastAutumn_DevXueNoEntry".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        // Keep friendly rebel relations intact when testing outside the hostile route.
+        Faction attackers = LastAutumnCampaign.FindRebelFaction();
+        if (attackers?.HostileTo(Faction.OfPlayer) != true)
+            attackers = Faction.OfAncientsHostile;
+        if (attackers?.HostileTo(Faction.OfPlayer) != true)
+        {
+            Messages.Message("LastAutumn_DevXueNoEnemy".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        Pawn xue = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+            LastAutumnDefs.LastAutumn_RebelXue, faction: attackers, tile: map.Tile,
+            allowDowned: false, mustBeCapableOfViolence: true, developmentalStages: DevelopmentalStage.Adult));
+        if (xue == null)
+        {
+            Messages.Message("LastAutumn_DevXueNoSpawn".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        GenSpawn.Spawn(xue, cell, map, Rot4.FromAngleFlat((map.Center - cell).AngleFlat));
+        var team = new List<Pawn> { xue };
+        TravelWarmth.Equip(map, team, caravan: false);
+        LordMaker.MakeNewLord(attackers, new LordJob_AssaultColony(attackers,
+            canKidnap: false, canTimeoutOrFlee: false, canSteal: false), map, team);
+        Messages.Message("LastAutumn_DevXueAssaultStarted".Translate(attackers.Name), xue,
+            MessageTypeDefOf.ThreatBig, historical: false);
     }
 
     private static void TriggerSnipersForDebug(int count)
