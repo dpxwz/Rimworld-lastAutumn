@@ -6,7 +6,7 @@ namespace LastAutumn;
 
 // Only this hediff runs the tactical selector. Normal combat jobs still handle walking,
 // ordinary dagger attacks, and target acquisition outside the ability envelope.
-public sealed class Hediff_EnhancedPhysique : Hediff
+public sealed partial class Hediff_EnhancedPhysique : Hediff
 {
     private int nextWallSearch;
 
@@ -21,6 +21,7 @@ public sealed class Hediff_EnhancedPhysique : Hediff
     public override void PostTick()
     {
         base.PostTick();
+        ResolveCounter();
         XueSnowVeil.Update(pawn);
         if (!pawn.Spawned || pawn.Downed || pawn.Dead || pawn.Faction == null || pawn.IsPlayerControlled ||
             !pawn.Faction.HostileTo(Faction.OfPlayer) || pawn.IsPrisoner || pawn.InMentalState ||

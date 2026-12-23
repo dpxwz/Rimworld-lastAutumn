@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_EnhancedPhysique.label>强化体质</LastAutumn_EnhancedPhysique.label>
-  <LastAutumn_EnhancedPhysique.description>强化的肌肉和免疫系统让她跑得更快，近战时出手更重，也能更快抵御感染。她能在深厚或极厚的积雪中隐形。清醒且未倒地、未眩晕时，她有90%的概率将命中的普通子弹弹回射手。爆炸物无法弹反。她随身携带EMP手雷、破片手雷和闪光弹。</LastAutumn_EnhancedPhysique.description>
+  <LastAutumn_EnhancedPhysique.description>强化的肌肉和免疫系统让她跑得更快，近战时出手更重，也能更快抵御感染。她能在深厚或极厚的积雪中隐形，随身携带EMP手雷、破片手雷和闪光弹。\n\n清醒且未倒地、未眩晕时，她有90%的概率将命中的普通子弹弹回射手。爆炸物无法弹反。\n\n在相同条件下，每次受到近战攻击时，无论对方能否命中，她都有1/3的概率触发格挡反击，挡下此次攻击并将攻击者短距离击退。成功后冷却10秒。</LastAutumn_EnhancedPhysique.description>
   <LastAutumn_XueSnowVeil.label>深雪隐形</LastAutumn_XueSnowVeil.label>
   <LastAutumn_XueSnowVeil.description>深雪遮住了她的身影，敌人无法直接瞄准她。离开深雪或积雪被清除后显形。爆炸仍能伤到她。</LastAutumn_XueSnowVeil.description>
   <LastAutumn_XueSnowVeilPlayer.label>深雪隐形</LastAutumn_XueSnowVeilPlayer.label>

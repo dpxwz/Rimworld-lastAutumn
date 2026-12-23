@@ -20,7 +20,7 @@
       <li>LastAutumn_XueFlashbang</li>
     </abilities>
     <label>enhanced physique</label>
-    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly. Deep or extreme snow conceals her. While conscious and able to act, she has a 90% chance to deflect incoming bullets back at the shooter. Explosives cannot be deflected. She carries EMP grenades, frag grenades and flashbangs.</description>
+    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly. Deep or extreme snow conceals her. She carries EMP grenades, frag grenades and flashbangs.\n\nWhile awake, standing and unstunned, she has a 90% chance to deflect incoming bullets back at the shooter. Explosives cannot be deflected.\n\nUnder the same conditions, each incoming melee swing has a 1 in 3 chance to trigger a riposte, even if it would have missed. She blocks the attack and knocks the attacker back a short distance. Riposte then goes on cooldown for 10 seconds.</description>
     <stages>
       <li>
         <statOffsets>
