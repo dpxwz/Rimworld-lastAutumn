@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_Bullet_RebelInvertedSMG.label>起义军冲锋枪弹</LastAutumn_Bullet_RebelInvertedSMG.label>
+  <LastAutumn_RebelInvertedSMG.label>起义军倒悬冲锋枪</LastAutumn_RebelInvertedSMG.label>
+  <LastAutumn_RebelInvertedSMG.description>结构彻底上下倒置的地下兵工厂冲锋枪：枪管贴在整枪最底沿以压低枪口上跳，弯弹匣斜插在机匣顶部以便极寒下托弹簧变脆时仍能靠重力供弹，扳机则被改成适配厚棉手套的全掌刹车压杆。造价比原版重型冲锋枪便宜不少，但顶置弹匣遮挡瞄线且做工粗糙，射程与威力都稍逊一筹。</LastAutumn_RebelInvertedSMG.description>
+  <LastAutumn_RebelInvertedSMG.tools.0.label>枪托</LastAutumn_RebelInvertedSMG.tools.0.label>
+  <LastAutumn_RebelInvertedSMG.tools.1.label>枪管</LastAutumn_RebelInvertedSMG.tools.1.label>
+
+  <LastAutumn_Bullet_RebelClockworkCarbine.label>起义军卡宾枪弹</LastAutumn_Bullet_RebelClockworkCarbine.label>
+  <LastAutumn_RebelClockworkCarbine.label>起义军发条卡宾枪</LastAutumn_RebelClockworkCarbine.label>
+  <LastAutumn_RebelClockworkCarbine.description>在机匣侧面硬焊了一套巨型黄铜钟表发条盒与上弦钥匙的紧凑型游击卡宾枪。由于自制发射药在零下严寒中燃速暴跌、极易半退壳卡死，设计师干脆让预先拧满的发条强行暴力抽壳与推弹。造价低廉、易于量产，但短枪管和低压自制弹药使其射程与单发威力明显弱于制式突击步枪。</LastAutumn_RebelClockworkCarbine.description>
+  <LastAutumn_RebelClockworkCarbine.tools.0.label>枪托</LastAutumn_RebelClockworkCarbine.tools.0.label>
+  <LastAutumn_RebelClockworkCarbine.tools.1.label>枪管</LastAutumn_RebelClockworkCarbine.tools.1.label>
+
+  <LastAutumn_Bullet_RebelPulleyRifle.label>起义军滑轮步枪弹</LastAutumn_Bullet_RebelPulleyRifle.label>
+  <LastAutumn_RebelPulleyRifle.label>起义军滑轮步枪</LastAutumn_RebelPulleyRifle.label>
+  <LastAutumn_RebelPulleyRifle.description>地下车床精度不足以把延迟后坐机构塞进封闭机匣，设计师便索性将黄铜滑轮与绷紧钢丝明装在机匣外侧。浮置枪管能在后坐力传到肩膀前打出紧凑的二连发点射，是制式突击步枪的廉价替代品，但持续火力与精度略逊于原版突击步枪。</LastAutumn_RebelPulleyRifle.description>
+  <LastAutumn_RebelPulleyRifle.tools.0.label>枪托</LastAutumn_RebelPulleyRifle.tools.0.label>
+  <LastAutumn_RebelPulleyRifle.tools.1.label>枪管</LastAutumn_RebelPulleyRifle.tools.1.label>
+
+  <LastAutumn_Bullet_RebelBlowForwardShotgun.label>起义军霰弹</LastAutumn_Bullet_RebelBlowForwardShotgun.label>
+  <LastAutumn_RebelBlowForwardShotgun.label>起义军吹前式霰弹枪</LastAutumn_RebelBlowForwardShotgun.label>
+  <LastAutumn_RebelBlowForwardShotgun.description>反其道而行之的吹前式弹匣霰弹枪：没有传统枪机，枪尾是一块焊死的实心铸铁，开火时靠重型霰弹的膛内摩擦力把整根枪管沿着双盘簧导轨硬生生往前“拽”出去完成抛壳与二连发循环。省去了脆弱的导气机构，造价远低于自动霰弹枪，但粗暴的往复震动与更短的点射数使其近战爆发略逊一筹。</LastAutumn_RebelBlowForwardShotgun.description>
+  <LastAutumn_RebelBlowForwardShotgun.tools.0.label>枪托</LastAutumn_RebelBlowForwardShotgun.tools.0.label>
+  <LastAutumn_RebelBlowForwardShotgun.tools.1.label>枪管</LastAutumn_RebelBlowForwardShotgun.tools.1.label>
+
+  <LastAutumn_Bullet_RebelHopperLMG.label>起义军轻机枪弹</LastAutumn_Bullet_RebelHopperLMG.label>
+  <LastAutumn_RebelHopperLMG.label>起义军弹塔轻机枪</LastAutumn_RebelHopperLMG.label>
+  <LastAutumn_RebelHopperLMG.description>专为游击队后勤设计的极寒轻机枪。机匣上方矗立着一座带视窗的密封黄铜立式弹塔，可直接塞入步兵随身携带的五发步枪桥夹；前端则裹着防冻保温油套，防止零下严寒中的冷脆枪管在连发时直接炸裂。造价低于原版轻机枪，但受限于五发点射、偏重与较差精度，整体压制力稍逊一筹。</LastAutumn_RebelHopperLMG.description>
+  <LastAutumn_RebelHopperLMG.tools.0.label>枪托</LastAutumn_RebelHopperLMG.tools.0.label>
+  <LastAutumn_RebelHopperLMG.tools.1.label>枪管</LastAutumn_RebelHopperLMG.tools.1.label>
+
+  <LastAutumn_Bullet_RebelDavisRifle.label>起义军配重穿甲弹</LastAutumn_Bullet_RebelDavisRifle.label>
+  <LastAutumn_RebelDavisRifle.label>起义军戴维斯步枪</LastAutumn_RebelDavisRifle.label>
+  <LastAutumn_RebelDavisRifle.description>借鉴戴维斯双端炮原理打造的纯机械无后坐力反工事步枪。正中为红漆旋转炮闩，击发时向前射出重型穿甲弹，同时从后方喇叭口喷出等重的廉价煤渣配重以抵消后坐力。加工成本远低于精密狙击步枪且单发穿甲颇具威胁，但仅靠机械瞄具、枪身沉重且双端装填缓慢，射程与精度都明显不如狙击步枪。</LastAutumn_RebelDavisRifle.description>
+  <LastAutumn_RebelDavisRifle.tools.0.label>尾喷管</LastAutumn_RebelDavisRifle.tools.0.label>
+  <LastAutumn_RebelDavisRifle.tools.1.label>枪管</LastAutumn_RebelDavisRifle.tools.1.label>
+</LanguageData>

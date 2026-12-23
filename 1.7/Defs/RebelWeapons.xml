@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>LastAutumn_RebelWeapons</defName>
+    <label>rebel weapons</label>
+    <description>Decode underground Ratkin Rebel Army workshop blueprints to machine six unconventional, low-cost cold-weather firearms at a machining table.</description>
+    <tab>LastAutumn_Research</tab>
+    <prerequisites>
+      <li>Gunsmithing</li>
+    </prerequisites>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX>
+    <researchViewY>4</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- ==================== 1. Rebel Inverted SMG (budget Heavy SMG) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_Bullet_RebelInvertedSMG</defName>
+    <label>rebel SMG bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <speed>46</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>LastAutumn_RebelInvertedSMG</defName>
+    <label>rebel inverted SMG</label>
+    <description>An eccentric underground rebel submachine gun built upside down: the barrel sits flush along the bottom edge to tame muzzle climb, the curved magazine feeds downward from the top so gravity still helps when springs stiffen in extreme cold, and a full-palm squeeze lever replaces the trigger for thick winter mittens. Cheaper to stamp than a standard heavy SMG, though the obstructed sightline and rough finish cost it range and punch.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/RebelInvertedSMG</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_SMG</soundInteract>
+    <weaponClasses>
+      <li>ShortShots</li>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>LastAutumn_RebelWeapon</li>
+      <li>LastAutumn_RebelSMG</li>
+    </weaponTags>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_RebelWeapons</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>431</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>17000</WorkToMake>
+      <Mass>3.1</Mass>
+      <AccuracyTouch>0.84</AccuracyTouch>
+      <AccuracyShort>0.62</AccuracyShort>
+      <AccuracyMedium>0.32</AccuracyMedium>
+      <AccuracyLong>0.16</AccuracyLong>
+      <RangedWeapon_Cooldown>1.70</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_Bullet_RebelInvertedSMG</defaultProjectile>
+        <warmupTime>0.95</warmupTime>
+        <range>20.9</range>
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>11</ticksBetweenBurstShots>
+        <soundCast>Shot_HeavySMG</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 2. Rebel Clockwork Carbine (budget general-purpose carbine) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_Bullet_RebelClockworkCarbine</defName>
+    <label>rebel carbine bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <speed>62</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>LastAutumn_RebelClockworkCarbine</defName>
+    <label>rebel clockwork carbine</label>
+    <description>A compact underground carbine fitted with an oversized brass mainspring drum and wind-up key bolted to the receiver. Because homemade propellant burns sluggishly in sub-zero air, the pre-wound clockwork drive mechanically rips spent casings out and rams the next round home. Cheap and easy to turn out in bulk, though its short barrel and low-pressure ammunition leave it noticeably weaker than a true assault rifle.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/RebelClockworkCarbine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_SMG</soundInteract>
+    <weaponClasses>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>LastAutumn_RebelWeapon</li>
+      <li>LastAutumn_RebelCarbine</li>
+    </weaponTags>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_RebelWeapons</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>432</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>15000</WorkToMake>
+      <Mass>3.0</Mass>
+      <AccuracyTouch>0.62</AccuracyTouch>
+      <AccuracyShort>0.68</AccuracyShort>
+      <AccuracyMedium>0.56</AccuracyMedium>
+      <AccuracyLong>0.40</AccuracyLong>
+      <RangedWeapon_Cooldown>1.60</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_Bullet_RebelClockworkCarbine</defaultProjectile>
+        <warmupTime>0.95</warmupTime>
+        <range>25.9</range>
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 3. Rebel Pulley Rifle (budget Assault Rifle, 2-round hyperburst) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_Bullet_RebelPulleyRifle</defName>
+    <label>rebel pulley rifle bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>13</damageAmountBase>
+      <stoppingPower>0.8</stoppingPower>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>LastAutumn_RebelPulleyRifle</defName>
+    <label>rebel pulley rifle</label>
+    <description>A workshop-built delayed-recoil burst rifle whose exposed brass pulley and steel drive cable ride outside the receiver because the underground lathes lacked the tolerance to fit them inside. Its reciprocating barrel fires a snappy two-round burst before recoil hits the shoulder, making it a frugal substitute for a standard assault rifle with slightly lower sustained output and accuracy.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/RebelPulleyRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>LastAutumn_RebelWeapon</li>
+      <li>LastAutumn_RebelRifle</li>
+    </weaponTags>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_RebelWeapons</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>433</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>26000</WorkToMake>
+      <Mass>3.7</Mass>
+      <AccuracyTouch>0.54</AccuracyTouch>
+      <AccuracyShort>0.68</AccuracyShort>
+      <AccuracyMedium>0.64</AccuracyMedium>
+      <AccuracyLong>0.50</AccuracyLong>
+      <RangedWeapon_Cooldown>1.65</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_Bullet_RebelPulleyRifle</defaultProjectile>
+        <warmupTime>1.05</warmupTime>
+        <range>29.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 4. Rebel Blow-Forward Shotgun (budget Chain Shotgun) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_Bullet_RebelBlowForwardShotgun</defName>
+    <label>rebel shotgun blast</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Shotgun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>16</damageAmountBase>
+      <stoppingPower>2.5</stoppingPower>
+      <armorPenetrationBase>0.14</armorPenetrationBase>
+      <speed>52</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>LastAutumn_RebelBlowForwardShotgun</defName>
+    <label>rebel blow-forward shotgun</label>
+    <description>A brutally simplified magazine-fed combat shotgun with a solid cast-iron breech and no conventional bolt. Firing relies on barrel friction from heavy shot to yank the entire barrel forward along twin spring-wrapped rails, cycling two-round bursts without delicate gas ports. Much cheaper than a chain shotgun, but heavier cycling vibration and shorter bursts leave it less devastating.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/RebelBlowForwardShotgun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Shotgun</soundInteract>
+    <weaponClasses>
+      <li>ShortShots</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>LastAutumn_RebelWeapon</li>
+      <li>LastAutumn_RebelShotgun</li>
+    </weaponTags>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_RebelWeapons</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>434</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>19000</WorkToMake>
+      <Mass>4.3</Mass>
+      <AccuracyTouch>0.58</AccuracyTouch>
+      <AccuracyShort>0.62</AccuracyShort>
+      <AccuracyMedium>0.50</AccuracyMedium>
+      <AccuracyLong>0.38</AccuracyLong>
+      <RangedWeapon_Cooldown>1.45</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_Bullet_RebelBlowForwardShotgun</defaultProjectile>
+        <warmupTime>1.15</warmupTime>
+        <range>12.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <soundCast>Shot_Shotgun</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 5. Rebel Hopper LMG (budget LMG, 5-round stripper-clip bursts) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_Bullet_RebelHopperLMG</defName>
+    <label>rebel LMG bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <stoppingPower>1</stoppingPower>
+      <speed>45</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>LastAutumn_RebelHopperLMG</defName>
+    <label>rebel hopper LMG</label>
+    <description>A squad light machine gun adapted for partisan logistics. Its sealed brass feed tower accepts stacks of ordinary five-round rifle stripper clips instead of scarce machine-gun belts, while a bulky antifreeze-filled thermal sleeve keeps the frozen barrel from shattering under rapid fire. Cheaper to build than a standard LMG, though its five-round bursts, bulk, and rough accuracy limit its firepower.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/RebelHopperLMG</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>LastAutumn_RebelWeapon</li>
+      <li>LastAutumn_RebelLMG</li>
+    </weaponTags>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_RebelWeapons</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>435</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>23000</WorkToMake>
+      <Mass>8.8</Mass>
+      <AccuracyTouch>0.36</AccuracyTouch>
+      <AccuracyShort>0.44</AccuracyShort>
+      <AccuracyMedium>0.32</AccuracyMedium>
+      <AccuracyLong>0.23</AccuracyLong>
+      <RangedWeapon_Cooldown>1.65</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_Bullet_RebelHopperLMG</defaultProjectile>
+        <warmupTime>1.9</warmupTime>
+        <range>24.9</range>
+        <burstShotCount>5</burstShotCount>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <soundCast>Shot_Minigun</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 6. Rebel Davis Rifle (budget Sniper / Anti-Materiel Rifle) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LastAutumn_Bullet_RebelDavisRifle</defName>
+    <label>rebel countermass rifle slug</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>26</damageAmountBase>
+      <armorPenetrationBase>0.42</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>90</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>LastAutumn_RebelDavisRifle</defName>
+    <label>rebel Davis rifle</label>
+    <description>A double-ended recoilless anti-fortification rifle inspired by the classic Davis gun. A heavy crimson rotating breech sits at the center: firing launches an armor-piercing slug forward while simultaneously blasting an equal weight of cheap coal-slag countermass out the flared rear cone to cancel recoil. Much cheaper to machine than a precision sniper rifle and hits hard, but iron sights, high weight, and slow twin-end reloading leave it noticeably clunkier and less accurate.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/RebelDavisRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>LastAutumn_RebelWeapon</li>
+      <li>LastAutumn_RebelHeavyRifle</li>
+    </weaponTags>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_RebelWeapons</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>436</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>28000</WorkToMake>
+      <Mass>6.2</Mass>
+      <AccuracyTouch>0.42</AccuracyTouch>
+      <AccuracyShort>0.62</AccuracyShort>
+      <AccuracyMedium>0.78</AccuracyMedium>
+      <AccuracyLong>0.76</AccuracyLong>
+      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>LastAutumn_Bullet_RebelDavisRifle</defaultProjectile>
+        <warmupTime>3.6</warmupTime>
+        <range>39.9</range>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>11</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>tail cone</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+</Defs>
