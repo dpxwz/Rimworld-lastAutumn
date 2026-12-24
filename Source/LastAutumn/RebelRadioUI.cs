@@ -999,6 +999,29 @@ public sealed class Dialog_RebelRadio : Window
 
             ShowIntelAnalysisMenu(echoCommand: false);
         }, disabledReason: ch00Disabled);
+
+        const int cost = LastAutumnRebelIntel.OutpostIntelCost;
+        const int days = LastAutumnRebelIntel.OutpostDays;
+        string label = "LastAutumn_OutpostOption".Translate(cost, days);
+        string disabled = intel.RebelIntel < cost ? "LastAutumn_NoIntel".Translate().ToString() : null;
+        AddOption(groupId, label, () =>
+        {
+            if (LastAutumnCampaign.RebelsAreHostile)
+                return;
+
+            if (intel.TryLocateKingdomOutpost(radioComp?.parent?.Map))
+            {
+                SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                AddRx("LastAutumn_OutpostLocated".Translate(cost, days), TextTone.Success);
+            }
+            else
+            {
+                SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                AddSystem((intel.RebelIntel < cost ? "LastAutumn_NoIntel" : "LastAutumn_OutpostUnavailable").Translate(),
+                    TextTone.Warning);
+            }
+            ShowIntelAnalysisMenu(echoCommand: false);
+        }, disabledReason: disabled);
     }
 
     private void AddOption(int groupId, string label, Action onClick, TextTone tone = TextTone.Normal, string disabledReason = null)

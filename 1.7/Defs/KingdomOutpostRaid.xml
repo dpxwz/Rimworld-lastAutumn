@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_KingdomOutpostRaid</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <successHistoryEvent MayRequire="Ludeon.RimWorld.Ideology">Raided_BanditCamp</successHistoryEvent>
+    <root Class="LastAutumn.QuestNode_KingdomOutpostRaid"/>
+  </QuestScriptDef>
+
+  <SitePartDef ParentName="Outpost">
+    <defName>LastAutumn_KingdomOutpost</defName>
+    <label>Kingdom outpost</label>
+    <description>A fortified Ratkin Kingdom outpost. The garrison guards a warehouse of military supplies.</description>
+    <approachOrderString>Attack {0}</approachOrderString>
+    <approachingReportString>Attacking {0}.</approachingReportString>
+    <arrivedLetter>The Kingdom garrison is defending the warehouse. Watch for traps and automatic turrets.</arrivedLetter>
+    <tags Inherit="False">
+      <li>LastAutumn_KingdomOutpost</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_KingdomOutpostLayout</defName>
+    <linkWithSite>LastAutumn_KingdomOutpost</linkWithSite>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_KingdomOutpost">
+      <layouts>
+        <li>LastAutumn_KingdomCrossroadsPrefab</li>
+        <li>LastAutumn_KingdomCheckpointPrefab</li>
+        <li>LastAutumn_KingdomRedoubtPrefab</li>
+        <li>LastAutumn_KingdomDrillYardPrefab</li>
+        <li>LastAutumn_KingdomCitadelPrefab</li>
+      </layouts>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_KingdomOutpostPower</defName>
+    <linkWithSite>LastAutumn_KingdomOutpost</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power">
+      <canSpawnBatteries>false</canSpawnBatteries>
+      <canSpawnPowerGenerators>false</canSpawnPowerGenerators>
+    </genStep>
+  </GenStepDef>
+</Defs>

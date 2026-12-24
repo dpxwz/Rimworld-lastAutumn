@@ -97,6 +97,41 @@ class Sites(unittest.TestCase):
         self.assertEqual(len(cells(transfer,"LastAutumn_OutpostKingdomRadio")), 1)
         self.assertEqual(len(cells(self.prefabs["BorderWeatherStation"],"LastAutumn_WeatherMonitoringDevice")), 1)
 
+    def test_kingdom_outposts(self):
+        raid = ET.parse(DEFS / "KingdomOutpostRaid.xml")
+        layouts = [n.text for n in raid.findall("GenStepDef/genStep/layouts/li")]
+        self.assertEqual(len(layouts), 5)
+        self.assertEqual(len(set(layouts)), 5)
+        for name in layouts:
+            with self.subTest(name=name):
+                path = DEFS / "MapPrefabs" / (name.removeprefix("LastAutumn_") + ".xml")
+                prefab = ET.parse(path).find("PrefabDef")
+                self.assertEqual(prefab.findtext("defName"), name)
+                _, buildings, _, errors = layout(prefab, self.defs)
+                self.assertFalse(errors, errors)
+                w, h = numbers(prefab.findtext("size"))
+                self.assertGreater(min(w, h), 16)
+                field = {(x,z) for x in range(-1,w+1) for z in range(-1,h+1)}
+                doors = cells(prefab, "Door")
+                outside = flood((-1,-1), field - cells(prefab, "Wall") - doors)
+                reachable = flood((-1,-1), (field - buildings.keys()) | doors)
+                self.assertTrue(doors <= reachable)
+                x, z, end_x, end_z = numbers(prefab.findtext("modExtensions/li/area"))
+                stock = {(i,j) for i in range(x,end_x+1) for j in range(z,end_z+1)}
+                self.assertGreaterEqual(len(stock), 14)
+                self.assertTrue(stock <= reachable - outside - doors)
+                turrets = cells(prefab, "Turret_MiniTurret")
+                self.assertGreaterEqual(len(turrets), 4)
+                self.assertTrue(turrets <= outside)
+                self.assertTrue(cells(prefab, "TrapSpike"))
+                self.assertTrue(cells(prefab, "Sandbags") and cells(prefab, "Barricade"))
+                generator = {p for p, tag in buildings.items() if tag == "ChemfuelPoweredGenerator"}
+                wires = cells(prefab, "PowerConduit")
+                # A 1 kW generator drops to 200 W in the late ice age. Each mini-turret needs 80 W.
+                self.assertGreaterEqual(200 * len(cells(prefab, "ChemfuelPoweredGenerator")), 80 * len(turrets))
+                self.assertTrue(generator and generator.isdisjoint(wires))
+                self.assertTrue(turrets <= flood(next(iter(generator)), generator | wires))
+
     def test_dispatch_office(self):
         prefab = self.prefabs["TransferStation"]
         floor, buildings, _, _ = layout(prefab, self.defs)

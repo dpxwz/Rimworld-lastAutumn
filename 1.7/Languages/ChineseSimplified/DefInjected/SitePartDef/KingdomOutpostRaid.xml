@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_KingdomOutpost.label>王国据点</LastAutumn_KingdomOutpost.label>
+  <LastAutumn_KingdomOutpost.description>鼠族王国的一处设防据点。驻军守卫着一座军需仓库。</LastAutumn_KingdomOutpost.description>
+  <LastAutumn_KingdomOutpost.approachOrderString>进攻{0}</LastAutumn_KingdomOutpost.approachOrderString>
+  <LastAutumn_KingdomOutpost.approachingReportString>正在进攻{0}。</LastAutumn_KingdomOutpost.approachingReportString>
+  <LastAutumn_KingdomOutpost.arrivedLetter>王国驻军正守卫着军需仓库。小心陷阱和自动炮塔。</LastAutumn_KingdomOutpost.arrivedLetter>
+</LanguageData>
