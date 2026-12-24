@@ -1,32 +1,30 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
-using Verse.Sound;
 
 namespace LastAutumn;
 
-public sealed class Building_VaultDoor : Building_Door
+public sealed partial class Building_VaultDoor : Building_Door
 {
     internal const float ForceBreachWorkTotal = 1800f;
-
-    private static readonly AccessTools.FieldRef<Building_Door, bool> HoldOpenField =
-        AccessTools.FieldRefAccess<Building_Door, bool>("holdOpenInt");
 
     private bool isLocked = true;
     private bool forceBreachEnabled;
     private float breachWorkDone;
-    private IntVec3 innerRoomCell = IntVec3.Invalid;
 
     public bool IsLocked => isLocked;
     public bool ForceBreachEnabled => forceBreachEnabled;
     public float BreachProgress => ForceBreachWorkTotal <= 0f ? 1f : Mathf.Clamp01(breachWorkDone / ForceBreachWorkTotal);
 
-    internal void SetInnerRoomCell(IntVec3 cell) => innerRoomCell = cell;
+    protected override void DoorOpen(int ticksToClose = 110)
+    {
+        if (!isLocked)
+            base.DoorOpen(ticksToClose);
+    }
 
     public override bool PawnCanOpen(Pawn p)
     {
@@ -51,28 +49,26 @@ public sealed class Building_VaultDoor : Building_Door
             yield return g;
     }
 
-    internal void UnlockByAuth()
+    internal void UnlockByAuth() => Unlock("LastAutumn_VaultDoorUnlockedMsg");
+
+    private void Unlock(string messageKey)
     {
         if (!isLocked)
             return;
 
         isLocked = false;
         forceBreachEnabled = false;
-        OpenAndHoldForever();
-
-        if (Spawned && Map != null)
-        {
-            UnfogInteriorOn(Map, Position);
-            SoundDefOf.Door_OpenPowered.PlayOneShot(new TargetInfo(Position, Map));
-            Messages.Message("LastAutumn_VaultDoorUnlockedMsg".Translate(), this, MessageTypeDefOf.PositiveEvent);
-        }
-    }
-
-    internal void EnableForceBreach()
-    {
-        if (!isLocked)
+        holdOpenInt = true;
+        if (!Spawned)
             return;
-        forceBreachEnabled = true;
+
+        DoorOpen();
+
+        // Only reveal the entry room. Interior doors keep the next rooms fogged.
+        IntVec3 entry = Position + IntVec3.North;
+        if (entry.InBounds(Map) && entry.Fogged(Map))
+            FloodFillerFog.FloodUnfog(entry, Map);
+        Messages.Message(messageKey.Translate(), this, MessageTypeDefOf.PositiveEvent);
     }
 
     internal bool DoBreachWork(Pawn worker, int ticks)
@@ -85,51 +81,8 @@ public sealed class Building_VaultDoor : Building_Door
         if (breachWorkDone < ForceBreachWorkTotal)
             return false;
 
-        breachWorkDone = ForceBreachWorkTotal;
-        isLocked = false;
-        forceBreachEnabled = false;
-        OpenAndHoldForever();
-
-        if (Spawned && Map != null)
-        {
-            UnfogInteriorOn(Map, Position);
-            SoundDefOf.Building_Complete.PlayOneShot(new TargetInfo(Position, Map));
-            Messages.Message("LastAutumn_VaultDoorBreachedMsg".Translate(), this, MessageTypeDefOf.PositiveEvent);
-        }
+        Unlock("LastAutumn_VaultDoorBreachedMsg");
         return true;
-    }
-
-    private void OpenAndHoldForever()
-    {
-        HoldOpenField(this) = true;
-        DoorOpen(int.MaxValue);
-    }
-
-    private void UnfogInteriorOn(Map map, IntVec3 doorPos)
-    {
-        if (map == null)
-            return;
-
-        IntVec3 target = innerRoomCell.IsValid ? innerRoomCell : doorPos + IntVec3.North;
-        if (target.InBounds(map) && target.Fogged(map))
-            FloodFillerFog.FloodUnfog(target, map);
-
-        for (int i = 0; i < 4; i++)
-        {
-            IntVec3 adj = doorPos + GenAdj.CardinalDirections[i];
-            if (adj.InBounds(map) && adj.Fogged(map))
-                FloodFillerFog.FloodUnfog(adj, map);
-        }
-    }
-
-    public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
-    {
-        Map prevMap = Map;
-        IntVec3 prevPos = Position;
-        base.Destroy(mode);
-
-        if (mode != DestroyMode.Vanish && prevMap != null)
-            UnfogInteriorOn(prevMap, prevPos);
     }
 
     public override string GetInspectString()
@@ -152,7 +105,7 @@ public sealed class Building_VaultDoor : Building_Door
             }
             else
             {
-                sb.Append("LastAutumn_VaultDoorInspectLocked".Translate());
+                sb.Append("LastAutumn_VaultDoorInspectLocked".Translate(RemainingAttempts, MaxAuthAttempts));
             }
         }
         else
@@ -169,11 +122,14 @@ public sealed class Building_VaultDoor : Building_Door
         Scribe_Values.Look(ref isLocked, "isLocked", true);
         Scribe_Values.Look(ref forceBreachEnabled, "forceBreachEnabled", false);
         Scribe_Values.Look(ref breachWorkDone, "breachWorkDone", 0f);
-        Scribe_Values.Look(ref innerRoomCell, "innerRoomCell", IntVec3.Invalid);
+        Scribe_Collections.Look(ref targetStates, "targetStates", LookMode.Value);
+        Scribe_Collections.Look(ref trialStates, "trialStates", LookMode.Value);
+        Scribe_Values.Look(ref attemptsUsed, "attemptsUsed");
+        Scribe_Values.Look(ref diagnosedMask, "diagnosedMask");
     }
 }
 
-public sealed class FloatMenuOptionProvider_ForceBreachVaultDoor : FloatMenuOptionProvider
+public sealed class FloatMenuOptionProvider_VaultDoor : FloatMenuOptionProvider
 {
     protected override bool Drafted => true;
     protected override bool Undrafted => true;
@@ -182,23 +138,25 @@ public sealed class FloatMenuOptionProvider_ForceBreachVaultDoor : FloatMenuOpti
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         Pawn pawn = context.FirstSelectedPawn;
-        if (clickedThing is not Building_VaultDoor { IsLocked: true, ForceBreachEnabled: true } door ||
+        if (clickedThing is not Building_VaultDoor { IsLocked: true } door ||
             !door.Spawned || pawn == null || !pawn.IsColonistPlayerControlled)
         {
             return null;
         }
 
-        string label = "LastAutumn_VaultDoorOptForceBreach".Translate();
+        JobDef jobDef = door.ForceBreachEnabled
+            ? LastAutumnDefs.LastAutumn_ForceBreachVaultDoor
+            : LastAutumnDefs.LastAutumn_OperateVaultTerminal;
+        string label = door.ForceBreachEnabled
+            ? "LastAutumn_VaultDoorOptForceBreach".Translate()
+            : "LastAutumn_VaultDoorOptAuthenticate".Translate();
         if (!pawn.CanReach(door, PathEndMode.Touch, Danger.Deadly))
             return new FloatMenuOption(label + ": " + "NoPath".Translate(), null);
 
         return FloatMenuUtility.DecoratePrioritizedTask(
             new FloatMenuOption(label, () =>
             {
-                JobDef jobDef = LastAutumnDefs.LastAutumn_ForceBreachVaultDoor
-                    ?? DefDatabase<JobDef>.GetNamedSilentFail("LastAutumn_ForceBreachVaultDoor");
-                if (jobDef != null)
-                    pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(jobDef, door), JobTag.Misc);
+                pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(jobDef, door), JobTag.Misc);
             }),
             pawn,
             door);

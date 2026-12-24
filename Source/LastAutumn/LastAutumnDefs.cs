@@ -302,7 +302,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_SubterraneanTunnelSpawner;
     public static WorldObjectDef LastAutumn_DecoderBlueprintVaultSite;
     public static SitePartDef LastAutumn_DecoderBlueprintVault;
-    public static PrefabDef LastAutumn_DecoderVaultPlaceholderPrefab;
+    public static PrefabDef LastAutumn_DecoderVaultPrefab;
     public static ThingDef LastAutumn_VaultWall;
     public static ThingDef LastAutumn_VaultDoor;
     public static ThingDef LastAutumn_VaultAuthTerminal;

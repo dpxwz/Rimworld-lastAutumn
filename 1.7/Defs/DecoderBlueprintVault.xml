@@ -10,7 +10,7 @@
   <SitePartDef>
     <defName>LastAutumn_DecoderBlueprintVault</defName>
     <label>Royal Academy protocol vault</label>
-    <description>A sealed cold-storage bunker maintained by the Royal Academy of Engineering. Intelligence indicates an energy tower decoder techprint is locked inside behind an encrypted pulse-authentication door.</description>
+    <description>An underground Royal Academy warehouse. Access the pulse lock on the south door, then search the northern archive for the energy tower decoder techprint. Automated turrets and traps still guard the aisles.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <considerEnteringAsAttack>false</considerEnteringAsAttack>
@@ -49,60 +49,65 @@
     </preventsGenSteps>
   </GenStepDef>
 
-  <!-- Placeholder reinforced vault wall (high HP, non-flammable, non-buildable). -->
   <ThingDef ParentName="Wall">
     <defName>LastAutumn_VaultWall</defName>
     <label>reinforced vault wall</label>
-    <description>A heavy blast-rated steel wall enclosing a Royal Academy cold-storage protocol vault.</description>
+    <description>An armored wall embedded in the bedrock of the Royal Academy vault. It cannot be destroyed or dismantled.</description>
     <designationCategory IsNull="True" />
     <designationHotKey IsNull="True" />
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <replaceTags Inherit="False" />
     <statBases>
-      <MaxHitPoints>1500</MaxHitPoints>
       <Flammability>0</Flammability>
     </statBases>
     <building>
+      <isPlaceOverableWall>false</isPlaceOverableWall>
+      <claimable>false</claimable>
       <deconstructible>false</deconstructible>
       <neverBuildable>true</neverBuildable>
     </building>
   </ThingDef>
 
-  <!-- Placeholder encrypted vault door (locked until authenticated or forcibly breached). -->
-  <ThingDef ParentName="DoorBase">
+  <ThingDef ParentName="Door" Name="LastAutumn_VaultBulkhead">
+    <defName>LastAutumn_VaultBulkhead</defName>
+    <label>vault bulkhead</label>
+    <description>An armored interior door. The manual latch still works, but the door cannot be destroyed or dismantled.</description>
+    <designationCategory IsNull="True" />
+    <designationHotKey IsNull="True" />
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <replaceTags Inherit="False" />
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <canPlaceOverWall>false</canPlaceOverWall>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_VaultBulkhead">
     <defName>LastAutumn_VaultDoor</defName>
     <label>encrypted vault door</label>
-    <description>An armored vault door wired to an external pulse-authentication terminal. It remains sealed until valid cryptographic pulses unlock it or the lock is forcibly cut open.</description>
+    <description>An indestructible blast door with a built-in six-channel pulse lock. Select a colonist and right-click the door to authenticate. Three failed attempts trigger the alarm and expose the lock for cutting.</description>
     <thingClass>LastAutumn.Building_VaultDoor</thingClass>
-    <designationCategory IsNull="True" />
-    <designationHotKey IsNull="True" />
-    <statBases>
-      <MaxHitPoints>600</MaxHitPoints>
-      <Flammability>0</Flammability>
-      <WorkToBuild>1500</WorkToBuild>
-    </statBases>
     <graphicData>
       <texPath>Things/Building/Door/Autodoor_Mover</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <damageData>
-        <enabled>false</enabled>
-      </damageData>
     </graphicData>
     <uiIconPath>Things/Building/Door/Autodoor_MenuIcon</uiIconPath>
-    <costStuffCount>25</costStuffCount>
-    <building>
-      <deconstructible>false</deconstructible>
-      <neverBuildable>true</neverBuildable>
-      <isStuffableAirtight>true</isStuffableAirtight>
-    </building>
   </ThingDef>
 
-  <!-- Placeholder pulse-authentication entry terminal. -->
+  <!-- Legacy save data only. MapComponent_DecoderVault transfers this to the door. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_VaultAuthTerminal</defName>
     <label>vault authentication terminal</label>
-    <description>A Royal Academy hardware pulse-authentication terminal wired to the adjacent vault door. Synthesize the matching 6-channel composite waveform to unlock the vault without triggering security alarms.</description>
+    <description>A retired pulse lock module.</description>
     <thingClass>LastAutumn.Building_VaultAuthTerminal</thingClass>
     <graphicData>
-      <texPath>Things/Building/LastAutumn/FieldRadio/FieldRadio</texPath>
+      <texPath>Things/Building/Ruins/AncientLamp</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1, 1)</drawSize>
     </graphicData>
@@ -127,7 +132,7 @@
   <JobDef>
     <defName>LastAutumn_OperateVaultTerminal</defName>
     <driverClass>LastAutumn.JobDriver_OperateVaultTerminal</driverClass>
-    <reportString>accessing TargetA.</reportString>
+    <reportString>authenticating at TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 

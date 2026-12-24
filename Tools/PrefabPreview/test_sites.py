@@ -1,4 +1,4 @@
-"""Check the five encounter layouts against the installed ThingDefs."""
+"""Check encounter layouts against the installed ThingDefs."""
 from collections import Counter
 import unittest
 import xml.etree.ElementTree as ET
@@ -135,6 +135,43 @@ class Sites(unittest.TestCase):
             self.assertTrue(patrol & area)
             reachable = flood(start, walkable - (restricted - area))
             self.assertTrue(neighbors(target) & reachable)
+
+    def test_decoder_vault(self):
+        prefab = ET.parse(DEFS / "MapPrefabs/DecoderVaultPrefab.xml").find("PrefabDef")
+        floor, buildings, _, errors = layout(prefab, self.defs)
+        self.assertFalse(errors, errors)
+        w, h = numbers(prefab.findtext("size"))
+        gate = (w//2, 0)
+        archive = (w//2, h-5)
+        walls = cells(prefab, "LastAutumn_VaultWall")
+        doors = cells(prefab, "LastAutumn_VaultBulkhead")
+        self.assertEqual(cells(prefab, "LastAutumn_VaultDoor"), {gate})
+        self.assertFalse(cells(prefab, "LastAutumn_VaultAuthTerminal"))
+        perimeter = {(x,z) for x in range(w) for z in range(h)
+                     if x in (0,w-1) or z in (0,h-1)}
+        self.assertEqual(perimeter - walls, {gate})
+        self.assertEqual(len(floor), w*h)
+
+        # Every room and the reward must be reachable without stepping on a trap
+        # or moving furniture, even treating low cover as fully impassable.
+        route = flood(gate, (floor.keys() - buildings.keys()) | doors | {gate})
+        self.assertIn(archive, route)
+        self.assertTrue(doors <= route)
+        remaining = floor.keys() - walls - doors - {gate}
+        rooms = []
+        while remaining:
+            room = flood(next(iter(remaining)), remaining)
+            self.assertTrue(room & route)
+            rooms.append(room)
+            remaining -= room
+        self.assertEqual(len(rooms), 14)
+        entry = next(room for room in rooms if (w//2, 1) in room)
+        cache = next(room for room in rooms if archive in room)
+        self.assertIsNot(entry, cache)
+        for kind, count in (("Turret_AutoMiniTurret", 4), ("TrapSpike", 6), ("TrapIED_Smoke", 2)):
+            defenses = cells(prefab, kind)
+            self.assertEqual(len(defenses), count)
+            self.assertFalse(defenses & (entry | cache))
 
     def test_project144(self):
         prefab = self.prefabs["Project144"]

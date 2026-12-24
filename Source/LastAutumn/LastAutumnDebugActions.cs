@@ -379,17 +379,16 @@ internal static class LastAutumnDebugActions
             action = () =>
             {
                 Map map = Find.CurrentMap;
-                if (map == null || LastAutumnDefs.LastAutumn_VaultAuthTerminal == null) return;
-                List<Thing> terminals = map.listerThings.ThingsOfDef(LastAutumnDefs.LastAutumn_VaultAuthTerminal);
-                Building_VaultAuthTerminal term = terminals.Count > 0 ? terminals[0] as Building_VaultAuthTerminal : null;
-                if (term == null)
+                if (map == null || LastAutumnDefs.LastAutumn_VaultDoor == null) return;
+                List<Thing> doors = map.listerThings.ThingsOfDef(LastAutumnDefs.LastAutumn_VaultDoor);
+                if (doors.Count == 0 || doors[0] is not Building_VaultDoor { IsLocked: true, ForceBreachEnabled: false } door)
                 {
-                    Messages.Message("[DEV] No Vault Auth Terminal on current map.", MessageTypeDefOf.RejectInput, historical: false);
+                    Messages.Message("[DEV] No vault door awaiting authentication on current map.", MessageTypeDefOf.RejectInput, historical: false);
                     return;
                 }
                 List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;
                 Pawn pawn = colonists.Count > 0 ? colonists[0] : null;
-                Find.WindowStack.Add(new Dialog_VaultPulseAuth(term, pawn));
+                Find.WindowStack.Add(new Dialog_VaultPulseAuth(door, pawn));
             }
         });
         decoderVaultMenu.AddChild(new DebugActionNode("Force Unlock Vault Door")
@@ -428,7 +427,7 @@ internal static class LastAutumnDebugActions
                     ch00Passed++;
                 }
 
-                bool pulseOk = Building_VaultAuthTerminal.VerifyPulseMathInvariants(out string pulseSummary);
+                bool pulseOk = Building_VaultDoor.VerifyPulseMathInvariants(out string pulseSummary);
                 string report = ch00Passed == samples && pulseOk
                     ? $"[DEV] Math OK: CH-00 {ch00Passed}/{samples} unique-solution verified | {pulseSummary}"
                     : $"[DEV] Math FAILED: CH-00 {ch00Passed}/{samples} ({ch00Err ?? "OK"}) | Pulse: {pulseSummary}";

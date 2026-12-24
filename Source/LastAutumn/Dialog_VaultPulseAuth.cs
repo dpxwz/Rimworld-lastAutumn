@@ -44,18 +44,18 @@ public sealed class Dialog_VaultPulseAuth : Window
     private const float WaveAmplitudeLimit = 3.2f;
     private const float ApproachingRmsThreshold = 0.45f;
 
-    private readonly Building_VaultAuthTerminal terminal;
+    private readonly Building_VaultDoor door;
     private readonly Pawn operatorPawn;
-    private readonly float[] targetWave = new float[Building_VaultAuthTerminal.SampleCount];
-    private readonly float[] currentWave = new float[Building_VaultAuthTerminal.SampleCount];
+    private readonly float[] targetWave = new float[Building_VaultDoor.SampleCount];
+    private readonly float[] currentWave = new float[Building_VaultDoor.SampleCount];
 
     private string feedbackText;
     private bool feedbackIsError;
     private float errorFlashUntilRealtime;
 
-    public Dialog_VaultPulseAuth(Building_VaultAuthTerminal terminal, Pawn operatorPawn)
+    public Dialog_VaultPulseAuth(Building_VaultDoor door, Pawn operatorPawn)
     {
-        this.terminal = terminal;
+        this.door = door;
         this.operatorPawn = operatorPawn;
 
         forcePause = true;
@@ -66,7 +66,7 @@ public sealed class Dialog_VaultPulseAuth : Window
         soundAppear = SoundDefOf.CommsWindow_Open;
         soundClose = SoundDefOf.CommsWindow_Close;
 
-        terminal?.EnsureStateLists();
+        door?.EnsureStateLists();
         RefreshWaves();
     }
 
@@ -76,15 +76,15 @@ public sealed class Dialog_VaultPulseAuth : Window
 
     private void RefreshWaves()
     {
-        if (terminal == null)
+        if (door == null)
             return;
-        Building_VaultAuthTerminal.ComputeWave(terminal.TargetStates, targetWave);
-        Building_VaultAuthTerminal.ComputeWave(terminal.TrialStates, currentWave);
+        Building_VaultDoor.ComputeWave(door.TargetStates, targetWave);
+        Building_VaultDoor.ComputeWave(door.TrialStates, currentWave);
     }
 
     public override void DoWindowContents(Rect inRect)
     {
-        if (terminal == null || terminal.Destroyed || terminal.Authenticated || terminal.LockedOut)
+        if (door == null || !door.Spawned || !door.IsLocked || door.ForceBreachEnabled)
         {
             Close();
             return;
@@ -95,8 +95,8 @@ public sealed class Dialog_VaultPulseAuth : Window
         float curY = r.y;
 
         RefreshWaves();
-        bool exactMatch = terminal.IsExactMatch();
-        float rmsError = Building_VaultAuthTerminal.ComputeRmsError(terminal.TrialStates, terminal.TargetStates);
+        bool exactMatch = door.IsExactMatch();
+        float rmsError = Building_VaultDoor.ComputeRmsError(door.TrialStates, door.TargetStates);
 
         // 1. Header Row 1: Title + Operator info
         Text.Font = GameFont.Medium;
@@ -132,7 +132,7 @@ public sealed class Dialog_VaultPulseAuth : Window
         float cardW = (r.width - colGap * 2f) / 3f;
         float cardH = 88f;
 
-        for (int k = 0; k < Building_VaultAuthTerminal.ChannelCount; k++)
+        for (int k = 0; k < Building_VaultDoor.ChannelCount; k++)
         {
             int row = k / 3;
             int col = k % 3;
@@ -143,8 +143,8 @@ public sealed class Dialog_VaultPulseAuth : Window
 
         // 5. Bottom Toolbar: Diagnosis | Reset | Inject Pulse
         float toolbarH = 34f;
-        int remDiag = terminal.RemainingDiagnosesFor(operatorPawn);
-        int maxDiag = Building_VaultAuthTerminal.MaxDiagnosesFor(operatorPawn);
+        int remDiag = door.RemainingDiagnosesFor(operatorPawn);
+        int maxDiag = Building_VaultDoor.MaxDiagnosesFor(operatorPawn);
 
         Rect diagRect = new Rect(r.x, curY, 210f, toolbarH);
         string diagLabel = remDiag > 0
@@ -153,7 +153,7 @@ public sealed class Dialog_VaultPulseAuth : Window
         GUI.color = remDiag > 0 ? ActiveBlueColor : TextMutedColor;
         if (Widgets.ButtonText(diagRect, diagLabel) && remDiag > 0)
         {
-            if (terminal.TryRunDiagnosis(operatorPawn, out int ch))
+            if (door.TryRunDiagnosis(operatorPawn, out int ch))
             {
                 feedbackIsError = false;
                 feedbackText = "LastAutumn_PulseAuthDiagDone".Translate(ChannelCodes[ch], ChannelNameKeys[ch].Translate());
@@ -166,7 +166,7 @@ public sealed class Dialog_VaultPulseAuth : Window
         Rect resetRect = new Rect(diagRect.xMax + 10f, curY, 118f, toolbarH);
         if (Widgets.ButtonText(resetRect, "LastAutumn_PulseAuthResetBtn".Translate()))
         {
-            terminal.ResetUnlockedTrials();
+            door.ResetUnlockedTrials();
             feedbackText = null;
             SoundDefOf.Tick_Low.PlayOneShotOnCamera();
         }
@@ -175,7 +175,7 @@ public sealed class Dialog_VaultPulseAuth : Window
         GUI.color = exactMatch ? TextSuccessColor : TextWarningColor;
         if (Widgets.ButtonText(injectRect, "LastAutumn_PulseAuthInjectBtn".Translate()))
         {
-            if (terminal.TryInjectPulse(out string bandKey))
+            if (door.TryInjectPulse(out string bandKey))
             {
                 SoundDefOf.Tick_High.PlayOneShotOnCamera();
                 Close();
@@ -184,7 +184,7 @@ public sealed class Dialog_VaultPulseAuth : Window
 
             SoundDefOf.ClickReject.PlayOneShotOnCamera();
             errorFlashUntilRealtime = Time.realtimeSinceStartup + 0.55f;
-            if (terminal.LockedOut)
+            if (door.ForceBreachEnabled)
             {
                 Close();
                 return;
@@ -193,8 +193,8 @@ public sealed class Dialog_VaultPulseAuth : Window
             feedbackIsError = true;
             feedbackText = "LastAutumn_PulseAuthMismatchFeedback".Translate(
                 bandKey.Translate(),
-                terminal.RemainingAttempts,
-                Building_VaultAuthTerminal.MaxAuthAttempts);
+                door.RemainingAttempts,
+                Building_VaultDoor.MaxAuthAttempts);
         }
         GUI.color = Color.white;
         curY += toolbarH + 6f;
@@ -228,8 +228,8 @@ public sealed class Dialog_VaultPulseAuth : Window
         Widgets.Label(new Rect(rect.x, rect.y, prefixW, rect.height), prefix);
 
         float x = rect.x + prefixW;
-        int rem = terminal.RemainingAttempts;
-        for (int i = 0; i < Building_VaultAuthTerminal.MaxAuthAttempts; i++)
+        int rem = door.RemainingAttempts;
+        for (int i = 0; i < Building_VaultDoor.MaxAuthAttempts; i++)
         {
             Rect slot = new Rect(x + i * 24f, rect.y + 5f, 18f, 16f);
             bool alive = i < rem;
@@ -239,11 +239,11 @@ public sealed class Dialog_VaultPulseAuth : Window
                 alive ? TextNormalColor : SubBorderColor);
         }
 
-        float countX = x + Building_VaultAuthTerminal.MaxAuthAttempts * 24f + 8f;
+        float countX = x + Building_VaultDoor.MaxAuthAttempts * 24f + 8f;
         GUI.color = rem == 1 ? TextRedColor : TextNormalColor;
         Widgets.Label(
             new Rect(countX, rect.y, rect.xMax - countX, rect.height),
-            "LastAutumn_PulseAuthSlotsRemaining".Translate(rem, Building_VaultAuthTerminal.MaxAuthAttempts));
+            "LastAutumn_PulseAuthSlotsRemaining".Translate(rem, Building_VaultDoor.MaxAuthAttempts));
     }
 
     private void DrawStatusLamp(Rect rect, bool exactMatch, float rmsError)
@@ -324,14 +324,14 @@ public sealed class Dialog_VaultPulseAuth : Window
         // Helper mapping sample (n, val) -> screen point
         Vector2 SamplePoint(int n, float val)
         {
-            float x = plotRect.x + (n / (float)(Building_VaultAuthTerminal.SampleCount - 1)) * plotRect.width;
+            float x = plotRect.x + (n / (float)(Building_VaultDoor.SampleCount - 1)) * plotRect.width;
             float norm = Mathf.Clamp(val / WaveAmplitudeLimit, -1f, 1f);
             float y = midY - norm * (plotRect.height * 0.45f);
             return new Vector2(x, y);
         }
 
         // Draw target wave as dashed green line (every odd segment skipped for crisp dashed look)
-        for (int n = 0; n < Building_VaultAuthTerminal.SampleCount - 1; n++)
+        for (int n = 0; n < Building_VaultDoor.SampleCount - 1; n++)
         {
             if (n % 2 == 0)
             {
@@ -344,7 +344,7 @@ public sealed class Dialog_VaultPulseAuth : Window
         }
 
         // Draw current synthesized wave as solid bright cyan line
-        for (int n = 0; n < Building_VaultAuthTerminal.SampleCount - 1; n++)
+        for (int n = 0; n < Building_VaultDoor.SampleCount - 1; n++)
         {
             Widgets.DrawLine(
                 SamplePoint(n, currentWave[n]),
@@ -360,8 +360,8 @@ public sealed class Dialog_VaultPulseAuth : Window
 
         Widgets.DrawBoxSolidWithOutline(residualRect, PanelBgColor, SubBorderColor);
         Rect resInner = residualRect.ContractedBy(2f);
-        float segW = resInner.width / Building_VaultAuthTerminal.SampleCount;
-        for (int n = 0; n < Building_VaultAuthTerminal.SampleCount; n++)
+        float segW = resInner.width / Building_VaultDoor.SampleCount;
+        for (int n = 0; n < Building_VaultDoor.SampleCount; n++)
         {
             float err = Mathf.Abs(currentWave[n] - targetWave[n]);
             Color segColor = err < 0.04f
@@ -388,8 +388,8 @@ public sealed class Dialog_VaultPulseAuth : Window
 
     private void DrawChannelCard(Rect rect, int ch)
     {
-        bool diagnosed = terminal.IsChannelDiagnosed(ch);
-        int state = terminal.TrialStates[ch];
+        bool diagnosed = door.IsChannelDiagnosed(ch);
+        int state = door.TrialStates[ch];
 
         Color cardBg = diagnosed ? BlueBgTint : PanelBgColor;
         Color cardBorder = diagnosed ? ActiveBlueColor : (state != 0 ? TextWarningColor : SubBorderColor);
@@ -441,7 +441,7 @@ public sealed class Dialog_VaultPulseAuth : Window
                     : TextMutedColor;
                 if (Widgets.ButtonText(btn, labels[i]))
                 {
-                    terminal.SetTrialState(ch, val);
+                    door.SetTrialState(ch, val);
                     feedbackText = null;
                     SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
                 }
@@ -479,8 +479,8 @@ public sealed class Dialog_VaultPulseAuth : Window
         {
             float t0 = i / (float)previewSteps;
             float t1 = (i + 1) / (float)previewSteps;
-            float y0 = midY - scale * Building_VaultAuthTerminal.EvaluateBasis(ch, t0) * (plot.height * 0.42f);
-            float y1 = midY - scale * Building_VaultAuthTerminal.EvaluateBasis(ch, t1) * (plot.height * 0.42f);
+            float y0 = midY - scale * Building_VaultDoor.EvaluateBasis(ch, t0) * (plot.height * 0.42f);
+            float y1 = midY - scale * Building_VaultDoor.EvaluateBasis(ch, t1) * (plot.height * 0.42f);
             float x0 = plot.x + t0 * plot.width;
             float x1 = plot.x + t1 * plot.width;
             Widgets.DrawLine(new Vector2(x0, y0), new Vector2(x1, y1), waveColor, state == 0 ? 1.0f : 1.7f);

@@ -43,6 +43,17 @@ public sealed class MapComponent_DecoderVault : MapComponent
 
     internal void MarkAsVaultMap() => isVaultMap = true;
 
+    public override void FinalizeInit()
+    {
+        base.FinalizeInit();
+        if (!isVaultMap)
+            return;
+
+        List<Thing> terminals = map.listerThings.ThingsOfDef(LastAutumnDefs.LastAutumn_VaultAuthTerminal);
+        for (int i = terminals.Count - 1; i >= 0; i--)
+            (terminals[i] as Building_VaultAuthTerminal)?.MigrateToDoor();
+    }
+
     internal void RegisterAlertGuards(List<Pawn> guards)
     {
         isVaultMap = true;

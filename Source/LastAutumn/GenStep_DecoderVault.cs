@@ -1,73 +1,43 @@
-using System.Collections.Generic;
 using RimWorld;
 using Verse;
-using Verse.AI.Group;
 
 namespace LastAutumn;
 
 public sealed class GenStep_DecoderVault : GenStep
 {
-    internal const int PlaceholderInitialGuardCount = 0;
-    internal const int PlaceholderBonusSpacerCount = 2;
-
     public override int SeedPart => 14300;
 
     public override void Generate(Map map, GenStepParams parms)
     {
-        IntVec3 center = map.Center;
-        PrefabDef prefab = LastAutumnDefs.LastAutumn_DecoderVaultPlaceholderPrefab
-            ?? DefDatabase<PrefabDef>.GetNamedSilentFail("LastAutumn_DecoderVaultPlaceholderPrefab");
-
-        Building_VaultDoor door = null;
-        Building_VaultAuthTerminal terminal = null;
-
         CellRect footprint = FixedPrefabUtility.SpawnFixedPrefab(
-            map,
-            prefab,
-            center,
-            Rot4.North,
-            faction: null,
-            autoRoofEnclosedRooms: true,
-            clearMargin: 2,
-            usedRectMargin: 4,
-            onSpawned: thing =>
-            {
-                if (thing is Building_VaultDoor d)
-                    door = d;
-                else if (thing is Building_VaultAuthTerminal t)
-                    terminal = t;
-            });
-
-        IntVec3 roomCenter = footprint.IsEmpty
-            ? center
-            : new IntVec3(footprint.minX + 7, 0, footprint.minZ + 7);
-
-        if (door != null)
-            door.SetInnerRoomCell(door.Position + IntVec3.North);
-
-        if (terminal != null && door != null)
-            terminal.BindDoor(door);
-
-        SpawnVaultLoot(map, roomCenter);
-
-        IntVec3 startSpot = footprint.IsEmpty
-            ? center + new IntVec3(0, 0, -10)
-            : new IntVec3(center.x, 0, footprint.minZ - 3);
-        if (startSpot.InBounds(map) && startSpot.Standable(map))
-            MapGenerator.PlayerStartSpot = startSpot;
-        else
+            map, LastAutumnDefs.LastAutumn_DecoderVaultPrefab, map.Center, Rot4.North,
+            autoRoofEnclosedRooms: false, clearMargin: 4, onSpawned: ActivateDefenses);
+        if (footprint.IsEmpty)
         {
-            IntVec3 near = CellFinder.StandableCellNear(startSpot.ClampInsideMap(map), map, 6f);
-            if (near.IsValid && near.InBounds(map))
-                MapGenerator.PlayerStartSpot = near;
+            Log.Error("[Last Autumn] Missing decoder vault prefab.");
+            return;
         }
 
-        MapComponent_DecoderVault comp = map.GetComponent<MapComponent_DecoderVault>();
-        comp?.MarkAsVaultMap();
+        // The whole rectangular bunker is underground, including the outer walls.
+        foreach (IntVec3 cell in footprint)
+            map.roofGrid.SetRoof(cell, RoofDefOf.RoofRockThick);
 
-        int initialGuards = PlaceholderInitialGuardCount;
-        if (initialGuards > 0)
-            SpawnInitialPlaceholderGuards(map, startSpot, comp);
+        IntVec3 archive = new IntVec3(footprint.CenterCell.x, 0, footprint.maxZ - 4);
+        SpawnVaultLoot(map, archive);
+        IntVec3 approach = new IntVec3(footprint.CenterCell.x, 0, footprint.minZ - 3);
+        FixedPrefabUtility.EnsureSolidGround(map, new CellRect(approach.x - 1, approach.z - 1, 3, 4));
+        MapGenerator.PlayerStartSpot = approach;
+        map.GetComponent<MapComponent_DecoderVault>()?.MarkAsVaultMap();
+    }
+
+    private static void ActivateDefenses(Thing thing)
+    {
+        // Leave the interior doors factionless so explorers can open them normally.
+        if (thing is Building_TurretGun or Building_Trap)
+        {
+            thing.SetFaction(Faction.OfAncientsHostile);
+            thing.TryGetComp<CompCanBeDormant>()?.WakeUp();
+        }
     }
 
     private static void SpawnVaultLoot(Map map, IntVec3 roomCenter)
@@ -96,55 +66,11 @@ public sealed class GenStep_DecoderVault : GenStep
             }
         }
 
-        if (PlaceholderBonusSpacerCount > 0 && ThingDefOf.ComponentSpacer != null)
+        if (ThingDefOf.ComponentSpacer != null)
         {
             Thing spacers = ThingMaker.MakeThing(ThingDefOf.ComponentSpacer);
-            spacers.stackCount = PlaceholderBonusSpacerCount;
+            spacers.stackCount = 2;
             GenPlace.TryPlaceThing(spacers, lootCell, map, ThingPlaceMode.Near);
-        }
-    }
-
-    private static void SpawnInitialPlaceholderGuards(Map map, IntVec3 anchor, MapComponent_DecoderVault comp)
-    {
-        Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
-        if (kingdom == null)
-            return;
-
-        PawnKindDef guardKind = LastAutumnDefs.RatkinSoldier ?? LastAutumnDefs.RatkinColonist;
-        if (guardKind == null)
-            return;
-
-        var guards = new List<Pawn>(PlaceholderInitialGuardCount);
-        for (int i = 0; i < PlaceholderInitialGuardCount; i++)
-        {
-            var req = new PawnGenerationRequest(
-                kind: guardKind,
-                faction: kingdom,
-                context: PawnGenerationContext.NonPlayer,
-                tile: map.Tile,
-                forceGenerateNewPawn: true,
-                allowDead: false,
-                allowDowned: false,
-                canGeneratePawnRelations: false,
-                mustBeCapableOfViolence: true,
-                colonistRelationChanceFactor: 0f);
-            Pawn guard = PawnGenerator.GeneratePawn(req);
-            IntVec3 cell = CellFinder.StandableCellNear(anchor, map, 10f);
-            if (cell.IsValid && cell.InBounds(map))
-            {
-                GenSpawn.Spawn(guard, cell, map, Rot4.South);
-                guards.Add(guard);
-            }
-        }
-
-        if (guards.Count > 0)
-        {
-            comp?.RegisterAlertGuards(guards);
-            LordMaker.MakeNewLord(
-                kingdom,
-                new LordJob_DefendPoint(anchor, wanderRadius: 6f, defendRadius: 12f),
-                map,
-                guards);
         }
     }
 }

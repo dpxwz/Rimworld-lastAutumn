@@ -17,28 +17,22 @@
   <LastAutumn_DecoderVaultLocatedLetterLabel>坐标解算：皇家工程院协议冷备库</LastAutumn_DecoderVaultLocatedLetterLabel>
   <LastAutumn_DecoderVaultLocatedLetterText>CH-00 交织遥测帧已成功破译，情报组反推出了皇家工程院协议冷备库的精确世界坐标。
 
-该封存库预计将在 {0} 天内保持可访问状态。请派遣远征队前往站点，破解入口脉冲门禁以取回能量塔解码器蓝图。</LastAutumn_DecoderVaultLocatedLetterText>
+该封存库预计将在 {0} 天内保持可访问状态。请派遣远征队前往站点。选中一名队员，右键点击南侧的加密金库门，进行脉冲认证。库内仍有自动炮塔和陷阱，能量塔解码器蓝图保存在北侧档案室。</LastAutumn_DecoderVaultLocatedLetterText>
   <LastAutumn_DecoderVaultSiteExpiredMsg>皇家工程院协议冷备库已转移封存点。起义军监听网将在 {0} 天冷却后重新截获 CH-00 坐标信号。</LastAutumn_DecoderVaultSiteExpiredMsg>
 
-  <!-- 加密金库门与门禁终端 -->
+  <!-- 加密金库门 -->
   <LastAutumn_VaultDoorUnlockedMsg>认证脉冲匹配成功，加密金库门已自动解锁开启！</LastAutumn_VaultDoorUnlockedMsg>
   <LastAutumn_VaultDoorBreachedMsg>金库门锁机构已被强行切割破拆！</LastAutumn_VaultDoorBreachedMsg>
-  <LastAutumn_VaultDoorInspectLocked>加密锁定中 — 请操作入口脉冲认证终端解锁</LastAutumn_VaultDoorInspectLocked>
-  <LastAutumn_VaultDoorInspectBreachReady>门禁已锁死 — 可右键执行「暴力切割破拆」或使用武器强拆</LastAutumn_VaultDoorInspectBreachReady>
-  <LastAutumn_VaultDoorInspectBreachProgress>切割破拆进度：{0}</LastAutumn_VaultDoorInspectBreachProgress>
-  <LastAutumn_VaultDoorInspectUnlocked>门禁已解锁（保持开启）</LastAutumn_VaultDoorInspectUnlocked>
-  <LastAutumn_VaultDoorOptForceBreach>暴力切割破拆金库门</LastAutumn_VaultDoorOptForceBreach>
-
-  <LastAutumn_VaultTerminalInspectAuth>门禁认证已通过</LastAutumn_VaultTerminalInspectAuth>
-  <LastAutumn_VaultTerminalInspectLockedOut>终端已熔断锁死（请暴力破拆金库门）</LastAutumn_VaultTerminalInspectLockedOut>
-  <LastAutumn_VaultTerminalInspectReady>脉冲示波认证待命（剩余鉴权次数：{0}/{1}）</LastAutumn_VaultTerminalInspectReady>
-  <LastAutumn_VaultTerminalOptOperate>接入便携调试仪：执行脉冲示波认证</LastAutumn_VaultTerminalOptOperate>
-  <LastAutumn_VaultTerminalOptDone>门禁认证已通过</LastAutumn_VaultTerminalOptDone>
-  <LastAutumn_VaultTerminalOptLockedOut>终端已熔断锁死（请暴力破拆金库门）</LastAutumn_VaultTerminalOptLockedOut>
-  <LastAutumn_VaultTerminalLockoutAlertMsg>认证脉冲多次失配，协议库进入安保锁死状态！隐蔽值下降，王国安保巡逻增援正在接近，可改用暴力切割或武器破拆金库门。</LastAutumn_VaultTerminalLockoutAlertMsg>
+  <LastAutumn_VaultDoorInspectLocked>门禁已锁定。选中一名队员，右键点击此门进行脉冲认证。剩余尝试次数：{0}/{1}</LastAutumn_VaultDoorInspectLocked>
+  <LastAutumn_VaultDoorInspectBreachReady>门禁已锁死。右键点击此门，切割门锁。</LastAutumn_VaultDoorInspectBreachReady>
+  <LastAutumn_VaultDoorInspectBreachProgress>切割进度：{0}</LastAutumn_VaultDoorInspectBreachProgress>
+  <LastAutumn_VaultDoorInspectUnlocked>门禁已解锁</LastAutumn_VaultDoorInspectUnlocked>
+  <LastAutumn_VaultDoorOptAuthenticate>破解金库门（脉冲认证）</LastAutumn_VaultDoorOptAuthenticate>
+  <LastAutumn_VaultDoorOptForceBreach>强行切割金库门锁</LastAutumn_VaultDoorOptForceBreach>
+  <LastAutumn_VaultDoorLockoutAlertMsg>三次脉冲认证失败，金库门已锁死！隐蔽值下降，王国安保增援正在接近。右键点击金库门，强行切割门锁。</LastAutumn_VaultDoorLockoutAlertMsg>
 
   <!-- 脉冲示波器认证窗口 -->
-  <LastAutumn_PulseAuthTitle>皇家工程院金库门禁 · 脉冲示波认证终端</LastAutumn_PulseAuthTitle>
+  <LastAutumn_PulseAuthTitle>皇家工程院金库门禁 · 脉冲示波认证</LastAutumn_PulseAuthTitle>
   <LastAutumn_PulseAuthOperator>操作员: {0} (智识 {1})</LastAutumn_PulseAuthOperator>
   <LastAutumn_PulseAuthSlotsLabel>鉴权安全槽:</LastAutumn_PulseAuthSlotsLabel>
   <LastAutumn_PulseAuthSlotsRemaining>(剩余 {0}/{1} 次)</LastAutumn_PulseAuthSlotsRemaining>
@@ -59,7 +53,7 @@
   <LastAutumn_PulseBandHigh>高频细节段（CH-C / CH-F）</LastAutumn_PulseBandHigh>
   <LastAutumn_PulseAuthDiagBtn>基波诊断 (剩余 {0} 次)</LastAutumn_PulseAuthDiagBtn>
   <LastAutumn_PulseAuthDiagNone>基波诊断 (无可用次数)</LastAutumn_PulseAuthDiagNone>
-  <LastAutumn_PulseAuthDiagTip>根据操作员智识等级提供免费通道锁定：智识 ≥ 8 解锁 1 次，≥ 14 解锁 2 次（每台终端累计上限）。</LastAutumn_PulseAuthDiagTip>
+  <LastAutumn_PulseAuthDiagTip>根据操作员智识等级提供免费通道锁定：智识 ≥ 8 解锁 1 次，≥ 14 解锁 2 次（每扇门累计上限）。</LastAutumn_PulseAuthDiagTip>
   <LastAutumn_PulseAuthDiagDone>频谱诊断完成：已自动校准并锁定 {0}（{1}）。</LastAutumn_PulseAuthDiagDone>
   <LastAutumn_PulseAuthResetBtn>全部归零</LastAutumn_PulseAuthResetBtn>
   <LastAutumn_PulseAuthInjectBtn>注入认证脉冲 (解锁金库)</LastAutumn_PulseAuthInjectBtn>
