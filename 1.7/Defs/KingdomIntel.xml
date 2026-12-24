@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>LastAutumn_ReadKingdomIntel</defName>
+    <driverClass>JobDriver_UseItem</driverClass>
+    <reportString>reading TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <ThingDef ParentName="ResourceBase" Name="LastAutumn_KingdomIntelBase" Abstract="True">
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <stackLimit>10</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <burnableByRecipe>true</burnableByRecipe>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <DeteriorationRate>5</DeteriorationRate>
+      <Mass>0.5</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+    <techLevel>Industrial</techLevel>
+    <preventSpawningInResourcePod>true</preventSpawningInResourcePod>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_KingdomIntelBase">
+    <defName>LastAutumn_KingdomIntelCommon</defName>
+    <label>ordinary Kingdom intel</label>
+    <description>A green folder containing routine Ratkin Kingdom dispatches, shift rosters, and peripheral logistics notes. Any colonist can read it to gain 10 rebel intel, consuming the file.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/KingdomIntelCommon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>150</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>LastAutumn_ReadKingdomIntel</useJob>
+        <useLabel>Read intel</useLabel>
+        <useDuration>120</useDuration>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="LastAutumn.CompProperties_UseEffectReadKingdomIntel">
+        <intelPoints>10</intelPoints>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_KingdomIntelBase">
+    <defName>LastAutumn_KingdomIntelEncrypted</defName>
+    <label>encrypted Kingdom intel</label>
+    <description>A blue dossier filled with ciphered Ratkin Kingdom military cables, garrison rotations, and supply manifests. Any colonist can read it to gain 30 rebel intel, consuming the file.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/KingdomIntelEncrypted</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>LastAutumn_ReadKingdomIntel</useJob>
+        <useLabel>Read intel</useLabel>
+        <useDuration>180</useDuration>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="LastAutumn.CompProperties_UseEffectReadKingdomIntel">
+        <intelPoints>30</intelPoints>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_KingdomIntelBase">
+    <defName>LastAutumn_KingdomIntelTopSecret</defName>
+    <label>top-secret Kingdom intel</label>
+    <description>A black Ratkin Kingdom interior dossier stamped with a crimson clearance seal, containing high-level operational directives and classified project records. Any colonist can read it to gain 100 rebel intel, consuming the file.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/KingdomIntelTopSecret</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>LastAutumn_ReadKingdomIntel</useJob>
+        <useLabel>Read intel</useLabel>
+        <useDuration>240</useDuration>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="LastAutumn.CompProperties_UseEffectReadKingdomIntel">
+        <intelPoints>100</intelPoints>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+</Defs>

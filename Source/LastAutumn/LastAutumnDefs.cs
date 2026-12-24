@@ -279,6 +279,10 @@ public static class LastAutumnDefs
     public static HistoryEventDef LastAutumn_RebelContactCutOffHostile;
     public static ThingDef LastAutumn_Lockpick;
     public static ThingDef LastAutumn_ResearchManual;
+    public static ThingDef LastAutumn_KingdomIntelCommon;
+    public static ThingDef LastAutumn_KingdomIntelEncrypted;
+    public static ThingDef LastAutumn_KingdomIntelTopSecret;
+    public static JobDef LastAutumn_ReadKingdomIntel;
     public static ThingDef LastAutumn_SupplyCrate;
     public static JobDef LastAutumn_PickSupplyCrateLock;
     public static JobDef LastAutumn_OpenSupplyCrate;

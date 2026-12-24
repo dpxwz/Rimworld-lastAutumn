@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_KingdomIntelCommon.label>普通王国情报</LastAutumn_KingdomIntelCommon.label>
+  <LastAutumn_KingdomIntelCommon.description>装在绿色档案袋中的鼠族王国常规公文与调度记录，包含外围站点往来与日常后勤信息。任意殖民者均可读取，阅后即毁，完成后获得 10 点情报。</LastAutumn_KingdomIntelCommon.description>
+  <LastAutumn_KingdomIntelCommon.comps.CompUsable.useLabel>读取情报</LastAutumn_KingdomIntelCommon.comps.CompUsable.useLabel>
+
+  <LastAutumn_KingdomIntelEncrypted.label>加密王国情报</LastAutumn_KingdomIntelEncrypted.label>
+  <LastAutumn_KingdomIntelEncrypted.description>装在蓝色密件夹中的鼠族王国加密电文与附页，记录着防区换防与军需调动细节。任意殖民者均可读取，阅后即毁，完成后获得 30 点情报。</LastAutumn_KingdomIntelEncrypted.description>
+  <LastAutumn_KingdomIntelEncrypted.comps.CompUsable.useLabel>读取情报</LastAutumn_KingdomIntelEncrypted.comps.CompUsable.useLabel>
+
+  <LastAutumn_KingdomIntelTopSecret.label>绝密王国情报</LastAutumn_KingdomIntelTopSecret.label>
+  <LastAutumn_KingdomIntelTopSecret.description>盖有红色绝密印章的黑色鼠族王国内务档案，收录了核心工程机密与高层作战指令。任意殖民者均可读取，阅后即毁，完成后获得 100 点情报。</LastAutumn_KingdomIntelTopSecret.description>
+  <LastAutumn_KingdomIntelTopSecret.comps.CompUsable.useLabel>读取情报</LastAutumn_KingdomIntelTopSecret.comps.CompUsable.useLabel>
+</LanguageData>
