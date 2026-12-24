@@ -68,8 +68,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public bool IsMaintenanceShutdown => ConnectsToHeatingNetwork && maintenanceShutdown;
     public bool IsMaintenanceDegraded => ConnectsToHeatingNetwork && !maintenanceShutdown && maintenance < MaintenanceDegradeThreshold;
     public bool IsRemoteControlDisabled => remoteControlDisabled;
-    public bool IsSelfDestructActive => selfDestructActive && !remoteControlDisabled;
     public bool IsSelfDestructDetonated => selfDestructDetonated;
+    public bool IsRemoteLockoutDisabled => remoteControlDisabled || selfDestructDetonated;
+    public bool IsSelfDestructActive => selfDestructActive && !IsRemoteLockoutDisabled;
     public int SelfDestructTicksRemaining => IsSelfDestructActive && selfDestructEndTick >= 0
         ? Mathf.Max(0, selfDestructEndTick - Find.TickManager.TicksGame)
         : 0;
@@ -421,10 +422,10 @@ public sealed class Building_EnergyTower : Building_HeatSource
             RefreshHeatingNetworkOverlay();
         }
 
-        if (remoteControlDisabled)
+        if (IsRemoteLockoutDisabled)
             return;
 
-        if (!selfDestructActive && !selfDestructDetonated && KingdomGoodwillPenalties.IsTowerSelfDestructTriggered)
+        if (!selfDestructActive && KingdomGoodwillPenalties.IsTowerSelfDestructTriggered)
         {
             StartSelfDestruct();
             return;
@@ -436,7 +437,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     private void StartSelfDestruct()
     {
-        if (remoteControlDisabled || selfDestructActive || selfDestructDetonated)
+        if (IsRemoteLockoutDisabled || selfDestructActive)
             return;
 
         selfDestructActive = true;
@@ -452,12 +453,13 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     private void DetonateSelfDestruct()
     {
-        if (remoteControlDisabled || selfDestructDetonated)
+        if (IsRemoteLockoutDisabled)
             return;
 
         selfDestructActive = false;
         selfDestructEndTick = -1;
         selfDestructDetonated = true;
+        lastRemoteLockoutMultiplier = 1f;
 
         if (Spawned && Map != null)
         {
@@ -516,7 +518,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     internal bool DisableRemoteControl(Pawn actor)
     {
-        if (remoteControlDisabled)
+        if (IsRemoteLockoutDisabled)
             return false;
 
         bool abortedSelfDestruct = selfDestructActive;
@@ -826,6 +828,10 @@ public sealed class Building_EnergyTower : Building_HeatSource
         if (IsRemoteControlDisabled)
         {
             status += "\n" + "LastAutumn_TowerRemoteControlDisabledLine".Translate();
+        }
+        else if (IsSelfDestructDetonated)
+        {
+            status += "\n" + "LastAutumn_TowerRemoteControlDestroyedLine".Translate();
         }
         else
         {

@@ -359,7 +359,7 @@ public sealed class Gizmo_TowerMaintenanceStatus : Gizmo
                     tower.MaxHeatOutputPerSecond.ToString("0.#"));
             if (tower.IsWhiteoutActive)
                 tip += "\n\n" + "LastAutumn_TowerMaintenanceWhiteoutActiveWarning".Translate();
-            if (!tower.IsRemoteControlDisabled && tower.RemoteLockoutOutputMultiplier < 0.999f)
+            if (!tower.IsRemoteLockoutDisabled && tower.RemoteLockoutOutputMultiplier < 0.999f)
             {
                 tip += "\n\n" + "LastAutumn_TowerRemoteLockoutInspectLine".Translate(
                     tower.RemoteLockoutOutputMultiplier.ToStringPercent("F0"));

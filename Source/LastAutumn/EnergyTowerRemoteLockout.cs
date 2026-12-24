@@ -59,7 +59,7 @@ public sealed class FloatMenuOptionProvider_DisableTowerRemoteControl : FloatMen
             return null;
         }
 
-        if (tower.IsRemoteControlDisabled)
+        if (tower.IsRemoteLockoutDisabled)
             return null;
 
         bool hasDecoder = EnergyTowerRemoteLockoutUtility.HasDecoder(pawn);
@@ -98,7 +98,7 @@ public sealed class JobDriver_DisableTowerRemoteControl : JobDriver
 {
     public override bool TryMakePreToilReservations(bool errorOnFailed) =>
         pawn.IsColonistPlayerControlled &&
-        job.targetA.Thing is Building_EnergyTower { Spawned: true, IsRemoteControlDisabled: false } tower &&
+        job.targetA.Thing is Building_EnergyTower { Spawned: true, IsRemoteLockoutDisabled: false } tower &&
         tower.Faction == Faction.OfPlayer &&
         EnergyTowerRemoteLockoutUtility.HasDecoder(pawn) &&
         pawn.Reserve(job.targetA, job, errorOnFailed: errorOnFailed);
@@ -109,7 +109,7 @@ public sealed class JobDriver_DisableTowerRemoteControl : JobDriver
             yield break;
 
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => tower.IsRemoteControlDisabled || !EnergyTowerRemoteLockoutUtility.HasDecoder(pawn));
+        this.FailOn(() => tower.IsRemoteLockoutDisabled || !EnergyTowerRemoteLockoutUtility.HasDecoder(pawn));
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
 
@@ -120,7 +120,7 @@ public sealed class JobDriver_DisableTowerRemoteControl : JobDriver
         decode.handlingFacing = true;
         decode.AddFinishAction(() =>
         {
-            if (pawn != null && tower != null && tower.Spawned && !tower.IsRemoteControlDisabled &&
+            if (pawn != null && tower != null && tower.Spawned && !tower.IsRemoteLockoutDisabled &&
                 EnergyTowerRemoteLockoutUtility.HasDecoder(pawn) &&
                 pawn.Position.AdjacentTo8WayOrInside(tower))
             {

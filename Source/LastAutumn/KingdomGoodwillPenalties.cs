@@ -74,7 +74,7 @@ public static class KingdomGoodwillPenalties
 
     public static float GetTowerHeatOutputMultiplier(Building_EnergyTower tower)
     {
-        if (tower != null && tower.IsRemoteControlDisabled)
+        if (tower != null && tower.IsRemoteLockoutDisabled)
             return 1f;
 
         return GetCurrentTier() switch
@@ -207,7 +207,7 @@ public static class KingdomGoodwillPenalties
 
         // Category 3: Royal Academy Remote Lockout
         Building_EnergyTower tower = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower;
-        if (tower == null || !tower.IsRemoteControlDisabled)
+        if (tower == null || !tower.IsRemoteLockoutDisabled)
         {
             if (tower?.IsSelfDestructActive == true)
             {
@@ -229,11 +229,8 @@ public static class KingdomGoodwillPenalties
                         break;
 
                     case KingdomGoodwillPenaltyTier.Hostile:
-                        lines.Add(tower?.IsSelfDestructDetonated == true
-                            ? "LastAutumn_KingdomPenaltyEffectRemoteLockoutDetonated".Translate(
-                                HostileTowerHeatOutputMultiplier.ToStringPercent("F0"))
-                            : "LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile".Translate(
-                                EnergyTowerRemoteLockoutUtility.SelfDestructDurationHours));
+                        lines.Add("LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile".Translate(
+                            EnergyTowerRemoteLockoutUtility.SelfDestructDurationHours));
                         break;
                 }
             }
