@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 15x15 placeholder sealed protocol vault room. -->
+  <PrefabDef>
+    <defName>LastAutumn_DecoderVaultPlaceholderPrefab</defName>
+    <size>(15,15)</size>
+    <rotations>North</rotations>
+    <things>
+      <LastAutumn_VaultWall>
+        <rects>
+          <li>(2,12,12,12)</li>
+          <li>(2,2,2,11)</li>
+          <li>(12,2,12,11)</li>
+          <li>(3,2,6,2)</li>
+          <li>(8,2,11,2)</li>
+        </rects>
+        <stuff>Steel</stuff>
+      </LastAutumn_VaultWall>
+      <LastAutumn_VaultDoor>
+        <position>(7, 0, 2)</position>
+        <stuff>Steel</stuff>
+      </LastAutumn_VaultDoor>
+      <LastAutumn_VaultAuthTerminal>
+        <position>(9, 0, 1)</position>
+      </LastAutumn_VaultAuthTerminal>
+    </things>
+    <terrain>
+      <MetalTile>
+        <rects>
+          <li>(3,3,11,11)</li>
+          <li>(7,2,7,2)</li>
+        </rects>
+      </MetalTile>
+    </terrain>
+  </PrefabDef>
+</Defs>

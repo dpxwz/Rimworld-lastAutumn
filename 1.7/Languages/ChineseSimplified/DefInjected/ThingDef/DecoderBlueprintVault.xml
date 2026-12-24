@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_VaultWall.label>冷备库加固墙</LastAutumn_VaultWall.label>
+  <LastAutumn_VaultWall.description>用于封闭皇家工程院协议冷备库的重型抗爆钢墙。</LastAutumn_VaultWall.description>
+  <LastAutumn_VaultDoor.label>加密金库门</LastAutumn_VaultDoor.label>
+  <LastAutumn_VaultDoor.description>与外部脉冲示波认证终端联动的重型装甲金库门。在认证脉冲通过或被强行破拆前无法开启。</LastAutumn_VaultDoor.description>
+  <LastAutumn_VaultAuthTerminal.label>脉冲认证终端</LastAutumn_VaultAuthTerminal.label>
+  <LastAutumn_VaultAuthTerminal.description>皇家工程院硬件脉冲门禁终端，与相邻金库门联动。合成匹配的 6 通道复合波形即可无警报解锁金库。</LastAutumn_VaultAuthTerminal.description>
+</LanguageData>

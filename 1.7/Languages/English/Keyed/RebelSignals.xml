@@ -182,4 +182,34 @@
   <LastAutumn_Ch07ClearCol>Clear column</LastAutumn_Ch07ClearCol>
   <LastAutumn_Ch07ClearAll>Clear all</LastAutumn_Ch07ClearAll>
   <LastAutumn_Ch07AwaitingTrial>Awaiting trial</LastAutumn_Ch07AwaitingTrial>
+  <LastAutumn_Codebook_9001>Royal Academy</LastAutumn_Codebook_9001>
+  <LastAutumn_Codebook_9002>Protocol Vault</LastAutumn_Codebook_9002>
+  <LastAutumn_Codebook_9003>Tower Backdoor</LastAutumn_Codebook_9003>
+  <LastAutumn_Codebook_9004>Decoder Techprint</LastAutumn_Codebook_9004>
+  <LastAutumn_Codebook_9005>Override Code</LastAutumn_Codebook_9005>
+  <LastAutumn_Codebook_9006>Sync Frame</LastAutumn_Codebook_9006>
+  <LastAutumn_Codebook_9007>Cryo Vault Room</LastAutumn_Codebook_9007>
+  <LastAutumn_Channel0>Academy Telemetry</LastAutumn_Channel0>
+  <LastAutumn_Tier0>Academy</LastAutumn_Tier0>
+  <LastAutumn_Badge0>Interleaved frame</LastAutumn_Badge0>
+  <LastAutumn_Brief0>Swap column order and shift slipped columns until all 5 rows decode to valid codebook terms and pass CHK.</LastAutumn_Brief0>
+  <LastAutumn_Submit0>Verify &amp; resolve vault coords</LastAutumn_Submit0>
+  <LastAutumn_Wrong0>Frame check failed. Confirm all 5 rows decode to valid terms and pass CHK.</LastAutumn_Wrong0>
+  <LastAutumn_Hint0>Telemetry sample · Row {0} plaintext is "{1} {2}".</LastAutumn_Hint0>
+  <LastAutumn_Ch00RewardTag>Target: Vault Coords</LastAutumn_Ch00RewardTag>
+  <LastAutumn_Ch00ReportSummary>Royal Academy protocol vault coordinates resolved and marked on the world map.</LastAutumn_Ch00ReportSummary>
+  <LastAutumn_Ch00StructuralLead>Telemetry signature · 5 columns contain 4 code digits plus 1 row-sum CHK column; RX columns #{0} and #{1} suffer ionospheric phase slip.</LastAutumn_Ch00StructuralLead>
+  <LastAutumn_CodebookDesc0>Cross-check the 5 rows on the left against known terms. Green = known, amber = valid unknown, red = invalid.</LastAutumn_CodebookDesc0>
+  <LastAutumn_Ch00ColHeader>Col {0}</LastAutumn_Ch00ColHeader>
+  <LastAutumn_Ch00ChkHeader>CHK</LastAutumn_Ch00ChkHeader>
+  <LastAutumn_Ch00DecodeHeader>Live Decode</LastAutumn_Ch00DecodeHeader>
+  <LastAutumn_Ch00RowLabel>Row {0}</LastAutumn_Ch00RowLabel>
+  <LastAutumn_Ch00SwapColTip>Click to select this column, then click another column header to swap.</LastAutumn_Ch00SwapColTip>
+  <LastAutumn_Ch00LockedColTip>Locked by Energy Tower frame sync calibration.</LastAutumn_Ch00LockedColTip>
+  <LastAutumn_Ch00ShiftLegend>(* = phase slip)</LastAutumn_Ch00ShiftLegend>
+  <LastAutumn_Ch00StatusSummary>Valid rows: {0} / {1}    CHK passed: {2} / {3}</LastAutumn_Ch00StatusSummary>
+  <LastAutumn_Ch00SyncButton>Tower Sync Calibration (1 left)</LastAutumn_Ch00SyncButton>
+  <LastAutumn_Ch00SyncUsed>Tower Sync Complete</LastAutumn_Ch00SyncUsed>
+  <LastAutumn_Ch00SyncSuccess>Tower sync complete: aligned and locked "{0}".</LastAutumn_Ch00SyncSuccess>
+  <LastAutumn_Ch00ResetButton>Reset</LastAutumn_Ch00ResetButton>
 </LanguageData>

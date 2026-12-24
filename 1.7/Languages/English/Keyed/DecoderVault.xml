@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Rebel Radio · Intel Analysis submenu -->
+  <LastAutumn_RebelRadioIntelAnalysis>Intel Analysis</LastAutumn_RebelRadioIntelAnalysis>
+  <LastAutumn_RebelRadio_IntelAnalysisBalance>Available Rebel Intel: {0}</LastAutumn_RebelRadio_IntelAnalysisBalance>
+  <LastAutumn_RebelRadio_IntelAnalysisPrompt>Connected to Rebel Intelligence Analysis. Select a high-priority target to allocate intel toward:</LastAutumn_RebelRadio_IntelAnalysisPrompt>
+  <LastAutumn_RebelRadio_OptUnlockCh00>Locate Royal Academy encrypted channel (costs {0} intel)</LastAutumn_RebelRadio_OptUnlockCh00>
+  <LastAutumn_RebelRadio_Ch00DisabledObtained>Energy tower decoder technology already obtained</LastAutumn_RebelRadio_Ch00DisabledObtained>
+  <LastAutumn_RebelRadio_Ch00DisabledVaultActive>Protocol vault coordinates already active on the world map</LastAutumn_RebelRadio_Ch00DisabledVaultActive>
+  <LastAutumn_RebelRadio_Ch00DisabledAlreadyUnlocked>Academy encrypted channel already unlocked; check intercept desk</LastAutumn_RebelRadio_Ch00DisabledAlreadyUnlocked>
+  <LastAutumn_RebelRadio_Ch00DisabledNoIntel>Insufficient Rebel Intel (requires {0})</LastAutumn_RebelRadio_Ch00DisabledNoIntel>
+  <LastAutumn_RebelRadio_UnlockCh00Success1>Frequency tracking has locked onto the Royal Academy low-frequency telemetry channel (3.2–3.9 MHz, CH-00).</LastAutumn_RebelRadio_UnlockCh00Success1>
+  <LastAutumn_RebelRadio_UnlockCh00Success2>Spent {0} Rebel Intel. An active signal ({1}) is now live—open Intercept Kingdom to record and de-interleave the frame.</LastAutumn_RebelRadio_UnlockCh00Success2>
+
+  <!-- World map blueprint vault site -->
+  <LastAutumn_Ch00SignalArrived>Rebel radio intercepted a fresh Royal Academy telemetry transmission ({0}). Finish recording within 3 days.</LastAutumn_Ch00SignalArrived>
+  <LastAutumn_DecoderVaultLocatedLetterLabel>Coordinates Resolved: Royal Academy Protocol Vault</LastAutumn_DecoderVaultLocatedLetterLabel>
+  <LastAutumn_DecoderVaultLocatedLetterText>The CH-00 interleaved telemetry frame has been decoded, revealing the coordinates of a Royal Academy Protocol Vault.
+
+The site will remain accessible for {0} days. Dispatch a caravan to bypass the entrance pulse-authentication lock and recover the energy tower decoder techprint.</LastAutumn_DecoderVaultLocatedLetterText>
+  <LastAutumn_DecoderVaultSiteExpiredMsg>The Royal Academy protocol vault has relocated. Rebel SIGINT will re-acquire the CH-00 telemetry signal after a {0}-day cooldown.</LastAutumn_DecoderVaultSiteExpiredMsg>
+
+  <!-- Encrypted vault door & auth terminal -->
+  <LastAutumn_VaultDoorUnlockedMsg>Authentication pulse matched. The encrypted vault door has unlocked!</LastAutumn_VaultDoorUnlockedMsg>
+  <LastAutumn_VaultDoorBreachedMsg>The vault door lock mechanism has been forcibly cut open!</LastAutumn_VaultDoorBreachedMsg>
+  <LastAutumn_VaultDoorInspectLocked>Encrypted lock engaged — operate the entrance pulse authentication terminal to unlock</LastAutumn_VaultDoorInspectLocked>
+  <LastAutumn_VaultDoorInspectBreachReady>Terminal locked out — right-click to forcibly cut open or breach with weapons</LastAutumn_VaultDoorInspectBreachReady>
+  <LastAutumn_VaultDoorInspectBreachProgress>Cutting progress: {0}</LastAutumn_VaultDoorInspectBreachProgress>
+  <LastAutumn_VaultDoorInspectUnlocked>Unlocked (held open)</LastAutumn_VaultDoorInspectUnlocked>
+  <LastAutumn_VaultDoorOptForceBreach>Forcibly cut open vault door</LastAutumn_VaultDoorOptForceBreach>
+
+  <LastAutumn_VaultTerminalInspectAuth>Authentication passed</LastAutumn_VaultTerminalInspectAuth>
+  <LastAutumn_VaultTerminalInspectLockedOut>Terminal fused and locked out (breach the vault door forcibly)</LastAutumn_VaultTerminalInspectLockedOut>
+  <LastAutumn_VaultTerminalInspectReady>Pulse authentication ready (attempts left: {0}/{1})</LastAutumn_VaultTerminalInspectReady>
+  <LastAutumn_VaultTerminalOptOperate>Connect field analyzer: run pulse oscilloscope authentication</LastAutumn_VaultTerminalOptOperate>
+  <LastAutumn_VaultTerminalOptDone>Authentication already passed</LastAutumn_VaultTerminalOptDone>
+  <LastAutumn_VaultTerminalOptLockedOut>Terminal fused and locked out (breach vault door forcibly)</LastAutumn_VaultTerminalOptLockedOut>
+  <LastAutumn_VaultTerminalLockoutAlertMsg>Repeated pulse mismatches triggered vault security lockout! Concealment dropped and Kingdom security reinforcements are inbound. Cut open or breach the vault door by force.</LastAutumn_VaultTerminalLockoutAlertMsg>
+
+  <!-- Pulse oscilloscope authentication dialog -->
+  <LastAutumn_PulseAuthTitle>Royal Academy Vault Access · Pulse Oscilloscope</LastAutumn_PulseAuthTitle>
+  <LastAutumn_PulseAuthOperator>Operator: {0} (Int {1})</LastAutumn_PulseAuthOperator>
+  <LastAutumn_PulseAuthSlotsLabel>Auth slots:</LastAutumn_PulseAuthSlotsLabel>
+  <LastAutumn_PulseAuthSlotsRemaining>({0}/{1} left)</LastAutumn_PulseAuthSlotsRemaining>
+  <LastAutumn_PulseLampUnlocked>[ PHASE UNLOCKED ]</LastAutumn_PulseLampUnlocked>
+  <LastAutumn_PulseLampApproaching>[ SIGNAL CLOSE ]</LastAutumn_PulseLampApproaching>
+  <LastAutumn_PulseLampMatch>[ WAVEFORM MATCH ]</LastAutumn_PulseLampMatch>
+  <LastAutumn_PulseLegendTarget>--- Green dashed: Target wave</LastAutumn_PulseLegendTarget>
+  <LastAutumn_PulseLegendCurrent>─── Cyan solid: Synthesized wave</LastAutumn_PulseLegendCurrent>
+  <LastAutumn_PulseResidualLabel>Diff</LastAutumn_PulseResidualLabel>
+  <LastAutumn_PulseCh0>Base Sine</LastAutumn_PulseCh0>
+  <LastAutumn_PulseCh1>2nd Harmonic</LastAutumn_PulseCh1>
+  <LastAutumn_PulseCh2>High Carrier</LastAutumn_PulseCh2>
+  <LastAutumn_PulseCh3>Low Square</LastAutumn_PulseCh3>
+  <LastAutumn_PulseCh4>Quad Pulse</LastAutumn_PulseCh4>
+  <LastAutumn_PulseCh5>Triangle Bias</LastAutumn_PulseCh5>
+  <LastAutumn_PulseBandLow>low-frequency band (CH-A / CH-D)</LastAutumn_PulseBandLow>
+  <LastAutumn_PulseBandMid>mid-frequency band (CH-B / CH-E)</LastAutumn_PulseBandMid>
+  <LastAutumn_PulseBandHigh>high-frequency band (CH-C / CH-F)</LastAutumn_PulseBandHigh>
+  <LastAutumn_PulseAuthDiagBtn>Spectrum Diagnosis ({0} left)</LastAutumn_PulseAuthDiagBtn>
+  <LastAutumn_PulseAuthDiagNone>Spectrum Diagnosis (0 left)</LastAutumn_PulseAuthDiagNone>
+  <LastAutumn_PulseAuthDiagTip>Locks one channel to its true state based on operator Intellectual skill: 1 at Int 8+, 2 at Int 14+ (terminal-wide cap).</LastAutumn_PulseAuthDiagTip>
+  <LastAutumn_PulseAuthDiagDone>Diagnosis complete: calibrated and locked {0} ({1}).</LastAutumn_PulseAuthDiagDone>
+  <LastAutumn_PulseAuthResetBtn>Reset All</LastAutumn_PulseAuthResetBtn>
+  <LastAutumn_PulseAuthInjectBtn>Inject Auth Pulse (Unlock)</LastAutumn_PulseAuthInjectBtn>
+  <LastAutumn_PulseAuthMismatchFeedback>Pulse mismatch! Largest error in {0}. Remaining attempts: {1}/{2}.</LastAutumn_PulseAuthMismatchFeedback>
+
+  <!-- Debug menu -->
+  <LastAutumn_DevDecoderVaultMenu>Decoder Vault Debug...</LastAutumn_DevDecoderVaultMenu>
+</LanguageData>

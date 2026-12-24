@@ -41,11 +41,13 @@ public sealed partial class LastAutumnRebelIntel
         if (p.hintUsed)
         {
             if (p.channel == 7) p.EnsureCh07HintLocked(this);
+            else if (p.channel == 0) p.EnsureCh00HintRowLocked(this);
             return true;
         }
         if (!TrySpend(HintCost(p))) return false;
         firstHintUsed = p.hintUsed = true;
         if (p.channel == 7) p.EnsureCh07HintLocked(this);
+        else if (p.channel == 0) p.EnsureCh00HintRowLocked(this);
         return true;
     }
 
@@ -134,12 +136,16 @@ public sealed partial class LastAutumnRebelIntel
     internal string ReportTitle(InterceptMessage p) =>
         IsCodeKnown(p.Subject) ? ReadGroup(p.Subject) : "LastAutumn_Unconfirmed".Translate().ToString();
 
-    internal string Report(InterceptMessage p) =>
-        "LastAutumn_Confirmed".Translate(ReportTitle(p), ReadGroup(p.Site), ReadGroup(p.Order));
+    internal string Report(InterceptMessage p)
+    {
+        if (p.channel == 0)
+            return "LastAutumn_Ch00ReportSummary".Translate();
+        return "LastAutumn_Confirmed".Translate(ReportTitle(p), ReadGroup(p.Site), ReadGroup(p.Order));
+    }
 
     // Half for restoring the recording, the remainder for confirmed groups.
     internal int ValueOf(InterceptMessage p) =>
-        p.RewardIntel * (p.GroupTotal + Readable(p)) / (2 * p.GroupTotal);
+        p.channel == 0 ? 0 : p.RewardIntel * (p.GroupTotal + Readable(p)) / (2 * p.GroupTotal);
 
     private bool UnlockCode(string code, string origin)
     {

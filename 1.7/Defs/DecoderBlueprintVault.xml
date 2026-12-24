@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_DecoderBlueprintVaultSite</defName>
+    <label>Royal Academy protocol vault</label>
+    <worldObjectClass>LastAutumn.Site_DecoderVault</worldObjectClass>
+    <mapGenerator>LastAutumn_DecoderBlueprintVaultMap</mapGenerator>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>LastAutumn_DecoderBlueprintVault</defName>
+    <label>Royal Academy protocol vault</label>
+    <description>A sealed cold-storage bunker maintained by the Royal Academy of Engineering. Intelligence indicates an energy tower decoder techprint is locked inside behind an encrypted pulse-authentication door.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <MapGeneratorDef ParentName="MapCommonBase">
+    <defName>LastAutumn_DecoderBlueprintVaultMap</defName>
+    <genSteps>
+      <li>RocksFromGrid_NoMinerals</li>
+      <li>LastAutumn_DecoderBlueprintVaultLayout</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_DecoderBlueprintVaultLayout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_DecoderVault" />
+    <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
+      <li>AncientDrillPlatform</li>
+      <li>AncientExcavator</li>
+      <li>AncientExplosivesCrate</li>
+      <li>AncientMiningCharge</li>
+      <li>AncientRuins_Scarlands</li>
+      <li>AncientTuneller</li>
+      <li>CratersLarge</li>
+      <li>CratersMedium</li>
+      <li>CratersSmall</li>
+      <li>FrozenRuins</li>
+      <li>GeothermalVents</li>
+      <li>Glaciers</li>
+      <li>GrasslandsElevationReduction</li>
+      <li>ScarlandsJunkClusters</li>
+      <li>ScarlandsJunkPrefabs</li>
+    </preventsGenSteps>
+  </GenStepDef>
+
+  <!-- Placeholder reinforced vault wall (high HP, non-flammable, non-buildable). -->
+  <ThingDef ParentName="Wall">
+    <defName>LastAutumn_VaultWall</defName>
+    <label>reinforced vault wall</label>
+    <description>A heavy blast-rated steel wall enclosing a Royal Academy cold-storage protocol vault.</description>
+    <designationCategory IsNull="True" />
+    <designationHotKey IsNull="True" />
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+    </building>
+  </ThingDef>
+
+  <!-- Placeholder encrypted vault door (locked until authenticated or forcibly breached). -->
+  <ThingDef ParentName="DoorBase">
+    <defName>LastAutumn_VaultDoor</defName>
+    <label>encrypted vault door</label>
+    <description>An armored vault door wired to an external pulse-authentication terminal. It remains sealed until valid cryptographic pulses unlock it or the lock is forcibly cut open.</description>
+    <thingClass>LastAutumn.Building_VaultDoor</thingClass>
+    <designationCategory IsNull="True" />
+    <designationHotKey IsNull="True" />
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>1500</WorkToBuild>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Building/Door/Autodoor_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/Door/Autodoor_MenuIcon</uiIconPath>
+    <costStuffCount>25</costStuffCount>
+    <building>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+      <isStuffableAirtight>true</isStuffableAirtight>
+    </building>
+  </ThingDef>
+
+  <!-- Placeholder pulse-authentication entry terminal. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_VaultAuthTerminal</defName>
+    <label>vault authentication terminal</label>
+    <description>A Royal Academy hardware pulse-authentication terminal wired to the adjacent vault door. Synthesize the matching 6-channel composite waveform to unlock the vault without triggering security alarms.</description>
+    <thingClass>LastAutumn.Building_VaultAuthTerminal</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/FieldRadio/FieldRadio</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <size>(1, 1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>40</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+    </building>
+  </ThingDef>
+
+  <JobDef>
+    <defName>LastAutumn_OperateVaultTerminal</defName>
+    <driverClass>LastAutumn.JobDriver_OperateVaultTerminal</driverClass>
+    <reportString>accessing TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>LastAutumn_ForceBreachVaultDoor</defName>
+    <driverClass>LastAutumn.JobDriver_ForceBreachVaultDoor</driverClass>
+    <reportString>cutting open TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

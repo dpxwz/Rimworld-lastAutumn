@@ -270,6 +270,13 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         new("8137", "LastAutumn_Codebook_8137", "LastAutumn_CodebookCat_Callsign", true),
         new("8138", "LastAutumn_Codebook_8138", "LastAutumn_CodebookCat_Callsign", true),
         new("8139", "LastAutumn_Codebook_8139", "LastAutumn_CodebookCat_Callsign", false),
+        new("9001", "LastAutumn_Codebook_9001", "LastAutumn_CodebookCat_Callsign", true),
+        new("9002", "LastAutumn_Codebook_9002", "LastAutumn_CodebookCat_Site", true),
+        new("9003", "LastAutumn_Codebook_9003", "LastAutumn_CodebookCat_Classified", true),
+        new("9004", "LastAutumn_Codebook_9004", "LastAutumn_CodebookCat_Target", true),
+        new("9005", "LastAutumn_Codebook_9005", "LastAutumn_CodebookCat_Tactical", false),
+        new("9006", "LastAutumn_Codebook_9006", "LastAutumn_CodebookCat_Format", true),
+        new("9007", "LastAutumn_Codebook_9007", "LastAutumn_CodebookCat_Site", false),
     };
 
     private static readonly Dictionary<string, KingdomCodebookEntry> CodebookByCode;
@@ -413,11 +420,13 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         sources ??= new List<SignalSource>();
         Scribe_Values.Look(ref kingdomDocsCopied, "kingdomDocsCopied", false);
         SaveCh05CycleData();
+        SaveDecoderVaultData();
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             unlockedCodes ??= new HashSet<string>(StringComparer.Ordinal);
             PostLoadMigrateCh05Cycles();
+            PostLoadMigrateDecoderVault();
         }
     }
 }

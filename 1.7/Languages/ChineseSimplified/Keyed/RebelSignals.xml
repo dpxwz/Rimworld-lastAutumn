@@ -182,4 +182,34 @@
   <LastAutumn_Ch07ClearCol>清除选中列</LastAutumn_Ch07ClearCol>
   <LastAutumn_Ch07ClearAll>清空全部试译</LastAutumn_Ch07ClearAll>
   <LastAutumn_Ch07AwaitingTrial>等待试译</LastAutumn_Ch07AwaitingTrial>
+  <LastAutumn_Codebook_9001>皇家工程院</LastAutumn_Codebook_9001>
+  <LastAutumn_Codebook_9002>协议冷备库</LastAutumn_Codebook_9002>
+  <LastAutumn_Codebook_9003>能量塔后门</LastAutumn_Codebook_9003>
+  <LastAutumn_Codebook_9004>解码器蓝图</LastAutumn_Codebook_9004>
+  <LastAutumn_Codebook_9005>远控覆写码</LastAutumn_Codebook_9005>
+  <LastAutumn_Codebook_9006>坐标同步帧</LastAutumn_Codebook_9006>
+  <LastAutumn_Codebook_9007>冰原封存室</LastAutumn_Codebook_9007>
+  <LastAutumn_Channel0>工程院遥测暗频</LastAutumn_Channel0>
+  <LastAutumn_Tier0>工程院</LastAutumn_Tier0>
+  <LastAutumn_Badge0>交织帧还原</LastAutumn_Badge0>
+  <LastAutumn_Brief0>拖动/互换列序并微调失步列相位，使 5 行全部还原为合法电码且通过 CHK 校验。</LastAutumn_Brief0>
+  <LastAutumn_Submit0>校验并解算冷备库坐标</LastAutumn_Submit0>
+  <LastAutumn_Wrong0>交织帧校验失败，请确认 5 行全部还原为合法电码且 CHK 校验全部通过。</LastAutumn_Wrong0>
+  <LastAutumn_Hint0>遥测帧样本 · 第 {0} 行明文应为「{1} {2}」。</LastAutumn_Hint0>
+  <LastAutumn_Ch00RewardTag>目标：冷备库坐标</LastAutumn_Ch00RewardTag>
+  <LastAutumn_Ch00ReportSummary>已还原皇家工程院协议冷备库坐标，世界地图目标站点已标记。</LastAutumn_Ch00ReportSummary>
+  <LastAutumn_Ch00StructuralLead>遥测帧特征 · 5 列中包含 4 位电码列与 1 列行和校验列（CHK）；其中接收列 #{0} 与 #{1} 存在电离层帧滑移。</LastAutumn_Ch00StructuralLead>
+  <LastAutumn_CodebookDesc0>参考右侧已确认电码核对左侧 5 行译码；绿=已知，琥珀=合法待查，红=乱码。</LastAutumn_CodebookDesc0>
+  <LastAutumn_Ch00ColHeader>列 {0}</LastAutumn_Ch00ColHeader>
+  <LastAutumn_Ch00ChkHeader>CHK校验</LastAutumn_Ch00ChkHeader>
+  <LastAutumn_Ch00DecodeHeader>实时译码结果</LastAutumn_Ch00DecodeHeader>
+  <LastAutumn_Ch00RowLabel>行 {0}</LastAutumn_Ch00RowLabel>
+  <LastAutumn_Ch00SwapColTip>点击选中此列，再点击另一列标题直接互换位置。</LastAutumn_Ch00SwapColTip>
+  <LastAutumn_Ch00LockedColTip>已由能量塔帧同步校准锁定。</LastAutumn_Ch00LockedColTip>
+  <LastAutumn_Ch00ShiftLegend>(*=存在帧滑移)</LastAutumn_Ch00ShiftLegend>
+  <LastAutumn_Ch00StatusSummary>已还原合法行：{0} / {1}    校验通过：{2} / {3}</LastAutumn_Ch00StatusSummary>
+  <LastAutumn_Ch00SyncButton>能量塔同步校准 (剩余1次)</LastAutumn_Ch00SyncButton>
+  <LastAutumn_Ch00SyncUsed>能量塔同步校准已完成</LastAutumn_Ch00SyncUsed>
+  <LastAutumn_Ch00SyncSuccess>能量塔同步校准完成：已自动归位并锁定「{0}」。</LastAutumn_Ch00SyncSuccess>
+  <LastAutumn_Ch00ResetButton>重置排列</LastAutumn_Ch00ResetButton>
 </LanguageData>

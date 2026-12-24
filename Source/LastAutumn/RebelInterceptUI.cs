@@ -36,6 +36,7 @@ public sealed partial class Dialog_RebelIntercept : Window
     private static readonly Color TextSuccessColor = new Color(0.45f, 0.90f, 0.56f);
     private static readonly Color TextRedColor = new Color(0.94f, 0.46f, 0.40f);
     private static readonly Color ActiveBlueColor = new Color(0.36f, 0.72f, 1.00f);
+    private static readonly Color TelemetryCyanColor = new Color(0.32f, 0.90f, 0.88f);
 
     private static readonly Color SuccessBgTint = new Color(0.07f, 0.16f, 0.10f, 0.95f);
     private static readonly Color WarningBgTint = new Color(0.19f, 0.14f, 0.05f, 0.95f);
@@ -110,6 +111,7 @@ public sealed partial class Dialog_RebelIntercept : Window
             msg.crib = msg.baitCode;
         }
         ch05PeerIndex = 0;
+        ch00SelectedCol = -1;
         codebookFilter = 0;
         if (msg.Solved)
             stage = InterceptStage.Result;
@@ -1013,7 +1015,9 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = TextSuccessColor;
         Widgets.Label(new Rect(inner.x, y, inner.width * 0.65f, 28f), "LastAutumn_RebelIntercept_ResultTitle".Translate());
 
-        string badgeText = "LastAutumn_RebelIntercept_ResultBadgeManual".Translate(msg.credited);
+        string badgeText = msg.channel == 0
+            ? T("Ch00RewardTag")
+            : "LastAutumn_RebelIntercept_ResultBadgeManual".Translate(msg.credited).ToString();
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleRight;
         GUI.color = TextWarningColor;
@@ -1073,7 +1077,16 @@ public sealed partial class Dialog_RebelIntercept : Window
 
         if (msg.Captured && !msg.Solved)
         {
-            if (msg.channel == 2)
+            if (msg.channel == 0)
+            {
+                msg.GetCh00ShiftedRxCols(out int s1, out int s2);
+                leads.Add((
+                    "LastAutumn_Ch00StructuralLead".Translate(s1 + 1, s2 + 1),
+                    TelemetryCyanColor,
+                    TextWarningColor));
+                leads.Add((T("Brief0"), SubBorderColor, TextMutedColor));
+            }
+            else if (msg.channel == 2)
             {
                 string clue = msg.routeSlip
                     ? "LastAutumn_RouteForm".Translate(msg.SitePosition + 1).ToString()
@@ -1160,11 +1173,13 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = TextMutedColor;
         string descText = selected == null
             ? T("BookHelp")
-            : canPick && selected.channel == 7
-                ? T("CodebookDesc7")
-                : canPick
-                    ? T("RebelIntercept_CodebookDesc")
-                    : T("SourceHelp");
+            : canPick && selected.channel == 0
+                ? T("CodebookDesc0")
+                : canPick && selected.channel == 7
+                    ? T("CodebookDesc7")
+                    : canPick
+                        ? T("RebelIntercept_CodebookDesc")
+                        : T("SourceHelp");
         Widgets.Label(new Rect(inner.x, inner.y + 27f, inner.width, 26f), descText);
 
         // Category Filter Chips (6 groups: 1 row on wide overview, 2 rows of 3 in sidebar)
@@ -1246,6 +1261,11 @@ public sealed partial class Dialog_RebelIntercept : Window
             if (Widgets.ButtonInvisible(cell))
             {
                 feedbackText = null;
+                if (selected.channel == 0)
+                {
+                    SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                    continue;
+                }
                 if (selected.channel == 7)
                 {
                     selected.ApplyTwinTrialCode(selected.activeRow, selected.activeCol, entry.Code);

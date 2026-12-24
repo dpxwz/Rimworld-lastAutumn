@@ -323,6 +323,121 @@ internal static class LastAutumnDebugActions
         });
         yield return rebelIntelMenu;
 
+        var decoderVaultMenu = new DebugActionNode("Decoder Vault Debug...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 16,
+            labelGetter = () => "LastAutumn_DevDecoderVaultMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        decoderVaultMenu.AddChild(new DebugActionNode("Unlock & Spawn CH-00 (Telemetry)")
+        {
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+                if (intel == null) return;
+                InterceptMessage p = intel.DebugUnlockAndSpawnCh00(capture: false);
+                Messages.Message($"[DEV] Spawned {p.ChannelCode} #{p.InterceptId:000} · {p.Band} (freq {p.TargetFrequency:F2} MHz)",
+                    MessageTypeDefOf.PositiveEvent, historical: false);
+            }
+        });
+        decoderVaultMenu.AddChild(new DebugActionNode("Capture CH-00 (Telemetry)")
+        {
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+                if (intel == null) return;
+                InterceptMessage p = intel.DebugUnlockAndSpawnCh00(capture: true);
+                Messages.Message($"[DEV] Captured {p.ChannelCode} #{p.InterceptId:000} · {p.Band}",
+                    MessageTypeDefOf.PositiveEvent, historical: false);
+            }
+        });
+        decoderVaultMenu.AddChild(new DebugActionNode("Spawn Decoder Blueprint Vault Site")
+        {
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+                if (intel == null) return;
+                if (intel.TrySpawnDecoderVaultSite(out Site_DecoderVault site, sendLetter: true))
+                {
+                    Messages.Message($"[DEV] Spawned Royal Academy Protocol Vault at tile {site.Tile}.",
+                        new LookTargets(site), MessageTypeDefOf.PositiveEvent, historical: false);
+                }
+                else
+                {
+                    Messages.Message("[DEV] Failed to find valid tile for Decoder Vault site.",
+                        MessageTypeDefOf.RejectInput, historical: false);
+                }
+            }
+        });
+        decoderVaultMenu.AddChild(new DebugActionNode("Open Pulse Auth Dialog (Test)")
+        {
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                Map map = Find.CurrentMap;
+                if (map == null || LastAutumnDefs.LastAutumn_VaultAuthTerminal == null) return;
+                List<Thing> terminals = map.listerThings.ThingsOfDef(LastAutumnDefs.LastAutumn_VaultAuthTerminal);
+                Building_VaultAuthTerminal term = terminals.Count > 0 ? terminals[0] as Building_VaultAuthTerminal : null;
+                if (term == null)
+                {
+                    Messages.Message("[DEV] No Vault Auth Terminal on current map.", MessageTypeDefOf.RejectInput, historical: false);
+                    return;
+                }
+                List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;
+                Pawn pawn = colonists.Count > 0 ? colonists[0] : null;
+                Find.WindowStack.Add(new Dialog_VaultPulseAuth(term, pawn));
+            }
+        });
+        decoderVaultMenu.AddChild(new DebugActionNode("Force Unlock Vault Door")
+        {
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                Map map = Find.CurrentMap;
+                if (map == null || LastAutumnDefs.LastAutumn_VaultDoor == null) return;
+                List<Thing> doors = map.listerThings.ThingsOfDef(LastAutumnDefs.LastAutumn_VaultDoor);
+                int unlocked = 0;
+                for (int i = 0; i < doors.Count; i++)
+                {
+                    if (doors[i] is Building_VaultDoor door && door.IsLocked)
+                    {
+                        door.UnlockByAuth();
+                        unlocked++;
+                    }
+                }
+                Messages.Message(unlocked > 0 ? $"[DEV] Force unlocked {unlocked} vault door(s)." : "[DEV] No locked vault door on current map.",
+                    MessageTypeDefOf.PositiveEvent, historical: false);
+            }
+        });
+        decoderVaultMenu.AddChild(new DebugActionNode("Verify CH-00 & Pulse Math")
+        {
+            action = () =>
+            {
+                const int samples = 100;
+                int ch00Passed = 0;
+                string ch00Err = null;
+                for (int i = 0; i < samples; i++)
+                {
+                    InterceptMessage m = InterceptMessage.CreateCh00(20000 + i);
+                    if (!m.VerifyCh00Invariants(out ch00Err))
+                        break;
+                    ch00Passed++;
+                }
+
+                bool pulseOk = Building_VaultAuthTerminal.VerifyPulseMathInvariants(out string pulseSummary);
+                string report = ch00Passed == samples && pulseOk
+                    ? $"[DEV] Math OK: CH-00 {ch00Passed}/{samples} unique-solution verified | {pulseSummary}"
+                    : $"[DEV] Math FAILED: CH-00 {ch00Passed}/{samples} ({ch00Err ?? "OK"}) | Pulse: {pulseSummary}";
+                Log.Message("[Last Autumn] " + report);
+                Messages.Message(report, ch00Passed == samples && pulseOk ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.RejectInput, historical: false);
+            }
+        });
+        yield return decoderVaultMenu;
+
         var commissarPushMenu = new DebugActionNode("Commissar Push Debug...")
         {
             category = Category,

@@ -11,11 +11,8 @@
     <researchViewX>2</researchViewX>
     <researchViewY>2</researchViewY>
     <techprintCount>1</techprintCount>
-    <techprintCommonality>1</techprintCommonality>
+    <techprintCommonality>0</techprintCommonality>
     <techprintMarketValue>1500</techprintMarketValue>
-    <heldByFactionCategoryTags>
-      <li>Empire</li>
-    </heldByFactionCategoryTags>
   </ResearchProjectDef>
 
   <ThingDef ParentName="BaseWeapon">

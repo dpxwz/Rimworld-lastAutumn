@@ -80,6 +80,20 @@ public sealed partial class InterceptMessage
     public int ch05FormatClue;
     public int eliminatedRotorMask;
 
+    // CH-00 Academy interleaved telemetry pools
+    private static readonly string[] Ch00KnownSectors = { "1024", "1150", "8119", "8120", "8121", "8122", "0740", "0619" };
+    private static readonly string[] Ch00ExtraCodes = { "9003", "9006", "9005", "9007" };
+    public const int Ch00ColCount = 5;
+
+    // CH-00 interleaved frame fields
+    public List<int> ch00ColPerm = new();
+    public List<int> ch00ColShift = new();
+    public List<int> ch00TrialOrder = new();
+    public List<int> ch00TrialShift = new();
+    public int ch00LockedMask;
+    public bool ch00SyncUsed;
+    public int ch00HintRow = -1;
+
     // CH-07 Venona twin-dispatch fields
     public List<string> second = new();
     public List<string> secondCipher = new();
@@ -103,8 +117,8 @@ public sealed partial class InterceptMessage
     public int GroupTotal => plainGroups.Count + second.Count;
 
     public int Remaining => expires - Find.TickManager.TicksGame;
-    public float Low => channel == 2 ? 14f : channel == 5 ? 8.5f : 17.2f;
-    public float High => channel == 2 ? 15f : channel == 5 ? 9.2f : 18f;
+    public float Low => channel == 0 ? 3.2f : channel == 2 ? 14f : channel == 5 ? 8.5f : 17.2f;
+    public float High => channel == 0 ? 3.9f : channel == 2 ? 15f : channel == 5 ? 9.2f : 18f;
     public string ChannelCode => $"CH-{channel:00}";
     public string Name => ChannelCode + " / " + ("LastAutumn_Channel" + channel).Translate();
     public string Band => $"{Low:F1}–{High:F1} MHz  {targetMode}";
@@ -710,6 +724,451 @@ public sealed partial class InterceptMessage
         baitPos = bestBaitPos;
     }
 
+    private static int ComputeChecksumDigit(string code4)
+    {
+        if (code4.NullOrEmpty() || code4.Length != GroupLength)
+            return 0;
+        int sum = 0;
+        for (int i = 0; i < GroupLength; i++)
+            sum += code4[i] - '0';
+        return ((sum % 10) + 10) % 10;
+    }
+
+    internal void EnsureCh00TrialLists()
+    {
+        if (ch00TrialOrder == null || ch00TrialOrder.Count != Ch00ColCount)
+            ch00TrialOrder = new List<int> { 0, 1, 2, 3, 4 };
+        if (ch00TrialShift == null || ch00TrialShift.Count != Ch00ColCount)
+            ch00TrialShift = new List<int> { 0, 0, 0, 0, 0 };
+        if (ch00ColPerm == null || ch00ColPerm.Count != Ch00ColCount)
+            ch00ColPerm = new List<int> { 0, 1, 2, 3, 4 };
+        if (ch00ColShift == null || ch00ColShift.Count != Ch00ColCount)
+            ch00ColShift = new List<int> { 0, 0, 0, 0, 0 };
+    }
+
+    internal bool IsCh00LogicalColLocked(int logicalCol) =>
+        logicalCol >= 0 && logicalCol < Ch00ColCount && (ch00LockedMask & (1 << logicalCol)) != 0;
+
+    internal void GetCh00ShiftedRxCols(out int s1, out int s2)
+    {
+        s1 = -1;
+        s2 = -1;
+        if (ch00ColShift == null)
+            return;
+        for (int j = 0; j < ch00ColShift.Count; j++)
+        {
+            if (ch00ColShift[j] != 0)
+            {
+                if (s1 < 0) s1 = j;
+                else if (s2 < 0) s2 = j;
+            }
+        }
+    }
+
+    internal bool IsCh00RxColShifted(int rxCol) =>
+        ch00ColShift != null && rxCol >= 0 && rxCol < ch00ColShift.Count && ch00ColShift[rxCol] != 0;
+
+    internal int GetCh00TrialDigit(int row, int logicalCol)
+    {
+        EnsureCh00TrialLists();
+        if (row < 0 || row >= GroupCount || logicalCol < 0 || logicalCol >= Ch00ColCount ||
+            cipherGroups == null || cipherGroups.Count != GroupCount)
+        {
+            return 0;
+        }
+
+        int j = ch00TrialOrder[logicalCol];
+        int shift = ch00TrialShift[j];
+        int srcRow = ((row - shift) % GroupCount + GroupCount) % GroupCount;
+        string cipherRow = cipherGroups[srcRow];
+        if (cipherRow.NullOrEmpty() || j >= cipherRow.Length)
+            return 0;
+        return cipherRow[j] - '0';
+    }
+
+    internal string GetCh00TrialCode(int row)
+    {
+        char[] buf = new char[GroupLength];
+        for (int c = 0; c < GroupLength; c++)
+            buf[c] = (char)('0' + GetCh00TrialDigit(row, c));
+        return new string(buf);
+    }
+
+    internal bool IsCh00RowChecksumValid(int row)
+    {
+        int sum = 0;
+        for (int c = 0; c < GroupLength; c++)
+            sum += GetCh00TrialDigit(row, c);
+        return (sum % 10) == GetCh00TrialDigit(row, 4);
+    }
+
+    internal bool IsCh00Solved()
+    {
+        if (channel != 0 || cipherGroups == null || cipherGroups.Count != GroupCount)
+            return false;
+
+        for (int r = 0; r < GroupCount; r++)
+        {
+            if (!LastAutumnRebelIntel.IsCodeValid(GetCh00TrialCode(r)))
+                return false;
+            if (!IsCh00RowChecksumValid(r))
+                return false;
+        }
+        return true;
+    }
+
+    internal bool SwapCh00LogicalCols(int c1, int c2)
+    {
+        EnsureCh00TrialLists();
+        if (c1 < 0 || c1 >= Ch00ColCount || c2 < 0 || c2 >= Ch00ColCount || c1 == c2)
+            return false;
+        if (IsCh00LogicalColLocked(c1) || IsCh00LogicalColLocked(c2))
+            return false;
+
+        (ch00TrialOrder[c1], ch00TrialOrder[c2]) = (ch00TrialOrder[c2], ch00TrialOrder[c1]);
+        return true;
+    }
+
+    internal bool AdjustCh00ColShift(int logicalCol, int delta)
+    {
+        EnsureCh00TrialLists();
+        if (logicalCol < 0 || logicalCol >= Ch00ColCount || IsCh00LogicalColLocked(logicalCol))
+            return false;
+
+        int rx = ch00TrialOrder[logicalCol];
+        ch00TrialShift[rx] = ((ch00TrialShift[rx] + delta) % GroupCount + GroupCount) % GroupCount;
+        return true;
+    }
+
+    internal void ResetCh00Trial()
+    {
+        EnsureCh00TrialLists();
+        var usedRx = new HashSet<int>();
+        for (int c = 0; c < Ch00ColCount; c++)
+        {
+            if (IsCh00LogicalColLocked(c))
+                usedRx.Add(ch00TrialOrder[c]);
+        }
+
+        int nextRx = 0;
+        for (int c = 0; c < Ch00ColCount; c++)
+        {
+            if (IsCh00LogicalColLocked(c))
+                continue;
+            while (usedRx.Contains(nextRx))
+                nextRx++;
+            ch00TrialOrder[c] = nextRx;
+            ch00TrialShift[nextRx] = 0;
+            usedRx.Add(nextRx);
+        }
+    }
+
+    internal bool ApplyCh00TowerSync(out int lockedCol)
+    {
+        lockedCol = -1;
+        if (channel != 0 || ch00SyncUsed)
+            return false;
+
+        EnsureCh00TrialLists();
+        // Prefer locking CHK column (4), then column 0, then first unlocked column.
+        int[] preference = { 4, 0, 1, 2, 3 };
+        for (int i = 0; i < preference.Length; i++)
+        {
+            int c = preference[i];
+            if (!IsCh00LogicalColLocked(c))
+            {
+                lockedCol = c;
+                break;
+            }
+        }
+        if (lockedCol < 0)
+            return false;
+
+        int trueRx = ch00ColPerm[lockedCol];
+        int currentPos = ch00TrialOrder.IndexOf(trueRx);
+        if (currentPos >= 0 && currentPos != lockedCol)
+            (ch00TrialOrder[lockedCol], ch00TrialOrder[currentPos]) = (ch00TrialOrder[currentPos], ch00TrialOrder[lockedCol]);
+
+        ch00TrialShift[trueRx] = ch00ColShift[trueRx];
+        ch00LockedMask |= 1 << lockedCol;
+        ch00SyncUsed = true;
+        return true;
+    }
+
+    internal void EnsureCh00HintRowLocked(LastAutumnRebelIntel intel)
+    {
+        if (channel != 0 || (ch00HintRow >= 0 && ch00HintRow < plainGroups.Count))
+            return;
+
+        // Prefer revealing a known anchor row (9001, 9002, 9004)
+        string[] preferred = { "9001", "9002", "9004" };
+        for (int i = 0; i < preferred.Length; i++)
+        {
+            int idx = plainGroups.IndexOf(preferred[i]);
+            if (idx >= 0 && intel.IsCodeKnown(plainGroups[idx]))
+            {
+                ch00HintRow = idx;
+                return;
+            }
+        }
+
+        for (int r = 0; r < plainGroups.Count; r++)
+        {
+            if (intel.IsCodeKnown(plainGroups[r]))
+            {
+                ch00HintRow = r;
+                return;
+            }
+        }
+
+        ch00HintRow = 0;
+    }
+
+    internal string BuildCh00HintText(LastAutumnRebelIntel intel)
+    {
+        EnsureCh00HintRowLocked(intel);
+        int r = Math.Clamp(ch00HintRow, 0, plainGroups.Count - 1);
+        string code = plainGroups[r];
+        return "LastAutumn_Hint0".Translate(r + 1, code, intel.ReadGroup(code));
+    }
+
+    private static int CountValidCh00Permutations(List<string> ciphers, List<int> trueShift)
+    {
+        int[,] unshifted = new int[GroupCount, Ch00ColCount];
+        for (int r = 0; r < GroupCount; r++)
+        {
+            for (int j = 0; j < Ch00ColCount; j++)
+            {
+                int srcRow = ((r - trueShift[j]) % GroupCount + GroupCount) % GroupCount;
+                unshifted[r, j] = ciphers[srcRow][j] - '0';
+            }
+        }
+
+        int[] perm = { 0, 1, 2, 3, 4 };
+        char[] buf = new char[GroupLength];
+        int validCount = 0;
+
+        do
+        {
+            bool allOk = true;
+            for (int r = 0; r < GroupCount; r++)
+            {
+                int sum = 0;
+                for (int c = 0; c < GroupLength; c++)
+                {
+                    int d = unshifted[r, perm[c]];
+                    buf[c] = (char)('0' + d);
+                    sum += d;
+                }
+                if ((sum % 10) != unshifted[r, perm[4]])
+                {
+                    allOk = false;
+                    break;
+                }
+                if (!LastAutumnRebelIntel.IsCodeValid(new string(buf)))
+                {
+                    allOk = false;
+                    break;
+                }
+            }
+            if (allOk)
+            {
+                validCount++;
+                if (validCount > 1)
+                    return validCount;
+            }
+        }
+        while (NextPermutation(perm));
+
+        return validCount;
+    }
+
+    private static bool NextPermutation(int[] a)
+    {
+        int i = a.Length - 2;
+        while (i >= 0 && a[i] >= a[i + 1])
+            i--;
+        if (i < 0)
+            return false;
+        int j = a.Length - 1;
+        while (a[j] <= a[i])
+            j--;
+        (a[i], a[j]) = (a[j], a[i]);
+        Array.Reverse(a, i + 1, a.Length - i - 1);
+        return true;
+    }
+
+    private void BuildCh00Payload()
+    {
+        List<string> bestPlain = null;
+        List<string> bestCipher = null;
+        List<int> bestPerm = null;
+        List<int> bestShift = null;
+
+        for (int attempt = 0; attempt < 32; attempt++)
+        {
+            var rows = new List<string>(GroupCount)
+            {
+                "9001",
+                "9002",
+                "9004",
+                Rand.Element(Ch00KnownSectors),
+                Rand.Element(Ch00ExtraCodes)
+            };
+            rows.Shuffle();
+
+            // Build P* (5x5)
+            int[,] pStar = new int[GroupCount, Ch00ColCount];
+            for (int r = 0; r < GroupCount; r++)
+            {
+                for (int c = 0; c < GroupLength; c++)
+                    pStar[r, c] = rows[r][c] - '0';
+                pStar[r, 4] = ComputeChecksumDigit(rows[r]);
+            }
+
+            // Pick column permutation with <= 1 fixed point
+            var perm = new List<int> { 0, 1, 2, 3, 4 };
+            for (int pTry = 0; pTry < 16; pTry++)
+            {
+                perm.Shuffle();
+                int fixedPts = 0;
+                for (int c = 0; c < Ch00ColCount; c++)
+                    if (perm[c] == c) fixedPts++;
+                if (fixedPts <= 1)
+                    break;
+            }
+
+            int[] invPerm = new int[Ch00ColCount];
+            for (int c = 0; c < Ch00ColCount; c++)
+                invPerm[perm[c]] = c;
+
+            // Pick 2 distinct RX columns with non-zero shift in 1..4
+            var shift = new List<int> { 0, 0, 0, 0, 0 };
+            int s1 = Rand.Range(0, Ch00ColCount);
+            int s2;
+            do s2 = Rand.Range(0, Ch00ColCount);
+            while (s2 == s1);
+            shift[s1] = Rand.RangeInclusive(1, 4);
+            shift[s2] = Rand.RangeInclusive(1, 4);
+
+            // Build interleaved cipher matrix M[r][j] = P*[(r + shift[j]) % 5][invPerm[j]]
+            var ciphers = new List<string>(GroupCount);
+            char[] rowBuf = new char[Ch00ColCount];
+            for (int r = 0; r < GroupCount; r++)
+            {
+                for (int j = 0; j < Ch00ColCount; j++)
+                {
+                    int srcRow = (r + shift[j]) % GroupCount;
+                    rowBuf[j] = (char)('0' + pStar[srcRow, invPerm[j]]);
+                }
+                ciphers.Add(new string(rowBuf));
+            }
+
+            bestPlain = rows;
+            bestCipher = ciphers;
+            bestPerm = perm;
+            bestShift = shift;
+
+            // Check invariant 1: 0 valid codebook rows in initial scrambled state
+            bool initialClean = true;
+            for (int r = 0; r < GroupCount; r++)
+            {
+                if (LastAutumnRebelIntel.IsCodeValid(ciphers[r].Substring(0, GroupLength)))
+                {
+                    initialClean = false;
+                    break;
+                }
+            }
+            if (!initialClean)
+                continue;
+
+            // Check invariant 2: unique valid permutation among all 5! = 120 arrangements
+            if (CountValidCh00Permutations(ciphers, shift) == 1)
+                break;
+        }
+
+        plainGroups = bestPlain;
+        cipherGroups = bestCipher;
+        ch00ColPerm = bestPerm;
+        ch00ColShift = bestShift;
+        ch00TrialOrder = new List<int> { 0, 1, 2, 3, 4 };
+        ch00TrialShift = new List<int> { 0, 0, 0, 0, 0 };
+        ch00LockedMask = 0;
+        ch00SyncUsed = false;
+        ch00HintRow = -1;
+    }
+
+    internal bool VerifyCh00Invariants(out string failure)
+    {
+        if (channel != 0 || plainGroups == null || plainGroups.Count != GroupCount ||
+            cipherGroups == null || cipherGroups.Count != GroupCount ||
+            ch00ColPerm == null || ch00ColPerm.Count != Ch00ColCount ||
+            ch00ColShift == null || ch00ColShift.Count != Ch00ColCount)
+        {
+            failure = "Invalid CH-00 list lengths";
+            return false;
+        }
+
+        int knownCount = 0;
+        for (int r = 0; r < GroupCount; r++)
+        {
+            if (LastAutumnRebelIntel.IsCodeDefaultKnown(plainGroups[r]))
+                knownCount++;
+            if (cipherGroups[r].NullOrEmpty() || cipherGroups[r].Length != Ch00ColCount)
+            {
+                failure = $"Cipher row {r} invalid length";
+                return false;
+            }
+            if (LastAutumnRebelIntel.IsCodeValid(cipherGroups[r].Substring(0, GroupLength)))
+            {
+                failure = $"Initial row {r} accidentally valid ({cipherGroups[r]})";
+                return false;
+            }
+        }
+        if (knownCount < 4)
+        {
+            failure = $"Only {knownCount} default-known rows (<4)";
+            return false;
+        }
+
+        int shiftedCount = 0;
+        for (int j = 0; j < Ch00ColCount; j++)
+            if (ch00ColShift[j] != 0) shiftedCount++;
+        if (shiftedCount != 2)
+        {
+            failure = $"Expected 2 shifted RX cols, got {shiftedCount}";
+            return false;
+        }
+
+        int uniqueSolutions = CountValidCh00Permutations(cipherGroups, ch00ColShift);
+        if (uniqueSolutions != 1)
+        {
+            failure = $"Expected 1 unique permutation solution, got {uniqueSolutions}";
+            return false;
+        }
+
+        failure = null;
+        return true;
+    }
+
+    public static InterceptMessage CreateCh00(int id)
+    {
+        var m = new InterceptMessage
+        {
+            interceptId = id,
+            channel = 0,
+            expires = Find.TickManager.TicksGame + LastAutumnRebelIntel.Ch00SignalLifetimeDays * GenDate.TicksPerDay,
+            dtgStamp = TransmissionTime(),
+            targetMode = InterceptDemodMode.RTTY,
+            rewardIntel = 0,
+            topic = 0
+        };
+        m.targetFrequency = Rand.RangeInclusive((int)Math.Round(m.Low * 20), (int)Math.Round(m.High * 20)) / 20f;
+        m.SetStations();
+        m.BuildCh00Payload();
+        return m;
+    }
+
     public static InterceptMessage CreateCh05(int id, int cycleId, int rotorOrder, string baseKey,
         bool isBait = false, string baitCode = "")
     {
@@ -731,6 +1190,8 @@ public sealed partial class InterceptMessage
 
     public static InterceptMessage Create(int id, int ch)
     {
+        if (ch == 0)
+            return CreateCh00(id);
         if (ch == 5)
             return CreateCh05(id, 1, Rand.Range(0, RotorOrderNames.Length), GenerateKey4());
 
@@ -831,6 +1292,15 @@ public sealed partial class InterceptMessage
         Scribe_Values.Look(ref colHintIndex, "colHintIndex", -1);
         Scribe_Values.Look(ref colHintRow, "colHintRow", -1);
         Scribe_Values.Look(ref colHintDecoy, "colHintDecoy", "");
+
+        // CH-00 interleaved frame fields
+        Scribe_Collections.Look(ref ch00ColPerm, "ch00ColPerm", LookMode.Value);
+        Scribe_Collections.Look(ref ch00ColShift, "ch00ColShift", LookMode.Value);
+        Scribe_Collections.Look(ref ch00TrialOrder, "ch00TrialOrder", LookMode.Value);
+        Scribe_Collections.Look(ref ch00TrialShift, "ch00TrialShift", LookMode.Value);
+        Scribe_Values.Look(ref ch00LockedMask, "ch00LockedMask", 0);
+        Scribe_Values.Look(ref ch00SyncUsed, "ch00SyncUsed", false);
+        Scribe_Values.Look(ref ch00HintRow, "ch00HintRow", -1);
     }
 
     private void PostLoadMigrateBoard()
@@ -854,6 +1324,13 @@ public sealed partial class InterceptMessage
         {
             rotorOrder = Math.Clamp(rotorOrder, 0, RotorOrderNames.Length - 1);
             trialRotorOrder = Math.Clamp(trialRotorOrder, 0, RotorOrderNames.Length - 1);
+        }
+
+        if (channel == 0)
+        {
+            EnsureCh00TrialLists();
+            if (!Solved && (cipherGroups.Count != GroupCount || cipherGroups[0].Length != Ch00ColCount))
+                BuildCh00Payload();
         }
 
         if (channel == 7)
@@ -1046,6 +1523,7 @@ public sealed partial class LastAutumnRebelIntel
         int now = Find.TickManager.TicksGame;
         if (now % 250 != 0) return;
         packets.RemoveAll(p => !p.Captured && p.Remaining <= 0);
+        TickDecoderVaultQuest(now);
 
         // Deliver pending CH-05 gardening bait signal (allowed to queue up to 3 live signals).
         if (pendingBaitTick > 0 && now >= pendingBaitTick)
@@ -1121,6 +1599,8 @@ public sealed partial class LastAutumnRebelIntel
         totalDecryptedCount++;
         packets.Remove(p);
         packets.Insert(0, p);
+        if (p.channel == 0)
+            OnCh00Decrypted(p);
         return true;
     }
 
@@ -1179,6 +1659,7 @@ public sealed partial class LastAutumnRebelIntel
             pendingBaitTick = -1;
             pendingBaitCycleId = 0;
             pendingBaitCode = "";
+            DebugResetDecoderVaultState();
         }
         if (op == 5)
             Messages.Message($"Live {Count(0)}, inbox {Count(1)}, next {Next} ticks | {DebugCh05CycleSummary()}",

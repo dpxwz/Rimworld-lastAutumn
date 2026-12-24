@@ -35,6 +35,7 @@ public sealed class Dialog_RebelRadio : Window
         public string Text;
         public int GroupId;
         public int OptionIndex;
+        public string DisabledReason;
         public Action OnClick;
         public bool WasChosen;
         public Action OnRevealComplete;
@@ -188,7 +189,7 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_SwitchThePrince_Decline_Line3"
     };
 
-    private const int ActionButtonCount = 5;
+    private const int ActionButtonCount = 3;
     private const float HeaderHeight = 32f;
     private const float ButtonBarHeight = 52f;
     private const float TerminalPadding = 14f;
@@ -208,6 +209,7 @@ public sealed class Dialog_RebelRadio : Window
     private static readonly Color TextMutedColor = new Color(0.58f, 0.65f, 0.68f);
     private static readonly Color TextRedColor = new Color(0.96f, 0.32f, 0.32f);
     private static readonly Color ActiveOptionColor = new Color(0.36f, 0.72f, 1.00f);
+    private static readonly Color ActiveOptionDisabledColor = new Color(0.45f, 0.50f, 0.54f);
     private static readonly Color RedOptionColor = new Color(0.98f, 0.38f, 0.38f);
     private static readonly Color RedExpiredOptionColor = new Color(0.54f, 0.34f, 0.34f);
     private static readonly Color RedExpiredChosenOptionColor = new Color(0.78f, 0.42f, 0.42f);
@@ -613,6 +615,7 @@ public sealed class Dialog_RebelRadio : Window
             else if (entry.Kind == EntryKind.Option)
             {
                 bool isLatest = entry.GroupId == activeOptionGroupId && activeOptionGroupId != 0;
+                bool isClickable = isLatest && entry.DisabledReason.NullOrEmpty();
                 string fullDisplay = FormatOptionEntry(entry);
                 string display = isCurrentReveal
                     ? RadioTerminalHelper.SliceRevealText(fullDisplay, (int)revealCharProgress) + RadioTerminalHelper.TypingCursorGlyph
@@ -624,7 +627,7 @@ public sealed class Dialog_RebelRadio : Window
                 Rect rowRect = new Rect(0f, curY, contentWidth, rowHeight);
 
                 bool isRed = entry.Tone == TextTone.Red;
-                bool hovered = isLatest && Mouse.IsOver(rowRect);
+                bool hovered = isClickable && Mouse.IsOver(rowRect);
                 Color activeColor = isRed ? RedOptionColor : ActiveOptionColor;
 
                 Color textColor;
@@ -635,9 +638,14 @@ public sealed class Dialog_RebelRadio : Window
                     textColor = RadioTerminalHelper.InvertedOptionTextColor;
                     gutterGlyph = "<b>></b>";
                 }
-                else if (isLatest)
+                else if (isClickable)
                 {
                     textColor = activeColor;
+                }
+                else if (isLatest)
+                {
+                    textColor = ActiveOptionDisabledColor;
+                    gutterGlyph = "×";
                 }
                 else
                 {
@@ -659,7 +667,7 @@ public sealed class Dialog_RebelRadio : Window
                 Widgets.Label(labelRect, display);
                 GUI.color = Color.white;
 
-                if (isLatest)
+                if (isClickable)
                 {
                     if (Widgets.ButtonInvisible(rowRect) && deferredOptionClick == null)
                     {
@@ -668,7 +676,11 @@ public sealed class Dialog_RebelRadio : Window
                         deferredOptionClick = () => ExecuteOption(clickedEntry, expectedGroup);
                     }
                 }
-                else
+                else if (isLatest && !entry.DisabledReason.NullOrEmpty())
+                {
+                    TooltipHandler.TipRegion(rowRect, entry.DisabledReason);
+                }
+                else if (!isLatest)
                 {
                     TooltipHandler.TipRegion(rowRect, "LastAutumn_KingdomRadioOptionExpired".Translate());
                 }
@@ -724,7 +736,8 @@ public sealed class Dialog_RebelRadio : Window
     private void ExecuteOption(TerminalEntry clickedEntry, int expectedGroup)
     {
         if (LastAutumnCampaign.RebelsAreHostile || clickedEntry == null || expectedGroup == 0 ||
-            activeOptionGroupId != expectedGroup || clickedEntry.GroupId != expectedGroup)
+            activeOptionGroupId != expectedGroup || clickedEntry.GroupId != expectedGroup ||
+            !clickedEntry.DisabledReason.NullOrEmpty())
         {
             return;
         }
@@ -762,12 +775,13 @@ public sealed class Dialog_RebelRadio : Window
                 deferredAction = OpenInterceptDialog;
         }
 
-        string wipLabel = "LastAutumn_RebelRadioWipButton".Translate();
-        for (int i = 2; i < ActionButtonCount; i++)
+        Rect intelAnalysisRect = new Rect(rect.x + 2 * (buttonWidth + gap), rect.y, buttonWidth, rect.height);
+        if (Widgets.ButtonText(intelAnalysisRect, "LastAutumn_RebelRadioIntelAnalysis".Translate()) &&
+            !LastAutumnCampaign.RebelsAreHostile)
         {
-            Rect btnRect = new Rect(rect.x + i * (buttonWidth + gap), rect.y, buttonWidth, rect.height);
-            // Placeholder button: intentionally has no effect when clicked.
-            Widgets.ButtonText(btnRect, wipLabel);
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            if (deferredAction == null)
+                deferredAction = () => ShowIntelAnalysisMenu(echoCommand: true);
         }
 
         Rect closeRect = new Rect(
@@ -934,7 +948,60 @@ public sealed class Dialog_RebelRadio : Window
         AppendEntry(new TerminalEntry { Kind = EntryKind.Separator });
     }
 
-    private void AddOption(int groupId, string label, Action onClick, TextTone tone = TextTone.Normal)
+    private void ShowIntelAnalysisMenu(bool echoCommand)
+    {
+        if (LastAutumnCampaign.RebelsAreHostile)
+            return;
+
+        LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+        if (intel == null)
+            return;
+
+        CompletePendingReveal(notifyRevealCallbacks: true);
+        activeOptionGroupId = 0;
+        activeOptionGroupCount = 0;
+
+        if (echoCommand)
+        {
+            AddSeparatorIfNeeded();
+            AddTx("LastAutumn_RebelRadioIntelAnalysis".Translate());
+        }
+
+        AddSystem("LastAutumn_RebelRadio_IntelAnalysisBalance".Translate(intel.RebelIntel), TextTone.Prompt);
+        AddRx("LastAutumn_RebelRadio_IntelAnalysisPrompt".Translate(), TextTone.Normal);
+
+        int groupId = BeginOptionGroup();
+        string ch00Disabled = intel.GetCh00UnlockDisabledReason();
+        string ch00Label = "LastAutumn_RebelRadio_OptUnlockCh00".Translate(LastAutumnRebelIntel.Ch00ChannelUnlockIntelCost);
+        if (!ch00Disabled.NullOrEmpty())
+            ch00Label += $" ({ch00Disabled})";
+
+        AddOption(groupId, ch00Label, () =>
+        {
+            if (LastAutumnCampaign.RebelsAreHostile)
+                return;
+
+            if (intel.TryUnlockCh00Channel(out InterceptMessage spawned))
+            {
+                SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                AddRx("LastAutumn_RebelRadio_UnlockCh00Success1".Translate(), TextTone.Success);
+                AddSystem("LastAutumn_RebelRadio_UnlockCh00Success2".Translate(
+                    LastAutumnRebelIntel.Ch00ChannelUnlockIntelCost,
+                    spawned?.DiscoveryName ?? "CH-00"), TextTone.Warning);
+            }
+            else
+            {
+                SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                string reason = intel.GetCh00UnlockDisabledReason()
+                    ?? "LastAutumn_NoIntel".Translate().ToString();
+                AddSystem(reason, TextTone.Warning);
+            }
+
+            ShowIntelAnalysisMenu(echoCommand: false);
+        }, disabledReason: ch00Disabled);
+    }
+
+    private void AddOption(int groupId, string label, Action onClick, TextTone tone = TextTone.Normal, string disabledReason = null)
     {
         if (label.NullOrEmpty())
             return;
@@ -944,6 +1011,7 @@ public sealed class Dialog_RebelRadio : Window
             Kind = EntryKind.Option,
             Tone = tone,
             Text = label,
+            DisabledReason = disabledReason,
             GroupId = groupId,
             OptionIndex = ++activeOptionGroupCount,
             OnClick = onClick

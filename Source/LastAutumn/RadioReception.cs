@@ -64,6 +64,19 @@ public sealed partial class InterceptMessage
 
     internal string RecordingPreview()
     {
+        if (channel == 0)
+        {
+            var frame = new StringBuilder();
+            for (int i = 0; i < GroupCount; i++)
+            {
+                if (i > 0) frame.Append("  ");
+                if (i < Recorded && i < cipherGroups.Count)
+                    frame.Append('F').Append(i + 1).Append(':').Append(cipherGroups[i]);
+                else
+                    frame.Append("·····");
+            }
+            return frame.ToString();
+        }
         if (channel == 7)
         {
             var twin = new StringBuilder();

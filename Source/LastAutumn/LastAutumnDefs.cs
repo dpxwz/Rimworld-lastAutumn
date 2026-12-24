@@ -300,6 +300,14 @@ public static class LastAutumnDefs
     public static DutyDef LastAutumn_ArtilleryGunnerDefend;
     public static DutyDef LastAutumn_ArtilleryGuardDefend;
     public static ThingDef LastAutumn_SubterraneanTunnelSpawner;
+    public static WorldObjectDef LastAutumn_DecoderBlueprintVaultSite;
+    public static SitePartDef LastAutumn_DecoderBlueprintVault;
+    public static PrefabDef LastAutumn_DecoderVaultPlaceholderPrefab;
+    public static ThingDef LastAutumn_VaultWall;
+    public static ThingDef LastAutumn_VaultDoor;
+    public static ThingDef LastAutumn_VaultAuthTerminal;
+    public static JobDef LastAutumn_OperateVaultTerminal;
+    public static JobDef LastAutumn_ForceBreachVaultDoor;
 
     static LastAutumnDefs()
     {
