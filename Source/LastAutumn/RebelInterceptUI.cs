@@ -102,7 +102,15 @@ public sealed partial class Dialog_RebelIntercept : Window
         }
 
         InterceptMessage msg = selected;
-        if (msg.channel == 2 && !intel.IsCodeKnown(msg.crib)) msg.crib = "";
+        intel.EnsureActiveCh05Cycle();
+        if ((msg.channel == 2 || msg.channel == 5) && !intel.IsCodeKnown(msg.crib)) msg.crib = "";
+        if (msg.channel == 5 && msg.isBait && msg.cribPos < 0 && msg.baitPos >= 0 && intel.IsCodeKnown(msg.baitCode))
+        {
+            msg.cribPos = msg.baitPos;
+            msg.crib = msg.baitCode;
+        }
+        ch05PeerIndex = 0;
+        codebookFilter = 0;
         if (msg.Solved)
             stage = InterceptStage.Result;
         else if (msg.Captured)
@@ -133,6 +141,8 @@ public sealed partial class Dialog_RebelIntercept : Window
             Close();
             return;
         }
+
+        intel.EnsureActiveCh05Cycle();
 
         InterceptMessage msg = selected;
         if (msg != null && Event.current.type == EventType.Layout)
@@ -165,7 +175,7 @@ public sealed partial class Dialog_RebelIntercept : Window
             DrawOverview(bodyRect,intel);
             return;
         }
-        float height = Mathf.Max(570f, bodyRect.height);
+        float height = Mathf.Max(600f, bodyRect.height);
         Rect content = new Rect(0,0,Mathf.Max(984f,bodyRect.width - 18f),height);
         Widgets.BeginScrollView(bodyRect,ref workspaceScroll,content);
         bodyRect = content;
@@ -716,9 +726,12 @@ public sealed partial class Dialog_RebelIntercept : Window
         Widgets.Label(new Rect(inner.x, inner.y, inner.width, 16f), T("DemodStream"));
 
         Text.Font = GameFont.Small;
+        if (Text.CalcSize(currentStreamLine).x > inner.width)
+            Text.Font = GameFont.Tiny;
         GUI.color = currentCarrierLocked ? TextSuccessColor : TextMutedColor;
-        Widgets.Label(new Rect(inner.x, inner.y + 18f, inner.width, 24f), currentStreamLine);
+        Widgets.Label(new Rect(inner.x, inner.y + 17f, inner.width, 28f), currentStreamLine);
 
+        Text.Font = GameFont.Small;
         GUI.color = Color.white;
     }
 
@@ -770,22 +783,11 @@ public sealed partial class Dialog_RebelIntercept : Window
             if (hasFullKey)
             {
                 CodebookLookupResult lk = intel.LookupCode(decodedGroup);
-                if (lk.IsKnown)
-                {
-                    bg = SuccessBgTint;
-                    border = isSelected ? ActiveBlueColor : TextSuccessColor;
-                    decColor = TextSuccessColor;
-                    statusColor = TextSuccessColor;
-                    statusLabel = lk.DisplayLabel;
-                }
-                else
-                {
-                    bg = ErrorBgTint;
-                    border = isSelected ? ActiveBlueColor : TextRedColor;
-                    decColor = TextRedColor;
-                    statusColor = TextRedColor;
-                    statusLabel = lk.DisplayLabel;
-                }
+                LookupColors(lk, out bg, out Color stateBorder, out Color stateText);
+                border = isSelected ? ActiveBlueColor : stateBorder;
+                decColor = stateText;
+                statusColor = stateText;
+                statusLabel = lk.DisplayLabel;
             }
 
             Widgets.DrawBoxSolidWithOutline(cardRect, bg, border, isSelected ? 2 : 1);
@@ -1071,10 +1073,39 @@ public sealed partial class Dialog_RebelIntercept : Window
 
         if (msg.Captured && !msg.Solved)
         {
-            string clue = msg.channel != 2 ? T("Brief" + msg.channel)
-                : msg.routeSlip ? "LastAutumn_RouteForm".Translate(msg.SitePosition + 1).ToString()
-                : "LastAutumn_DispatchForm".Translate(msg.OrderPosition + 1).ToString();
-            leads.Add((clue, SubBorderColor, TextNormalColor));
+            if (msg.channel == 2)
+            {
+                string clue = msg.routeSlip
+                    ? "LastAutumn_RouteForm".Translate(msg.SitePosition + 1).ToString()
+                    : "LastAutumn_DispatchForm".Translate(msg.OrderPosition + 1).ToString();
+                leads.Add((clue, SubBorderColor, TextNormalColor));
+            }
+            else if (msg.channel == 5)
+            {
+                if (msg.isBait && msg.baitPos >= 0)
+                {
+                    leads.Add((
+                        "LastAutumn_Ch05BaitClue".Translate(msg.baitPos + 1, msg.baitCode, intel.ReadGroup(msg.baitCode)),
+                        TextWarningColor,
+                        TextWarningColor));
+                }
+                else
+                {
+                    string formatClue = msg.ch05FormatClue switch
+                    {
+                        0 => "LastAutumn_Ch05ClueOrigin".Translate(msg.Ch05OriginPosition + 1),
+                        1 => "LastAutumn_Ch05ClueSite".Translate(msg.SitePosition + 1),
+                        _ => "LastAutumn_Ch05ClueOrder".Translate(msg.OrderPosition + 1)
+                    };
+                    leads.Add((formatClue, TextWarningColor, TextNormalColor));
+                }
+                leads.Add((T("Brief5"), SubBorderColor, TextMutedColor));
+            }
+            else if (msg.channel == 7)
+            {
+                leads.Add((T("Ch07ColumnGuide"), TextWarningColor, TextNormalColor));
+                leads.Add((T("Brief7"), SubBorderColor, TextMutedColor));
+            }
             if (msg.hintUsed) leads.Add((HintText(msg), ActiveBlueColor, TextWarningColor));
         }
         if (msg.Captured) leads.Add((T("RebelIntercept_LeadKingdomTip"), ActiveBlueColor, TextMutedColor));
@@ -1124,44 +1155,110 @@ public sealed partial class Dialog_RebelIntercept : Window
             "LastAutumn_RebelIntercept_CodebookProgress".Translate(intel.KnownCodeCount));
         Widgets.DrawBoxSolid(new Rect(inner.x, inner.y + 24f, inner.width, 1f), SubBorderColor);
 
+        bool canPick = selected != null && stage == InterceptStage.Decrypt;
         Text.Anchor = TextAnchor.UpperLeft;
         GUI.color = TextMutedColor;
-        Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, 28f), selected == null ? T("BookHelp") : selected.channel == 2 && stage == InterceptStage.Decrypt ? T("RebelIntercept_CodebookDesc") : T("SourceHelp"));
+        string descText = selected == null
+            ? T("BookHelp")
+            : canPick && selected.channel == 7
+                ? T("CodebookDesc7")
+                : canPick
+                    ? T("RebelIntercept_CodebookDesc")
+                    : T("SourceHelp");
+        Widgets.Label(new Rect(inner.x, inner.y + 27f, inner.width, 26f), descText);
 
-        Rect viewRect = new Rect(inner.x, inner.y + 58f, inner.width, Mathf.Max(60f, inner.yMax - (inner.y + 58f)));
+        // Category Filter Chips (6 groups: 1 row on wide overview, 2 rows of 3 in sidebar)
+        float filterY = inner.y + 54f;
+        const int filterCount = 6;
+        bool singleRow = inner.width >= 480f;
+        int chipsPerRow = singleRow ? filterCount : 3;
+        int filterRows = singleRow ? 1 : 2;
+        const float chipGap = 3f;
+        float chipH = 20f;
+        float chipW = (inner.width - chipGap * (chipsPerRow - 1)) / chipsPerRow;
+
+        Text.Font = GameFont.Tiny;
+        for (int f = 0; f < filterCount; f++)
+        {
+            int fr = f / chipsPerRow;
+            int fc = f % chipsPerRow;
+            Rect chipRect = new Rect(inner.x + fc * (chipW + chipGap), filterY + fr * (chipH + 2f), chipW, chipH);
+            bool activeFilter = codebookFilter == f;
+            GUI.color = activeFilter ? ActiveBlueColor : Color.white;
+            if (Widgets.ButtonText(chipRect, T("CodeFilter" + f)))
+            {
+                codebookFilter = f;
+                codebookScroll = Vector2.zero;
+                SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+            }
+            if (activeFilter)
+            {
+                GUI.color = ActiveBlueColor;
+                Widgets.DrawBox(chipRect, 1);
+            }
+        }
+        GUI.color = Color.white;
+
+        float listTop = filterY + filterRows * (chipH + 2f) + 4f;
+        Rect viewRect = new Rect(inner.x, listTop, inner.width, Mathf.Max(60f, inner.yMax - listTop));
         const int cols = 2;
         const float cellGap = 5f;
         const float cellH = 26f;
         float contentW = viewRect.width - 16f;
         float cellW = (contentW - cellGap) / cols;
-        int rows = Mathf.CeilToInt(intel.KnownCodeCount / (float)cols);
+
+        var filteredEntries = new List<KingdomCodebookEntry>(LastAutumnRebelIntel.AllCodebookEntries.Length);
+        for (int i = 0; i < LastAutumnRebelIntel.AllCodebookEntries.Length; i++)
+        {
+            var entry = LastAutumnRebelIntel.AllCodebookEntries[i];
+            if (intel.IsCodeKnown(entry.Code) && LastAutumnRebelIntel.MatchesCodebookFilter(entry, codebookFilter))
+                filteredEntries.Add(entry);
+        }
+
+        int rows = Mathf.CeilToInt(filteredEntries.Count / (float)cols);
         float totalH = rows * (cellH + cellGap);
 
         Rect contentRect = new Rect(0f, 0f, contentW, Mathf.Max(viewRect.height, totalH));
         Widgets.BeginScrollView(viewRect, ref codebookScroll, contentRect);
 
-        int visible = 0;
-        bool canPick = selected?.channel == 2 && stage == InterceptStage.Decrypt;
-        foreach (var entry in LastAutumnRebelIntel.AllCodebookEntries)
+        string activeTwinCode = canPick && selected.channel == 7
+            ? selected.DecryptTwinSlot(selected.activeRow, selected.activeCol)
+            : null;
+
+        for (int idx = 0; idx < filteredEntries.Count; idx++)
         {
-            if (!intel.IsCodeKnown(entry.Code)) continue;
-            int row = visible / cols, col = visible % cols;
-            visible++;
+            var entry = filteredEntries[idx];
+            int row = idx / cols, col = idx % cols;
             Rect cell = new Rect(col * (cellW + cellGap), row * (cellH + cellGap), cellW, cellH);
-            Widgets.DrawBoxSolidWithOutline(cell, DeepBoxBgColor,
-                canPick && selectedCribCode == entry.Code ? ActiveBlueColor : SubBorderColor);
+            bool highlighted = canPick && (selected.channel == 7
+                ? activeTwinCode == entry.Code
+                : selectedCribCode == entry.Code);
+            Widgets.DrawBoxSolidWithOutline(cell, DeepBoxBgColor, highlighted ? ActiveBlueColor : SubBorderColor);
             Text.Font = GameFont.Tiny;
-            Line(new Rect(cell.x+5, cell.y, 38, cell.height), entry.Code, TextWarningColor);
+            Line(new Rect(cell.x + 5, cell.y, 38, cell.height), entry.Code, TextWarningColor);
             string label = entry.Label;
             if (selected == null) label += " · " + intel.Provenance(entry.Code);
-            Line(new Rect(cell.x+43, cell.y, cell.width-48, cell.height), label.Truncate(cell.width-48),
+            Line(new Rect(cell.x + 43, cell.y, cell.width - 48, cell.height), label.Truncate(cell.width - 48),
                 TextNormalColor, TextAnchor.MiddleRight);
-            TooltipHandler.TipRegion(cell, entry.Code + " " + entry.Label + "\n" + intel.Provenance(entry.Code));
+            TooltipHandler.TipRegion(cell, $"{entry.Code} {entry.Label} ({entry.Category})\n{intel.Provenance(entry.Code)}");
             if (!canPick) continue;
             Widgets.DrawHighlightIfMouseover(cell);
             if (Widgets.ButtonInvisible(cell))
             {
-                selectedCribCode = entry.Code;
+                feedbackText = null;
+                if (selected.channel == 7)
+                {
+                    selected.ApplyTwinTrialCode(selected.activeRow, selected.activeCol, entry.Code);
+                }
+                else if (selected.channel == 5)
+                {
+                    selectedCribCode = entry.Code;
+                    SyncCh05DerivedKey(selected, intel);
+                }
+                else
+                {
+                    selectedCribCode = entry.Code;
+                }
                 SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
             }
         }

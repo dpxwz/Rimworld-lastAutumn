@@ -38,9 +38,14 @@ public sealed partial class LastAutumnRebelIntel
     internal bool RequestHint(InterceptMessage p)
     {
         if (!packets.Contains(p) || !p.Captured || p.Solved) return false;
-        if (p.hintUsed) return true;
+        if (p.hintUsed)
+        {
+            if (p.channel == 7) p.EnsureCh07HintLocked(this);
+            return true;
+        }
         if (!TrySpend(HintCost(p))) return false;
         firstHintUsed = p.hintUsed = true;
+        if (p.channel == 7) p.EnsureCh07HintLocked(this);
         return true;
     }
 
@@ -48,7 +53,43 @@ public sealed partial class LastAutumnRebelIntel
     {
         if (p.channel != 5 || !packets.Contains(p) || !p.Captured || p.Solved || p.screened ||
             !TrySpend(SweepCost)) return false;
-        p.screened = true;
+        p.ApplyBombesSweep();
+        return true;
+    }
+
+    internal bool CanLaunchGardening(out string disabledReason)
+    {
+        EnsureActiveCh05Cycle();
+        if (TryGetSolvedCh05Cycle(ch05CycleId, out _))
+        {
+            disabledReason = "LastAutumn_GardeningCycleSolved".Translate();
+            return false;
+        }
+        if (ch05CycleBaitUsed || pendingBaitTick > 0)
+        {
+            disabledReason = "LastAutumn_GardeningAlreadyUsed".Translate();
+            return false;
+        }
+        if (Count(0) >= 2 && Count(1) >= 5)
+        {
+            disabledReason = "LastAutumn_GardeningQueueFull".Translate();
+            return false;
+        }
+        disabledReason = null;
+        return true;
+    }
+
+    internal bool TryLaunchGardening(string baitCode)
+    {
+        if (!CanLaunchGardening(out _) || !IsCodeValid(baitCode))
+            return false;
+
+        DrainConcealment(GardeningConcealmentPenalty);
+        ch05CycleBaitUsed = true;
+        pendingBaitCycleId = ch05CycleId;
+        pendingBaitCode = baitCode;
+        pendingBaitTick = Find.TickManager.TicksGame +
+            Rand.RangeInclusive(GardeningMinDelayHours, GardeningMaxDelayHours) * GenDate.TicksPerHour;
         return true;
     }
 

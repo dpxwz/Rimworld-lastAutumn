@@ -30,17 +30,35 @@ public readonly struct KingdomCodebookEntry
     public string Category => CategoryKey.Translate();
 }
 
+public enum CodebookLookupState
+{
+    Invalid = 0,
+    ValidUnknown = 1,
+    Known = 2
+}
+
 public readonly struct CodebookLookupResult
 {
-    public readonly bool IsKnown;
+    public readonly CodebookLookupState State;
     public readonly string Code;
     public readonly string DisplayLabel;
+    public readonly string Category;
 
-    public CodebookLookupResult(bool isKnown, string code, string displayLabel)
+    public bool IsKnown => State == CodebookLookupState.Known;
+    public bool IsValid => State != CodebookLookupState.Invalid;
+    public bool IsValidUnknown => State == CodebookLookupState.ValidUnknown;
+
+    public CodebookLookupResult(CodebookLookupState state, string code, string displayLabel, string category = "")
     {
-        IsKnown = isKnown;
+        State = state;
         Code = code;
         DisplayLabel = displayLabel;
+        Category = category;
+    }
+
+    public CodebookLookupResult(bool isKnown, string code, string displayLabel)
+        : this(isKnown ? CodebookLookupState.Known : CodebookLookupState.Invalid, code, displayLabel, "")
+    {
     }
 }
 
@@ -74,7 +92,7 @@ public sealed partial class InterceptMessage : IExposable
     public bool BatchClueRevealed => batchClueRevealed;
     public int RewardIntel => rewardIntel;
 
-    private static string GenerateKey4()
+    internal static string GenerateKey4()
     {
         // Avoid trivial 0000 or all-same keys so the cipher always scrambles visibly.
         for (int attempt = 0; attempt < 16; attempt++)
@@ -176,8 +194,10 @@ public sealed partial class InterceptMessage : IExposable
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             plainGroups ??= new List<string>();
-            if (cipherGroups == null || cipherGroups.Count != plainGroups.Count)
+            cipherGroups ??= new List<string>();
+            if (channel == 2 && cipherGroups.Count != plainGroups.Count)
                 cipherGroups = EncryptGroups(plainGroups, key4 ?? "4729");
+            PostLoadMigrateBoard();
         }
     }
 }
@@ -300,11 +320,59 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         }
     }
 
+    public static bool IsCodeValid(string code) =>
+        !code.NullOrEmpty() && CodebookByCode.ContainsKey(code);
+
+    public static bool TryGetCodebookEntry(string code, out KingdomCodebookEntry entry)
+    {
+        if (code.NullOrEmpty())
+        {
+            entry = default;
+            return false;
+        }
+        return CodebookByCode.TryGetValue(code, out entry);
+    }
+
+    public static bool IsCodeDefaultKnown(string code) =>
+        TryGetCodebookEntry(code, out KingdomCodebookEntry entry) && entry.DefaultKnown;
+
+    // 6-group filter for the codebook sidebar:
+    // 0: All
+    // 1: Callsign / Clearance / Format
+    // 2: Site / Sector
+    // 3: Schedule / Weather
+    // 4: Tactical / Action / Force
+    // 5: Logistics / Target / Classified
+    public static bool MatchesCodebookFilter(KingdomCodebookEntry entry, int filterIndex)
+    {
+        return filterIndex switch
+        {
+            0 => true,
+            1 => entry.CategoryKey is "LastAutumn_CodebookCat_Callsign"
+                or "LastAutumn_CodebookCat_Clearance"
+                or "LastAutumn_CodebookCat_Format",
+            2 => entry.CategoryKey is "LastAutumn_CodebookCat_Site"
+                or "LastAutumn_CodebookCat_Sector",
+            3 => entry.CategoryKey is "LastAutumn_CodebookCat_Schedule"
+                or "LastAutumn_CodebookCat_Weather",
+            4 => entry.CategoryKey is "LastAutumn_CodebookCat_Tactical"
+                or "LastAutumn_CodebookCat_Action"
+                or "LastAutumn_CodebookCat_Force",
+            5 => entry.CategoryKey is "LastAutumn_CodebookCat_Logistics"
+                or "LastAutumn_CodebookCat_Target"
+                or "LastAutumn_CodebookCat_Classified",
+            _ => true
+        };
+    }
+
     public CodebookLookupResult LookupCode(string code)
     {
-        if (!IsCodeKnown(code))
-            return new CodebookLookupResult(false, code, "LastAutumn_RebelIntercept_InvalidCode".Translate());
-        return new CodebookLookupResult(true, code, CodebookByCode[code].Label);
+        if (code.NullOrEmpty() || !CodebookByCode.TryGetValue(code, out KingdomCodebookEntry entry))
+            return new CodebookLookupResult(CodebookLookupState.Invalid, code, "LastAutumn_RebelIntercept_InvalidCode".Translate(), "");
+        if (IsCodeKnown(code))
+            return new CodebookLookupResult(CodebookLookupState.Known, code, entry.Label, entry.Category);
+        return new CodebookLookupResult(CodebookLookupState.ValidUnknown, code,
+            "LastAutumn_CodebookValidUnknown".Translate(entry.Category), entry.Category);
     }
 
     public static void DrainConcealment(float amount)
@@ -344,8 +412,12 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         Scribe_Collections.Look(ref sources, "codeSources", LookMode.Deep);
         sources ??= new List<SignalSource>();
         Scribe_Values.Look(ref kingdomDocsCopied, "kingdomDocsCopied", false);
+        SaveCh05CycleData();
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
             unlockedCodes ??= new HashSet<string>(StringComparer.Ordinal);
+            PostLoadMigrateCh05Cycles();
+        }
     }
 }

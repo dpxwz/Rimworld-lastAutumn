@@ -12,6 +12,13 @@
   <LastAutumn_KingdomRadioCopyCodebookDocs>Covertly copy codebook appendix during filing (costs {0} concealment)</LastAutumn_KingdomRadioCopyCodebookDocs>
   <LastAutumn_KingdomRadioCopyCodebookDone>No new material available</LastAutumn_KingdomRadioCopyCodebookDone>
   <LastAutumn_KingdomRadioCopyCodebookSuccess>Copied dispatch papers. Confirmed {0} codes. Concealment -{1}.</LastAutumn_KingdomRadioCopyCodebookSuccess>
+  <LastAutumn_KingdomRadioGardeningOption>Send bait inquiry to provost net (costs {0} concealment)</LastAutumn_KingdomRadioGardeningOption>
+  <LastAutumn_KingdomRadioGardeningPrompt>Choose a pretext inquiry to plant a known term in the provost reply (once per key cycle):</LastAutumn_KingdomRadioGardeningPrompt>
+  <LastAutumn_KingdomRadioGardeningBait8119>Audit coal seals at North Depot (plants: 8119 North depot)</LastAutumn_KingdomRadioGardeningBait8119>
+  <LastAutumn_KingdomRadioGardeningBait0881>Report line static at Artillery Battery (plants: 0881 Artillery Battery)</LastAutumn_KingdomRadioGardeningBait0881>
+  <LastAutumn_KingdomRadioGardeningBait8123>Confirm Dawn Muster boundary (plants: 8123 Dawn muster)</LastAutumn_KingdomRadioGardeningBait8123>
+  <LastAutumn_KingdomRadioGardeningReply>Forwarded to Army HQ for review. Do not call again.</LastAutumn_KingdomRadioGardeningReply>
+  <LastAutumn_KingdomRadioGardeningSuccess>Bait inquiry transmitted (known crib: {0} {1}). Concealment -{2}. Expect a provost reply on CH-05 within 1–3 hours.</LastAutumn_KingdomRadioGardeningSuccess>
 
   <!-- Rebel intercept & decryption dialog -->
   <LastAutumn_RebelIntercept_WindowTitle>Rebel SIGINT // Intercept Kingdom Channels (EXT CIPHER UNIT)</LastAutumn_RebelIntercept_WindowTitle>
@@ -57,7 +64,7 @@
   <LastAutumn_RebelIntercept_KeyToolTitle>Step B · Lock 4-Digit Periodic Key</LastAutumn_RebelIntercept_KeyToolTitle>
   <LastAutumn_RebelIntercept_KeyToolDesc>Apply a trial or enter four digits. Review the whole dispatch before filing.</LastAutumn_RebelIntercept_KeyToolDesc>
   <LastAutumn_RebelIntercept_SubmitKeyButton>Verify &amp; Decrypt</LastAutumn_RebelIntercept_SubmitKeyButton>
-  <LastAutumn_RebelIntercept_KeyToolTip>Invalid means no match in your notes. Partial readings can be filed.</LastAutumn_RebelIntercept_KeyToolTip>
+  <LastAutumn_RebelIntercept_KeyToolTip>Green = known term, amber = valid unknown (auto-fills later), red = invalid gibberish.</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← Back to Spectrum</LastAutumn_RebelIntercept_BackToSpectrum>
   <LastAutumn_RebelIntercept_HintButton>Get clue ({0} intel)</LastAutumn_RebelIntercept_HintButton>
@@ -70,7 +77,7 @@
   <!-- Right sidebar: Leads & Codebook -->
   <LastAutumn_RebelIntercept_LeadsTitle>Field Leads (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
   <LastAutumn_RebelIntercept_LeadDocsCopied>Appendix copied. Check for fresh papers in two days.</LastAutumn_RebelIntercept_LeadDocsCopied>
-  <LastAutumn_RebelIntercept_LeadKingdomTip>Kingdom Radio logistics can confirm a stop or schedule or copy a new appendix at a risk.</LastAutumn_RebelIntercept_LeadKingdomTip>
+  <LastAutumn_RebelIntercept_LeadKingdomTip>Kingdom Radio logistics can verify CH-02 receipts, plant bait for CH-05 provost replies, or risk copying new codebook appendices.</LastAutumn_RebelIntercept_LeadKingdomTip>
 
   <LastAutumn_RebelIntercept_CodebookTitle>Field notes</LastAutumn_RebelIntercept_CodebookTitle>
   <LastAutumn_RebelIntercept_CodebookProgress>{0} known</LastAutumn_RebelIntercept_CodebookProgress>

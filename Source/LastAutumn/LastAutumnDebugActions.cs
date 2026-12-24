@@ -243,10 +243,51 @@ internal static class LastAutumnDebugActions
                     {
                         var p = Current.Game.GetComponent<LastAutumnRebelIntel>().Spawn(ch);
                         if (capture) p.MarkCaptured();
-                        Messages.Message($"[DEV] {p.ChannelCode} #{p.InterceptId:000} · {p.DtgStamp} · {p.Band}",
+                        string detail = ch == 5
+                            ? $" · Cycle #{p.cycleId:00} ({p.RotorOrderName} / {p.Key4})"
+                            : "";
+                        Messages.Message($"[DEV] {p.ChannelCode} #{p.InterceptId:000} · {p.DtgStamp} · {p.Band}{detail}",
                             MessageTypeDefOf.NeutralEvent, historical: false);
                     }
                 });
+        foreach (bool capture in new[]{false,true})
+            rebelIntelMenu.AddChild(new DebugActionNode((capture?"Capture ":"Broadcast ") + "Bait CH-05 (8119)")
+            {
+                action = () =>
+                {
+                    var p = Current.Game.GetComponent<LastAutumnRebelIntel>().SpawnBaitCh05("8119");
+                    if (capture) p.MarkCaptured();
+                    Messages.Message($"[DEV] BAIT {p.ChannelCode} #{p.InterceptId:000} · Cycle #{p.cycleId:00} ({p.RotorOrderName} / {p.Key4}) · Bait #{p.baitPos + 1}=8119",
+                        MessageTypeDefOf.PositiveEvent, historical: false);
+                }
+            });
+        rebelIntelMenu.AddChild(new DebugActionNode("Rotate CH-05 Key Cycle")
+        {
+            action = () =>
+            {
+                string msg = Current.Game.GetComponent<LastAutumnRebelIntel>().DebugRotateCh05Cycle();
+                Log.Message("[Last Autumn] " + msg);
+                Messages.Message(msg, MessageTypeDefOf.NeutralEvent, historical: false);
+            }
+        });
+        rebelIntelMenu.AddChild(new DebugActionNode("Print CH-05 Cycle Key")
+        {
+            action = () =>
+            {
+                string msg = "[DEV] " + Current.Game.GetComponent<LastAutumnRebelIntel>().DebugCh05CycleSummary();
+                Log.Message("[Last Autumn] " + msg);
+                Messages.Message(msg, MessageTypeDefOf.NeutralEvent, historical: false);
+            }
+        });
+        rebelIntelMenu.AddChild(new DebugActionNode("Verify CH-07 Unique-Diff Pools (200x)")
+        {
+            action = () =>
+            {
+                string msg = LastAutumnRebelIntel.DebugVerifyCh07Pools(200);
+                Log.Message("[Last Autumn] " + msg);
+                Messages.Message(msg, msg.Contains("FAILED") ? MessageTypeDefOf.RejectInput : MessageTypeDefOf.PositiveEvent, historical: false);
+            }
+        });
         string[] actions = {"Schedule now","Expire signals","Clear inbox","Unlock codebook","Reset signals and book","Signal status"};
         for (int i=0;i<actions.Length;i++)
         {

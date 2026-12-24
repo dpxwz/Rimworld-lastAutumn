@@ -64,13 +64,24 @@ public sealed partial class InterceptMessage
 
     internal string RecordingPreview()
     {
-        // The torn strips are never transmitted to the player in solution order.
-        if (channel == 7) return $"A + B   {Recorded}/{GroupCount}   " + new string('■', Recorded);
+        if (channel == 7)
+        {
+            var twin = new StringBuilder();
+            for (int i = 0; i < GroupCount; i++)
+            {
+                if (i > 0) twin.Append("  ");
+                if (i < Recorded && i < cipherGroups.Count && i < secondCipher.Count)
+                    twin.Append("A:").Append(cipherGroups[i]).Append("/B:").Append(secondCipher[i]);
+                else
+                    twin.Append("····/····");
+            }
+            return twin.ToString();
+        }
         var line = new StringBuilder();
         for (int i = 0; i < GroupCount; i++)
         {
             if (i > 0) line.Append("  ");
-            line.Append(i < Recorded ? cipherGroups[i] : "····");
+            line.Append(i < Recorded && i < cipherGroups.Count ? cipherGroups[i] : "····");
         }
         return line.ToString();
     }

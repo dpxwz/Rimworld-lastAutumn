@@ -1680,7 +1680,78 @@ public sealed class Dialog_KingdomRadio : Window
 
                 ShowLogisticsAndDocsMenu(echoCommand: false);
             }, copyDisabled);
+
+            intel.CanLaunchGardening(out string gardeningDisabled);
+            string gardeningLabel = "LastAutumn_KingdomRadioGardeningOption".Translate(
+                LastAutumnRebelIntel.GardeningConcealmentPenalty.ToStringPercent("F0"));
+            AddOption(groupId, gardeningLabel, () => ShowGardeningMenu(echoCommand: true), gardeningDisabled);
         }
+    }
+
+    private void ShowGardeningMenu(bool echoCommand)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+        if (intel == null || LastAutumnCampaign.RebelsAreHostile)
+            return;
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+        if (echoCommand)
+        {
+            AddTx("LastAutumn_KingdomRadioGardeningOption".Translate(
+                LastAutumnRebelIntel.GardeningConcealmentPenalty.ToStringPercent("F0")));
+        }
+
+        AddSystem("LastAutumn_KingdomRadioGardeningPrompt".Translate(), TextTone.Prompt);
+
+        var templates = new (string labelKey, string code)[]
+        {
+            ("LastAutumn_KingdomRadioGardeningBait8119", "8119"),
+            ("LastAutumn_KingdomRadioGardeningBait0881", "0881"),
+            ("LastAutumn_KingdomRadioGardeningBait8123", "8123")
+        };
+
+        for (int i = 0; i < templates.Length; i++)
+        {
+            string labelKey = templates[i].labelKey;
+            string code = templates[i].code;
+            AddOption(groupId, labelKey.Translate(), () =>
+            {
+                if (!CompKingdomRadio.CheckCanContactKingdom())
+                {
+                    Close();
+                    return;
+                }
+
+                AddTx(labelKey.Translate());
+                if (intel.TryLaunchGardening(code))
+                {
+                    AddRx("LastAutumn_KingdomRadioGardeningReply".Translate(), TextTone.Normal);
+                    AddSystem(
+                        "LastAutumn_KingdomRadioGardeningSuccess".Translate(
+                            code,
+                            intel.ReadGroup(code),
+                            LastAutumnRebelIntel.GardeningConcealmentPenalty.ToStringPercent("F0")),
+                        TextTone.Success);
+                }
+                else
+                {
+                    intel.CanLaunchGardening(out string reason);
+                    AddSystem(reason ?? "LastAutumn_GardeningAlreadyUsed".Translate().ToString(), TextTone.Muted);
+                }
+
+                ShowLogisticsAndDocsMenu(echoCommand: false);
+            });
+        }
+
+        AddOption(groupId, "LastAutumn_KingdomRadioBack".Translate(),
+            () => ShowLogisticsAndDocsMenu(echoCommand: false));
     }
 
     private int BeginOptionGroup()

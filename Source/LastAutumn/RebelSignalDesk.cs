@@ -11,80 +11,85 @@ public sealed partial class Dialog_RebelIntercept
 {
     private InterceptMessage selected;
     private int tab, archivePage;
+    private int ch05PeerIndex;
+    private int codebookFilter;
     private const int PageSize = 20;
     private Vector2 listScroll, workspaceScroll;
-    private static string T(string key) => ("LastAutumn_"+key).Translate();
+    private static string T(string key) => ("LastAutumn_" + key).Translate();
 
-    private static void Line(Rect r,string text,Color color,TextAnchor align=TextAnchor.MiddleLeft)
+    private static void Line(Rect r, string text, Color color, TextAnchor align = TextAnchor.MiddleLeft)
     {
-        GUI.color=color;
-        Text.Anchor=align;
-        Widgets.Label(r,text);
-        GUI.color=Color.white;
-        Text.Anchor=TextAnchor.UpperLeft;
+        GUI.color = color;
+        Text.Anchor = align;
+        Widgets.Label(r, text);
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
     }
 
     private void ReturnToList()
     {
         tab = LastAutumnRebelIntel.Tab(selected);
-        selected=null;
-        highGainEnabled=false;
-        listScroll=Vector2.zero;
+        selected = null;
+        highGainEnabled = false;
+        codebookFilter = 0;
+        ch05PeerIndex = 0;
+        listScroll = Vector2.zero;
     }
 
-    private void DrawOverview(Rect r,LastAutumnRebelIntel intel)
+    private void DrawOverview(Rect r, LastAutumnRebelIntel intel)
     {
-        float w=r.width/4;
-        for(int i=0;i<4;i++)
+        float w = r.width / 4;
+        for (int i = 0; i < 4; i++)
         {
-            GUI.color=i==tab?ActiveBlueColor:Color.white;
-            if(Widgets.ButtonText(new Rect(r.x+i*w,r.y,w-5,34),T("Desk"+i)+(i==3?"":$"  ({intel.Count(i)})")))
+            GUI.color = i == tab ? ActiveBlueColor : Color.white;
+            if (Widgets.ButtonText(new Rect(r.x + i * w, r.y, w - 5, 34), T("Desk" + i) + (i == 3 ? "" : $"  ({intel.Count(i)})")))
             {
-                tab=i;
-                archivePage=0;
-                listScroll=codebookScroll=Vector2.zero;
+                tab = i;
+                archivePage = 0;
+                listScroll = codebookScroll = Vector2.zero;
             }
         }
-        GUI.color=Color.white;
-        var area=new Rect(r.x,r.y+44,r.width,r.height-84);
-        if(tab==3) DrawCodebookPanel(area,intel);
+        GUI.color = Color.white;
+        var area = new Rect(r.x, r.y + 44, r.width, r.height - 84);
+        if (tab == 3) DrawCodebookPanel(area, intel);
         else
         {
-            int count=intel.Count(tab);
+            int count = intel.Count(tab);
             int skip = 0;
             if (tab == 2 && count > PageSize)
             {
                 int pages = (count + PageSize - 1) / PageSize;
                 archivePage = Math.Clamp(archivePage, 0, pages - 1);
                 float center = area.center.x;
-                if (archivePage > 0 && Widgets.ButtonText(new Rect(center-150, area.y, 80, 26), T("Newer")))
+                if (archivePage > 0 && Widgets.ButtonText(new Rect(center - 150, area.y, 80, 26), T("Newer")))
                 {
                     archivePage--;
                     listScroll = Vector2.zero;
                 }
-                if (archivePage+1 < pages && Widgets.ButtonText(new Rect(center+70, area.y, 80, 26), T("Older")))
+                if (archivePage + 1 < pages && Widgets.ButtonText(new Rect(center + 70, area.y, 80, 26), T("Older")))
                 {
                     archivePage++;
                     listScroll = Vector2.zero;
                 }
-                Line(new Rect(center-64, area.y, 128, 26), $"{archivePage+1} / {pages}", TextNormalColor, TextAnchor.MiddleCenter);
+                Line(new Rect(center - 64, area.y, 128, 26), $"{archivePage + 1} / {pages}", TextNormalColor, TextAnchor.MiddleCenter);
                 area.yMin += 32;
                 skip = archivePage * PageSize;
                 count = Math.Min(PageSize, count - skip);
             }
-            if(count==0) Line(area,T("Empty"+tab),TextMutedColor,TextAnchor.MiddleCenter);
-            float width=area.width-18;
-            Widgets.BeginScrollView(area,ref listScroll,new Rect(0,0,width,count*82));
-            float y=0;
-            InterceptMessage open=null, discard=null;
-            foreach(var p in intel.Packets)
+            if (count == 0) Line(area, T("Empty" + tab), TextMutedColor, TextAnchor.MiddleCenter);
+            float width = area.width - 18;
+            Widgets.BeginScrollView(area, ref listScroll, new Rect(0, 0, width, count * 82));
+            float y = 0;
+            InterceptMessage open = null, discard = null;
+            foreach (var p in intel.Packets)
             {
-                if(LastAutumnRebelIntel.Tab(p)!=tab) continue;
+                if (LastAutumnRebelIntel.Tab(p) != tab) continue;
                 if (skip > 0) { skip--; continue; }
-                if (y >= count*82) break;
-                Color c=!p.Captured?ActiveBlueColor:p.channel==7?TextRedColor:p.channel==5?TextWarningColor:TextSuccessColor;
-                Widgets.DrawBoxSolidWithOutline(new Rect(0,y,width,74),PanelBgColor,SubBorderColor);
+                if (y >= count * 82) break;
+                Color c = !p.Captured ? ActiveBlueColor : p.channel == 7 ? TextRedColor : p.channel == 5 ? TextWarningColor : TextSuccessColor;
+                Widgets.DrawBoxSolidWithOutline(new Rect(0, y, width, 74), PanelBgColor, SubBorderColor);
                 string title, sub;
+                Color subColor = TextNormalColor;
                 if (!p.Captured)
                 {
                     title = p.DiscoveryName;
@@ -93,106 +98,138 @@ public sealed partial class Dialog_RebelIntercept
                 else
                 {
                     string reward = p.Solved ? $"+{p.credited} INTEL" : "LastAutumn_RewardCap".Translate(p.RewardIntel).ToString();
-                    title = $"{p.Name}   #{p.InterceptId:000}    {T("Tier"+p.channel)}    {reward}";
-                    sub = p.Solved ? intel.ReportStatus(p)+"   "+intel.Report(p) : $"DTG {p.DtgStamp}   {p.Band}";
+                    string extraTag = p.channel == 5 && p.isBait ? "  [" + T("Ch05BaitTag") + "]" : "";
+                    title = $"{p.Name}   #{p.InterceptId:000}{extraTag}    {T("Tier" + p.channel)}    {reward}";
+                    if (p.Solved)
+                    {
+                        sub = intel.ReportStatus(p) + "   " + intel.Report(p);
+                    }
+                    else if (p.channel == 5)
+                    {
+                        bool cycleSolved = intel.TryGetSolvedCh05Cycle(p.cycleId, out _);
+                        string cycleText;
+                        if (cycleSolved)
+                        {
+                            cycleText = "LastAutumn_Ch05CycleSolvedTag".Translate(p.cycleId.ToString("00"));
+                            subColor = TextSuccessColor;
+                        }
+                        else
+                        {
+                            int rem = intel.Ch05CycleRemainingTicks(p.cycleId);
+                            cycleText = rem > 0
+                                ? "LastAutumn_Ch05CycleActiveTag".Translate(p.cycleId.ToString("00"), rem.ToStringTicksToPeriod())
+                                : "LastAutumn_Ch05CycleExpiredTag".Translate(p.cycleId.ToString("00"));
+                        }
+                        sub = $"DTG {p.DtgStamp}   {p.Band}   |   {cycleText}";
+                    }
+                    else
+                    {
+                        sub = $"DTG {p.DtgStamp}   {p.Band}";
+                    }
                 }
-                Line(new Rect(12,y+5,width-220,29),title,c);
-                Text.Font=GameFont.Tiny;
-                Line(new Rect(12,y+33,width-220,38),sub,TextNormalColor);
-                Text.Font=GameFont.Small;
-                if(tab==1 && Widgets.ButtonText(new Rect(width-205,y+21,70,32),T("Drop"))) discard=p;
-                bool full=tab==0 && intel.Full;
-                if(Widgets.ButtonText(new Rect(width-127,y+21,116,32),T(full?"Full":"Open"+tab)) && !full) open=p;
-                y+=82;
+                Line(new Rect(12, y + 5, width - 220, 29), title, c);
+                Text.Font = GameFont.Tiny;
+                Line(new Rect(12, y + 33, width - 220, 38), sub, subColor);
+                Text.Font = GameFont.Small;
+                if (tab == 1 && Widgets.ButtonText(new Rect(width - 205, y + 21, 70, 32), T("Drop"))) discard = p;
+                bool full = tab == 0 && intel.Full;
+                if (Widgets.ButtonText(new Rect(width - 127, y + 21, 116, 32), T(full ? "Full" : "Open" + tab)) && !full) open = p;
+                y += 82;
             }
             Widgets.EndScrollView();
-            if(discard!=null) Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(T("ConfirmDrop"),()=>intel.Discard(discard)));
-            if(open!=null)
+            if (discard != null) Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(T("ConfirmDrop"), () => intel.Discard(discard)));
+            if (open != null)
             {
-                selected=open;
+                selected = open;
                 SyncStageWithActiveMessage();
             }
         }
-        Line(new Rect(r.x,r.yMax-34,r.width,32),
-            $"{T("Desk1")} {intel.Count(1)}/5      {T("Desk3")} {intel.KnownCodeCount}      "+
-            "LastAutumn_RebelIntercept_DecryptedCount".Translate(intel.TotalDecryptedCount),TextMutedColor);
+        Line(new Rect(r.x, r.yMax - 34, r.width, 32),
+            $"{T("Desk1")} {intel.Count(1)}/5      {T("Desk3")} {intel.KnownCodeCount}      " +
+            "LastAutumn_RebelIntercept_DecryptedCount".Translate(intel.TotalDecryptedCount), TextMutedColor);
     }
 
-    private void DrawReport(Rect r,InterceptMessage p,LastAutumnRebelIntel intel)
+    private void DrawReport(Rect r, InterceptMessage p, LastAutumnRebelIntel intel)
     {
-        Text.Font=GameFont.Tiny;
-        Widgets.DrawBoxSolidWithOutline(new Rect(r.x,r.y,r.width,150),DeepBoxBgColor,TextSuccessColor);
-        float y=r.y+6;
-        void Row(string text,Color color,float h)
+        Text.Font = GameFont.Tiny;
+        Widgets.DrawBoxSolidWithOutline(new Rect(r.x, r.y, r.width, 150), DeepBoxBgColor, TextSuccessColor);
+        float y = r.y + 6;
+        void Row(string text, Color color, float h)
         {
-            Line(new Rect(r.x+8,y,r.width-16,h),text,color);
-            y+=h;
+            Line(new Rect(r.x + 8, y, r.width - 16, h), text, color);
+            y += h;
         }
-        Row($"{p.ChannelCode}  #{p.InterceptId:000}   DTG {p.DtgStamp}    {intel.ReportStatus(p)}",TextSuccessColor,22);
+        Row($"{p.ChannelCode}  #{p.InterceptId:000}   DTG {p.DtgStamp}    {intel.ReportStatus(p)}", TextSuccessColor, 22);
         string TranslateRow(IReadOnlyList<string> codes)
         {
             var words = new List<string>();
             foreach (string k in codes) words.Add($"[{k} {intel.ReadGroup(k)}]");
-            return string.Join("  ",words);
+            return string.Join("  ", words);
         }
-        Row((p.channel==7?"A  ":"")+TranslateRow(p.PlainGroups),TextNormalColor,52);
-        if(p.channel==7) Row("B  "+TranslateRow(p.second),TextNormalColor,52);
-        y=r.y+155;
-        Text.Font=GameFont.Small;
-        Row(T("ReportTitle"),TextWarningColor,28);
-        Row(intel.Report(p),TextNormalColor,60);
-        Row(T("ReportNote"),TextMutedColor,56);
+        Row((p.channel == 7 ? "A  " : "") + TranslateRow(p.PlainGroups), TextNormalColor, 52);
+        if (p.channel == 7) Row("B  " + TranslateRow(p.second), TextNormalColor, 52);
+        y = r.y + 155;
+        Text.Font = GameFont.Small;
+        Row(T("ReportTitle"), TextWarningColor, 28);
+        Row(intel.Report(p), TextNormalColor, 60);
+        Row(T("ReportNote"), TextMutedColor, 56);
         Row(T("WatchStatus"), TextMutedColor, 32);
-        if (Widgets.ButtonText(new Rect(r.x,y,180,32),T("Overview"))) ReturnToList();
+        if (Widgets.ButtonText(new Rect(r.x, y, 180, 32), T("Overview"))) ReturnToList();
         if (intel.Readable(p) < p.GroupTotal)
         {
-            Rect request = new Rect(r.x+190,y,r.width-190,32);
-            TooltipHandler.TipRegion(request,T("ResearchHelp"));
-            if (Widgets.ButtonText(request,"LastAutumn_Research".Translate(LastAutumnRebelIntel.ResearchCost)))
+            Rect request = new Rect(r.x + 190, y, r.width - 190, 32);
+            TooltipHandler.TipRegion(request, T("ResearchHelp"));
+            if (Widgets.ButtonText(request, "LastAutumn_Research".Translate(LastAutumnRebelIntel.ResearchCost)))
             {
                 feedbackIsError = !intel.ResearchArchive(p);
                 feedbackText = feedbackIsError ? T("NoIntel") : T("FileUpdated");
             }
         }
         if (!string.IsNullOrEmpty(feedbackText))
-            RowFeedback(new Rect(r.x,y+36,r.width,36));
+            RowFeedback(new Rect(r.x, y + 36, r.width, 36));
     }
 
-    private void RowFeedback(Rect r) =>
-        Line(r,feedbackText,feedbackIsError?TextRedColor:TextSuccessColor);
-
-    private static string Header(InterceptMessage p) => p.channel==5 ?
-        $"[ART-03] DTG {p.DtgStamp}  GRP 05  IND RTR-II  MODE:CW" :
-        $"[INT-99] DTG {p.DtgStamp}  GRP 05x2  IND V-99";
-
-    private void DrawBoard(Rect rect,InterceptMessage p)
+    private void RowFeedback(Rect r)
     {
-        Widgets.DrawBoxSolidWithOutline(rect,PanelBgColor,SubBorderColor);
-        Rect r=rect.ContractedBy(8);
-        Text.Font=GameFont.Tiny;
-        Line(new Rect(r.x,r.y,r.width*.66f,22),Header(p),TextNormalColor);
-        Line(new Rect(r.x+r.width*.66f,r.y,r.width*.34f,22),T("Badge"+p.channel),TextWarningColor,TextAnchor.MiddleRight);
-        float y;
+        Widgets.DrawBoxSolidWithOutline(
+            r,
+            feedbackIsError ? ErrorBgTint : BlueBgTint,
+            feedbackIsError ? TextRedColor : ActiveBlueColor);
+        Line(r.ContractedBy(6f, 2f), feedbackText, feedbackIsError ? TextRedColor : ActiveBlueColor);
+    }
+
+    private string Header(InterceptMessage p, LastAutumnRebelIntel intel)
+    {
         if (p.channel == 5)
         {
-            DrawRotors(new Rect(r.x, r.y + 22, r.width, 403), p);
-            y = r.y + 430;
+            int rem = intel.Ch05CycleRemainingTicks(p.cycleId);
+            string cycleInfo = rem > 0
+                ? "LastAutumn_Ch05HeaderCycleActive".Translate(p.cycleId.ToString("00"), rem.ToStringTicksToPeriod())
+                : "LastAutumn_Ch05HeaderCyclePast".Translate(p.cycleId.ToString("00"));
+            return $"[ART-03] DTG {p.DtgStamp}  GRP 05  {cycleInfo}";
         }
+        return $"[INT-99] DTG {p.DtgStamp}  GRP 05x2  IND V-99  MODE:BURST";
+    }
+
+    private void DrawBoard(Rect rect, InterceptMessage p)
+    {
+        LastAutumnRebelIntel intel = IntelTracker;
+        Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, SubBorderColor);
+        Rect r = rect.ContractedBy(8);
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(r.x, r.y, r.width * 0.68f, 22), Header(p, intel), TextNormalColor);
+        string badge = p.channel == 5 && p.isBait
+            ? T("Badge5") + " · " + T("Ch05BaitTag")
+            : T("Badge" + p.channel);
+        Line(new Rect(r.x + r.width * 0.68f, r.y, r.width * 0.32f, 22), badge, TextWarningColor, TextAnchor.MiddleRight);
+
+        Rect body = new Rect(r.x, r.y + 24, r.width, r.height - 24);
+        if (p.channel == 5)
+            DrawRotors(body, p, intel);
         else
-        {
-            Line(new Rect(r.x,r.y+22,r.width,40),T("Brief7"),TextMutedColor);
-            DrawTwin(new Rect(r.x,r.y+64,r.width,332),p);
-            y = r.y + 402;
-        }
-        if(Widgets.ButtonText(new Rect(r.x,y,125,28),T("RebelIntercept_BackToSpectrum")))
-        {
-            stage=InterceptStage.Spectrum;
-            captureProgress=p.RecordedFraction;
-        }
-        if(Widgets.ButtonText(new Rect(r.x+132,y,240,28),HintButton(p))) ShowHint(p);
-        if(!string.IsNullOrEmpty(feedbackText))
-            RowFeedback(new Rect(r.x,y+31,r.width,r.yMax-y-31));
-        Text.Font=GameFont.Small;
+            DrawTwin(body, p, intel);
+
+        Text.Font = GameFont.Small;
     }
 
     private string HintButton(InterceptMessage p)
@@ -202,15 +239,31 @@ public sealed partial class Dialog_RebelIntercept
         return price == 0 ? T("FreeHint") : "LastAutumn_RebelIntercept_HintButton".Translate(price).ToString();
     }
 
-    private static string HintText(InterceptMessage p)
+    private string HintText(InterceptMessage p)
     {
+        LastAutumnRebelIntel intel = IntelTracker;
         if (p.channel == 2 && p.routeSlip)
             return T(p.Site == "8119" || p.Site == "8120" || p.Site == "0740" || p.Site == "0619" ? "RouteStation" : "RouteField");
         if (p.channel == 2)
             return T(p.Order == "8123" || p.Order == "8124" ? "NightShift" : "DayShift");
         if (p.channel == 5)
-            return "LastAutumn_Hint5".Translate(p.targets[0] + p.targets[1] + p.targets[2]);
-        return "LastAutumn_Hint7".Translate(p.CipherGroups[2]);
+        {
+            if (p.isBait)
+            {
+                string firstWheel = InterceptMessage.RotorFirstWheelNames[Math.Clamp(p.rotorOrder, 0, InterceptMessage.RotorFirstWheelNames.Length - 1)];
+                return "LastAutumn_Hint5Bait".Translate(firstWheel);
+            }
+            if (p.ch05FormatClue == 0)
+                return p.BuildCh05OriginHint(intel);
+            if (p.ch05FormatClue == 1)
+            {
+                bool station = p.Site == "8119" || p.Site == "8120" || p.Site == "0740" || p.Site == "0619";
+                return (station ? "LastAutumn_Hint5SiteStation" : "LastAutumn_Hint5SiteField").Translate(p.SitePosition + 1);
+            }
+            bool night = p.Order == "8123" || p.Order == "8124";
+            return (night ? "LastAutumn_Hint5OrderNight" : "LastAutumn_Hint5OrderDay").Translate(p.OrderPosition + 1);
+        }
+        return p.BuildCh07HintText(intel);
     }
 
     private void ShowHint(InterceptMessage p)
@@ -228,199 +281,559 @@ public sealed partial class Dialog_RebelIntercept
         SoundDefOf.Tick_High.PlayOneShotOnCamera();
     }
 
-    private void Finish(InterceptMessage p,bool ok)
+    private void Finish(InterceptMessage p, bool ok)
     {
-        if(ok)
+        if (ok)
         {
             ArchiveIntercept(p);
         }
         else
         {
-            feedbackIsError=true;
-            feedbackText=T("Wrong"+p.channel);
+            SoundDefOf.ClickReject.PlayOneShotOnCamera();
+            feedbackIsError = true;
+            feedbackText = T("Wrong" + p.channel);
         }
     }
 
-    private static string Pairs(string links)
+    private static void LookupColors(CodebookLookupResult lk, out Color bg, out Color border, out Color textColor)
     {
-        string result="";
-        for(int i=0;i<links.Length;i+=2) result+=$"  {links[i]} ↔ {links[i+1]}";
-        return result;
+        switch (lk.State)
+        {
+            case CodebookLookupState.Known:
+                bg = SuccessBgTint;
+                border = TextSuccessColor;
+                textColor = TextSuccessColor;
+                break;
+            case CodebookLookupState.ValidUnknown:
+                bg = WarningBgTint;
+                border = TextWarningColor;
+                textColor = TextWarningColor;
+                break;
+            default:
+                bg = ErrorBgTint;
+                border = TextRedColor;
+                textColor = TextRedColor;
+                break;
+        }
     }
 
-    private static readonly string[] WheelPairs = { "II + I", "I + III", "III + II" };
-    private static readonly Color SecondLeadColor = new Color(.85f, .66f, 1f);
-    private static Color LeadColor(int lead) => lead == 0 ? ActiveBlueColor : SecondLeadColor;
-
-    private void DrawCalibration(Rect r, InterceptMessage p)
+    private void SyncCh05DerivedKey(InterceptMessage p, LastAutumnRebelIntel intel)
     {
-        int aligned = 0, readable = 0;
-        var intel = IntelTracker;
-        float w = (r.width + 5) / InterceptMessage.GroupCount;
+        if (p.channel != 5 || selectedCribPos < 0 || selectedCribPos >= p.CipherGroups.Count)
+            return;
+        if (!intel.IsCodeKnown(selectedCribCode))
+            return;
+        string derived = InterceptMessage.DeriveCh05BaseKey(
+            p.CipherGroups[selectedCribPos], selectedCribCode, selectedCribPos, p.trialRotorOrder);
+        if (derived != "----")
+            keyInput = derived;
+    }
+
+    private void DrawRotors(Rect r, InterceptMessage p, LastAutumnRebelIntel intel)
+    {
+        float curY = r.y;
+
+        // Solved-cycle one-click apply banner
+        if (intel.TryGetSolvedCh05Cycle(p.cycleId, out SolvedCh05Cycle solvedCycle))
+        {
+            Rect bannerRect = new Rect(r.x, curY, r.width, 28f);
+            Widgets.DrawBoxSolidWithOutline(bannerRect, SuccessBgTint, TextSuccessColor);
+            string label = "LastAutumn_Ch05ApplySolvedCycle".Translate(
+                p.cycleId.ToString("00"),
+                InterceptMessage.RotorOrderNames[Math.Clamp(solvedCycle.rotorOrder, 0, InterceptMessage.RotorOrderNames.Length - 1)],
+                solvedCycle.baseKey);
+            GUI.color = TextSuccessColor;
+            Text.Font = GameFont.Tiny;
+            if (Widgets.ButtonText(bannerRect, label))
+            {
+                p.trialRotorOrder = solvedCycle.rotorOrder;
+                keyInput = solvedCycle.baseKey;
+                ArchiveIntercept(p);
+                GUI.color = Color.white;
+                return;
+            }
+            GUI.color = Color.white;
+            curY += 32f;
+        }
+
+        // 5 Cipher Group Cards
+        float cardH = 108f;
+        const float cardGap = 6f;
+        float cardW = (r.width - cardGap * (InterceptMessage.GroupCount - 1)) / InterceptMessage.GroupCount;
+        bool hasFullKey = keyInput.Length == InterceptMessage.GroupLength;
+        int knownCount = 0, validUnknownCount = 0, invalidCount = 0;
+
         for (int i = 0; i < InterceptMessage.GroupCount; i++)
         {
-            var card = p.ReadCalibration(i);
-            bool connected = card.code != null;
-            var lookup = intel.LookupCode(card.code);
-            if (card.Aligned)
+            Rect cardRect = new Rect(r.x + i * (cardW + cardGap), curY, cardW, cardH);
+            bool isSelected = i == selectedCribPos;
+            bool isBaitAnchor = p.isBait && i == p.baitPos;
+            string cipherGroup = p.CipherGroups[i];
+            string decodedGroup = hasFullKey
+                ? InterceptMessage.DecryptCh05Group(cipherGroup, i, p.trialRotorOrder, keyInput)
+                : "----";
+
+            Color bg = DeepBoxBgColor;
+            Color border = isSelected ? ActiveBlueColor : (isBaitAnchor ? TextWarningColor : SubBorderColor);
+            Color decColor = TextMutedColor;
+            Color statusColor = TextMutedColor;
+            string statusLabel = "LastAutumn_RebelIntercept_AwaitingKey".Translate();
+
+            if (hasFullKey)
             {
-                aligned++;
-                if (lookup.IsKnown) readable++;
+                CodebookLookupResult lk = intel.LookupCode(decodedGroup);
+                LookupColors(lk, out bg, out Color stateBorder, out Color stateText);
+                border = isSelected ? ActiveBlueColor : stateBorder;
+                decColor = stateText;
+                statusColor = stateText;
+                statusLabel = lk.DisplayLabel;
+                if (lk.IsKnown) knownCount++;
+                else if (lk.IsValidUnknown) validUnknownCount++;
+                else invalidCount++;
             }
 
-            Rect box = new Rect(r.x + i*w, r.y+29, w-5, r.height-29);
-            Color ink = card.Aligned ? TextSuccessColor : connected ? TextWarningColor : TextMutedColor;
-            Widgets.DrawBoxSolidWithOutline(box, card.Aligned ? SuccessBgTint : DeepBoxBgColor,
-                card.Aligned ? TextSuccessColor : SubBorderColor);
-            Widgets.DrawBoxSolid(new Rect(box.x, box.y, box.width, 3), ink);
-            void Row(int top, int height, string label, Color color) =>
-                Line(new Rect(box.x+2,box.y+top,box.width-4,height), label, color, TextAnchor.MiddleCenter);
-            void Meter(int top, string label, int value, int required)
-            {
-                string current = value < 0 ? "—" : value.ToString();
-                Row(top, 19, $"{label} {current} / {required}", value == required ? TextSuccessColor : TextNormalColor);
-            }
+            Widgets.DrawBoxSolidWithOutline(cardRect, bg, border, isSelected ? 2 : 1);
+            if (Mouse.IsOver(cardRect))
+                Widgets.DrawHighlight(cardRect);
 
-            Row(4, 18, $"#{i+1}   {T("Tape")} {p.CipherGroups[i]}", TextMutedColor);
-            if (i < 3)
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = isSelected ? ActiveBlueColor : (isBaitAnchor ? TextWarningColor : TextMutedColor);
+            string slotTitle = isSelected
+                ? "LastAutumn_RebelIntercept_GroupAnchorSelected".Translate(i + 1)
+                : isBaitAnchor
+                    ? "LastAutumn_Ch05GroupBait".Translate(i + 1)
+                    : "LastAutumn_RebelIntercept_GroupLabel".Translate(i + 1);
+            Widgets.Label(new Rect(cardRect.x + 2f, cardRect.y + 3f, cardRect.width - 4f, 18f), slotTitle);
+
+            GUI.color = TextNormalColor;
+            Widgets.Label(
+                new Rect(cardRect.x + 2f, cardRect.y + 22f, cardRect.width - 4f, 17f),
+                "LastAutumn_RebelIntercept_CipherDigits".Translate(cipherGroup));
+
+            Text.Font = GameFont.Medium;
+            GUI.color = decColor;
+            Widgets.Label(new Rect(cardRect.x + 2f, cardRect.y + 40f, cardRect.width - 4f, 26f), decodedGroup);
+
+            Text.Font = GameFont.Tiny;
+            GUI.color = statusColor;
+            Widgets.Label(new Rect(cardRect.x + 3f, cardRect.y + 68f, cardRect.width - 6f, 36f), statusLabel);
+
+            if (Widgets.ButtonInvisible(cardRect))
             {
-                Row(24, 21, WheelPairs[i], ActiveBlueColor);
-                Meter(46, T("WireSum"), card.sum, card.targetSum);
+                selectedCribPos = i;
+                feedbackText = null;
+                SyncCh05DerivedKey(p, intel);
+                SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+            }
+        }
+        curY += cardH + 6f;
+
+        // Same-cycle peer comparison strip
+        List<InterceptMessage> peers = intel.GetSameCycleCh05InboxPeers(p);
+        float peerH = peers.Count > 0 ? 46f : 36f;
+        Rect peerRect = new Rect(r.x, curY, r.width, peerH);
+        Widgets.DrawBoxSolidWithOutline(peerRect, DeepBoxBgColor, SubBorderColor);
+        if (peers.Count > 0)
+        {
+            ch05PeerIndex = ((ch05PeerIndex % peers.Count) + peers.Count) % peers.Count;
+            InterceptMessage peer = peers[ch05PeerIndex];
+            float labelW = peers.Count > 1 ? 150f : 124f;
+            Text.Font = GameFont.Tiny;
+            Line(new Rect(peerRect.x + 6f, peerRect.y + 2f, labelW - 6f, 20f),
+                "LastAutumn_Ch05PeerHeader".Translate(peer.InterceptId.ToString("000")), ActiveBlueColor);
+            if (peers.Count > 1)
+            {
+                if (Widgets.ButtonText(new Rect(peerRect.x + 6f, peerRect.y + 22f, 84f, 20f),
+                    "LastAutumn_Ch05PeerSwitch".Translate(ch05PeerIndex + 1, peers.Count)))
+                {
+                    ch05PeerIndex = (ch05PeerIndex + 1) % peers.Count;
+                    SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                }
             }
             else
             {
-                int k = 2 * card.lead;
-                Row(21, 18, connected ? $"{p.links[k]} ↔ {p.links[k+1]}" : T("OpenLead"),
-                    connected ? LeadColor(card.lead) : TextMutedColor);
-                Meter(39, T("WireSum"), card.sum, card.targetSum);
-                Meter(57, T("WireGap"), card.gap, card.targetGap);
+                Line(new Rect(peerRect.x + 6f, peerRect.y + 22f, labelW - 6f, 20f),
+                    $"DTG {peer.DtgStamp}", TextMutedColor);
             }
-            Text.Font = GameFont.Small;
-            Row(76, 25, card.code ?? "----", ink);
-            Text.Font = GameFont.Tiny;
-            string word = connected ? lookup.DisplayLabel : T("AwaitLead");
-            Row(100, 31, word.Truncate(box.width-6), lookup.IsKnown ? TextNormalColor : TextMutedColor);
-            TooltipHandler.TipRegion(box, word + "\n" + T(card.Aligned ? "CardAligned" : "CardTrial"));
-        }
 
-        bool ready = aligned == InterceptMessage.GroupCount && p.links.Length == 4;
-        Line(new Rect(r.x,r.y,r.width*.53f,26), "LastAutumn_LiveReading".Translate(aligned,readable),
-            ready ? TextSuccessColor : TextNormalColor);
-        Line(new Rect(r.x+r.width*.53f,r.y,r.width*.47f,26),
-            T(ready ? "ReadyToFile" : p.links.Length > 4 ? "ExtraLead" : "CalibrationLegend"),
-            ready ? TextSuccessColor : TextWarningColor, TextAnchor.MiddleRight);
-    }
-
-    private void DrawRotors(Rect r,InterceptMessage p)
-    {
-        DrawCalibration(new Rect(r.x, r.y, r.width, 161), p);
-        float y=r.y+167;
-        float half=(r.width-10)/2;
-        float b=r.x+half+10;
-        Widgets.DrawBoxSolidWithOutline(new Rect(r.x,y,half,236),DeepBoxBgColor,SubBorderColor);
-        Line(new Rect(r.x+6,y,half-164,46),T("StepA"),ActiveBlueColor);
-        if(!p.screened && Widgets.ButtonText(new Rect(r.x+half-156,y+6,151,32),"LastAutumn_Sweep".Translate(LastAutumnRebelIntel.SweepCost)))
-        {
-            feedbackIsError = !IntelTracker.RequestSweep(p);
-            feedbackText = T(feedbackIsError ? "NoIntel" : "Swept");
-        }
-        for(int i=0;i<3;i++)
-        {
-            float x=r.x+half/2-106+i*78;
-            Line(new Rect(x,y+46,56,22),T("Wheel")+new[]{" II"," I"," III"}[i],TextMutedColor,TextAnchor.MiddleCenter);
-            Widgets.DrawBoxSolidWithOutline(new Rect(x,y+97,56,32),PanelBgColor,SubBorderColor);
-            Text.Font=GameFont.Small;
-            Line(new Rect(x,y+97,56,32),p.wheels[i].ToString(),TextWarningColor,TextAnchor.MiddleCenter);
-            Text.Font=GameFont.Tiny;
-            for(int j=0;j<2;j++)
-                if(Widgets.ButtonText(new Rect(x,y+69+62*j,56,26),j==0?"▲":"▼"))
+            float miniAreaX = peerRect.x + labelW + 4f;
+            float miniGap = 4f;
+            float miniW = (peerRect.xMax - miniAreaX - 6f - miniGap * (InterceptMessage.GroupCount - 1)) / InterceptMessage.GroupCount;
+            for (int i = 0; i < InterceptMessage.GroupCount; i++)
+            {
+                Rect cell = new Rect(miniAreaX + i * (miniW + miniGap), peerRect.y + 4f, miniW, peerH - 8f);
+                string peerCipher = peer.CipherGroups[i];
+                string peerDec = hasFullKey
+                    ? InterceptMessage.DecryptCh05Group(peerCipher, i, p.trialRotorOrder, keyInput)
+                    : "----";
+                Color cBg = PanelBgColor, cBorder = SubBorderColor, cText = TextMutedColor;
+                string cLabel = peerCipher;
+                if (hasFullKey)
                 {
+                    CodebookLookupResult lk = intel.LookupCode(peerDec);
+                    LookupColors(lk, out cBg, out cBorder, out cText);
+                    cLabel = lk.DisplayLabel;
+                }
+                Widgets.DrawBoxSolidWithOutline(cell, cBg, cBorder);
+                Line(new Rect(cell.x + 2f, cell.y + 1f, cell.width - 4f, 17f), peerDec, cText, TextAnchor.MiddleCenter);
+                Line(new Rect(cell.x + 2f, cell.y + 18f, cell.width - 4f, 18f), cLabel.Truncate(cell.width - 4f), cText, TextAnchor.MiddleCenter);
+                TooltipHandler.TipRegion(cell, $"#{peer.InterceptId:000} #{i + 1} ({peerCipher}) → {peerDec} {cLabel}");
+            }
+        }
+        else
+        {
+            Text.Font = GameFont.Tiny;
+            Line(peerRect.ContractedBy(8f, 2f),
+                "LastAutumn_Ch05NoPeerHint".Translate(p.cycleId.ToString("00")), TextMutedColor);
+        }
+        curY += peerH + 8f;
+
+        // Step A (Left) & Step B (Right)
+        float toolsH = 204f;
+        const float toolGap = 10f;
+        float halfW = (r.width - toolGap) * 0.5f;
+        Rect leftTool = new Rect(r.x, curY, halfW, toolsH);
+        Rect rightTool = new Rect(leftTool.xMax + toolGap, curY, halfW, toolsH);
+
+        // Step A: Rotor Order + Crib Derive + Bombes Sweep
+        Widgets.DrawBoxSolidWithOutline(leftTool, DeepBoxBgColor, SubBorderColor);
+        Rect li = leftTool.ContractedBy(8f);
+        float ly = li.y;
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(li.x, ly, li.width, 18f), T("StepA"), ActiveBlueColor);
+        ly += 20f;
+
+        // 6 Rotor order buttons (2 rows x 3 cols)
+        const float rGap = 4f;
+        float rBtnW = (li.width - rGap * 2f) / 3f;
+        float rBtnH = 26f;
+        for (int idx = 0; idx < InterceptMessage.RotorOrderNames.Length; idx++)
+        {
+            int row = idx / 3;
+            int col = idx % 3;
+            Rect btn = new Rect(li.x + col * (rBtnW + rGap), ly + row * (rBtnH + 4f), rBtnW, rBtnH);
+            bool eliminated = p.IsRotorEliminated(idx);
+            bool active = p.trialRotorOrder == idx;
+
+            if (eliminated)
+            {
+                Widgets.DrawBoxSolidWithOutline(btn, PanelBgColor, SubBorderColor);
+                Line(btn, InterceptMessage.RotorOrderNames[idx], new Color(0.36f, 0.40f, 0.44f), TextAnchor.MiddleCenter);
+                TooltipHandler.TipRegion(btn, T("Ch05RotorEliminated"));
+            }
+            else
+            {
+                GUI.color = active ? ActiveBlueColor : Color.white;
+                if (Widgets.ButtonText(btn, InterceptMessage.RotorOrderNames[idx]))
+                {
+                    p.trialRotorOrder = idx;
                     feedbackText = null;
-                    p.wheels[i]=(p.wheels[i]+(j==0?1:9))%10;
+                    SyncCh05DerivedKey(p, intel);
                     SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
                 }
-        }
-        Widgets.DrawBoxSolidWithOutline(new Rect(r.x+5,y+163,half-10,68),PanelBgColor,SubBorderColor);
-        Line(new Rect(r.x+10,y+164,half-20,24),T("Candidates"),TextNormalColor);
-        if(!p.screened) Line(new Rect(r.x+10,y+188,half-20,42),T("NoSweep"),TextMutedColor);
-        if(p.screened)
-            for(int i=0;i<3;i++)
-            {
-                int n=p.candidates[i];
-                int[] digits={n/100,n/10%10,n%10};
-                GUI.color=p.wheels[0]*100+p.wheels[1]*10+p.wheels[2]==n?ActiveBlueColor:Color.white;
-                if(Widgets.ButtonText(new Rect(r.x+10+i*(half-16)/3,y+193,(half-22)/3,30),string.Join(" - ",digits)))
+                if (active)
                 {
-                    feedbackText = null;
-                    p.wheels=new List<int>(digits);
+                    GUI.color = ActiveBlueColor;
+                    Widgets.DrawBox(btn, 2);
                 }
-                GUI.color=Color.white;
+                GUI.color = Color.white;
             }
-        Widgets.DrawBoxSolidWithOutline(new Rect(b,y,half,236),DeepBoxBgColor,SubBorderColor);
-        Line(new Rect(b+6,y,half-124,46),T("StepB"),TextWarningColor);
-        if(Widgets.ButtonText(new Rect(b+half-112,y+6,106,32),T("ClearWires"))) {p.links="";p.socket=-1;feedbackText=null;}
-        Line(new Rect(b+6,y+46,half-12,44),T("PlugHelp"),TextMutedColor);
-        for(int i=0;i<10;i++)
-        {
-            int index=p.links.IndexOf((char)('0'+i));
-            GUI.color=p.socket==i?TextWarningColor:index<0?Color.white:index<4?LeadColor(index/2):TextRedColor;
-            if(Widgets.ButtonText(new Rect(b+10+(i%5)*(half-16)/5,y+94+(i/5)*37,(half-36)/5,32),i.ToString()))
-            {
-                feedbackText = null;
-                if(index>=0) {p.links=p.links.Remove(index/2*2,2);p.socket=-1;}
-                else if(p.socket==i) p.socket=-1;
-                else if(p.socket<0 && p.links.Length<4) p.socket=i;
-                else if(p.socket>=0) {p.links+=p.socket.ToString()+i;p.socket=-1;}
-                SoundDefOf.Click.PlayOneShotOnCamera();
-            }
-            GUI.color=Color.white;
         }
-        Widgets.DrawBoxSolidWithOutline(new Rect(b+5,y+174,half-10,56),PanelBgColor,SubBorderColor);
-        Line(new Rect(b+9,y+176,half-123,50),p.links==""?T("NoWires"):Pairs(p.links),TextWarningColor);
-        bool ready = p.RotorsMatch();
-        GUI.color = ready ? TextSuccessColor : Color.white;
-        if(Widgets.ButtonText(new Rect(r.xMax-110,y+185,100,34),T("Submit5"))) Finish(p,ready);
+        ly += 2 * rBtnH + 10f;
+
+        // Crib dropdown picker
+        CodebookLookupResult currentCrib = intel.LookupCode(selectedCribCode);
+        string pickerLabel = currentCrib.IsKnown ? $"{selectedCribCode} · {currentCrib.DisplayLabel}" : T("PickCode");
+        if (selectedCribPos >= 0) pickerLabel += $" → #{selectedCribPos + 1}";
+        if (Widgets.ButtonText(new Rect(li.x, ly, li.width, 26f), pickerLabel))
+        {
+            var options = new List<FloatMenuOption>();
+            for (int i = 0; i < LastAutumnRebelIntel.AllCodebookEntries.Length; i++)
+            {
+                KingdomCodebookEntry entry = LastAutumnRebelIntel.AllCodebookEntries[i];
+                if (!intel.IsCodeKnown(entry.Code))
+                    continue;
+                string localCode = entry.Code;
+                options.Add(new FloatMenuOption($"{entry.Code} · {entry.Label}", () =>
+                {
+                    selectedCribCode = localCode;
+                    feedbackText = null;
+                    SyncCh05DerivedKey(p, intel);
+                    SoundDefOf.Click.PlayOneShotOnCamera();
+                }));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+        ly += 30f;
+
+        // Derived BaseKey bar + Apply button
+        bool cribReady = currentCrib.IsKnown && selectedCribPos >= 0 && selectedCribPos < p.CipherGroups.Count;
+        string derivedBase = cribReady
+            ? InterceptMessage.DeriveCh05BaseKey(p.CipherGroups[selectedCribPos], selectedCribCode, selectedCribPos, p.trialRotorOrder)
+            : "----";
+        Rect derBox = new Rect(li.x, ly, li.width, 28f);
+        Widgets.DrawBoxSolidWithOutline(derBox, PanelBgColor, SubBorderColor);
+        Line(new Rect(derBox.x + 6f, derBox.y, derBox.width - 144f, derBox.height), T("Ch05DerivedBaseKey"), TextMutedColor);
+        Text.Font = GameFont.Small;
+        Line(new Rect(derBox.xMax - 138f, derBox.y, 56f, derBox.height), derivedBase, TextWarningColor, TextAnchor.MiddleCenter);
+        Text.Font = GameFont.Tiny;
+        GUI.color = TextSuccessColor;
+        if (cribReady && Widgets.ButtonText(new Rect(derBox.xMax - 78f, derBox.y + 2f, 74f, derBox.height - 4f),
+            "LastAutumn_RebelIntercept_ApplyKeyButton".Translate()))
+        {
+            keyInput = derivedBase;
+            feedbackText = null;
+            SoundDefOf.Tick_High.PlayOneShotOnCamera();
+        }
         GUI.color = Color.white;
+        ly += 34f;
+
+        // Bombes sweep button or completed status
+        Rect sweepRect = new Rect(li.x, ly, li.width, 28f);
+        if (!p.screened)
+        {
+            if (Widgets.ButtonText(sweepRect, "LastAutumn_Sweep".Translate(LastAutumnRebelIntel.SweepCost)))
+            {
+                feedbackIsError = !intel.RequestSweep(p);
+                feedbackText = T(feedbackIsError ? "NoIntel" : "Swept");
+                if (!feedbackIsError)
+                {
+                    SyncCh05DerivedKey(p, intel);
+                    SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                }
+                else
+                {
+                    SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                }
+            }
+        }
+        else
+        {
+            Widgets.DrawBoxSolidWithOutline(sweepRect, SuccessBgTint, TextSuccessColor);
+            Line(sweepRect, T("Ch05SweepDone"), TextSuccessColor, TextAnchor.MiddleCenter);
+        }
+
+        // Step B: Lock Cycle Base Key & Submit
+        Widgets.DrawBoxSolidWithOutline(rightTool, DeepBoxBgColor, SubBorderColor);
+        Rect ri = rightTool.ContractedBy(8f);
+        float ry = ri.y;
+        Line(new Rect(ri.x, ry, ri.width, 18f), T("StepB"), TextWarningColor);
+        ry += 22f;
+
+        Line(new Rect(ri.x, ry, ri.width, 28f), T("Ch05StepBDesc"), TextMutedColor);
+        ry += 32f;
+
+        float fieldW = 86f;
+        Rect fieldRect = new Rect(ri.x, ry, fieldW, 32f);
+        Text.Font = GameFont.Medium;
+        GUI.color = TextSuccessColor;
+        string raw = Widgets.TextField(fieldRect, keyInput);
+        keyInput = SanitizeDigits(raw, InterceptMessage.GroupLength);
+
+        Text.Font = GameFont.Tiny;
+        bool allValid = hasFullKey && invalidCount == 0;
+        GUI.color = allValid ? TextSuccessColor : Color.white;
+        Rect submitRect = new Rect(fieldRect.xMax + 8f, ry, ri.width - fieldW - 8f, 32f);
+        if (Widgets.ButtonText(submitRect, T("Submit5")))
+        {
+            if (keyInput.Length != InterceptMessage.GroupLength)
+            {
+                SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                feedbackIsError = true;
+                feedbackText = T("Incomplete");
+            }
+            else
+            {
+                Finish(p, p.MatchesCh05(p.trialRotorOrder, keyInput));
+            }
+        }
+        GUI.color = Color.white;
+        ry += 40f;
+
+        // Live trial summary
+        Rect sumBox = new Rect(ri.x, ry, ri.width, 40f);
+        Widgets.DrawBoxSolidWithOutline(sumBox, PanelBgColor, allValid ? TextSuccessColor : SubBorderColor);
+        string summary = hasFullKey
+            ? "LastAutumn_Ch05TrialSummary".Translate(knownCount, validUnknownCount, invalidCount)
+            : T("Ch05TrialAwaiting");
+        Line(sumBox.ContractedBy(6f, 2f), summary, allValid ? TextSuccessColor : TextNormalColor);
+        ry += 46f;
+
+        Line(new Rect(ri.x, ry, ri.width, ri.yMax - ry),
+            "LastAutumn_Ch05CycleBonusTip".Translate(p.cycleId.ToString("00")), TextMutedColor);
+
+        curY += toolsH + 8f;
+
+        // Footer controls: Back + Hint
+        float btnH = 28f;
+        if (Widgets.ButtonText(new Rect(r.x, curY, 125f, btnH), T("RebelIntercept_BackToSpectrum")))
+        {
+            stage = InterceptStage.Spectrum;
+            captureProgress = p.RecordedFraction;
+        }
+        if (Widgets.ButtonText(new Rect(r.x + 132f, curY, 220f, btnH), HintButton(p)))
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            ShowHint(p);
+        }
+        curY += btnH + 6f;
+
+        if (!string.IsNullOrEmpty(feedbackText) && curY + 20f <= r.yMax)
+            RowFeedback(new Rect(r.x, curY, r.width, Mathf.Max(26f, r.yMax - curY)));
     }
 
-    private void DrawTwin(Rect r, InterceptMessage p)
+    private void DrawTwin(Rect r, InterceptMessage p, LastAutumnRebelIntel intel)
     {
-        float w = (r.width-60) / 5;
-        for (int row = 0; row < 2; row++)
+        p.EnsureTrialPadsList();
+        float curY = r.y;
+
+        // Brief
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(r.x, curY, r.width, 30f), T("Brief7"), TextMutedColor);
+        curY += 32f;
+
+        const float colGap = 6f;
+        float colW = (r.width - colGap * (InterceptMessage.GroupCount - 1)) / InterceptMessage.GroupCount;
+
+        // Column Semantic Headers
+        for (int col = 0; col < InterceptMessage.GroupCount; col++)
         {
-            float y = r.y + row * 119;
-            Color color = row == 0 ? ActiveBlueColor : TextWarningColor;
-            Line(new Rect(r.x, y, 30, 105), (row == 0 ? "A" : "B") + "\n" + p.seams[row*6], color, TextAnchor.MiddleCenter);
-            Line(new Rect(r.xMax-30, y, 30, 105), p.seams[row*6+5].ToString(), color, TextAnchor.MiddleCenter);
-            for (int col = 0; col < 5; col++)
-            {
-                int slot = row * 5 + col, tile = p.strips[slot], offset = row * 6 + tile;
-                Rect box = new Rect(r.x+30+col*w, y, w-4, 108);
-                Widgets.DrawBoxSolidWithOutline(box, slot == p.focus ? BlueBgTint : DeepBoxBgColor,
-                    slot == p.focus ? TextSuccessColor : SubBorderColor, 2);
-                void Stamp(float dy, string label, Color ink) =>
-                    Line(new Rect(box.x, box.y+dy, box.width, 28),label,ink,TextAnchor.MiddleCenter);
-                Stamp(row == 0 ? 6 : 74, row == 0 ? p.CipherGroups[tile] : p.tape[tile], TextMutedColor);
-                Text.Font = GameFont.Small;
-                Stamp(39, $"{p.seams[offset]}   —   {p.seams[offset+1]}",color);
-                Stamp(row == 0 ? 74 : 6, $"[ {p.seams[12+tile]} ]",TextNormalColor);
-                Text.Font = GameFont.Tiny;
-                Widgets.DrawHighlightIfMouseover(box);
-                if (Widgets.ButtonInvisible(box))
-                {
-                    if (p.focus >= 0 && p.focus/5 == row)
-                    {
-                        int old = p.strips[p.focus];
-                        p.strips[p.focus] = tile;
-                        p.strips[slot] = old;
-                        p.focus = -1;
-                    }
-                    else p.focus = slot;
-                    feedbackText = null;
-                }
-            }
+            Rect hdr = new Rect(r.x + col * (colW + colGap), curY, colW, 18f);
+            bool activeCol = p.activeCol == col;
+            Line(hdr, T("Ch07Col" + col), activeCol ? ActiveBlueColor : TextWarningColor, TextAnchor.MiddleCenter);
         }
-        Line(new Rect(r.x,r.y+234,r.width,48),T("TwinHelp"),TextMutedColor);
-        if (Widgets.ButtonText(new Rect(r.xMax-200,r.y+285,200,36),T("Submit7"))) Finish(p,p.StripsMatch());
+        curY += 20f;
+
+        int dualValidCount = 0;
+        float cardH = 100f;
+        float midH = 42f;
+
+        for (int col = 0; col < InterceptMessage.GroupCount; col++)
+        {
+            float cx = r.x + col * (colW + colGap);
+            string pad = p.GetTrialPad(col);
+            bool hasPad = pad.Length == InterceptMessage.GroupLength;
+
+            // Row A Card
+            DrawTwinSlotCard(new Rect(cx, curY, colW, cardH), p, intel, row: 0, col: col, hasPad: hasPad);
+
+            // Middle Connector Strip (Diff + Pad status)
+            Rect midRect = new Rect(cx, curY + cardH + 3f, colW, midH);
+            bool dualValid = hasPad && p.IsTwinColumnDualValid(col);
+            if (dualValid) dualValidCount++;
+
+            Color midBg = !hasPad ? DeepBoxBgColor : dualValid ? SuccessBgTint : ErrorBgTint;
+            Color midBorder = !hasPad ? SubBorderColor : dualValid ? TextSuccessColor : TextRedColor;
+            Color midText = !hasPad ? TextMutedColor : dualValid ? TextSuccessColor : TextRedColor;
+            Widgets.DrawBoxSolidWithOutline(midRect, midBg, midBorder);
+            Line(new Rect(midRect.x + 2f, midRect.y + 2f, midRect.width - 4f, 18f),
+                $"Δ {p.TwinColumnDiff(col)}", TextNormalColor, TextAnchor.MiddleCenter);
+            string padLine = !hasPad
+                ? T("Ch07PadUnlocked")
+                : dualValid ? $"PAD {pad} ✓" : $"PAD {pad} ✗";
+            Line(new Rect(midRect.x + 2f, midRect.y + 21f, midRect.width - 4f, 18f),
+                padLine, midText, TextAnchor.MiddleCenter);
+
+            // Row B Card
+            DrawTwinSlotCard(new Rect(cx, curY + cardH + 3f + midH + 3f, colW, cardH), p, intel, row: 1, col: col, hasPad: hasPad);
+        }
+
+        curY += cardH * 2f + midH + 14f;
+
+        // Status & Clear Toolbar
+        Rect statusRow = new Rect(r.x, curY, r.width, 28f);
+        bool allDualValid = dualValidCount == InterceptMessage.GroupCount;
+        Line(new Rect(statusRow.x, statusRow.y, statusRow.width - 236f, statusRow.height),
+            "LastAutumn_Ch07DualValidCount".Translate(dualValidCount, InterceptMessage.GroupCount),
+            allDualValid ? TextSuccessColor : TextNormalColor);
+
+        if (Widgets.ButtonText(new Rect(statusRow.xMax - 230f, statusRow.y, 110f, statusRow.height), T("Ch07ClearCol")))
+        {
+            p.SetTrialPad(p.activeCol, "");
+            feedbackText = null;
+            SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+        }
+        if (Widgets.ButtonText(new Rect(statusRow.xMax - 114f, statusRow.y, 114f, statusRow.height), T("Ch07ClearAll")))
+        {
+            p.ClearAllTrialPads();
+            feedbackText = null;
+            SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+        }
+        curY += 36f;
+
+        // Action Row: Back | Hint | Submit
+        float btnH = 30f;
+        if (Widgets.ButtonText(new Rect(r.x, curY, 122f, btnH), T("RebelIntercept_BackToSpectrum")))
+        {
+            stage = InterceptStage.Spectrum;
+            captureProgress = p.RecordedFraction;
+        }
+        if (Widgets.ButtonText(new Rect(r.x + 128f, curY, 210f, btnH), HintButton(p)))
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            ShowHint(p);
+        }
+
+        GUI.color = allDualValid ? TextSuccessColor : Color.white;
+        if (Widgets.ButtonText(new Rect(r.xMax - 204f, curY, 204f, btnH), T("Submit7")))
+        {
+            Finish(p, p.TwinMatch());
+        }
+        GUI.color = Color.white;
+        curY += btnH + 8f;
+
+        if (!string.IsNullOrEmpty(feedbackText) && curY + 20f <= r.yMax)
+            RowFeedback(new Rect(r.x, curY, r.width, Mathf.Max(28f, r.yMax - curY)));
+    }
+
+    private void DrawTwinSlotCard(Rect cardRect, InterceptMessage p, LastAutumnRebelIntel intel, int row, int col, bool hasPad)
+    {
+        bool isSelected = p.activeRow == row && p.activeCol == col;
+        string cipher = row == 0 ? p.CipherGroups[col] : p.secondCipher[col];
+        string decoded = hasPad ? p.DecryptTwinSlot(row, col) : "----";
+
+        Color bg = isSelected ? BlueBgTint : DeepBoxBgColor;
+        Color border = isSelected ? ActiveBlueColor : SubBorderColor;
+        Color decColor = TextMutedColor;
+        Color labelColor = TextMutedColor;
+        string label = T("Ch07AwaitingTrial");
+
+        if (hasPad)
+        {
+            CodebookLookupResult lk = intel.LookupCode(decoded);
+            LookupColors(lk, out Color stateBg, out Color stateBorder, out Color stateText);
+            bg = stateBg;
+            border = isSelected ? ActiveBlueColor : stateBorder;
+            decColor = stateText;
+            labelColor = stateText;
+            label = lk.DisplayLabel;
+        }
+
+        Widgets.DrawBoxSolidWithOutline(cardRect, bg, border, isSelected ? 2 : 1);
+        if (Mouse.IsOver(cardRect))
+            Widgets.DrawHighlight(cardRect);
+
+        Text.Font = GameFont.Tiny;
+        string prefix = row == 0 ? "A" : "B";
+        Color tagColor = isSelected ? ActiveBlueColor : (row == 0 ? ActiveBlueColor : TextWarningColor);
+        Line(new Rect(cardRect.x + 4f, cardRect.y + 4f, cardRect.width - 8f, 18f),
+            $"{prefix}  {cipher}", tagColor, TextAnchor.MiddleCenter);
+
+        Text.Font = GameFont.Medium;
+        Line(new Rect(cardRect.x + 2f, cardRect.y + 24f, cardRect.width - 4f, 28f),
+            decoded, decColor, TextAnchor.MiddleCenter);
+
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(cardRect.x + 3f, cardRect.y + 54f, cardRect.width - 6f, 42f),
+            label, labelColor, TextAnchor.MiddleCenter);
+
+        if (Widgets.ButtonInvisible(cardRect))
+        {
+            p.activeRow = row;
+            p.activeCol = col;
+            feedbackText = null;
+            SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+        }
     }
 }
