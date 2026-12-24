@@ -172,11 +172,18 @@ public sealed partial class Dialog_RebelIntercept
         Text.Font=GameFont.Tiny;
         Line(new Rect(r.x,r.y,r.width*.66f,22),Header(p),TextNormalColor);
         Line(new Rect(r.x+r.width*.66f,r.y,r.width*.34f,22),T("Badge"+p.channel),TextWarningColor,TextAnchor.MiddleRight);
-        Line(new Rect(r.x,r.y+22,r.width,40),T("Brief"+p.channel),TextMutedColor);
-        var board=new Rect(r.x,r.y+64,r.width,332);
-        if(p.channel==5) DrawRotors(board,p);
-        else DrawTwin(board,p);
-        float y=r.y+402;
+        float y;
+        if (p.channel == 5)
+        {
+            DrawRotors(new Rect(r.x, r.y + 22, r.width, 403), p);
+            y = r.y + 430;
+        }
+        else
+        {
+            Line(new Rect(r.x,r.y+22,r.width,40),T("Brief7"),TextMutedColor);
+            DrawTwin(new Rect(r.x,r.y+64,r.width,332),p);
+            y = r.y + 402;
+        }
         if(Widgets.ButtonText(new Rect(r.x,y,125,28),T("RebelIntercept_BackToSpectrum")))
         {
             stage=InterceptStage.Spectrum;
@@ -184,7 +191,7 @@ public sealed partial class Dialog_RebelIntercept
         }
         if(Widgets.ButtonText(new Rect(r.x+132,y,240,28),HintButton(p))) ShowHint(p);
         if(!string.IsNullOrEmpty(feedbackText))
-            RowFeedback(new Rect(r.x,y+31,r.width,40));
+            RowFeedback(new Rect(r.x,y+31,r.width,r.yMax-y-31));
         Text.Font=GameFont.Small;
     }
 
@@ -241,28 +248,73 @@ public sealed partial class Dialog_RebelIntercept
         return result;
     }
 
-    private void DrawRotors(Rect r,InterceptMessage p)
+    private static readonly string[] WheelPairs = { "II + I", "I + III", "III + II" };
+    private static readonly Color SecondLeadColor = new Color(.85f, .66f, 1f);
+    private static Color LeadColor(int lead) => lead == 0 ? ActiveBlueColor : SecondLeadColor;
+
+    private void DrawCalibration(Rect r, InterceptMessage p)
     {
-        float w=r.width/5;
-        for(int i=0;i<5;i++)
+        int aligned = 0, readable = 0;
+        var intel = IntelTracker;
+        float w = (r.width + 5) / InterceptMessage.GroupCount;
+        for (int i = 0; i < InterceptMessage.GroupCount; i++)
         {
-            float x=r.x+i*w;
-            Widgets.DrawBoxSolidWithOutline(new Rect(x,r.y,w-4,78),DeepBoxBgColor,SubBorderColor);
-            void Card(int dy,string str,Color col) => Line(new Rect(x+2,r.y+dy,w-8,23),str,col,TextAnchor.MiddleCenter);
-            Card(1,$"{T("Tape")} {p.CipherGroups[i]}",TextMutedColor);
+            var card = p.ReadCalibration(i);
+            bool connected = card.code != null;
+            var lookup = intel.LookupCode(card.code);
+            if (card.Aligned)
+            {
+                aligned++;
+                if (lookup.IsKnown) readable++;
+            }
+
+            Rect box = new Rect(r.x + i*w, r.y+29, w-5, r.height-29);
+            Color ink = card.Aligned ? TextSuccessColor : connected ? TextWarningColor : TextMutedColor;
+            Widgets.DrawBoxSolidWithOutline(box, card.Aligned ? SuccessBgTint : DeepBoxBgColor,
+                card.Aligned ? TextSuccessColor : SubBorderColor);
+            Widgets.DrawBoxSolid(new Rect(box.x, box.y, box.width, 3), ink);
+            void Row(int top, int height, string label, Color color) =>
+                Line(new Rect(box.x+2,box.y+top,box.width-4,height), label, color, TextAnchor.MiddleCenter);
+            void Meter(int top, string label, int value, int required)
+            {
+                string current = value < 0 ? "—" : value.ToString();
+                Row(top, 19, $"{label} {current} / {required}", value == required ? TextSuccessColor : TextNormalColor);
+            }
+
+            Row(4, 18, $"#{i+1}   {T("Tape")} {p.CipherGroups[i]}", TextMutedColor);
             if (i < 3)
             {
-                Card(25,new[]{"II + I","I + III","III + II"}[i],ActiveBlueColor);
-                Card(49,(p.targets[i] + p.targets[(i+1)%3]).ToString(),TextNormalColor);
+                Row(24, 21, WheelPairs[i], ActiveBlueColor);
+                Meter(46, T("WireSum"), card.sum, card.targetSum);
             }
             else
             {
-                int a = p.wiring[2*(i-3)] - '0', other = p.wiring[2*(i-3)+1] - '0';
-                Card(25,T("WireSum") + (a+other),TextWarningColor);
-                Card(49,T("WireGap") + Math.Abs(a-other),TextNormalColor);
+                int k = 2 * card.lead;
+                Row(21, 18, connected ? $"{p.links[k]} ↔ {p.links[k+1]}" : T("OpenLead"),
+                    connected ? LeadColor(card.lead) : TextMutedColor);
+                Meter(39, T("WireSum"), card.sum, card.targetSum);
+                Meter(57, T("WireGap"), card.gap, card.targetGap);
             }
+            Text.Font = GameFont.Small;
+            Row(76, 25, card.code ?? "----", ink);
+            Text.Font = GameFont.Tiny;
+            string word = connected ? lookup.DisplayLabel : T("AwaitLead");
+            Row(100, 31, word.Truncate(box.width-6), lookup.IsKnown ? TextNormalColor : TextMutedColor);
+            TooltipHandler.TipRegion(box, word + "\n" + T(card.Aligned ? "CardAligned" : "CardTrial"));
         }
-        float y=r.y+84;
+
+        bool ready = aligned == InterceptMessage.GroupCount && p.links.Length == 4;
+        Line(new Rect(r.x,r.y,r.width*.53f,26), "LastAutumn_LiveReading".Translate(aligned,readable),
+            ready ? TextSuccessColor : TextNormalColor);
+        Line(new Rect(r.x+r.width*.53f,r.y,r.width*.47f,26),
+            T(ready ? "ReadyToFile" : p.links.Length > 4 ? "ExtraLead" : "CalibrationLegend"),
+            ready ? TextSuccessColor : TextWarningColor, TextAnchor.MiddleRight);
+    }
+
+    private void DrawRotors(Rect r,InterceptMessage p)
+    {
+        DrawCalibration(new Rect(r.x, r.y, r.width, 161), p);
+        float y=r.y+167;
         float half=(r.width-10)/2;
         float b=r.x+half+10;
         Widgets.DrawBoxSolidWithOutline(new Rect(r.x,y,half,236),DeepBoxBgColor,SubBorderColor);
@@ -283,6 +335,7 @@ public sealed partial class Dialog_RebelIntercept
             for(int j=0;j<2;j++)
                 if(Widgets.ButtonText(new Rect(x,y+69+62*j,56,26),j==0?"▲":"▼"))
                 {
+                    feedbackText = null;
                     p.wheels[i]=(p.wheels[i]+(j==0?1:9))%10;
                     SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
                 }
@@ -297,19 +350,23 @@ public sealed partial class Dialog_RebelIntercept
                 int[] digits={n/100,n/10%10,n%10};
                 GUI.color=p.wheels[0]*100+p.wheels[1]*10+p.wheels[2]==n?ActiveBlueColor:Color.white;
                 if(Widgets.ButtonText(new Rect(r.x+10+i*(half-16)/3,y+193,(half-22)/3,30),string.Join(" - ",digits)))
+                {
+                    feedbackText = null;
                     p.wheels=new List<int>(digits);
+                }
                 GUI.color=Color.white;
             }
         Widgets.DrawBoxSolidWithOutline(new Rect(b,y,half,236),DeepBoxBgColor,SubBorderColor);
         Line(new Rect(b+6,y,half-124,46),T("StepB"),TextWarningColor);
-        if(Widgets.ButtonText(new Rect(b+half-112,y+6,106,32),T("ClearWires"))) {p.links="";p.socket=-1;}
+        if(Widgets.ButtonText(new Rect(b+half-112,y+6,106,32),T("ClearWires"))) {p.links="";p.socket=-1;feedbackText=null;}
         Line(new Rect(b+6,y+46,half-12,44),T("PlugHelp"),TextMutedColor);
         for(int i=0;i<10;i++)
         {
             int index=p.links.IndexOf((char)('0'+i));
-            GUI.color=p.socket==i?TextWarningColor:index<0?Color.white:index<2?ActiveBlueColor:index<4?TextSuccessColor:TextRedColor;
+            GUI.color=p.socket==i?TextWarningColor:index<0?Color.white:index<4?LeadColor(index/2):TextRedColor;
             if(Widgets.ButtonText(new Rect(b+10+(i%5)*(half-16)/5,y+94+(i/5)*37,(half-36)/5,32),i.ToString()))
             {
+                feedbackText = null;
                 if(index>=0) {p.links=p.links.Remove(index/2*2,2);p.socket=-1;}
                 else if(p.socket==i) p.socket=-1;
                 else if(p.socket<0 && p.links.Length<4) p.socket=i;
@@ -320,7 +377,10 @@ public sealed partial class Dialog_RebelIntercept
         }
         Widgets.DrawBoxSolidWithOutline(new Rect(b+5,y+174,half-10,56),PanelBgColor,SubBorderColor);
         Line(new Rect(b+9,y+176,half-123,50),p.links==""?T("NoWires"):Pairs(p.links),TextWarningColor);
-        if(Widgets.ButtonText(new Rect(r.xMax-110,y+185,100,34),T("Submit5"))) Finish(p,p.RotorsMatch());
+        bool ready = p.RotorsMatch();
+        GUI.color = ready ? TextSuccessColor : Color.white;
+        if(Widgets.ButtonText(new Rect(r.xMax-110,y+185,100,34),T("Submit5"))) Finish(p,ready);
+        GUI.color = Color.white;
     }
 
     private void DrawTwin(Rect r, InterceptMessage p)

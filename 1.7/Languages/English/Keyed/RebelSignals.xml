@@ -63,7 +63,7 @@
   <LastAutumn_ConfirmDrop>Discard this recording and all its progress?</LastAutumn_ConfirmDrop>
   <LastAutumn_ReportTitle>Confirmed intelligence</LastAutumn_ReportTitle>
   <LastAutumn_BookHelp>Only confirmed terms appear here. Captured papers, the relay mission and copied appendices can fill gaps in past reports.</LastAutumn_BookHelp>
-  <LastAutumn_Brief5>Set dials from the three pair totals. Each remaining slip gives the sum and absolute difference of two sockets. Check the whole board at once.</LastAutumn_Brief5>
+  <LastAutumn_Brief5>Each card compares current and required values. Match three dial sums and two leads. Green cards are aligned even if the term is unknown.</LastAutumn_Brief5>
   <LastAutumn_Brief7>Swap two pieces in one row. Match touching letters, including the ends. Bracketed stamps must also match vertically.</LastAutumn_Brief7>
   <LastAutumn_Badge5>Royal rotors + plugboard</LastAutumn_Badge5>
   <LastAutumn_Badge7>Twin dispatch · tape repair</LastAutumn_Badge7>
@@ -76,17 +76,17 @@
   <LastAutumn_NoSweep>Adjust manually or run a sweep for presets.</LastAutumn_NoSweep>
   <LastAutumn_Candidates>Possible settings</LastAutumn_Candidates>
   <LastAutumn_ClearWires>Clear all leads</LastAutumn_ClearWires>
-  <LastAutumn_PlugHelp>Pick two sockets. Click a wired socket to unplug. Order is free.</LastAutumn_PlugHelp>
+  <LastAutumn_PlugHelp>Pick two sockets. Click a pair to unplug. Match its color to the card above.</LastAutumn_PlugHelp>
   <LastAutumn_NoWires>No leads</LastAutumn_NoWires>
   <LastAutumn_Submit5>Check and file</LastAutumn_Submit5>
   <LastAutumn_TwinHelp>The margins mark each row’s start and finish. Numbers identify pieces. Submit both rows together.</LastAutumn_TwinHelp>
   <LastAutumn_Submit7>File both reports</LastAutumn_Submit7>
   <LastAutumn_Hint5>A repair log gives a total of {0} across all three dials.</LastAutumn_Hint5>
   <LastAutumn_Hint7>A staple mark puts slip {0} in the middle of row A.</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>Check failed. Review the calibration slips.</LastAutumn_Wrong5>
+  <LastAutumn_Wrong5>Some readings are off. Check the amber or open cards.</LastAutumn_Wrong5>
   <LastAutumn_Wrong7>Check failed. Review the seams and stamps.</LastAutumn_Wrong7>
-  <LastAutumn_WireSum>Sum </LastAutumn_WireSum>
-  <LastAutumn_WireGap>Gap </LastAutumn_WireGap>
+  <LastAutumn_WireSum>Sum</LastAutumn_WireSum>
+  <LastAutumn_WireGap>Gap</LastAutumn_WireGap>
   <LastAutumn_PickCode>Choose a known term</LastAutumn_PickCode>
   <LastAutumn_ReviewHint>Review clue</LastAutumn_ReviewHint>
   <LastAutumn_Incomplete>Enter all four digits.</LastAutumn_Incomplete>
@@ -142,4 +142,12 @@
   <LastAutumn_ResearchHelp>Ask a rebel archivist to confirm one missing term, starting with the subject. All related reports will update.</LastAutumn_ResearchHelp>
   <LastAutumn_SourceResearch>Archivist’s reply</LastAutumn_SourceResearch>
   <LastAutumn_FileUpdated>Reply filed. Related reports updated.</LastAutumn_FileUpdated>
+  <LastAutumn_LiveReading>Live trial    Aligned {0}/5    Readable {1}/5</LastAutumn_LiveReading>
+  <LastAutumn_CalibrationLegend>Current / target     Green = aligned</LastAutumn_CalibrationLegend>
+  <LastAutumn_OpenLead>No lead</LastAutumn_OpenLead>
+  <LastAutumn_AwaitLead>No output</LastAutumn_AwaitLead>
+  <LastAutumn_ReadyToFile>Ready to file, even with gaps</LastAutumn_ReadyToFile>
+  <LastAutumn_CardAligned>Aligned. Unrecognized codes can still be filed.</LastAutumn_CardAligned>
+  <LastAutumn_CardTrial>Unconfirmed trial. Match the readings above.</LastAutumn_CardTrial>
+  <LastAutumn_ExtraLead>Remove the extra lead.</LastAutumn_ExtraLead>
 </LanguageData>

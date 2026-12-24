@@ -63,7 +63,7 @@
   <LastAutumn_ConfirmDrop>永久丢弃这份录波及其破译进度？</LastAutumn_ConfirmDrop>
   <LastAutumn_ReportTitle>已确认情报</LastAutumn_ReportTitle>
   <LastAutumn_BookHelp>仅列出已确认的对应关系。阅读缴获文件、完成中继任务或拓印王国文书可补全旧档案。</LastAutumn_BookHelp>
-  <LastAutumn_Brief5>按前三张校准卡的两轮之和设定轮位。后两张各记一条跳线两端的和与差值。整机一次校验。</LastAutumn_Brief5>
+  <LastAutumn_Brief5>每张卡显示当前值和目标值。前三组比较两轮之和，后两组比较跳线的和与差。绿色表示已校准，无效码也可归档。</LastAutumn_Brief5>
   <LastAutumn_Brief7>两条纸带各碎成五段。点击同一行两段交换位置。边缘字母相接，上下方括号内的印记也要相同。</LastAutumn_Brief7>
   <LastAutumn_Badge5>皇家三转轮机 + 跳线盘</LastAutumn_Badge5>
   <LastAutumn_Badge7>双报文 · 纸带复原</LastAutumn_Badge7>
@@ -76,17 +76,17 @@
   <LastAutumn_NoSweep>尚未运行筛查。可手动拨轮，或使用炸弹机锁定候选位。</LastAutumn_NoSweep>
   <LastAutumn_Candidates>候选轮位</LastAutumn_Candidates>
   <LastAutumn_ClearWires>拔除全部跳线</LastAutumn_ClearWires>
-  <LastAutumn_PlugHelp>点击两端接线。点击已连的插孔拔线，接线顺序不限。</LastAutumn_PlugHelp>
+  <LastAutumn_PlugHelp>点两个插孔连线，再点已接插孔拔线。线色对应上方卡片，接线顺序不限。</LastAutumn_PlugHelp>
   <LastAutumn_NoWires>尚未接线</LastAutumn_NoWires>
   <LastAutumn_Submit5>校验并归档</LastAutumn_Submit5>
   <LastAutumn_TwinHelp>两侧字母标出每行起点和终点。条号只用于辨认纸带。两行都排好后统一提交。</LastAutumn_TwinHelp>
   <LastAutumn_Submit7>确认双密电归档</LastAutumn_Submit7>
   <LastAutumn_Hint5>维修记录残页显示，三个轮位之和为 {0}。</LastAutumn_Hint5>
   <LastAutumn_Hint7>装订孔痕迹显示，A 行中央的纸带条号为 {0}。</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>整机校验失败，请复核校准卡。</LastAutumn_Wrong5>
+  <LastAutumn_Wrong5>仍有组未校准，请检查琥珀色或未接线的卡片。</LastAutumn_Wrong5>
   <LastAutumn_Wrong7>双报文校验失败，请复核接缝和印记。</LastAutumn_Wrong7>
-  <LastAutumn_WireSum>端点和 </LastAutumn_WireSum>
-  <LastAutumn_WireGap>端点差 </LastAutumn_WireGap>
+  <LastAutumn_WireSum>和</LastAutumn_WireSum>
+  <LastAutumn_WireGap>差</LastAutumn_WireGap>
   <LastAutumn_PickCode>选择已知词条</LastAutumn_PickCode>
   <LastAutumn_ReviewHint>重看线索</LastAutumn_ReviewHint>
   <LastAutumn_Incomplete>请先输入完整的四位数字。</LastAutumn_Incomplete>
@@ -142,4 +142,12 @@
   <LastAutumn_ResearchHelp>请起义军档案员查证本报文中的一条缺失记录，优先核实主题。确认结果会同步到所有相关档案。</LastAutumn_ResearchHelp>
   <LastAutumn_SourceResearch>起义军档案员回函</LastAutumn_SourceResearch>
   <LastAutumn_FileUpdated>回函已收录，相关档案已更新。</LastAutumn_FileUpdated>
+  <LastAutumn_LiveReading>实时试译    已校准 {0}/5    可读 {1}/5</LastAutumn_LiveReading>
+  <LastAutumn_CalibrationLegend>当前值 / 目标值    绿色表示已校准</LastAutumn_CalibrationLegend>
+  <LastAutumn_OpenLead>未接线</LastAutumn_OpenLead>
+  <LastAutumn_AwaitLead>等待接线</LastAutumn_AwaitLead>
+  <LastAutumn_ReadyToFile>可校验归档，无需读懂全部电码</LastAutumn_ReadyToFile>
+  <LastAutumn_CardAligned>已校准。无效码仅表示己方查无对应，不影响归档。</LastAutumn_CardAligned>
+  <LastAutumn_CardTrial>尚未校准。试译读数会随轮位和接线变化。</LastAutumn_CardTrial>
+  <LastAutumn_ExtraLead>请拔除多余跳线。</LastAutumn_ExtraLead>
 </LanguageData>

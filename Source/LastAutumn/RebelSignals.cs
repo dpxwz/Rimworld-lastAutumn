@@ -55,15 +55,64 @@ public sealed partial class InterceptMessage
         focus = -1;
     }
 
+    // CH-05 cards read the same mechanical constraints used when filing the report.
+    internal readonly struct Calibration
+    {
+        public readonly int sum, gap, targetSum, targetGap, lead;
+        public readonly string code;
+        public bool Aligned => sum == targetSum && gap == targetGap;
+
+        public Calibration(int sum, int gap, int targetSum, int targetGap, int lead,
+            string slip, string output)
+        {
+            this.sum = sum;
+            this.gap = gap;
+            this.targetSum = targetSum;
+            this.targetGap = targetGap;
+            this.lead = lead;
+            // The slips are serial numbers. Model a numbered display drum per card.
+            // A missing lead leaves the circuit open, with no reading at all.
+            int steps = (sum - targetSum) * 10 + gap - targetGap;
+            int stride = 101 + 10 * (int.Parse(slip) % 90);
+            code = sum < 0 ? null : steps == 0 ? output
+                : ((int.Parse(output) + steps * stride % 10000 + 10000) % 10000).ToString("0000");
+        }
+    }
+
+    private static (int sum, int gap) LeadReading(string pairs, int index)
+    {
+        if (index < 0 || 2 * index + 1 >= pairs.Length) return (-1, -1);
+        int a = pairs[2 * index] - '0', b = pairs[2 * index + 1] - '0';
+        return (a + b, Math.Abs(a - b));
+    }
+
+    internal Calibration ReadCalibration(int group)
+    {
+        if (group < 3)
+        {
+            int next = (group + 1) % 3;
+            return new Calibration(wheels[group] + wheels[next], 0, targets[group] + targets[next], 0,
+                -1, cipherGroups[group], plainGroups[group]);
+        }
+
+        // Keep a matching lead on its own card even when it was connected second.
+        var first = LeadReading(links, 0);
+        var other = LeadReading(links, 1);
+        var left = LeadReading(wiring, 0);
+        var right = LeadReading(wiring, 1);
+        bool swap = first == right || other == left;
+        int lead = (group - 3) ^ (swap ? 1 : 0);
+        var reading = lead == 0 ? first : other;
+        var required = group == 3 ? left : right;
+        return new Calibration(reading.sum, reading.gap, required.sum, required.gap, lead,
+            cipherGroups[group], plainGroups[group]);
+    }
+
     internal bool RotorsMatch()
     {
         if (links.Length != 4) return false;
-        for (int i = 0; i < 3; i++) if (wheels[i] != targets[i]) return false;
-        for (int i = 0; i < 4; i += 2)
-        {
-            int socketIndex = links.IndexOf(wiring[i]);
-            if (socketIndex < 0 || links[socketIndex ^ 1] != wiring[i+1]) return false;
-        }
+        for (int i = 0; i < GroupCount; i++)
+            if (!ReadCalibration(i).Aligned) return false;
         return true;
     }
 
