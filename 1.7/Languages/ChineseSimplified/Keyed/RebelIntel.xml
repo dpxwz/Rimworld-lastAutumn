@@ -131,29 +131,22 @@
   <LastAutumn_RX_Listen>开始监听</LastAutumn_RX_Listen>
   <LastAutumn_RX_Resume>继续破译</LastAutumn_RX_Resume>
   <LastAutumn_RX_Read>查阅档案</LastAutumn_RX_Read>
-  <LastAutumn_RX_PickWord>在这里点击与目标印章同名的词条，再将滑尺移至相符的货单。</LastAutumn_RX_PickWord>
   <LastAutumn_RX_BookHelp>归档密电可收录新词条。未收录的词条不会阻碍破译。</LastAutumn_RX_BookHelp>
   <LastAutumn_RX_Archived>已归档 · 情报已入账</LastAutumn_RX_Archived>
   <LastAutumn_RX_Learned>新收录电码</LastAutumn_RX_Learned>
-  <LastAutumn_RX_RulesCH02>在右侧电码本找到目标印章。按可见数字对齐滑尺，抄下批号并归档。也可在王国电台核对货单，直接采用回执。</LastAutumn_RX_RulesCH02>
-  <LastAutumn_RX_RulesCH05>每个转轮还会带动右邻轮。将三个数字调至目标值。按两组和与差各接一条线，点击两个插孔接线，点击已接的插孔拔线。</LastAutumn_RX_RulesCH05>
-  <LastAutumn_RX_RulesCH07>从 A、B 起点沿箭头接到 END。同列印章 # 相同，缺失去向可从另一行推断。先选格，再选下方碎片。点击已放碎片可取回。</LastAutumn_RX_RulesCH07>
   <LastAutumn_RX_Attempts>调整与撤销免费。启用隐蔽值时，错误提交消耗 2% 隐蔽值。</LastAutumn_RX_Attempts>
   <LastAutumn_RX_Reset>重置面板</LastAutumn_RX_Reset>
   <LastAutumn_RX_Hint>提示</LastAutumn_RX_Hint>
   <LastAutumn_RX_Submit>校验并归档</LastAutumn_RX_Submit>
-  <LastAutumn_RX_Error>校验失败，请检查未对齐的部分。</LastAutumn_RX_Error>
   <LastAutumn_RX_Stamp>货单印章</LastAutumn_RX_Stamp>
-  <LastAutumn_RX_Ruler>滑尺</LastAutumn_RX_Ruler>
+  <LastAutumn_RX_Ruler>步骤 A　货单滑尺</LastAutumn_RX_Ruler>
   <LastAutumn_RX_Copy>抄下批号</LastAutumn_RX_Copy>
-  <LastAutumn_RX_Batch>已填批号</LastAutumn_RX_Batch>
+  <LastAutumn_RX_Batch>步骤 B　填入批号</LastAutumn_RX_Batch>
   <LastAutumn_RX_Receipt>采用回执</LastAutumn_RX_Receipt>
   <LastAutumn_RX_StampHint>选择电码 {0}，将滑尺对准左起第 {1} 格，抄下批号。</LastAutumn_RX_StampHint>
-  <LastAutumn_RX_Target>目标</LastAutumn_RX_Target>
   <LastAutumn_RX_Sum>和</LastAutumn_RX_Sum>
   <LastAutumn_RX_Gap>差</LastAutumn_RX_Gap>
-  <LastAutumn_RX_WireHint>从左到右调轮。第一条线连接 {0} 和 {1}，第二条线也要同时满足和与差。</LastAutumn_RX_WireHint>
-  <LastAutumn_RX_Pairs>已印证</LastAutumn_RX_Pairs>
+  <LastAutumn_RX_WireHint>将插孔 {0} 和 {1} 连起来。点错时点击已连接的插孔即可拔线。</LastAutumn_RX_WireHint>
   <LastAutumn_RX_PairHint>下一块：将 {1} 放在 {0} 格。</LastAutumn_RX_PairHint>
   <LastAutumn_RX_Ready>已全部印证，可以归档。</LastAutumn_RX_Ready>
   <LastAutumn_RX_Status>活跃 {0}，待破译 {1}，距下次检查发报 {2}。</LastAutumn_RX_Status>
@@ -175,15 +168,111 @@
   <LastAutumn_RX_Text5>{0}，{1}。冬衣按名册补发。短缺的毡靴优先配给露天装卸班。</LastAutumn_RX_Text5>
   <LastAutumn_RX_Text6>{0}，{1}。将两日份干粮装入尾车，随车厨师另领一袋盐。</LastAutumn_RX_Text6>
   <LastAutumn_RX_Text7>{0}，{1}。锅炉备件已点清。把旧阀门送回铸造所，勿按废铁入账。</LastAutumn_RX_Text7>
-  <LastAutumn_RX_Text8>{0}，{1}。炮兵连分两批换防。旧班须等接替人员签完瞄具清册方可离开。</LastAutumn_RX_Text8>
-  <LastAutumn_RX_Text9>{0}，{1}。宪兵增派双岗。换班时逐一核对证件照片，收缴过期路条。</LastAutumn_RX_Text9>
-  <LastAutumn_RX_Text10>{0}，{1}。工兵排报告桥面结冰。重车停在警戒线外，待工兵复测承重。</LastAutumn_RX_Text10>
-  <LastAutumn_RX_Text11>{0}，{1}。铁道卫队改乘尾车。沿线哨所见白灯方可放行军列。</LastAutumn_RX_Text11>
-  <LastAutumn_RX_Text12>{0}，{1}。边境哨兵缩短巡逻间隔。结霜的望远镜送至岗楼轮换。</LastAutumn_RX_Text12>
-  <LastAutumn_RX_Text13>{0}，{1}。骑巡队改走林带。雪地上的旧路标已移位，返程以信号旗为准。</LastAutumn_RX_Text13>
-  <LastAutumn_RX_Text14>甲报：{0}，{1}，复核夜班名册。三人共用一个工号。\n乙报：只调原始考勤簿。调查结束前照发三份口粮。</LastAutumn_RX_Text14>
-  <LastAutumn_RX_Text15>甲报：{0}，{1}，无标记车厢到站。\n乙报：两名押运员分持钥匙，交接时清空候车室。</LastAutumn_RX_Text15>
-  <LastAutumn_RX_Text16>甲报：{0}，{1}，演练紧急疏散。\n乙报：名单上的家属只带一件行李。空床照常铺好。</LastAutumn_RX_Text16>
-  <LastAutumn_RX_Text17>甲报：{0}，{1}，移交旧案卷。\n乙报：焚烧前拆下铜扣。值班员和司炉工须在灰烬冷却后共同签字。</LastAutumn_RX_Text17>
-  <LastAutumn_RX_Text18>甲报：{0}，{1}，封存地下测绘室。\n乙报：门上保留维修告示。每日换班查验蜡印，勿开灯。</LastAutumn_RX_Text18>
+  <LastAutumn_RX_Text8>{0}，|{1}。|炮兵连|分两批换防。旧班须等接替人员|签完瞄具清册方可离开。</LastAutumn_RX_Text8>
+  <LastAutumn_RX_Text9>{0}，|{1}。|宪兵|增派双岗。换班时逐一核对证件照片，|收缴过期路条。</LastAutumn_RX_Text9>
+  <LastAutumn_RX_Text10>{0}，|{1}。|工兵排|报告桥面结冰。重车停在警戒线外，|待工兵复测承重。</LastAutumn_RX_Text10>
+  <LastAutumn_RX_Text11>{0}，|{1}。|铁道卫队|改乘尾车。沿线哨所见白灯|方可放行军列。</LastAutumn_RX_Text11>
+  <LastAutumn_RX_Text12>{0}，|{1}。|边境哨兵|缩短巡逻间隔。结霜的望远镜|送至岗楼轮换。</LastAutumn_RX_Text12>
+  <LastAutumn_RX_Text13>{0}，|{1}。|骑巡队|改走林带。雪地上的旧路标已移位，|返程以信号旗为准。</LastAutumn_RX_Text13>
+  <LastAutumn_RX_Text14>{0}，|{1}。|复核|夜班名册。|三人共用一个工号。|只调|原始考勤簿。|调查结束前|照发|三份口粮。</LastAutumn_RX_Text14>
+  <LastAutumn_RX_Text15>{0}，|{1}。|无标记|车厢|到站。|两名押运员|分持钥匙，|交接时|清空|候车室。</LastAutumn_RX_Text15>
+  <LastAutumn_RX_Text16>{0}，|{1}。|演练|紧急|疏散。|名单上的家属|只带|一件行李。|空床|照常铺好。</LastAutumn_RX_Text16>
+  <LastAutumn_RX_Text17>{0}，|{1}。|移交|旧案卷，|待销毁。|焚烧前|拆下铜扣。|值班员和司炉工|须在灰烬冷却后|共同签字。</LastAutumn_RX_Text17>
+  <LastAutumn_RX_Text18>{0}，|{1}。|封存|地下|测绘室。|门上保留|维修告示。|每日换班|查验蜡印，|勿开灯。</LastAutumn_RX_Text18>
+  <LastAutumn_RX_Stage0>扫频录波</LastAutumn_RX_Stage0>
+  <LastAutumn_RX_Stage1>破译密电</LastAutumn_RX_Stage1>
+  <LastAutumn_RX_Stage2>情报归档</LastAutumn_RX_Stage2>
+  <LastAutumn_RX_Brief>侦听任务</LastAutumn_RX_Brief>
+  <LastAutumn_RX_Next>下一步</LastAutumn_RX_Next>
+  <LastAutumn_RX_Tune>将频率调至标记区内的信号峰，选对模式并保持锁定。{0}</LastAutumn_RX_Tune>
+  <LastAutumn_RX_Choose>在下方电码本点击「{0}」，看清它的四位电码。</LastAutumn_RX_Choose>
+  <LastAutumn_RX_Slide>将 {0} 与报文上的可见数字对齐。点击对应组或拖动滑尺。</LastAutumn_RX_Slide>
+  <LastAutumn_RX_Aligned>印章吻合。点击「抄下批号 {0}」展开整份电报。</LastAutumn_RX_Aligned>
+  <LastAutumn_RX_Turn>把 {0} 轮调至 {1}，即可读出第 {2} 组。请从左往右调轮。</LastAutumn_RX_Turn>
+  <LastAutumn_RX_Unplug>有跳线接错了。点击已接线的插孔拔线，再核对两数之和与差。</LastAutumn_RX_Unplug>
+  <LastAutumn_RX_Connect>为跳线 {0} 选两个数字，同时满足和与差，即可读出第 {1} 组。</LastAutumn_RX_Connect>
+  <LastAutumn_RX_Socket>已选 {0}。点击另一个数字接线，再点 {0} 取消。</LastAutumn_RX_Socket>
+  <LastAutumn_RX_Start>当前选中 {0}。在下方碎片中点击以 {1} 开头的那一块。</LastAutumn_RX_Start>
+  <LastAutumn_RX_Mate>为 {0} 找到印章同为 {1} 的碎片。点击已放入的碎片可取回。</LastAutumn_RX_Mate>
+  <LastAutumn_RX_Follow>为 {0} 接续左边的箭头。遇到问号时先补另一行，再比对印章。</LastAutumn_RX_Follow>
+  <LastAutumn_RX_RetryTile>点击标红的碎片取回，再按箭头和同列印章拼接。</LastAutumn_RX_RetryTile>
+  <LastAutumn_RX_Guided>提示已开启</LastAutumn_RX_Guided>
+  <LastAutumn_RX_Decoded>已译</LastAutumn_RX_Decoded>
+  <LastAutumn_RX_Preview>实时译文</LastAutumn_RX_Preview>
+  <LastAutumn_RX_Sealed>货单批号尚未确认。先找出与目标印章相符的报文组，再抄下批号。</LastAutumn_RX_Sealed>
+  <LastAutumn_RX_Raw>密</LastAutumn_RX_Raw>
+  <LastAutumn_RX_Group>组</LastAutumn_RX_Group>
+  <LastAutumn_RX_Slider>滑尺</LastAutumn_RX_Slider>
+  <LastAutumn_RX_Dial>转轮</LastAutumn_RX_Dial>
+  <LastAutumn_RX_Lead>跳线</LastAutumn_RX_Lead>
+  <LastAutumn_RX_Locked>待译</LastAutumn_RX_Locked>
+  <LastAutumn_RX_Chosen>已选电码</LastAutumn_RX_Chosen>
+  <LastAutumn_RX_AwaitStamp>等待滑尺对齐</LastAutumn_RX_AwaitStamp>
+  <LastAutumn_RX_AskManifest>也可以去王国电台查询货单，直接采用回执上的批号。</LastAutumn_RX_AskManifest>
+  <LastAutumn_RX_Dials>步骤 A　转轮定位</LastAutumn_RX_Dials>
+  <LastAutumn_RX_Jacks>步骤 B　跳线盘</LastAutumn_RX_Jacks>
+  <LastAutumn_RX_Gear>转动一轮也会带动它右边的一轮。</LastAutumn_RX_Gear>
+  <LastAutumn_RX_Linked>已接通</LastAutumn_RX_Linked>
+  <LastAutumn_RX_Unwire>点击两孔接线，点击已接插孔拔线。</LastAutumn_RX_Unwire>
+  <LastAutumn_RX_Conflict>位置不符</LastAutumn_RX_Conflict>
+  <LastAutumn_RX_Insert>选取碎片</LastAutumn_RX_Insert>
+  <LastAutumn_RX_Tray>报文碎片</LastAutumn_RX_Tray>
+  <LastAutumn_RX_PairRules>沿箭头拼到 END，同列印章 # 要一致。先点格子再点碎片，点已放的碎片可取回。</LastAutumn_RX_PairRules>
+  <LastAutumn_RX_Subject0>煤炭车队调度令</LastAutumn_RX_Subject0>
+  <LastAutumn_RX_Question0>哪一站在接煤，谁能优先取暖？</LastAutumn_RX_Question0>
+  <LastAutumn_RX_Subject1>弹药专列进站通知</LastAutumn_RX_Subject1>
+  <LastAutumn_RX_Question1>查清军列到达时间和封闭的月台。</LastAutumn_RX_Question1>
+  <LastAutumn_RX_Subject2>药品转运清单</LastAutumn_RX_Subject2>
+  <LastAutumn_RX_Question2>查明药箱送往何处，冻坏的药品由谁接收。</LastAutumn_RX_Question2>
+  <LastAutumn_RX_Subject3>钢轨抢修令</LastAutumn_RX_Subject3>
+  <LastAutumn_RX_Question3>找出抢修地点和通车期限。</LastAutumn_RX_Question3>
+  <LastAutumn_RX_Subject4>灯油配给单</LastAutumn_RX_Subject4>
+  <LastAutumn_RX_Question4>查清还有谁能领到灯油。</LastAutumn_RX_Question4>
+  <LastAutumn_RX_Subject5>冬装发放令</LastAutumn_RX_Subject5>
+  <LastAutumn_RX_Question5>查清哪一班人优先领到毡靴。</LastAutumn_RX_Question5>
+  <LastAutumn_RX_Subject6>随车口粮清单</LastAutumn_RX_Subject6>
+  <LastAutumn_RX_Question6>列车准备了几天的口粮？</LastAutumn_RX_Question6>
+  <LastAutumn_RX_Subject7>锅炉零件回收单</LastAutumn_RX_Subject7>
+  <LastAutumn_RX_Question7>旧阀门最终要送到哪里？</LastAutumn_RX_Question7>
+  <LastAutumn_RX_Subject8>炮兵阵地换防令</LastAutumn_RX_Subject8>
+  <LastAutumn_RX_Question8>查明炮兵换防地点，以及旧班何时能撤走。</LastAutumn_RX_Question8>
+  <LastAutumn_RX_Subject9>宪兵加岗令</LastAutumn_RX_Subject9>
+  <LastAutumn_RX_Question9>哪处岗哨增派人手？他们在查什么？</LastAutumn_RX_Question9>
+  <LastAutumn_RX_Subject10>桥面险情通报</LastAutumn_RX_Subject10>
+  <LastAutumn_RX_Question10>重车为什么停下？谁能批准通行？</LastAutumn_RX_Question10>
+  <LastAutumn_RX_Subject11>军列通行信号</LastAutumn_RX_Subject11>
+  <LastAutumn_RX_Question11>查清卫队的位置和放行信号。</LastAutumn_RX_Question11>
+  <LastAutumn_RX_Subject12>边境巡逻新规</LastAutumn_RX_Subject12>
+  <LastAutumn_RX_Question12>巡逻间隔和装备交接有何变化？</LastAutumn_RX_Question12>
+  <LastAutumn_RX_Subject13>骑巡队改道令</LastAutumn_RX_Subject13>
+  <LastAutumn_RX_Question13>查清巡逻队的新路线和返程标记。</LastAutumn_RX_Question13>
+  <LastAutumn_RX_Subject14>夜班名册疑案</LastAutumn_RX_Subject14>
+  <LastAutumn_RX_Question14>两封内务电报指向同一份名册。是谁在冒领口粮？</LastAutumn_RX_Question14>
+  <LastAutumn_RX_Subject15>无标记车厢</LastAutumn_RX_Subject15>
+  <LastAutumn_RX_Question15>查清秘密车厢的到站时间和交接安排。</LastAutumn_RX_Question15>
+  <LastAutumn_RX_Subject16>秘密撤离演练</LastAutumn_RX_Subject16>
+  <LastAutumn_RX_Question16>谁被列入撤离名单？他们想留下什么假象？</LastAutumn_RX_Question16>
+  <LastAutumn_RX_Subject17>旧案卷销毁令</LastAutumn_RX_Subject17>
+  <LastAutumn_RX_Question17>查明销毁地点和必须在场的见证人。</LastAutumn_RX_Question17>
+  <LastAutumn_RX_Subject18>地下测绘室封令</LastAutumn_RX_Subject18>
+  <LastAutumn_RX_Question18>查清哪个房间被封锁，以及守卫如何掩饰。</LastAutumn_RX_Question18>
+  <LastAutumn_RX_Field0>地点</LastAutumn_RX_Field0>
+  <LastAutumn_RX_Field1>时间</LastAutumn_RX_Field1>
+  <LastAutumn_RX_Field2>部队</LastAutumn_RX_Field2>
+  <LastAutumn_RX_Field3>命令</LastAutumn_RX_Field3>
+  <LastAutumn_RX_Field4>附令</LastAutumn_RX_Field4>
+  <LastAutumn_RX_Order8>分批换防</LastAutumn_RX_Order8>
+  <LastAutumn_RX_Detail8>签收后撤</LastAutumn_RX_Detail8>
+  <LastAutumn_RX_Order9>增派双岗</LastAutumn_RX_Order9>
+  <LastAutumn_RX_Detail9>收缴路条</LastAutumn_RX_Detail9>
+  <LastAutumn_RX_Order10>重车停驶</LastAutumn_RX_Order10>
+  <LastAutumn_RX_Detail10>复测承重</LastAutumn_RX_Detail10>
+  <LastAutumn_RX_Order11>改乘尾车</LastAutumn_RX_Order11>
+  <LastAutumn_RX_Detail11>白灯放行</LastAutumn_RX_Detail11>
+  <LastAutumn_RX_Order12>加密巡逻</LastAutumn_RX_Order12>
+  <LastAutumn_RX_Detail12>轮换望远镜</LastAutumn_RX_Detail12>
+  <LastAutumn_RX_Order13>改走林带</LastAutumn_RX_Order13>
+  <LastAutumn_RX_Detail13>以旗为准</LastAutumn_RX_Detail13>
+  <LastAutumn_RX_DialHint>从左往右调轮，依次对准 {0}、{1}、{2}。</LastAutumn_RX_DialHint>
+  <LastAutumn_RX_Rejected>校验失败</LastAutumn_RX_Rejected>
 </LanguageData>

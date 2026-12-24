@@ -56,15 +56,18 @@ public sealed partial class Dialog_RebelIntercept
             Widgets.DrawBoxSolidWithOutline(card, PanelBgColor, SubBorderColor);
             Widgets.DrawBoxSolid(new Rect(card.x, card.y, 4, card.height), accent);
             Rect info = card.ContractedBy(14);
-            Label(Row(info, 0), msg.Title + $"     /     +{msg.Reward} INTEL", accent);
+            Headline(new Rect(info.x, info.y - 5, info.width - 190, 32), msg.Subject, TextPromptColor);
             string subtitle = msg.Band;
             if (page == Page.Live)
                 subtitle += "     /     " + "LastAutumn_RX_Remains".Translate((msg.Expires - Find.TickManager.TicksGame).ToStringTicksToPeriod());
             if (page == Page.History)
-                subtitle = ("LastAutumn_Codebook_" + msg.Words[0]).Translate() + $"     /     {msg.Hour:00}:00     /     " +
+                subtitle = $"{msg.Hour:00}:00     /     " +
                     "LastAutumn_RX_Age".Translate((Find.TickManager.TicksGame - msg.Completed).ToStringTicksToPeriod());
-            Label(Row(info, 27), subtitle, TextNormalColor);
-            if (!full && Button(new Rect(info.xMax - 160, info.y + 8, 160, 36),
+            string detail = msg.Title + "    /    " + (page == Page.Queue
+                ? $"{T("Decoded")} {msg.ReadCount}/{msg.Words.Count}" : subtitle);
+            Label(new Rect(info.x, info.y + 29, info.width - 175, 24), detail, accent);
+            Label(new Rect(info.xMax - 160, info.y - 6, 160, 22), $"+{msg.Reward} INTEL", TextWarningColor, true);
+            if (!full && Button(new Rect(info.xMax - 160, info.y + 20, 160, 34),
                 T(page == Page.Live ? "Listen" : page == Page.Queue ? "Resume" : "Read"), accent))
                 Open(msg);
         }
@@ -78,28 +81,38 @@ public sealed partial class Dialog_RebelIntercept
         Rect rect = area.ContractedBy(8);
         var entries = LastAutumnRebelIntel.AllCodebookEntries;
         Label(Row(rect, 0), T("Book") + $"     {intel.KnownCodeCount}/{entries.Length}", TextWarningColor);
-        Label(Row(rect, 24, 36), T(ruler ? "PickWord" : "BookHelp"), TextMutedColor, small: true);
-        Rect pane = Row(rect, 66, rect.height - 66);
-        int cols = Mathf.Max(1, Mathf.FloorToInt((pane.width - 16) / 178f));
+        bool compact = m != null;
+        if (!compact) Label(Row(rect, 25, 28), T("BookHelp"), TextMutedColor);
+        int top = compact ? 32 : 62;
+        Rect pane = Row(rect, top, rect.height - top);
+        int cols = Mathf.Max(1, Mathf.FloorToInt((pane.width - 18) / 214f));
         float width = (pane.width - 18) / cols;
-        Rect content = new Rect(0, 0, pane.width - 18, 32 * ((entries.Length + cols - 1) / cols));
+        const int stride = 36;
+        Rect content = new Rect(0, 0, pane.width - 18, stride * ((entries.Length + cols - 1) / cols));
         Widgets.BeginScrollView(pane, ref codebookScroll, content);
-        for (int i = 0; i < entries.Length; i++)
+        // Put this dispatch's five stamps first, in book order (independent of slip order).
+        int position = 0;
+        for (int pass = 0; pass < (ruler ? 2 : 1); pass++)
+        foreach (var entry in entries)
         {
-            var entry = entries[i];
-            Rect cell = new Rect((i % cols) * width, i / cols * 32, width - 4, 28);
+            bool relevant = ruler && m.Words.Contains(entry.Code);
+            if (ruler && relevant != (pass == 0)) continue;
+            Rect cell = new Rect((position % cols) * width, position / cols * stride, width - 4, stride - 3);
+            position++;
             bool known = intel.IsCodeKnown(entry.Code);
             bool chosen = ruler && entry.Code == m.SelectedWord;
             Widgets.DrawBoxSolidWithOutline(cell, chosen ? BlueBgTint : DeepBoxBgColor, chosen ? ActiveBlueColor : SubBorderColor);
-            string line = entry.Code + "   " + (known ? entry.Label : "····");
-            Rect inner = cell.ContractedBy(4);
-            Label(inner, line, known ? TextNormalColor : TextMutedColor, small: true);
+            Rect number = new Rect(cell.x + 5, cell.y, 52, cell.height);
+            Label(number, entry.Code, relevant ? ActiveBlueColor : TextWarningColor, true);
+            Label(new Rect(number.xMax + 6, cell.y, cell.width - 68, cell.height),
+                known ? entry.Label : "····", chosen ? ActiveBlueColor : TextNormalColor);
             if (known) TooltipHandler.TipRegion(cell, entry.Category + " / " + entry.Label);
             if (!ruler || !known) continue;
             Widgets.DrawHighlightIfMouseover(cell);
             if (Widgets.ButtonInvisible(cell))
             {
                 m.SelectedWord = entry.Code;
+                m.BatchInput = "";
                 feedback = null;
                 SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
             }
@@ -111,18 +124,19 @@ public sealed partial class Dialog_RebelIntercept
     {
         Widgets.DrawBoxSolidWithOutline(area, PanelBgColor, SubBorderColor);
         Rect rect = area.ContractedBy(14);
-        Label(Row(rect, 0), T("Archived") + $"      +{m.Reward} INTEL", TextSuccessColor);
+        Headline(Row(rect, 0, 32), T("Archived") + $"      +{m.Reward} INTEL", TextSuccessColor);
         string groups = m.Channel == InterceptChannel.CH07
-            ? "A   " + m.Stream + "      B   " + string.Join("  ", m.Words.GetRange(5, 5))
-            : m.Stream;
-        Label(Row(rect, 30), $"{m.Hour:00}:00    /    {m.TargetFrequency:F2} MHz", TextMutedColor);
-        Label(Row(rect, 57), groups, ActiveBlueColor, small: true);
-        Label(Row(rect, 88, 116), m.Dispatch, TextPromptColor);
-        Widgets.DrawBoxSolid(Row(rect, 210, 1), SubBorderColor);
-        Label(Row(rect, 224), T("Learned") + $"   +{m.Learned.Count}", TextWarningColor);
+            ? "A   " + m.TapeLine(0) + "      B   " + m.TapeLine(5)
+            : m.TapeLine(0);
+        Label(Row(rect, 36), $"{m.Title}    /    {m.Hour:00}:00    /    {m.TargetFrequency:F2} MHz", TextMutedColor);
+        Label(Row(rect, 65), groups, ActiveBlueColor);
+        Widgets.DrawBoxSolidWithOutline(Row(rect, 102, 145), DeepBoxBgColor, TextSuccessColor);
+        Label(Row(rect, 102, 145).ContractedBy(14), m.Dispatch, TextPromptColor);
+        Widgets.DrawBoxSolid(Row(rect, 262, 1), SubBorderColor);
+        Label(Row(rect, 275), T("Learned") + $"   +{m.Learned.Count}", TextWarningColor);
         var lines = new List<string>();
         foreach (string code in m.Learned)
             lines.Add(code + "  " + ("LastAutumn_Codebook_" + code).Translate());
-        Label(Row(rect, 252, rect.height - 252), string.Join("     /     ", lines), TextNormalColor);
+        Label(Row(rect, 305, rect.height - 305), string.Join("     /     ", lines), TextNormalColor);
     }
 }

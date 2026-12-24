@@ -28,11 +28,11 @@ public sealed partial class Dialog_RebelIntercept : Window
     private static readonly Color PanelBgColor = new Color(0.039f, 0.058f, 0.070f, 0.96f);
     private static readonly Color DeepBoxBgColor = new Color(0.024f, 0.035f, 0.043f, 0.98f);
     private static readonly Color TerminalBorderColor = new Color(0.30f, 0.39f, 0.44f, 0.92f);
-    private static readonly Color SubBorderColor = new Color(0.18f, 0.25f, 0.29f, 0.90f);
+    private static readonly Color SubBorderColor = new Color(0.25f, 0.34f, 0.40f, 0.90f);
 
     private static readonly Color TextNormalColor = new Color(0.86f, 0.91f, 0.90f);
     private static readonly Color TextPromptColor = new Color(0.95f, 0.98f, 1.00f);
-    private static readonly Color TextMutedColor = new Color(0.56f, 0.64f, 0.68f);
+    private static readonly Color TextMutedColor = new Color(0.71f, 0.78f, 0.81f);
     private static readonly Color TextWarningColor = new Color(0.98f, 0.78f, 0.36f);
     private static readonly Color TextSuccessColor = new Color(0.45f, 0.90f, 0.56f);
     private static readonly Color TextRedColor = new Color(0.94f, 0.46f, 0.40f);
@@ -72,12 +72,11 @@ public sealed partial class Dialog_RebelIntercept : Window
         soundAppear = SoundDefOf.CommsWindow_Open;
         soundClose = SoundDefOf.CommsWindow_Close;
         soundAmbient = SoundDefOf.RadioComms_Ambience;
-
     }
 
     public override Vector2 InitialSize => new Vector2(
-        Mathf.Min(1140f, UI.screenWidth - 40f),
-        Mathf.Min(772f, UI.screenHeight - 40f));
+        Mathf.Min(1240f, UI.screenWidth - 20f),
+        Mathf.Min(830f, UI.screenHeight - 20f));
 
     private LastAutumnRebelIntel IntelTracker => Current.Game?.GetComponent<LastAutumnRebelIntel>();
 
@@ -119,10 +118,12 @@ public sealed partial class Dialog_RebelIntercept : Window
             UpdateRealtimeSimulation(selected);
 
         Rect headerRect = new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight);
-        DrawHeader(headerRect, intel);
+        if (selected == null) DrawHeader(headerRect, intel);
+        else DrawStages(headerRect, selected);
 
         Rect footerRect = new Rect(inRect.x, inRect.yMax - FooterHeight, inRect.width, FooterHeight);
-        DrawFooter(footerRect);
+        if (selected == null) DrawFooter(footerRect);
+        else DrawActions(footerRect, intel, selected);
 
         float shellTop = headerRect.yMax + 8f;
         float shellHeight = footerRect.y - shellTop - 10f;
@@ -141,8 +142,10 @@ public sealed partial class Dialog_RebelIntercept : Window
             Mathf.Max(120f, inner.yMax - bodyTop - 12f));
 
         // Keep the controls usable at high UI scale, including on the two-row board.
-        float contentWidth = Mathf.Max(872f, bodyRect.width - 18f);
-        Rect content = new Rect(0, 0, contentWidth, Mathf.Max(458f, bodyRect.height - 18f));
+        const float minWidth = 900, minHeight = 456;
+        bool vertical = bodyRect.height < minHeight || (bodyRect.width < minWidth && bodyRect.height < minHeight + 18);
+        float width = Mathf.Max(minWidth, bodyRect.width - (vertical ? 18 : 0));
+        Rect content = new Rect(0, 0, width, Mathf.Max(minHeight, bodyRect.height - (width > bodyRect.width ? 18 : 0)));
         Widgets.BeginScrollView(bodyRect, ref bodyScroll, content);
         if (selected == null) DrawOverview(content, intel);
         else DrawWorkstation(content, intel, selected);
@@ -155,9 +158,9 @@ public sealed partial class Dialog_RebelIntercept : Window
     private static Rect Row(Rect rect, float y, float height = 24f) =>
         new Rect(rect.x, rect.y + y, rect.width, height);
 
-    private static void Label(Rect rect, string value, Color color, bool center = false, bool small = false)
+    private static void Label(Rect rect, string value, Color color, bool center = false)
     {
-        Text.Font = small ? GameFont.Tiny : GameFont.Small;
+        Text.Font = GameFont.Small;
         Text.Anchor = center ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft;
         GUI.color = color;
         Widgets.Label(rect, value);
@@ -174,17 +177,40 @@ public sealed partial class Dialog_RebelIntercept : Window
         return hit;
     }
 
+    private static void Headline(Rect rect, string value, Color color, bool center = false)
+    {
+        Text.Font = GameFont.Medium;
+        if (Text.CalcSize(value).x > rect.width - 2) Text.Font = GameFont.Small;
+        Text.Anchor = center ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft;
+        GUI.color = color;
+        Widgets.Label(rect, value);
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
+        Text.Font = GameFont.Small;
+    }
+
+    private static void DrawStages(Rect rect, RebelInterceptMessage m)
+    {
+        float w = Mathf.Clamp(rect.width * 0.135f, 106, 158);
+        Headline(new Rect(rect.x, rect.y, rect.width - 3 * w - 12, rect.height),
+            $"#{m.Id:000}   {m.Subject}", TextPromptColor);
+        for (int i = 0; i < 3; i++)
+        {
+            Rect box = new Rect(rect.xMax - (3 - i) * w, rect.y, w - 5, rect.height);
+            bool active = (int)m.Status == i, done = (int)m.Status > i;
+            Color ink = done ? TextSuccessColor : active ? ActiveBlueColor : TextMutedColor;
+            Widgets.DrawBoxSolidWithOutline(box, active ? BlueBgTint : DeepBoxBgColor, active ? ink : SubBorderColor);
+            Label(box, $"{i + 1}   " + T("Stage" + i), ink, true);
+        }
+    }
+
     private void DrawWorkstation(Rect rect, LastAutumnRebelIntel intel, RebelInterceptMessage m)
     {
-        Label(Row(rect, 0, 32f), m.Title + "    /    " + m.Band, TextWarningColor);
-        if (Button(new Rect(rect.xMax - 172, rect.y, 172, 30), T("Overview"), ActiveBlueColor))
-        {
-            ShowOverview();
-            return;
-        }
-        Rect left = new Rect(rect.x, rect.y + 40, rect.width * 0.655f, rect.height - 40);
-        Rect right = new Rect(left.xMax + 12, left.y, rect.xMax - left.xMax - 12, left.height);
-        DrawBook(right, intel, m);
+        float sideWidth = Mathf.Clamp(rect.width * 0.29f, 266, 340);
+        Rect left = new Rect(rect.x, rect.y, rect.width - sideWidth - 12, rect.height);
+        Rect right = new Rect(rect.xMax - sideWidth, rect.y, sideWidth, rect.height);
+        if (m.Solved) DrawBook(right, intel, m);
+        else DrawLeads(right, intel, m);
         if (m.Status == InterceptStatus.Broadcasting)
         {
             DrawSpectrumStage(left, m);
@@ -193,7 +219,7 @@ public sealed partial class Dialog_RebelIntercept : Window
             m.Progress = captureProgress;
         }
         else if (m.Solved) DrawResult(left, m);
-        else DrawPuzzle(left, intel, m);
+        else DrawPuzzle(left, m);
     }
 
     private void DrawHeader(Rect rect, LastAutumnRebelIntel intel)

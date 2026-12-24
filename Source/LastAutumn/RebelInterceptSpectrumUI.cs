@@ -98,7 +98,10 @@ public sealed partial class Dialog_RebelIntercept
     private string BuildLiveDemodStream(RebelInterceptMessage msg, float dist, bool modeMatched)
     {
         if (currentCarrierLocked)
-            return $"[LOCK {msg.TargetMode}] {msg.Stream}  // AR";
+        {
+            int start = msg.Channel == InterceptChannel.CH07 && (int)Time.realtimeSinceStartup % 2 == 1 ? 5 : 0;
+            return $"[{msg.TargetMode}]  " + msg.TapeLine(start);
+        }
 
         if (dist < 0.22f && !modeMatched)
             return ":::::.SYNC_ERR_WRONG_DEMOD.:::.///..";

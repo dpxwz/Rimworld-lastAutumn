@@ -40,9 +40,88 @@ internal sealed class RebelInterceptMessage : IExposable
     };
     public string Band => $"{BandMin:F1}–{BandMax:F1} MHz  /  {TargetMode}";
     public string Title => $"#{Id:000}   " + ("LastAutumn_RX_" + Channel).Translate();
-    public string Dispatch => ("LastAutumn_RX_Text" + Template).Translate(
+    public string Subject => ("LastAutumn_RX_Subject" + Template).Translate();
+    public string Question => ("LastAutumn_RX_Question" + Template).Translate();
+
+    // A separator marks each fragment on the operator's paper tape. Keep the same
+    // localized text in the live translation and in the permanent archive.
+    private string TextWithBreaks => ("LastAutumn_RX_Text" + Template).Translate(
         ("LastAutumn_Codebook_" + Words[1]).Translate(), $"{Hour:00}:00");
-    public string Stream => string.Join("  ", Words.GetRange(0, 5));
+    public string Dispatch => Channel == InterceptChannel.CH07 ? FormatPair(Fragments) : TextWithBreaks.Replace("|", "");
+
+    private static string FormatPair(string[] parts)
+    {
+        if (parts.Length != 10) return string.Concat(parts);
+        return "A   " + string.Join("", parts, 0, 5) + "\nB   " + string.Join("", parts, 5, 5);
+    }
+
+    public string[] Fragments => TextWithBreaks.Split('|');
+
+    public string TapeLine(int first) => string.Join("  ", Tape, first, 5);
+
+    // Cosmetic serials make the recording recognizable between tuning and the workbench.
+    private string[] tape;
+    public string[] Tape
+    {
+        get
+        {
+            if (tape != null) return tape;
+            var paper = new System.Random(Id);
+            tape = new string[Words.Count];
+            for (int i = 0; i < tape.Length; i++)
+            {
+                if (Channel == InterceptChannel.CH02)
+                {
+                    string stamp = Stamp(i);
+                    tape[i] = stamp.Substring(0, 2) + "·" + stamp[3];
+                }
+                else tape[i] = paper.Next(1000, 10000).ToString();
+            }
+            return tape;
+        }
+    }
+
+    public bool Revealed(int index)
+    {
+        if (Solved) return true;
+        switch (Channel)
+        {
+            case InterceptChannel.CH02:
+                return Correct || (Cursor == index && SelectedWord == Stamp(index));
+            case InterceptChannel.CH05:
+                return index < 3 ? Wheels[index] == Tags[4 + index] : Wired(index - 3);
+            default:
+                return Tiles[index] == index;
+        }
+    }
+
+    public int ReadCount
+    {
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < Words.Count; i++)
+                if (Revealed(i)) count++;
+            return count;
+        }
+    }
+
+    public string Translation
+    {
+        get
+        {
+            if (Solved || Correct) return Dispatch;
+            if (Channel == InterceptChannel.CH02)
+                return ("LastAutumn_RX_Sealed").Translate();
+            string[] fragments = Fragments;
+            for (int i = 0; i < fragments.Length; i++)
+            {
+                if (i >= Words.Count || Revealed(i)) continue;
+                fragments[i] = " [ " + (i % 5 + 1) + " ] ";
+            }
+            return Channel == InterceptChannel.CH07 ? FormatPair(fragments) : string.Concat(fragments);
+        }
+    }
 
     private static List<int> Shuffle(int length)
     {
@@ -153,7 +232,8 @@ internal sealed class RebelInterceptMessage : IExposable
     {
         if (Tiles.Contains(tile)) return;
         Tiles[Cursor] = tile;
-        int next = Tiles.IndexOf(-1);
+        int mate = Cursor < 5 ? Cursor + 5 : Cursor - 5;
+        int next = Tiles[mate] < 0 ? mate : Tiles.IndexOf(-1);
         if (next >= 0) Cursor = next;
     }
 

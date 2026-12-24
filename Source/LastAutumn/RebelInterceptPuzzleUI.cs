@@ -10,110 +10,270 @@ public sealed partial class Dialog_RebelIntercept
 {
     private float turnTime = -1;
     private int turnedWheel;
+    private static readonly string[] DialNames = { "I", "II", "III" };
 
-    private void DrawPuzzle(Rect area, LastAutumnRebelIntel intel, RebelInterceptMessage m)
+    private static Rect Column(Rect rect, int i, int count, float gap = 6)
     {
-        Widgets.DrawBoxSolidWithOutline(area, PanelBgColor, SubBorderColor);
-        Rect rect = area.ContractedBy(10);
-        Label(Row(rect, 0, 48), T("Rules" + m.Channel), TextNormalColor, small: true);
-        Rect board = Row(rect, 52, 234);
-        string tip;
+        float pitch = (rect.width + gap) / count;
+        return new Rect(rect.x + pitch * i, rect.y, pitch - gap, rect.height);
+    }
+
+    private static string Word(string code) => ("LastAutumn_Codebook_" + code).Translate();
+    private static string Slot(int i) => (i < 5 ? "A" : "B") + (i % 5 + 1);
+
+    private static string NextMove(RebelInterceptMessage m)
+    {
+        if (m.Status == InterceptStatus.Broadcasting)
+            return "LastAutumn_RX_Tune".Translate(m.Band);
+        if (m.Correct) return T("Ready");
         switch (m.Channel)
         {
-            case InterceptChannel.CH02: tip = DrawRuler(board, intel, m); break;
-            case InterceptChannel.CH05: tip = DrawMachine(board, m); break;
-            default: tip = DrawPair(board, intel, m); break;
+            case InterceptChannel.CH02:
+                string target = m.Stamp(m.RequestedStamp);
+                if (m.Hint && (m.SelectedWord != target || m.Cursor != m.RequestedStamp))
+                    return "LastAutumn_RX_StampHint".Translate(target, m.RequestedStamp + 1);
+                if (m.SelectedWord != target) return "LastAutumn_RX_Choose".Translate(Word(target));
+                if (m.Cursor != m.RequestedStamp) return "LastAutumn_RX_Slide".Translate(target);
+                return "LastAutumn_RX_Aligned".Translate(m.Batch(m.Cursor));
+            case InterceptChannel.CH05:
+                for (int i = 0; i < 3; i++)
+                    if (m.Wheels[i] != m.Tags[4 + i] && !m.Hint)
+                        return "LastAutumn_RX_Turn".Translate(DialNames[i], m.Tags[4 + i], i + 1);
+                if (m.Wired(0) && m.Wired(1))
+                    return "LastAutumn_RX_DialHint".Translate(m.Tags[4], m.Tags[5], m.Tags[6]);
+                int pair = m.Wired(0) ? 1 : 0;
+                if (m.Cables.Count == 4) return T("Unplug");
+                if (m.Hint) return "LastAutumn_RX_WireHint".Translate(m.Tags[2 * pair], m.Tags[2 * pair + 1]);
+                if (m.Socket >= 0) return "LastAutumn_RX_Socket".Translate(m.Socket);
+                return "LastAutumn_RX_Connect".Translate(pair + 1, pair + 4);
+            default:
+                int iSlot = m.Cursor;
+                if (m.Hint)
+                {
+                    int i = 0;
+                    while (i < 10 && m.Revealed(i)) i++;
+                    if (i < 10) return "LastAutumn_RX_PairHint".Translate(Slot(i), m.Route(i));
+                }
+                if (m.Tiles[iSlot] >= 0 || !m.Tiles.Contains(-1)) return T("RetryTile");
+                if (iSlot % 5 == 0) return "LastAutumn_RX_Start".Translate(Slot(iSlot), m.Node(iSlot).ToString());
+                int mate = iSlot < 5 ? iSlot + 5 : iSlot - 5;
+                if (m.Revealed(mate)) return "LastAutumn_RX_Mate".Translate(Slot(iSlot), m.Seal(mate));
+                return "LastAutumn_RX_Follow".Translate(Slot(iSlot));
         }
-        Label(Row(rect, 290, 54), feedback ?? (m.Hint ? tip : T("Attempts")),
-            feedback == null ? (m.Hint ? TextWarningColor : TextMutedColor) : TextRedColor, small: true);
+    }
 
+    private void DrawLeads(Rect rect, LastAutumnRebelIntel intel, RebelInterceptMessage m)
+    {
+        // The briefing and the current action remain visible when the operator scrolls the dictionary.
+        float questionHeight = Mathf.Max(52, Text.CalcHeight(m.Question, rect.width - 24) + 4);
+        Rect briefing = Row(rect, 0, questionHeight + 42);
+        Widgets.DrawBoxSolidWithOutline(briefing, PanelBgColor, SubBorderColor);
+        Rect inner = briefing.ContractedBy(10);
+        Label(Row(inner, 0), T("Brief") + $"      +{m.Reward} INTEL", TextWarningColor);
+        Label(Row(inner, 24, questionHeight), m.Question, TextPromptColor);
+
+        string move = NextMove(m);
+        float h = Mathf.Max(54, Text.CalcHeight(move, rect.width - 24) + 6);
+        Rect action = Row(rect, briefing.height + 8, h + 42);
+        Color accent = m.Status == InterceptStatus.Captured && m.Correct ? TextSuccessColor : ActiveBlueColor;
+        Widgets.DrawBoxSolidWithOutline(action, BlueBgTint, accent);
+        inner = action.ContractedBy(10);
+        Label(Row(inner, 0), feedback ?? T("Next"), feedback == null ? accent : TextRedColor);
+        Label(Row(inner, 24, h), move, TextPromptColor);
+        float y = action.yMax - rect.y + 10;
+        DrawBook(Row(rect, y, rect.height - y), intel, m);
+    }
+
+    private void DrawActions(Rect rect, LastAutumnRebelIntel intel, RebelInterceptMessage m)
+    {
+        float side = Mathf.Min(166, rect.width * 0.18f);
+        if (Button(new Rect(rect.x, rect.y, side, rect.height), T("Overview"), ActiveBlueColor))
+        {
+            ShowOverview();
+            return;
+        }
+        if (Button(new Rect(rect.xMax - 94, rect.y, 94, rect.height), "LastAutumn_KingdomRadioEnd".Translate(), TextNormalColor))
+        {
+            Close();
+            return;
+        }
+
+        Rect middle = new Rect(rect.x + side + 10, rect.y, rect.width - side - 114, rect.height);
+        if (m.Status != InterceptStatus.Captured)
+        {
+            Label(middle, m.Solved ? T("Archived") : m.Title + "    /    " + m.Band, TextMutedColor, true);
+            return;
+        }
         bool costs = Current.Game.GetComponent<LastAutumnConcealment>()?.Enabled == true;
-        float step = (rect.width + 8) / 3;
-        Rect control = new Rect(rect.x, rect.yMax - 38, step - 8, 36);
-        if (Button(control, T("Reset"), TextNormalColor))
+        if (Button(Column(middle, 0, 3), T("Reset"), TextNormalColor))
         {
             m.ResetBoard();
             feedback = null;
         }
-        control.x += step;
-        if (Button(control, T("Hint") + (m.Hint || !costs ? "" : " (-2%)"), TextWarningColor))
+        if (Button(Column(middle, 1, 3), T(m.Hint ? "Guided" : "Hint") + (m.Hint || !costs ? "" : " (-2%)"), TextWarningColor))
         {
             if (!m.Hint) LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.HintCost);
             m.Hint = true;
             feedback = null;
         }
-        control.x += step;
-        if (Button(control, T("Submit"), TextSuccessColor))
+        Rect submit = Column(middle, 2, 3);
+        string verify = T("Submit") + (!m.Correct && costs ? "  (-2%)" : "");
+        TooltipHandler.TipRegion(submit, T("Attempts"));
+        if (Button(submit, verify, m.Correct ? TextSuccessColor : TextNormalColor))
         {
             if (intel.Complete(m))
             {
                 SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                feedback = null;
                 page = Page.History;
+                bodyScroll = codebookScroll = Vector2.zero;
             }
             else
             {
                 LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.ErrorCost);
-                feedback = T("Error") + (costs ? " (-2%)" : "");
+                feedback = T("Rejected") + (costs ? " (-2%)" : "");
                 SoundDefOf.ClickReject.PlayOneShotOnCamera();
             }
         }
     }
 
-    private string DrawRuler(Rect rect, LastAutumnRebelIntel intel, RebelInterceptMessage m)
+    private void DrawPuzzle(Rect rect, RebelInterceptMessage m)
     {
-        string target = m.Stamp(m.RequestedStamp);
-        string requested = intel.LookupCode(target).DisplayLabel;
-        Label(Row(rect, 0, 28), T("Stamp") + "   " + requested, TextWarningColor, true);
-        float step = rect.width / 5;
+        bool dual = m.Channel == InterceptChannel.CH07;
+        Rect header = Row(rect, 0, 32);
+        Widgets.DrawBoxSolidWithOutline(header, PanelBgColor, SubBorderColor);
+        Rect meta = new Rect(rect.x + 10, rect.y, rect.width - 144, 32);
+        Label(meta, Fit(meta, $"{m.Title}   /   {m.TargetFrequency:F2} MHz   /   {m.TargetMode}"), TextWarningColor);
+        Label(new Rect(rect.xMax - 132, rect.y, 128, 32), $"{T("Decoded")}  {m.ReadCount} / {m.Words.Count}", TextSuccessColor, true);
+
+        float extra = rect.height - 456;
+        float groupHeight = (dual ? 166 : 112) + extra * 0.25f;
+        Rect groups = Row(rect, 40, groupHeight);
+        if (dual) DrawDoubleTape(groups, m);
+        else DrawTape(groups, m);
+
+        float previewHeight = (dual ? 94 : 78) + extra * 0.25f;
+        Rect preview = new Rect(rect.x, groups.yMax + 8, rect.width, previewHeight);
+        Widgets.DrawBoxSolidWithOutline(preview, m.Correct ? SuccessBgTint : DeepBoxBgColor, m.Correct ? TextSuccessColor : SubBorderColor);
+        Rect title = new Rect(preview.x, preview.y, 86, preview.height);
+        Label(title, T("Preview"), TextSuccessColor, true);
+        Widgets.DrawBoxSolid(new Rect(title.xMax, title.y + 9, 1, title.height - 18), SubBorderColor);
+        Rect body = new Rect(title.xMax + 10, preview.y + 2, preview.width - 105, preview.height - 4);
+        string copy = m.Translation;
+        Label(body, copy, TextPromptColor);
+        TooltipHandler.TipRegion(body, copy);
+
+        Rect board = new Rect(rect.x, preview.yMax + 8, rect.width, rect.yMax - preview.yMax - 8);
+        switch (m.Channel)
+        {
+            case InterceptChannel.CH02: DrawRuler(board, m); break;
+            case InterceptChannel.CH05: DrawMachine(board, m); break;
+            default: DrawTray(board, m); break;
+        }
+    }
+
+    private static string Fit(Rect rect, string value)
+    {
+        float width = rect.width - 8;
+        if (Text.CalcSize(value).x <= width) return value;
+        TooltipHandler.TipRegion(rect, value);
+        return value.Truncate(width);
+    }
+
+    private void DrawTape(Rect rect, RebelInterceptMessage m)
+    {
+        bool ruler = m.Channel == InterceptChannel.CH02;
         for (int i = 0; i < 5; i++)
         {
-            Rect card = new Rect(rect.x + step * i + 2, rect.y + 36, step - 4, 66);
-            bool active = m.Cursor == i;
-            string word = m.Stamp(i);
-            Widgets.DrawBoxSolidWithOutline(card, active ? BlueBgTint : DeepBoxBgColor, active ? ActiveBlueColor : SubBorderColor);
-            Label(Row(card, 6), word.Substring(0, 2) + "·" + word[3], TextNormalColor, true);
-            Label(Row(card, 34), active ? m.Batch(i) : "K-····", active ? TextWarningColor : TextMutedColor, true);
+            Rect card = Column(rect, i, 5);
+            bool cursor = ruler && m.Cursor == i;
+            bool revealed = m.Revealed(i);
+            Color outline = cursor ? ActiveBlueColor : revealed ? TextSuccessColor : SubBorderColor;
+            Widgets.DrawBoxSolidWithOutline(card, revealed ? SuccessBgTint : cursor ? BlueBgTint : PanelBgColor, outline, cursor ? 2 : 1);
+            string code = ruler ? m.Stamp(i) : "";
+            string source = ruler ? (cursor ? T("Slider") : T("Group")) + " " + (i + 1)
+                : i < 3 ? T("Dial") + " " + DialNames[i] : T("Lead") + " " + (i - 2);
+            Label(Row(card, 3), ruler ? source : $"[{i + 1}]  {source}", cursor ? ActiveBlueColor : TextMutedColor, true);
+            Label(Row(card, 26), T("Raw") + "  " + m.Tape[i], TextPromptColor, true);
+            string restored = ruler ? code : i switch
+            {
+                0 => Word(m.Words[1]),
+                1 => $"{m.Hour:00}:00",
+                2 => Word(m.Words[0]),
+                _ => T((i == 3 ? "Order" : "Detail") + m.Template)
+            };
+            Rect result = Row(card, card.height * 0.46f, 32);
+            if (revealed) Headline(result, Fit(result, restored), TextSuccessColor, true);
+            else Label(result, "—  —  —", TextMutedColor, true);
+            string meaning = ruler ? (revealed ? Word(code) : T("Locked")) : T("Field" + i);
+            Label(Row(card, card.height - 30, 28), Fit(card, meaning), revealed ? TextSuccessColor : TextMutedColor, true);
+            if (!ruler) continue;
             Widgets.DrawHighlightIfMouseover(card);
             if (Widgets.ButtonInvisible(card)) { m.Cursor = i; feedback = null; }
         }
-        Rect slider = new Rect(rect.x + step / 2, rect.y + 112, rect.width - step, 22);
-        m.Cursor = Mathf.RoundToInt(Widgets.HorizontalSlider(slider, m.Cursor, 0, 4, middleAlignment: true));
-        string chosen = m.SelectedWord.Length > 0 ? m.SelectedWord + "  " + intel.LookupCode(m.SelectedWord).DisplayLabel : "—";
+    }
+
+    private static Rect Instrument(Rect panel, string title, Color color)
+    {
+        Widgets.DrawBoxSolidWithOutline(panel, PanelBgColor, SubBorderColor);
+        Rect inner = panel.ContractedBy(10);
+        Label(Row(inner, 0), title, color);
+        Widgets.DrawBoxSolid(Row(inner, 30, 1), SubBorderColor);
+        return Row(inner, 38, inner.height - 38);
+    }
+
+    private void DrawRuler(Rect rect, RebelInterceptMessage m)
+    {
+        Rect left = Instrument(Column(rect, 0, 2, 10), T("Ruler"), ActiveBlueColor);
+        Rect right = Instrument(Column(rect, 1, 2, 10), T("Batch"), TextWarningColor);
+        string target = m.Stamp(m.RequestedStamp);
+        Label(Row(left, 0), T("Stamp") + "    " + Word(target), TextPromptColor);
         bool aligned = m.SelectedWord == m.Stamp(m.Cursor);
-        Label(Row(rect, 140), T("Ruler") + "   " + chosen, aligned ? TextSuccessColor : ActiveBlueColor);
-        if (aligned && Button(new Rect(rect.xMax - 166, rect.y + 137, 166, 30), T("Copy"), TextSuccessColor))
+        Label(Row(left, 30), T("Chosen") + "    " + (m.SelectedWord.Length == 0 ? "—" : m.SelectedWord + "   " + Word(m.SelectedWord)),
+            aligned ? TextSuccessColor : TextNormalColor);
+        int slot = Mathf.RoundToInt(Widgets.HorizontalSlider(Row(left, left.height - 82, 28), m.Cursor, 0, 4, middleAlignment: true));
+        if (slot != m.Cursor) { m.Cursor = slot; feedback = null; aligned = m.SelectedWord == m.Stamp(slot); }
+        Label(Row(left, left.height - 46, 42), $"{T("Group")} {m.Cursor + 1}    /    {m.Tape[m.Cursor]}",
+            ActiveBlueColor, true);
+        Headline(Row(right, 0, 32), m.BatchInput.Length > 0 ? m.BatchInput : "K-····", TextWarningColor, true);
+        Rect copy = Row(right, 42, 36);
+        if (aligned)
         {
-            m.BatchInput = m.Batch(m.Cursor);
-            feedback = null;
+            if (Button(copy, T("Copy") + "  " + m.Batch(m.Cursor), TextSuccessColor))
+            {
+                m.BatchInput = m.Batch(m.Cursor);
+                feedback = null;
+            }
         }
-        Widgets.DrawBoxSolid(Row(rect, 177, 1), SubBorderColor);
-        Label(Row(rect, 188, 36), T("Batch") + "    " + (m.BatchInput.Length == 0 ? "K-····" : m.BatchInput), TextPromptColor);
-        if (m.Manifest && Button(new Rect(rect.xMax - 220, rect.y + 188, 220, 36),
-            T("Receipt") + "  " + m.Batch(m.RequestedStamp), TextSuccessColor))
+        else Label(copy, T("AwaitStamp"), TextMutedColor, true);
+        Rect receipt = Row(right, right.height - 55, 54);
+        if (!m.Manifest) Label(receipt, T("AskManifest"), TextMutedColor);
+        else if (Button(receipt, T("Receipt") + "  " + m.Batch(m.RequestedStamp), TextSuccessColor))
         {
             m.BatchInput = m.Batch(m.RequestedStamp);
             feedback = null;
         }
-        return "LastAutumn_RX_StampHint".Translate(target, m.RequestedStamp + 1);
     }
 
-    private string DrawMachine(Rect rect, RebelInterceptMessage m)
+    private void DrawMachine(Rect rect, RebelInterceptMessage m)
     {
-        float step = rect.width / 3;
+        Rect dials = Instrument(Column(rect, 0, 2, 10), T("Dials"), ActiveBlueColor);
+        Rect leads = Instrument(Column(rect, 1, 2, 10), T("Jacks"), TextWarningColor);
         for (int i = 0; i < 3; i++)
         {
-            Rect box = new Rect(rect.x + step * i + 3, rect.y, step - 6, 90);
-            bool match = m.Wheels[i] == m.Tags[4 + i];
-            Color color = match ? TextSuccessColor : TextWarningColor;
-            Widgets.DrawBoxSolidWithOutline(box, DeepBoxBgColor, match ? color : SubBorderColor);
-            Label(Row(box, 3), $"{new string('I', i + 1)}   /   {T("Target")} {m.Tags[4 + i]}", color, true, true);
+            Rect box = Column(dials, i, 3);
+            bool matched = m.Wheels[i] == m.Tags[4 + i];
+            Color color = matched ? TextSuccessColor : TextWarningColor;
+            Label(Row(box, 0), $"{DialNames[i]}   >   {m.Tags[4 + i]}", color, true);
             float lift = (i == turnedWheel || i == turnedWheel + 1)
-                ? 6 * Mathf.Clamp01(1 - (Time.realtimeSinceStartup - turnTime) * 6) : 0;
-            Label(Row(box, 35 - lift, 32), $"[  {m.Wheels[i]}  ]", color, true);
+                ? 5 * Mathf.Clamp01(1 - (Time.realtimeSinceStartup - turnTime) * 6) : 0;
+            float y = (dials.height - 144) * 0.5f + 28;
+            Rect digit = Row(box, y + 29, 36);
+            Widgets.DrawBoxSolidWithOutline(digit, matched ? SuccessBgTint : DeepBoxBgColor, color);
+            Headline(Row(digit, -lift, 36), m.Wheels[i].ToString(), color, true);
             for (int delta = -1; delta <= 1; delta += 2)
             {
-                Rect button = new Rect(delta < 0 ? box.x + 8 : box.xMax - 44, box.y + 33, 36, 38);
-                if (!Button(button, delta < 0 ? "−" : "+", TextNormalColor)) continue;
+                if (!Button(Row(box, delta == 1 ? y : y + 66, 28), delta == 1 ? "▲" : "▼", TextNormalColor)) continue;
                 m.Turn(i, delta);
                 turnTime = Time.realtimeSinceStartup;
                 turnedWheel = i;
@@ -121,26 +281,27 @@ public sealed partial class Dialog_RebelIntercept
                 feedback = null;
             }
         }
-
-        float pitch = rect.width / 10;
+        Label(Row(dials, dials.height - 26, 26), T("Gear"), TextMutedColor, true);
+        float pitch = leads.width / 10;
+        float jackY = leads.height - 66;
         for (int p = 0; p < 2; p++)
         {
             int a = m.Tags[p * 2], b = m.Tags[p * 2 + 1];
-            Rect line = new Rect(rect.x + p * rect.width / 2, rect.y + 100, rect.width / 2, 28);
-            Label(line, $"[{p + 1}]   {T("Sum")} {a + b}    /    {T("Gap")} {Math.Abs(a - b)}",
+            string state = m.Wired(p) ? T("Linked") : T("Lead") + " " + (p + 1);
+            Label(Row(leads, p * 25), $"{state}     {T("Sum")} {a + b}     /     {T("Gap")} {Math.Abs(a - b)}",
                 m.Wired(p) ? TextSuccessColor : TextNormalColor, true);
             if (m.Cables.Count < p * 2 + 2) continue;
-            float x1 = rect.x + pitch * (m.Cables[p * 2] + 0.5f);
-            float x2 = rect.x + pitch * (m.Cables[p * 2 + 1] + 0.5f);
-            float y = rect.y + 140 + p * 19;
+            float x1 = leads.x + pitch * (m.Cables[p * 2] + 0.5f);
+            float x2 = leads.x + pitch * (m.Cables[p * 2 + 1] + 0.5f);
+            float y = leads.y + jackY - 28 + p * 15;
             Color cable = p == 0 ? ActiveBlueColor : TextWarningColor;
-            Widgets.DrawLine(new Vector2(x1, rect.y + 184), new Vector2(x1, y), cable, 3);
+            Widgets.DrawLine(new Vector2(x1, leads.y + jackY), new Vector2(x1, y), cable, 3);
             Widgets.DrawLine(new Vector2(x1, y), new Vector2(x2, y), cable, 3);
-            Widgets.DrawLine(new Vector2(x2, y), new Vector2(x2, rect.y + 184), cable, 3);
+            Widgets.DrawLine(new Vector2(x2, y), new Vector2(x2, leads.y + jackY), cable, 3);
         }
         for (int i = 0; i < 10; i++)
         {
-            Rect jack = new Rect(rect.x + i * pitch + 3, rect.y + 182, pitch - 6, 40);
+            Rect jack = new Rect(leads.x + pitch * i + 1, leads.y + jackY, pitch - 2, 34);
             int index = m.Cables.IndexOf(i);
             Color color = m.Socket == i ? TextSuccessColor : index < 0 ? TextNormalColor : index < 2 ? ActiveBlueColor : TextWarningColor;
             if (Button(jack, i.ToString(), color))
@@ -150,51 +311,62 @@ public sealed partial class Dialog_RebelIntercept
                 feedback = null;
             }
         }
-        return "LastAutumn_RX_WireHint".Translate(m.Tags[0], m.Tags[1]);
+        Label(Row(leads, leads.height - 26), T("Unwire"), TextMutedColor, true);
     }
 
-    private string DrawPair(Rect rect, LastAutumnRebelIntel intel, RebelInterceptMessage m)
+    private void DrawDoubleTape(Rect rect, RebelInterceptMessage m)
     {
-        float step = rect.width / 5;
-        int matched = 0;
-        for (int i = 0; i < 5; i++)
-            if (m.Tiles[i] == i && m.Tiles[i + 5] == i + 5) matched++;
-        Label(Row(rect, 0), $"A  >  {m.Node(0)}       /       B  >  {m.Node(5)}               {T("Pairs")}  {matched}/5",
-            TextWarningColor, true);
-        for (int i = 0; i < 20; i++)
+        string[] fragments = m.Fragments;
+        float height = (rect.height - 6) / 2;
+        for (int i = 0; i < 10; i++)
         {
-            bool tray = i >= 10;
-            int tile = tray ? m.Tags[15 + i - 10] : m.Tiles[i];
-            float y = 28 + i / 5 * 48 + (tray ? 14 : 0);
-            Rect cell = new Rect(rect.x + i % 5 * step + 2, rect.y + y, step - 4, 45);
-            if (tray && m.Tiles.Contains(tile)) continue;
-            bool selectedCell = !tray && m.Cursor == i;
-            Color line = selectedCell ? ActiveBlueColor : SubBorderColor;
-            Color ink = tray ? TextNormalColor : tile == i ? TextSuccessColor : tile < 0 ? TextMutedColor : TextWarningColor;
-            Widgets.DrawBoxSolidWithOutline(cell, selectedCell ? BlueBgTint : DeepBoxBgColor, line, selectedCell ? 2 : 1);
-            if (tile < 0) Label(cell, (i < 5 ? "A" : "B") + (i % 5 + 1), ink, true);
-            else
-            {
-                Label(Row(cell, 2, 20), m.Route(tile), ink, true, true);
-                Label(Row(cell, 21, 20), m.TileWord(tile), TextMutedColor, true, true);
-                TooltipHandler.TipRegion(cell, intel.LookupCode(m.TileWord(tile)).DisplayLabel);
-            }
+            Rect cell = Column(Row(rect, i / 5 * (height + 6), height), i % 5, 5);
+            int tile = m.Tiles[i];
+            bool selectedCell = m.Cursor == i && tile < 0;
+            bool placed = tile >= 0;
+            Color tint = !placed ? TextMutedColor : tile == i ? TextSuccessColor : TextRedColor;
+            Color row = i < 5 ? ActiveBlueColor : TextWarningColor;
+            Widgets.DrawBoxSolidWithOutline(cell, tile == i ? SuccessBgTint : selectedCell ? BlueBgTint : PanelBgColor,
+                selectedCell ? row : placed ? tint : SubBorderColor, selectedCell ? 2 : 1);
+            Label(Row(cell, 2), $"{Slot(i)}   {T("Raw")} {m.Tape[i]}", row, true);
+            string track = placed ? m.Route(tile) : i % 5 == 0 ? $"{m.Node(i)}   >   ?" : "— — —";
+            Label(Row(cell, cell.height / 2 - 12), track, TextPromptColor, true);
+            string gloss = tile == i && i < fragments.Length ? fragments[i].Trim().TrimEnd('。', '，', '.', ',')
+                : placed ? T("Conflict") : selectedCell ? T("Insert") : T("Locked");
+            Label(Row(cell, cell.height - 26), Fit(cell, gloss), selectedCell ? row : tint, true);
             Widgets.DrawHighlightIfMouseover(cell);
-            if (Widgets.ButtonInvisible(cell))
+            if (!Widgets.ButtonInvisible(cell)) continue;
+            m.Cursor = i;
+            m.Tiles[i] = -1;
+            feedback = null;
+            SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+        }
+    }
+
+    private void DrawTray(Rect rect, RebelInterceptMessage m)
+    {
+        Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, SubBorderColor);
+        Rect inner = rect.ContractedBy(7);
+        Label(Row(inner, 0), T("Tray") + $"     A1 > {m.Node(0)}      B1 > {m.Node(5)}", TextWarningColor);
+        Label(Row(inner, 25), Fit(inner, T("PairRules")), TextNormalColor);
+        float height = (inner.height - 57) / 2;
+        for (int i = 0; i < 10; i++)
+        {
+            int tile = m.Tags[15 + i];
+            Rect cell = Column(Row(inner, 53 + (i / 5) * (height + 4), height), i % 5, 5);
+            int slot = m.Tiles.IndexOf(tile);
+            if (slot >= 0)
             {
-                if (tray) m.Place(tile);
-                else
-                {
-                    m.Cursor = i;
-                    m.Tiles[i] = -1;
-                }
+                Widgets.DrawBoxSolid(cell, DeepBoxBgColor);
+                Label(cell, Slot(slot), TextMutedColor, true);
+                continue;
+            }
+            if (Button(cell, m.Route(tile), TextNormalColor))
+            {
+                m.Place(tile);
                 feedback = null;
                 SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
             }
         }
-        int missing = 0;
-        while (missing < 10 && m.Tiles[missing] == missing) missing++;
-        return missing == 10 ? T("Ready") : "LastAutumn_RX_PairHint".Translate(
-            (missing < 5 ? "A" : "B") + (missing % 5 + 1), m.Route(missing));
     }
 }

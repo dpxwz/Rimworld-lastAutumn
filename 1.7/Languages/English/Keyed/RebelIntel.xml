@@ -111,9 +111,9 @@
   <LastAutumn_Codebook_3903>Two shifts late</LastAutumn_Codebook_3903>
   <LastAutumn_Codebook_3904>Immediate</LastAutumn_Codebook_3904>
 
-  <LastAutumn_RX_CH02>CH-02  Logistics / Routine</LastAutumn_RX_CH02>
-  <LastAutumn_RX_CH05>CH-05  Field command / Classified</LastAutumn_RX_CH05>
-  <LastAutumn_RX_CH07>CH-07  Interior / Top secret</LastAutumn_RX_CH07>
+  <LastAutumn_RX_CH02>CH-02  Supply / Routine</LastAutumn_RX_CH02>
+  <LastAutumn_RX_CH05>CH-05  Army / Classified</LastAutumn_RX_CH05>
+  <LastAutumn_RX_CH07>CH-07  Interior / Secret</LastAutumn_RX_CH07>
   <LastAutumn_RX_Rare>The rebel radio picked up rare bursts of Interior traffic.\n\n{0}\n\nRecord the signal within 24 hours. Once recorded, the two damaged messages can be pieced together at your leisure.</LastAutumn_RX_Rare>
   <LastAutumn_RX_Signal>Kingdom transmission detected: {0}, {1}. Record within 24 hours.</LastAutumn_RX_Signal>
   <LastAutumn_RX_Live>On air</LastAutumn_RX_Live>
@@ -131,29 +131,22 @@
   <LastAutumn_RX_Listen>Tune in</LastAutumn_RX_Listen>
   <LastAutumn_RX_Resume>Work on recording</LastAutumn_RX_Resume>
   <LastAutumn_RX_Read>Read dispatch</LastAutumn_RX_Read>
-  <LastAutumn_RX_PickWord>Select the named stamp here, then align the ruler with its slip.</LastAutumn_RX_PickWord>
   <LastAutumn_RX_BookHelp>Filing dispatches reveals new entries. Unknown words never block a puzzle.</LastAutumn_RX_BookHelp>
   <LastAutumn_RX_Archived>Archived / Intel credited</LastAutumn_RX_Archived>
   <LastAutumn_RX_Learned>New entries</LastAutumn_RX_Learned>
-  <LastAutumn_RX_RulesCH02>Find the stamp in the codebook. Slide to its matching digits and copy the batch. A Kingdom radio receipt can fill it in directly.</LastAutumn_RX_RulesCH02>
-  <LastAutumn_RX_RulesCH05>Each dial also turns its right neighbour. Set all three targets. Connect two sockets for each sum and gap. Click a wired socket to unplug.</LastAutumn_RX_RulesCH05>
-  <LastAutumn_RX_RulesCH07>Follow A and B to END. Match # seals vertically. Use the other row to bridge ?. Select a slot, then a loose tile. Click a placed tile to lift it.</LastAutumn_RX_RulesCH07>
   <LastAutumn_RX_Attempts>Edits are free. A wrong submission costs 2% concealment when active.</LastAutumn_RX_Attempts>
   <LastAutumn_RX_Reset>Reset board</LastAutumn_RX_Reset>
   <LastAutumn_RX_Hint>Hint</LastAutumn_RX_Hint>
   <LastAutumn_RX_Submit>Verify and file</LastAutumn_RX_Submit>
-  <LastAutumn_RX_Error>Check failed. Review the unmatched parts.</LastAutumn_RX_Error>
   <LastAutumn_RX_Stamp>Manifest stamp</LastAutumn_RX_Stamp>
-  <LastAutumn_RX_Ruler>Ruler</LastAutumn_RX_Ruler>
+  <LastAutumn_RX_Ruler>A   Align the manifest</LastAutumn_RX_Ruler>
   <LastAutumn_RX_Copy>Copy batch</LastAutumn_RX_Copy>
-  <LastAutumn_RX_Batch>Selected batch</LastAutumn_RX_Batch>
+  <LastAutumn_RX_Batch>B   Enter the batch</LastAutumn_RX_Batch>
   <LastAutumn_RX_Receipt>Use receipt</LastAutumn_RX_Receipt>
   <LastAutumn_RX_StampHint>Select code {0}, align with slip {1} from the left and copy its batch.</LastAutumn_RX_StampHint>
-  <LastAutumn_RX_Target>Goal</LastAutumn_RX_Target>
   <LastAutumn_RX_Sum>Sum</LastAutumn_RX_Sum>
   <LastAutumn_RX_Gap>Gap</LastAutumn_RX_Gap>
-  <LastAutumn_RX_WireHint>Set the dials from left to right. Connect {0} and {1} for the first lead. Match both the sum and gap for the other.</LastAutumn_RX_WireHint>
-  <LastAutumn_RX_Pairs>Pairs</LastAutumn_RX_Pairs>
+  <LastAutumn_RX_WireHint>Connect sockets {0} and {1}. Click a wired socket to unplug it.</LastAutumn_RX_WireHint>
   <LastAutumn_RX_PairHint>Next tile: place {1} in slot {0}.</LastAutumn_RX_PairHint>
   <LastAutumn_RX_Ready>All pairs match. Ready to file.</LastAutumn_RX_Ready>
   <LastAutumn_RX_Status>On air: {0}. Pending: {1}. Next broadcast check: {2}.</LastAutumn_RX_Status>
@@ -175,15 +168,111 @@
   <LastAutumn_RX_Text5>{0}, {1}. Issue winter coats against the roster. Reserve the last felt boots for outdoor loaders.</LastAutumn_RX_Text5>
   <LastAutumn_RX_Text6>{0}, {1}. Load two days of rations into the last car. Issue a separate sack of salt to the cook.</LastAutumn_RX_Text6>
   <LastAutumn_RX_Text7>{0}, {1}. Boiler inventory complete. Return old valves to the foundry and keep them off the scrap ledger.</LastAutumn_RX_Text7>
-  <LastAutumn_RX_Text8>{0}, {1}. Rotate the battery in two shifts. The old watch stays until relief signs for the sights.</LastAutumn_RX_Text8>
-  <LastAutumn_RX_Text9>{0}, {1}. Double the gendarme watch. Check photographs at shift change and collect expired passes.</LastAutumn_RX_Text9>
-  <LastAutumn_RX_Text10>{0}, {1}. Sappers report ice on the bridge. Hold heavy traffic behind the cordon pending a load test.</LastAutumn_RX_Text10>
-  <LastAutumn_RX_Text11>{0}, {1}. Move rail guards to the rear car. Posts must wait for a white lamp before clearing the troop train.</LastAutumn_RX_Text11>
-  <LastAutumn_RX_Text12>{0}, {1}. Shorten border patrol intervals. Exchange frosted binoculars at the watchtower.</LastAutumn_RX_Text12>
-  <LastAutumn_RX_Text13>{0}, {1}. Mounted patrols take the tree line. Snow has shifted the old markers. Follow flags on return.</LastAutumn_RX_Text13>
-  <LastAutumn_RX_Text14>A — {0}, {1}. Review the night roster. Three names share a work number.\nB — Retrieve the original ledger only. Keep issuing all three rations until the inquiry ends.</LastAutumn_RX_Text14>
-  <LastAutumn_RX_Text15>A — {0}, {1}. An unmarked carriage is due.\nB — Each escort holds one key. Clear the waiting room for handover.</LastAutumn_RX_Text15>
-  <LastAutumn_RX_Text16>A — {0}, {1}. Rehearse emergency evacuation.\nB — Listed families may take one bag each. Leave the empty beds made.</LastAutumn_RX_Text16>
-  <LastAutumn_RX_Text17>A — {0}, {1}. Transfer closed files.\nB — Remove brass clasps before burning. The clerk and stoker must sign together once the ashes cool.</LastAutumn_RX_Text17>
-  <LastAutumn_RX_Text18>A — {0}, {1}. Seal the underground survey room.\nB — Leave the repair notice up. Inspect the wax seal at each shift without switching on the lights.</LastAutumn_RX_Text18>
+  <LastAutumn_RX_Text8>{0}, |{1}. |Rotate the battery |in two shifts. The old watch stays |until relief signs for the sights.</LastAutumn_RX_Text8>
+  <LastAutumn_RX_Text9>{0}, |{1}. |Double |the gendarme watch. Check photographs at shift change |and collect expired passes.</LastAutumn_RX_Text9>
+  <LastAutumn_RX_Text10>{0}, |{1}. |Sappers report |ice on the bridge. Hold heavy traffic behind the cordon |pending a load test.</LastAutumn_RX_Text10>
+  <LastAutumn_RX_Text11>{0}, |{1}. |Move rail guards |to the rear car. Posts must wait for a white lamp |before clearing the troop train.</LastAutumn_RX_Text11>
+  <LastAutumn_RX_Text12>{0}, |{1}. |Shorten |border patrol intervals. Exchange frosted binoculars |at the watchtower.</LastAutumn_RX_Text12>
+  <LastAutumn_RX_Text13>{0}, |{1}. |Mounted patrols |take the tree line. Snow has shifted the old markers. |Follow flags on return.</LastAutumn_RX_Text13>
+  <LastAutumn_RX_Text14>{0}, |{1}. |Review |the night roster. |Three names share a work number.|Retrieve |the original ledger only. |Keep issuing |all three rations |until the inquiry ends.</LastAutumn_RX_Text14>
+  <LastAutumn_RX_Text15>{0}, |{1}. |An unmarked |carriage |is due.|Each escort |holds one key. |Clear |the waiting room |for handover.</LastAutumn_RX_Text15>
+  <LastAutumn_RX_Text16>{0}, |{1}. |Rehearse |emergency |evacuation.|Listed families |may take |one bag each. |Leave the empty beds |made.</LastAutumn_RX_Text16>
+  <LastAutumn_RX_Text17>{0}, |{1}. |Transfer |closed files |for disposal.|Remove brass clasps |before burning. |The clerk and stoker |must sign together |once the ashes cool.</LastAutumn_RX_Text17>
+  <LastAutumn_RX_Text18>{0}, |{1}. |Seal |the underground |survey room.|Leave |the repair notice up. |Inspect the wax seal |at each shift |without switching on the lights.</LastAutumn_RX_Text18>
+  <LastAutumn_RX_Stage0>Record</LastAutumn_RX_Stage0>
+  <LastAutumn_RX_Stage1>Decode</LastAutumn_RX_Stage1>
+  <LastAutumn_RX_Stage2>File</LastAutumn_RX_Stage2>
+  <LastAutumn_RX_Brief>Assignment</LastAutumn_RX_Brief>
+  <LastAutumn_RX_Next>Next step</LastAutumn_RX_Next>
+  <LastAutumn_RX_Tune>Tune to the peak in the marked band and hold the signal. {0}</LastAutumn_RX_Tune>
+  <LastAutumn_RX_Choose>Click “{0}” in the codebook below and read its four digits.</LastAutumn_RX_Choose>
+  <LastAutumn_RX_Slide>Match {0} to the visible digits. Click a group or drag the ruler.</LastAutumn_RX_Slide>
+  <LastAutumn_RX_Aligned>Stamp matched. Copy {0} to reveal the dispatch.</LastAutumn_RX_Aligned>
+  <LastAutumn_RX_Turn>Turn dial {0} to {1} for group {2}. Work from left to right.</LastAutumn_RX_Turn>
+  <LastAutumn_RX_Unplug>A lead is misplaced. Unplug it and check both the sum and gap.</LastAutumn_RX_Unplug>
+  <LastAutumn_RX_Connect>For lead {0}, click two digits matching both sum and gap to read group {1}.</LastAutumn_RX_Connect>
+  <LastAutumn_RX_Socket>Socket {0} selected. Pick another to connect or click {0} to cancel.</LastAutumn_RX_Socket>
+  <LastAutumn_RX_Start>Slot {0} is selected. Pick the fragment that starts with {1}.</LastAutumn_RX_Start>
+  <LastAutumn_RX_Mate>Find the other {1} seal for {0}. Click a placed piece to lift it.</LastAutumn_RX_Mate>
+  <LastAutumn_RX_Follow>For {0}, follow the previous arrow. For ?, try the other row and match seals.</LastAutumn_RX_Follow>
+  <LastAutumn_RX_RetryTile>Lift red fragments and check arrows and matching seals.</LastAutumn_RX_RetryTile>
+  <LastAutumn_RX_Guided>Hints on</LastAutumn_RX_Guided>
+  <LastAutumn_RX_Decoded>Read</LastAutumn_RX_Decoded>
+  <LastAutumn_RX_Preview>Live text</LastAutumn_RX_Preview>
+  <LastAutumn_RX_Sealed>Batch unconfirmed. Match the requested stamp to a group, then copy its batch.</LastAutumn_RX_Sealed>
+  <LastAutumn_RX_Raw>RX</LastAutumn_RX_Raw>
+  <LastAutumn_RX_Group>Group</LastAutumn_RX_Group>
+  <LastAutumn_RX_Slider>Ruler</LastAutumn_RX_Slider>
+  <LastAutumn_RX_Dial>Dial</LastAutumn_RX_Dial>
+  <LastAutumn_RX_Lead>Lead</LastAutumn_RX_Lead>
+  <LastAutumn_RX_Locked>Pending</LastAutumn_RX_Locked>
+  <LastAutumn_RX_Chosen>Code</LastAutumn_RX_Chosen>
+  <LastAutumn_RX_AwaitStamp>Align the ruler first</LastAutumn_RX_AwaitStamp>
+  <LastAutumn_RX_AskManifest>You can also request a receipt from the Kingdom radio.</LastAutumn_RX_AskManifest>
+  <LastAutumn_RX_Dials>A   Set the dials</LastAutumn_RX_Dials>
+  <LastAutumn_RX_Jacks>B   Wire the sockets</LastAutumn_RX_Jacks>
+  <LastAutumn_RX_Gear>Dials turn their right neighbour.</LastAutumn_RX_Gear>
+  <LastAutumn_RX_Linked>Linked</LastAutumn_RX_Linked>
+  <LastAutumn_RX_Unwire>Click two to link. Reclick to lift.</LastAutumn_RX_Unwire>
+  <LastAutumn_RX_Conflict>Mismatch</LastAutumn_RX_Conflict>
+  <LastAutumn_RX_Insert>Pick a tile</LastAutumn_RX_Insert>
+  <LastAutumn_RX_Tray>Fragments</LastAutumn_RX_Tray>
+  <LastAutumn_RX_PairRules>Follow arrows to END. Match # by column. Click placed tiles to lift.</LastAutumn_RX_PairRules>
+  <LastAutumn_RX_Subject0>Coal convoy orders</LastAutumn_RX_Subject0>
+  <LastAutumn_RX_Question0>Where is the coal headed, and who gets heat first?</LastAutumn_RX_Question0>
+  <LastAutumn_RX_Subject1>Ammunition train</LastAutumn_RX_Subject1>
+  <LastAutumn_RX_Question1>When does the train arrive? Which platform closes?</LastAutumn_RX_Question1>
+  <LastAutumn_RX_Subject2>Medical shipment</LastAutumn_RX_Subject2>
+  <LastAutumn_RX_Question2>Where are the crates kept? Who gets the damaged stock?</LastAutumn_RX_Question2>
+  <LastAutumn_RX_Subject3>Rail repairs</LastAutumn_RX_Subject3>
+  <LastAutumn_RX_Question3>Locate the repairs and the deadline to reopen the line.</LastAutumn_RX_Question3>
+  <LastAutumn_RX_Subject4>Lamp oil rations</LastAutumn_RX_Subject4>
+  <LastAutumn_RX_Question4>Who can still draw lamp oil?</LastAutumn_RX_Question4>
+  <LastAutumn_RX_Subject5>Winter kit issue</LastAutumn_RX_Subject5>
+  <LastAutumn_RX_Question5>Which shift gets the last felt boots?</LastAutumn_RX_Question5>
+  <LastAutumn_RX_Subject6>Train provisions</LastAutumn_RX_Subject6>
+  <LastAutumn_RX_Question6>How many days of rations are going aboard?</LastAutumn_RX_Question6>
+  <LastAutumn_RX_Subject7>Boiler parts return</LastAutumn_RX_Subject7>
+  <LastAutumn_RX_Question7>Where will the used valves go?</LastAutumn_RX_Question7>
+  <LastAutumn_RX_Subject8>Battery relief orders</LastAutumn_RX_Subject8>
+  <LastAutumn_RX_Question8>Where is the battery changing shifts? When can the old watch leave?</LastAutumn_RX_Question8>
+  <LastAutumn_RX_Subject9>Extra sentries</LastAutumn_RX_Subject9>
+  <LastAutumn_RX_Question9>Which post is reinforced, and what are they checking?</LastAutumn_RX_Question9>
+  <LastAutumn_RX_Subject10>Bridge hazard</LastAutumn_RX_Subject10>
+  <LastAutumn_RX_Question10>Why has heavy traffic stopped? Who can clear it?</LastAutumn_RX_Question10>
+  <LastAutumn_RX_Subject11>Troop train clearance</LastAutumn_RX_Subject11>
+  <LastAutumn_RX_Question11>Locate the guards and identify the all-clear signal.</LastAutumn_RX_Question11>
+  <LastAutumn_RX_Subject12>Border patrol orders</LastAutumn_RX_Subject12>
+  <LastAutumn_RX_Question12>What changes for patrol timing and equipment?</LastAutumn_RX_Question12>
+  <LastAutumn_RX_Subject13>Patrol diversion</LastAutumn_RX_Subject13>
+  <LastAutumn_RX_Question13>Trace the new route and the markers for the return trip.</LastAutumn_RX_Question13>
+  <LastAutumn_RX_Subject14>Night roster inquiry</LastAutumn_RX_Subject14>
+  <LastAutumn_RX_Question14>Two messages mention the same payroll. Why are extra rations being issued?</LastAutumn_RX_Question14>
+  <LastAutumn_RX_Subject15>Unmarked carriage</LastAutumn_RX_Subject15>
+  <LastAutumn_RX_Question15>Find the arrival time and the handover instructions.</LastAutumn_RX_Question15>
+  <LastAutumn_RX_Subject16>Evacuation drill</LastAutumn_RX_Subject16>
+  <LastAutumn_RX_Question16>Who is on the list? What are they trying to conceal?</LastAutumn_RX_Question16>
+  <LastAutumn_RX_Subject17>File disposal</LastAutumn_RX_Subject17>
+  <LastAutumn_RX_Question17>Find the disposal site and identify the witnesses.</LastAutumn_RX_Question17>
+  <LastAutumn_RX_Subject18>Sealed survey room</LastAutumn_RX_Subject18>
+  <LastAutumn_RX_Question18>Which room is sealed? How will the guards disguise it?</LastAutumn_RX_Question18>
+  <LastAutumn_RX_Field0>Site</LastAutumn_RX_Field0>
+  <LastAutumn_RX_Field1>Time</LastAutumn_RX_Field1>
+  <LastAutumn_RX_Field2>Unit</LastAutumn_RX_Field2>
+  <LastAutumn_RX_Field3>Order</LastAutumn_RX_Field3>
+  <LastAutumn_RX_Field4>Follow-up</LastAutumn_RX_Field4>
+  <LastAutumn_RX_Order8>Two shifts</LastAutumn_RX_Order8>
+  <LastAutumn_RX_Detail8>Sign first</LastAutumn_RX_Detail8>
+  <LastAutumn_RX_Order9>Double watch</LastAutumn_RX_Order9>
+  <LastAutumn_RX_Detail9>Seize passes</LastAutumn_RX_Detail9>
+  <LastAutumn_RX_Order10>Hold trucks</LastAutumn_RX_Order10>
+  <LastAutumn_RX_Detail10>Retest load</LastAutumn_RX_Detail10>
+  <LastAutumn_RX_Order11>Rear car</LastAutumn_RX_Order11>
+  <LastAutumn_RX_Detail11>White light</LastAutumn_RX_Detail11>
+  <LastAutumn_RX_Order12>Patrol often</LastAutumn_RX_Order12>
+  <LastAutumn_RX_Detail12>Swap optics</LastAutumn_RX_Detail12>
+  <LastAutumn_RX_Order13>Tree line</LastAutumn_RX_Order13>
+  <LastAutumn_RX_Detail13>Follow flags</LastAutumn_RX_Detail13>
+  <LastAutumn_RX_DialHint>From left to right set the dials to {0}, {1}, {2}.</LastAutumn_RX_DialHint>
+  <LastAutumn_RX_Rejected>Check failed</LastAutumn_RX_Rejected>
 </LanguageData>
