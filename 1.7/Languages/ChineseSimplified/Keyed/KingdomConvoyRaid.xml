@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ConvoyName>王国车队袭击</LastAutumn_ConvoyName>
+  <LastAutumn_ConvoyDescription>起义军截获了王国运输车队的无线电信号。车队昼夜行进，途中会经过电台所在殖民地周围 {0} 格以内，驶出 {1} 格范围后任务失败。\n\n世界地图上的黄圈是搜索范围。可以在起义军电台的情报分析中缩小范围、购买一次性定位，或获取行军路线。蓝色标记只记录定位时的地点。绿色宽带表示大致路线，细线和箭头表示完整的精确路线及方向。\n\n远行队靠近时搜索范围会缩小，进入 2 格内即可看到车队的实时位置（红色）。选择远行队并点击“设伏”，可原地等待并将观察距离增加 1 格。只要与车队同格，就有机会发动伏击。\n\n发动伏击将被视为攻击王国。消灭护卫即可完成任务，撤离前记得带走卡车旁的物资。</LastAutumn_ConvoyDescription>
+  <LastAutumn_ConvoyOptionStart>王国车队袭击（{0} 情报）</LastAutumn_ConvoyOptionStart>
+  <LastAutumn_ConvoyOptionBearing>车队测向：将搜索半径缩至 2 格（{0} 情报）</LastAutumn_ConvoyOptionBearing>
+  <LastAutumn_ConvoyOptionFix>车队定位：获取当前位置，仅限一次（{0} 情报）</LastAutumn_ConvoyOptionFix>
+  <LastAutumn_ConvoyOptionCorridor>截获车队大致路线（{0} 情报）</LastAutumn_ConvoyOptionCorridor>
+  <LastAutumn_ConvoyOptionItinerary>破译车队精确路线（{0} 情报）</LastAutumn_ConvoyOptionItinerary>
+  <LastAutumn_ConvoyReceivedStart>已扣除 {0} 情报。黄圈内有一支王国运输车队。它不会停下来过夜，尽快派人到前方拦截。</LastAutumn_ConvoyReceivedStart>
+  <LastAutumn_ConvoyReceivedBearing>已扣除 {0} 情报。我们会持续测向，搜索半径已缩至 2 格。</LastAutumn_ConvoyReceivedBearing>
+  <LastAutumn_ConvoyReceivedFix>已扣除 {0} 情报。蓝色标记是刚才测得的车队位置，车队移动后标记不会更新。</LastAutumn_ConvoyReceivedFix>
+  <LastAutumn_ConvoyReceivedCorridor>已扣除 {0} 情报。绿色宽带标出了大致路线。继续破译精确路线时可抵扣这笔费用。</LastAutumn_ConvoyReceivedCorridor>
+  <LastAutumn_ConvoyReceivedItinerary>已扣除 {0} 情报。绿线标出了车队的完整路线，箭头指向行进方向。在前方的路线上等候即可截停。</LastAutumn_ConvoyReceivedItinerary>
+  <LastAutumn_ConvoyView>在世界地图上查看车队情报</LastAutumn_ConvoyView>
+  <LastAutumn_ConvoyUnavailable>暂时无法确认可拦截的车队或更新情报，未扣除情报。</LastAutumn_ConvoyUnavailable>
+  <LastAutumn_ConvoySearch>王国车队 · 搜索范围</LastAutumn_ConvoySearch>
+  <LastAutumn_ConvoyFix>车队定位 · {0}前</LastAutumn_ConvoyFix>
+  <LastAutumn_ConvoySighted>发现王国运输车队</LastAutumn_ConvoySighted>
+  <LastAutumn_ConvoyWait>设伏</LastAutumn_ConvoyWait>
+  <LastAutumn_ConvoyWaitDesc>在此停下并观察周边。3 格内可看清王国车队的位置。与车队同格时可发动伏击。下达移动命令即可解除设伏。</LastAutumn_ConvoyWaitDesc>
+  <LastAutumn_ConvoyContact>{0}与一支王国运输车队相遇了。护卫还没有发现你们。\n\n发动伏击将被视为攻击王国。放行后，车队将继续前进。</LastAutumn_ConvoyContact>
+  <LastAutumn_ConvoyAttack>发动伏击</LastAutumn_ConvoyAttack>
+  <LastAutumn_ConvoyPass>放其通过</LastAutumn_ConvoyPass>
+</LanguageData>

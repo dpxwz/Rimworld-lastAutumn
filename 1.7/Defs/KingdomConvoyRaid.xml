@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>LastAutumn_KingdomConvoyRaid</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <endOnColonyMove>false</endOnColonyMove>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <successHistoryEvent MayRequire="Ludeon.RimWorld.Ideology">Raided_BanditCamp</successHistoryEvent>
+    <root Class="LastAutumn.QuestNode_KingdomConvoyRaid"/>
+  </QuestScriptDef>
+
+  <SitePartDef ParentName="Outpost">
+    <defName>LastAutumn_KingdomConvoy</defName>
+    <label>Kingdom convoy</label>
+    <description>A Ratkin Kingdom military convoy intercepted on its supply run.</description>
+    <approachOrderString>Attack {0}</approachOrderString>
+    <approachingReportString>Attacking {0}.</approachingReportString>
+    <arrivedLetter>The convoy has halted. The escort is defending the cargo beside the trucks.</arrivedLetter>
+    <tags Inherit="False">
+      <li>LastAutumn_KingdomConvoy</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>LastAutumn_KingdomConvoyLayout</defName>
+    <linkWithSite>LastAutumn_KingdomConvoy</linkWithSite>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_KingdomOutpost">
+      <layouts>
+        <li>LastAutumn_KingdomConvoyRoad</li>
+        <li>LastAutumn_KingdomConvoyHalt</li>
+      </layouts>
+    </genStep>
+  </GenStepDef>
+</Defs>

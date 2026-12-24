@@ -80,6 +80,8 @@ public static class LastAutumnDefs
     public static QuestScriptDef LastAutumn_BlindSpotRelay;
     public static QuestScriptDef LastAutumn_KingdomOutpostRaid;
     public static SitePartDef LastAutumn_KingdomOutpost;
+    public static QuestScriptDef LastAutumn_KingdomConvoyRaid;
+    public static SitePartDef LastAutumn_KingdomConvoy;
     public static QuestScriptDef LastAutumn_WhoIsTheMole;
     public static QuestScriptDef LastAutumn_AcademyInterns;
     public static JobDef LastAutumn_MoleRecordChannel;

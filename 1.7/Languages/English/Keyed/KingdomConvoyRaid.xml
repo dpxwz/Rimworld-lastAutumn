@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ConvoyName>Kingdom convoy raid</LastAutumn_ConvoyName>
+  <LastAutumn_ConvoyDescription>The rebels have picked up a Kingdom supply convoy on the radio. It travels day and night and will pass within {0} tiles of the colony that received the signal. The mission fails once it leaves the {1}-tile radius.\n\nSearch inside the yellow ring. Rebel radio intel analysis can narrow the search, provide a one-time fix or reveal the route. Blue marks the position at the time of the fix. A green band indicates the likely route. A thin green line with arrows shows the full itinerary and direction.\n\nNearby caravans narrow the search. Within 2 tiles they see the live position in red. Select a caravan and choose “Lie in wait” to stop and extend its spotting range by 1 tile. Meeting the convoy on the same tile always gives you the option to attack.\n\nAn ambush counts as an attack on the Kingdom. Defeat the escort and collect the supplies beside the trucks before leaving.</LastAutumn_ConvoyDescription>
+  <LastAutumn_ConvoyOptionStart>Locate a Kingdom convoy ({0} intel)</LastAutumn_ConvoyOptionStart>
+  <LastAutumn_ConvoyOptionBearing>Narrow the convoy search to 2 tiles ({0} intel)</LastAutumn_ConvoyOptionBearing>
+  <LastAutumn_ConvoyOptionFix>Get a one-time convoy position fix ({0} intel)</LastAutumn_ConvoyOptionFix>
+  <LastAutumn_ConvoyOptionCorridor>Intercept the likely convoy route ({0} intel)</LastAutumn_ConvoyOptionCorridor>
+  <LastAutumn_ConvoyOptionItinerary>Decode the exact convoy route ({0} intel)</LastAutumn_ConvoyOptionItinerary>
+  <LastAutumn_ConvoyReceivedStart>Spent {0} intel. The convoy is inside the yellow ring. It will travel through the night. Get ahead of it while you can.</LastAutumn_ConvoyReceivedStart>
+  <LastAutumn_ConvoyReceivedBearing>Spent {0} intel. Regular bearings will keep the search radius within 2 tiles.</LastAutumn_ConvoyReceivedBearing>
+  <LastAutumn_ConvoyReceivedFix>Spent {0} intel. The blue marker shows where the convoy was when we took the reading. It stays put as the convoy moves.</LastAutumn_ConvoyReceivedFix>
+  <LastAutumn_ConvoyReceivedCorridor>Spent {0} intel. The green band marks the likely route. This cost counts toward decoding the exact route.</LastAutumn_ConvoyReceivedCorridor>
+  <LastAutumn_ConvoyReceivedItinerary>Spent {0} intel. Follow the green arrows to find a tile ahead of the convoy and wait there to intercept it.</LastAutumn_ConvoyReceivedItinerary>
+  <LastAutumn_ConvoyView>View convoy intel on the world map</LastAutumn_ConvoyView>
+  <LastAutumn_ConvoyUnavailable>Unable to confirm a route or update this report. No intel was spent.</LastAutumn_ConvoyUnavailable>
+  <LastAutumn_ConvoySearch>Kingdom convoy · Search area</LastAutumn_ConvoySearch>
+  <LastAutumn_ConvoyFix>Convoy fix · {0} ago</LastAutumn_ConvoyFix>
+  <LastAutumn_ConvoySighted>Kingdom convoy spotted</LastAutumn_ConvoySighted>
+  <LastAutumn_ConvoyWait>Lie in wait</LastAutumn_ConvoyWait>
+  <LastAutumn_ConvoyWaitDesc>Stop here and watch for the convoy. Spot its exact position within 3 tiles and ambush it on the same tile. Moving cancels the watch.</LastAutumn_ConvoyWaitDesc>
+  <LastAutumn_ConvoyContact>{0} has encountered a Kingdom supply convoy. The escort has yet to spot you.\n\nAn ambush counts as an attack on the Kingdom. If you let the convoy pass, it will continue along its route.</LastAutumn_ConvoyContact>
+  <LastAutumn_ConvoyAttack>Ambush</LastAutumn_ConvoyAttack>
+  <LastAutumn_ConvoyPass>Let it pass</LastAutumn_ConvoyPass>
+</LanguageData>

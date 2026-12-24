@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -1022,6 +1023,47 @@ public sealed class Dialog_RebelRadio : Window
             }
             ShowIntelAnalysisMenu(echoCommand: false);
         }, disabledReason: disabled);
+
+        AddConvoyOptions(intel, groupId);
+    }
+
+    private void AddConvoyOptions(LastAutumnRebelIntel intel, int groupId)
+    {
+        var convoy = QuestPart_KingdomConvoy.Active;
+        if (convoy == null)
+        {
+            AddPurchase("Start", LastAutumnRebelIntel.ConvoyCost,
+                () => intel.TryLocateConvoy(radioComp?.parent?.Map));
+            return;
+        }
+
+        foreach (ConvoyReport report in Enum.GetValues(typeof(ConvoyReport)))
+        {
+            if (convoy.Available(report))
+                AddPurchase(report.ToString(), convoy.Cost(report), () => intel.BuyConvoyReport(convoy, report));
+        }
+        AddOption(groupId, "LastAutumn_ConvoyView".Translate(), () =>
+        {
+            if (convoy != QuestPart_KingdomConvoy.Active)
+                return;
+            Close();
+            CameraJumper.TryJump(new GlobalTargetInfo(convoy.SearchCenter));
+        });
+
+        void AddPurchase(string key, int price, Func<bool> purchase)
+        {
+            AddOption(groupId, ("LastAutumn_ConvoyOption" + key).Translate(price), () =>
+            {
+                bool ok = purchase();
+                (ok ? SoundDefOf.Tick_High : SoundDefOf.ClickReject).PlayOneShotOnCamera();
+                if (ok)
+                    AddRx(("LastAutumn_ConvoyReceived" + key).Translate(price), TextTone.Success);
+                else
+                    AddSystem((intel.RebelIntel < price ? "LastAutumn_NoIntel" : "LastAutumn_ConvoyUnavailable").Translate(),
+                        TextTone.Warning);
+                ShowIntelAnalysisMenu(echoCommand: false);
+            }, disabledReason: intel.RebelIntel < price ? "LastAutumn_NoIntel".Translate().ToString() : null);
+        }
     }
 
     private void AddOption(int groupId, string label, Action onClick, TextTone tone = TextTone.Normal, string disabledReason = null)
