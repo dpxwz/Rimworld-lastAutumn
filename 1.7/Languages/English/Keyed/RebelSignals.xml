@@ -50,7 +50,7 @@
   <LastAutumn_Desk0>Live signals</LastAutumn_Desk0>
   <LastAutumn_Desk1>Recordings</LastAutumn_Desk1>
   <LastAutumn_Desk2>Archives</LastAutumn_Desk2>
-  <LastAutumn_Desk3>Codebook</LastAutumn_Desk3>
+  <LastAutumn_Desk3>Field notes</LastAutumn_Desk3>
   <LastAutumn_Empty0>No traffic. The radio will notify you when a signal appears.</LastAutumn_Empty0>
   <LastAutumn_Empty1>Record a live transmission to begin.</LastAutumn_Empty1>
   <LastAutumn_Empty2>The last 20 completed reports will appear here.</LastAutumn_Empty2>
@@ -61,56 +61,61 @@
   <LastAutumn_Drop>Drop</LastAutumn_Drop>
   <LastAutumn_Full>Inbox full</LastAutumn_Full>
   <LastAutumn_ConfirmDrop>Discard this recording and all its progress?</LastAutumn_ConfirmDrop>
-  <LastAutumn_ReportTitle>Field report · </LastAutumn_ReportTitle>
-  <LastAutumn_Added>New entries  </LastAutumn_Added>
+  <LastAutumn_ReportTitle>Confirmed intelligence</LastAutumn_ReportTitle>
   <LastAutumn_NextWave>Next scan in </LastAutumn_NextWave>
-  <LastAutumn_BookHelp>Archive to learn codes. Click a known entry to fill a twin report cell.</LastAutumn_BookHelp>
-  <LastAutumn_Brief5>Order II - I - III confirmed. Follow the first three arrows, then connect the two marked pairs.</LastAutumn_Brief5>
-  <LastAutumn_Brief7>Duplicate page ID. Select an A or B cell and try a reference below. Matched pairs turn green.</LastAutumn_Brief7>
+  <LastAutumn_BookHelp>Only confirmed terms appear here. Captured papers, the relay mission and copied appendices can fill gaps in past reports.</LastAutumn_BookHelp>
+  <LastAutumn_Brief5>Set dials from the three pair totals. Each remaining slip gives the sum and absolute difference of two sockets. Check the whole board at once.</LastAutumn_Brief5>
+  <LastAutumn_Brief7>Swap two pieces in one row. Match touching letters, including the ends. Bracketed stamps must also match vertically.</LastAutumn_Brief7>
   <LastAutumn_Badge5>Royal rotors + plugboard</LastAutumn_Badge5>
-  <LastAutumn_Badge7>VENONA · twin dispatch</LastAutumn_Badge7>
-  <LastAutumn_Tape>RX</LastAutumn_Tape>
-  <LastAutumn_Bad>Invalid</LastAutumn_Bad>
-  <LastAutumn_Offset>Check leads</LastAutumn_Offset>
-  <LastAutumn_StepA>A · Rotor positions (II - I - III)</LastAutumn_StepA>
-  <LastAutumn_StepB>B · Physical plugboard</LastAutumn_StepB>
-  <LastAutumn_Sweep>Bombe sweep (-4%)</LastAutumn_Sweep>
-  <LastAutumn_Swept>Sweep complete. Try a preset and watch the green indicators.</LastAutumn_Swept>
+  <LastAutumn_Badge7>Twin dispatch · tape repair</LastAutumn_Badge7>
+  <LastAutumn_Tape>Slip</LastAutumn_Tape>
+  <LastAutumn_StepA>Dials II / I / III</LastAutumn_StepA>
+  <LastAutumn_StepB>Two patch leads</LastAutumn_StepB>
+  <LastAutumn_Sweep>Presets (-4%)</LastAutumn_Sweep>
+  <LastAutumn_Swept>Three presets found. Compare with the calibration slips.</LastAutumn_Swept>
   <LastAutumn_Wheel>Dial</LastAutumn_Wheel>
   <LastAutumn_NoSweep>Adjust manually or run a sweep for presets.</LastAutumn_NoSweep>
-  <LastAutumn_Candidates>Bombe presets [#1 = 0104]</LastAutumn_Candidates>
+  <LastAutumn_Candidates>Possible settings</LastAutumn_Candidates>
   <LastAutumn_ClearWires>Clear all leads</LastAutumn_ClearWires>
-  <LastAutumn_PlugHelp>Click two marked digits to connect. Click a wired socket to unplug.</LastAutumn_PlugHelp>
-  <LastAutumn_NoWires>No leads (max 3 pairs)</LastAutumn_NoWires>
+  <LastAutumn_PlugHelp>Pick two sockets. Click a wired socket to unplug. Order is free.</LastAutumn_PlugHelp>
+  <LastAutumn_NoWires>No leads</LastAutumn_NoWires>
   <LastAutumn_Submit5>Check and file</LastAutumn_Submit5>
-  <LastAutumn_Venona>VENONA · paired dispatches</LastAutumn_Venona>
-  <LastAutumn_TwinHelp>Enter four digits in either row to match a pair.</LastAutumn_TwinHelp>
-  <LastAutumn_Column>Col #</LastAutumn_Column>
-  <LastAutumn_Probe>Pending</LastAutumn_Probe>
-  <LastAutumn_Quick>Frequent codes</LastAutumn_Quick>
+  <LastAutumn_TwinHelp>The margins mark each row’s start and finish. Numbers identify pieces. Submit both rows together.</LastAutumn_TwinHelp>
   <LastAutumn_Submit7>File both reports</LastAutumn_Submit7>
-  <LastAutumn_Hint5>Dials and leads</LastAutumn_Hint5>
-  <LastAutumn_Hint7>Dispatch A</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>Check the dials and remove extra leads. Concealment -2%.</LastAutumn_Wrong5>
-  <LastAutumn_Wrong7>Some columns remain unpaired. Concealment -2%.</LastAutumn_Wrong7>
-  <LastAutumn_Report0>{2} · {0} · {1}. Coal loaded. Patrols must not requisition fuel.</LastAutumn_Report0>
-  <LastAutumn_Report1>{2} · {0} · {1}. Check seals on ammunition crates by lot.</LastAutumn_Report1>
-  <LastAutumn_Report2>{2} · {0} · {1}. Move medicine to heated cars for the field hospital.</LastAutumn_Report2>
-  <LastAutumn_Report3>{2} · {0} · {1}. Keep a siding clear for bridge steel.</LastAutumn_Report3>
-  <LastAutumn_Report4>{2} · {0} · {1}. Tank cars travel separately. No open flames.</LastAutumn_Report4>
-  <LastAutumn_Report5>{2} · {0} · {1}. Issue winter rations by roster and log shortages.</LastAutumn_Report5>
-  <LastAutumn_Report6>{2} · {0} · {1}. Escort boiler valves to the duty engineer.</LastAutumn_Report6>
-  <LastAutumn_Report7>{2} · {0} · {1}. Unload rigging first and keep the road clear.</LastAutumn_Report7>
-  <LastAutumn_Report8>{2} · {0} · {1}. Count breechblocks. Observers cover the relief.</LastAutumn_Report8>
-  <LastAutumn_Report9>{2} · {0} · {1}. Detach a guard platoon for escort duty.</LastAutumn_Report9>
-  <LastAutumn_Report10>{2} · {0} · {1}. Use the sheltered track to bypass drifts.</LastAutumn_Report10>
-  <LastAutumn_Report11>{2} · {0} · {1}. Seal side gates. Officers must escort visitors.</LastAutumn_Report11>
-  <LastAutumn_Report12>{2} · {0} · {1}. Clear platforms and suspend civilian traffic.</LastAutumn_Report12>
-  <LastAutumn_Report13>{2} · {0} · {1}. Relief carries three days of rations to outer posts.</LastAutumn_Report13>
-  <LastAutumn_Report14>{2} · {0} · {1}. Audit duty rolls and seal discrepancies separately.</LastAutumn_Report14>
-  <LastAutumn_Report15>{2} · {0} · {1}. Mask the sender and require two signatures.</LastAutumn_Report15>
-  <LastAutumn_Report16>{2} · {0} · {1}. Only conductors receive evacuation lists.</LastAutumn_Report16>
-  <LastAutumn_Report17>{2} · {0} · {1}. Audit the transfer and destroy duplicate files.</LastAutumn_Report17>
-  <LastAutumn_Report18>{2} · {0} · {1}. Recall passes and suspend contractor access.</LastAutumn_Report18>
-  <LastAutumn_Filed>Report archived. Full intel credited.</LastAutumn_Filed>
+  <LastAutumn_Hint5>A repair log gives a total of {0} across all three dials.</LastAutumn_Hint5>
+  <LastAutumn_Hint7>A staple mark puts slip {0} in the middle of row A.</LastAutumn_Hint7>
+  <LastAutumn_Wrong5>Board check failed. Concealment -2%.</LastAutumn_Wrong5>
+  <LastAutumn_Wrong7>Tape check failed. Concealment -2%.</LastAutumn_Wrong7>
+  <LastAutumn_WireSum>Sum </LastAutumn_WireSum>
+  <LastAutumn_WireGap>Gap </LastAutumn_WireGap>
+  <LastAutumn_PickCode>Choose a known term</LastAutumn_PickCode>
+  <LastAutumn_ReviewHint>Review clue</LastAutumn_ReviewHint>
+  <LastAutumn_Incomplete>Enter all four digits.</LastAutumn_Incomplete>
+  <LastAutumn_DispatchForm>Dispatch slip · Group {0} gives a schedule. Check departure, assembly, handover, standby or immediate action.</LastAutumn_DispatchForm>
+  <LastAutumn_NightShift>The duty log mentions either dawn assembly or midnight handover.</LastAutumn_NightShift>
+  <LastAutumn_DayShift>The duty log rules out dawn assembly and midnight handover.</LastAutumn_DayShift>
+  <LastAutumn_ReadFull>Fully read {0}/{1}</LastAutumn_ReadFull>
+  <LastAutumn_ReadPart>Partly read {0}/{1}</LastAutumn_ReadPart>
+  <LastAutumn_Unconfirmed>Subject unconfirmed</LastAutumn_Unconfirmed>
+  <LastAutumn_Confirmed>{0}  ·  Site {1}  ·  Orders {2}</LastAutumn_Confirmed>
+  <LastAutumn_ReportNote>Dashes mark gaps in your notes. New evidence updates this file and awards any remaining intel.</LastAutumn_ReportNote>
+  <LastAutumn_RewardCap>Up to {0} intel</LastAutumn_RewardCap>
+  <LastAutumn_Manifest>Dispatch receipt #{0} · Route includes {1}.</LastAutumn_Manifest>
+  <LastAutumn_SourceInitial>Initial rebel notes</LastAutumn_SourceInitial>
+  <LastAutumn_SourceLegacy>Prior records</LastAutumn_SourceLegacy>
+  <LastAutumn_SourceDebug>Debug</LastAutumn_SourceDebug>
+  <LastAutumn_SourceAppendix>Kingdom appendix</LastAutumn_SourceAppendix>
+  <LastAutumn_SourceCommon>Captured papers</LastAutumn_SourceCommon>
+  <LastAutumn_SourceMilitary>Military dossier</LastAutumn_SourceMilitary>
+  <LastAutumn_SourceSecret>Interior dossier</LastAutumn_SourceSecret>
+  <LastAutumn_SourceRelay>Relay station log</LastAutumn_SourceRelay>
+  <LastAutumn_SourceStamp>{0} · {1} ago</LastAutumn_SourceStamp>
+  <LastAutumn_NextAppendix>New papers in {0}</LastAutumn_NextAppendix>
+  <LastAutumn_NewEvidence>{0} confirmed these terms · {1}</LastAutumn_NewEvidence>
+  <LastAutumn_Reinterpreted>. Updated {0} files and awarded {1} intel.</LastAutumn_Reinterpreted>
+  <LastAutumn_ManifestSchedule>Dispatch receipt #{0} · Duty log reads {1}.</LastAutumn_ManifestSchedule>
+  <LastAutumn_SourceHelp>Hover for source and date.</LastAutumn_SourceHelp>
+  <LastAutumn_RouteForm>Route slip · Group {0} is a stop. Check stations, depots, docks, outposts and sectors.</LastAutumn_RouteForm>
+  <LastAutumn_RouteStation>The driver recalls a rail or weather station, the northern depot or the docks.</LastAutumn_RouteStation>
+  <LastAutumn_RouteField>The driver recalls the southern viaduct, northern blind spot, western pass or outpost.</LastAutumn_RouteField>
 </LanguageData>

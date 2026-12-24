@@ -45,6 +45,9 @@ public sealed class CompUseEffect_ReadKingdomIntel : CompUseEffect
             return;
 
         intel.AddRebelIntel(Props.intelPoints);
+        bool secret = parent.def == LastAutumnDefs.LastAutumn_KingdomIntelTopSecret;
+        bool military = parent.def == LastAutumnDefs.LastAutumn_KingdomIntelEncrypted;
+        intel.ReadDocument(secret ? "Secret" : military ? "Military" : "Common", secret ? 4 : military ? 2 : 1);
 
         Messages.Message(
             "LastAutumn_KingdomIntelReadMessage".Translate(

@@ -1644,27 +1644,16 @@ public sealed class Dialog_KingdomRadio : Window
                 return;
             }
 
-            if (intel.TryQueryKingdomLogisticsManifest(out string batchRef, out bool hasUnsolved) && hasUnsolved)
-            {
-                AddRx("LastAutumn_KingdomRadioCoalManifestReply".Translate(batchRef), TextTone.Normal);
-                if (!LastAutumnCampaign.RebelsAreHostile)
-                {
-                    AddSystem("LastAutumn_KingdomRadioCoalManifestLogged".Translate(batchRef), TextTone.Success);
-                }
-            }
-            else
-            {
-                AddRx("LastAutumn_KingdomRadioCoalManifestSettled".Translate(), TextTone.Muted);
-            }
+            string receipt = intel.QueryManifest();
+            AddRx(receipt ?? "LastAutumn_KingdomRadioCoalManifestSettled".Translate().ToString(),
+                receipt == null ? TextTone.Muted : TextTone.Normal);
 
             ShowLogisticsAndDocsMenu(echoCommand: false);
         });
 
         if (!LastAutumnCampaign.RebelsAreHostile)
         {
-            string copyDisabled = intel.KingdomDocsCopied
-                ? (string)"LastAutumn_KingdomRadioCopyCodebookDone".Translate()
-                : null;
+            string copyDisabled = intel.AppendixDisabled;
             string copyLabel = "LastAutumn_KingdomRadioCopyCodebookDocs".Translate(
                 LastAutumnRebelIntel.CopyKingdomDocsConcealmentPenalty.ToStringPercent("F0"));
 

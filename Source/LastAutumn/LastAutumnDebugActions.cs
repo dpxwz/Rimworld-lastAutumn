@@ -243,7 +243,7 @@ internal static class LastAutumnDebugActions
                     {
                         var p = Current.Game.GetComponent<LastAutumnRebelIntel>().Spawn(ch);
                         if (capture) p.MarkCaptured();
-                        Messages.Message($"[DEV] {p.ChannelCode} #{p.InterceptId:000} · {p.Summary}",
+                        Messages.Message($"[DEV] {p.ChannelCode} #{p.InterceptId:000} · {p.DtgStamp} · {p.Band}",
                             MessageTypeDefOf.NeutralEvent, historical: false);
                     }
                 });

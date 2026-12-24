@@ -31,7 +31,7 @@
   <ThingDef ParentName="LastAutumn_KingdomIntelBase">
     <defName>LastAutumn_KingdomIntelCommon</defName>
     <label>ordinary Kingdom intel</label>
-    <description>A green folder containing routine Ratkin Kingdom dispatches, shift rosters, and peripheral logistics notes. Any colonist can read it to gain 10 rebel intel, consuming the file.</description>
+    <description>A green folder containing routine Ratkin Kingdom dispatches, shift rosters, and peripheral logistics notes. Any colonist can read it to gain 10 rebel intel and confirm up to 1 new code, consuming the file.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/KingdomIntelCommon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -57,7 +57,7 @@
   <ThingDef ParentName="LastAutumn_KingdomIntelBase">
     <defName>LastAutumn_KingdomIntelEncrypted</defName>
     <label>encrypted Kingdom intel</label>
-    <description>A blue dossier filled with ciphered Ratkin Kingdom military cables, garrison rotations, and supply manifests. Any colonist can read it to gain 30 rebel intel, consuming the file.</description>
+    <description>A blue dossier filled with ciphered Ratkin Kingdom military cables, garrison rotations, and supply manifests. Any colonist can read it to gain 30 rebel intel and confirm up to 2 new codes, consuming the file.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/KingdomIntelEncrypted</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -83,7 +83,7 @@
   <ThingDef ParentName="LastAutumn_KingdomIntelBase">
     <defName>LastAutumn_KingdomIntelTopSecret</defName>
     <label>top-secret Kingdom intel</label>
-    <description>A black Ratkin Kingdom interior dossier stamped with a crimson clearance seal, containing high-level operational directives and classified project records. Any colonist can read it to gain 100 rebel intel, consuming the file.</description>
+    <description>A black Ratkin Kingdom interior dossier stamped with a crimson clearance seal, containing high-level operational directives and classified project records. Any colonist can read it to gain 100 rebel intel and confirm up to 4 new codes, consuming the file.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/KingdomIntelTopSecret</texPath>
       <graphicClass>Graphic_Single</graphicClass>

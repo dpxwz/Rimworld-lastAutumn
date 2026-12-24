@@ -7,21 +7,89 @@ namespace LastAutumn;
 
 public sealed partial class InterceptMessage
 {
-    public int channel, expires, finished, topic, cribPos, focus, socket = -1;
-    public string input = "", crib = "0104", links = "", wiring = "", learned = "";
-    public bool screened;
+    public int channel, expires, finished, topic, cribPos = -1, focus = -1, socket = -1;
+    public string input = "", crib = "", links = "", wiring = "";
+    public bool screened, hintUsed, routeSlip;
+    public int credited = -1;
     public List<int> wheels = new(), targets = new(), candidates = new();
-    public List<string> second = new(), tape = new(), guesses = new();
+    public List<string> second = new(), tape = new();
+    public List<int> strips = new();
+    public string seams = "";
+
+    // Each row has several possible chains. Only one pair also matches all five vertical stamps.
+    private static readonly string[] Patterns = {
+        "CACACBBCBBACBAABC", "BCABACCACBAABCBAC", "BABCACBAABBAACBCB",
+        "ABABACABAACBBCCAC", "CBAACAACCACBBCBAA", "BACAACCBABCBAACBB"
+    };
+
+    private static readonly string[] Locations = { "0740","0619","1150","1024","8119","8120","8121","8122" };
+    private static readonly string[] Orders = { "8123","8124","8125","8126","2001" };
+    public string Site => plainGroups.Find(c => Array.IndexOf(Locations,c) >= 0);
+    public string Order => plainGroups.Find(c => Array.IndexOf(Orders,c) >= 0);
+    public int SitePosition => plainGroups.IndexOf(Site);
+    public int OrderPosition => plainGroups.IndexOf(Order);
+    public string Subject => (8100 + topic).ToString();
+    public int GroupTotal => plainGroups.Count + second.Count;
+
+    private void PrepareStrips()
+    {
+        // Relabel each set of stamps independently without changing the unique arrangement.
+        char[] pattern = Patterns[Rand.Range(0, Patterns.Length)].ToCharArray();
+        for (int start = 0; start < pattern.Length; start += 6)
+        {
+            string stamps = Rand.Element("ABC","ACB","BAC","BCA","CAB","CBA");
+            for (int i = start; i < Math.Min(start+6, pattern.Length); i++)
+                pattern[i] = stamps[pattern[i] - 'A'];
+        }
+        seams = new string(pattern);
+        strips = new List<int>();
+        for (int row = 0; row < 2; row++)
+        {
+            int start = row * 5;
+            for (int i = 0; i < 5; i++)
+                strips.Insert(start + Rand.Range(0, i + 1), i);
+            if (strips[start] == 0 && strips[start+1] == 1 && strips[start+2] == 2 &&
+                strips[start+3] == 3 && strips[start+4] == 4)
+                strips.Reverse(start, 5);
+        }
+        focus = -1;
+    }
+
+    internal bool RotorsMatch()
+    {
+        if (links.Length != 4) return false;
+        for (int i = 0; i < 3; i++) if (wheels[i] != targets[i]) return false;
+        for (int i = 0; i < 4; i += 2)
+        {
+            int socketIndex = links.IndexOf(wiring[i]);
+            if (socketIndex < 0 || links[socketIndex ^ 1] != wiring[i+1]) return false;
+        }
+        return true;
+    }
+
+    internal bool StripsMatch()
+    {
+        for (int row = 0; row < 2; row++)
+        {
+            int edge = 6 * row;
+            char expected = seams[edge];
+            for (int col = 0; col < 5; col++)
+            {
+                int tile = strips[row * 5 + col];
+                if (seams[edge + tile] != expected || seams[12 + tile] != seams[12 + strips[col]]) return false;
+                expected = seams[edge + tile + 1];
+            }
+            if (expected != seams[edge + 5]) return false;
+        }
+        return true;
+    }
+
     public int Remaining => expires - Find.TickManager.TicksGame;
     public float Low => channel == 2 ? 14f : channel == 5 ? 8.5f : 17.2f;
     public float High => channel == 2 ? 15f : channel == 5 ? 9.2f : 18f;
     public string ChannelCode => $"CH-{channel:00}";
     public string Name => ChannelCode + " / " + ("LastAutumn_Channel" + channel).Translate();
     public string Band => $"{Low:F1}–{High:F1} MHz  {targetMode}";
-    public string Summary => ("LastAutumn_Report" + topic).Translate(
-        Label(plainGroups[2]), Label(plainGroups[3]), Label(plainGroups[1]));
-    public static string Label(string code) => ("LastAutumn_Codebook_" + code).Translate();
-
     public static InterceptMessage Create(int id, int ch)
     {
         var m = new InterceptMessage {
@@ -32,28 +100,46 @@ public sealed partial class InterceptMessage
             topic = ch == 2 ? Rand.Range(0,8) : ch == 5 ? Rand.Range(8,14) : Rand.Range(14,19)
         };
         m.targetFrequency = Rand.RangeInclusive((int)Math.Round(m.Low*20), (int)Math.Round(m.High*20)) / 20f;
+        string origin = ch == 2 ? Rand.Element("0104","8138") :
+            ch == 5 ? Rand.Element("8137","0520","0881") : Rand.Element("5502","8136","1440");
+        string instruction = ch == 2 ? Rand.Element("3099","1299","4017","8127","8128","8129","8130") :
+            ch == 5 ? Rand.Element("2045","2190","8131","8132","8133") : Rand.Element("3099","0308","7733");
         m.plainGroups = new List<string> {
-            ch == 7 ? "5502" : "0104", (8100+m.topic).ToString(),
-            Rand.Element("0740","0619","1150","1024","8119","8120","8121","8122"),
-            Rand.Element("8123","8124","8125","8126"), ch == 5 ? "2045" : "3099"
+            origin, m.Subject, Rand.Element(Locations), Rand.Element(Orders), instruction
         };
         if (ch == 2)
         {
+            // Dispatch forms vary in field order. Location and schedule are always familiar.
+            m.routeSlip = Rand.Bool;
+            if (Rand.Bool) m.plainGroups.Reverse();
+            int shift = Rand.Range(0, GroupCount);
+            for (int i = 0; i < shift; i++)
+            {
+                m.plainGroups.Add(m.plainGroups[0]);
+                m.plainGroups.RemoveAt(0);
+            }
             m.key4 = GenerateKey4();
             m.cipherGroups = EncryptGroups(m.plainGroups, m.key4);
             return m;
         }
-        // Decorative radio tape. Puzzle state is generated independently.
+        // Sequence numbers printed on the calibration slips and torn strips.
+        string NextSlip()
+        {
+            string number;
+            do number = Rand.Range(0,10000).ToString("0000");
+            while (m.cipherGroups.Contains(number) || m.tape.Contains(number));
+            return number;
+        }
         for (int i=0; i<5; i++)
         {
-            m.cipherGroups.Add(Rand.Range(0,10000).ToString("0000"));
-            if (ch == 7) m.tape.Add(Rand.Range(0,10000).ToString("0000"));
+            m.cipherGroups.Add(NextSlip());
+            if (ch == 7) m.tape.Add(NextSlip());
         }
         if (ch == 7)
         {
             m.second = new List<string> {"8136", Rand.Element("0520","0215","6618","0412"),
                 Rand.Element("0881","0740","0619"), Rand.Element("8134","8135","8139"), "3099"};
-            for (int i=0;i<10;i++) m.guesses.Add("");
+            m.PrepareStrips();
         }
         else
         {
@@ -81,21 +167,34 @@ public sealed partial class InterceptMessage
         Scribe_Values.Look(ref expires, "expires");
         Scribe_Values.Look(ref finished, "finished");
         Scribe_Values.Look(ref topic, "topic");
-        Scribe_Values.Look(ref cribPos, "cribPos");
-        Scribe_Values.Look(ref focus, "focus");
+        Scribe_Values.Look(ref cribPos, "cribPos", -1);
+        Scribe_Values.Look(ref focus, "focus", -1);
         Scribe_Values.Look(ref socket, "socket", -1);
         Scribe_Values.Look(ref input, "input", "");
-        Scribe_Values.Look(ref crib, "crib");
+        Scribe_Values.Look(ref crib, "crib", "");
         Scribe_Values.Look(ref links, "links", "");
         Scribe_Values.Look(ref wiring, "wiring", "");
-        Scribe_Values.Look(ref learned, "learned", "");
+        Scribe_Values.Look(ref credited, "credited", -1);
+        Scribe_Values.Look(ref routeSlip, "routeSlip");
+        Scribe_Values.Look(ref hintUsed, "hintUsed");
+        Scribe_Values.Look(ref seams, "seams", "");
+        Scribe_Collections.Look(ref strips, "strips", LookMode.Value);
         Scribe_Values.Look(ref screened, "screened");
         Scribe_Collections.Look(ref wheels, "wheels", LookMode.Value);
         Scribe_Collections.Look(ref targets, "targets", LookMode.Value);
         Scribe_Collections.Look(ref candidates, "candidates", LookMode.Value);
         Scribe_Collections.Look(ref second, "second", LookMode.Value);
         Scribe_Collections.Look(ref tape, "tape", LookMode.Value);
-        Scribe_Collections.Look(ref guesses, "guesses", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            second ??= new List<string>();
+            tape ??= new List<string>();
+            if (channel == 7 && !Solved && (strips?.Count != 10 || seams?.Length != 17))
+                PrepareStrips();
+            if (Solved && credited < 0) credited = RewardIntel; // Old archives paid in full.
+            if (channel == 2 && cribPos < 0) crib = "";
+            input ??= "";
+        }
 
     }
 }
@@ -155,14 +254,9 @@ public sealed partial class LastAutumnRebelIntel
         if (!packets.Contains(p) || !p.Captured || p.Solved) return false;
         p.MarkSolved();
         p.finished = Find.TickManager.TicksGame;
-        AddRebelIntel(p.RewardIntel);
+        p.credited = ValueOf(p);
+        AddRebelIntel(p.credited);
         totalDecryptedCount++;
-        var added = new List<string>();
-        foreach (string code in p.PlainGroups) if (UnlockCode(code)) added.Add(code);
-        foreach (string code in p.second) if (UnlockCode(code)) added.Add(code);
-        int bonus = p.channel==2 ? Rand.Range(8127,8131) : p.channel==5 ? Rand.Range(8131,8134) : 7733;
-        if (UnlockCode(bonus.ToString())) added.Add(bonus.ToString());
-        p.learned = string.Join(", ",added);
         packets.Remove(p);
         packets.Insert(0,p);
         if (Count(2)>20) packets.RemoveAt(packets.FindLastIndex(x=>x.Solved));
@@ -176,8 +270,8 @@ public sealed partial class LastAutumnRebelIntel
         if (op==0) nextSignal = Find.TickManager.TicksGame;
         if (op==1) packets.RemoveAll(p=>!p.Captured);
         if (op==2) packets.RemoveAll(p=>p.Captured && !p.Solved);
-        if (op==3) foreach(var e in AllCodebookEntries) UnlockCode(e.Code);
-        if (op==4) { packets.Clear(); nextSignal=-1; nextInterceptId=1; totalDecryptedCount=0; unlockedCodes.Clear(); kingdomDocsCopied=false; }
+        if (op==3) foreach(var e in AllCodebookEntries) UnlockCode(e.Code, "Debug");
+        if (op==4) { packets.Clear(); nextSignal=-1; nextInterceptId=1; totalDecryptedCount=0; unlockedCodes.Clear(); sources.Clear(); kingdomDocsCopied=false; nextAppendix=0; }
         if (op==5) Messages.Message($"Live {Count(0)}, inbox {Count(1)}, next {Next} ticks",MessageTypeDefOf.NeutralEvent);
     }
 }

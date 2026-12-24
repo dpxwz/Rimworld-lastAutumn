@@ -7,13 +7,11 @@
   <!-- Kingdom radio logistics & documents linkage -->
   <LastAutumn_KingdomRadioLogisticsDocs>Logistics</LastAutumn_KingdomRadioLogisticsDocs>
   <LastAutumn_KingdomRadioLogisticsPrompt>Select a logistics inquiry or dispatch paperwork operation:</LastAutumn_KingdomRadioLogisticsPrompt>
-  <LastAutumn_KingdomRadioQueryCoalManifest>Check current coal convoy manifest</LastAutumn_KingdomRadioQueryCoalManifest>
-  <LastAutumn_KingdomRadioCoalManifestReply>[Royal Engineering Logistics Receipt] Cycle coal convoy batch checksum: {0} // Origin: RAE-07 Transfer Station // Maintain standard heating targets.</LastAutumn_KingdomRadioCoalManifestReply>
-  <LastAutumn_KingdomRadioCoalManifestLogged>Rebel lead recorded automatically: current Kingdom batch code {0} (usable as CH-02 periodic key).</LastAutumn_KingdomRadioCoalManifestLogged>
-  <LastAutumn_KingdomRadioCoalManifestSettled>[Royal Engineering Logistics Receipt] All coal convoy manifests for this cycle have been settled. Check back when the next convoy batch is scheduled.</LastAutumn_KingdomRadioCoalManifestSettled>
+  <LastAutumn_KingdomRadioQueryCoalManifest>Check dispatch receipt for a recording</LastAutumn_KingdomRadioQueryCoalManifest>
+  <LastAutumn_KingdomRadioCoalManifestSettled>No new recordings to check. See each recording for its filed receipt.</LastAutumn_KingdomRadioCoalManifestSettled>
   <LastAutumn_KingdomRadioCopyCodebookDocs>Covertly copy codebook appendix during filing (costs {0} concealment)</LastAutumn_KingdomRadioCopyCodebookDocs>
-  <LastAutumn_KingdomRadioCopyCodebookDone>Appendix already copied</LastAutumn_KingdomRadioCopyCodebookDone>
-  <LastAutumn_KingdomRadioCopyCodebookSuccess>Covertly copied the Kingdom dispatch appendix and permanently unlocked {0} classified entries in the Kingdom Codebook (concealment -{1}).</LastAutumn_KingdomRadioCopyCodebookSuccess>
+  <LastAutumn_KingdomRadioCopyCodebookDone>No new material available</LastAutumn_KingdomRadioCopyCodebookDone>
+  <LastAutumn_KingdomRadioCopyCodebookSuccess>Copied dispatch papers. Confirmed {0} codes. Concealment -{1}.</LastAutumn_KingdomRadioCopyCodebookSuccess>
 
   <!-- Rebel intercept & decryption dialog -->
   <LastAutumn_RebelIntercept_WindowTitle>Rebel SIGINT // Intercept Kingdom Channels (EXT CIPHER UNIT)</LastAutumn_RebelIntercept_WindowTitle>
@@ -47,33 +45,30 @@
 
   <!-- Step 2: CH-02 Crib Drag & Periodic Key -->
   <LastAutumn_RebelIntercept_CipherBadgeCh02>Mod-10 Periodic + Crib Drag</LastAutumn_RebelIntercept_CipherBadgeCh02>
-  <LastAutumn_RebelIntercept_Ch02Brief>Encrypted digit-by-digit mod 10 using a 4-digit periodic key. Use the crib slider below to derive the key, or check the Kingdom Radio coal manifest.</LastAutumn_RebelIntercept_Ch02Brief>
+  <LastAutumn_RebelIntercept_Ch02Brief>Check the dispatch slip in Leads. Select a group and try a known term.</LastAutumn_RebelIntercept_Ch02Brief>
   <LastAutumn_RebelIntercept_AwaitingKey>Awaiting key</LastAutumn_RebelIntercept_AwaitingKey>
   <LastAutumn_RebelIntercept_InvalidCode>Invalid</LastAutumn_RebelIntercept_InvalidCode>
-  <LastAutumn_RebelIntercept_UnknownValidCode>Unlisted [{0}]</LastAutumn_RebelIntercept_UnknownValidCode>
   <LastAutumn_RebelIntercept_GroupAnchorSelected>Grp #{0} ▼Crib</LastAutumn_RebelIntercept_GroupAnchorSelected>
   <LastAutumn_RebelIntercept_GroupLabel>Grp #{0}</LastAutumn_RebelIntercept_GroupLabel>
   <LastAutumn_RebelIntercept_CipherDigits>Cipher: {0}</LastAutumn_RebelIntercept_CipherDigits>
 
   <LastAutumn_RebelIntercept_CribToolTitle>Step A · Known-Plaintext Crib Drag</LastAutumn_RebelIntercept_CribToolTitle>
-  <LastAutumn_RebelIntercept_CribToolDesc>Select a cipher group above as anchor, pick a suspected codebook word (or click one on the right), and derive the 4-digit key:</LastAutumn_RebelIntercept_CribToolDesc>
-  <LastAutumn_RebelIntercept_DerivedKeyLabel>Derived (C − P):</LastAutumn_RebelIntercept_DerivedKeyLabel>
+  <LastAutumn_RebelIntercept_CribToolDesc>Select a group above, then a term from your notes.</LastAutumn_RebelIntercept_CribToolDesc>
+  <LastAutumn_RebelIntercept_DerivedKeyLabel>Trial</LastAutumn_RebelIntercept_DerivedKeyLabel>
   <LastAutumn_RebelIntercept_ApplyKeyButton>Apply Key</LastAutumn_RebelIntercept_ApplyKeyButton>
 
   <LastAutumn_RebelIntercept_KeyToolTitle>Step B · Lock 4-Digit Periodic Key</LastAutumn_RebelIntercept_KeyToolTitle>
-  <LastAutumn_RebelIntercept_KeyToolDesc>Enter the derived 4-digit periodic key, or enter the batch checksum digits from the Kingdom Radio receipt:</LastAutumn_RebelIntercept_KeyToolDesc>
+  <LastAutumn_RebelIntercept_KeyToolDesc>Apply a trial or enter four digits. Review the whole dispatch before filing.</LastAutumn_RebelIntercept_KeyToolDesc>
   <LastAutumn_RebelIntercept_SubmitKeyButton>Verify &amp; Decrypt</LastAutumn_RebelIntercept_SubmitKeyButton>
-  <LastAutumn_RebelIntercept_KeyToolTip>Tip: The true key turns all 5 groups into valid Kingdom Codebook entries simultaneously.</LastAutumn_RebelIntercept_KeyToolTip>
+  <LastAutumn_RebelIntercept_KeyToolTip>Invalid means no match in your notes. Partial readings can be filed.</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← Back to Spectrum</LastAutumn_RebelIntercept_BackToSpectrum>
   <LastAutumn_RebelIntercept_HintButton>View hint (-2% conceal)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_HintBasic>Hint: Try matching [0104 RAE-07] against Group #1, or [3099 OVER] against Group #5—or query the coal manifest on the Kingdom Radio.</LastAutumn_RebelIntercept_HintBasic>
-  <LastAutumn_RebelIntercept_WrongKeyFeedback>Key verification failed! Invalid code groups remain. Backscatter detected (concealment -{0}).</LastAutumn_RebelIntercept_WrongKeyFeedback>
+  <LastAutumn_RebelIntercept_WrongKeyFeedback>Dispatch check failed. Concealment -{0}.</LastAutumn_RebelIntercept_WrongKeyFeedback>
 
   <!-- Step 3: Result -->
-  <LastAutumn_RebelIntercept_ResultTitle>[ DECRYPTION COMPLETE ]</LastAutumn_RebelIntercept_ResultTitle>
-  <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} Intel (Manual · Full)</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_ResultManualNote>Kingdom logistics dispatch fully decrypted and archived for full Rebel Intel.</LastAutumn_RebelIntercept_ResultManualNote>
+  <LastAutumn_RebelIntercept_ResultTitle>[ RECORDING RESTORED ]</LastAutumn_RebelIntercept_ResultTitle>
+  <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} intel to date</LastAutumn_RebelIntercept_ResultBadgeManual>
   <LastAutumn_RebelIntercept_NextCooldown>Next scheduled CH-02 logistics broadcast in approx. {0}.</LastAutumn_RebelIntercept_NextCooldown>
   <LastAutumn_RebelIntercept_NextReady>A new Kingdom logistics broadcast is ready for interception.</LastAutumn_RebelIntercept_NextReady>
   <LastAutumn_RebelIntercept_ScanNextFree>Intercept Next CH-02 Dispatch</LastAutumn_RebelIntercept_ScanNextFree>
@@ -81,16 +76,13 @@
 
   <!-- Right sidebar: Leads & Codebook -->
   <LastAutumn_RebelIntercept_LeadsTitle>Field Leads (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
-  <LastAutumn_RebelIntercept_LeadBatchRevealed>[Kingdom Radio] Logistics receipt exposed batch checksum: {0} (4-digit periodic key: {1}).</LastAutumn_RebelIntercept_LeadBatchRevealed>
-  <LastAutumn_RebelIntercept_LeadDocsCopied>[Paperwork Copy] Covertly copied 3 classified codes from Kingdom appendix: 0308, 1440, 2045.</LastAutumn_RebelIntercept_LeadDocsCopied>
+  <LastAutumn_RebelIntercept_LeadDocsCopied>Appendix copied. Check for fresh papers in two days.</LastAutumn_RebelIntercept_LeadDocsCopied>
   <LastAutumn_RebelIntercept_LeadCh02Band>[Band Intel] CH-02 logistics traffic usually operates at 14.0–15.0 MHz in RTTY mode.</LastAutumn_RebelIntercept_LeadCh02Band>
-  <LastAutumn_RebelIntercept_LeadFormatAnchor>[Format Habit] Routine Kingdom logistics dispatches typically open with 0104 (RAE-07) and end with 3099 (OVER).</LastAutumn_RebelIntercept_LeadFormatAnchor>
-  <LastAutumn_RebelIntercept_LeadKingdomTip>[Dual Radio] Open "Logistics" on the Kingdom Radio to check current batch keys or covertly copy codebook pages.</LastAutumn_RebelIntercept_LeadKingdomTip>
+  <LastAutumn_RebelIntercept_LeadKingdomTip>Kingdom Radio logistics can confirm a stop or schedule or copy a new appendix at a risk.</LastAutumn_RebelIntercept_LeadKingdomTip>
 
-  <LastAutumn_RebelIntercept_CodebookTitle>Kingdom Codebook</LastAutumn_RebelIntercept_CodebookTitle>
-  <LastAutumn_RebelIntercept_CodebookProgress>{0}/{1} known</LastAutumn_RebelIntercept_CodebookProgress>
-  <LastAutumn_RebelIntercept_CodebookDesc>4-digit military codebook. Click any known entry during decryption to set it as your crib.</LastAutumn_RebelIntercept_CodebookDesc>
-  <LastAutumn_RebelIntercept_CodebookUnknown>[Unlisted]</LastAutumn_RebelIntercept_CodebookUnknown>
+  <LastAutumn_RebelIntercept_CodebookTitle>Field notes</LastAutumn_RebelIntercept_CodebookTitle>
+  <LastAutumn_RebelIntercept_CodebookProgress>{0} known</LastAutumn_RebelIntercept_CodebookProgress>
+  <LastAutumn_RebelIntercept_CodebookDesc>Select a term to try it. Hover for its source.</LastAutumn_RebelIntercept_CodebookDesc>
   <LastAutumn_RebelIntercept_BackToRebelRadio>← Return to Rebel Radio</LastAutumn_RebelIntercept_BackToRebelRadio>
 
   <!-- Kingdom Military Codebook entries -->

@@ -32,14 +32,12 @@ public readonly struct KingdomCodebookEntry
 
 public readonly struct CodebookLookupResult
 {
-    public readonly bool IsValid;
     public readonly bool IsKnown;
     public readonly string Code;
     public readonly string DisplayLabel;
 
-    public CodebookLookupResult(bool isValid, bool isKnown, string code, string displayLabel)
+    public CodebookLookupResult(bool isKnown, string code, string displayLabel)
     {
-        IsValid = isValid;
         IsKnown = isKnown;
         Code = code;
         DisplayLabel = displayLabel;
@@ -68,7 +66,6 @@ public sealed partial class InterceptMessage : IExposable
     public float TargetFrequency => targetFrequency;
     public InterceptDemodMode TargetMode => targetMode;
     public string Key4 => key4;
-    public string BatchRefCode => "K-" + key4;
     public string DtgStamp => dtgStamp;
     public IReadOnlyList<string> PlainGroups => plainGroups;
     public IReadOnlyList<string> CipherGroups => cipherGroups;
@@ -306,72 +303,9 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
 
     public CodebookLookupResult LookupCode(string code)
     {
-        if (code.NullOrEmpty() || !CodebookByCode.TryGetValue(code, out KingdomCodebookEntry entry))
-            return new CodebookLookupResult(false, false, code, "LastAutumn_RebelIntercept_InvalidCode".Translate());
-
-        bool known = entry.DefaultKnown || (unlockedCodes != null && unlockedCodes.Contains(code));
-        string label = known
-            ? entry.Label
-            : "LastAutumn_RebelIntercept_UnknownValidCode".Translate(code).ToString();
-        return new CodebookLookupResult(true, known, code, label);
-    }
-
-    public bool UnlockCode(string code)
-    {
-        if (code.NullOrEmpty() || !CodebookByCode.TryGetValue(code, out KingdomCodebookEntry entry) || entry.DefaultKnown)
-            return false;
-        unlockedCodes ??= new HashSet<string>(StringComparer.Ordinal);
-        return unlockedCodes.Add(code);
-    }
-
-    /// <summary>
-    /// Kingdom Radio action: query current logistics manifest. Reveals the real K-XXXX batch key for the active CH-02 intercept.
-    /// </summary>
-    public bool TryQueryKingdomLogisticsManifest(out string batchRefCode, out bool hasUnsolvedIntercept)
-    {
-        InterceptMessage msg = packets.FindLast(p => p.channel == 2 && !p.Solved && (p.Captured || p.Remaining > 0));
-        if (msg != null && !msg.Solved)
-        {
-            msg.MarkBatchClueRevealed();
-            batchRefCode = msg.BatchRefCode;
-            hasUnsolvedIntercept = true;
-            return true;
-        }
-
-        batchRefCode = msg?.BatchRefCode ?? "K-0000";
-        hasUnsolvedIntercept = false;
-        return false;
-    }
-
-    /// <summary>
-    /// Kingdom Radio action: secretly copy classified codebook appendix pages during paperwork check.
-    /// Costs concealment and permanently unlocks 3 classified codes in the Kingdom Codebook.
-    /// </summary>
-    public bool TryCopyKingdomCodebookAppendix(out List<string> newlyUnlocked)
-    {
-        newlyUnlocked = new List<string>();
-        if (kingdomDocsCopied)
-            return false;
-
-        kingdomDocsCopied = true;
-        DrainConcealment(CopyKingdomDocsConcealmentPenalty);
-        for (int i = 0; i < KingdomDocUnlockedCodes.Length; i++)
-        {
-            string code = KingdomDocUnlockedCodes[i];
-            if (UnlockCode(code))
-                newlyUnlocked.Add(code);
-        }
-        return true;
-    }
-
-    public void ResetKingdomDocsCopiedForDebug()
-    {
-        kingdomDocsCopied = false;
-        if (unlockedCodes != null)
-        {
-            for (int i = 0; i < KingdomDocUnlockedCodes.Length; i++)
-                unlockedCodes.Remove(KingdomDocUnlockedCodes[i]);
-        }
+        if (!IsCodeKnown(code))
+            return new CodebookLookupResult(false, code, "LastAutumn_RebelIntercept_InvalidCode".Translate());
+        return new CodebookLookupResult(true, code, CodebookByCode[code].Label);
     }
 
     public static void DrainConcealment(float amount)
@@ -406,6 +340,9 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         Scribe_Collections.Look(ref packets, "packets", LookMode.Deep);
         packets ??= new List<InterceptMessage>();
         Scribe_Collections.Look(ref unlockedCodes, "unlockedCodes", LookMode.Value);
+        Scribe_Values.Look(ref nextAppendix, "nextAppendix");
+        Scribe_Collections.Look(ref sources, "codeSources", LookMode.Deep);
+        sources ??= new List<SignalSource>();
         Scribe_Values.Look(ref kingdomDocsCopied, "kingdomDocsCopied", false);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)

@@ -118,6 +118,7 @@ public sealed class QuestPart_BlindSpotRelay : QuestPartActivable
 
         if (quest?.State == QuestState.Ongoing)
         {
+            Current.Game?.GetComponent<LastAutumnRebelIntel>()?.ReadDocument("Relay", 2);
             Find.LetterStack?.ReceiveLetter(
                 "LastAutumn_BlindSpotRelaySuccessLabel".Translate(),
                 "LastAutumn_BlindSpotRelaySuccessText".Translate(),

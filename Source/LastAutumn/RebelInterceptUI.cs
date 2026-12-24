@@ -107,6 +107,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         }
 
         InterceptMessage msg = selected;
+        if (msg.channel == 2 && !intel.IsCodeKnown(msg.crib)) msg.crib = "";
         if (msg.Solved)
             stage = InterceptStage.Result;
         else if (msg.Captured)
@@ -444,6 +445,8 @@ public sealed partial class Dialog_RebelIntercept : Window
 
     private string BuildLiveDemodStream(InterceptMessage msg, float dist, bool modeMatched)
     {
+        if (currentCarrierLocked && msg.channel == 7)
+            return $"[LOCK {msg.TargetMode}]   A // ...   B // ...   {captureProgress:P0}";
         if (currentCarrierLocked)
             return $"[LOCK {msg.TargetMode}] {string.Join("  ", msg.CipherGroups)}  // AR";
 
@@ -757,7 +760,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = TextWarningColor;
-        string rawHeader = $"[RAE-07] DTG {msg.DtgStamp}   GRP 05   IND LOG-{msg.InterceptId:000}   MODE:{msg.TargetMode}";
+        string rawHeader = $"[LOG] DTG {msg.DtgStamp}   GRP 05   IND LOG-{msg.InterceptId:000}   MODE:{msg.TargetMode}";
         Widgets.Label(new Rect(hi.x, hi.y, hi.width * 0.68f, 18f), rawHeader);
 
         Text.Anchor = TextAnchor.MiddleRight;
@@ -770,7 +773,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         curY = headerBox.yMax + 10f;
 
         // 5 Cipher Group Cards
-        float cardH = 102f;
+        float cardH = 116f;
         const float cardGap = 6f;
         float cardW = (inner.width - cardGap * (InterceptMessage.GroupCount - 1)) / InterceptMessage.GroupCount;
         bool hasFullKey = keyInput.Length == InterceptMessage.GroupLength;
@@ -791,20 +794,12 @@ public sealed partial class Dialog_RebelIntercept : Window
             if (hasFullKey)
             {
                 CodebookLookupResult lk = intel.LookupCode(decodedGroup);
-                if (lk.IsValid && lk.IsKnown)
+                if (lk.IsKnown)
                 {
                     bg = SuccessBgTint;
                     border = isSelected ? ActiveBlueColor : TextSuccessColor;
                     decColor = TextSuccessColor;
                     statusColor = TextSuccessColor;
-                    statusLabel = lk.DisplayLabel;
-                }
-                else if (lk.IsValid)
-                {
-                    bg = BlueBgTint;
-                    border = ActiveBlueColor;
-                    decColor = ActiveBlueColor;
-                    statusColor = ActiveBlueColor;
                     statusLabel = lk.DisplayLabel;
                 }
                 else
@@ -840,7 +835,7 @@ public sealed partial class Dialog_RebelIntercept : Window
 
             Text.Font = GameFont.Tiny;
             GUI.color = statusColor;
-            Widgets.Label(new Rect(cardRect.x + 3f, cardRect.y + 74f, cardRect.width - 6f, 22f), statusLabel);
+            Widgets.Label(new Rect(cardRect.x + 3f, cardRect.y + 74f, cardRect.width - 6f, 39f), statusLabel);
 
             if (Widgets.ButtonInvisible(cardRect))
             {
@@ -864,7 +859,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         // Utility buttons row
         float utilH = 28f;
         float backW = 112f;
-        float hintW = 190f;
+        float hintW = 235f;
 
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
@@ -876,12 +871,10 @@ public sealed partial class Dialog_RebelIntercept : Window
             return;
         }
 
-        if (Widgets.ButtonText(new Rect(inner.x + backW + 8f, curY, hintW, utilH), "LastAutumn_RebelIntercept_HintButton".Translate()))
+        if (Widgets.ButtonText(new Rect(inner.x + backW + 8f, curY, hintW, utilH), HintButton(msg)))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
-            LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.HintConcealmentPenalty);
-            feedbackIsError = false;
-            feedbackText = "LastAutumn_RebelIntercept_HintBasic".Translate();
+            ShowHint(msg);
         }
         curY += utilH + 8f;
 
@@ -923,7 +916,8 @@ public sealed partial class Dialog_RebelIntercept : Window
 
         // Crib selector dropdown button
         CodebookLookupResult currentCrib = intel.LookupCode(selectedCribCode);
-        string pickerLabel = $"{selectedCribCode} · {currentCrib.DisplayLabel}  →  #{selectedCribPos + 1}";
+        string pickerLabel = currentCrib.IsKnown ? $"{selectedCribCode} · {currentCrib.DisplayLabel}" : T("PickCode");
+        if (selectedCribPos >= 0) pickerLabel += $" → #{selectedCribPos + 1}";
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
         if (Widgets.ButtonText(new Rect(inner.x, y, inner.width, 28f), pickerLabel))
@@ -946,23 +940,24 @@ public sealed partial class Dialog_RebelIntercept : Window
         y += 36f;
 
         // Derived key box + Apply button
-        string derived = InterceptMessage.DeriveKeyFromCrib(msg.CipherGroups[selectedCribPos], selectedCribCode);
+        bool ready = currentCrib.IsKnown && selectedCribPos >= 0 && selectedCribPos < msg.CipherGroups.Count;
+        string derived = ready ? InterceptMessage.DeriveKeyFromCrib(msg.CipherGroups[selectedCribPos], selectedCribCode) : "----";
         Rect derivedRect = new Rect(inner.x, y, inner.width, 32f);
         Widgets.DrawBoxSolidWithOutline(derivedRect, PanelBgColor, SubBorderColor);
 
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = TextMutedColor;
-        Widgets.Label(new Rect(derivedRect.x + 8f, derivedRect.y, 125f, derivedRect.height), "LastAutumn_RebelIntercept_DerivedKeyLabel".Translate());
+        Widgets.Label(new Rect(derivedRect.x + 8f, derivedRect.y, derivedRect.width - 180f, derivedRect.height), "LastAutumn_RebelIntercept_DerivedKeyLabel".Translate());
 
         Text.Font = GameFont.Medium;
         Text.Anchor = TextAnchor.MiddleCenter;
         GUI.color = TextWarningColor;
-        Widgets.Label(new Rect(derivedRect.x + 128f, derivedRect.y, 76f, derivedRect.height), derived);
+        Widgets.Label(new Rect(derivedRect.xMax - 168f, derivedRect.y, 76f, derivedRect.height), derived);
 
         Text.Font = GameFont.Small;
         GUI.color = TextSuccessColor;
-        if (Widgets.ButtonText(new Rect(derivedRect.xMax - 86f, derivedRect.y + 3f, 82f, derivedRect.height - 6f), "LastAutumn_RebelIntercept_ApplyKeyButton".Translate()))
+        if (ready && Widgets.ButtonText(new Rect(derivedRect.xMax - 86f, derivedRect.y + 3f, 82f, derivedRect.height - 6f), "LastAutumn_RebelIntercept_ApplyKeyButton".Translate()))
         {
             keyInput = derived;
             feedbackText = null;
@@ -1012,6 +1007,12 @@ public sealed partial class Dialog_RebelIntercept : Window
 
     private void TrySubmitKey(InterceptMessage msg)
     {
+        if (keyInput.Length != 4)
+        {
+            feedbackIsError = true;
+            feedbackText = T("Incomplete");
+            return;
+        }
         if (msg.MatchesKey(keyInput))
         {
             ArchiveIntercept(msg);
@@ -1036,7 +1037,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = TextSuccessColor;
         Widgets.Label(new Rect(inner.x, y, inner.width * 0.65f, 28f), "LastAutumn_RebelIntercept_ResultTitle".Translate());
 
-        string badgeText = "LastAutumn_RebelIntercept_ResultBadgeManual".Translate(msg.RewardIntel);
+        string badgeText = "LastAutumn_RebelIntercept_ResultBadgeManual".Translate(msg.credited);
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleRight;
         GUI.color = TextWarningColor;
@@ -1070,10 +1071,10 @@ public sealed partial class Dialog_RebelIntercept : Window
 
         var leads = new List<(string text, Color border, Color fg)>(5);
 
-        if (msg.BatchClueRevealed && !msg.Solved)
+        if (msg.BatchClueRevealed && msg.Captured && !msg.Solved)
         {
             leads.Add((
-                "LastAutumn_RebelIntercept_LeadBatchRevealed".Translate(msg.BatchRefCode, msg.Key4),
+                intel.Manifest(msg),
                 TextWarningColor,
                 TextWarningColor));
         }
@@ -1091,18 +1092,15 @@ public sealed partial class Dialog_RebelIntercept : Window
             SubBorderColor,
             TextNormalColor));
 
-        leads.Add((
-            msg.channel!=2 ? T("Brief"+msg.channel) : "LastAutumn_RebelIntercept_LeadFormatAnchor".Translate(),
-            SubBorderColor,
-            TextNormalColor));
-
-        if ((msg.channel==2 && !msg.BatchClueRevealed) || !intel.KingdomDocsCopied)
+        if (msg.Captured && !msg.Solved)
         {
-            leads.Add((
-                "LastAutumn_RebelIntercept_LeadKingdomTip".Translate(),
-                ActiveBlueColor,
-                TextMutedColor));
+            string clue = msg.channel != 2 ? T("Brief" + msg.channel)
+                : msg.routeSlip ? "LastAutumn_RouteForm".Translate(msg.SitePosition + 1).ToString()
+                : "LastAutumn_DispatchForm".Translate(msg.OrderPosition + 1).ToString();
+            leads.Add((clue, SubBorderColor, TextNormalColor));
+            if (msg.hintUsed) leads.Add((HintText(msg), ActiveBlueColor, TextWarningColor));
         }
+        leads.Add((T("RebelIntercept_LeadKingdomTip"), ActiveBlueColor, TextMutedColor));
 
         Rect viewRect = new Rect(inner.x, inner.y + 30f, inner.width, Mathf.Max(40f, inner.yMax - (inner.y + 30f)));
         float contentW = viewRect.width - 16f;
@@ -1146,12 +1144,12 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = TextMutedColor;
         Widgets.Label(
             new Rect(inner.x + inner.width * 0.65f, inner.y, inner.width * 0.35f, 22f),
-            "LastAutumn_RebelIntercept_CodebookProgress".Translate(intel.KnownCodeCount, LastAutumnRebelIntel.AllCodebookEntries.Length));
+            "LastAutumn_RebelIntercept_CodebookProgress".Translate(intel.KnownCodeCount));
         Widgets.DrawBoxSolid(new Rect(inner.x, inner.y + 24f, inner.width, 1f), SubBorderColor);
 
         Text.Anchor = TextAnchor.UpperLeft;
         GUI.color = TextMutedColor;
-        Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, 28f), selected?.channel==2 ? "LastAutumn_RebelIntercept_CodebookDesc".Translate().ToString().ToString() : T("BookHelp"));
+        Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, 28f), selected == null ? T("BookHelp") : selected.channel == 2 && stage == InterceptStage.Decrypt ? T("RebelIntercept_CodebookDesc") : T("SourceHelp"));
 
         Rect viewRect = new Rect(inner.x, inner.y + 58f, inner.width, Mathf.Max(60f, inner.yMax - (inner.y + 58f)));
         const int cols = 2;
@@ -1159,43 +1157,34 @@ public sealed partial class Dialog_RebelIntercept : Window
         const float cellH = 26f;
         float contentW = viewRect.width - 16f;
         float cellW = (contentW - cellGap) / cols;
-        int rows = Mathf.CeilToInt(LastAutumnRebelIntel.AllCodebookEntries.Length / (float)cols);
+        int rows = Mathf.CeilToInt(intel.KnownCodeCount / (float)cols);
         float totalH = rows * (cellH + cellGap);
 
         Rect contentRect = new Rect(0f, 0f, contentW, Mathf.Max(viewRect.height, totalH));
         Widgets.BeginScrollView(viewRect, ref codebookScroll, contentRect);
 
-        for (int i = 0; i < LastAutumnRebelIntel.AllCodebookEntries.Length; i++)
+        int visible = 0;
+        bool canPick = selected?.channel == 2 && stage == InterceptStage.Decrypt;
+        foreach (var entry in LastAutumnRebelIntel.AllCodebookEntries)
         {
-            KingdomCodebookEntry entry = LastAutumnRebelIntel.AllCodebookEntries[i];
-            bool known = intel.IsCodeKnown(entry.Code);
-            int row = i / cols;
-            int col = i % cols;
+            if (!intel.IsCodeKnown(entry.Code)) continue;
+            int row = visible / cols, col = visible % cols;
+            visible++;
             Rect cell = new Rect(col * (cellW + cellGap), row * (cellH + cellGap), cellW, cellH);
-
-            bool selectedAsCrib = known && selected != null && stage == InterceptStage.Decrypt && (selected.channel==7 ? selected.guesses[selected.focus] : selectedCribCode) == entry.Code;
-            Widgets.DrawBoxSolidWithOutline(
-                cell,
-                known ? DeepBoxBgColor : new Color(0.025f, 0.032f, 0.038f, 0.65f),
-                selectedAsCrib ? ActiveBlueColor : SubBorderColor);
-
-            if (known && selected != null && stage == InterceptStage.Decrypt)
-                Widgets.DrawHighlightIfMouseover(cell);
-
+            Widgets.DrawBoxSolidWithOutline(cell, DeepBoxBgColor,
+                canPick && selectedCribCode == entry.Code ? ActiveBlueColor : SubBorderColor);
             Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleLeft;
-            GUI.color = known ? TextWarningColor : TextMutedColor;
-            Widgets.Label(new Rect(cell.x + 6f, cell.y, 38f, cell.height), entry.Code);
-
-            Text.Anchor = TextAnchor.MiddleRight;
-            GUI.color = known ? TextNormalColor : TextMutedColor;
-            string text = known ? entry.Label : "LastAutumn_RebelIntercept_CodebookUnknown".Translate().ToString();
-            Widgets.Label(new Rect(cell.x + 42f, cell.y, cell.width - 48f, cell.height), text);
-
-            if (known && selected != null && stage == InterceptStage.Decrypt && Widgets.ButtonInvisible(cell))
+            Line(new Rect(cell.x+5, cell.y, 38, cell.height), entry.Code, TextWarningColor);
+            string label = entry.Label;
+            if (selected == null) label += " · " + intel.Provenance(entry.Code);
+            Line(new Rect(cell.x+43, cell.y, cell.width-48, cell.height), label.Truncate(cell.width-48),
+                TextNormalColor, TextAnchor.MiddleRight);
+            TooltipHandler.TipRegion(cell, entry.Code + " " + entry.Label + "\n" + intel.Provenance(entry.Code));
+            if (!canPick) continue;
+            Widgets.DrawHighlightIfMouseover(cell);
+            if (Widgets.ButtonInvisible(cell))
             {
-                if (selected.channel==7) Fill(selected,selected.focus,entry.Code);
-                else selectedCribCode = entry.Code;
+                selectedCribCode = entry.Code;
                 SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
             }
         }

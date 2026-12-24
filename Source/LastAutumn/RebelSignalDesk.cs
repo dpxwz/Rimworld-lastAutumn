@@ -59,9 +59,10 @@ public sealed partial class Dialog_RebelIntercept
                 if(LastAutumnRebelIntel.Tab(p)!=tab) continue;
                 Color c=p.channel==7?TextRedColor:p.channel==5?TextWarningColor:TextSuccessColor;
                 Widgets.DrawBoxSolidWithOutline(new Rect(0,y,width,74),PanelBgColor,SubBorderColor);
-                Line(new Rect(12,y+5,width-220,29),$"{p.Name}   #{p.InterceptId:000}    {T("Tier"+p.channel)}    +{p.RewardIntel} INTEL",c);
+                string reward = p.Solved ? $"+{p.credited} INTEL" : "LastAutumn_RewardCap".Translate(p.RewardIntel).ToString();
+                Line(new Rect(12,y+5,width-220,29),$"{p.Name}   #{p.InterceptId:000}    {T("Tier"+p.channel)}    {reward}",c);
                 string sub=tab==0?p.Band+"   "+T("Left")+p.Remaining.ToStringTicksToPeriod():
-                    tab==1?$"DTG {p.DtgStamp}   {p.Band}":InterceptMessage.Label(p.PlainGroups[1])+"   "+p.Summary;
+                    tab==1?$"DTG {p.DtgStamp}   {p.Band}":intel.ReportStatus(p)+"   "+intel.Report(p);
                 Text.Font=GameFont.Tiny;
                 Line(new Rect(12,y+33,width-220,38),sub,TextNormalColor);
                 Text.Font=GameFont.Small;
@@ -79,7 +80,7 @@ public sealed partial class Dialog_RebelIntercept
             }
         }
         Line(new Rect(r.x,r.yMax-34,r.width,32),
-            $"{T("Desk1")} {intel.Count(1)}/5      {T("Desk3")} {intel.KnownCodeCount}/{LastAutumnRebelIntel.AllCodebookEntries.Length}      "+
+            $"{T("Desk1")} {intel.Count(1)}/5      {T("Desk3")} {intel.KnownCodeCount}      "+
             "LastAutumn_RebelIntercept_DecryptedCount".Translate(intel.TotalDecryptedCount),TextMutedColor);
     }
 
@@ -93,28 +94,27 @@ public sealed partial class Dialog_RebelIntercept
             Line(new Rect(r.x+8,y,r.width-16,h),text,color);
             y+=h;
         }
-        Row(p.channel==2?$"IND LOG-{p.InterceptId:000}   |   KEY: {p.Key4}   |   BATCH: {p.BatchRefCode}":Header(p),TextMutedColor,22);
+        Row($"{p.ChannelCode}  #{p.InterceptId:000}   DTG {p.DtgStamp}    {intel.ReportStatus(p)}",TextSuccessColor,22);
         string TranslateRow(IReadOnlyList<string> codes)
         {
-            var words=new List<string>();
-            foreach(string k in codes) words.Add($"[{k} {intel.LookupCode(k).DisplayLabel}]");
-            return string.Join(" → ",words);
+            var words = new List<string>();
+            foreach (string k in codes) words.Add($"[{k} {intel.ReadGroup(k)}]");
+            return string.Join("  ",words);
         }
-        Row((p.channel==7?"A  ":"")+TranslateRow(p.PlainGroups),TextSuccessColor,44);
-        if(p.channel==7) Row("B  "+TranslateRow(p.second),TextWarningColor,44);
-        Row(T(p.channel==2?"RebelIntercept_ResultManualNote":"Filed"),TextNormalColor,30);
+        Row((p.channel==7?"A  ":"")+TranslateRow(p.PlainGroups),TextNormalColor,52);
+        if(p.channel==7) Row("B  "+TranslateRow(p.second),TextNormalColor,52);
         y=r.y+155;
         Text.Font=GameFont.Small;
-        Row(T("ReportTitle")+InterceptMessage.Label(p.PlainGroups[1]),TextWarningColor,28);
-        Row(p.Summary,TextNormalColor,66);
-        Row(T("Added")+(string.IsNullOrEmpty(p.learned)?"—":p.learned),TextSuccessColor,30);
+        Row(T("ReportTitle"),TextWarningColor,28);
+        Row(intel.Report(p),TextNormalColor,60);
+        Row(T("ReportNote"),TextMutedColor,56);
         Row(T("NextWave")+intel.Next.ToStringTicksToPeriod(),TextMutedColor,30);
         if(Widgets.ButtonText(new Rect(r.x,y,220,32),T("Overview"))) ReturnToList();
     }
 
     private static string Header(InterceptMessage p) => p.channel==5 ?
         $"[ART-03] DTG {p.DtgStamp}  GRP 05  IND RTR-II  MODE:CW" :
-        $"[INT-99] DTG {p.DtgStamp}  GRP 05x2  IND V-99 (DUPLICATE!)";
+        $"[INT-99] DTG {p.DtgStamp}  GRP 05x2  IND V-99";
 
     private void DrawBoard(Rect rect,InterceptMessage p)
     {
@@ -133,15 +133,31 @@ public sealed partial class Dialog_RebelIntercept
             stage=InterceptStage.Spectrum;
             captureProgress=0;
         }
-        if(Widgets.ButtonText(new Rect(r.x+132,y,176,28),T("RebelIntercept_HintButton")))
-        {
-            LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.HintConcealmentPenalty);
-            feedbackIsError=false;
-            feedbackText=p.channel==5?T("Hint5")+" "+string.Join("-",p.targets)+"  "+Pairs(p.wiring):T("Hint7")+" "+string.Join(" / ",p.PlainGroups);
-        }
+        if(Widgets.ButtonText(new Rect(r.x+132,y,240,28),HintButton(p))) ShowHint(p);
         if(!string.IsNullOrEmpty(feedbackText))
             Line(new Rect(r.x,y+31,r.width,40),feedbackText,feedbackIsError?TextRedColor:TextSuccessColor);
         Text.Font=GameFont.Small;
+    }
+
+    private static string HintButton(InterceptMessage p) => T(p.hintUsed ? "ReviewHint" : "RebelIntercept_HintButton");
+
+    private static string HintText(InterceptMessage p)
+    {
+        if (p.channel == 2 && p.routeSlip)
+            return T(p.Site == "8119" || p.Site == "8120" || p.Site == "0740" || p.Site == "0619" ? "RouteStation" : "RouteField");
+        if (p.channel == 2)
+            return T(p.Order == "8123" || p.Order == "8124" ? "NightShift" : "DayShift");
+        if (p.channel == 5)
+            return "LastAutumn_Hint5".Translate(p.targets[0] + p.targets[1] + p.targets[2]);
+        return "LastAutumn_Hint7".Translate(p.CipherGroups[2]);
+    }
+
+    private void ShowHint(InterceptMessage p)
+    {
+        if (!p.hintUsed) LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.HintConcealmentPenalty);
+        p.hintUsed = true;
+        feedbackIsError = false;
+        feedbackText = HintText(p);
     }
 
     private void ArchiveIntercept(InterceptMessage p)
@@ -173,29 +189,26 @@ public sealed partial class Dialog_RebelIntercept
         return result;
     }
 
-    private static bool Linked(string links,string pair)
-    {
-        int i=links.IndexOf(pair[0]);
-        return i>=0 && links[i^1]==pair[1];
-    }
-
     private void DrawRotors(Rect r,InterceptMessage p)
     {
         float w=r.width/5;
-        bool ok=p.links.Length==4;
         for(int i=0;i<5;i++)
         {
-            bool dial=i<3;
-            string pair=dial?"":p.wiring.Substring((i-3)*2,2);
-            bool match=dial?p.wheels[i]==p.targets[i]:Linked(p.links,pair);
-            ok &= match;
-            float x=r.x+w*i;
-            var c=match?TextSuccessColor:dial?TextRedColor:TextWarningColor;
-            Widgets.DrawBoxSolidWithOutline(new Rect(x,r.y,w-4,78),DeepBoxBgColor,c);
+            float x=r.x+i*w;
+            Widgets.DrawBoxSolidWithOutline(new Rect(x,r.y,w-4,78),DeepBoxBgColor,SubBorderColor);
             void Card(int dy,string str,Color col) => Line(new Rect(x+2,r.y+dy,w-8,23),str,col,TextAnchor.MiddleCenter);
-            Card(1,$"#{i+1}  {T("Tape")} {p.CipherGroups[i]}",TextMutedColor);
-            Card(25,match?p.PlainGroups[i]:dial?(p.wheels[i]<p.targets[i]?"▲":"▼")+new[]{" II"," I"," III"}[i]:Pairs(pair),c);
-            Card(49,match?IntelTracker.LookupCode(p.PlainGroups[i]).DisplayLabel:T(dial?"Bad":"Offset"),c);
+            Card(1,$"{T("Tape")} {p.CipherGroups[i]}",TextMutedColor);
+            if (i < 3)
+            {
+                Card(25,new[]{"II + I","I + III","III + II"}[i],ActiveBlueColor);
+                Card(49,(p.targets[i] + p.targets[(i+1)%3]).ToString(),TextNormalColor);
+            }
+            else
+            {
+                int a = p.wiring[2*(i-3)] - '0', other = p.wiring[2*(i-3)+1] - '0';
+                Card(25,T("WireSum") + (a+other),TextWarningColor);
+                Card(49,T("WireGap") + Math.Abs(a-other),TextNormalColor);
+            }
         }
         float y=r.y+84;
         float half=(r.width-10)/2;
@@ -232,7 +245,7 @@ public sealed partial class Dialog_RebelIntercept
             {
                 int n=p.candidates[i];
                 int[] digits={n/100,n/10%10,n%10};
-                GUI.color=p.wheels[0]*100+p.wheels[1]*10+p.wheels[2]==n?TextSuccessColor:Color.white;
+                GUI.color=p.wheels[0]*100+p.wheels[1]*10+p.wheels[2]==n?ActiveBlueColor:Color.white;
                 if(Widgets.ButtonText(new Rect(r.x+10+i*(half-16)/3,y+193,(half-22)/3,30),string.Join(" - ",digits)))
                     p.wheels=new List<int>(digits);
                 GUI.color=Color.white;
@@ -249,7 +262,7 @@ public sealed partial class Dialog_RebelIntercept
             {
                 if(index>=0) {p.links=p.links.Remove(index/2*2,2);p.socket=-1;}
                 else if(p.socket==i) p.socket=-1;
-                else if(p.socket<0 && p.links.Length<6) p.socket=i;
+                else if(p.socket<0 && p.links.Length<4) p.socket=i;
                 else if(p.socket>=0) {p.links+=p.socket.ToString()+i;p.socket=-1;}
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
@@ -257,61 +270,47 @@ public sealed partial class Dialog_RebelIntercept
         }
         Widgets.DrawBoxSolidWithOutline(new Rect(b+5,y+174,half-10,56),PanelBgColor,SubBorderColor);
         Line(new Rect(b+9,y+176,half-123,50),p.links==""?T("NoWires"):Pairs(p.links),TextWarningColor);
-        if(Widgets.ButtonText(new Rect(r.xMax-110,y+185,100,34),T("Submit5"))) Finish(p,ok);
+        if(Widgets.ButtonText(new Rect(r.xMax-110,y+185,100,34),T("Submit5"))) Finish(p,p.RotorsMatch());
     }
 
-    private static void Fill(InterceptMessage p,int slot,string value)
+    private void DrawTwin(Rect r, InterceptMessage p)
     {
-        int i=slot%5;
-        p.guesses[slot]=value;
-        bool a=slot<5;
-        p.guesses[a?i+5:i]=value==(a?p.PlainGroups[i]:p.second[i])?(a?p.second[i]:p.PlainGroups[i]):"";
-    }
-
-    private void DrawTwin(Rect r,InterceptMessage p)
-    {
-        Line(new Rect(r.x,r.y,r.width*.48f,29),T("Venona"),TextRedColor);
-        Line(new Rect(r.x+r.width*.48f,r.y,r.width*.52f,29),T("TwinHelp"),TextMutedColor,TextAnchor.MiddleRight);
-        float w=r.width/5;
-        bool ok=true;
-        for(int i=0;i<5;i++)
+        float w = (r.width-60) / 5;
+        for (int row = 0; row < 2; row++)
         {
-            float x=r.x+i*w;
-            bool done=p.guesses[i]==p.PlainGroups[i] && p.guesses[i+5]==p.second[i];
-            ok &= done;
-            Widgets.DrawBoxSolidWithOutline(new Rect(x,r.y+32,w-4,200),done?SuccessBgTint:DeepBoxBgColor,done?TextSuccessColor:SubBorderColor);
-            Line(new Rect(x,r.y+33,w-4,20),T("Column")+(i+1)+(done?" ✓":""),done?TextSuccessColor:TextNormalColor,TextAnchor.MiddleCenter);
-            for(int j=0;j<2;j++)
+            float y = r.y + row * 119;
+            Color color = row == 0 ? ActiveBlueColor : TextWarningColor;
+            Line(new Rect(r.x, y, 30, 105), (row == 0 ? "A" : "B") + "\n" + p.seams[row*6], color, TextAnchor.MiddleCenter);
+            Line(new Rect(r.xMax-30, y, 30, 105), p.seams[row*6+5].ToString(), color, TextAnchor.MiddleCenter);
+            for (int col = 0; col < 5; col++)
             {
-                int slot=i+5*j;
-                float y=r.y+54+j*87;
-                Color c=j==0?ActiveBlueColor:TextWarningColor;
-                Line(new Rect(x+6,y,w-12,20),T("Tape")+(j==0?" A  "+p.CipherGroups[i]:" B  "+p.tape[i]),c);
-                Rect field=new Rect(x+6,y+21,w-16,28);
-                if(Event.current.type==EventType.MouseDown && field.Contains(Event.current.mousePosition)) p.focus=slot;
-                if(p.focus==slot) Widgets.DrawBoxSolid(field.ExpandedBy(2),c);
-                if(j==1) Widgets.DrawBoxSolid(new Rect(x+5,y-3,w-14,1),SubBorderColor);
-                string old=p.guesses[slot];
-                string v=SanitizeDigits(Widgets.TextField(field,old),4);
-                if(old!=v) {p.focus=slot;Fill(p,slot,v);}
-                var lookup=IntelTracker.LookupCode(v);
-                Line(new Rect(x+4,y+51,w-10,35),v.Length<4?T("Probe"):lookup.DisplayLabel,
-                    v.Length<4?TextMutedColor:done?TextSuccessColor:lookup.IsValid?TextWarningColor:TextRedColor,TextAnchor.MiddleCenter);
+                int slot = row * 5 + col, tile = p.strips[slot], offset = row * 6 + tile;
+                Rect box = new Rect(r.x+30+col*w, y, w-4, 108);
+                Widgets.DrawBoxSolidWithOutline(box, slot == p.focus ? BlueBgTint : DeepBoxBgColor,
+                    slot == p.focus ? TextSuccessColor : SubBorderColor, 2);
+                void Stamp(float dy, string label, Color ink) =>
+                    Line(new Rect(box.x, box.y+dy, box.width, 28),label,ink,TextAnchor.MiddleCenter);
+                Stamp(row == 0 ? 6 : 74, row == 0 ? p.CipherGroups[tile] : p.tape[tile], TextMutedColor);
+                Text.Font = GameFont.Small;
+                Stamp(39, $"{p.seams[offset]}   —   {p.seams[offset+1]}",color);
+                Stamp(row == 0 ? 74 : 6, $"[ {p.seams[12+tile]} ]",TextNormalColor);
+                Text.Font = GameFont.Tiny;
+                Widgets.DrawHighlightIfMouseover(box);
+                if (Widgets.ButtonInvisible(box))
+                {
+                    if (p.focus >= 0 && p.focus/5 == row)
+                    {
+                        int old = p.strips[p.focus];
+                        p.strips[p.focus] = tile;
+                        p.strips[slot] = old;
+                        p.focus = -1;
+                    }
+                    else p.focus = slot;
+                    feedbackText = null;
+                }
             }
         }
-        Line(new Rect(r.x,r.y+234,170,26),T("Quick"),TextMutedColor);
-        var refs=new List<string>{"0215","5502","1440","0308","1024","0619","1299","4017","3099"};
-        foreach(string k in new[]{p.second[1],p.second[2],p.PlainGroups[3]})
-            if(!refs.Contains(k)) refs.Add(k);
-        float cell=(r.width-148)/4;
-        for(int i=0;i<refs.Count;i++)
-        {
-            string code=refs[i];
-            var clue=new Rect(r.x+(i%4)*cell,r.y+260+(i/4)*24,cell-3,23);
-            string label=code+" "+IntelTracker.LookupCode(code).DisplayLabel;
-            TooltipHandler.TipRegion(clue,label);
-            if(Widgets.ButtonText(clue,label.Truncate(clue.width-8))) Fill(p,p.focus,code);
-        }
-        if(Widgets.ButtonText(new Rect(r.xMax-145,r.y+271,143,38),T("Submit7"))) Finish(p,ok);
+        Line(new Rect(r.x,r.y+234,r.width,48),T("TwinHelp"),TextMutedColor);
+        if (Widgets.ButtonText(new Rect(r.xMax-200,r.y+285,200,36),T("Submit7"))) Finish(p,p.StripsMatch());
     }
 }

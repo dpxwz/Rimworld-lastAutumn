@@ -7,13 +7,11 @@
   <!-- 王国电台 · 后勤与文书联动 -->
   <LastAutumn_KingdomRadioLogisticsDocs>后勤与文书</LastAutumn_KingdomRadioLogisticsDocs>
   <LastAutumn_KingdomRadioLogisticsPrompt>请选择要办理的后勤查询或文书核验业务：</LastAutumn_KingdomRadioLogisticsPrompt>
-  <LastAutumn_KingdomRadioQueryCoalManifest>核对本周期煤炭物流货单</LastAutumn_KingdomRadioQueryCoalManifest>
-  <LastAutumn_KingdomRadioCoalManifestReply>【皇家工程部后勤回执】本周期煤炭车队批次校验号：{0} // 发车站：RAE-07 铁路转运站 // 请保持常规供暖指标。</LastAutumn_KingdomRadioCoalManifestReply>
-  <LastAutumn_KingdomRadioCoalManifestLogged>起义军外围线索已自动归档：本周期王国物流批号 {0}（可用于破译 CH-02 周期密钥）。</LastAutumn_KingdomRadioCoalManifestLogged>
-  <LastAutumn_KingdomRadioCoalManifestSettled>【皇家工程部后勤回执】本周期煤炭物流货单已全部结清，待下一轮车队编组下发后再行查询。</LastAutumn_KingdomRadioCoalManifestSettled>
+  <LastAutumn_KingdomRadioQueryCoalManifest>核对待译录波的调度回执</LastAutumn_KingdomRadioQueryCoalManifest>
+  <LastAutumn_KingdomRadioCoalManifestSettled>暂无可核对的新录波。已查回执保存在对应录波的线索栏。</LastAutumn_KingdomRadioCoalManifestSettled>
   <LastAutumn_KingdomRadioCopyCodebookDocs>借核验文书暗中拓印电码附页（消耗 {0} 隐蔽值）</LastAutumn_KingdomRadioCopyCodebookDocs>
-  <LastAutumn_KingdomRadioCopyCodebookDone>已拓印过该批文书附页</LastAutumn_KingdomRadioCopyCodebookDone>
-  <LastAutumn_KingdomRadioCopyCodebookSuccess>已暗中拓印王国工程文书附页，为《王国军用电码本》永久解锁 {0} 条绝密电码（隐蔽值 -{1}）。</LastAutumn_KingdomRadioCopyCodebookSuccess>
+  <LastAutumn_KingdomRadioCopyCodebookDone>暂无可抄录的新资料</LastAutumn_KingdomRadioCopyCodebookDone>
+  <LastAutumn_KingdomRadioCopyCodebookSuccess>已拓印本批文书，确认 {0} 条电码，隐蔽值 -{1}。</LastAutumn_KingdomRadioCopyCodebookSuccess>
 
   <!-- 监听与译码窗口 -->
   <LastAutumn_RebelIntercept_WindowTitle>起义军 · 监听王国频道 (EXT CIPHER UNIT)</LastAutumn_RebelIntercept_WindowTitle>
@@ -47,33 +45,30 @@
 
   <!-- Step 2: CH-02 Crib 滑尺与周期密钥 -->
   <LastAutumn_RebelIntercept_CipherBadgeCh02>模10 周期加法 + Crib 滑尺</LastAutumn_RebelIntercept_CipherBadgeCh02>
-  <LastAutumn_RebelIntercept_Ch02Brief>王国用 4 位周期密钥对五码电报逐位模 10 加密。可用下方滑尺反推密钥，或切去王国电台核对货单批号。</LastAutumn_RebelIntercept_Ch02Brief>
+  <LastAutumn_RebelIntercept_Ch02Brief>先看右侧调度单残页。选中一组，再从己方对照表选词试读。</LastAutumn_RebelIntercept_Ch02Brief>
   <LastAutumn_RebelIntercept_AwaitingKey>等待密钥</LastAutumn_RebelIntercept_AwaitingKey>
   <LastAutumn_RebelIntercept_InvalidCode>无效码</LastAutumn_RebelIntercept_InvalidCode>
-  <LastAutumn_RebelIntercept_UnknownValidCode>未收录 [{0}]</LastAutumn_RebelIntercept_UnknownValidCode>
   <LastAutumn_RebelIntercept_GroupAnchorSelected>组 #{0} ▼滑尺位</LastAutumn_RebelIntercept_GroupAnchorSelected>
   <LastAutumn_RebelIntercept_GroupLabel>组 #{0}</LastAutumn_RebelIntercept_GroupLabel>
   <LastAutumn_RebelIntercept_CipherDigits>密文：{0}</LastAutumn_RebelIntercept_CipherDigits>
 
   <LastAutumn_RebelIntercept_CribToolTitle>步骤 A · 已知明文滑尺 (CRIB DRAG)</LastAutumn_RebelIntercept_CribToolTitle>
-  <LastAutumn_RebelIntercept_CribToolDesc>点击上方密文组选定锚点，并选择推测明文（也可直接点击右侧电码本词条），自动反算 4 位密钥：</LastAutumn_RebelIntercept_CribToolDesc>
-  <LastAutumn_RebelIntercept_DerivedKeyLabel>反推密钥 (密文−明文):</LastAutumn_RebelIntercept_DerivedKeyLabel>
+  <LastAutumn_RebelIntercept_CribToolDesc>先点选上方报文组，再选择推测词条。</LastAutumn_RebelIntercept_CribToolDesc>
+  <LastAutumn_RebelIntercept_DerivedKeyLabel>滑尺读数</LastAutumn_RebelIntercept_DerivedKeyLabel>
   <LastAutumn_RebelIntercept_ApplyKeyButton>填入校验</LastAutumn_RebelIntercept_ApplyKeyButton>
 
   <LastAutumn_RebelIntercept_KeyToolTitle>步骤 B · 锁定 4 位周期密钥</LastAutumn_RebelIntercept_KeyToolTitle>
-  <LastAutumn_RebelIntercept_KeyToolDesc>输入反推出的 4 位周期密钥，或输入从王国电台核对到的当日货单批次数字：</LastAutumn_RebelIntercept_KeyToolDesc>
+  <LastAutumn_RebelIntercept_KeyToolDesc>应用滑尺结果或输入四位密钥。核对整份报文后再提交。</LastAutumn_RebelIntercept_KeyToolDesc>
   <LastAutumn_RebelIntercept_SubmitKeyButton>提交译码校验</LastAutumn_RebelIntercept_SubmitKeyButton>
-  <LastAutumn_RebelIntercept_KeyToolTip>提示：正确密钥会让全部 5 组密文同时变成《王国军用电码本》中的合法词条。</LastAutumn_RebelIntercept_KeyToolTip>
+  <LastAutumn_RebelIntercept_KeyToolTip>无效码仅表示查无对应。无需读懂所有组即可归档。</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← 返回频谱仪</LastAutumn_RebelIntercept_BackToSpectrum>
   <LastAutumn_RebelIntercept_HintButton>查看提示 (-2% 隐蔽)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_HintBasic>分析提示：试着把 [0104 RAE-07 工程站] 对准第 1 组，或把 [3099 完结/OVER] 对准第 5 组反推密钥；也可去王国电台查货单。</LastAutumn_RebelIntercept_HintBasic>
-  <LastAutumn_RebelIntercept_WrongKeyFeedback>密钥校验失败！电文仍含无效电码。试错已产生测向回波（隐蔽值 -{0}）。</LastAutumn_RebelIntercept_WrongKeyFeedback>
+  <LastAutumn_RebelIntercept_WrongKeyFeedback>整报校验失败。隐蔽值 -{0}。</LastAutumn_RebelIntercept_WrongKeyFeedback>
 
   <!-- Step 3: 破译结算 -->
-  <LastAutumn_RebelIntercept_ResultTitle>[ DECRYPTION COMPLETE // 密电完全破译 ]</LastAutumn_RebelIntercept_ResultTitle>
-  <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} 情报（亲手破译·全额）</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_ResultManualNote>已完整截获并归档该条王国后勤密电，全额情报点已入账。</LastAutumn_RebelIntercept_ResultManualNote>
+  <LastAutumn_RebelIntercept_ResultTitle>[ 报文已还原 ]</LastAutumn_RebelIntercept_ResultTitle>
+  <LastAutumn_RebelIntercept_ResultBadgeManual>累计 +{0} 情报</LastAutumn_RebelIntercept_ResultBadgeManual>
   <LastAutumn_RebelIntercept_NextCooldown>距离下一波 CH-02 后勤加密频段自动刷新还有约 {0}。</LastAutumn_RebelIntercept_NextCooldown>
   <LastAutumn_RebelIntercept_NextReady>新的王国后勤加密频段已就绪，可立即开始下一轮监听。</LastAutumn_RebelIntercept_NextReady>
   <LastAutumn_RebelIntercept_ScanNextFree>开始监听下一条 CH-02 密电</LastAutumn_RebelIntercept_ScanNextFree>
@@ -81,16 +76,13 @@
 
   <!-- 右侧：线索档案与电码本 -->
   <LastAutumn_RebelIntercept_LeadsTitle>外围线索档案 (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
-  <LastAutumn_RebelIntercept_LeadBatchRevealed>[王国电台] 本周期货单回执暴露批次校验号：{0}（对应 4 位周期密钥：{1}）</LastAutumn_RebelIntercept_LeadBatchRevealed>
-  <LastAutumn_RebelIntercept_LeadDocsCopied>[文书·拓印] 已从王国文书附页偷抄 3 条绝密电码：0308、1440、2045。</LastAutumn_RebelIntercept_LeadDocsCopied>
+  <LastAutumn_RebelIntercept_LeadDocsCopied>已拓印王国附页。新批次每两天可核验一次。</LastAutumn_RebelIntercept_LeadDocsCopied>
   <LastAutumn_RebelIntercept_LeadCh02Band>[频段情报] CH-02 后勤短波通常活跃在 14.0–15.0 MHz，调制方式为 RTTY 电传。</LastAutumn_RebelIntercept_LeadCh02Band>
-  <LastAutumn_RebelIntercept_LeadFormatAnchor>[格式习惯] 王国常规后勤电文通常以 0104 (RAE-07) 开头，并以 3099 (完结/OVER) 结尾。</LastAutumn_RebelIntercept_LeadFormatAnchor>
-  <LastAutumn_RebelIntercept_LeadKingdomTip>[双电台联动] 在王国通讯电台点击「后勤与文书」，可核对本周期货单获取密钥或暗中拓印电码附页。</LastAutumn_RebelIntercept_LeadKingdomTip>
+  <LastAutumn_RebelIntercept_LeadKingdomTip>王国电台「后勤与文书」可核对物流录波的地点或调度安排，或冒险拓印电码附页。</LastAutumn_RebelIntercept_LeadKingdomTip>
 
-  <LastAutumn_RebelIntercept_CodebookTitle>王国军用电码本</LastAutumn_RebelIntercept_CodebookTitle>
-  <LastAutumn_RebelIntercept_CodebookProgress>已收录 {0}/{1}</LastAutumn_RebelIntercept_CodebookProgress>
-  <LastAutumn_RebelIntercept_CodebookDesc>4 位数字电码对照表。破译阶段点击已收录词条可直接设为滑尺明文。</LastAutumn_RebelIntercept_CodebookDesc>
-  <LastAutumn_RebelIntercept_CodebookUnknown>[未收录]</LastAutumn_RebelIntercept_CodebookUnknown>
+  <LastAutumn_RebelIntercept_CodebookTitle>己方电码对照表</LastAutumn_RebelIntercept_CodebookTitle>
+  <LastAutumn_RebelIntercept_CodebookProgress>已确认 {0} 条</LastAutumn_RebelIntercept_CodebookProgress>
+  <LastAutumn_RebelIntercept_CodebookDesc>点击已确认的词条试读。悬停查看来源。</LastAutumn_RebelIntercept_CodebookDesc>
   <LastAutumn_RebelIntercept_BackToRebelRadio>← 返回起义军电台</LastAutumn_RebelIntercept_BackToRebelRadio>
 
   <!-- 王国军用电码本词条 -->

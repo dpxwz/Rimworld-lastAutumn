@@ -50,7 +50,7 @@
   <LastAutumn_Desk0>活跃信号</LastAutumn_Desk0>
   <LastAutumn_Desk1>待破译</LastAutumn_Desk1>
   <LastAutumn_Desk2>情报档案</LastAutumn_Desk2>
-  <LastAutumn_Desk3>电码本</LastAutumn_Desk3>
+  <LastAutumn_Desk3>电码对照表</LastAutumn_Desk3>
   <LastAutumn_Empty0>频段安静。发现通信时电台会发出提示。</LastAutumn_Empty0>
   <LastAutumn_Empty1>暂无录波。请先监听活跃信号。</LastAutumn_Empty1>
   <LastAutumn_Empty2>完成破译的密电将保留在此，最多 20 份。</LastAutumn_Empty2>
@@ -61,56 +61,61 @@
   <LastAutumn_Drop>丢弃</LastAutumn_Drop>
   <LastAutumn_Full>录波已满</LastAutumn_Full>
   <LastAutumn_ConfirmDrop>永久丢弃这份录波及其破译进度？</LastAutumn_ConfirmDrop>
-  <LastAutumn_ReportTitle>战术情报 · </LastAutumn_ReportTitle>
-  <LastAutumn_Added>电码本新增  </LastAutumn_Added>
+  <LastAutumn_ReportTitle>已确认情报</LastAutumn_ReportTitle>
   <LastAutumn_NextWave>下次扫描预计在 </LastAutumn_NextWave>
-  <LastAutumn_BookHelp>归档可收录新词条。双报文中点击已知词条填入选中格。</LastAutumn_BookHelp>
-  <LastAutumn_Brief5>内鬼确认本月轮序为 II - I - III，接入两组跳线。按前三张卡片的箭头拨轮，后两张卡片给出接线标记。</LastAutumn_Brief5>
-  <LastAutumn_Brief7>内务部两份电报出现重复页号。选中 A 或 B 栏，按报文语义试填参考词条。同列配对成功后两格同时亮绿。</LastAutumn_Brief7>
+  <LastAutumn_BookHelp>仅列出已确认的对应关系。阅读缴获文件、完成中继任务或拓印王国文书可补全旧档案。</LastAutumn_BookHelp>
+  <LastAutumn_Brief5>按前三张校准卡的两轮之和设定轮位。后两张各记一条跳线两端的和与差值。整机一次校验。</LastAutumn_Brief5>
+  <LastAutumn_Brief7>两条纸带各碎成五段。点击同一行两段交换位置。边缘字母相接，上下方括号内的印记也要相同。</LastAutumn_Brief7>
   <LastAutumn_Badge5>皇家三转轮机 + 跳线盘</LastAutumn_Badge5>
-  <LastAutumn_Badge7>维诺那 · 双密电重用</LastAutumn_Badge7>
-  <LastAutumn_Tape>密</LastAutumn_Tape>
-  <LastAutumn_Bad>无效码</LastAutumn_Bad>
-  <LastAutumn_Offset>疑似跳线错位！</LastAutumn_Offset>
-  <LastAutumn_StepA>步骤 A · 转轮初始位（轮序 II - I - III）</LastAutumn_StepA>
-  <LastAutumn_StepB>步骤 B · 物理跳线盘 (PLUGBOARD)</LastAutumn_StepB>
-  <LastAutumn_Sweep>运行炸弹机筛查 (-4% 隐蔽)</LastAutumn_Sweep>
-  <LastAutumn_Swept>筛查完成。点击候选位，观察电码卡片的绿色指示。</LastAutumn_Swept>
+  <LastAutumn_Badge7>双报文 · 纸带复原</LastAutumn_Badge7>
+  <LastAutumn_Tape>条号</LastAutumn_Tape>
+  <LastAutumn_StepA>轮位 II / I / III</LastAutumn_StepA>
+  <LastAutumn_StepB>跳线盘 · 两对</LastAutumn_StepB>
+  <LastAutumn_Sweep>筛查候选 (-4%)</LastAutumn_Sweep>
+  <LastAutumn_Swept>找到三组候选轮位。请对照校准卡核实。</LastAutumn_Swept>
   <LastAutumn_Wheel>转轮</LastAutumn_Wheel>
   <LastAutumn_NoSweep>尚未运行筛查。可手动拨轮，或使用炸弹机锁定候选位。</LastAutumn_NoSweep>
-  <LastAutumn_Candidates>炸弹机锚点 [组1=0104] 候选解</LastAutumn_Candidates>
+  <LastAutumn_Candidates>候选轮位</LastAutumn_Candidates>
   <LastAutumn_ClearWires>拔除全部跳线</LastAutumn_ClearWires>
-  <LastAutumn_PlugHelp>按黄色标记依次点击两个数字建立跳线，点击已接插孔即可拔线。</LastAutumn_PlugHelp>
-  <LastAutumn_NoWires>未插线（最多 3 对）</LastAutumn_NoWires>
+  <LastAutumn_PlugHelp>点击两端接线。点击已连的插孔拔线，接线顺序不限。</LastAutumn_PlugHelp>
+  <LastAutumn_NoWires>尚未接线</LastAutumn_NoWires>
   <LastAutumn_Submit5>校验并归档</LastAutumn_Submit5>
-  <LastAutumn_Venona>VENONA 双报文同深叠放面板</LastAutumn_Venona>
-  <LastAutumn_TwinHelp>在任意栏填 4 位电码，匹配后同步显示另一行译文</LastAutumn_TwinHelp>
-  <LastAutumn_Column>列 #</LastAutumn_Column>
-  <LastAutumn_Probe>待试探</LastAutumn_Probe>
-  <LastAutumn_Quick>快速参考高频电码</LastAutumn_Quick>
+  <LastAutumn_TwinHelp>两侧字母标出每行起点和终点。条号只用于辨认纸带。两行都排好后统一提交。</LastAutumn_TwinHelp>
   <LastAutumn_Submit7>确认双密电归档</LastAutumn_Submit7>
-  <LastAutumn_Hint5>轮位与跳线</LastAutumn_Hint5>
-  <LastAutumn_Hint7>密电 A</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>仍有电码未还原。请检查轮位及多余跳线。隐蔽值 -2%。</LastAutumn_Wrong5>
-  <LastAutumn_Wrong7>仍有列未完成双重印证。隐蔽值 -2%。</LastAutumn_Wrong7>
-  <LastAutumn_Report0>{2} · {0} · {1}。车队装煤完毕，沿线哨所不得截留燃料。</LastAutumn_Report0>
-  <LastAutumn_Report1>{2} · {0} · {1}。弹药箱按批次分装，交接时复核铅封。</LastAutumn_Report1>
-  <LastAutumn_Report2>{2} · {0} · {1}。药箱移入保温车厢，优先交付前线医院。</LastAutumn_Report2>
-  <LastAutumn_Report3>{2} · {0} · {1}。桥梁抢修钢材已装车，预留一条卸货线。</LastAutumn_Report3>
-  <LastAutumn_Report4>{2} · {0} · {1}。罐车单独编组，沿途严禁明火。</LastAutumn_Report4>
-  <LastAutumn_Report5>{2} · {0} · {1}。按名册分发冬粮，缺额由仓库登记。</LastAutumn_Report5>
-  <LastAutumn_Report6>{2} · {0} · {1}。锅炉阀组随车押运，交由值班技师验收。</LastAutumn_Report6>
-  <LastAutumn_Report7>{2} · {0} · {1}。起重索具优先卸载，留出重车通道。</LastAutumn_Report7>
-  <LastAutumn_Report8>{2} · {0} · {1}。交班前清点炮闩，换防期间由观察哨接警。</LastAutumn_Report8>
-  <LastAutumn_Report9>{2} · {0} · {1}。督军卫队抽调一排，接替沿线护送。</LastAutumn_Report9>
-  <LastAutumn_Report10>{2} · {0} · {1}。巡逻队避开积雪路段，改走背风侧便道。</LastAutumn_Report10>
-  <LastAutumn_Report11>{2} · {0} · {1}。关闭侧门，所有来访人员须由军官领入。</LastAutumn_Report11>
-  <LastAutumn_Report12>{2} · {0} · {1}。清空站台，军列通过前暂停民用调度。</LastAutumn_Report12>
-  <LastAutumn_Report13>{2} · {0} · {1}。增援班携带三日口粮，接替外圈岗哨。</LastAutumn_Report13>
-  <LastAutumn_Report14>{2} · {0} · {1}。复查轮值名册，差异另封上报。</LastAutumn_Report14>
-  <LastAutumn_Report15>{2} · {0} · {1}。货箱隐去发货单位，凭双签回执交接。</LastAutumn_Report15>
-  <LastAutumn_Report16>{2} · {0} · {1}。撤离名单仅交车长，不得在站台宣读。</LastAutumn_Report16>
-  <LastAutumn_Report17>{2} · {0} · {1}。核对移交清册，销毁多余副本。</LastAutumn_Report17>
-  <LastAutumn_Report18>{2} · {0} · {1}。临时收回工牌，暂停外包人员入场。</LastAutumn_Report18>
-  <LastAutumn_Filed>电报已完整归档，全额情报点已入账。</LastAutumn_Filed>
+  <LastAutumn_Hint5>维修记录残页显示，三个轮位之和为 {0}。</LastAutumn_Hint5>
+  <LastAutumn_Hint7>装订孔痕迹显示，A 行中央的纸带条号为 {0}。</LastAutumn_Hint7>
+  <LastAutumn_Wrong5>整机校验失败。隐蔽值 -2%。</LastAutumn_Wrong5>
+  <LastAutumn_Wrong7>双报文校验失败。隐蔽值 -2%。</LastAutumn_Wrong7>
+  <LastAutumn_WireSum>端点和 </LastAutumn_WireSum>
+  <LastAutumn_WireGap>端点差 </LastAutumn_WireGap>
+  <LastAutumn_PickCode>选择已知词条</LastAutumn_PickCode>
+  <LastAutumn_ReviewHint>重看线索</LastAutumn_ReviewHint>
+  <LastAutumn_Incomplete>请先输入完整的四位数字。</LastAutumn_Incomplete>
+  <LastAutumn_DispatchForm>调度单残页 · 第 {0} 组为调度栏。可能记录发车、集结、交接、待命或立即执行。</LastAutumn_DispatchForm>
+  <LastAutumn_NightShift>值班簿上只剩两种安排，黎明集结或午夜交接。</LastAutumn_NightShift>
+  <LastAutumn_DayShift>值班簿排除了黎明集结和午夜交接。</LastAutumn_DayShift>
+  <LastAutumn_ReadFull>全部可读 {0}/{1}</LastAutumn_ReadFull>
+  <LastAutumn_ReadPart>部分可读 {0}/{1}</LastAutumn_ReadPart>
+  <LastAutumn_Unconfirmed>主题待查</LastAutumn_Unconfirmed>
+  <LastAutumn_Confirmed>{0}  ·  地点 {1}  ·  调度 {2}</LastAutumn_Confirmed>
+  <LastAutumn_ReportNote>横线表示暂无对应记录。取得新资料后，档案将自动更新并补发情报差额。</LastAutumn_ReportNote>
+  <LastAutumn_RewardCap>至多 {0} 情报</LastAutumn_RewardCap>
+  <LastAutumn_Manifest>调度回执 #{0} · 线路经停 {1}。</LastAutumn_Manifest>
+  <LastAutumn_SourceInitial>起义军初始资料</LastAutumn_SourceInitial>
+  <LastAutumn_SourceLegacy>旧档案留存</LastAutumn_SourceLegacy>
+  <LastAutumn_SourceDebug>调试</LastAutumn_SourceDebug>
+  <LastAutumn_SourceAppendix>王国文书附页</LastAutumn_SourceAppendix>
+  <LastAutumn_SourceCommon>缴获的常规公文</LastAutumn_SourceCommon>
+  <LastAutumn_SourceMilitary>缴获的军务档案</LastAutumn_SourceMilitary>
+  <LastAutumn_SourceSecret>缴获的内务密档</LastAutumn_SourceSecret>
+  <LastAutumn_SourceRelay>盲区中继站记录</LastAutumn_SourceRelay>
+  <LastAutumn_SourceStamp>{0} · {1}前</LastAutumn_SourceStamp>
+  <LastAutumn_NextAppendix>下批文书将在 {0} 后送达</LastAutumn_NextAppendix>
+  <LastAutumn_NewEvidence>{0}确认了以下电码 · {1}</LastAutumn_NewEvidence>
+  <LastAutumn_Reinterpreted>。已更新 {0} 份旧档案，补发 {1} 点情报。</LastAutumn_Reinterpreted>
+  <LastAutumn_ManifestSchedule>调度回执 #{0} · 值班记录为 {1}。</LastAutumn_ManifestSchedule>
+  <LastAutumn_SourceHelp>悬停查看来源和取得时间。</LastAutumn_SourceHelp>
+  <LastAutumn_RouteForm>线路单残页 · 第 {0} 组为经停地点。候选包括车站、仓库、码头、哨所和野外地段。</LastAutumn_RouteForm>
+  <LastAutumn_RouteStation>运输员记得交接点在转运站、气象站、北部仓库或军用码头。</LastAutumn_RouteStation>
+  <LastAutumn_RouteField>运输员记得途经南线高架、北坡盲区、西部山口或前沿哨所。</LastAutumn_RouteField>
 </LanguageData>
