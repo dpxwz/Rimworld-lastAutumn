@@ -494,12 +494,33 @@ public sealed class Dialog_RebelRadio : Window
 
     private void DrawHeader(Rect rect)
     {
+        Text.Font = GameFont.Small;
+        float rightX = rect.xMax;
+
+        LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+        if (intel != null)
+        {
+            string balanceText = "LastAutumn_RebelRadioIntelBalance".Translate(intel.RebelIntel);
+            float badgeWidth = Text.CalcSize(balanceText).x + 18f;
+            Rect badgeRect = new Rect(rightX - badgeWidth, rect.y + 3f, badgeWidth, rect.height - 6f);
+            Widgets.DrawBoxSolidWithOutline(
+                badgeRect,
+                new Color(0.18f, 0.13f, 0.06f, 0.92f),
+                new Color(0.75f, 0.58f, 0.25f, 0.88f));
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = TextWarningColor;
+            Widgets.Label(badgeRect, balanceText);
+            rightX = badgeRect.x - 10f;
+        }
+
         Text.Font = GameFont.Medium;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = Color.white;
-        Widgets.Label(rect, "LastAutumn_RebelRadioTitle".Translate());
+        Widgets.Label(new Rect(rect.x, rect.y, Mathf.Max(80f, rightX - rect.x), rect.height),
+            "LastAutumn_RebelRadioTitle".Translate());
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
+        GUI.color = Color.white;
     }
 
     private void DrawTelemetryStrip(Rect stripRect)
@@ -732,8 +753,17 @@ public sealed class Dialog_RebelRadio : Window
                 deferredAction = HandleAcceptQuest;
         }
 
+        Rect interceptRect = new Rect(rect.x + (buttonWidth + gap), rect.y, buttonWidth, rect.height);
+        if (Widgets.ButtonText(interceptRect, "LastAutumn_RebelRadioInterceptKingdom".Translate()) &&
+            !LastAutumnCampaign.RebelsAreHostile)
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            if (deferredAction == null)
+                deferredAction = OpenInterceptDialog;
+        }
+
         string wipLabel = "LastAutumn_RebelRadioWipButton".Translate();
-        for (int i = 1; i < ActionButtonCount; i++)
+        for (int i = 2; i < ActionButtonCount; i++)
         {
             Rect btnRect = new Rect(rect.x + i * (buttonWidth + gap), rect.y, buttonWidth, rect.height);
             // Placeholder button: intentionally has no effect when clicked.
@@ -750,6 +780,20 @@ public sealed class Dialog_RebelRadio : Window
             SoundDefOf.Click.PlayOneShotOnCamera();
             Close();
         }
+    }
+
+    private void OpenInterceptDialog()
+    {
+        if (LastAutumnCampaign.RebelsAreHostile || radioComp?.parent == null || !radioComp.parent.Spawned ||
+            KingdomCommissarUtility.AreCommissarsPresent(radioComp.parent.Map))
+        {
+            return;
+        }
+
+        CompletePendingReveal(notifyRevealCallbacks: true);
+        Map targetMap = radioComp.parent.Map;
+        Close(doCloseSound: false);
+        Find.WindowStack.Add(new Dialog_RebelIntercept(targetMap, radioComp.OpenComms));
     }
 
     private void HandleAcceptQuest()

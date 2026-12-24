@@ -217,6 +217,65 @@ internal static class LastAutumnDebugActions
             action = TriggerCommissarPushForDebug
         };
 
+        var rebelIntelMenu = new DebugActionNode("Rebel Intel Debug...")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 15,
+            labelGetter = () => "LastAutumn_DevRebelIntelMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        rebelIntelMenu.AddChild(new DebugActionNode("Open Rebel Intercept Window")
+        {
+            labelGetter = () => "LastAutumn_DevRebelIntelOpenWindow".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                Map map = Find.CurrentMap ?? Find.AnyPlayerHomeMap;
+                if (map != null)
+                    Find.WindowStack.Add(new Dialog_RebelIntercept(map));
+            }
+        });
+        rebelIntelMenu.AddChild(new DebugActionNode("Force New CH-02 Intercept")
+        {
+            labelGetter = () => "LastAutumn_DevRebelIntelNewCh02".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+                if (intel != null)
+                {
+                    InterceptedCh02Message msg = intel.ForceGenerateNextCh02(applyConcealmentCost: false);
+                    Messages.Message($"CH-02 #{msg.InterceptId:000} @ {msg.TargetFrequency:F2} MHz (KEY {msg.Key4})",
+                        MessageTypeDefOf.NeutralEvent, historical: false);
+                }
+            }
+        });
+        rebelIntelMenu.AddChild(new DebugActionNode("Add +25 Rebel Intel")
+        {
+            labelGetter = () => "LastAutumn_DevRebelIntelAdd25".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+                if (intel != null)
+                {
+                    intel.AddRebelIntel(25);
+                    Messages.Message($"Rebel Intel: {intel.RebelIntel}", MessageTypeDefOf.PositiveEvent, historical: false);
+                }
+            }
+        });
+        rebelIntelMenu.AddChild(new DebugActionNode("Reset Kingdom Codebook Copies")
+        {
+            labelGetter = () => "LastAutumn_DevRebelIntelResetDocs".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                Current.Game?.GetComponent<LastAutumnRebelIntel>()?.ResetKingdomDocsCopiedForDebug();
+                Messages.Message("Reset Kingdom codebook copy state.", MessageTypeDefOf.NeutralEvent, historical: false);
+            }
+        });
+        yield return rebelIntelMenu;
+
         var commissarPushMenu = new DebugActionNode("Commissar Push Debug...")
         {
             category = Category,

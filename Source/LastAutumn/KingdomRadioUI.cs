@@ -548,7 +548,12 @@ public sealed class Dialog_KingdomRadio : Window
             () => ShowCallCaravanMenu(campaign),
             caravanDisabled));
 
-        // 6. Conditional: Explain auditor's cause of death (submenu)
+        // 6. Logistics & dispatches (coal manifest batch inquiry & covert codebook copying)
+        buttons.Add(new BottomButtonSpec(
+            "LastAutumn_KingdomRadioLogisticsDocs".Translate(),
+            () => ShowLogisticsAndDocsMenu(echoCommand: true)));
+
+        // 7. Conditional: Explain auditor's cause of death (submenu)
         QuestPart_WinterTax activeAudit = WinterTax.FindAuditorAwaitingExplanation();
         if (activeAudit != null)
         {
@@ -1610,6 +1615,83 @@ public sealed class Dialog_KingdomRadio : Window
 
         AddOption(groupId, "LastAutumn_KingdomRadioBack".Translate(),
             () => ShowExplainAuditorDeathMenu(audit, echoCommand: false));
+    }
+
+    private void ShowLogisticsAndDocsMenu(bool echoCommand)
+    {
+        if (!CompKingdomRadio.CheckCanContactKingdom())
+        {
+            Close();
+            return;
+        }
+
+        LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
+        if (intel == null)
+            return;
+
+        int groupId = BeginOptionGroup();
+        AddSeparatorIfNeeded();
+        if (echoCommand)
+            AddTx("LastAutumn_KingdomRadioLogisticsDocs".Translate());
+
+        AddSystem("LastAutumn_KingdomRadioLogisticsPrompt".Translate(), TextTone.Prompt);
+
+        AddOption(groupId, "LastAutumn_KingdomRadioQueryCoalManifest".Translate(), () =>
+        {
+            if (!CompKingdomRadio.CheckCanContactKingdom())
+            {
+                Close();
+                return;
+            }
+
+            if (intel.TryQueryKingdomLogisticsManifest(out string batchRef, out bool hasUnsolved) && hasUnsolved)
+            {
+                AddRx("LastAutumn_KingdomRadioCoalManifestReply".Translate(batchRef), TextTone.Normal);
+                if (!LastAutumnCampaign.RebelsAreHostile)
+                {
+                    AddSystem("LastAutumn_KingdomRadioCoalManifestLogged".Translate(batchRef), TextTone.Success);
+                }
+            }
+            else
+            {
+                AddRx("LastAutumn_KingdomRadioCoalManifestSettled".Translate(), TextTone.Muted);
+            }
+
+            ShowLogisticsAndDocsMenu(echoCommand: false);
+        });
+
+        if (!LastAutumnCampaign.RebelsAreHostile)
+        {
+            string copyDisabled = intel.KingdomDocsCopied
+                ? (string)"LastAutumn_KingdomRadioCopyCodebookDone".Translate()
+                : null;
+            string copyLabel = "LastAutumn_KingdomRadioCopyCodebookDocs".Translate(
+                LastAutumnRebelIntel.CopyKingdomDocsConcealmentPenalty.ToStringPercent("F0"));
+
+            AddOption(groupId, copyLabel, () =>
+            {
+                if (!CompKingdomRadio.CheckCanContactKingdom())
+                {
+                    Close();
+                    return;
+                }
+
+                if (intel.TryCopyKingdomCodebookAppendix(out List<string> newlyUnlocked))
+                {
+                    AddSystem(
+                        "LastAutumn_KingdomRadioCopyCodebookSuccess".Translate(
+                            newlyUnlocked.Count,
+                            LastAutumnRebelIntel.CopyKingdomDocsConcealmentPenalty.ToStringPercent("F0")),
+                        TextTone.Success);
+                }
+                else
+                {
+                    AddSystem("LastAutumn_KingdomRadioCopyCodebookDone".Translate(), TextTone.Muted);
+                }
+
+                ShowLogisticsAndDocsMenu(echoCommand: false);
+            }, copyDisabled);
+        }
     }
 
     private int BeginOptionGroup()
