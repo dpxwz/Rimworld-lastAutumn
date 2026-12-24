@@ -235,20 +235,56 @@ internal static class LastAutumnDebugActions
                     Find.WindowStack.Add(new Dialog_RebelIntercept(map));
             }
         });
-        rebelIntelMenu.AddChild(new DebugActionNode("Force New CH-02 Intercept")
+        void IntelDebug(string key, Action<LastAutumnRebelIntel> run, string suffix = "")
         {
-            labelGetter = () => "LastAutumn_DevRebelIntelNewCh02".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () =>
+            rebelIntelMenu.AddChild(new DebugActionNode(key + suffix)
             {
-                LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
-                if (intel != null)
+                labelGetter = () => ("LastAutumn_RX_" + key).Translate() + suffix,
+                visibilityGetter = CanTriggerInCurrentGameState,
+                action = () =>
                 {
-                    InterceptedCh02Message msg = intel.ForceGenerateNextCh02(applyConcealmentCost: false);
-                    Messages.Message($"CH-02 #{msg.InterceptId:000} @ {msg.TargetFrequency:F2} MHz (KEY {msg.Key4})",
+                    var tracker = Current.Game.GetComponent<LastAutumnRebelIntel>();
+                    run(tracker);
+                    Messages.Message("LastAutumn_RX_Status".Translate(tracker.ActiveCount, tracker.PendingCount,
+                        tracker.NextTick < 0 ? "—" : Math.Max(0, tracker.NextTick - Find.TickManager.TicksGame).ToStringTicksToPeriod()),
                         MessageTypeDefOf.NeutralEvent, historical: false);
                 }
-            }
+            });
+        }
+
+        foreach (InterceptChannel channel in Enum.GetValues(typeof(InterceptChannel)))
+        {
+            string suffix = " / " + channel;
+            IntelDebug("DevGenerate", t => t.Generate(channel, Find.TickManager.TicksGame), suffix);
+            IntelDebug("DevCapture", t =>
+            {
+                foreach (var m in t.MessagesList)
+                    if (m.Channel == channel && m.Status == InterceptStatus.Broadcasting) { t.TryCapture(m); return; }
+            }, suffix);
+            IntelDebug("DevExpire", t =>
+            {
+                foreach (var m in t.MessagesList)
+                    if (m.Channel == channel && m.Status == InterceptStatus.Broadcasting)
+                    {
+                        m.Expires = Find.TickManager.TicksGame;
+                        break;
+                    }
+                t.Schedule(Find.TickManager.TicksGame);
+            }, suffix);
+            IntelDebug("DevSolve", t =>
+            {
+                foreach (var m in t.MessagesList)
+                    if (m.Channel == channel && m.Status == InterceptStatus.Captured) { t.Complete(m, debug: true); return; }
+            }, suffix);
+        }
+        IntelDebug("DevNow", t => t.Schedule(Find.TickManager.TicksGame, immediate: true));
+        IntelDebug("DevStatus", _ => { });
+        IntelDebug("DevClear", t => t.DebugClear(false));
+        IntelDebug("DevReset", t => t.DebugClear(true));
+        IntelDebug("DevUnlock", t =>
+        {
+            foreach (var entry in LastAutumnRebelIntel.AllCodebookEntries)
+                t.UnlockCode(entry.Code);
         });
         rebelIntelMenu.AddChild(new DebugActionNode("Add +25 Rebel Intel")
         {

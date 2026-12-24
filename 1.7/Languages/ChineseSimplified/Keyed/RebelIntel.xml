@@ -1,104 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
-  <!-- 起义军电台入口与情报余额 -->
   <LastAutumn_RebelRadioInterceptKingdom>监听王国频道</LastAutumn_RebelRadioInterceptKingdom>
   <LastAutumn_RebelRadioIntelBalance>可用情报：{0}</LastAutumn_RebelRadioIntelBalance>
-
-  <!-- 王国电台 · 后勤与文书联动 -->
   <LastAutumn_KingdomRadioLogisticsDocs>后勤与文书</LastAutumn_KingdomRadioLogisticsDocs>
   <LastAutumn_KingdomRadioLogisticsPrompt>请选择要办理的后勤查询或文书核验业务：</LastAutumn_KingdomRadioLogisticsPrompt>
-  <LastAutumn_KingdomRadioQueryCoalManifest>核对本周期煤炭物流货单</LastAutumn_KingdomRadioQueryCoalManifest>
-  <LastAutumn_KingdomRadioCoalManifestReply>【皇家工程部后勤回执】本周期煤炭车队批次校验号：{0} // 发车站：RAE-07 铁路转运站 // 请保持常规供暖指标。</LastAutumn_KingdomRadioCoalManifestReply>
-  <LastAutumn_KingdomRadioCoalManifestLogged>起义军外围线索已自动归档：本周期王国物流批号 {0}（可用于破译 CH-02 周期密钥）。</LastAutumn_KingdomRadioCoalManifestLogged>
-  <LastAutumn_KingdomRadioCoalManifestSettled>【皇家工程部后勤回执】本周期煤炭物流货单已全部结清，待下一轮车队编组下发后再行查询。</LastAutumn_KingdomRadioCoalManifestSettled>
+  <LastAutumn_KingdomRadioQueryCoalManifest>核对当前物流货单</LastAutumn_KingdomRadioQueryCoalManifest>
+  <LastAutumn_KingdomRadioCoalManifestReply>【工程部后勤回执】本批货单登记号：{0}。</LastAutumn_KingdomRadioCoalManifestReply>
+  <LastAutumn_KingdomRadioCoalManifestLogged>已将货单回执 {0} 送至对应的 CH-02 记录。</LastAutumn_KingdomRadioCoalManifestLogged>
+  <LastAutumn_KingdomRadioCoalManifestSettled>【工程部后勤回执】目前没有待核对的货单。</LastAutumn_KingdomRadioCoalManifestSettled>
   <LastAutumn_KingdomRadioCopyCodebookDocs>借核验文书暗中拓印电码附页（消耗 {0} 隐蔽值）</LastAutumn_KingdomRadioCopyCodebookDocs>
-  <LastAutumn_KingdomRadioCopyCodebookDone>已拓印过该批文书附页</LastAutumn_KingdomRadioCopyCodebookDone>
+  <LastAutumn_KingdomRadioCopyCodebookDone>该批附页的电码已全部收录</LastAutumn_KingdomRadioCopyCodebookDone>
   <LastAutumn_KingdomRadioCopyCodebookSuccess>已暗中拓印王国工程文书附页，为《王国军用电码本》永久解锁 {0} 条绝密电码（隐蔽值 -{1}）。</LastAutumn_KingdomRadioCopyCodebookSuccess>
-
-  <!-- 监听与译码窗口 -->
-  <LastAutumn_RebelIntercept_WindowTitle>起义军 · 监听王国频道 (EXT CIPHER UNIT)</LastAutumn_RebelIntercept_WindowTitle>
+  <LastAutumn_RebelIntercept_WindowTitle>起义军 · 王国频道监听终端</LastAutumn_RebelIntercept_WindowTitle>
   <LastAutumn_RebelIntercept_TelemetryUnit>译码单元：在线</LastAutumn_RebelIntercept_TelemetryUnit>
   <LastAutumn_RebelIntercept_TelemetryWhiteout>天气干扰：白幕磁暴（频偏+高噪）</LastAutumn_RebelIntercept_TelemetryWhiteout>
   <LastAutumn_RebelIntercept_TelemetryNormalWeather>天气干扰：常规极寒</LastAutumn_RebelIntercept_TelemetryNormalWeather>
   <LastAutumn_RebelIntercept_TelemetryAfcOnline>盲区中继 AFC：在线</LastAutumn_RebelIntercept_TelemetryAfcOnline>
   <LastAutumn_RebelIntercept_TelemetryAfcOffline>盲区中继 AFC：离线</LastAutumn_RebelIntercept_TelemetryAfcOffline>
-  <LastAutumn_RebelIntercept_TelemetryIntelSkill>操作员最高智识：LV.{0}</LastAutumn_RebelIntercept_TelemetryIntelSkill>
-
-  <LastAutumn_RebelIntercept_Ch02Title>[CH-02 / 王国后勤短波] 截获密电 #{0}</LastAutumn_RebelIntercept_Ch02Title>
   <LastAutumn_RebelIntercept_DecryptedCount>累计破译：{0} 份</LastAutumn_RebelIntercept_DecryptedCount>
-  <LastAutumn_RebelIntercept_Step1>1. HF 扫频捕获</LastAutumn_RebelIntercept_Step1>
-  <LastAutumn_RebelIntercept_Step2>2. 周期密钥破译</LastAutumn_RebelIntercept_Step2>
-  <LastAutumn_RebelIntercept_Step3>3. 情报归档</LastAutumn_RebelIntercept_Step3>
-  <LastAutumn_RebelIntercept_SkipSpectrum>跳过扫频 · 直接破译</LastAutumn_RebelIntercept_SkipSpectrum>
-
-  <!-- Step 1: HF 频谱 -->
-  <LastAutumn_RebelIntercept_RfHintCh02>线索：王国后勤部习惯在 14.0–15.0 MHz 使用 RTTY 电传发报。</LastAutumn_RebelIntercept_RfHintCh02>
   <LastAutumn_RebelIntercept_CarrierLocked>CARRIER LOCKED · 正在录波</LastAutumn_RebelIntercept_CarrierLocked>
-  <LastAutumn_RebelIntercept_TunerTip>拖动滑条、点击频谱图或微调按钮对准载波峰（3.00 – 20.00 MHz）</LastAutumn_RebelIntercept_TunerTip>
+  <LastAutumn_RebelIntercept_TunerTip>点击频谱、拖动滑条或微调频率</LastAutumn_RebelIntercept_TunerTip>
   <LastAutumn_RebelIntercept_DemodLabel>解调模式 (DEMODULATOR)</LastAutumn_RebelIntercept_DemodLabel>
   <LastAutumn_RebelIntercept_CaptureProgress>信号录波进度</LastAutumn_RebelIntercept_CaptureProgress>
-  <LastAutumn_RebelIntercept_HighGainOn>高增益放大：开启中（持续消耗隐蔽值）</LastAutumn_RebelIntercept_HighGainOn>
-  <LastAutumn_RebelIntercept_HighGainOff>高增益定向放大（+6 dB / 持续耗隐蔽）</LastAutumn_RebelIntercept_HighGainOff>
+  <LastAutumn_RebelIntercept_HighGainOn>高增益开启 · 持续消耗隐蔽值</LastAutumn_RebelIntercept_HighGainOn>
+  <LastAutumn_RebelIntercept_HighGainOff>开启高增益（+6 dB / 消耗隐蔽值）</LastAutumn_RebelIntercept_HighGainOff>
   <LastAutumn_RebelIntercept_CurrentStation>当前频点：{0}</LastAutumn_RebelIntercept_CurrentStation>
-  <LastAutumn_RebelIntercept_StationTargetAligned>已对齐 CH-02 加密载波</LastAutumn_RebelIntercept_StationTargetAligned>
-  <LastAutumn_RebelIntercept_StationWrongMode>检测到加密载波，但解调模式不匹配（应为 {0}）</LastAutumn_RebelIntercept_StationWrongMode>
+  <LastAutumn_RebelIntercept_StationTargetAligned>载波已对齐</LastAutumn_RebelIntercept_StationTargetAligned>
+  <LastAutumn_RebelIntercept_StationWrongMode>信号模式应为 {0}</LastAutumn_RebelIntercept_StationWrongMode>
   <LastAutumn_RebelIntercept_StationWeatherDecoy>公开气象遥测台（明码播报）</LastAutumn_RebelIntercept_StationWeatherDecoy>
   <LastAutumn_RebelIntercept_StationJammerDecoy>王国宽频噪声干扰站 (QRM)</LastAutumn_RebelIntercept_StationJammerDecoy>
   <LastAutumn_RebelIntercept_StationNone>无有效载波</LastAutumn_RebelIntercept_StationNone>
-
-  <!-- Step 2: CH-02 Crib 滑尺与周期密钥 -->
-  <LastAutumn_RebelIntercept_CipherBadgeCh02>模10 周期加法 + Crib 滑尺</LastAutumn_RebelIntercept_CipherBadgeCh02>
-  <LastAutumn_RebelIntercept_Ch02Brief>王国用 4 位周期密钥对五码电报逐位模 10 加密。可用下方滑尺反推密钥，或切去王国电台核对货单批号。</LastAutumn_RebelIntercept_Ch02Brief>
-  <LastAutumn_RebelIntercept_AwaitingKey>等待密钥</LastAutumn_RebelIntercept_AwaitingKey>
   <LastAutumn_RebelIntercept_InvalidCode>无效码</LastAutumn_RebelIntercept_InvalidCode>
   <LastAutumn_RebelIntercept_UnknownValidCode>未收录 [{0}]</LastAutumn_RebelIntercept_UnknownValidCode>
-  <LastAutumn_RebelIntercept_GroupAnchorSelected>组 #{0} ▼滑尺位</LastAutumn_RebelIntercept_GroupAnchorSelected>
-  <LastAutumn_RebelIntercept_GroupLabel>组 #{0}</LastAutumn_RebelIntercept_GroupLabel>
-  <LastAutumn_RebelIntercept_CipherDigits>密文：{0}</LastAutumn_RebelIntercept_CipherDigits>
-
-  <LastAutumn_RebelIntercept_CribToolTitle>步骤 A · 已知明文滑尺 (CRIB DRAG)</LastAutumn_RebelIntercept_CribToolTitle>
-  <LastAutumn_RebelIntercept_CribToolDesc>点击上方密文组选定锚点，并选择推测明文（也可直接点击右侧电码本词条），自动反算 4 位密钥：</LastAutumn_RebelIntercept_CribToolDesc>
-  <LastAutumn_RebelIntercept_DerivedKeyLabel>反推密钥 (密文−明文):</LastAutumn_RebelIntercept_DerivedKeyLabel>
-  <LastAutumn_RebelIntercept_ApplyKeyButton>填入校验</LastAutumn_RebelIntercept_ApplyKeyButton>
-
-  <LastAutumn_RebelIntercept_KeyToolTitle>步骤 B · 锁定 4 位周期密钥</LastAutumn_RebelIntercept_KeyToolTitle>
-  <LastAutumn_RebelIntercept_KeyToolDesc>输入反推出的 4 位周期密钥，或输入从王国电台核对到的当日货单批次数字：</LastAutumn_RebelIntercept_KeyToolDesc>
-  <LastAutumn_RebelIntercept_SubmitKeyButton>提交译码校验</LastAutumn_RebelIntercept_SubmitKeyButton>
-  <LastAutumn_RebelIntercept_KeyToolTip>提示：正确密钥会让全部 5 组密文同时变成《王国军用电码本》中的合法词条。</LastAutumn_RebelIntercept_KeyToolTip>
-
-  <LastAutumn_RebelIntercept_BackToSpectrum>← 返回频谱仪</LastAutumn_RebelIntercept_BackToSpectrum>
-  <LastAutumn_RebelIntercept_HintButton>操作员线索分析 (-2% 隐蔽)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_HintHighIntel>高智识分析：第 1 组锚点大概率为 [{0}]，第 5 组固定为结束码 [{1}]。点击对应组并用滑尺反推即可！</LastAutumn_RebelIntercept_HintHighIntel>
-  <LastAutumn_RebelIntercept_HintBasic>分析提示：试着把 [0104 RAE-07 工程站] 对准第 1 组，或把 [3099 完结/OVER] 对准第 5 组反推密钥；也可去王国电台查货单。</LastAutumn_RebelIntercept_HintBasic>
-  <LastAutumn_RebelIntercept_ColonistAutoButton>交由殖民者代解 (65% 收益)</LastAutumn_RebelIntercept_ColonistAutoButton>
-  <LastAutumn_RebelIntercept_WrongKeyFeedback>密钥校验失败！电文仍含无效电码。试错已产生测向回波（隐蔽值 -{0}）。</LastAutumn_RebelIntercept_WrongKeyFeedback>
-
-  <!-- Step 3: 破译结算 -->
-  <LastAutumn_RebelIntercept_ResultTitle>[ DECRYPTION COMPLETE // 密电完全破译 ]</LastAutumn_RebelIntercept_ResultTitle>
-  <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} 情报（亲手破译·全额）</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_ResultBadgeAuto>+{0} 情报（殖民者代解·65%）</LastAutumn_RebelIntercept_ResultBadgeAuto>
-  <LastAutumn_RebelIntercept_ResultManualNote>已完整截获并归档该条王国后勤密电，全额情报点已入账。</LastAutumn_RebelIntercept_ResultManualNote>
-  <LastAutumn_RebelIntercept_ResultAutoNote>已由殖民者完成代解，获得基础情报点。</LastAutumn_RebelIntercept_ResultAutoNote>
-  <LastAutumn_RebelIntercept_NextCooldown>距离下一波 CH-02 后勤加密频段自动刷新还有约 {0}。</LastAutumn_RebelIntercept_NextCooldown>
-  <LastAutumn_RebelIntercept_NextReady>新的王国后勤加密频段已就绪，可立即开始下一轮监听。</LastAutumn_RebelIntercept_NextReady>
-  <LastAutumn_RebelIntercept_ScanNextFree>开始监听下一条 CH-02 密电</LastAutumn_RebelIntercept_ScanNextFree>
-  <LastAutumn_RebelIntercept_ScanNextForce>主动广域扫频搜索下一条（-{0} 隐蔽值）</LastAutumn_RebelIntercept_ScanNextForce>
-
-  <!-- 右侧：线索档案与电码本 -->
-  <LastAutumn_RebelIntercept_LeadsTitle>外围线索档案 (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
-  <LastAutumn_RebelIntercept_LeadBatchRevealed>[王国电台] 本周期货单回执暴露批次校验号：{0}（对应 4 位周期密钥：{1}）</LastAutumn_RebelIntercept_LeadBatchRevealed>
-  <LastAutumn_RebelIntercept_LeadDocsCopied>[文书·拓印] 已从王国文书附页偷抄 3 条绝密电码：0308、1440、2045。</LastAutumn_RebelIntercept_LeadDocsCopied>
-  <LastAutumn_RebelIntercept_LeadCh02Band>[频段情报] CH-02 后勤短波通常活跃在 14.0–15.0 MHz，调制方式为 RTTY 电传。</LastAutumn_RebelIntercept_LeadCh02Band>
-  <LastAutumn_RebelIntercept_LeadFormatAnchor>[格式习惯] 王国常规后勤电文通常以 0104 (RAE-07) 开头，并以 3099 (完结/OVER) 结尾。</LastAutumn_RebelIntercept_LeadFormatAnchor>
-  <LastAutumn_RebelIntercept_LeadKingdomTip>[双电台联动] 在王国通讯电台点击「后勤与文书」，可核对本周期货单获取密钥或暗中拓印电码附页。</LastAutumn_RebelIntercept_LeadKingdomTip>
-
-  <LastAutumn_RebelIntercept_CodebookTitle>王国军用电码本</LastAutumn_RebelIntercept_CodebookTitle>
-  <LastAutumn_RebelIntercept_CodebookProgress>已收录 {0}/{1}</LastAutumn_RebelIntercept_CodebookProgress>
-  <LastAutumn_RebelIntercept_CodebookDesc>4 位数字电码对照表。破译阶段点击已收录词条可直接设为滑尺明文。</LastAutumn_RebelIntercept_CodebookDesc>
-  <LastAutumn_RebelIntercept_CodebookUnknown>[未收录]</LastAutumn_RebelIntercept_CodebookUnknown>
-  <LastAutumn_RebelIntercept_BackToRebelRadio>← 返回起义军电台</LastAutumn_RebelIntercept_BackToRebelRadio>
-
-  <!-- 王国军用电码本词条 -->
+  <LastAutumn_RebelIntercept_BackToRebelRadio>返回起义军电台</LastAutumn_RebelIntercept_BackToRebelRadio>
   <LastAutumn_Codebook_0104>RAE-07 工程站</LastAutumn_Codebook_0104>
   <LastAutumn_Codebook_0215>雪国列车</LastAutumn_Codebook_0215>
   <LastAutumn_Codebook_0308>诱饵编组</LastAutumn_Codebook_0308>
@@ -119,7 +53,6 @@
   <LastAutumn_Codebook_5502>内务密令</LastAutumn_Codebook_5502>
   <LastAutumn_Codebook_6618>弹药补给</LastAutumn_Codebook_6618>
   <LastAutumn_Codebook_7733>高危目标</LastAutumn_Codebook_7733>
-
   <LastAutumn_CodebookCat_Callsign>呼号</LastAutumn_CodebookCat_Callsign>
   <LastAutumn_CodebookCat_Target>目标</LastAutumn_CodebookCat_Target>
   <LastAutumn_CodebookCat_Classified>绝密</LastAutumn_CodebookCat_Classified>
@@ -133,11 +66,124 @@
   <LastAutumn_CodebookCat_Format>格式</LastAutumn_CodebookCat_Format>
   <LastAutumn_CodebookCat_Weather>气象</LastAutumn_CodebookCat_Weather>
   <LastAutumn_CodebookCat_Clearance>密级</LastAutumn_CodebookCat_Clearance>
-
-  <!-- 调试菜单 -->
   <LastAutumn_DevRebelIntelMenu>起义军情报调试...</LastAutumn_DevRebelIntelMenu>
   <LastAutumn_DevRebelIntelOpenWindow>打开监听王国频道界面</LastAutumn_DevRebelIntelOpenWindow>
-  <LastAutumn_DevRebelIntelNewCh02>立即生成新的 CH-02 密电</LastAutumn_DevRebelIntelNewCh02>
   <LastAutumn_DevRebelIntelAdd25>增加 +25 起义军情报</LastAutumn_DevRebelIntelAdd25>
   <LastAutumn_DevRebelIntelResetDocs>重置王国电码附页拓印状态</LastAutumn_DevRebelIntelResetDocs>
+  <LastAutumn_Codebook_3101>医药箱</LastAutumn_Codebook_3101>
+  <LastAutumn_Codebook_3102>钢轨</LastAutumn_Codebook_3102>
+  <LastAutumn_Codebook_3103>灯油</LastAutumn_Codebook_3103>
+  <LastAutumn_Codebook_3104>冬衣</LastAutumn_Codebook_3104>
+  <LastAutumn_Codebook_3105>干粮</LastAutumn_Codebook_3105>
+  <LastAutumn_Codebook_3106>锅炉备件</LastAutumn_Codebook_3106>
+  <LastAutumn_Codebook_3201>西岸货场</LastAutumn_Codebook_3201>
+  <LastAutumn_Codebook_3202>山口仓库</LastAutumn_Codebook_3202>
+  <LastAutumn_Codebook_3203>北桥岗亭</LastAutumn_Codebook_3203>
+  <LastAutumn_Codebook_3204>旧矿站</LastAutumn_Codebook_3204>
+  <LastAutumn_Codebook_3301>优先放行</LastAutumn_Codebook_3301>
+  <LastAutumn_Codebook_3302>检查封条</LastAutumn_Codebook_3302>
+  <LastAutumn_Codebook_3303>清点库存</LastAutumn_Codebook_3303>
+  <LastAutumn_Codebook_3304>就地待命</LastAutumn_Codebook_3304>
+  <LastAutumn_Codebook_3401>炮兵连</LastAutumn_Codebook_3401>
+  <LastAutumn_Codebook_3402>宪兵队</LastAutumn_Codebook_3402>
+  <LastAutumn_Codebook_3403>工兵排</LastAutumn_Codebook_3403>
+  <LastAutumn_Codebook_3404>铁道卫队</LastAutumn_Codebook_3404>
+  <LastAutumn_Codebook_3405>边境哨兵</LastAutumn_Codebook_3405>
+  <LastAutumn_Codebook_3406>骑巡队</LastAutumn_Codebook_3406>
+  <LastAutumn_Codebook_3501>人事复核</LastAutumn_Codebook_3501>
+  <LastAutumn_Codebook_3502>秘密转运</LastAutumn_Codebook_3502>
+  <LastAutumn_Codebook_3503>撤离预案</LastAutumn_Codebook_3503>
+  <LastAutumn_Codebook_3504>档案销毁</LastAutumn_Codebook_3504>
+  <LastAutumn_Codebook_3505>封存指令</LastAutumn_Codebook_3505>
+  <LastAutumn_Codebook_3601>北辰总台</LastAutumn_Codebook_3601>
+  <LastAutumn_Codebook_3602>内务三处</LastAutumn_Codebook_3602>
+  <LastAutumn_Codebook_3603>督军指挥所</LastAutumn_Codebook_3603>
+  <LastAutumn_Codebook_3701>双岗值守</LastAutumn_Codebook_3701>
+  <LastAutumn_Codebook_3702>灯火管制</LastAutumn_Codebook_3702>
+  <LastAutumn_Codebook_3703>桥梁检查</LastAutumn_Codebook_3703>
+  <LastAutumn_Codebook_3704>静默行军</LastAutumn_Codebook_3704>
+  <LastAutumn_Codebook_3801>黑色档案</LastAutumn_Codebook_3801>
+  <LastAutumn_Codebook_3802>阅后即焚</LastAutumn_Codebook_3802>
+  <LastAutumn_Codebook_3803>长官亲启</LastAutumn_Codebook_3803>
+  <LastAutumn_Codebook_3804>双人签收</LastAutumn_Codebook_3804>
+  <LastAutumn_Codebook_3901>拂晓交接</LastAutumn_Codebook_3901>
+  <LastAutumn_Codebook_3902>夜班</LastAutumn_Codebook_3902>
+  <LastAutumn_Codebook_3903>延后两班</LastAutumn_Codebook_3903>
+  <LastAutumn_Codebook_3904>即刻执行</LastAutumn_Codebook_3904>
+
+  <LastAutumn_RX_CH02>CH-02  物流短波 · 普通</LastAutumn_RX_CH02>
+  <LastAutumn_RX_CH05>CH-05  督军转轮 · 加密</LastAutumn_RX_CH05>
+  <LastAutumn_RX_CH07>CH-07  内务黑频 · 绝密</LastAutumn_RX_CH07>
+  <LastAutumn_RX_Rare>起义军电台发现了罕见的内务部突发通信。\n\n{0}\n\n请在 24 小时内完成录波。录波后可随时返回电台拼合两份残缺的密电。</LastAutumn_RX_Rare>
+  <LastAutumn_RX_Signal>起义军电台发现王国通信：{0}，{1}。可在 24 小时内录波。</LastAutumn_RX_Signal>
+  <LastAutumn_RX_Live>活跃信号</LastAutumn_RX_Live>
+  <LastAutumn_RX_Queue>待破译</LastAutumn_RX_Queue>
+  <LastAutumn_RX_History>情报档案</LastAutumn_RX_History>
+  <LastAutumn_RX_Book>王国电码本</LastAutumn_RX_Book>
+  <LastAutumn_RX_Overview>返回监听总览</LastAutumn_RX_Overview>
+  <LastAutumn_RX_Full>录波存储已满。请先完成一份待破译密电，腾出录波位置。</LastAutumn_RX_Full>
+  <LastAutumn_RX_Stored>录波永久保留。离开终端时自动保留操作进度。</LastAutumn_RX_Stored>
+  <LastAutumn_RX_LiveHelp>信号消失前须完成录波。错过信号不会损失隐蔽值。</LastAutumn_RX_LiveHelp>
+  <LastAutumn_RX_Scanning>正在守听王国频道……发现通信时，起义军电台将通知你。</LastAutumn_RX_Scanning>
+  <LastAutumn_RX_Empty>暂无密电</LastAutumn_RX_Empty>
+  <LastAutumn_RX_Remains>剩余 {0}</LastAutumn_RX_Remains>
+  <LastAutumn_RX_Age>{0}前归档</LastAutumn_RX_Age>
+  <LastAutumn_RX_Listen>开始监听</LastAutumn_RX_Listen>
+  <LastAutumn_RX_Resume>继续破译</LastAutumn_RX_Resume>
+  <LastAutumn_RX_Read>查阅档案</LastAutumn_RX_Read>
+  <LastAutumn_RX_PickWord>在这里点击与目标印章同名的词条，再将滑尺移至相符的货单。</LastAutumn_RX_PickWord>
+  <LastAutumn_RX_BookHelp>归档密电可收录新词条。未收录的词条不会阻碍破译。</LastAutumn_RX_BookHelp>
+  <LastAutumn_RX_Archived>已归档 · 情报已入账</LastAutumn_RX_Archived>
+  <LastAutumn_RX_Learned>新收录电码</LastAutumn_RX_Learned>
+  <LastAutumn_RX_RulesCH02>在右侧电码本找到目标印章。按可见数字对齐滑尺，抄下批号并归档。也可在王国电台核对货单，直接采用回执。</LastAutumn_RX_RulesCH02>
+  <LastAutumn_RX_RulesCH05>每个转轮还会带动右邻轮。将三个数字调至目标值。按两组和与差各接一条线，点击两个插孔接线，点击已接的插孔拔线。</LastAutumn_RX_RulesCH05>
+  <LastAutumn_RX_RulesCH07>从 A、B 起点沿箭头接到 END。同列印章 # 相同，缺失去向可从另一行推断。先选格，再选下方碎片。点击已放碎片可取回。</LastAutumn_RX_RulesCH07>
+  <LastAutumn_RX_Attempts>调整与撤销免费。启用隐蔽值时，错误提交消耗 2% 隐蔽值。</LastAutumn_RX_Attempts>
+  <LastAutumn_RX_Reset>重置面板</LastAutumn_RX_Reset>
+  <LastAutumn_RX_Hint>提示</LastAutumn_RX_Hint>
+  <LastAutumn_RX_Submit>校验并归档</LastAutumn_RX_Submit>
+  <LastAutumn_RX_Error>校验失败，请检查未对齐的部分。</LastAutumn_RX_Error>
+  <LastAutumn_RX_Stamp>货单印章</LastAutumn_RX_Stamp>
+  <LastAutumn_RX_Ruler>滑尺</LastAutumn_RX_Ruler>
+  <LastAutumn_RX_Copy>抄下批号</LastAutumn_RX_Copy>
+  <LastAutumn_RX_Batch>已填批号</LastAutumn_RX_Batch>
+  <LastAutumn_RX_Receipt>采用回执</LastAutumn_RX_Receipt>
+  <LastAutumn_RX_StampHint>选择电码 {0}，将滑尺对准左起第 {1} 格，抄下批号。</LastAutumn_RX_StampHint>
+  <LastAutumn_RX_Target>目标</LastAutumn_RX_Target>
+  <LastAutumn_RX_Sum>和</LastAutumn_RX_Sum>
+  <LastAutumn_RX_Gap>差</LastAutumn_RX_Gap>
+  <LastAutumn_RX_WireHint>从左到右调轮。第一条线连接 {0} 和 {1}，第二条线也要同时满足和与差。</LastAutumn_RX_WireHint>
+  <LastAutumn_RX_Pairs>已印证</LastAutumn_RX_Pairs>
+  <LastAutumn_RX_PairHint>下一块：将 {1} 放在 {0} 格。</LastAutumn_RX_PairHint>
+  <LastAutumn_RX_Ready>已全部印证，可以归档。</LastAutumn_RX_Ready>
+  <LastAutumn_RX_Status>活跃 {0}，待破译 {1}，距下次检查发报 {2}。</LastAutumn_RX_Status>
+  <LastAutumn_RX_DevGenerate>生成信号</LastAutumn_RX_DevGenerate>
+  <LastAutumn_RX_DevCapture>截获最早信号</LastAutumn_RX_DevCapture>
+  <LastAutumn_RX_DevExpire>结束最早信号</LastAutumn_RX_DevExpire>
+  <LastAutumn_RX_DevSolve>完成最早录波</LastAutumn_RX_DevSolve>
+  <LastAutumn_RX_DevNow>立即调度监听</LastAutumn_RX_DevNow>
+  <LastAutumn_RX_DevStatus>查看调度状态</LastAutumn_RX_DevStatus>
+  <LastAutumn_RX_DevClear>清空待破译录波</LastAutumn_RX_DevClear>
+  <LastAutumn_RX_DevReset>重置监听与电码本（保留余额）</LastAutumn_RX_DevReset>
+  <LastAutumn_RX_DevUnlock>解锁全部电码</LastAutumn_RX_DevUnlock>
+
+  <LastAutumn_RX_Text0>{0}，{1}。煤车按炉号分列，先卸医院用煤。磅房须将湿煤另记一栏。</LastAutumn_RX_Text0>
+  <LastAutumn_RX_Text1>{0}，{1}。弹药车抵达后封闭东侧月台。押运员须交回全部空箱。</LastAutumn_RX_Text1>
+  <LastAutumn_RX_Text2>{0}，{1}。药箱移入有暖气的值班室。冻裂的安瓿连同批签交给随车医官。</LastAutumn_RX_Text2>
+  <LastAutumn_RX_Text3>{0}，{1}。新钢轨留给抢修班。道岔下的冰须在下一班车开出前清完。</LastAutumn_RX_Text3>
+  <LastAutumn_RX_Text4>{0}，{1}。灯油只发给夜间巡线员。库管逐罐过秤，漏损记入交接册。</LastAutumn_RX_Text4>
+  <LastAutumn_RX_Text5>{0}，{1}。冬衣按名册补发。短缺的毡靴优先配给露天装卸班。</LastAutumn_RX_Text5>
+  <LastAutumn_RX_Text6>{0}，{1}。将两日份干粮装入尾车，随车厨师另领一袋盐。</LastAutumn_RX_Text6>
+  <LastAutumn_RX_Text7>{0}，{1}。锅炉备件已点清。把旧阀门送回铸造所，勿按废铁入账。</LastAutumn_RX_Text7>
+  <LastAutumn_RX_Text8>{0}，{1}。炮兵连分两批换防。旧班须等接替人员签完瞄具清册方可离开。</LastAutumn_RX_Text8>
+  <LastAutumn_RX_Text9>{0}，{1}。宪兵增派双岗。换班时逐一核对证件照片，收缴过期路条。</LastAutumn_RX_Text9>
+  <LastAutumn_RX_Text10>{0}，{1}。工兵排报告桥面结冰。重车停在警戒线外，待工兵复测承重。</LastAutumn_RX_Text10>
+  <LastAutumn_RX_Text11>{0}，{1}。铁道卫队改乘尾车。沿线哨所见白灯方可放行军列。</LastAutumn_RX_Text11>
+  <LastAutumn_RX_Text12>{0}，{1}。边境哨兵缩短巡逻间隔。结霜的望远镜送至岗楼轮换。</LastAutumn_RX_Text12>
+  <LastAutumn_RX_Text13>{0}，{1}。骑巡队改走林带。雪地上的旧路标已移位，返程以信号旗为准。</LastAutumn_RX_Text13>
+  <LastAutumn_RX_Text14>甲报：{0}，{1}，复核夜班名册。三人共用一个工号。\n乙报：只调原始考勤簿。调查结束前照发三份口粮。</LastAutumn_RX_Text14>
+  <LastAutumn_RX_Text15>甲报：{0}，{1}，无标记车厢到站。\n乙报：两名押运员分持钥匙，交接时清空候车室。</LastAutumn_RX_Text15>
+  <LastAutumn_RX_Text16>甲报：{0}，{1}，演练紧急疏散。\n乙报：名单上的家属只带一件行李。空床照常铺好。</LastAutumn_RX_Text16>
+  <LastAutumn_RX_Text17>甲报：{0}，{1}，移交旧案卷。\n乙报：焚烧前拆下铜扣。值班员和司炉工须在灰烬冷却后共同签字。</LastAutumn_RX_Text17>
+  <LastAutumn_RX_Text18>甲报：{0}，{1}，封存地下测绘室。\n乙报：门上保留维修告示。每日换班查验蜡印，勿开灯。</LastAutumn_RX_Text18>
 </LanguageData>

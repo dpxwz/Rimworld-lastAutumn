@@ -1,104 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
-  <!-- Rebel radio entry & intel balance -->
-  <LastAutumn_RebelRadioInterceptKingdom>Intercept Kingdom</LastAutumn_RebelRadioInterceptKingdom>
+  <LastAutumn_RebelRadioInterceptKingdom>Intercept</LastAutumn_RebelRadioInterceptKingdom>
   <LastAutumn_RebelRadioIntelBalance>Rebel intel: {0}</LastAutumn_RebelRadioIntelBalance>
-
-  <!-- Kingdom radio logistics & documents linkage -->
   <LastAutumn_KingdomRadioLogisticsDocs>Logistics</LastAutumn_KingdomRadioLogisticsDocs>
   <LastAutumn_KingdomRadioLogisticsPrompt>Select a logistics inquiry or dispatch paperwork operation:</LastAutumn_KingdomRadioLogisticsPrompt>
-  <LastAutumn_KingdomRadioQueryCoalManifest>Check current coal convoy manifest</LastAutumn_KingdomRadioQueryCoalManifest>
-  <LastAutumn_KingdomRadioCoalManifestReply>[Royal Engineering Logistics Receipt] Cycle coal convoy batch checksum: {0} // Origin: RAE-07 Transfer Station // Maintain standard heating targets.</LastAutumn_KingdomRadioCoalManifestReply>
-  <LastAutumn_KingdomRadioCoalManifestLogged>Rebel lead recorded automatically: current Kingdom batch code {0} (usable as CH-02 periodic key).</LastAutumn_KingdomRadioCoalManifestLogged>
-  <LastAutumn_KingdomRadioCoalManifestSettled>[Royal Engineering Logistics Receipt] All coal convoy manifests for this cycle have been settled. Check back when the next convoy batch is scheduled.</LastAutumn_KingdomRadioCoalManifestSettled>
+  <LastAutumn_KingdomRadioQueryCoalManifest>Check logistics manifests</LastAutumn_KingdomRadioQueryCoalManifest>
+  <LastAutumn_KingdomRadioCoalManifestReply>[Engineering logistics] Registered batches: {0}.</LastAutumn_KingdomRadioCoalManifestReply>
+  <LastAutumn_KingdomRadioCoalManifestLogged>Manifest receipts {0} linked to matching CH-02 records.</LastAutumn_KingdomRadioCoalManifestLogged>
+  <LastAutumn_KingdomRadioCoalManifestSettled>[Engineering logistics] No manifests awaiting review.</LastAutumn_KingdomRadioCoalManifestSettled>
   <LastAutumn_KingdomRadioCopyCodebookDocs>Covertly copy codebook appendix during filing (costs {0} concealment)</LastAutumn_KingdomRadioCopyCodebookDocs>
-  <LastAutumn_KingdomRadioCopyCodebookDone>Appendix already copied</LastAutumn_KingdomRadioCopyCodebookDone>
+  <LastAutumn_KingdomRadioCopyCodebookDone>All appendix entries already recorded</LastAutumn_KingdomRadioCopyCodebookDone>
   <LastAutumn_KingdomRadioCopyCodebookSuccess>Covertly copied the Kingdom dispatch appendix and permanently unlocked {0} classified entries in the Kingdom Codebook (concealment -{1}).</LastAutumn_KingdomRadioCopyCodebookSuccess>
-
-  <!-- Rebel intercept & decryption dialog -->
-  <LastAutumn_RebelIntercept_WindowTitle>Rebel SIGINT // Intercept Kingdom Channels (EXT CIPHER UNIT)</LastAutumn_RebelIntercept_WindowTitle>
+  <LastAutumn_RebelIntercept_WindowTitle>Rebel radio / Kingdom signals</LastAutumn_RebelIntercept_WindowTitle>
   <LastAutumn_RebelIntercept_TelemetryUnit>CIPHER UNIT: ONLINE</LastAutumn_RebelIntercept_TelemetryUnit>
   <LastAutumn_RebelIntercept_TelemetryWhiteout>RF WEATHER: WHITEOUT STORM (DRIFT+NOISE)</LastAutumn_RebelIntercept_TelemetryWhiteout>
   <LastAutumn_RebelIntercept_TelemetryNormalWeather>RF WEATHER: NOMINAL FREEZE</LastAutumn_RebelIntercept_TelemetryNormalWeather>
   <LastAutumn_RebelIntercept_TelemetryAfcOnline>BLINDSPOT AFC: ONLINE</LastAutumn_RebelIntercept_TelemetryAfcOnline>
   <LastAutumn_RebelIntercept_TelemetryAfcOffline>BLINDSPOT AFC: OFFLINE</LastAutumn_RebelIntercept_TelemetryAfcOffline>
-  <LastAutumn_RebelIntercept_TelemetryIntelSkill>BEST OPERATOR INT: LV.{0}</LastAutumn_RebelIntercept_TelemetryIntelSkill>
-
-  <LastAutumn_RebelIntercept_Ch02Title>[CH-02 / Kingdom Logistics HF] Intercept #{0}</LastAutumn_RebelIntercept_Ch02Title>
   <LastAutumn_RebelIntercept_DecryptedCount>Decrypted: {0}</LastAutumn_RebelIntercept_DecryptedCount>
-  <LastAutumn_RebelIntercept_Step1>1. HF Sweep &amp; Capture</LastAutumn_RebelIntercept_Step1>
-  <LastAutumn_RebelIntercept_Step2>2. Periodic Key Decrypt</LastAutumn_RebelIntercept_Step2>
-  <LastAutumn_RebelIntercept_Step3>3. Archive Intel</LastAutumn_RebelIntercept_Step3>
-  <LastAutumn_RebelIntercept_SkipSpectrum>Skip Sweep · Decrypt Now</LastAutumn_RebelIntercept_SkipSpectrum>
-
-  <!-- Step 1: HF Spectrum -->
-  <LastAutumn_RebelIntercept_RfHintCh02>Lead: Kingdom logistics typically transmits RTTY teleprinter traffic between 14.0 and 15.0 MHz.</LastAutumn_RebelIntercept_RfHintCh02>
   <LastAutumn_RebelIntercept_CarrierLocked>CARRIER LOCKED · RECORDING</LastAutumn_RebelIntercept_CarrierLocked>
-  <LastAutumn_RebelIntercept_TunerTip>Drag slider, click the spectrum, or fine-tune onto the carrier peak (3.00 – 20.00 MHz)</LastAutumn_RebelIntercept_TunerTip>
+  <LastAutumn_RebelIntercept_TunerTip>Click the peak, drag the slider or fine-tune</LastAutumn_RebelIntercept_TunerTip>
   <LastAutumn_RebelIntercept_DemodLabel>DEMODULATOR</LastAutumn_RebelIntercept_DemodLabel>
   <LastAutumn_RebelIntercept_CaptureProgress>Signal Capture</LastAutumn_RebelIntercept_CaptureProgress>
-  <LastAutumn_RebelIntercept_HighGainOn>High-Gain Amp: ACTIVE (draining concealment)</LastAutumn_RebelIntercept_HighGainOn>
-  <LastAutumn_RebelIntercept_HighGainOff>High-Gain Directional Amp (+6 dB / drains concealment)</LastAutumn_RebelIntercept_HighGainOff>
+  <LastAutumn_RebelIntercept_HighGainOn>High gain ON / drains concealment</LastAutumn_RebelIntercept_HighGainOn>
+  <LastAutumn_RebelIntercept_HighGainOff>High gain +6 dB / drains concealment</LastAutumn_RebelIntercept_HighGainOff>
   <LastAutumn_RebelIntercept_CurrentStation>Frequency: {0}</LastAutumn_RebelIntercept_CurrentStation>
-  <LastAutumn_RebelIntercept_StationTargetAligned>Aligned to CH-02 encrypted carrier</LastAutumn_RebelIntercept_StationTargetAligned>
-  <LastAutumn_RebelIntercept_StationWrongMode>Encrypted carrier detected, wrong demodulator (expect {0})</LastAutumn_RebelIntercept_StationWrongMode>
+  <LastAutumn_RebelIntercept_StationTargetAligned>Carrier aligned</LastAutumn_RebelIntercept_StationTargetAligned>
+  <LastAutumn_RebelIntercept_StationWrongMode>Switch mode to {0}</LastAutumn_RebelIntercept_StationWrongMode>
   <LastAutumn_RebelIntercept_StationWeatherDecoy>Public weather telemetry beacon (plaintext)</LastAutumn_RebelIntercept_StationWeatherDecoy>
   <LastAutumn_RebelIntercept_StationJammerDecoy>Kingdom broadband jammer (QRM)</LastAutumn_RebelIntercept_StationJammerDecoy>
   <LastAutumn_RebelIntercept_StationNone>No carrier</LastAutumn_RebelIntercept_StationNone>
-
-  <!-- Step 2: CH-02 Crib Drag & Periodic Key -->
-  <LastAutumn_RebelIntercept_CipherBadgeCh02>Mod-10 Periodic + Crib Drag</LastAutumn_RebelIntercept_CipherBadgeCh02>
-  <LastAutumn_RebelIntercept_Ch02Brief>Encrypted digit-by-digit mod 10 using a 4-digit periodic key. Use the crib slider below to derive the key, or check the Kingdom Radio coal manifest.</LastAutumn_RebelIntercept_Ch02Brief>
-  <LastAutumn_RebelIntercept_AwaitingKey>Awaiting key</LastAutumn_RebelIntercept_AwaitingKey>
   <LastAutumn_RebelIntercept_InvalidCode>Invalid</LastAutumn_RebelIntercept_InvalidCode>
   <LastAutumn_RebelIntercept_UnknownValidCode>Unlisted [{0}]</LastAutumn_RebelIntercept_UnknownValidCode>
-  <LastAutumn_RebelIntercept_GroupAnchorSelected>Grp #{0} ▼Crib</LastAutumn_RebelIntercept_GroupAnchorSelected>
-  <LastAutumn_RebelIntercept_GroupLabel>Grp #{0}</LastAutumn_RebelIntercept_GroupLabel>
-  <LastAutumn_RebelIntercept_CipherDigits>Cipher: {0}</LastAutumn_RebelIntercept_CipherDigits>
-
-  <LastAutumn_RebelIntercept_CribToolTitle>Step A · Known-Plaintext Crib Drag</LastAutumn_RebelIntercept_CribToolTitle>
-  <LastAutumn_RebelIntercept_CribToolDesc>Select a cipher group above as anchor, pick a suspected codebook word (or click one on the right), and derive the 4-digit key:</LastAutumn_RebelIntercept_CribToolDesc>
-  <LastAutumn_RebelIntercept_DerivedKeyLabel>Derived (C − P):</LastAutumn_RebelIntercept_DerivedKeyLabel>
-  <LastAutumn_RebelIntercept_ApplyKeyButton>Apply Key</LastAutumn_RebelIntercept_ApplyKeyButton>
-
-  <LastAutumn_RebelIntercept_KeyToolTitle>Step B · Lock 4-Digit Periodic Key</LastAutumn_RebelIntercept_KeyToolTitle>
-  <LastAutumn_RebelIntercept_KeyToolDesc>Enter the derived 4-digit periodic key, or enter the batch checksum digits from the Kingdom Radio receipt:</LastAutumn_RebelIntercept_KeyToolDesc>
-  <LastAutumn_RebelIntercept_SubmitKeyButton>Verify &amp; Decrypt</LastAutumn_RebelIntercept_SubmitKeyButton>
-  <LastAutumn_RebelIntercept_KeyToolTip>Tip: The true key turns all 5 groups into valid Kingdom Codebook entries simultaneously.</LastAutumn_RebelIntercept_KeyToolTip>
-
-  <LastAutumn_RebelIntercept_BackToSpectrum>← Back to Spectrum</LastAutumn_RebelIntercept_BackToSpectrum>
-  <LastAutumn_RebelIntercept_HintButton>Operator Analysis (-2% conceal)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_HintHighIntel>High-Int Analysis: Group #1 is almost certainly [{0}] and Group #5 is the terminator [{1}]. Select either group and drag the crib!</LastAutumn_RebelIntercept_HintHighIntel>
-  <LastAutumn_RebelIntercept_HintBasic>Hint: Try matching [0104 RAE-07] against Group #1, or [3099 OVER] against Group #5—or query the coal manifest on the Kingdom Radio.</LastAutumn_RebelIntercept_HintBasic>
-  <LastAutumn_RebelIntercept_ColonistAutoButton>Delegate to Colonist (65% yield)</LastAutumn_RebelIntercept_ColonistAutoButton>
-  <LastAutumn_RebelIntercept_WrongKeyFeedback>Key verification failed! Invalid code groups remain. Backscatter detected (concealment -{0}).</LastAutumn_RebelIntercept_WrongKeyFeedback>
-
-  <!-- Step 3: Result -->
-  <LastAutumn_RebelIntercept_ResultTitle>[ DECRYPTION COMPLETE ]</LastAutumn_RebelIntercept_ResultTitle>
-  <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} Intel (Manual · Full)</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_ResultBadgeAuto>+{0} Intel (Delegated · 65%)</LastAutumn_RebelIntercept_ResultBadgeAuto>
-  <LastAutumn_RebelIntercept_ResultManualNote>Kingdom logistics dispatch fully decrypted and archived for full Rebel Intel.</LastAutumn_RebelIntercept_ResultManualNote>
-  <LastAutumn_RebelIntercept_ResultAutoNote>Decryption completed by colonists for base Rebel Intel.</LastAutumn_RebelIntercept_ResultAutoNote>
-  <LastAutumn_RebelIntercept_NextCooldown>Next scheduled CH-02 logistics broadcast in approx. {0}.</LastAutumn_RebelIntercept_NextCooldown>
-  <LastAutumn_RebelIntercept_NextReady>A new Kingdom logistics broadcast is ready for interception.</LastAutumn_RebelIntercept_NextReady>
-  <LastAutumn_RebelIntercept_ScanNextFree>Intercept Next CH-02 Dispatch</LastAutumn_RebelIntercept_ScanNextFree>
-  <LastAutumn_RebelIntercept_ScanNextForce>Force Wideband Sweep Now (-{0} concealment)</LastAutumn_RebelIntercept_ScanNextForce>
-
-  <!-- Right sidebar: Leads & Codebook -->
-  <LastAutumn_RebelIntercept_LeadsTitle>Field Leads (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
-  <LastAutumn_RebelIntercept_LeadBatchRevealed>[Kingdom Radio] Logistics receipt exposed batch checksum: {0} (4-digit periodic key: {1}).</LastAutumn_RebelIntercept_LeadBatchRevealed>
-  <LastAutumn_RebelIntercept_LeadDocsCopied>[Paperwork Copy] Covertly copied 3 classified codes from Kingdom appendix: 0308, 1440, 2045.</LastAutumn_RebelIntercept_LeadDocsCopied>
-  <LastAutumn_RebelIntercept_LeadCh02Band>[Band Intel] CH-02 logistics traffic usually operates at 14.0–15.0 MHz in RTTY mode.</LastAutumn_RebelIntercept_LeadCh02Band>
-  <LastAutumn_RebelIntercept_LeadFormatAnchor>[Format Habit] Routine Kingdom logistics dispatches typically open with 0104 (RAE-07) and end with 3099 (OVER).</LastAutumn_RebelIntercept_LeadFormatAnchor>
-  <LastAutumn_RebelIntercept_LeadKingdomTip>[Dual Radio] Open "Logistics" on the Kingdom Radio to check current batch keys or covertly copy codebook pages.</LastAutumn_RebelIntercept_LeadKingdomTip>
-
-  <LastAutumn_RebelIntercept_CodebookTitle>Kingdom Codebook</LastAutumn_RebelIntercept_CodebookTitle>
-  <LastAutumn_RebelIntercept_CodebookProgress>{0}/{1} known</LastAutumn_RebelIntercept_CodebookProgress>
-  <LastAutumn_RebelIntercept_CodebookDesc>4-digit military codebook. Click any known entry during decryption to set it as your crib.</LastAutumn_RebelIntercept_CodebookDesc>
-  <LastAutumn_RebelIntercept_CodebookUnknown>[Unlisted]</LastAutumn_RebelIntercept_CodebookUnknown>
-  <LastAutumn_RebelIntercept_BackToRebelRadio>← Return to Rebel Radio</LastAutumn_RebelIntercept_BackToRebelRadio>
-
-  <!-- Kingdom Military Codebook entries -->
+  <LastAutumn_RebelIntercept_BackToRebelRadio>Back to rebel radio</LastAutumn_RebelIntercept_BackToRebelRadio>
   <LastAutumn_Codebook_0104>RAE-07 Station</LastAutumn_Codebook_0104>
   <LastAutumn_Codebook_0215>Snowpiercer</LastAutumn_Codebook_0215>
   <LastAutumn_Codebook_0308>Decoy Consist</LastAutumn_Codebook_0308>
@@ -119,7 +53,6 @@
   <LastAutumn_Codebook_5502>Interior Directive</LastAutumn_Codebook_5502>
   <LastAutumn_Codebook_6618>Munitions Supply</LastAutumn_Codebook_6618>
   <LastAutumn_Codebook_7733>High-Value Target</LastAutumn_Codebook_7733>
-
   <LastAutumn_CodebookCat_Callsign>Callsign</LastAutumn_CodebookCat_Callsign>
   <LastAutumn_CodebookCat_Target>Target</LastAutumn_CodebookCat_Target>
   <LastAutumn_CodebookCat_Classified>Classified</LastAutumn_CodebookCat_Classified>
@@ -133,11 +66,124 @@
   <LastAutumn_CodebookCat_Format>Format</LastAutumn_CodebookCat_Format>
   <LastAutumn_CodebookCat_Weather>Weather</LastAutumn_CodebookCat_Weather>
   <LastAutumn_CodebookCat_Clearance>Clearance</LastAutumn_CodebookCat_Clearance>
-
-  <!-- Debug menu -->
   <LastAutumn_DevRebelIntelMenu>Rebel Intel Debug...</LastAutumn_DevRebelIntelMenu>
   <LastAutumn_DevRebelIntelOpenWindow>Open Rebel Intercept Window</LastAutumn_DevRebelIntelOpenWindow>
-  <LastAutumn_DevRebelIntelNewCh02>Force New CH-02 Intercept</LastAutumn_DevRebelIntelNewCh02>
   <LastAutumn_DevRebelIntelAdd25>Add +25 Rebel Intel</LastAutumn_DevRebelIntelAdd25>
   <LastAutumn_DevRebelIntelResetDocs>Reset Kingdom Codebook Copies</LastAutumn_DevRebelIntelResetDocs>
+  <LastAutumn_Codebook_3101>Medical crates</LastAutumn_Codebook_3101>
+  <LastAutumn_Codebook_3102>Rails</LastAutumn_Codebook_3102>
+  <LastAutumn_Codebook_3103>Lamp oil</LastAutumn_Codebook_3103>
+  <LastAutumn_Codebook_3104>Winter coats</LastAutumn_Codebook_3104>
+  <LastAutumn_Codebook_3105>Dry rations</LastAutumn_Codebook_3105>
+  <LastAutumn_Codebook_3106>Boiler spares</LastAutumn_Codebook_3106>
+  <LastAutumn_Codebook_3201>West yard</LastAutumn_Codebook_3201>
+  <LastAutumn_Codebook_3202>Pass depot</LastAutumn_Codebook_3202>
+  <LastAutumn_Codebook_3203>North bridge</LastAutumn_Codebook_3203>
+  <LastAutumn_Codebook_3204>Old mine</LastAutumn_Codebook_3204>
+  <LastAutumn_Codebook_3301>Priority transit</LastAutumn_Codebook_3301>
+  <LastAutumn_Codebook_3302>Check seals</LastAutumn_Codebook_3302>
+  <LastAutumn_Codebook_3303>Stocktake</LastAutumn_Codebook_3303>
+  <LastAutumn_Codebook_3304>Stand by</LastAutumn_Codebook_3304>
+  <LastAutumn_Codebook_3401>Artillery</LastAutumn_Codebook_3401>
+  <LastAutumn_Codebook_3402>Gendarmes</LastAutumn_Codebook_3402>
+  <LastAutumn_Codebook_3403>Sappers</LastAutumn_Codebook_3403>
+  <LastAutumn_Codebook_3404>Rail guards</LastAutumn_Codebook_3404>
+  <LastAutumn_Codebook_3405>Border patrol</LastAutumn_Codebook_3405>
+  <LastAutumn_Codebook_3406>Mounted patrol</LastAutumn_Codebook_3406>
+  <LastAutumn_Codebook_3501>Staff review</LastAutumn_Codebook_3501>
+  <LastAutumn_Codebook_3502>Covert transit</LastAutumn_Codebook_3502>
+  <LastAutumn_Codebook_3503>Evacuation plan</LastAutumn_Codebook_3503>
+  <LastAutumn_Codebook_3504>File disposal</LastAutumn_Codebook_3504>
+  <LastAutumn_Codebook_3505>Seal order</LastAutumn_Codebook_3505>
+  <LastAutumn_Codebook_3601>Polaris</LastAutumn_Codebook_3601>
+  <LastAutumn_Codebook_3602>Bureau III</LastAutumn_Codebook_3602>
+  <LastAutumn_Codebook_3603>Field command</LastAutumn_Codebook_3603>
+  <LastAutumn_Codebook_3701>Double watch</LastAutumn_Codebook_3701>
+  <LastAutumn_Codebook_3702>Blackout</LastAutumn_Codebook_3702>
+  <LastAutumn_Codebook_3703>Inspect bridge</LastAutumn_Codebook_3703>
+  <LastAutumn_Codebook_3704>Silent march</LastAutumn_Codebook_3704>
+  <LastAutumn_Codebook_3801>Black file</LastAutumn_Codebook_3801>
+  <LastAutumn_Codebook_3802>Burn after reading</LastAutumn_Codebook_3802>
+  <LastAutumn_Codebook_3803>Officer only</LastAutumn_Codebook_3803>
+  <LastAutumn_Codebook_3804>Dual receipt</LastAutumn_Codebook_3804>
+  <LastAutumn_Codebook_3901>Dawn handoff</LastAutumn_Codebook_3901>
+  <LastAutumn_Codebook_3902>Night shift</LastAutumn_Codebook_3902>
+  <LastAutumn_Codebook_3903>Two shifts late</LastAutumn_Codebook_3903>
+  <LastAutumn_Codebook_3904>Immediate</LastAutumn_Codebook_3904>
+
+  <LastAutumn_RX_CH02>CH-02  Logistics / Routine</LastAutumn_RX_CH02>
+  <LastAutumn_RX_CH05>CH-05  Field command / Classified</LastAutumn_RX_CH05>
+  <LastAutumn_RX_CH07>CH-07  Interior / Top secret</LastAutumn_RX_CH07>
+  <LastAutumn_RX_Rare>The rebel radio picked up rare bursts of Interior traffic.\n\n{0}\n\nRecord the signal within 24 hours. Once recorded, the two damaged messages can be pieced together at your leisure.</LastAutumn_RX_Rare>
+  <LastAutumn_RX_Signal>Kingdom transmission detected: {0}, {1}. Record within 24 hours.</LastAutumn_RX_Signal>
+  <LastAutumn_RX_Live>On air</LastAutumn_RX_Live>
+  <LastAutumn_RX_Queue>Recordings</LastAutumn_RX_Queue>
+  <LastAutumn_RX_History>Archives</LastAutumn_RX_History>
+  <LastAutumn_RX_Book>Kingdom codebook</LastAutumn_RX_Book>
+  <LastAutumn_RX_Overview>Back to signals</LastAutumn_RX_Overview>
+  <LastAutumn_RX_Full>Recording storage full. Finish a pending dispatch to free a slot.</LastAutumn_RX_Full>
+  <LastAutumn_RX_Stored>Recordings do not expire. Your work is kept when you leave the terminal.</LastAutumn_RX_Stored>
+  <LastAutumn_RX_LiveHelp>Finish recording before the signal fades. Missing a transmission costs no concealment.</LastAutumn_RX_LiveHelp>
+  <LastAutumn_RX_Scanning>Listening for Kingdom traffic… The radio will alert you to new transmissions.</LastAutumn_RX_Scanning>
+  <LastAutumn_RX_Empty>No dispatches on file</LastAutumn_RX_Empty>
+  <LastAutumn_RX_Remains>{0} left</LastAutumn_RX_Remains>
+  <LastAutumn_RX_Age>Filed {0} ago</LastAutumn_RX_Age>
+  <LastAutumn_RX_Listen>Tune in</LastAutumn_RX_Listen>
+  <LastAutumn_RX_Resume>Work on recording</LastAutumn_RX_Resume>
+  <LastAutumn_RX_Read>Read dispatch</LastAutumn_RX_Read>
+  <LastAutumn_RX_PickWord>Select the named stamp here, then align the ruler with its slip.</LastAutumn_RX_PickWord>
+  <LastAutumn_RX_BookHelp>Filing dispatches reveals new entries. Unknown words never block a puzzle.</LastAutumn_RX_BookHelp>
+  <LastAutumn_RX_Archived>Archived / Intel credited</LastAutumn_RX_Archived>
+  <LastAutumn_RX_Learned>New entries</LastAutumn_RX_Learned>
+  <LastAutumn_RX_RulesCH02>Find the stamp in the codebook. Slide to its matching digits and copy the batch. A Kingdom radio receipt can fill it in directly.</LastAutumn_RX_RulesCH02>
+  <LastAutumn_RX_RulesCH05>Each dial also turns its right neighbour. Set all three targets. Connect two sockets for each sum and gap. Click a wired socket to unplug.</LastAutumn_RX_RulesCH05>
+  <LastAutumn_RX_RulesCH07>Follow A and B to END. Match # seals vertically. Use the other row to bridge ?. Select a slot, then a loose tile. Click a placed tile to lift it.</LastAutumn_RX_RulesCH07>
+  <LastAutumn_RX_Attempts>Edits are free. A wrong submission costs 2% concealment when active.</LastAutumn_RX_Attempts>
+  <LastAutumn_RX_Reset>Reset board</LastAutumn_RX_Reset>
+  <LastAutumn_RX_Hint>Hint</LastAutumn_RX_Hint>
+  <LastAutumn_RX_Submit>Verify and file</LastAutumn_RX_Submit>
+  <LastAutumn_RX_Error>Check failed. Review the unmatched parts.</LastAutumn_RX_Error>
+  <LastAutumn_RX_Stamp>Manifest stamp</LastAutumn_RX_Stamp>
+  <LastAutumn_RX_Ruler>Ruler</LastAutumn_RX_Ruler>
+  <LastAutumn_RX_Copy>Copy batch</LastAutumn_RX_Copy>
+  <LastAutumn_RX_Batch>Selected batch</LastAutumn_RX_Batch>
+  <LastAutumn_RX_Receipt>Use receipt</LastAutumn_RX_Receipt>
+  <LastAutumn_RX_StampHint>Select code {0}, align with slip {1} from the left and copy its batch.</LastAutumn_RX_StampHint>
+  <LastAutumn_RX_Target>Goal</LastAutumn_RX_Target>
+  <LastAutumn_RX_Sum>Sum</LastAutumn_RX_Sum>
+  <LastAutumn_RX_Gap>Gap</LastAutumn_RX_Gap>
+  <LastAutumn_RX_WireHint>Set the dials from left to right. Connect {0} and {1} for the first lead. Match both the sum and gap for the other.</LastAutumn_RX_WireHint>
+  <LastAutumn_RX_Pairs>Pairs</LastAutumn_RX_Pairs>
+  <LastAutumn_RX_PairHint>Next tile: place {1} in slot {0}.</LastAutumn_RX_PairHint>
+  <LastAutumn_RX_Ready>All pairs match. Ready to file.</LastAutumn_RX_Ready>
+  <LastAutumn_RX_Status>On air: {0}. Pending: {1}. Next broadcast check: {2}.</LastAutumn_RX_Status>
+  <LastAutumn_RX_DevGenerate>Generate signal</LastAutumn_RX_DevGenerate>
+  <LastAutumn_RX_DevCapture>Capture oldest signal</LastAutumn_RX_DevCapture>
+  <LastAutumn_RX_DevExpire>Expire oldest signal</LastAutumn_RX_DevExpire>
+  <LastAutumn_RX_DevSolve>Complete oldest recording</LastAutumn_RX_DevSolve>
+  <LastAutumn_RX_DevNow>Run broadcast scheduler</LastAutumn_RX_DevNow>
+  <LastAutumn_RX_DevStatus>Show broadcast status</LastAutumn_RX_DevStatus>
+  <LastAutumn_RX_DevClear>Clear pending recordings</LastAutumn_RX_DevClear>
+  <LastAutumn_RX_DevReset>Reset signals and codebook (keep balance)</LastAutumn_RX_DevReset>
+  <LastAutumn_RX_DevUnlock>Unlock entire codebook</LastAutumn_RX_DevUnlock>
+
+  <LastAutumn_RX_Text0>{0}, {1}. Sort coal wagons by furnace number. Unload hospital coal first and record wet loads separately.</LastAutumn_RX_Text0>
+  <LastAutumn_RX_Text1>{0}, {1}. Close the east platform for the ammunition train. Return all empty cases with the escort.</LastAutumn_RX_Text1>
+  <LastAutumn_RX_Text2>{0}, {1}. Move medical crates into the heated duty room. Give cracked ampoules and lot labels to the train surgeon.</LastAutumn_RX_Text2>
+  <LastAutumn_RX_Text3>{0}, {1}. Reserve the new rails for repairs. Clear the points of ice before the next departure.</LastAutumn_RX_Text3>
+  <LastAutumn_RX_Text4>{0}, {1}. Issue lamp oil to night track walkers only. Weigh every can and log leaks at handover.</LastAutumn_RX_Text4>
+  <LastAutumn_RX_Text5>{0}, {1}. Issue winter coats against the roster. Reserve the last felt boots for outdoor loaders.</LastAutumn_RX_Text5>
+  <LastAutumn_RX_Text6>{0}, {1}. Load two days of rations into the last car. Issue a separate sack of salt to the cook.</LastAutumn_RX_Text6>
+  <LastAutumn_RX_Text7>{0}, {1}. Boiler inventory complete. Return old valves to the foundry and keep them off the scrap ledger.</LastAutumn_RX_Text7>
+  <LastAutumn_RX_Text8>{0}, {1}. Rotate the battery in two shifts. The old watch stays until relief signs for the sights.</LastAutumn_RX_Text8>
+  <LastAutumn_RX_Text9>{0}, {1}. Double the gendarme watch. Check photographs at shift change and collect expired passes.</LastAutumn_RX_Text9>
+  <LastAutumn_RX_Text10>{0}, {1}. Sappers report ice on the bridge. Hold heavy traffic behind the cordon pending a load test.</LastAutumn_RX_Text10>
+  <LastAutumn_RX_Text11>{0}, {1}. Move rail guards to the rear car. Posts must wait for a white lamp before clearing the troop train.</LastAutumn_RX_Text11>
+  <LastAutumn_RX_Text12>{0}, {1}. Shorten border patrol intervals. Exchange frosted binoculars at the watchtower.</LastAutumn_RX_Text12>
+  <LastAutumn_RX_Text13>{0}, {1}. Mounted patrols take the tree line. Snow has shifted the old markers. Follow flags on return.</LastAutumn_RX_Text13>
+  <LastAutumn_RX_Text14>A — {0}, {1}. Review the night roster. Three names share a work number.\nB — Retrieve the original ledger only. Keep issuing all three rations until the inquiry ends.</LastAutumn_RX_Text14>
+  <LastAutumn_RX_Text15>A — {0}, {1}. An unmarked carriage is due.\nB — Each escort holds one key. Clear the waiting room for handover.</LastAutumn_RX_Text15>
+  <LastAutumn_RX_Text16>A — {0}, {1}. Rehearse emergency evacuation.\nB — Listed families may take one bag each. Leave the empty beds made.</LastAutumn_RX_Text16>
+  <LastAutumn_RX_Text17>A — {0}, {1}. Transfer closed files.\nB — Remove brass clasps before burning. The clerk and stoker must sign together once the ashes cool.</LastAutumn_RX_Text17>
+  <LastAutumn_RX_Text18>A — {0}, {1}. Seal the underground survey room.\nB — Leave the repair notice up. Inspect the wax seal at each shift without switching on the lights.</LastAutumn_RX_Text18>
 </LanguageData>
