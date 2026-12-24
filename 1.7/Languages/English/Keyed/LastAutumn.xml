@@ -315,6 +315,8 @@
   <LastAutumn_CommissarArrestLetterText>You arrested Kingdom commissar {0} during disciplinary oversight. The capital views this as open defiance—your goodwill with the Ratkin Kingdom dropped by {1}.</LastAutumn_CommissarArrestLetterText>
   <LastAutumn_CommissarDepartureLetterLabel>Kingdom commissars departing</LastAutumn_CommissarDepartureLetterLabel>
   <LastAutumn_CommissarDepartureLetterText>The 7-day disciplinary oversight has concluded. The Kingdom commissars ({0}) are departing your colony, and access to the Rebel Radio is no longer blocked.</LastAutumn_CommissarDepartureLetterText>
+  <LastAutumn_CommissarTurnedHostileLetterLabel>Stationed commissars turned hostile</LastAutumn_CommissarTurnedHostileLetterLabel>
+  <LastAutumn_CommissarTurnedHostileLetterText>With the Ratkin Kingdom now hostile, the stationed Kingdom commissars ({0}) have immediately ended their temporary oversight and turned hostile against your colony! Access to the Rebel Radio is no longer blocked.</LastAutumn_CommissarTurnedHostileLetterText>
   <LastAutumn_TowerDecodeRequiresDecoder>Disable remote lockout (requires carrying an energy tower decoder)</LastAutumn_TowerDecodeRequiresDecoder>
   <LastAutumn_TowerDecodeAbortSelfDestruct>Use energy tower decoder to abort self-destruct and disable remote lockout</LastAutumn_TowerDecodeAbortSelfDestruct>
   <LastAutumn_TowerDecodeDisableRemoteControl>Use energy tower decoder to disable remote lockout</LastAutumn_TowerDecodeDisableRemoteControl>

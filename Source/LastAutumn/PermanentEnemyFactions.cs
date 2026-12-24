@@ -86,6 +86,13 @@ public sealed class PermanentEnemyFactions : DefModExtension
             relB.baseGoodwill = -100;
             relB.kind = FactionRelationKind.Hostile;
         }
+
+        if (Current.ProgramState == ProgramState.Playing && (a.IsPlayer || b.IsPlayer))
+        {
+            Faction other = a.IsPlayer ? b : a;
+            if (other == LastAutumnCampaign.FindKingdom())
+                KingdomCommissarUtility.HandleKingdomBecameHostile(other);
+        }
     }
 
     internal static void EnforceAllHostileRelations()

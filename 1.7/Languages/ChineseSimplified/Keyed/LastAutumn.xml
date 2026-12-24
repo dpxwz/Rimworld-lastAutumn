@@ -315,6 +315,8 @@
   <LastAutumn_CommissarArrestLetterText>你逮捕了进驻殖民地的王国督军队成员 {0}。王都将此视为公然抗命，鼠族王国对你的好感度下降了 {1}。</LastAutumn_CommissarArrestLetterText>
   <LastAutumn_CommissarDepartureLetterLabel>王国督军队撤离</LastAutumn_CommissarDepartureLetterLabel>
   <LastAutumn_CommissarDepartureLetterText>为期 7 天的纪律监督已经结束，王国督军队成员（{0}）正在撤离你的殖民地。起义军电台的通讯封锁现已解除。</LastAutumn_CommissarDepartureLetterText>
+  <LastAutumn_CommissarTurnedHostileLetterLabel>驻留督军队转为敌对</LastAutumn_CommissarTurnedHostileLetterLabel>
+  <LastAutumn_CommissarTurnedHostileLetterText>由于你与鼠族王国的关系已转为敌对，正在殖民地驻留监督的王国督军队成员（{0}）立即结束了临时驻留状态，并转为敌对武装人员向殖民地发起进攻！起义军电台的通讯封锁现已解除。</LastAutumn_CommissarTurnedHostileLetterText>
   <LastAutumn_TowerDecodeRequiresDecoder>解除能量塔远程遥控（需要持有能量塔解码器）</LastAutumn_TowerDecodeRequiresDecoder>
   <LastAutumn_TowerDecodeAbortSelfDestruct>使用能量塔解码器中止自爆并解除远程遥控</LastAutumn_TowerDecodeAbortSelfDestruct>
   <LastAutumn_TowerDecodeDisableRemoteControl>使用能量塔解码器解除能量塔远程遥控</LastAutumn_TowerDecodeDisableRemoteControl>

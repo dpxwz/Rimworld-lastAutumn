@@ -2146,6 +2146,12 @@ public sealed class LastAutumnCampaign : GameComponent
         if (Find.TickManager.TicksGame % 60 != 0)
             return;
 
+        if (KingdomCommissarUtility.IsKingdomHostileToPlayer())
+        {
+            KingdomCommissarUtility.HandleKingdomBecameHostile();
+            return;
+        }
+
         if (commissarSquadTier1Triggered && commissarSquadTier2Triggered)
             return;
 

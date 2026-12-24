@@ -7,6 +7,7 @@ using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace LastAutumn;
 
@@ -184,6 +185,211 @@ public static class KingdomCommissarUtility
 
         return names.ToCommaList(useAnd: true);
     }
+
+    public static bool IsKingdomHostileToPlayer(Faction kingdom = null)
+    {
+        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.FindKingdom();
+        if (resolvedKingdom == null || Faction.OfPlayer == null || resolvedKingdom.IsPlayer)
+            return false;
+
+        return resolvedKingdom.HostileTo(Faction.OfPlayer)
+            || Faction.OfPlayer.HostileTo(resolvedKingdom)
+            || resolvedKingdom.PlayerGoodwill <= KingdomGoodwillPenalties.HostileGoodwillThreshold;
+    }
+
+    internal static void EnsureKingdomRelationHostile(Faction kingdom)
+    {
+        if (kingdom == null || Faction.OfPlayer == null || kingdom.IsPlayer)
+            return;
+
+        if (kingdom.HostileTo(Faction.OfPlayer) && Faction.OfPlayer.HostileTo(kingdom))
+            return;
+
+        FactionRelation relKingdom = kingdom.RelationWith(Faction.OfPlayer, allowNull: true);
+        FactionRelation relPlayer = Faction.OfPlayer.RelationWith(kingdom, allowNull: true);
+        if (relKingdom != null)
+            relKingdom.kind = FactionRelationKind.Hostile;
+        if (relPlayer != null)
+            relPlayer.kind = FactionRelationKind.Hostile;
+    }
+
+    public static void HandleKingdomBecameHostile(Faction kingdom = null)
+    {
+        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.FindKingdom();
+        if (!IsKingdomHostileToPlayer(resolvedKingdom))
+            return;
+
+        EnsureKingdomRelationHostile(resolvedKingdom);
+
+        if (Find.QuestManager != null)
+        {
+            List<Quest> quests = Find.QuestManager.QuestsListForReading;
+            for (int i = quests.Count - 1; i >= 0; i--)
+            {
+                Quest quest = quests[i];
+                if (quest == null || quest.State != QuestState.Ongoing)
+                    continue;
+
+                QuestPart_KingdomCommissarSquad part = quest.GetFirstPartOfType<QuestPart_KingdomCommissarSquad>();
+                if (part != null)
+                    part.ForceHandleKingdomBecameHostile(resolvedKingdom);
+            }
+        }
+
+        ConvertOrphanedCommissarsToHostile(resolvedKingdom);
+    }
+
+    internal static List<Pawn> ConvertCommissarsToHostile(IList<Pawn> pawns, Faction resolvedKingdom)
+    {
+        var converted = new List<Pawn>();
+        if (pawns == null || pawns.Count == 0)
+            return converted;
+
+        EnsureKingdomRelationHostile(resolvedKingdom);
+        var assaultByMap = new Dictionary<Map, List<Pawn>>();
+
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn pawn = pawns[i];
+            if (pawn == null || pawn.Destroyed)
+                continue;
+
+            RemoveCommissarHediff(pawn);
+            pawn.apparel?.UnlockAll();
+
+            if (pawn.Dead || pawn.IsPrisoner || pawn.IsPrisonerOfColony)
+                continue;
+
+            pawn.ownership?.UnclaimAll();
+
+            if (pawn.IsCaravanMember())
+            {
+                Caravan caravan = pawn.GetCaravan();
+                if (caravan != null)
+                {
+                    caravan.RemovePawn(pawn);
+                    if (caravan.PawnsListForReading.Count == 0 && !caravan.Destroyed)
+                        caravan.Destroy();
+                }
+
+                if (!pawn.IsWorldPawn())
+                    Find.WorldPawns?.PassToWorld(pawn, PawnDiscardDecideMode.Decide);
+            }
+
+            if (pawn.Drafted && pawn.drafter != null)
+                pawn.drafter.Drafted = false;
+
+            pawn.GetLord()?.Notify_PawnLost(pawn, PawnLostCondition.ForcedByQuest);
+
+            if (resolvedKingdom != null && pawn.Faction != resolvedKingdom)
+                pawn.SetFaction(resolvedKingdom);
+
+            converted.Add(pawn);
+
+            if (!pawn.Downed)
+            {
+                if (!pawn.Awake())
+                    RestUtility.WakeUp(pawn);
+
+                if (pawn.Spawned)
+                {
+                    pawn.jobs?.EndCurrentJob(JobCondition.InterruptForced, startNewJob: false);
+                    pawn.ClearMind_NewTemp(ifLayingKeepLaying: false);
+                }
+
+                Map mapHeld = pawn.MapHeld;
+                if (mapHeld != null && resolvedKingdom != null)
+                {
+                    if (!assaultByMap.TryGetValue(mapHeld, out List<Pawn> mapPawns))
+                    {
+                        mapPawns = new List<Pawn>();
+                        assaultByMap[mapHeld] = mapPawns;
+                    }
+
+                    mapPawns.Add(pawn);
+                }
+            }
+        }
+
+        if (resolvedKingdom != null)
+        {
+            foreach (KeyValuePair<Map, List<Pawn>> kv in assaultByMap)
+            {
+                Map map = kv.Key;
+                List<Pawn> mapPawns = kv.Value;
+                if (map == null || mapPawns.Count == 0)
+                    continue;
+
+                LordMaker.MakeNewLord(
+                    resolvedKingdom,
+                    new LordJob_AssaultColony(
+                        resolvedKingdom,
+                        canKidnap: false,
+                        canTimeoutOrFlee: true,
+                        sappers: false,
+                        useAvoidGridSmart: true,
+                        canSteal: false),
+                    map,
+                    mapPawns);
+
+                for (int i = 0; i < mapPawns.Count; i++)
+                {
+                    Pawn p = mapPawns[i];
+                    if (p.Spawned)
+                    {
+                        p.jobs?.CheckForJobOverride();
+                        p.Map?.attackTargetsCache?.UpdateTarget(p);
+                    }
+                }
+            }
+        }
+
+        if (Current.ProgramState == ProgramState.Playing)
+            Find.ColonistBar?.MarkColonistsDirty();
+
+        return converted;
+    }
+
+    private static void ConvertOrphanedCommissarsToHostile(Faction resolvedKingdom)
+    {
+        List<Map> maps = Find.Maps;
+        if (maps == null || maps.Count == 0)
+            return;
+
+        var orphans = new List<Pawn>();
+        for (int m = 0; m < maps.Count; m++)
+        {
+            List<Pawn> colonists = maps[m]?.mapPawns?.FreeColonists;
+            if (colonists == null)
+                continue;
+
+            for (int i = 0; i < colonists.Count; i++)
+            {
+                Pawn pawn = colonists[i];
+                if (pawn != null && !pawn.Dead && !pawn.Destroyed &&
+                    !pawn.IsPrisoner && !pawn.IsPrisonerOfColony &&
+                    pawn.Faction == Faction.OfPlayer && IsCommissar(pawn))
+                {
+                    orphans.Add(pawn);
+                }
+            }
+        }
+
+        if (orphans.Count == 0)
+            return;
+
+        List<Pawn> turnedHostile = ConvertCommissarsToHostile(orphans, resolvedKingdom);
+        List<Pawn> onMap = turnedHostile.FindAll(p => p != null && p.SpawnedOrAnyParentSpawned);
+        if (onMap.Count > 0)
+        {
+            Find.LetterStack?.ReceiveLetter(
+                "LastAutumn_CommissarTurnedHostileLetterLabel".Translate(),
+                "LastAutumn_CommissarTurnedHostileLetterText".Translate(FormatPawnNames(onMap)),
+                LetterDefOf.ThreatBig,
+                new LookTargets(onMap),
+                resolvedKingdom);
+        }
+    }
 }
 
 public sealed class QuestNode_KingdomCommissars : QuestNode
@@ -314,6 +520,16 @@ public sealed class QuestPart_KingdomCommissarArrive : QuestPart
         base.Notify_QuestSignalReceived(signal);
         if (signal.tag != inSignal || quest.State != QuestState.Ongoing)
             return;
+
+        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.FindKingdom();
+        if (KingdomCommissarUtility.IsKingdomHostileToPlayer(resolvedKingdom))
+        {
+            for (int i = 0; i < pawns.Count; i++)
+                KingdomCommissarUtility.RemoveCommissarHediff(pawns[i]);
+
+            quest.End(QuestEndOutcome.Unknown, sendLetter: false);
+            return;
+        }
 
         Map map = mapParent?.Map ?? Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.Map ?? Find.AnyPlayerHomeMap;
         if (map == null || pawns.Count == 0)
@@ -507,7 +723,11 @@ public sealed class QuestPart_KingdomCommissarSquad : QuestPartActivable
             return;
 
         if (signal.tag == inSignalDestroyed || signal.tag == inSignalArrested)
+        {
             CheckDeathsAndArrests();
+            if (!resolved && KingdomCommissarUtility.IsKingdomHostileToPlayer(kingdom))
+                ForceHandleKingdomBecameHostile(kingdom);
+        }
     }
 
     public override void QuestPartTick()
@@ -516,6 +736,13 @@ public sealed class QuestPart_KingdomCommissarSquad : QuestPartActivable
         if (State != QuestPartState.Enabled || resolved)
             return;
 
+        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.FindKingdom();
+        if (KingdomCommissarUtility.IsKingdomHostileToPlayer(resolvedKingdom))
+        {
+            ForceHandleKingdomBecameHostile(resolvedKingdom);
+            return;
+        }
+
         if (Find.TickManager.TicksGame % 60 != 0)
             return;
 
@@ -523,9 +750,9 @@ public sealed class QuestPart_KingdomCommissarSquad : QuestPartActivable
         if (resolved)
             return;
 
-        if (kingdom != null && kingdom.HostileTo(Faction.OfPlayer))
+        if (KingdomCommissarUtility.IsKingdomHostileToPlayer(resolvedKingdom))
         {
-            HandleKingdomBecameHostile();
+            ForceHandleKingdomBecameHostile(resolvedKingdom);
             return;
         }
 
@@ -563,6 +790,9 @@ public sealed class QuestPart_KingdomCommissarSquad : QuestPartActivable
     {
         for (int i = 0; i < commissars.Count; i++)
         {
+            if (resolved)
+                return;
+
             Pawn pawn = commissars[i];
             if (pawn == null)
                 continue;
@@ -618,25 +848,45 @@ public sealed class QuestPart_KingdomCommissarSquad : QuestPartActivable
         Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.NegativeEvent, lookTargets, resolvedKingdom, quest);
     }
 
-    private void HandleKingdomBecameHostile()
+    internal void ForceHandleKingdomBecameHostile(Faction resolvedKingdom = null)
     {
-        resolved = true;
-        Faction resolvedKingdom = kingdom ?? LastAutumnCampaign.FindKingdom();
-        for (int i = 0; i < commissars.Count; i++)
-        {
-            Pawn pawn = commissars[i];
-            if (pawn == null || pawn.Destroyed)
-                continue;
+        if (resolved)
+            return;
 
-            KingdomCommissarUtility.RemoveCommissarHediff(pawn);
-            if (!pawn.Dead && !pawn.IsPrisoner && !pawn.IsPrisonerOfColony &&
-                resolvedKingdom != null && pawn.Faction != resolvedKingdom)
+        resolved = true;
+        resolvedKingdom ??= kingdom ?? LastAutumnCampaign.FindKingdom();
+
+        if (quest != null)
+        {
+            List<QuestPart> parts = quest.PartsListForReading;
+            for (int i = 0; i < parts.Count; i++)
             {
-                pawn.SetFaction(resolvedKingdom);
+                if (parts[i] is QuestPart_ExtraFaction extraFactionPart && extraFactionPart.affectedPawns != null)
+                {
+                    for (int j = 0; j < commissars.Count; j++)
+                        extraFactionPart.affectedPawns.Remove(commissars[j]);
+                }
             }
         }
 
-        quest.End(QuestEndOutcome.Unknown, sendLetter: false);
+        List<Pawn> turnedHostile = KingdomCommissarUtility.ConvertCommissarsToHostile(commissars, resolvedKingdom);
+        List<Pawn> onMap = turnedHostile.FindAll(p => p != null && p.SpawnedOrAnyParentSpawned);
+        if (onMap.Count > 0)
+        {
+            Find.LetterStack?.ReceiveLetter(
+                "LastAutumn_CommissarTurnedHostileLetterLabel".Translate(),
+                "LastAutumn_CommissarTurnedHostileLetterText".Translate(KingdomCommissarUtility.FormatPawnNames(onMap)),
+                LetterDefOf.ThreatBig,
+                new LookTargets(onMap),
+                resolvedKingdom,
+                quest);
+        }
+
+        if (quest != null && !quest.Historical)
+            quest.End(QuestEndOutcome.Unknown, sendLetter: false);
+
+        if (Current.ProgramState == ProgramState.Playing)
+            Find.ColonistBar?.MarkColonistsDirty();
     }
 
     private void CompleteOversightAndDepart()
@@ -808,5 +1058,54 @@ internal static class KingdomCommissarPatches
 
         __result = false;
         return false;
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(Faction), nameof(Faction.Notify_RelationKindChanged))]
+    private static void OnFactionRelationKindChanged(Faction __instance, Faction other)
+    {
+        if (Current.ProgramState != ProgramState.Playing)
+            return;
+
+        Faction kingdom = LastAutumnCampaign.FindKingdom();
+        if (kingdom == null || (__instance != kingdom && other != kingdom))
+            return;
+
+        if (Faction.OfPlayer != null &&
+            kingdom.HostileTo(Faction.OfPlayer) &&
+            Faction.OfPlayer.HostileTo(kingdom))
+        {
+            KingdomCommissarUtility.HandleKingdomBecameHostile(kingdom);
+        }
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(Faction), nameof(Faction.TryAffectGoodwillWith))]
+    private static void OnFactionGoodwillChanged(Faction __instance, Faction other)
+    {
+        if (Current.ProgramState != ProgramState.Playing)
+            return;
+
+        Faction kingdom = LastAutumnCampaign.FindKingdom();
+        if (kingdom == null || (__instance != kingdom && other != kingdom))
+            return;
+
+        if (KingdomCommissarUtility.IsKingdomHostileToPlayer(kingdom))
+            KingdomCommissarUtility.HandleKingdomBecameHostile(kingdom);
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(Faction), nameof(Faction.SetRelationDirect))]
+    private static void OnFactionRelationSetDirect(Faction __instance, Faction other)
+    {
+        if (Current.ProgramState != ProgramState.Playing)
+            return;
+
+        Faction kingdom = LastAutumnCampaign.FindKingdom();
+        if (kingdom == null || (__instance != kingdom && other != kingdom))
+            return;
+
+        if (KingdomCommissarUtility.IsKingdomHostileToPlayer(kingdom))
+            KingdomCommissarUtility.HandleKingdomBecameHostile(kingdom);
     }
 }
