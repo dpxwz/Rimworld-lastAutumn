@@ -94,12 +94,13 @@ public sealed partial class InterceptMessage
     {
         var m = new InterceptMessage {
             interceptId = id, channel = ch, expires = Find.TickManager.TicksGame + GenDate.TicksPerDay,
-            dtgStamp = $"{Rand.Range(0,24):00}{Rand.Range(0,60):00}Z",
+            dtgStamp = TransmissionTime(),
             targetMode = ch == 2 ? InterceptDemodMode.RTTY : ch == 5 ? InterceptDemodMode.CW : InterceptDemodMode.BURST,
             rewardIntel = ch == 2 ? BaseIntelReward : ch == 5 ? 25 : 40,
             topic = ch == 2 ? Rand.Range(0,8) : ch == 5 ? Rand.Range(8,14) : Rand.Range(14,19)
         };
         m.targetFrequency = Rand.RangeInclusive((int)Math.Round(m.Low*20), (int)Math.Round(m.High*20)) / 20f;
+        m.SetStations();
         string origin = ch == 2 ? Rand.Element("0104","8138") :
             ch == 5 ? Rand.Element("8137","0520","0881") : Rand.Element("5502","8136","1440");
         string instruction = ch == 2 ? Rand.Element("3099","1299","4017","8127","8128","8129","8130") :
@@ -204,7 +205,12 @@ public sealed partial class LastAutumnRebelIntel
     private int nextSignal = -1;
     private List<InterceptMessage> packets = new();
     internal IEnumerable<InterceptMessage> Packets => packets;
-    internal int Count(int tab) => packets.FindAll(p => Tab(p)==tab).Count;
+    internal int Count(int tab)
+    {
+        int count = 0;
+        foreach (var p in packets) if (Tab(p) == tab) count++;
+        return count;
+    }
     internal static int Tab(InterceptMessage p) => p.Solved ? 2 : p.Captured ? 1 : 0;
     internal bool Full => Count(1) >= 5;
     internal int Next => Math.Max(0,nextSignal-Find.TickManager.TicksGame);
@@ -237,9 +243,7 @@ public sealed partial class LastAutumnRebelIntel
             roll < 50 ? 2 : roll < 85 ? 5 : 7;
         var p = Spawn(ch);
         nextSignal = now + Rand.RangeInclusive(36,72)*GenDate.TicksPerHour;
-        string body = "LastAutumn_NewSignal".Translate(p.Name,p.Band);
-        if (ch==7) Find.LetterStack.ReceiveLetter(p.Name,body,LetterDefOf.NeutralEvent,radio);
-        else Messages.Message(body,radio,MessageTypeDefOf.NeutralEvent);
+        Messages.Message("LastAutumn_NewSignal".Translate(p.DiscoveryName), radio, MessageTypeDefOf.NeutralEvent);
     }
 
     internal InterceptMessage Spawn(int ch)
@@ -259,7 +263,6 @@ public sealed partial class LastAutumnRebelIntel
         totalDecryptedCount++;
         packets.Remove(p);
         packets.Insert(0,p);
-        if (Count(2)>20) packets.RemoveAt(packets.FindLastIndex(x=>x.Solved));
         return true;
     }
 
@@ -271,7 +274,7 @@ public sealed partial class LastAutumnRebelIntel
         if (op==1) packets.RemoveAll(p=>!p.Captured);
         if (op==2) packets.RemoveAll(p=>p.Captured && !p.Solved);
         if (op==3) foreach(var e in AllCodebookEntries) UnlockCode(e.Code, "Debug");
-        if (op==4) { packets.Clear(); nextSignal=-1; nextInterceptId=1; totalDecryptedCount=0; unlockedCodes.Clear(); sources.Clear(); kingdomDocsCopied=false; nextAppendix=0; }
+        if (op==4) { packets.Clear(); nextSignal=-1; nextInterceptId=1; totalDecryptedCount=0; unlockedCodes.Clear(); sources.Clear(); firstHintUsed=false; kingdomDocsCopied=false; nextAppendix=0; }
         if (op==5) Messages.Message($"Live {Count(0)}, inbox {Count(1)}, next {Next} ticks",MessageTypeDefOf.NeutralEvent);
     }
 }

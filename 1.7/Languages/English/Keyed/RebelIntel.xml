@@ -22,25 +22,22 @@
   <LastAutumn_RebelIntercept_TelemetryAfcOffline>BLINDSPOT AFC: OFFLINE</LastAutumn_RebelIntercept_TelemetryAfcOffline>
 
   <LastAutumn_RebelIntercept_Ch02Title>[CH-02 / Kingdom Logistics HF] Intercept #{0}</LastAutumn_RebelIntercept_Ch02Title>
-  <LastAutumn_RebelIntercept_DecryptedCount>Decrypted: {0}</LastAutumn_RebelIntercept_DecryptedCount>
+  <LastAutumn_RebelIntercept_DecryptedCount>Restored {0}</LastAutumn_RebelIntercept_DecryptedCount>
   <LastAutumn_RebelIntercept_Step1>1. HF Sweep &amp; Capture</LastAutumn_RebelIntercept_Step1>
-  <LastAutumn_RebelIntercept_Step2>2. Periodic Key Decrypt</LastAutumn_RebelIntercept_Step2>
+  <LastAutumn_RebelIntercept_Step2>2. Restore</LastAutumn_RebelIntercept_Step2>
   <LastAutumn_RebelIntercept_Step3>3. Archive Intel</LastAutumn_RebelIntercept_Step3>
-  <LastAutumn_RebelIntercept_SkipSpectrum>Skip Sweep · Decrypt Now</LastAutumn_RebelIntercept_SkipSpectrum>
+  <LastAutumn_RebelIntercept_SkipSpectrum>Open workbench</LastAutumn_RebelIntercept_SkipSpectrum>
 
   <!-- Step 1: HF Spectrum -->
-  <LastAutumn_RebelIntercept_RfHintCh02>Lead: Kingdom logistics typically transmits RTTY teleprinter traffic between 14.0 and 15.0 MHz.</LastAutumn_RebelIntercept_RfHintCh02>
-  <LastAutumn_RebelIntercept_CarrierLocked>CARRIER LOCKED · RECORDING</LastAutumn_RebelIntercept_CarrierLocked>
+  <LastAutumn_RebelIntercept_CarrierLocked>Carrier locked</LastAutumn_RebelIntercept_CarrierLocked>
   <LastAutumn_RebelIntercept_TunerTip>Drag slider, click the spectrum, or fine-tune onto the carrier peak (3.00 – 20.00 MHz)</LastAutumn_RebelIntercept_TunerTip>
   <LastAutumn_RebelIntercept_DemodLabel>DEMODULATOR</LastAutumn_RebelIntercept_DemodLabel>
   <LastAutumn_RebelIntercept_CaptureProgress>Signal Capture</LastAutumn_RebelIntercept_CaptureProgress>
-  <LastAutumn_RebelIntercept_HighGainOn>High-Gain Amp: ACTIVE (draining concealment)</LastAutumn_RebelIntercept_HighGainOn>
-  <LastAutumn_RebelIntercept_HighGainOff>High-Gain Directional Amp (+6 dB / drains concealment)</LastAutumn_RebelIntercept_HighGainOff>
+  <LastAutumn_RebelIntercept_HighGainOn>High gain on (+6 dB)</LastAutumn_RebelIntercept_HighGainOn>
+  <LastAutumn_RebelIntercept_HighGainOff>Enable high gain (+6 dB)</LastAutumn_RebelIntercept_HighGainOff>
   <LastAutumn_RebelIntercept_CurrentStation>Frequency: {0}</LastAutumn_RebelIntercept_CurrentStation>
-  <LastAutumn_RebelIntercept_StationTargetAligned>Aligned to {0} encrypted carrier</LastAutumn_RebelIntercept_StationTargetAligned>
-  <LastAutumn_RebelIntercept_StationWrongMode>Encrypted carrier detected, wrong demodulator (expect {0})</LastAutumn_RebelIntercept_StationWrongMode>
-  <LastAutumn_RebelIntercept_StationWeatherDecoy>Public weather telemetry beacon (plaintext)</LastAutumn_RebelIntercept_StationWeatherDecoy>
-  <LastAutumn_RebelIntercept_StationJammerDecoy>Kingdom broadband jammer (QRM)</LastAutumn_RebelIntercept_StationJammerDecoy>
+  <LastAutumn_RebelIntercept_StationTargetAligned>Frame sync detected. Fine-tune to lock.</LastAutumn_RebelIntercept_StationTargetAligned>
+  <LastAutumn_RebelIntercept_StationWrongMode>Carrier present. Try another mode.</LastAutumn_RebelIntercept_StationWrongMode>
   <LastAutumn_RebelIntercept_StationNone>No carrier</LastAutumn_RebelIntercept_StationNone>
 
   <!-- Step 2: CH-02 Crib Drag & Periodic Key -->
@@ -63,21 +60,16 @@
   <LastAutumn_RebelIntercept_KeyToolTip>Invalid means no match in your notes. Partial readings can be filed.</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← Back to Spectrum</LastAutumn_RebelIntercept_BackToSpectrum>
-  <LastAutumn_RebelIntercept_HintButton>View hint (-2% conceal)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_WrongKeyFeedback>Dispatch check failed. Concealment -{0}.</LastAutumn_RebelIntercept_WrongKeyFeedback>
+  <LastAutumn_RebelIntercept_HintButton>Get clue ({0} intel)</LastAutumn_RebelIntercept_HintButton>
+  <LastAutumn_RebelIntercept_WrongKeyFeedback>Check failed. Your trial is saved.</LastAutumn_RebelIntercept_WrongKeyFeedback>
 
   <!-- Step 3: Result -->
   <LastAutumn_RebelIntercept_ResultTitle>[ RECORDING RESTORED ]</LastAutumn_RebelIntercept_ResultTitle>
   <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} intel to date</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_NextCooldown>Next scheduled CH-02 logistics broadcast in approx. {0}.</LastAutumn_RebelIntercept_NextCooldown>
-  <LastAutumn_RebelIntercept_NextReady>A new Kingdom logistics broadcast is ready for interception.</LastAutumn_RebelIntercept_NextReady>
-  <LastAutumn_RebelIntercept_ScanNextFree>Intercept Next CH-02 Dispatch</LastAutumn_RebelIntercept_ScanNextFree>
-  <LastAutumn_RebelIntercept_ScanNextForce>Force Wideband Sweep Now (-{0} concealment)</LastAutumn_RebelIntercept_ScanNextForce>
 
   <!-- Right sidebar: Leads & Codebook -->
   <LastAutumn_RebelIntercept_LeadsTitle>Field Leads (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
   <LastAutumn_RebelIntercept_LeadDocsCopied>Appendix copied. Check for fresh papers in two days.</LastAutumn_RebelIntercept_LeadDocsCopied>
-  <LastAutumn_RebelIntercept_LeadCh02Band>[Band Intel] CH-02 logistics traffic usually operates at 14.0–15.0 MHz in RTTY mode.</LastAutumn_RebelIntercept_LeadCh02Band>
   <LastAutumn_RebelIntercept_LeadKingdomTip>Kingdom Radio logistics can confirm a stop or schedule or copy a new appendix at a risk.</LastAutumn_RebelIntercept_LeadKingdomTip>
 
   <LastAutumn_RebelIntercept_CodebookTitle>Field notes</LastAutumn_RebelIntercept_CodebookTitle>

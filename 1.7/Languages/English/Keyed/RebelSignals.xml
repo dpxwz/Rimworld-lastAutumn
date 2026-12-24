@@ -45,7 +45,7 @@
   <LastAutumn_Tier2>Routine</LastAutumn_Tier2>
   <LastAutumn_Tier5>Classified</LastAutumn_Tier5>
   <LastAutumn_Tier7>Top secret</LastAutumn_Tier7>
-  <LastAutumn_NewSignal>Rebel radio detected {0} ({1}). Record within 24 hours.</LastAutumn_NewSignal>
+  <LastAutumn_NewSignal>Rebel radio detected {0}. Finish recording within 24 hours.</LastAutumn_NewSignal>
   <LastAutumn_Overview>Overview</LastAutumn_Overview>
   <LastAutumn_Desk0>Live signals</LastAutumn_Desk0>
   <LastAutumn_Desk1>Recordings</LastAutumn_Desk1>
@@ -53,7 +53,7 @@
   <LastAutumn_Desk3>Field notes</LastAutumn_Desk3>
   <LastAutumn_Empty0>No traffic. The radio will notify you when a signal appears.</LastAutumn_Empty0>
   <LastAutumn_Empty1>Record a live transmission to begin.</LastAutumn_Empty1>
-  <LastAutumn_Empty2>The last 20 completed reports will appear here.</LastAutumn_Empty2>
+  <LastAutumn_Empty2>Restored dispatches stay here for future review.</LastAutumn_Empty2>
   <LastAutumn_Open0>Tune in</LastAutumn_Open0>
   <LastAutumn_Open1>Resume</LastAutumn_Open1>
   <LastAutumn_Open2>Read</LastAutumn_Open2>
@@ -62,7 +62,6 @@
   <LastAutumn_Full>Inbox full</LastAutumn_Full>
   <LastAutumn_ConfirmDrop>Discard this recording and all its progress?</LastAutumn_ConfirmDrop>
   <LastAutumn_ReportTitle>Confirmed intelligence</LastAutumn_ReportTitle>
-  <LastAutumn_NextWave>Next scan in </LastAutumn_NextWave>
   <LastAutumn_BookHelp>Only confirmed terms appear here. Captured papers, the relay mission and copied appendices can fill gaps in past reports.</LastAutumn_BookHelp>
   <LastAutumn_Brief5>Set dials from the three pair totals. Each remaining slip gives the sum and absolute difference of two sockets. Check the whole board at once.</LastAutumn_Brief5>
   <LastAutumn_Brief7>Swap two pieces in one row. Match touching letters, including the ends. Bracketed stamps must also match vertically.</LastAutumn_Brief7>
@@ -71,7 +70,7 @@
   <LastAutumn_Tape>Slip</LastAutumn_Tape>
   <LastAutumn_StepA>Dials II / I / III</LastAutumn_StepA>
   <LastAutumn_StepB>Two patch leads</LastAutumn_StepB>
-  <LastAutumn_Sweep>Presets (-4%)</LastAutumn_Sweep>
+  <LastAutumn_Sweep>Presets ({0} intel)</LastAutumn_Sweep>
   <LastAutumn_Swept>Three presets found. Compare with the calibration slips.</LastAutumn_Swept>
   <LastAutumn_Wheel>Dial</LastAutumn_Wheel>
   <LastAutumn_NoSweep>Adjust manually or run a sweep for presets.</LastAutumn_NoSweep>
@@ -84,8 +83,8 @@
   <LastAutumn_Submit7>File both reports</LastAutumn_Submit7>
   <LastAutumn_Hint5>A repair log gives a total of {0} across all three dials.</LastAutumn_Hint5>
   <LastAutumn_Hint7>A staple mark puts slip {0} in the middle of row A.</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>Board check failed. Concealment -2%.</LastAutumn_Wrong5>
-  <LastAutumn_Wrong7>Tape check failed. Concealment -2%.</LastAutumn_Wrong7>
+  <LastAutumn_Wrong5>Check failed. Review the calibration slips.</LastAutumn_Wrong5>
+  <LastAutumn_Wrong7>Check failed. Review the seams and stamps.</LastAutumn_Wrong7>
   <LastAutumn_WireSum>Sum </LastAutumn_WireSum>
   <LastAutumn_WireGap>Gap </LastAutumn_WireGap>
   <LastAutumn_PickCode>Choose a known term</LastAutumn_PickCode>
@@ -118,4 +117,29 @@
   <LastAutumn_RouteForm>Route slip · Group {0} is a stop. Check stations, depots, docks, outposts and sectors.</LastAutumn_RouteForm>
   <LastAutumn_RouteStation>The driver recalls a rail or weather station, the northern depot or the docks.</LastAutumn_RouteStation>
   <LastAutumn_RouteField>The driver recalls the southern viaduct, northern blind spot, western pass or outpost.</LastAutumn_RouteField>
+  <LastAutumn_Unidentified>unidentified signal #{0}</LastAutumn_Unidentified>
+  <LastAutumn_RecordedBlocks>{0}/5 blocks saved</LastAutumn_RecordedBlocks>
+  <LastAutumn_SearchPeaks>Find a peak and try a demodulator</LastAutumn_SearchPeaks>
+  <LastAutumn_ReceptionHelp>Click a peak, fine-tune and try different modes. Recording starts on lock. Completed blocks survive signal loss. Public broadcasts and noise do not count.</LastAutumn_ReceptionHelp>
+  <LastAutumn_DemodStream>Live reception</LastAutumn_DemodStream>
+  <LastAutumn_CivilStation0>Weather service</LastAutumn_CivilStation0>
+  <LastAutumn_CivilStation1>Rail dispatch</LastAutumn_CivilStation1>
+  <LastAutumn_CivilStation2>Harbor bulletin</LastAutumn_CivilStation2>
+  <LastAutumn_CivilTraffic0>WEATHER // NORTH WIND RISING</LastAutumn_CivilTraffic0>
+  <LastAutumn_CivilTraffic1>RAIL // SOUTHBOUND DELAY</LastAutumn_CivilTraffic1>
+  <LastAutumn_CivilTraffic2>PORT // BERTH CLOSED FOR ICE</LastAutumn_CivilTraffic2>
+  <LastAutumn_CivilTraffic3>WEATHER // COASTAL FOG</LastAutumn_CivilTraffic3>
+  <LastAutumn_CivilTraffic4>RAIL // YARD SWITCHING</LastAutumn_CivilTraffic4>
+  <LastAutumn_CivilTraffic5>PORT // ICEBREAKER UNDER WAY</LastAutumn_CivilTraffic5>
+  <LastAutumn_Interference0>Broadband noise</LastAutumn_Interference0>
+  <LastAutumn_Interference1>Pulse interference</LastAutumn_Interference1>
+  <LastAutumn_WatchStatus>On watch. Incoming signals will trigger a notice.</LastAutumn_WatchStatus>
+  <LastAutumn_Newer>Newer</LastAutumn_Newer>
+  <LastAutumn_Older>Older</LastAutumn_Older>
+  <LastAutumn_FreeHint>First clue free</LastAutumn_FreeHint>
+  <LastAutumn_NoIntel>Not enough intel. No points spent.</LastAutumn_NoIntel>
+  <LastAutumn_Research>Confirm one term ({0} intel)</LastAutumn_Research>
+  <LastAutumn_ResearchHelp>Ask a rebel archivist to confirm one missing term, starting with the subject. All related reports will update.</LastAutumn_ResearchHelp>
+  <LastAutumn_SourceResearch>Archivist’s reply</LastAutumn_SourceResearch>
+  <LastAutumn_FileUpdated>Reply filed. Related reports updated.</LastAutumn_FileUpdated>
 </LanguageData>

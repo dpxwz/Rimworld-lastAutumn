@@ -45,7 +45,7 @@
   <LastAutumn_Tier2>普通</LastAutumn_Tier2>
   <LastAutumn_Tier5>加密</LastAutumn_Tier5>
   <LastAutumn_Tier7>绝密</LastAutumn_Tier7>
-  <LastAutumn_NewSignal>起义军电台发现王国通信活动 · {0}（{1}）。请在 24 小时内录波。</LastAutumn_NewSignal>
+  <LastAutumn_NewSignal>起义军电台发现{0}。请在 24 小时内完成录波。</LastAutumn_NewSignal>
   <LastAutumn_Overview>监听总览</LastAutumn_Overview>
   <LastAutumn_Desk0>活跃信号</LastAutumn_Desk0>
   <LastAutumn_Desk1>待破译</LastAutumn_Desk1>
@@ -53,7 +53,7 @@
   <LastAutumn_Desk3>电码对照表</LastAutumn_Desk3>
   <LastAutumn_Empty0>频段安静。发现通信时电台会发出提示。</LastAutumn_Empty0>
   <LastAutumn_Empty1>暂无录波。请先监听活跃信号。</LastAutumn_Empty1>
-  <LastAutumn_Empty2>完成破译的密电将保留在此，最多 20 份。</LastAutumn_Empty2>
+  <LastAutumn_Empty2>还原的报文将在此长期保存。</LastAutumn_Empty2>
   <LastAutumn_Open0>开始监听</LastAutumn_Open0>
   <LastAutumn_Open1>继续破译</LastAutumn_Open1>
   <LastAutumn_Open2>查看档案</LastAutumn_Open2>
@@ -62,7 +62,6 @@
   <LastAutumn_Full>录波已满</LastAutumn_Full>
   <LastAutumn_ConfirmDrop>永久丢弃这份录波及其破译进度？</LastAutumn_ConfirmDrop>
   <LastAutumn_ReportTitle>已确认情报</LastAutumn_ReportTitle>
-  <LastAutumn_NextWave>下次扫描预计在 </LastAutumn_NextWave>
   <LastAutumn_BookHelp>仅列出已确认的对应关系。阅读缴获文件、完成中继任务或拓印王国文书可补全旧档案。</LastAutumn_BookHelp>
   <LastAutumn_Brief5>按前三张校准卡的两轮之和设定轮位。后两张各记一条跳线两端的和与差值。整机一次校验。</LastAutumn_Brief5>
   <LastAutumn_Brief7>两条纸带各碎成五段。点击同一行两段交换位置。边缘字母相接，上下方括号内的印记也要相同。</LastAutumn_Brief7>
@@ -71,7 +70,7 @@
   <LastAutumn_Tape>条号</LastAutumn_Tape>
   <LastAutumn_StepA>轮位 II / I / III</LastAutumn_StepA>
   <LastAutumn_StepB>跳线盘 · 两对</LastAutumn_StepB>
-  <LastAutumn_Sweep>筛查候选 (-4%)</LastAutumn_Sweep>
+  <LastAutumn_Sweep>筛查（{0} 情报）</LastAutumn_Sweep>
   <LastAutumn_Swept>找到三组候选轮位。请对照校准卡核实。</LastAutumn_Swept>
   <LastAutumn_Wheel>转轮</LastAutumn_Wheel>
   <LastAutumn_NoSweep>尚未运行筛查。可手动拨轮，或使用炸弹机锁定候选位。</LastAutumn_NoSweep>
@@ -84,8 +83,8 @@
   <LastAutumn_Submit7>确认双密电归档</LastAutumn_Submit7>
   <LastAutumn_Hint5>维修记录残页显示，三个轮位之和为 {0}。</LastAutumn_Hint5>
   <LastAutumn_Hint7>装订孔痕迹显示，A 行中央的纸带条号为 {0}。</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>整机校验失败。隐蔽值 -2%。</LastAutumn_Wrong5>
-  <LastAutumn_Wrong7>双报文校验失败。隐蔽值 -2%。</LastAutumn_Wrong7>
+  <LastAutumn_Wrong5>整机校验失败，请复核校准卡。</LastAutumn_Wrong5>
+  <LastAutumn_Wrong7>双报文校验失败，请复核接缝和印记。</LastAutumn_Wrong7>
   <LastAutumn_WireSum>端点和 </LastAutumn_WireSum>
   <LastAutumn_WireGap>端点差 </LastAutumn_WireGap>
   <LastAutumn_PickCode>选择已知词条</LastAutumn_PickCode>
@@ -118,4 +117,29 @@
   <LastAutumn_RouteForm>线路单残页 · 第 {0} 组为经停地点。候选包括车站、仓库、码头、哨所和野外地段。</LastAutumn_RouteForm>
   <LastAutumn_RouteStation>运输员记得交接点在转运站、气象站、北部仓库或军用码头。</LastAutumn_RouteStation>
   <LastAutumn_RouteField>运输员记得途经南线高架、北坡盲区、西部山口或前沿哨所。</LastAutumn_RouteField>
+  <LastAutumn_Unidentified>未识别信号 #{0}</LastAutumn_Unidentified>
+  <LastAutumn_RecordedBlocks>已保存 {0}/5 段</LastAutumn_RecordedBlocks>
+  <LastAutumn_SearchPeaks>寻找载波峰，试切解调模式</LastAutumn_SearchPeaks>
+  <LastAutumn_ReceptionHelp>点选频谱峰值，微调频率并切换模式。锁定后自动录波。失锁只影响未录完的一段。公开广播和干扰不会计入进度。</LastAutumn_ReceptionHelp>
+  <LastAutumn_DemodStream>实时接收</LastAutumn_DemodStream>
+  <LastAutumn_CivilStation0>公开气象广播</LastAutumn_CivilStation0>
+  <LastAutumn_CivilStation1>铁路调度广播</LastAutumn_CivilStation1>
+  <LastAutumn_CivilStation2>港口通告</LastAutumn_CivilStation2>
+  <LastAutumn_CivilTraffic0>气象台 · 北风增强，山口有积雪</LastAutumn_CivilTraffic0>
+  <LastAutumn_CivilTraffic1>铁路局 · 南行客车晚点</LastAutumn_CivilTraffic1>
+  <LastAutumn_CivilTraffic2>港务处 · 外港浮冰，暂停靠泊</LastAutumn_CivilTraffic2>
+  <LastAutumn_CivilTraffic3>气象台 · 沿岸起雾，能见度低</LastAutumn_CivilTraffic3>
+  <LastAutumn_CivilTraffic4>铁路局 · 货场调车，暂停通行</LastAutumn_CivilTraffic4>
+  <LastAutumn_CivilTraffic5>港务处 · 破冰船已出港</LastAutumn_CivilTraffic5>
+  <LastAutumn_Interference0>宽频噪声</LastAutumn_Interference0>
+  <LastAutumn_Interference1>脉冲干扰</LastAutumn_Interference1>
+  <LastAutumn_WatchStatus>电台持续守听，发现新信号时会通知你。</LastAutumn_WatchStatus>
+  <LastAutumn_Newer>较新</LastAutumn_Newer>
+  <LastAutumn_Older>较早</LastAutumn_Older>
+  <LastAutumn_FreeHint>首次查阅免费</LastAutumn_FreeHint>
+  <LastAutumn_NoIntel>情报点不足，未扣费。</LastAutumn_NoIntel>
+  <LastAutumn_Research>委托查证一条电码（{0} 情报）</LastAutumn_Research>
+  <LastAutumn_ResearchHelp>请起义军档案员查证本报文中的一条缺失记录，优先核实主题。确认结果会同步到所有相关档案。</LastAutumn_ResearchHelp>
+  <LastAutumn_SourceResearch>起义军档案员回函</LastAutumn_SourceResearch>
+  <LastAutumn_FileUpdated>回函已收录，相关档案已更新。</LastAutumn_FileUpdated>
 </LanguageData>

@@ -22,25 +22,22 @@
   <LastAutumn_RebelIntercept_TelemetryAfcOffline>盲区中继 AFC：离线</LastAutumn_RebelIntercept_TelemetryAfcOffline>
 
   <LastAutumn_RebelIntercept_Ch02Title>[CH-02 / 王国后勤短波] 截获密电 #{0}</LastAutumn_RebelIntercept_Ch02Title>
-  <LastAutumn_RebelIntercept_DecryptedCount>累计破译：{0} 份</LastAutumn_RebelIntercept_DecryptedCount>
+  <LastAutumn_RebelIntercept_DecryptedCount>累计还原 {0} 份</LastAutumn_RebelIntercept_DecryptedCount>
   <LastAutumn_RebelIntercept_Step1>1. HF 扫频捕获</LastAutumn_RebelIntercept_Step1>
-  <LastAutumn_RebelIntercept_Step2>2. 周期密钥破译</LastAutumn_RebelIntercept_Step2>
+  <LastAutumn_RebelIntercept_Step2>2. 还原报文</LastAutumn_RebelIntercept_Step2>
   <LastAutumn_RebelIntercept_Step3>3. 情报归档</LastAutumn_RebelIntercept_Step3>
-  <LastAutumn_RebelIntercept_SkipSpectrum>跳过扫频 · 直接破译</LastAutumn_RebelIntercept_SkipSpectrum>
+  <LastAutumn_RebelIntercept_SkipSpectrum>进入报文工作台</LastAutumn_RebelIntercept_SkipSpectrum>
 
   <!-- Step 1: HF 频谱 -->
-  <LastAutumn_RebelIntercept_RfHintCh02>线索：王国后勤部习惯在 14.0–15.0 MHz 使用 RTTY 电传发报。</LastAutumn_RebelIntercept_RfHintCh02>
-  <LastAutumn_RebelIntercept_CarrierLocked>CARRIER LOCKED · 正在录波</LastAutumn_RebelIntercept_CarrierLocked>
+  <LastAutumn_RebelIntercept_CarrierLocked>载波锁定</LastAutumn_RebelIntercept_CarrierLocked>
   <LastAutumn_RebelIntercept_TunerTip>拖动滑条、点击频谱图或微调按钮对准载波峰（3.00 – 20.00 MHz）</LastAutumn_RebelIntercept_TunerTip>
   <LastAutumn_RebelIntercept_DemodLabel>解调模式 (DEMODULATOR)</LastAutumn_RebelIntercept_DemodLabel>
   <LastAutumn_RebelIntercept_CaptureProgress>信号录波进度</LastAutumn_RebelIntercept_CaptureProgress>
-  <LastAutumn_RebelIntercept_HighGainOn>高增益放大：开启中（持续消耗隐蔽值）</LastAutumn_RebelIntercept_HighGainOn>
-  <LastAutumn_RebelIntercept_HighGainOff>高增益定向放大（+6 dB / 持续耗隐蔽）</LastAutumn_RebelIntercept_HighGainOff>
+  <LastAutumn_RebelIntercept_HighGainOn>高增益已开启（+6 dB）</LastAutumn_RebelIntercept_HighGainOn>
+  <LastAutumn_RebelIntercept_HighGainOff>开启高增益（+6 dB）</LastAutumn_RebelIntercept_HighGainOff>
   <LastAutumn_RebelIntercept_CurrentStation>当前频点：{0}</LastAutumn_RebelIntercept_CurrentStation>
-  <LastAutumn_RebelIntercept_StationTargetAligned>已对齐 {0} 加密载波</LastAutumn_RebelIntercept_StationTargetAligned>
-  <LastAutumn_RebelIntercept_StationWrongMode>检测到加密载波，但解调模式不匹配（应为 {0}）</LastAutumn_RebelIntercept_StationWrongMode>
-  <LastAutumn_RebelIntercept_StationWeatherDecoy>公开气象遥测台（明码播报）</LastAutumn_RebelIntercept_StationWeatherDecoy>
-  <LastAutumn_RebelIntercept_StationJammerDecoy>王国宽频噪声干扰站 (QRM)</LastAutumn_RebelIntercept_StationJammerDecoy>
+  <LastAutumn_RebelIntercept_StationTargetAligned>帧同步已建立，微调至锁定</LastAutumn_RebelIntercept_StationTargetAligned>
+  <LastAutumn_RebelIntercept_StationWrongMode>有载波，未同步。尝试其他模式。</LastAutumn_RebelIntercept_StationWrongMode>
   <LastAutumn_RebelIntercept_StationNone>无有效载波</LastAutumn_RebelIntercept_StationNone>
 
   <!-- Step 2: CH-02 Crib 滑尺与周期密钥 -->
@@ -63,21 +60,16 @@
   <LastAutumn_RebelIntercept_KeyToolTip>无效码仅表示查无对应。无需读懂所有组即可归档。</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← 返回频谱仪</LastAutumn_RebelIntercept_BackToSpectrum>
-  <LastAutumn_RebelIntercept_HintButton>查看提示 (-2% 隐蔽)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_WrongKeyFeedback>整报校验失败。隐蔽值 -{0}。</LastAutumn_RebelIntercept_WrongKeyFeedback>
+  <LastAutumn_RebelIntercept_HintButton>查阅线索（{0} 情报）</LastAutumn_RebelIntercept_HintButton>
+  <LastAutumn_RebelIntercept_WrongKeyFeedback>整报校验失败，已保留试读结果。</LastAutumn_RebelIntercept_WrongKeyFeedback>
 
   <!-- Step 3: 破译结算 -->
   <LastAutumn_RebelIntercept_ResultTitle>[ 报文已还原 ]</LastAutumn_RebelIntercept_ResultTitle>
   <LastAutumn_RebelIntercept_ResultBadgeManual>累计 +{0} 情报</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_NextCooldown>距离下一波 CH-02 后勤加密频段自动刷新还有约 {0}。</LastAutumn_RebelIntercept_NextCooldown>
-  <LastAutumn_RebelIntercept_NextReady>新的王国后勤加密频段已就绪，可立即开始下一轮监听。</LastAutumn_RebelIntercept_NextReady>
-  <LastAutumn_RebelIntercept_ScanNextFree>开始监听下一条 CH-02 密电</LastAutumn_RebelIntercept_ScanNextFree>
-  <LastAutumn_RebelIntercept_ScanNextForce>主动广域扫频搜索下一条（-{0} 隐蔽值）</LastAutumn_RebelIntercept_ScanNextForce>
 
   <!-- 右侧：线索档案与电码本 -->
   <LastAutumn_RebelIntercept_LeadsTitle>外围线索档案 (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
   <LastAutumn_RebelIntercept_LeadDocsCopied>已拓印王国附页。新批次每两天可核验一次。</LastAutumn_RebelIntercept_LeadDocsCopied>
-  <LastAutumn_RebelIntercept_LeadCh02Band>[频段情报] CH-02 后勤短波通常活跃在 14.0–15.0 MHz，调制方式为 RTTY 电传。</LastAutumn_RebelIntercept_LeadCh02Band>
   <LastAutumn_RebelIntercept_LeadKingdomTip>王国电台「后勤与文书」可核对物流录波的地点或调度安排，或冒险拓印电码附页。</LastAutumn_RebelIntercept_LeadKingdomTip>
 
   <LastAutumn_RebelIntercept_CodebookTitle>己方电码对照表</LastAutumn_RebelIntercept_CodebookTitle>

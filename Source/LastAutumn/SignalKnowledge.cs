@@ -22,6 +22,47 @@ public sealed partial class LastAutumnRebelIntel
 {
     private List<SignalSource> sources = new();
     private int nextAppendix;
+    private bool firstHintUsed;
+    internal const int SweepCost = 5;
+    internal const int ResearchCost = 25;
+
+    internal int HintCost(InterceptMessage p) => p.hintUsed || !firstHintUsed ? 0 : 3;
+
+    private bool TrySpend(int amount)
+    {
+        if (amount < 0 || rebelIntel < amount) return false;
+        rebelIntel -= amount;
+        return true;
+    }
+
+    internal bool RequestHint(InterceptMessage p)
+    {
+        if (!packets.Contains(p) || !p.Captured || p.Solved) return false;
+        if (p.hintUsed) return true;
+        if (!TrySpend(HintCost(p))) return false;
+        firstHintUsed = p.hintUsed = true;
+        return true;
+    }
+
+    internal bool RequestSweep(InterceptMessage p)
+    {
+        if (p.channel != 5 || !packets.Contains(p) || !p.Captured || p.Solved || p.screened ||
+            !TrySpend(SweepCost)) return false;
+        p.screened = true;
+        return true;
+    }
+
+    internal bool ResearchArchive(InterceptMessage p)
+    {
+        if (!p.Solved || !packets.Contains(p) || Readable(p) == p.GroupTotal || !TrySpend(ResearchCost)) return false;
+        var terms = new List<string> { p.Subject };
+        terms.AddRange(p.PlainGroups);
+        terms.AddRange(p.second);
+        if (ReadDocument("Research", 1, terms.ToArray()).Count != 0) return true;
+        AddRebelIntel(ResearchCost);
+        return false;
+    }
+
 
     internal string Provenance(string code)
     {

@@ -171,6 +171,7 @@ public sealed partial class InterceptMessage : IExposable
         Scribe_Values.Look(ref solved, "solved", false);
         Scribe_Values.Look(ref batchClueRevealed, "batchClueRevealed", false);
         Scribe_Values.Look(ref rewardIntel, "rewardIntel", BaseIntelReward);
+        SaveReception();
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -183,8 +184,6 @@ public sealed partial class InterceptMessage : IExposable
 
 public sealed partial class LastAutumnRebelIntel : GameComponent
 {
-    public const float WrongKeyConcealmentPenalty = 0.02f;
-    public const float HintConcealmentPenalty = 0.02f;
     public const float CopyKingdomDocsConcealmentPenalty = 0.04f;
 
     public static readonly string[] KingdomDocUnlockedCodes = { "0308", "1440", "2045" };
@@ -340,6 +339,7 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         Scribe_Collections.Look(ref packets, "packets", LookMode.Deep);
         packets ??= new List<InterceptMessage>();
         Scribe_Collections.Look(ref unlockedCodes, "unlockedCodes", LookMode.Value);
+        Scribe_Values.Look(ref firstHintUsed, "firstHintUsed");
         Scribe_Values.Look(ref nextAppendix, "nextAppendix");
         Scribe_Collections.Look(ref sources, "codeSources", LookMode.Deep);
         sources ??= new List<SignalSource>();

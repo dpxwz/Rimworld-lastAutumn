@@ -22,9 +22,6 @@ public sealed partial class Dialog_RebelIntercept : Window
     private const float FooterHeight = 34f;
     private const float MinFreqMHz = 3.00f;
     private const float MaxFreqMHz = 20.00f;
-    private const float DecoyWeatherFreq = 5.40f;
-    private const float DecoyJammerFreq = 11.20f;
-    private const float HighGainConcealmentDrainPerSec = 0.0025f;
 
     private static readonly Color TerminalBgColor = new Color(0.055f, 0.072f, 0.082f, 0.97f);
     private static readonly Color PanelBgColor = new Color(0.039f, 0.058f, 0.070f, 0.96f);
@@ -44,7 +41,6 @@ public sealed partial class Dialog_RebelIntercept : Window
     private static readonly Color WarningBgTint = new Color(0.19f, 0.14f, 0.05f, 0.95f);
     private static readonly Color ErrorBgTint = new Color(0.20f, 0.08f, 0.08f, 0.95f);
     private static readonly Color BlueBgTint = new Color(0.07f, 0.14f, 0.20f, 0.95f);
-    private static readonly Color SpectrumHintBandColor = new Color(0.98f, 0.78f, 0.36f, 0.10f);
 
     private readonly Map map;
     private readonly Action onBackToComms;
@@ -62,7 +58,6 @@ public sealed partial class Dialog_RebelIntercept : Window
     private string currentStreamLine = "~#?%..STATIC..@!~";
     private float lastRealtime;
     private float streamRefreshAccum;
-    private float highGainDrainAccum;
 
     private int selectedCribPos { get => selected.cribPos; set => selected.cribPos=value; }
     private string selectedCribCode { get => selected.crib; set => selected.crib=value; }
@@ -115,7 +110,12 @@ public sealed partial class Dialog_RebelIntercept : Window
         else
             stage = InterceptStage.Spectrum;
 
-        captureProgress = msg.Captured ? 1f : 0f;
+        captureProgress = msg.RecordedFraction;
+        currentCarrierLocked = false;
+        currentStationStatus = "";
+        currentSnrDb = -8f;
+        driftOffsetMHz = streamRefreshAccum = 0f;
+        lastRealtime = Time.realtimeSinceStartup;
         feedbackText = null;
         highGainEnabled = false;
         currentFreqMHz = 10f;
@@ -284,7 +284,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = TextPromptColor;
-        string channelTitle = msg.channel!=2 ? msg.Name + $" #{msg.InterceptId:000}" : "LastAutumn_RebelIntercept_Ch02Title".Translate(msg.InterceptId.ToString("000"));
+        string channelTitle = !msg.Captured ? msg.DiscoveryName : msg.channel!=2 ? msg.Name + $" #{msg.InterceptId:000}" : "LastAutumn_RebelIntercept_Ch02Title".Translate(msg.InterceptId.ToString("000"));
         Widgets.Label(new Rect(inner.x, inner.y, inner.width * 0.65f, 20f), channelTitle);
 
         Text.Anchor = TextAnchor.MiddleRight;
@@ -304,7 +304,7 @@ public sealed partial class Dialog_RebelIntercept : Window
             done: msg.Captured);
         x = DrawStepArrow(x, row2Y, row2H);
         x = DrawStepChip(x, row2Y, row2H,
-            msg.channel!=2 ? "2. " + T("Channel"+msg.channel) : "LastAutumn_RebelIntercept_Step2".Translate(),
+            T("RebelIntercept_Step2"),
             active: stage == InterceptStage.Decrypt,
             done: msg.Solved);
         x = DrawStepArrow(x, row2Y, row2H);
@@ -382,57 +382,35 @@ public sealed partial class Dialog_RebelIntercept : Window
         float baseNoise = whiteout ? 0.42f : 0.20f;
         if (relay)
             baseNoise *= 0.55f;
-        float gainBoost = highGainEnabled ? 0.22f : 0f;
-        float targetEnv = Mathf.Exp(-Mathf.Pow(dist / 0.16f, 2f));
-        float snrNorm = Mathf.Clamp01(targetEnv * (1f - baseNoise * 0.55f) + gainBoost * targetEnv);
-        currentSnrDb = -8f + snrNorm * 28f + (relay ? 4f : 0f) + (highGainEnabled ? 6f : 0f) - (whiteout ? 5f : 0f);
-
-        if (highGainEnabled)
-        {
-            highGainDrainAccum += dt * HighGainConcealmentDrainPerSec;
-            if (highGainDrainAccum >= 0.002f)
-            {
-                LastAutumnRebelIntel.DrainConcealment(highGainDrainAccum);
-                highGainDrainAccum = 0f;
-            }
-        }
+        float civilDist = Mathf.Abs(currentFreqMHz - msg.PublicFrequency);
+        float noiseDist = Mathf.Abs(currentFreqMHz - msg.InterferenceFrequency);
+        float target = Mathf.Exp(-Mathf.Pow(dist / 0.16f, 2f));
+        float civil = .83f * Mathf.Exp(-Mathf.Pow(civilDist / .16f, 2f));
+        float noise = .78f * Mathf.Exp(-Mathf.Pow(noiseDist / .34f, 2f));
+        float signal = Mathf.Max(target, Mathf.Max(civil, noise));
+        currentSnrDb = -8f + signal * (1f - baseNoise * .55f) * 28f
+            + (relay ? 4f : 0f) + (highGainEnabled ? 6f : 0f) - (whiteout ? 5f : 0f);
 
         if (dist < 0.22f)
-        {
-            currentStationStatus = modeMatched
-                ? "LastAutumn_RebelIntercept_StationTargetAligned".Translate(msg.ChannelCode)
-                : "LastAutumn_RebelIntercept_StationWrongMode".Translate(msg.TargetMode.ToString());
-        }
-        else if (Mathf.Abs(currentFreqMHz - DecoyWeatherFreq) < 0.22f)
-        {
-            currentStationStatus = "LastAutumn_RebelIntercept_StationWeatherDecoy".Translate();
-        }
-        else if (Mathf.Abs(currentFreqMHz - DecoyJammerFreq) < 0.25f)
-        {
-            currentStationStatus = "LastAutumn_RebelIntercept_StationJammerDecoy".Translate();
-        }
+            currentStationStatus = T(modeMatched ? "RebelIntercept_StationTargetAligned" : "RebelIntercept_StationWrongMode");
+        else if (civilDist < 0.22f)
+            currentStationStatus = msg.Station;
+        else if (noiseDist < 0.32f)
+            currentStationStatus = msg.Interference;
         else
-        {
-            currentStationStatus = "LastAutumn_RebelIntercept_StationNone".Translate();
-        }
+            currentStationStatus = T("RebelIntercept_StationNone");
 
         currentCarrierLocked = dist <= 0.10f && modeMatched && currentSnrDb >= 8f;
-        if (currentCarrierLocked)
+        if (!msg.Captured)
         {
-            float rate = relay ? 0.55f : 0.40f;
-            captureProgress = Mathf.Clamp01(captureProgress + dt * rate);
-            if (captureProgress >= 1f)
+            captureProgress = msg.AdvanceRecording(captureProgress, currentCarrierLocked, dt, relay);
+            if (msg.Captured)
             {
-                msg.MarkCaptured();
                 highGainEnabled = false;
                 SoundDefOf.Tick_High.PlayOneShotOnCamera();
                 stage = InterceptStage.Decrypt;
                 return;
             }
-        }
-        else
-        {
-            captureProgress = Mathf.Clamp01(captureProgress - dt * 0.22f);
         }
 
         streamRefreshAccum += dt;
@@ -445,21 +423,17 @@ public sealed partial class Dialog_RebelIntercept : Window
 
     private string BuildLiveDemodStream(InterceptMessage msg, float dist, bool modeMatched)
     {
-        if (currentCarrierLocked && msg.channel == 7)
-            return $"[LOCK {msg.TargetMode}]   A // ...   B // ...   {captureProgress:P0}";
-        if (currentCarrierLocked)
-            return $"[LOCK {msg.TargetMode}] {string.Join("  ", msg.CipherGroups)}  // AR";
-
-        if (dist < 0.22f && !modeMatched)
-            return ":::::.SYNC_ERR_WRONG_DEMOD.:::.///..";
-
-        if (Mathf.Abs(currentFreqMHz - DecoyWeatherFreq) < 0.20f)
-            return "METEO -46C WIND 24KT VISIBILITY LOW // RAE-WX";
+        if (currentCarrierLocked) return msg.RecordingPreview();
+        if (dist < .22f && !modeMatched) return ":::::.SYNC_ERR.:::.///..";
+        if (Mathf.Abs(currentFreqMHz - msg.PublicFrequency) < .22f) return msg.PublicTraffic;
+        if (Mathf.Abs(currentFreqMHz - msg.InterferenceFrequency) < .32f)
+            return "////  " + msg.Interference + "  ////";
 
         const string junk = "#?%@!~.:/\\*098";
+        int nowSeed = (int)(Time.realtimeSinceStartup * 7f);
         var sb = new StringBuilder(38);
         for (int i = 0; i < 38; i++)
-            sb.Append(junk[Rand.Range(0, junk.Length)]);
+            sb.Append(junk[(int)((i * 131 + i * i * 7 + nowSeed * (i+3)) & 0x7fffffff) % junk.Length]);
         return sb.ToString();
     }
 
@@ -473,7 +447,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = TextWarningColor;
-        Widgets.Label(new Rect(inner.x, curY, inner.width * 0.62f, 22f), msg.channel!=2 ? msg.Band : "LastAutumn_RebelIntercept_RfHintCh02".Translate().ToString().ToString());
+        Widgets.Label(new Rect(inner.x, curY, inner.width * 0.62f, 22f), msg.Captured ? msg.Band : T("SearchPeaks"));
 
         Text.Anchor = TextAnchor.MiddleRight;
         GUI.color = currentCarrierLocked ? TextSuccessColor : TextRedColor;
@@ -515,7 +489,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         string gainLabel = highGainEnabled
             ? "LastAutumn_RebelIntercept_HighGainOn".Translate()
             : "LastAutumn_RebelIntercept_HighGainOff".Translate();
-        GUI.color = highGainEnabled ? TextRedColor : TextNormalColor;
+        GUI.color = highGainEnabled ? ActiveBlueColor : TextNormalColor;
         if (Widgets.ButtonText(gainRect, gainLabel))
         {
             highGainEnabled = !highGainEnabled;
@@ -555,11 +529,6 @@ public sealed partial class Dialog_RebelIntercept : Window
             Widgets.DrawBoxSolid(new Rect(gx, plot.y, 1f, plotHeight), gridColor);
         }
 
-        // Clue band highlight: CH-02 logistics range (14.0 - 15.0 MHz)
-        float hx1 = plot.x + ((msg.Low - MinFreqMHz) / (MaxFreqMHz - MinFreqMHz)) * plot.width;
-        float hx2 = plot.x + ((msg.High - MinFreqMHz) / (MaxFreqMHz - MinFreqMHz)) * plot.width;
-        Widgets.DrawBoxSolid(new Rect(hx1, plot.y, hx2 - hx1, plotHeight), SpectrumHintBandColor);
-
         // Dynamic spectrum bars
         bool whiteout = LastAutumnRebelIntel.IsWhiteoutActiveOn(map);
         bool relay = LastAutumnRebelIntel.IsBlindSpotRelayInstalled();
@@ -581,15 +550,15 @@ public sealed partial class Dialog_RebelIntercept : Window
             float jitter = 0.5f + 0.5f * Mathf.Sin(i * 19.37f + now * 16f) * Mathf.Cos(i * 7.13f - now * 11f);
             float amp = baseNoise * (0.45f + jitter * 0.55f);
 
-            // Decoy 1: Weather telemetry (CW pulse)
-            float wxPulse = 0.65f + 0.35f * Mathf.Sin(now * 9f);
-            amp += 0.62f * wxPulse * Mathf.Exp(-Mathf.Pow((f - DecoyWeatherFreq) / 0.16f, 2f));
+            // Public traffic
+            float wxPulse = 0.65f + 0.35f * Mathf.Sin(now * msg.PulseRate);
+            amp += 0.62f * wxPulse * Mathf.Exp(-Mathf.Pow((f - msg.PublicFrequency) / 0.16f, 2f));
 
-            // Decoy 2: Kingdom broadband jammer
-            float jamPulse = 0.72f + 0.28f * Mathf.Sin(now * 23f + i);
-            amp += 0.58f * jamPulse * Mathf.Exp(-Mathf.Pow((f - DecoyJammerFreq) / 0.34f, 2f));
+            // Wideband interference
+            float jamPulse = 0.72f + 0.28f * Mathf.Sin(now * (msg.PulseRate + 9f) + i);
+            amp += 0.58f * jamPulse * Mathf.Exp(-Mathf.Pow((f - msg.InterferenceFrequency) / 0.34f, 2f));
 
-            // Target CH-02 RTTY carrier
+            // Recorded carrier
             float tPulse = 0.82f + 0.18f * Mathf.Sin(now * 14f);
             amp += (0.86f + (highGainEnabled ? 0.14f : 0f)) * tPulse * Mathf.Exp(-Mathf.Pow((f - targetFreq) / 0.14f, 2f));
 
@@ -721,8 +690,15 @@ public sealed partial class Dialog_RebelIntercept : Window
         Rect barOuter = new Rect(rect.x, rect.y + 24f, rect.width, 22f);
         Widgets.DrawBoxSolidWithOutline(barOuter, DeepBoxBgColor, SubBorderColor);
         Rect barInner = barOuter.ContractedBy(2f);
-        if (captureProgress > 0.001f)
-            Widgets.DrawBoxSolid(new Rect(barInner.x, barInner.y, barInner.width * captureProgress, barInner.height), TextSuccessColor);
+        for (int i = 0; i < InterceptMessage.GroupCount; i++)
+        {
+            float width = barInner.width / InterceptMessage.GroupCount;
+            float fill = Mathf.Clamp01(captureProgress * InterceptMessage.GroupCount - i);
+            Rect segment = new Rect(barInner.x+i*width,barInner.y,width-2,barInner.height);
+            Widgets.DrawBoxSolid(segment, SubBorderColor);
+            segment.width *= fill;
+            if (fill > 0) Widgets.DrawBoxSolid(segment, fill >= 1f ? TextSuccessColor : ActiveBlueColor);
+        }
 
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
@@ -737,7 +713,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.UpperLeft;
         GUI.color = TextMutedColor;
-        Widgets.Label(new Rect(inner.x, inner.y, inner.width, 16f), "LIVE DEMOD STREAM:");
+        Widgets.Label(new Rect(inner.x, inner.y, inner.width, 16f), T("DemodStream"));
 
         Text.Font = GameFont.Small;
         GUI.color = currentCarrierLocked ? TextSuccessColor : TextMutedColor;
@@ -866,7 +842,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         if (Widgets.ButtonText(new Rect(inner.x, curY, backW, utilH), "LastAutumn_RebelIntercept_BackToSpectrum".Translate()))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
-            captureProgress = 0f;
+            captureProgress = msg.RecordedFraction;
             stage = InterceptStage.Spectrum;
             return;
         }
@@ -1020,10 +996,8 @@ public sealed partial class Dialog_RebelIntercept : Window
         }
 
         SoundDefOf.ClickReject.PlayOneShotOnCamera();
-        LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.WrongKeyConcealmentPenalty);
         feedbackIsError = true;
-        feedbackText = "LastAutumn_RebelIntercept_WrongKeyFeedback".Translate(
-            LastAutumnRebelIntel.WrongKeyConcealmentPenalty.ToStringPercent("F0"));
+        feedbackText = T("RebelIntercept_WrongKeyFeedback");
     }
 
     private void DrawResultStage(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
@@ -1087,10 +1061,13 @@ public sealed partial class Dialog_RebelIntercept : Window
                 TextSuccessColor));
         }
 
-        leads.Add((
-            msg.channel!=2 ? msg.Name+"  "+msg.Band : "LastAutumn_RebelIntercept_LeadCh02Band".Translate(),
-            SubBorderColor,
-            TextNormalColor));
+        if (msg.Captured)
+            leads.Add((msg.Name + "  " + msg.Band, SubBorderColor, TextNormalColor));
+        else
+        {
+            leads.Add((T("ReceptionHelp"), SubBorderColor, TextNormalColor));
+            leads.Add(("LastAutumn_RecordedBlocks".Translate(msg.Recorded), ActiveBlueColor, ActiveBlueColor));
+        }
 
         if (msg.Captured && !msg.Solved)
         {
@@ -1100,7 +1077,7 @@ public sealed partial class Dialog_RebelIntercept : Window
             leads.Add((clue, SubBorderColor, TextNormalColor));
             if (msg.hintUsed) leads.Add((HintText(msg), ActiveBlueColor, TextWarningColor));
         }
-        leads.Add((T("RebelIntercept_LeadKingdomTip"), ActiveBlueColor, TextMutedColor));
+        if (msg.Captured) leads.Add((T("RebelIntercept_LeadKingdomTip"), ActiveBlueColor, TextMutedColor));
 
         Rect viewRect = new Rect(inner.x, inner.y + 30f, inner.width, Mathf.Max(40f, inner.yMax - (inner.y + 30f)));
         float contentW = viewRect.width - 16f;

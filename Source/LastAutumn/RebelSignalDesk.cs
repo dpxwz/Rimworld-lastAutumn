@@ -10,7 +10,8 @@ namespace LastAutumn;
 public sealed partial class Dialog_RebelIntercept
 {
     private InterceptMessage selected;
-    private int tab;
+    private int tab, archivePage;
+    private const int PageSize = 20;
     private Vector2 listScroll, workspaceScroll;
     private static string T(string key) => ("LastAutumn_"+key).Translate();
 
@@ -40,6 +41,7 @@ public sealed partial class Dialog_RebelIntercept
             if(Widgets.ButtonText(new Rect(r.x+i*w,r.y,w-5,34),T("Desk"+i)+(i==3?"":$"  ({intel.Count(i)})")))
             {
                 tab=i;
+                archivePage=0;
                 listScroll=codebookScroll=Vector2.zero;
             }
         }
@@ -49,6 +51,27 @@ public sealed partial class Dialog_RebelIntercept
         else
         {
             int count=intel.Count(tab);
+            int skip = 0;
+            if (tab == 2 && count > PageSize)
+            {
+                int pages = (count + PageSize - 1) / PageSize;
+                archivePage = Math.Clamp(archivePage, 0, pages - 1);
+                float center = area.center.x;
+                if (archivePage > 0 && Widgets.ButtonText(new Rect(center-150, area.y, 80, 26), T("Newer")))
+                {
+                    archivePage--;
+                    listScroll = Vector2.zero;
+                }
+                if (archivePage+1 < pages && Widgets.ButtonText(new Rect(center+70, area.y, 80, 26), T("Older")))
+                {
+                    archivePage++;
+                    listScroll = Vector2.zero;
+                }
+                Line(new Rect(center-64, area.y, 128, 26), $"{archivePage+1} / {pages}", TextNormalColor, TextAnchor.MiddleCenter);
+                area.yMin += 32;
+                skip = archivePage * PageSize;
+                count = Math.Min(PageSize, count - skip);
+            }
             if(count==0) Line(area,T("Empty"+tab),TextMutedColor,TextAnchor.MiddleCenter);
             float width=area.width-18;
             Widgets.BeginScrollView(area,ref listScroll,new Rect(0,0,width,count*82));
@@ -57,12 +80,23 @@ public sealed partial class Dialog_RebelIntercept
             foreach(var p in intel.Packets)
             {
                 if(LastAutumnRebelIntel.Tab(p)!=tab) continue;
-                Color c=p.channel==7?TextRedColor:p.channel==5?TextWarningColor:TextSuccessColor;
+                if (skip > 0) { skip--; continue; }
+                if (y >= count*82) break;
+                Color c=!p.Captured?ActiveBlueColor:p.channel==7?TextRedColor:p.channel==5?TextWarningColor:TextSuccessColor;
                 Widgets.DrawBoxSolidWithOutline(new Rect(0,y,width,74),PanelBgColor,SubBorderColor);
-                string reward = p.Solved ? $"+{p.credited} INTEL" : "LastAutumn_RewardCap".Translate(p.RewardIntel).ToString();
-                Line(new Rect(12,y+5,width-220,29),$"{p.Name}   #{p.InterceptId:000}    {T("Tier"+p.channel)}    {reward}",c);
-                string sub=tab==0?p.Band+"   "+T("Left")+p.Remaining.ToStringTicksToPeriod():
-                    tab==1?$"DTG {p.DtgStamp}   {p.Band}":intel.ReportStatus(p)+"   "+intel.Report(p);
+                string title, sub;
+                if (!p.Captured)
+                {
+                    title = p.DiscoveryName;
+                    sub = T("Left") + p.Remaining.ToStringTicksToPeriod() + "    " + "LastAutumn_RecordedBlocks".Translate(p.Recorded);
+                }
+                else
+                {
+                    string reward = p.Solved ? $"+{p.credited} INTEL" : "LastAutumn_RewardCap".Translate(p.RewardIntel).ToString();
+                    title = $"{p.Name}   #{p.InterceptId:000}    {T("Tier"+p.channel)}    {reward}";
+                    sub = p.Solved ? intel.ReportStatus(p)+"   "+intel.Report(p) : $"DTG {p.DtgStamp}   {p.Band}";
+                }
+                Line(new Rect(12,y+5,width-220,29),title,c);
                 Text.Font=GameFont.Tiny;
                 Line(new Rect(12,y+33,width-220,38),sub,TextNormalColor);
                 Text.Font=GameFont.Small;
@@ -108,9 +142,24 @@ public sealed partial class Dialog_RebelIntercept
         Row(T("ReportTitle"),TextWarningColor,28);
         Row(intel.Report(p),TextNormalColor,60);
         Row(T("ReportNote"),TextMutedColor,56);
-        Row(T("NextWave")+intel.Next.ToStringTicksToPeriod(),TextMutedColor,30);
-        if(Widgets.ButtonText(new Rect(r.x,y,220,32),T("Overview"))) ReturnToList();
+        Row(T("WatchStatus"), TextMutedColor, 32);
+        if (Widgets.ButtonText(new Rect(r.x,y,180,32),T("Overview"))) ReturnToList();
+        if (intel.Readable(p) < p.GroupTotal)
+        {
+            Rect request = new Rect(r.x+190,y,r.width-190,32);
+            TooltipHandler.TipRegion(request,T("ResearchHelp"));
+            if (Widgets.ButtonText(request,"LastAutumn_Research".Translate(LastAutumnRebelIntel.ResearchCost)))
+            {
+                feedbackIsError = !intel.ResearchArchive(p);
+                feedbackText = feedbackIsError ? T("NoIntel") : T("FileUpdated");
+            }
+        }
+        if (!string.IsNullOrEmpty(feedbackText))
+            RowFeedback(new Rect(r.x,y+36,r.width,36));
     }
+
+    private void RowFeedback(Rect r) =>
+        Line(r,feedbackText,feedbackIsError?TextRedColor:TextSuccessColor);
 
     private static string Header(InterceptMessage p) => p.channel==5 ?
         $"[ART-03] DTG {p.DtgStamp}  GRP 05  IND RTR-II  MODE:CW" :
@@ -131,15 +180,20 @@ public sealed partial class Dialog_RebelIntercept
         if(Widgets.ButtonText(new Rect(r.x,y,125,28),T("RebelIntercept_BackToSpectrum")))
         {
             stage=InterceptStage.Spectrum;
-            captureProgress=0;
+            captureProgress=p.RecordedFraction;
         }
         if(Widgets.ButtonText(new Rect(r.x+132,y,240,28),HintButton(p))) ShowHint(p);
         if(!string.IsNullOrEmpty(feedbackText))
-            Line(new Rect(r.x,y+31,r.width,40),feedbackText,feedbackIsError?TextRedColor:TextSuccessColor);
+            RowFeedback(new Rect(r.x,y+31,r.width,40));
         Text.Font=GameFont.Small;
     }
 
-    private static string HintButton(InterceptMessage p) => T(p.hintUsed ? "ReviewHint" : "RebelIntercept_HintButton");
+    private string HintButton(InterceptMessage p)
+    {
+        if (p.hintUsed) return T("ReviewHint");
+        int price = IntelTracker.HintCost(p);
+        return price == 0 ? T("FreeHint") : "LastAutumn_RebelIntercept_HintButton".Translate(price).ToString();
+    }
 
     private static string HintText(InterceptMessage p)
     {
@@ -154,15 +208,14 @@ public sealed partial class Dialog_RebelIntercept
 
     private void ShowHint(InterceptMessage p)
     {
-        if (!p.hintUsed) LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.HintConcealmentPenalty);
-        p.hintUsed = true;
-        feedbackIsError = false;
-        feedbackText = HintText(p);
+        feedbackIsError = !IntelTracker.RequestHint(p);
+        feedbackText = feedbackIsError ? T("NoIntel") : HintText(p);
     }
 
     private void ArchiveIntercept(InterceptMessage p)
     {
         if (!IntelTracker.TryComplete(p)) return;
+        archivePage = 0;
         feedbackText = null;
         stage = InterceptStage.Result;
         SoundDefOf.Tick_High.PlayOneShotOnCamera();
@@ -176,7 +229,6 @@ public sealed partial class Dialog_RebelIntercept
         }
         else
         {
-            LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.WrongKeyConcealmentPenalty);
             feedbackIsError=true;
             feedbackText=T("Wrong"+p.channel);
         }
@@ -215,12 +267,10 @@ public sealed partial class Dialog_RebelIntercept
         float b=r.x+half+10;
         Widgets.DrawBoxSolidWithOutline(new Rect(r.x,y,half,236),DeepBoxBgColor,SubBorderColor);
         Line(new Rect(r.x+6,y,half-164,46),T("StepA"),ActiveBlueColor);
-        if(!p.screened && Widgets.ButtonText(new Rect(r.x+half-156,y+6,151,32),T("Sweep")))
+        if(!p.screened && Widgets.ButtonText(new Rect(r.x+half-156,y+6,151,32),"LastAutumn_Sweep".Translate(LastAutumnRebelIntel.SweepCost)))
         {
-            p.screened=true;
-            LastAutumnRebelIntel.DrainConcealment(.04f);
-            feedbackText=T("Swept");
-            feedbackIsError=false;
+            feedbackIsError = !IntelTracker.RequestSweep(p);
+            feedbackText = T(feedbackIsError ? "NoIntel" : "Swept");
         }
         for(int i=0;i<3;i++)
         {
