@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using RimWorld;
 using Verse;
 
 namespace LastAutumn;
@@ -62,7 +61,6 @@ public sealed partial class InterceptMessage : IExposable
     private List<string> cipherGroups = new List<string>();
     private bool captured;
     private bool solved;
-    private bool solvedByColonist;
     private bool batchClueRevealed;
     private int rewardIntel = BaseIntelReward;
 
@@ -76,7 +74,6 @@ public sealed partial class InterceptMessage : IExposable
     public IReadOnlyList<string> CipherGroups => cipherGroups;
     public bool Captured => captured;
     public bool Solved => solved;
-    public bool SolvedByColonist => solvedByColonist;
     public bool BatchClueRevealed => batchClueRevealed;
     public int RewardIntel => rewardIntel;
 
@@ -156,12 +153,7 @@ public sealed partial class InterceptMessage : IExposable
     public void MarkCaptured() => captured = true;
     public void MarkBatchClueRevealed() => batchClueRevealed = true;
 
-    public void MarkSolved(bool byColonist)
-    {
-        captured = true;
-        solved = true;
-        solvedByColonist = byColonist;
-    }
+    internal void MarkSolved() => solved = true;
 
     public bool MatchesKey(string candidateKey4) =>
         !candidateKey4.NullOrEmpty() &&
@@ -180,7 +172,6 @@ public sealed partial class InterceptMessage : IExposable
         Scribe_Collections.Look(ref cipherGroups, "cipherGroups", LookMode.Value);
         Scribe_Values.Look(ref captured, "captured", false);
         Scribe_Values.Look(ref solved, "solved", false);
-        Scribe_Values.Look(ref solvedByColonist, "solvedByColonist", false);
         Scribe_Values.Look(ref batchClueRevealed, "batchClueRevealed", false);
         Scribe_Values.Look(ref rewardIntel, "rewardIntel", BaseIntelReward);
 
@@ -198,7 +189,6 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
     public const float WrongKeyConcealmentPenalty = 0.02f;
     public const float HintConcealmentPenalty = 0.02f;
     public const float CopyKingdomDocsConcealmentPenalty = 0.04f;
-    public const float ColonistAutoDecryptRewardMultiplier = 0.65f;
 
     public static readonly string[] KingdomDocUnlockedCodes = { "0308", "1440", "2045" };
 
@@ -392,25 +382,6 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         LastAutumnConcealment concealment = Current.Game?.GetComponent<LastAutumnConcealment>();
         if (concealment?.Enabled == true)
             concealment.ChangeConcealment(-amount);
-    }
-
-    public static int GetBestColonistIntellectualLevel(Map map)
-    {
-        if (map?.mapPawns?.FreeColonistsSpawned == null)
-            return 0;
-
-        int best = 0;
-        List<Pawn> pawns = map.mapPawns.FreeColonistsSpawned;
-        for (int i = 0; i < pawns.Count; i++)
-        {
-            Pawn p = pawns[i];
-            if (p.Dead || p.Downed || p.WorkTypeIsDisabled(WorkTypeDefOf.Research))
-                continue;
-            int level = p.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
-            if (level > best)
-                best = level;
-        }
-        return best;
     }
 
     public static bool IsWhiteoutActiveOn(Map map)

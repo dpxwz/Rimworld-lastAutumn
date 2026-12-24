@@ -22,7 +22,6 @@
   <LastAutumn_RebelIntercept_TelemetryNormalWeather>RF WEATHER: NOMINAL FREEZE</LastAutumn_RebelIntercept_TelemetryNormalWeather>
   <LastAutumn_RebelIntercept_TelemetryAfcOnline>BLINDSPOT AFC: ONLINE</LastAutumn_RebelIntercept_TelemetryAfcOnline>
   <LastAutumn_RebelIntercept_TelemetryAfcOffline>BLINDSPOT AFC: OFFLINE</LastAutumn_RebelIntercept_TelemetryAfcOffline>
-  <LastAutumn_RebelIntercept_TelemetryIntelSkill>BEST OPERATOR INT: LV.{0}</LastAutumn_RebelIntercept_TelemetryIntelSkill>
 
   <LastAutumn_RebelIntercept_Ch02Title>[CH-02 / Kingdom Logistics HF] Intercept #{0}</LastAutumn_RebelIntercept_Ch02Title>
   <LastAutumn_RebelIntercept_DecryptedCount>Decrypted: {0}</LastAutumn_RebelIntercept_DecryptedCount>
@@ -40,7 +39,7 @@
   <LastAutumn_RebelIntercept_HighGainOn>High-Gain Amp: ACTIVE (draining concealment)</LastAutumn_RebelIntercept_HighGainOn>
   <LastAutumn_RebelIntercept_HighGainOff>High-Gain Directional Amp (+6 dB / drains concealment)</LastAutumn_RebelIntercept_HighGainOff>
   <LastAutumn_RebelIntercept_CurrentStation>Frequency: {0}</LastAutumn_RebelIntercept_CurrentStation>
-  <LastAutumn_RebelIntercept_StationTargetAligned>Aligned to CH-02 encrypted carrier</LastAutumn_RebelIntercept_StationTargetAligned>
+  <LastAutumn_RebelIntercept_StationTargetAligned>Aligned to {0} encrypted carrier</LastAutumn_RebelIntercept_StationTargetAligned>
   <LastAutumn_RebelIntercept_StationWrongMode>Encrypted carrier detected, wrong demodulator (expect {0})</LastAutumn_RebelIntercept_StationWrongMode>
   <LastAutumn_RebelIntercept_StationWeatherDecoy>Public weather telemetry beacon (plaintext)</LastAutumn_RebelIntercept_StationWeatherDecoy>
   <LastAutumn_RebelIntercept_StationJammerDecoy>Kingdom broadband jammer (QRM)</LastAutumn_RebelIntercept_StationJammerDecoy>
@@ -67,18 +66,14 @@
   <LastAutumn_RebelIntercept_KeyToolTip>Tip: The true key turns all 5 groups into valid Kingdom Codebook entries simultaneously.</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← Back to Spectrum</LastAutumn_RebelIntercept_BackToSpectrum>
-  <LastAutumn_RebelIntercept_HintButton>Operator Analysis (-2% conceal)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_HintHighIntel>High-Int Analysis: Group #1 is almost certainly [{0}] and Group #5 is the terminator [{1}]. Select either group and drag the crib!</LastAutumn_RebelIntercept_HintHighIntel>
+  <LastAutumn_RebelIntercept_HintButton>View hint (-2% conceal)</LastAutumn_RebelIntercept_HintButton>
   <LastAutumn_RebelIntercept_HintBasic>Hint: Try matching [0104 RAE-07] against Group #1, or [3099 OVER] against Group #5—or query the coal manifest on the Kingdom Radio.</LastAutumn_RebelIntercept_HintBasic>
-  <LastAutumn_RebelIntercept_ColonistAutoButton>Delegate to Colonist (65% yield)</LastAutumn_RebelIntercept_ColonistAutoButton>
   <LastAutumn_RebelIntercept_WrongKeyFeedback>Key verification failed! Invalid code groups remain. Backscatter detected (concealment -{0}).</LastAutumn_RebelIntercept_WrongKeyFeedback>
 
   <!-- Step 3: Result -->
   <LastAutumn_RebelIntercept_ResultTitle>[ DECRYPTION COMPLETE ]</LastAutumn_RebelIntercept_ResultTitle>
   <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} Intel (Manual · Full)</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_ResultBadgeAuto>+{0} Intel (Delegated · 65%)</LastAutumn_RebelIntercept_ResultBadgeAuto>
   <LastAutumn_RebelIntercept_ResultManualNote>Kingdom logistics dispatch fully decrypted and archived for full Rebel Intel.</LastAutumn_RebelIntercept_ResultManualNote>
-  <LastAutumn_RebelIntercept_ResultAutoNote>Decryption completed by colonists for base Rebel Intel.</LastAutumn_RebelIntercept_ResultAutoNote>
   <LastAutumn_RebelIntercept_NextCooldown>Next scheduled CH-02 logistics broadcast in approx. {0}.</LastAutumn_RebelIntercept_NextCooldown>
   <LastAutumn_RebelIntercept_NextReady>A new Kingdom logistics broadcast is ready for interception.</LastAutumn_RebelIntercept_NextReady>
   <LastAutumn_RebelIntercept_ScanNextFree>Intercept Next CH-02 Dispatch</LastAutumn_RebelIntercept_ScanNextFree>

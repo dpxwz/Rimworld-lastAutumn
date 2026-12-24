@@ -48,7 +48,7 @@ public sealed partial class Dialog_RebelIntercept : Window
 
     private readonly Map map;
     private readonly Action onBackToComms;
-    private readonly List<RadioTelemetryItem> telemetryScratch = new List<RadioTelemetryItem>(5);
+    private readonly List<RadioTelemetryItem> telemetryScratch = new List<RadioTelemetryItem>(4);
 
     private InterceptStage stage;
     private float currentFreqMHz = 10.00f;
@@ -69,7 +69,6 @@ public sealed partial class Dialog_RebelIntercept : Window
     private string keyInput { get => selected.input; set => selected.input=value; }
     private string feedbackText;
     private bool feedbackIsError;
-    private int lastEarnedIntel;
 
     private Vector2 leadsScroll;
     private Vector2 codebookScroll;
@@ -117,7 +116,6 @@ public sealed partial class Dialog_RebelIntercept : Window
 
         captureProgress = msg.Captured ? 1f : 0f;
         feedbackText = null;
-        lastEarnedIntel = 0;
         highGainEnabled = false;
         currentFreqMHz = 10f;
         selectedMode = InterceptDemodMode.RTTY;
@@ -152,7 +150,7 @@ public sealed partial class Dialog_RebelIntercept : Window
 
         Rect inner = shellRect.ContractedBy(2f);
         Rect telemetryRect = new Rect(inner.x, inner.y, inner.width, RadioTerminalHelper.TelemetryStripHeight);
-        DrawTelemetryStrip(telemetryRect, intel);
+        DrawTelemetryStrip(telemetryRect);
 
         float bodyTop = telemetryRect.yMax + 10f;
         Rect bodyRect = new Rect(
@@ -212,7 +210,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = Color.white;
     }
 
-    private void DrawTelemetryStrip(Rect stripRect, LastAutumnRebelIntel intel)
+    private void DrawTelemetryStrip(Rect stripRect)
     {
         telemetryScratch.Clear();
 
@@ -233,11 +231,6 @@ public sealed partial class Dialog_RebelIntercept : Window
                 ? "LastAutumn_RebelIntercept_TelemetryAfcOnline".Translate()
                 : "LastAutumn_RebelIntercept_TelemetryAfcOffline".Translate(),
             relay ? TextSuccessColor : TextMutedColor));
-
-        int bestInt = LastAutumnRebelIntel.GetBestColonistIntellectualLevel(map);
-        telemetryScratch.Add(new RadioTelemetryItem(
-            "LastAutumn_RebelIntercept_TelemetryIntelSkill".Translate(bestInt),
-            bestInt >= 10 ? TextSuccessColor : TextNormalColor));
 
         LastAutumnConcealment concealment = Current.Game?.GetComponent<LastAutumnConcealment>();
         string concealText = concealment?.Enabled == true
@@ -406,7 +399,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         if (dist < 0.22f)
         {
             currentStationStatus = modeMatched
-                ? "LastAutumn_RebelIntercept_StationTargetAligned".Translate()
+                ? "LastAutumn_RebelIntercept_StationTargetAligned".Translate(msg.ChannelCode)
                 : "LastAutumn_RebelIntercept_StationWrongMode".Translate(msg.TargetMode.ToString());
         }
         else if (Mathf.Abs(currentFreqMHz - DecoyWeatherFreq) < 0.22f)
@@ -865,14 +858,13 @@ public sealed partial class Dialog_RebelIntercept : Window
         Rect keyPanel = new Rect(cribPanel.xMax + toolGap, curY, toolW, toolsH);
 
         DrawCribToolPanel(cribPanel, intel, msg);
-        DrawKeySubmitPanel(keyPanel, intel, msg);
+        DrawKeySubmitPanel(keyPanel, msg);
         curY += toolsH + 10f;
 
         // Utility buttons row
         float utilH = 28f;
         float backW = 112f;
         float hintW = 190f;
-        float autoW = Mathf.Max(160f, inner.width - backW - hintW - 16f);
 
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
@@ -888,19 +880,8 @@ public sealed partial class Dialog_RebelIntercept : Window
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
             LastAutumnRebelIntel.DrainConcealment(LastAutumnRebelIntel.HintConcealmentPenalty);
-            int bestInt = LastAutumnRebelIntel.GetBestColonistIntellectualLevel(map);
             feedbackIsError = false;
-            feedbackText = bestInt >= 10
-                ? "LastAutumn_RebelIntercept_HintHighIntel".Translate(msg.PlainGroups[0], msg.PlainGroups[4])
-                : "LastAutumn_RebelIntercept_HintBasic".Translate();
-        }
-
-        if (Prefs.DevMode && Widgets.ButtonText(new Rect(inner.xMax - autoW, curY, autoW, utilH), "LastAutumn_RebelIntercept_ColonistAutoButton".Translate()))
-        {
-            lastEarnedIntel = intel.Complete(msg, byColonist: true);
-            SoundDefOf.Tick_High.PlayOneShotOnCamera();
-            stage = InterceptStage.Result;
-            return;
+            feedbackText = "LastAutumn_RebelIntercept_HintBasic".Translate();
         }
         curY += utilH + 8f;
 
@@ -990,7 +971,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = Color.white;
     }
 
-    private void DrawKeySubmitPanel(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
+    private void DrawKeySubmitPanel(Rect rect, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, DeepBoxBgColor, SubBorderColor);
         Rect inner = rect.ContractedBy(8f);
@@ -1019,7 +1000,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = TextSuccessColor;
         Rect submitRect = new Rect(fieldRect.xMax + 8f, y, inner.width - fieldW - 8f, 34f);
         if (Widgets.ButtonText(submitRect, "LastAutumn_RebelIntercept_SubmitKeyButton".Translate()))
-            TrySubmitKey(intel, msg);
+            TrySubmitKey(msg);
         GUI.color = Color.white;
         y += 42f;
 
@@ -1029,14 +1010,11 @@ public sealed partial class Dialog_RebelIntercept : Window
         Widgets.Label(new Rect(inner.x, y, inner.width, 32f), "LastAutumn_RebelIntercept_KeyToolTip".Translate());
     }
 
-    private void TrySubmitKey(LastAutumnRebelIntel intel, InterceptMessage msg)
+    private void TrySubmitKey(InterceptMessage msg)
     {
         if (msg.MatchesKey(keyInput))
         {
-            lastEarnedIntel = intel.Complete(msg, byColonist: false);
-            feedbackText = null;
-            SoundDefOf.Tick_High.PlayOneShotOnCamera();
-            stage = InterceptStage.Result;
+            ArchiveIntercept(msg);
             return;
         }
 
@@ -1058,14 +1036,7 @@ public sealed partial class Dialog_RebelIntercept : Window
         GUI.color = TextSuccessColor;
         Widgets.Label(new Rect(inner.x, y, inner.width * 0.65f, 28f), "LastAutumn_RebelIntercept_ResultTitle".Translate());
 
-        int shownReward = lastEarnedIntel > 0
-            ? lastEarnedIntel
-            : (msg.SolvedByColonist
-                ? Math.Max(1, (int)Math.Round(msg.RewardIntel * LastAutumnRebelIntel.ColonistAutoDecryptRewardMultiplier))
-                : msg.RewardIntel);
-        string badgeText = msg.SolvedByColonist
-            ? "LastAutumn_RebelIntercept_ResultBadgeAuto".Translate(shownReward)
-            : "LastAutumn_RebelIntercept_ResultBadgeManual".Translate(shownReward);
+        string badgeText = "LastAutumn_RebelIntercept_ResultBadgeManual".Translate(msg.RewardIntel);
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleRight;
         GUI.color = TextWarningColor;

@@ -102,7 +102,7 @@ public sealed partial class Dialog_RebelIntercept
         }
         Row((p.channel==7?"A  ":"")+TranslateRow(p.PlainGroups),TextSuccessColor,44);
         if(p.channel==7) Row("B  "+TranslateRow(p.second),TextWarningColor,44);
-        Row(T(p.SolvedByColonist?"RebelIntercept_ResultAutoNote":p.channel==2?"RebelIntercept_ResultManualNote":"Filed"),TextNormalColor,30);
+        Row(T(p.channel==2?"RebelIntercept_ResultManualNote":"Filed"),TextNormalColor,30);
         y=r.y+155;
         Text.Font=GameFont.Small;
         Row(T("ReportTitle")+InterceptMessage.Label(p.PlainGroups[1]),TextWarningColor,28);
@@ -139,20 +139,24 @@ public sealed partial class Dialog_RebelIntercept
             feedbackIsError=false;
             feedbackText=p.channel==5?T("Hint5")+" "+string.Join("-",p.targets)+"  "+Pairs(p.wiring):T("Hint7")+" "+string.Join(" / ",p.PlainGroups);
         }
-        if(Prefs.DevMode && Widgets.ButtonText(new Rect(r.x+318,y,r.width-318,28),T("RebelIntercept_ColonistAutoButton")))
-            Finish(p,true,true);
         if(!string.IsNullOrEmpty(feedbackText))
             Line(new Rect(r.x,y+31,r.width,40),feedbackText,feedbackIsError?TextRedColor:TextSuccessColor);
         Text.Font=GameFont.Small;
     }
 
-    private void Finish(InterceptMessage p,bool ok,bool auto=false)
+    private void ArchiveIntercept(InterceptMessage p)
+    {
+        if (!IntelTracker.TryComplete(p)) return;
+        feedbackText = null;
+        stage = InterceptStage.Result;
+        SoundDefOf.Tick_High.PlayOneShotOnCamera();
+    }
+
+    private void Finish(InterceptMessage p,bool ok)
     {
         if(ok)
         {
-            lastEarnedIntel=IntelTracker.Complete(p,auto);
-            stage=InterceptStage.Result;
-            SoundDefOf.Tick_High.PlayOneShotOnCamera();
+            ArchiveIntercept(p);
         }
         else
         {

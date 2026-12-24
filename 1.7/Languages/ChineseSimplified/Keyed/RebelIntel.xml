@@ -22,7 +22,6 @@
   <LastAutumn_RebelIntercept_TelemetryNormalWeather>天气干扰：常规极寒</LastAutumn_RebelIntercept_TelemetryNormalWeather>
   <LastAutumn_RebelIntercept_TelemetryAfcOnline>盲区中继 AFC：在线</LastAutumn_RebelIntercept_TelemetryAfcOnline>
   <LastAutumn_RebelIntercept_TelemetryAfcOffline>盲区中继 AFC：离线</LastAutumn_RebelIntercept_TelemetryAfcOffline>
-  <LastAutumn_RebelIntercept_TelemetryIntelSkill>操作员最高智识：LV.{0}</LastAutumn_RebelIntercept_TelemetryIntelSkill>
 
   <LastAutumn_RebelIntercept_Ch02Title>[CH-02 / 王国后勤短波] 截获密电 #{0}</LastAutumn_RebelIntercept_Ch02Title>
   <LastAutumn_RebelIntercept_DecryptedCount>累计破译：{0} 份</LastAutumn_RebelIntercept_DecryptedCount>
@@ -40,7 +39,7 @@
   <LastAutumn_RebelIntercept_HighGainOn>高增益放大：开启中（持续消耗隐蔽值）</LastAutumn_RebelIntercept_HighGainOn>
   <LastAutumn_RebelIntercept_HighGainOff>高增益定向放大（+6 dB / 持续耗隐蔽）</LastAutumn_RebelIntercept_HighGainOff>
   <LastAutumn_RebelIntercept_CurrentStation>当前频点：{0}</LastAutumn_RebelIntercept_CurrentStation>
-  <LastAutumn_RebelIntercept_StationTargetAligned>已对齐 CH-02 加密载波</LastAutumn_RebelIntercept_StationTargetAligned>
+  <LastAutumn_RebelIntercept_StationTargetAligned>已对齐 {0} 加密载波</LastAutumn_RebelIntercept_StationTargetAligned>
   <LastAutumn_RebelIntercept_StationWrongMode>检测到加密载波，但解调模式不匹配（应为 {0}）</LastAutumn_RebelIntercept_StationWrongMode>
   <LastAutumn_RebelIntercept_StationWeatherDecoy>公开气象遥测台（明码播报）</LastAutumn_RebelIntercept_StationWeatherDecoy>
   <LastAutumn_RebelIntercept_StationJammerDecoy>王国宽频噪声干扰站 (QRM)</LastAutumn_RebelIntercept_StationJammerDecoy>
@@ -67,18 +66,14 @@
   <LastAutumn_RebelIntercept_KeyToolTip>提示：正确密钥会让全部 5 组密文同时变成《王国军用电码本》中的合法词条。</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← 返回频谱仪</LastAutumn_RebelIntercept_BackToSpectrum>
-  <LastAutumn_RebelIntercept_HintButton>操作员线索分析 (-2% 隐蔽)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_HintHighIntel>高智识分析：第 1 组锚点大概率为 [{0}]，第 5 组固定为结束码 [{1}]。点击对应组并用滑尺反推即可！</LastAutumn_RebelIntercept_HintHighIntel>
+  <LastAutumn_RebelIntercept_HintButton>查看提示 (-2% 隐蔽)</LastAutumn_RebelIntercept_HintButton>
   <LastAutumn_RebelIntercept_HintBasic>分析提示：试着把 [0104 RAE-07 工程站] 对准第 1 组，或把 [3099 完结/OVER] 对准第 5 组反推密钥；也可去王国电台查货单。</LastAutumn_RebelIntercept_HintBasic>
-  <LastAutumn_RebelIntercept_ColonistAutoButton>交由殖民者代解 (65% 收益)</LastAutumn_RebelIntercept_ColonistAutoButton>
   <LastAutumn_RebelIntercept_WrongKeyFeedback>密钥校验失败！电文仍含无效电码。试错已产生测向回波（隐蔽值 -{0}）。</LastAutumn_RebelIntercept_WrongKeyFeedback>
 
   <!-- Step 3: 破译结算 -->
   <LastAutumn_RebelIntercept_ResultTitle>[ DECRYPTION COMPLETE // 密电完全破译 ]</LastAutumn_RebelIntercept_ResultTitle>
   <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} 情报（亲手破译·全额）</LastAutumn_RebelIntercept_ResultBadgeManual>
-  <LastAutumn_RebelIntercept_ResultBadgeAuto>+{0} 情报（殖民者代解·65%）</LastAutumn_RebelIntercept_ResultBadgeAuto>
   <LastAutumn_RebelIntercept_ResultManualNote>已完整截获并归档该条王国后勤密电，全额情报点已入账。</LastAutumn_RebelIntercept_ResultManualNote>
-  <LastAutumn_RebelIntercept_ResultAutoNote>已由殖民者完成代解，获得基础情报点。</LastAutumn_RebelIntercept_ResultAutoNote>
   <LastAutumn_RebelIntercept_NextCooldown>距离下一波 CH-02 后勤加密频段自动刷新还有约 {0}。</LastAutumn_RebelIntercept_NextCooldown>
   <LastAutumn_RebelIntercept_NextReady>新的王国后勤加密频段已就绪，可立即开始下一轮监听。</LastAutumn_RebelIntercept_NextReady>
   <LastAutumn_RebelIntercept_ScanNextFree>开始监听下一条 CH-02 密电</LastAutumn_RebelIntercept_ScanNextFree>

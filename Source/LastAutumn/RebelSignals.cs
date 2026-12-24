@@ -15,7 +15,8 @@ public sealed partial class InterceptMessage
     public int Remaining => expires - Find.TickManager.TicksGame;
     public float Low => channel == 2 ? 14f : channel == 5 ? 8.5f : 17.2f;
     public float High => channel == 2 ? 15f : channel == 5 ? 9.2f : 18f;
-    public string Name => "CH-0" + channel + " / " + ("LastAutumn_Channel" + channel).Translate();
+    public string ChannelCode => $"CH-{channel:00}";
+    public string Name => ChannelCode + " / " + ("LastAutumn_Channel" + channel).Translate();
     public string Band => $"{Low:F1}–{High:F1} MHz  {targetMode}";
     public string Summary => ("LastAutumn_Report" + topic).Translate(
         Label(plainGroups[2]), Label(plainGroups[3]), Label(plainGroups[1]));
@@ -149,13 +150,12 @@ public sealed partial class LastAutumnRebelIntel
         return p;
     }
 
-    internal int Complete(InterceptMessage p, bool byColonist)
+    internal bool TryComplete(InterceptMessage p)
     {
-        if (!packets.Contains(p) || !p.Captured || p.Solved) return 0;
-        p.MarkSolved(byColonist);
+        if (!packets.Contains(p) || !p.Captured || p.Solved) return false;
+        p.MarkSolved();
         p.finished = Find.TickManager.TicksGame;
-        int value = byColonist ? (int)Math.Round(p.RewardIntel*ColonistAutoDecryptRewardMultiplier) : p.RewardIntel;
-        AddRebelIntel(value);
+        AddRebelIntel(p.RewardIntel);
         totalDecryptedCount++;
         var added = new List<string>();
         foreach (string code in p.PlainGroups) if (UnlockCode(code)) added.Add(code);
@@ -166,7 +166,7 @@ public sealed partial class LastAutumnRebelIntel
         packets.Remove(p);
         packets.Insert(0,p);
         if (Count(2)>20) packets.RemoveAt(packets.FindLastIndex(x=>x.Solved));
-        return value;
+        return true;
     }
 
     internal void Discard(InterceptMessage p) { if (Tab(p)==1) packets.Remove(p); }
