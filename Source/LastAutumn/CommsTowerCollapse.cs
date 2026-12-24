@@ -60,18 +60,21 @@ internal static class CommsTowerCollapsePatches
     private static bool HasCollapse(Map map) =>
         map != null && map.gameConditionManager.ConditionIsActive(LastAutumnDefs.LastAutumn_CommsTowerCollapse);
 
+    private static bool CommsBlocked(Map map) =>
+        HasCollapse(map) && !map.listerBuildings.ColonistsHaveBuildingWithPowerOn(LastAutumnDefs.LastAutumn_HighPowerCommsTower);
+
     [HarmonyPostfix]
     [HarmonyPatch(typeof(Building_CommsConsole), nameof(Building_CommsConsole.CanUseCommsNow), MethodType.Getter)]
     private static void CanUseComms(Building_CommsConsole __instance, ref bool __result)
     {
-        __result = __result && !HasCollapse(__instance.Map);
+        __result = __result && !CommsBlocked(__instance.Map);
     }
 
     [HarmonyPrefix]
     [HarmonyPatch(typeof(Building_CommsConsole), "GetFailureReason")]
     private static bool CommsFailureReason(Building_CommsConsole __instance, ref FloatMenuOption __result)
     {
-        if (!HasCollapse(__instance.Map))
+        if (!CommsBlocked(__instance.Map))
             return true;
 
         __result = new FloatMenuOption("LastAutumn_CannotUseCommsTowerCollapse".Translate(), null);
@@ -81,9 +84,17 @@ internal static class CommsTowerCollapsePatches
     // Check the target before the storyteller consults its per-tick, per-incident cache.
     [HarmonyPrefix]
     [HarmonyPatch(typeof(IncidentWorker), nameof(IncidentWorker.CanFireNow))]
-    private static bool CanFireIncident(IncidentWorker __instance, IncidentParms parms, ref bool __result) =>
-        __instance is not (IncidentWorker_OrbitalTraderArrival or IncidentWorker_CommsTowerCollapse) ||
-        ProceedIfCommsIntact(parms, ref __result);
+    private static bool CanFireIncident(IncidentWorker __instance, IncidentParms parms, ref bool __result)
+    {
+        // A powered replacement restores service without allowing another collapse.
+        if (__instance is IncidentWorker_CommsTowerCollapse && HasCollapse(parms.target as Map))
+        {
+            __result = false;
+            return false;
+        }
+
+        return __instance is not IncidentWorker_OrbitalTraderArrival || ProceedIfCommsIntact(parms, ref __result);
+    }
 
     [HarmonyPrefix]
     [HarmonyPatch(typeof(IncidentWorker_OrbitalTraderArrival), "TryExecuteWorker")]
@@ -92,7 +103,7 @@ internal static class CommsTowerCollapsePatches
 
     private static bool ProceedIfCommsIntact(IncidentParms parms, ref bool result)
     {
-        if (!HasCollapse(parms.target as Map))
+        if (!CommsBlocked(parms.target as Map))
             return true;
 
         result = false;

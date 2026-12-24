@@ -118,6 +118,7 @@ public static class LastAutumnDefs
     public static JobDef LastAutumn_OperateCoalDrill;
     public static ThingDef LastAutumn_ReportFile;
     public static ThingDef LastAutumn_WeatherProbe;
+    public static ThingDef LastAutumn_HighPowerCommsTower;
     public static ThingDef LastAutumn_RebelRadio;
     public static JobDef LastAutumn_ProcessReport;
     public static JobDef LastAutumn_TalkToSurveyor;

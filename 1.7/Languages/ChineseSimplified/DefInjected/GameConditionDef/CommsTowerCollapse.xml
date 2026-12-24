@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CommsTowerCollapse.label>通信塔倒塌</LastAutumn_CommsTowerCollapse.label>
-  <LastAutumn_CommsTowerCollapse.description>通信塔已经倒塌。本地图的通信台永久停用，轨道贸易商也不会再到访。</LastAutumn_CommsTowerCollapse.description>
-  <LastAutumn_CommsTowerCollapse.letterText>通信塔倒塌了。这座殖民地的通信台从此无法使用，轨道贸易商也不会再到访。</LastAutumn_CommsTowerCollapse.letterText>
+  <LastAutumn_CommsTowerCollapse.description>通信塔已经倒塌。只有本地图上至少有一座高功率通讯塔通电时，通信台才能使用，轨道贸易商才可能到访。</LastAutumn_CommsTowerCollapse.description>
+  <LastAutumn_CommsTowerCollapse.letterText>通信塔倒塌了！要恢复通信台的使用并让轨道贸易商重新到访，需在本地图上保持至少一座高功率通讯塔通电。研究「精密装配」后即可建造。</LastAutumn_CommsTowerCollapse.letterText>
 </LanguageData>

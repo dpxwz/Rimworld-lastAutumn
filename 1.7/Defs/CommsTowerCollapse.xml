@@ -19,8 +19,58 @@
   <GameConditionDef>
     <defName>LastAutumn_CommsTowerCollapse</defName>
     <label>communications tower collapse</label>
-    <description>The communications tower has collapsed. Comms consoles on this map are permanently disabled, and orbital traders will no longer arrive here.</description>
-    <letterText>The communications tower has collapsed. This colony has permanently lost the use of its comms consoles. Orbital traders will no longer arrive here.</letterText>
+    <description>The communications tower has collapsed. Comms consoles and orbital trader arrivals on this map now depend on a powered high-power communications tower.</description>
+    <letterText>The communications tower has collapsed. To use comms consoles and receive orbital traders again, keep at least one high-power communications tower powered on this map. Research fabrication to unlock it.</letterText>
     <canAffectAllPlanetLayers>true</canAffectAllPlanetLayers>
   </GameConditionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_HighPowerCommsTower</defName>
+    <label>high-power communications tower</label>
+    <description>A steel lattice tower with two banks of long-range antennas. After a communications tower collapse, keeping at least one of these towers powered on this map restores comms console service and allows orbital traders to visit again.</description>
+    <thingClass>Building</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2110</uiOrder>
+    <uiIconPath>Things/Building/LastAutumn/HighPowerCommsTower_MenuIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/HighPowerCommsTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 6.25)</drawSize>
+      <drawOffset>(0, 0, 2.5)</drawOffset>
+    </graphicData>
+    <size>(2, 2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>Fabrication</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>2400</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
 </Defs>
