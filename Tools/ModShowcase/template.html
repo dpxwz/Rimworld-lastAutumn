@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>最后的秋天 · The Last Autumn — 全内容总览与进度追踪</title>
+<style>
+:root {
+  --bg: #0b1016;
+  --bg-elev: #111822;
+  --bg-card: #151e2a;
+  --bg-card-hover: #1b2736;
+  --bg-input: #0e141c;
+  --border: #243243;
+  --border-strong: #32465e;
+  --text: #e6eef7;
+  --text-dim: #9ab0c7;
+  --text-muted: #687f97;
+  --amber: #e89f3c;
+  --amber-dim: rgba(232, 159, 60, 0.16);
+  --cyan: #5bc2e7;
+  --cyan-dim: rgba(91, 194, 231, 0.15);
+  --red: #e55b5b;
+  --red-dim: rgba(229, 91, 91, 0.16);
+  --green: #42c282;
+  --green-dim: rgba(66, 194, 130, 0.16);
+  --purple: #a784f7;
+  --purple-dim: rgba(167, 132, 247, 0.16);
+  --yellow: #e8c74f;
+  --yellow-dim: rgba(232, 199, 79, 0.16);
+  --checker-a: #1a2431;
+  --checker-b: #121922;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --radius: 10px;
+  --sidebar-w: 268px;
+  --topbar-h: 58px;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --sans: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #eef2f6;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f8fc;
+  --bg-input: #f1f5f9;
+  --border: #d4dee9;
+  --border-strong: #b4c4d6;
+  --text: #152130;
+  --text-dim: #465b73;
+  --text-muted: #70859c;
+  --amber: #c27813;
+  --amber-dim: rgba(194, 120, 19, 0.13);
+  --cyan: #0e82ad;
+  --cyan-dim: rgba(14, 130, 173, 0.12);
+  --red: #c93838;
+  --red-dim: rgba(201, 56, 56, 0.12);
+  --green: #1d9258;
+  --green-dim: rgba(29, 146, 88, 0.12);
+  --purple: #6f46d8;
+  --purple-dim: rgba(111, 70, 216, 0.12);
+  --yellow: #a8830d;
+  --yellow-dim: rgba(168, 131, 13, 0.14);
+  --checker-a: #e2e8f0;
+  --checker-b: #f1f5f9;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--mono); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* App Shell */
+.app { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+  background: var(--bg-elev); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 40;
+  transition: transform 0.2s ease;
+}
+.brand {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(232,159,60,0.12), rgba(91,194,231,0.08));
+}
+.brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+.brand-title .accent { color: var(--amber); }
+.brand-sub { font-size: 11px; color: var(--text-dim); margin-top: 3px; font-family: var(--mono); }
+.nav-scroll { flex: 1; overflow-y: auto; padding: 10px 8px 20px; }
+.nav-group-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-muted); padding: 10px 10px 4px;
+}
+.nav-btn {
+  width: 100%; border: none; background: transparent; color: var(--text-dim);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 7px; cursor: pointer; font-size: 13px;
+  text-align: left; transition: background 0.12s, color 0.12s;
+}
+.nav-btn:hover { background: var(--bg-card-hover); color: var(--text); }
+.nav-btn.active { background: var(--amber-dim); color: var(--amber); font-weight: 600; }
+.nav-btn .left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.nav-btn .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-badge {
+  font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 10px;
+  background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.nav-btn.active .nav-badge { background: rgba(232,159,60,0.22); color: var(--amber); border-color: rgba(232,159,60,0.4); }
+.sidebar-foot {
+  padding: 10px 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted);
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+/* Main Area */
+.main {
+  margin-left: var(--sidebar-w); flex: 1; min-width: 0;
+  display: flex; flex-direction: column;
+}
+.topbar {
+  position: sticky; top: 0; height: var(--topbar-h); z-index: 30;
+  background: rgba(17, 24, 34, 0.9); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px; padding: 0 20px;
+}
+[data-theme="light"] .topbar { background: rgba(255,255,255,0.92); }
+.menu-toggle {
+  display: none; border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+  border-radius: 7px; padding: 6px 10px; cursor: pointer;
+}
+.search-box {
+  position: relative; flex: 1; max-width: 520px;
+}
+.search-box input {
+  width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 8px 64px 8px 34px; font-size: 13px;
+  outline: none; transition: border-color 0.15s;
+}
+.search-box input:focus { border-color: var(--amber); }
+.search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.search-kbd {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px;
+}
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.btn {
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+  border-radius: 7px; padding: 6px 11px; font-size: 12px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  transition: all 0.12s;
+}
+.btn:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+.btn-amber { background: var(--amber-dim); border-color: rgba(232,159,60,0.45); color: var(--amber); }
+.btn-amber:hover { background: rgba(232,159,60,0.26); }
+.btn-cyan { background: var(--cyan-dim); border-color: rgba(91,194,231,0.45); color: var(--cyan); }
+.btn-green { background: var(--green-dim); border-color: rgba(66,194,130,0.45); color: var(--green); }
+.btn-red { background: var(--red-dim); border-color: rgba(229,91,91,0.45); color: var(--red); }
+.btn-sm { padding: 3px 8px; font-size: 11px; }
+
+/* Content */
+.content { padding: 22px 24px 60px; max-width: 1580px; width: 100%; margin: 0 auto; }
+.section-header {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.section-header h1 { margin: 0; font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.section-header .subtitle { color: var(--text-dim); font-size: 13px; margin-top: 3px; }
+
+/* Filter Bar */
+.filter-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-bottom: 16px; padding: 10px 12px;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.filter-bar input[type="text"], .filter-bar select {
+  background: var(--bg-input); border: 1px solid var(--border); color: var(--text);
+  border-radius: 6px; padding: 6px 10px; font-size: 12px; outline: none;
+}
+.filter-bar input[type="text"]:focus, .filter-bar select:focus { border-color: var(--cyan); }
+.pill {
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text-dim);
+  border-radius: 20px; padding: 4px 11px; font-size: 12px; cursor: pointer;
+  transition: all 0.12s;
+}
+.pill:hover { border-color: var(--border-strong); color: var(--text); }
+.pill.active { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); font-weight: 600; }
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(175px, 1fr)); gap: 12px;
+  margin-bottom: 20px;
+}
+@media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); } }
+.kpi-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; position: relative; overflow: hidden; cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.kpi-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent-color, var(--amber));
+}
+.kpi-val { font-size: 26px; font-weight: 800; font-family: var(--mono); line-height: 1.15; }
+.kpi-lbl { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+.kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-family: var(--mono); }
+
+/* Panels & Grids */
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 18px;
+}
+.panel-title {
+  font-size: 15px; font-weight: 700; margin: 0 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+.card-grid-wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+.card-grid-compact { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+/* Entity Card */
+.item-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 13px; display: flex; flex-direction: column; gap: 9px;
+  transition: border-color 0.14s, background 0.14s;
+  position: relative;
+}
+.item-card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+.item-head { display: flex; gap: 12px; align-items: flex-start; }
+.sprite-box {
+  width: 64px; height: 64px; flex-shrink: 0; border-radius: 8px;
+  border: 1px solid var(--border);
+  background-image: linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-color: var(--checker-b);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  cursor: pointer; position: relative;
+}
+.sprite-box.lg { width: 92px; height: 92px; }
+.sprite-box.tall { width: 88px; height: 126px; }
+.sprite-box img { max-width: 92%; max-height: 92%; object-fit: contain; }
+.sprite-box .no-tex { font-size: 10px; font-family: var(--mono); color: var(--text-muted); text-align: center; padding: 4px; }
+.item-meta { flex: 1; min-width: 0; }
+.item-name { font-weight: 700; font-size: 14px; color: var(--text); word-break: break-word; }
+.item-en { font-size: 11px; color: var(--text-dim); }
+.item-defname { font-family: var(--mono); font-size: 11px; color: var(--text-muted); word-break: break-all; margin-top: 2px; }
+.item-desc {
+  font-size: 12px; color: var(--text-dim); line-height: 1.48;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.tag {
+  font-size: 11px; padding: 2px 7px; border-radius: 5px; font-family: var(--mono);
+  border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-dim);
+}
+.tag-amber { background: var(--amber-dim); border-color: rgba(232,159,60,0.4); color: var(--amber); }
+.tag-cyan { background: var(--cyan-dim); border-color: rgba(91,194,231,0.4); color: var(--cyan); }
+.tag-red { background: var(--red-dim); border-color: rgba(229,91,91,0.4); color: var(--red); }
+.tag-green { background: var(--green-dim); border-color: rgba(66,194,130,0.4); color: var(--green); }
+.tag-purple { background: var(--purple-dim); border-color: rgba(167,132,247,0.4); color: var(--purple); }
+.tag-yellow { background: var(--yellow-dim); border-color: rgba(232,199,79,0.4); color: var(--yellow); }
+
+/* Mini stats grid inside cards */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 5px;
+  font-size: 11px;
+}
+.stat-cell {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 5px;
+  padding: 4px 7px; display: flex; justify-content: space-between; gap: 6px;
+}
+.stat-cell .k { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stat-cell .v { font-family: var(--mono); font-weight: 600; color: var(--text); white-space: nowrap; }
+
+/* Card footer with progress status + inspect button */
+.card-foot {
+  margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+}
+.status-select {
+  font-size: 11px; padding: 3px 7px; border-radius: 5px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg-input); color: var(--text-dim);
+  font-family: var(--sans); outline: none;
+}
+.status-select[data-st="done"] { background: var(--green-dim); color: var(--green); border-color: rgba(66,194,130,0.5); }
+.status-select[data-st="wip"] { background: var(--amber-dim); color: var(--amber); border-color: rgba(232,159,60,0.5); }
+.status-select[data-st="balance"] { background: var(--yellow-dim); color: var(--yellow); border-color: rgba(232,199,79,0.5); }
+.status-select[data-st="art"] { background: var(--purple-dim); color: var(--purple); border-color: rgba(167,132,247,0.5); }
+.status-select[data-st="todo"] { background: var(--red-dim); color: var(--red); border-color: rgba(229,91,91,0.5); }
+
+/* Progress Bars */
+.prog-row { margin-bottom: 12px; }
+.prog-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+.prog-bar { height: 9px; border-radius: 5px; background: var(--bg-input); border: 1px solid var(--border); overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 5px; transition: width 0.3s ease; }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  background: var(--bg-elev); color: var(--text-dim); text-align: left; font-weight: 700;
+  padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  position: sticky; top: 0;
+}
+td { padding: 8px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-card-hover); }
+
+/* Chapter Tower Strip */
+.chapter-strip {
+  display: grid; grid-template-columns: repeat(5, minmax(210px, 1fr)); gap: 12px;
+  overflow-x: auto; padding-bottom: 4px;
+}
+.chapter-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 13px; display: flex; flex-direction: column; gap: 8px;
+}
+.chapter-num { font-family: var(--mono); font-size: 11px; color: var(--amber); font-weight: 700; }
+.tower-preview {
+  height: 165px; border-radius: 8px; border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 75%, rgba(232,159,60,0.16), transparent 65%), var(--bg-input);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.tower-preview img { max-height: 152px; max-width: 92%; object-fit: contain; }
+
+/* Research Tree Canvas */
+.research-canvas-wrap {
+  position: relative; overflow: auto; border: 1px solid var(--border);
+  border-radius: var(--radius); background:
+    radial-gradient(circle at 20% 20%, rgba(91,194,231,0.06), transparent 50%),
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px),
+    var(--bg-input);
+  background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+  padding: 20px;
+}
+.research-stage { position: relative; }
+.research-node {
+  position: absolute; width: 206px; min-height: 98px;
+  background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 9px;
+  padding: 9px 10px; cursor: pointer; transition: all 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.research-node:hover { border-color: var(--amber); transform: translateY(-2px); z-index: 5; }
+.research-node.vanilla-node { border-style: dashed; opacity: 0.85; background: var(--bg-elev); }
+
+/* Prefab Cards */
+.prefab-img-box {
+  height: 240px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg-input); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; cursor: zoom-in;
+}
+.prefab-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* Accuracy bar */
+.acc-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 2px; }
+.acc-col { font-size: 10px; text-align: center; }
+.acc-track { height: 5px; background: var(--bg-input); border-radius: 3px; overflow: hidden; margin-top: 2px; }
+.acc-fill { height: 100%; background: var(--cyan); }
+
+/* Sprite strip for apparel/variants */
+.variant-strip { display: flex; gap: 4px; flex-wrap: wrap; }
+.variant-thumb {
+  width: 34px; height: 34px; border-radius: 5px; border: 1px solid var(--border);
+  background: var(--bg-input); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; overflow: hidden;
+}
+.variant-thumb img { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+/* Texture gallery tile */
+.tex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 10px; }
+.tex-tile {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px; display: flex; flex-direction: column; gap: 6px;
+}
+.tex-tile .thumb {
+  height: 98px; border-radius: 6px; cursor: zoom-in;
+  background-image: linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-color: var(--checker-b);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.tex-tile .thumb img { max-width: 92%; max-height: 92%; object-fit: contain; }
+.tex-tile .tname { font-family: var(--mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tex-tile .tmeta { font-size: 10px; color: var(--text-muted); display: flex; justify-content: space-between; }
+
+/* Boss Xue Spotlight */
+.xue-banner {
+  background: linear-gradient(135deg, rgba(229,91,91,0.16), rgba(91,194,231,0.12));
+  border: 1px solid rgba(229,91,91,0.45); border-radius: var(--radius); padding: 18px;
+  margin-bottom: 18px;
+}
+
+/* Modal & Lightbox */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(5, 9, 14, 0.78); backdrop-filter: blur(4px);
+  z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 12px;
+  width: min(980px, 96vw); max-height: 90vh; display: flex; flex-direction: column;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.modal-head {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+.code-block {
+  background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px; font-family: var(--mono); font-size: 12px; line-height: 1.5;
+  overflow-x: auto; white-space: pre; max-height: 440px; color: var(--text);
+}
+
+/* Lightbox */
+.lightbox-img {
+  max-width: 90vw; max-height: 78vh; object-fit: contain; border-radius: 8px;
+  background-image: linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: var(--checker-b);
+  border: 1px solid var(--border-strong);
+}
+.pixelated { image-rendering: pixelated; }
+
+/* Global Search Overlay */
+.search-results-pop {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 10px;
+  box-shadow: var(--shadow); max-height: 70vh; overflow-y: auto; display: none; z-index: 90;
+}
+.search-results-pop.open { display: block; }
+.sr-item {
+  padding: 9px 12px; border-bottom: 1px solid var(--border); cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.sr-item:hover { background: var(--bg-card-hover); }
+.sr-item:last-child { border-bottom: none; }
+
+/* Checklist */
+.todo-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.todo-item.done-item .todo-txt { text-decoration: line-through; color: var(--text-muted); }
+
+/* Git Activity Bars */
+.git-chart { display: flex; align-items: flex-end; gap: 3px; height: 110px; padding: 10px 4px 0; overflow-x: auto; }
+.git-bar-col { flex: 1; min-width: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+.git-bar { width: 100%; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--amber), rgba(232,159,60,0.4)); min-height: 3px; }
+
+/* Tabs inside sections */
+.subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  background: var(--bg-elev); border: 1px solid var(--amber); color: var(--text);
+  padding: 10px 16px; border-radius: 8px; box-shadow: var(--shadow);
+  font-size: 13px; display: none;
+}
+.toast.show { display: block; }
+
+@media (max-width: 980px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .menu-toggle { display: inline-flex; }
+  .chapter-strip { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">❄️ <span class="accent">最后的秋天</span> · 全景档案</div>
+      <div class="brand-sub" id="brandSub">The Last Autumn · RimWorld 1.7</div>
+    </div>
+    <nav class="nav-scroll" id="sidebarNav"></nav>
+    <div class="sidebar-foot" id="sidebarFoot"></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="globalSearch" type="text" placeholder="全局搜索 447 Defs / 150 C# / 202 贴图 / 71 调试 / 311 提交..." autocomplete="off" />
+        <span class="search-kbd">Ctrl+K</span>
+        <div class="search-results-pop" id="globalSearchPop"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-amber" id="btnExportProgress" title="导出你的个人进度与备注 JSON">💾 导出进度</button>
+        <button class="btn" id="btnImportProgress" title="导入先前导出的进度 JSON">📂 导入</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none" />
+        <button class="btn btn-cyan" id="btnCopyRegen" title="复制一键重新生成此 HTML 的命令">🔄 更新命令</button>
+        <button class="btn" id="btnTheme" title="切换深色/浅色主题">🌓</button>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div style="font-size:16px;font-weight:800" id="modalTitle"></div>
+        <div style="font-size:11px;font-family:var(--mono);color:var(--text-muted)" id="modalSub"></div>
+      </div>
+      <button class="btn" id="modalClose">✕ 关闭</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Image Lightbox -->
+<div class="modal-backdrop" id="lightboxModal">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;max-width:94vw">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+    <div style="display:flex;align-items:center;gap:10px;background:var(--bg-elev);padding:8px 14px;border-radius:8px;border:1px solid var(--border-strong);flex-wrap:wrap;justify-content:center">
+      <span id="lightboxCaption" style="font-family:var(--mono);font-size:12px"></span>
+      <button class="btn btn-sm" id="btnPixelToggle">像素清晰模式</button>
+      <a class="btn btn-sm btn-cyan" id="lightboxOpenLink" target="_blank">打开原图</a>
+      <button class="btn btn-sm" id="lightboxClose">✕ 关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="mod-data" type="application/json">__MOD_DATA_JSON__</script>
+
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("mod-data").textContent);
+  const STORAGE_KEY = "lastAutumnShowcaseProgress_v1";
+
+  const STATUS_OPTIONS = [
+    { val: "", label: "未标记" },
+    { val: "todo", label: "🔴 待开始" },
+    { val: "wip", label: "🟠 占位/WIP" },
+    { val: "balance", label: "🟡 待调数值" },
+    { val: "art", label: "🟣 待美术" },
+    { val: "done", label: "🟢 已完成" },
+  ];
+
+  // Progress State in localStorage
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          items: parsed.items || {},
+          milestones: parsed.milestones || [],
+        };
+      }
+    } catch (e) {}
+    return { items: {}, milestones: [] };
+  }
+  let PROGRESS = loadProgress();
+  function saveProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(PROGRESS)); } catch (e) {}
+  }
+  function getItemStatus(id) { return (PROGRESS.items[id] && PROGRESS.items[id].status) || ""; }
+  function getItemNote(id) { return (PROGRESS.items[id] && PROGRESS.items[id].note) || ""; }
+  function setItemProgress(id, status, note) {
+    if (!PROGRESS.items[id]) PROGRESS.items[id] = {};
+    if (status !== undefined) PROGRESS.items[id].status = status;
+    if (note !== undefined) PROGRESS.items[id].note = note;
+    if (!PROGRESS.items[id].status && !PROGRESS.items[id].note) delete PROGRESS.items[id];
+    saveProgress();
+  }
+
+  // Helpers
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  const fmtBytes = (b) => b < 1024 ? `${b} B` : b < 1048576 ? `${(b/1024).toFixed(1)} KB` : `${(b/1048576).toFixed(2)} MB`;
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // Index lookups
+  const DEFS_BY_ID = Object.fromEntries(DATA.defs.map(d => [d.id, d]));
+  const DEFS_BY_NAME = {};
+  for (const d of DATA.defs) {
+    if (!DEFS_BY_NAME[d.defName]) DEFS_BY_NAME[d.defName] = d;
+  }
+
+  const byType = (t, includeAbs = false) =>
+    DATA.defs.filter(d => d.defType === t && (includeAbs || !d.isAbstract));
+  const byThingSubcat = (sub) =>
+    DATA.defs.filter(d => d.defType === "ThingDef" && d.thingSubcat === sub);
+
+  // Navigation Definition
+  const NAV_GROUPS = [
+    {
+      label: "总览 & 战役",
+      items: [
+        { id: "overview", icon: "📊", label: "总览与健康度", count: DATA.summary.totalDefs },
+        { id: "chapters", icon: "🏛️", label: "章节·能量塔·剧本", count: 5 },
+        { id: "research", icon: "🔬", label: "科研树 (可视化)", count: DATA.summary.totalResearch },
+        { id: "chapter5", icon: "❄️", label: "第五章终局规格", count: `${DATA.summary.ch5Locked}/${DATA.summary.ch5Locked+DATA.summary.ch5Pending}` },
+      ],
+    },
+    {
+      label: "实体内容 (ThingDefs)",
+      items: [
+        { id: "buildings", icon: "🏗️", label: "建筑与供暖系统", count: DATA.summary.thingCounts.building || 0 },
+        { id: "weapons", icon: "🔫", label: "武器与弹药", count: (DATA.summary.thingCounts.weapon||0) + (DATA.summary.thingCounts.projectile||0) },
+        { id: "apparel", icon: "🧥", label: "服装与防具", count: DATA.summary.thingCounts.apparel || 0 },
+        { id: "items", icon: "📦", label: "物品·药物·配方·飞行物", count: (DATA.summary.thingCounts.item||0)+(DATA.summary.thingCounts.consumable||0)+(DATA.summary.thingCounts.ethereal||0)+(DATA.summary.defCounts.RecipeDef||0) },
+      ],
+    },
+    {
+      label: "角色·任务·地图",
+      items: [
+        { id: "pawns", icon: "🐭", label: "阵营·兵种·Boss 雪·机制", count: DATA.summary.defCounts.PawnKindDef || 0 },
+        { id: "quests", icon: "📜", label: "任务·事件与世界", count: DATA.summary.totalQuests },
+        { id: "prefabs", icon: "🗺️", label: "地图预制件 (俯视图)", count: DATA.summary.totalPrefabs },
+      ],
+    },
+    {
+      label: "代码·美术·本地化",
+      items: [
+        { id: "code", icon: "💻", label: "C# 源码·补丁·调试", count: DATA.summary.totalCsFiles },
+        { id: "art", icon: "🎨", label: "贴图·ArtSource·着色器·音效", count: DATA.summary.totalTextures },
+        { id: "localization", icon: "🌐", label: "本地化覆盖审计", count: DATA.summary.totalKeyedFiles + DATA.summary.totalDefInjectedFiles },
+      ],
+    },
+    {
+      label: "进度追踪 & 全量表",
+      items: [
+        { id: "tracker", icon: "⚠️", label: "占位符·待办与进度板", count: DATA.summary.totalPlaceholders + DATA.summary.vanillaArtTodoCount },
+        { id: "timeline", icon: "📈", label: "开发时间线 & 全量 Def 表", count: DATA.summary.totalCommits },
+      ],
+    },
+  ];
+
+  let activeSection = (location.hash && location.hash.slice(1)) || "overview";
+  const validIds = new Set(NAV_GROUPS.flatMap(g => g.items.map(i => i.id)));
+  if (!validIds.has(activeSection)) activeSection = "overview";
+
+  // Populate sidebar brand & footer
+  document.getElementById("brandSub").textContent =
+    `${DATA.about.packageId} · v${DATA.about.supportedVersions.join(",")} · ${DATA.git.head || ""}`;
+  document.getElementById("sidebarFoot").innerHTML = `
+    <div>生成时间: <span style="font-family:var(--mono)">${esc(DATA.generatedAt)}</span></div>
+    <div>Git: <span style="font-family:var(--mono)">${esc(DATA.git.branch)}@${esc(DATA.git.head)}</span> (${DATA.git.totalCommits} commits)</div>
+  `;
+
+  function renderSidebar() {
+    const nav = document.getElementById("sidebarNav");
+    nav.innerHTML = NAV_GROUPS.map(g => `
+      <div class="nav-group-label">${esc(g.label)}</div>
+      ${g.items.map(it => `
+        <button class="nav-btn ${it.id === activeSection ? "active" : ""}" data-sec="${it.id}">
+          <span class="left"><span>${it.icon}</span><span class="lbl">${esc(it.label)}</span></span>
+          <span class="nav-badge">${esc(it.count)}</span>
+        </button>
+      `).join("")}
+    `).join("");
+
+    nav.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        navigateTo(btn.dataset.sec);
+        document.getElementById("sidebar").classList.remove("open");
+      };
+    });
+  }
+
+  function navigateTo(secId) {
+    activeSection = secId;
+    history.replaceState(null, "", "#" + secId);
+    renderSidebar();
+    renderSection(secId);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // Status selector widget HTML
+  function statusSelectHtml(itemId) {
+    const cur = getItemStatus(itemId);
+    const hasNote = !!getItemNote(itemId);
+    return `
+      <select class="status-select" data-prog-id="${esc(itemId)}" data-st="${esc(cur)}" title="标记你的个人进度状态${hasNote ? " (已有备注)" : ""}">
+        ${STATUS_OPTIONS.map(o => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}${o.val === cur && hasNote ? " 📝" : ""}</option>`).join("")}
+      </select>
+    `;
+  }
+
+  function bindProgressSelects(root = document) {
+    root.querySelectorAll("select[data-prog-id]").forEach(sel => {
+      sel.onchange = () => {
+        const id = sel.dataset.progId;
+        sel.dataset.st = sel.value;
+        setItemProgress(id, sel.value, undefined);
+        showToast("已保存进度标记");
+      };
+    });
+  }
+
+  // Lightbox
+  const lbModal = document.getElementById("lightboxModal");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCap = document.getElementById("lightboxCaption");
+  const lbLink = document.getElementById("lightboxOpenLink");
+  window.openLightbox = (src, caption = "") => {
+    lbImg.src = src;
+    lbCap.textContent = caption || src;
+    lbLink.href = src;
+    lbModal.classList.add("open");
+  };
+  document.getElementById("lightboxClose").onclick = () => lbModal.classList.remove("open");
+  lbModal.onclick = (e) => { if (e.target === lbModal) lbModal.classList.remove("open"); };
+  document.getElementById("btnPixelToggle").onclick = () => lbImg.classList.toggle("pixelated");
+
+  // Detail Modal
+  const detailModal = document.getElementById("detailModal");
+  document.getElementById("modalClose").onclick = () => detailModal.classList.remove("open");
+  detailModal.onclick = (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); };
+
+  window.openDefModal = (defId) => {
+    const d = DEFS_BY_ID[defId];
+    if (!d) return;
+    document.getElementById("modalTitle").textContent = `${d.displayName}${d.enLabel && d.enLabel !== d.displayName ? ` (${d.enLabel})` : ""}`;
+    document.getElementById("modalSub").textContent = `${d.defType} · ${d.defName} · ${d.sourceFile}`;
+
+    const curStatus = getItemStatus(d.id);
+    const curNote = getItemNote(d.id);
+
+    const spritesHtml = d.allTex.length
+      ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          ${d.allTex.map(src => `
+            <div class="sprite-box lg" onclick="openLightbox('${esc(src)}','${esc(d.defName)} — ${esc(src)}')">
+              <img src="${esc(src)}" loading="lazy" />
+            </div>
+          `).join("")}
+        </div>`
+      : (d.texPaths.length ? `<div class="tag tag-yellow" style="margin-bottom:12px;display:inline-block">使用原版/外部贴图路径: ${esc(d.texPaths.join(", "))}</div>` : "");
+
+    const kvRows = [];
+    if (d.parentChain.length) kvRows.push(["ParentName 继承链", d.parentChain.join(" → ")]);
+    if (d.details.thingClass) kvRows.push(["thingClass", d.details.thingClass]);
+    if (d.details.size) kvRows.push(["占地 Size", d.details.size]);
+    if (d.details.designationCategory) kvRows.push(["建筑栏位", d.details.designationCategory]);
+    if (d.details.techLevel) kvRows.push(["科技等级", d.details.techLevel]);
+    if (d.details.researchPrerequisites?.length) kvRows.push(["前置科研", d.details.researchPrerequisites.join(", ")]);
+    if (Object.keys(d.details.costList || {}).length) kvRows.push(["建造成本", Object.entries(d.details.costList).map(([k,v])=>`${k}×${v}`).join(", ")]);
+    if (Object.keys(d.details.statBases || {}).length) kvRows.push(["基础属性 statBases", Object.entries(d.details.statBases).map(([k,v])=>`${k}: ${v}`).join(" | ")]);
+    if (Object.keys(d.details.equippedStatOffsets || {}).length) kvRows.push(["穿戴加成", Object.entries(d.details.equippedStatOffsets).map(([k,v])=>`${k}: ${v}`).join(" | ")]);
+    if (d.details.modExtensions?.length) kvRows.push(["ModExtensions", d.details.modExtensions.map(m => m._class).join(", ")]);
+    if (d.details.comps?.length) kvRows.push(["Comps", d.details.comps.map(c => c._class).filter(Boolean).join(", ")]);
+
+    const warnHtml = d.warnings.length
+      ? `<div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px">${d.warnings.map(w => `<span class="tag tag-red">⚠ ${esc(w)}</span>`).join("")}</div>`
+      : "";
+
+    document.getElementById("modalBody").innerHTML = `
+      ${spritesHtml}
+      ${warnHtml}
+      ${d.zhDesc ? `<div class="panel" style="margin-bottom:10px;padding:11px"><div style="font-size:11px;color:var(--amber);margin-bottom:3px">中文描述</div><div style="white-space:pre-wrap;font-size:13px">${esc(d.zhDesc)}</div></div>` : ""}
+      ${d.enDesc ? `<div class="panel" style="margin-bottom:12px;padding:11px"><div style="font-size:11px;color:var(--cyan);margin-bottom:3px">English Description</div><div style="white-space:pre-wrap;font-size:12.5px;color:var(--text-dim)">${esc(d.enDesc)}</div></div>` : ""}
+
+      <div class="panel" style="padding:12px;margin-bottom:14px;background:var(--bg-card)">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--amber)">📌 个人进度标记与开发备注 (保存在本地浏览器)</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start">
+          <select id="modalProgStatus" class="status-select" data-st="${esc(curStatus)}" style="padding:6px 10px;font-size:12px">
+            ${STATUS_OPTIONS.map(o => `<option value="${o.val}" ${o.val===curStatus?"selected":""}>${o.label}</option>`).join("")}
+          </select>
+          <textarea id="modalProgNote" rows="2" placeholder="写下待调数值、美术修改意见、测试记录..." style="flex:1;min-width:240px;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 9px;font-size:12px;font-family:var(--sans)">${esc(curNote)}</textarea>
+          <button class="btn btn-green" id="modalProgSave">保存备注</button>
+        </div>
+      </div>
+
+      ${kvRows.length ? `
+        <div class="tbl-wrap" style="margin-bottom:14px">
+          <table><tbody>
+            ${kvRows.map(([k,v]) => `<tr><td style="width:170px;color:var(--text-muted);font-weight:600">${esc(k)}</td><td style="font-family:var(--mono);font-size:12px;word-break:break-word">${esc(v)}</td></tr>`).join("")}
+          </tbody></table>
+        </div>
+      ` : ""}
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <span style="font-size:12px;font-weight:700;color:var(--text-dim)">原始 XML 定义</span>
+        <a href="${esc(d.fileUri)}" target="_blank" class="btn btn-sm">📄 打开源文件 (${esc(d.sourceFile)})</a>
+      </div>
+      <pre class="code-block">${esc(d.rawXml)}</pre>
+    `;
+
+    const sel = document.getElementById("modalProgStatus");
+    sel.onchange = () => { sel.dataset.st = sel.value; };
+    document.getElementById("modalProgSave").onclick = () => {
+      setItemProgress(d.id, sel.value, document.getElementById("modalProgNote").value.trim());
+      showToast("已保存状态与备注");
+      renderSection(activeSection);
+    };
+    detailModal.classList.add("open");
+  };
+
+  window.openTextModal = (title, sub, code, fileUriLink = "") => {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalSub").textContent = sub;
+    document.getElementById("modalBody").innerHTML = `
+      ${fileUriLink ? `<div style="margin-bottom:10px"><a class="btn btn-sm btn-cyan" href="${esc(fileUriLink)}" target="_blank">📄 在本地打开文件</a></div>` : ""}
+      <pre class="code-block" style="max-height:68vh">${esc(code)}</pre>
+    `;
+    detailModal.classList.add("open");
+  };
+
+  // Generic Def Card renderer
+  function renderDefCard(d, extraHtml = "") {
+    const sprite = d.primaryTex
+      ? `<div class="sprite-box" onclick="openLightbox('${esc(d.primaryTex)}','${esc(d.displayName)} (${esc(d.defName)})')"><img src="${esc(d.primaryTex)}" loading="lazy" alt="${esc(d.defName)}" /></div>`
+      : `<div class="sprite-box" title="${esc(d.texPaths.join(", "))}"><span class="no-tex">${d.texStatus === "vanilla" ? "VANILLA\nTEX" : "NO\nTEX"}</span></div>`;
+
+    const badges = [];
+    if (d.texStatus === "vanilla" && ["building","weapon","apparel","item"].includes(d.thingSubcat)) {
+      badges.push(`<span class="tag tag-yellow">原版贴图</span>`);
+    }
+    if (d.warnings.length) {
+      badges.push(`<span class="tag tag-red" title="${esc(d.warnings.join(" | "))}">⚠ 占位/待完善</span>`);
+    }
+    if (d.details.researchPrerequisites?.length) {
+      for (const rp of d.details.researchPrerequisites) {
+        const rd = DEFS_BY_NAME[rp];
+        badges.push(`<span class="tag tag-cyan">🔬 ${esc(rd ? rd.displayName : rp)}</span>`);
+      }
+    }
+
+    return `
+      <div class="item-card" data-def-id="${esc(d.id)}">
+        <div class="item-head">
+          ${sprite}
+          <div class="item-meta">
+            <div class="item-name">${esc(d.displayName)}</div>
+            ${d.enLabel && d.enLabel !== d.displayName ? `<div class="item-en">${esc(d.enLabel)}</div>` : ""}
+            <div class="item-defname">${esc(d.defName)}</div>
+          </div>
+        </div>
+        ${(d.zhDesc || d.enDesc) ? `<div class="item-desc" title="${esc(d.zhDesc || d.enDesc)}">${esc(d.zhDesc || d.enDesc)}</div>` : ""}
+        ${extraHtml}
+        ${badges.length ? `<div class="tag-row">${badges.join("")}</div>` : ""}
+        <div class="card-foot">
+          ${statusSelectHtml(d.id)}
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-sm" onclick="openDefModal('${esc(d.id)}')">详情 / XML</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // SECTION 1: OVERVIEW
+  // =========================================================================
+  function renderOverview(el) {
+    const s = DATA.summary;
+    const progValues = Object.values(PROGRESS.items);
+    const countSt = (k) => progValues.filter(v => v.status === k).length;
+    const ch5Pct = Math.round((s.ch5Locked / Math.max(1, s.ch5Locked + s.ch5Pending)) * 100);
+    const locDefPct = Math.round((s.locDefsTranslated / Math.max(1, s.locDefsTotal)) * 100);
+    const keyPct = Math.round(((s.totalEnKeys - s.missingZhKeys) / Math.max(1, s.totalEnKeys)) * 100);
+    const cutPct = Math.round((s.cutscenesCustom / Math.max(1, s.cutscenesTotal)) * 100);
+    const customArtTotal = s.customTexDefs + s.vanillaArtTodoCount;
+    const artPct = Math.round((s.customTexDefs / Math.max(1, customArtTotal)) * 100);
+
+    const kpis = [
+      { val: s.totalDefs, lbl: "XML Def 总数", sub: `${s.totalDefTypes} 种 Def 类型`, color: "var(--amber)", go: "timeline" },
+      { val: s.totalCsFiles, lbl: "C# 源码文件", sub: `${s.totalCsLoc.toLocaleString()} LOC · ${s.totalHarmonyPatches} Harmony`, color: "var(--cyan)", go: "code" },
+      { val: s.totalQuests, lbl: "任务脚本 (Quests)", sub: `王国/起义军/主线剧情`, color: "var(--purple)", go: "quests" },
+      { val: s.thingCounts.building || 0, lbl: "建筑与基础设施", sub: `塔体/供暖/采煤/气球`, color: "var(--amber)", go: "buildings" },
+      { val: (s.thingCounts.weapon||0) + (s.thingCounts.apparel||0), lbl: "武器 & 服装", sub: `${s.thingCounts.weapon} 武器 · ${s.thingCounts.apparel} 服装`, color: "var(--red)", go: "weapons" },
+      { val: s.totalPrefabs, lbl: "固定地图预制件", sub: `全部已渲染俯视预览`, color: "var(--green)", go: "prefabs" },
+      { val: s.totalTextures, lbl: "自定义贴图 PNG", sub: `${s.usedTextures} 已引用 · ${s.unreferencedTextures} 未引用`, color: "var(--cyan)", go: "art" },
+      { val: s.totalPlaceholders + s.vanillaArtTodoCount, lbl: "自动检出待办/占位", sub: `${s.totalPlaceholders} 占位注释 · ${s.vanillaArtTodoCount} 原版贴图`, color: "var(--red)", go: "tracker" },
+    ];
+
+    const defEntries = Object.entries(s.defCounts);
+    const maxDefCnt = Math.max(...defEntries.map(x => x[1]), 1);
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>📊 ${esc(DATA.about.name)} · 全模组内容总览</h1>
+          <div class="subtitle">${esc(DATA.about.description)} · 作者: ${esc(DATA.about.author)} · 依赖: ${DATA.about.dependencies.map(d=>d.displayName).join(" / ")}</div>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-amber">RimWorld ${esc(DATA.about.supportedVersions.join(", "))}</span>
+          <span class="tag tag-cyan">${s.totalCommits} Commits (${esc(DATA.git.firstDate)} → ${esc(DATA.git.lastDate)})</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        ${kpis.map(k => `
+          <div class="kpi-card" style="--accent-color:${k.color}" onclick="window._nav('${k.go}')">
+            <div class="kpi-val">${k.val}</div>
+            <div class="kpi-lbl">${esc(k.lbl)}</div>
+            <div class="kpi-sub">${esc(k.sub)}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title"><span>🎯 自动检测完成度指标</span><span class="tag">实时静态扫描</span></div>
+          <div class="prog-row">
+            <div class="prog-head"><span>🎨 自定义美术贴图覆盖 (排除弹道/图标)</span><span style="font-family:var(--mono)">${s.customTexDefs} / ${customArtTotal} (${artPct}%)</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${artPct}%;background:var(--purple)"></div></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-head"><span>🌐 Keyed 简中本地化覆盖 (EN↔ZH)</span><span style="font-family:var(--mono)">${s.totalEnKeys - s.missingZhKeys} / ${s.totalEnKeys} (${keyPct}%)</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${keyPct}%;background:var(--green)"></div></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-head"><span>📖 DefInjected 简中翻译覆盖</span><span style="font-family:var(--mono)">${s.locDefsTranslated} / ${s.locDefsTotal} (${locDefPct}%)</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${locDefPct}%;background:var(--cyan)"></div></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-head"><span>❄️ 第五章白幕规格书决策锁定 (${esc(DATA.chapter5.version || "")})</span><span style="font-family:var(--mono)">${s.ch5Locked} / ${s.ch5Locked + s.ch5Pending} (${ch5Pct}%)</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${ch5Pct}%;background:var(--amber)"></div></div>
+          </div>
+          <div class="prog-row" style="margin-bottom:0">
+            <div class="prog-head"><span>🎬 章节开场过场动画 (非占位)</span><span style="font-family:var(--mono)">${s.cutscenesCustom} / ${s.cutscenesTotal} (${cutPct}%)</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${cutPct}%;background:var(--red)"></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>📌 你的个人进度标记汇总</span>
+            <button class="btn btn-sm btn-amber" onclick="window._nav('tracker')">打开进度板 →</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
+            <div class="stat-cell"><span class="k">🟢 已完成</span><span class="v" style="color:var(--green)">${countSt("done")}</span></div>
+            <div class="stat-cell"><span class="k">🟠 占位/WIP</span><span class="v" style="color:var(--amber)">${countSt("wip")}</span></div>
+            <div class="stat-cell"><span class="k">🟡 待调数值</span><span class="v" style="color:var(--yellow)">${countSt("balance")}</span></div>
+            <div class="stat-cell"><span class="k">🟣 待美术</span><span class="v" style="color:var(--purple)">${countSt("art")}</span></div>
+            <div class="stat-cell"><span class="k">🔴 待开始</span><span class="v" style="color:var(--red)">${countSt("todo")}</span></div>
+            <div class="stat-cell"><span class="k">📝 自定义待办</span><span class="v">${PROGRESS.milestones.length}</span></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-dim);line-height:1.6">
+            你可以在本页面任意 <b>Def / 建筑 / 武器 / 任务 / 预制件 / C# 文件 / 第五章 TBD</b> 上下拉标记进度或点击「详情」添加备注。所有标记自动保存在浏览器本地，支持右上角 <b>导出/导入 JSON</b> 备份，随时运行 <code style="color:var(--cyan)">python Tools/ModShowcase/build_showcase.py</code> 即可刷新全量数据。
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title"><span>🧱 36 种 XML Def 类型分布 (${s.totalDefs} 项)</span></div>
+          <div style="max-height:360px;overflow-y:auto;padding-right:4px">
+            ${defEntries.map(([k, v]) => `
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12px">
+                <span style="width:210px;font-family:var(--mono);color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(k)}">${esc(k)}</span>
+                <div style="flex:1;height:8px;background:var(--bg-input);border-radius:4px;overflow:hidden">
+                  <div style="width:${Math.max(2, Math.round(v/maxDefCnt*100))}%;height:100%;background:linear-gradient(90deg,var(--cyan),var(--amber))"></div>
+                </div>
+                <span style="width:36px;text-align:right;font-family:var(--mono);font-weight:700">${v}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>⚡ 最近 12 次 Git 提交</span><button class="btn btn-sm" onclick="window._nav('timeline')">查看全部 ${s.totalCommits} 条 →</button></div>
+          <div class="tbl-wrap" style="max-height:360px">
+            <table>
+              <tbody>
+                ${DATA.git.commits.slice(0, 12).map(c => `
+                  <tr>
+                    <td style="font-family:var(--mono);color:var(--amber);white-space:nowrap">${esc(c.hash)}</td>
+                    <td style="font-family:var(--mono);color:var(--text-muted);white-space:nowrap">${esc(c.date)}</td>
+                    <td>${esc(c.subject)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // SECTION 2: CHAPTERS, ENERGY TOWER & SCENARIO
+  // =========================================================================
+  function renderChapters(el) {
+    const chapters = byType("LastAutumn.ChapterDef").sort((a,b) => (a.details.chapter?.number||0) - (b.details.chapter?.number||0));
+    const cutscenes = byType("CutsceneFramework.CutsceneDef");
+    const scenarios = byType("ScenarioDef");
+    const scenParts = byType("ScenPartDef");
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🏛️ 战役章节 · 能量塔演进 · 过场动画与开局剧本</h1>
+          <div class="subtitle">五阶段能量塔建设流程（7×7 占地）与每章供暖上限、升级成本、事件池变动及过场状态</div>
+        </div>
+      </div>
+
+      <div class="chapter-strip" style="margin-bottom:20px">
+        ${chapters.map(c => {
+          const ch = c.details.chapter || {};
+          const upg = ch.upgradeProject ? DEFS_BY_NAME[ch.upgradeProject] : null;
+          const cut = ch.entryCutscene ? DEFS_BY_NAME[ch.entryCutscene] : null;
+          const isCutPlaceholder = cut?.details?.cutscene?.isPlaceholder;
+          const costs = upg ? Object.entries(upg.details.costList || {}) : [];
+          const workPts = upg?.details?.statBases?.WorkToBuild ? Math.round(Number(upg.details.statBases.WorkToBuild) / 60).toLocaleString() : null;
+          return `
+            <div class="chapter-card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="chapter-num">CHAPTER ${ch.number}</span>
+                <span class="tag ${isCutPlaceholder ? "tag-red" : "tag-green"}">${isCutPlaceholder ? "占位过场" : "专属过场"}</span>
+              </div>
+              <div style="font-size:17px;font-weight:800">${esc(c.displayName)} <span style="font-size:12px;font-weight:400;color:var(--text-dim)">${esc(c.enLabel)}</span></div>
+              <div class="tower-preview" onclick="${c.primaryTex ? `openLightbox('${esc(c.primaryTex)}','Chapter ${ch.number}: ${esc(c.displayName)}')` : ""}">
+                ${c.primaryTex ? `<img src="${esc(c.primaryTex)}" />` : `<span class="no-tex">No Tower Sprite</span>`}
+              </div>
+              <div class="stat-grid">
+                <div class="stat-cell"><span class="k">供热/秒</span><span class="v" style="color:var(--amber)">${esc(ch.heatOutputPerSecond)}</span></div>
+                <div class="stat-cell"><span class="k">储煤上限</span><span class="v">${esc(ch.coalCapacity)}</span></div>
+                <div class="stat-cell"><span class="k">蒸汽枢纽上限</span><span class="v">${esc(ch.maxSteamHubs)}</span></div>
+                ${workPts ? `<div class="stat-cell"><span class="k">升级工时</span><span class="v">${workPts}</span></div>` : `<div class="stat-cell"><span class="k">开局阶段</span><span class="v">初始</span></div>`}
+              </div>
+              ${costs.length ? `
+                <div style="font-size:11px;color:var(--text-dim)">
+                  <div style="color:var(--text-muted);margin-bottom:3px">升级所需材料:</div>
+                  <div class="tag-row">${costs.map(([k,v]) => {
+                    const kd = DEFS_BY_NAME[k];
+                    return `<span class="tag">${esc(kd ? kd.displayName : k)} ×${esc(v)}</span>`;
+                  }).join("")}</div>
+                </div>
+              ` : ""}
+              ${(ch.randomAdd?.length || ch.randomRemove?.length) ? `
+                <div class="tag-row" style="font-size:10px">
+                  ${ch.randomAdd?.map(x => `<span class="tag tag-green" style="font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="+ ${esc(x)}">+ ${esc(x.replace("LastAutumn_",""))}</span>`).join("") || ""}
+                  ${ch.randomRemove?.map(x => `<span class="tag tag-red" style="font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="- ${esc(x)}">- ${esc(x.replace("LastAutumn_",""))}</span>`).join("") || ""}
+                </div>
+              ` : ""}
+              <div class="card-foot">
+                ${statusSelectHtml(c.id)}
+                <button class="btn btn-sm" onclick="openDefModal('${esc(c.id)}')">XML</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title"><span>🎬 章节过场动画 (CutsceneDefs · ${cutscenes.length})</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>defName</th><th>类型状态</th><th>播放模式</th><th>进度</th><th>操作</th></tr></thead>
+              <tbody>
+                ${cutscenes.map(cs => {
+                  const p = cs.details.cutscene?.isPlaceholder;
+                  return `<tr>
+                    <td style="font-family:var(--mono);font-size:11.5px;white-space:nowrap">${esc(cs.defName)}</td>
+                    <td style="white-space:nowrap">${p ? `<span class="tag tag-red">⚠ 占位过场</span>` : `<span class="tag tag-green">✅ 专属过场</span>`}</td>
+                    <td style="white-space:nowrap">${esc(cs.details.cutscene?.playbackMode || "C# 编排")}</td>
+                    <td>${statusSelectHtml(cs.id)}</td>
+                    <td><button class="btn btn-sm" onclick="openDefModal('${esc(cs.id)}')">XML</button></td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>📖 开局剧本与剧本部件 (Scenario & ScenPart)</span></div>
+          ${scenarios.concat(scenParts).map(sc => `
+            <div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;background:var(--bg-elev)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <div><b>${esc(sc.displayName)}</b> <span style="font-family:var(--mono);font-size:11px;color:var(--text-muted)">${esc(sc.defName)}</span></div>
+                <button class="btn btn-sm" onclick="openDefModal('${esc(sc.id)}')">XML</button>
+              </div>
+              <div style="font-size:12px;color:var(--text-dim);margin-bottom:8px;white-space:pre-wrap">${esc(sc.zhDesc || sc.enDesc)}</div>
+              ${sc.details.scenario?.parts?.length ? `
+                <div class="tag-row">
+                  ${sc.details.scenario.parts.map(pt => `<span class="tag">${esc(pt.def || pt.class)}${pt.thingDef ? `: ${pt.thingDef}×${pt.count||1}` : ""}</span>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 3: INTERACTIVE RESEARCH TREE
+  // =========================================================================
+  function renderResearch(el) {
+    const projects = byType("ResearchProjectDef");
+    const tabs = byType("ResearchTabDef");
+
+    // Collect external vanilla prereqs referenced
+    const projectMap = Object.fromEntries(projects.map(p => [p.defName, p]));
+    const extPrereqs = [];
+    for (const p of projects) {
+      for (const pre of (p.details.research?.prerequisites || [])) {
+        if (!projectMap[pre] && !extPrereqs.includes(pre)) extPrereqs.push(pre);
+      }
+    }
+
+    const colW = 248, rowH = 144, padX = 20, padY = 24;
+    const nodePos = {};
+    let maxX = 0, maxY = 0;
+
+    // Place mod nodes strictly at (researchViewX, researchViewY), shift right if vanilla prereqs exist
+    const xOffset = extPrereqs.length ? 1 : 0;
+    extPrereqs.forEach((ext, idx) => {
+      nodePos[ext] = { x: padX, y: padY + idx * rowH, isExt: true, name: ext };
+      maxY = Math.max(maxY, padY + idx * rowH + 110);
+    });
+    for (const p of projects) {
+      const r = p.details.research || {};
+      const px = padX + (r.x + xOffset) * colW;
+      const py = padY + r.y * rowH;
+      nodePos[p.defName] = { x: px, y: py, isExt: false, def: p };
+      maxX = Math.max(maxX, px + 220);
+      maxY = Math.max(maxY, py + 130);
+    }
+
+    // Build SVG connector edges
+    const edges = [];
+    for (const p of projects) {
+      const target = nodePos[p.defName];
+      for (const pre of (p.details.research?.prerequisites || [])) {
+        const src = nodePos[pre];
+        if (!src || !target) continue;
+        const x1 = src.x + 206, y1 = src.y + 49;
+        const x2 = target.x, y2 = target.y + 49;
+        const mx = (x1 + x2) / 2;
+        edges.push(`<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${src.isExt ? '#687f97' : '#5bc2e7'}" stroke-width="2" stroke-dasharray="${src.isExt ? '5,4' : ''}" marker-end="url(#arrowHead)" />`);
+      }
+    }
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🔬 科研树 · ${esc(tabs[0]?.displayName || "The Last Autumn")} (${projects.length} 项)</h1>
+          <div class="subtitle">严格按 XML 中 researchViewX / researchViewY 坐标布局，展示前置依赖与每一项科研解锁的全部建筑/武器/服装/配方</div>
+        </div>
+      </div>
+
+      <div class="research-canvas-wrap" style="margin-bottom:20px">
+        <div class="research-stage" style="width:${Math.max(920, maxX + 40)}px;height:${Math.max(460, maxY + 30)}px">
+          <svg width="${Math.max(920, maxX + 40)}" height="${Math.max(460, maxY + 30)}" style="position:absolute;inset:0;pointer-events:none">
+            <defs>
+              <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#5bc2e7" />
+              </marker>
+            </defs>
+            ${edges.join("")}
+          </svg>
+          ${extPrereqs.map(ext => {
+            const pos = nodePos[ext];
+            return `
+              <div class="research-node vanilla-node" style="left:${pos.x}px;top:${pos.y}px">
+                <div style="font-size:10px;color:var(--text-muted);font-family:var(--mono)">VANILLA PREREQ</div>
+                <div style="font-weight:700;font-size:14px;margin-top:4px">${esc(ext)}</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:4px">原版前置科技</div>
+              </div>
+            `;
+          }).join("")}
+          ${projects.map(p => {
+            const pos = nodePos[p.defName];
+            const r = p.details.research || {};
+            const hasPlaceholder = p.filePlaceholders.length > 0;
+            return `
+              <div class="research-node" style="left:${pos.x}px;top:${pos.y}px" onclick="openDefModal('${esc(p.id)}')">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+                  <span class="tag tag-amber" style="font-size:10px">${r.baseCost} pts</span>
+                  <span style="font-family:var(--mono);font-size:10px;color:var(--text-muted)">(${r.x}, ${r.y})</span>
+                </div>
+                <div style="font-weight:700;font-size:13.5px;margin-top:5px">${esc(p.displayName)}</div>
+                <div style="font-size:11px;color:var(--text-dim)">${esc(p.enLabel)}</div>
+                <div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">
+                  <span class="tag tag-cyan" style="font-size:10px">解锁 ${r.unlocks.length} 项</span>
+                  <span class="tag" style="font-size:10px">${esc(r.techLevel)}</span>
+                  ${hasPlaceholder ? `<span class="tag tag-yellow" style="font-size:10px">临时数值</span>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="card-grid">
+        ${projects.sort((a,b)=>(a.details.research.x-b.details.research.x)||(a.details.research.y-b.details.research.y)).map(p => {
+          const r = p.details.research || {};
+          const unlocksHtml = r.unlocks.length
+            ? `<div style="font-size:11px;color:var(--text-muted);margin-bottom:3px">解锁内容 (${r.unlocks.length}):</div>
+               <div class="tag-row">${r.unlocks.map(u => `<button class="btn btn-sm" onclick="openDefModal('${esc(u.id)}')">${esc(u.displayName)}</button>`).join("")}</div>`
+            : `<div style="font-size:11px;color:var(--text-muted)">无直接 ThingDef/RecipeDef 绑定 (可能由 C# 逻辑检查)</div>`;
+          return renderDefCard(p, `
+            <div class="stat-grid">
+              <div class="stat-cell"><span class="k">研究点数</span><span class="v" style="color:var(--amber)">${r.baseCost}</span></div>
+              <div class="stat-cell"><span class="k">科技等级</span><span class="v">${esc(r.techLevel)}</span></div>
+              <div class="stat-cell"><span class="k">坐标</span><span class="v">(${r.x}, ${r.y})</span></div>
+              <div class="stat-cell"><span class="k">前置</span><span class="v">${r.prerequisites.length}</span></div>
+            </div>
+            ${unlocksHtml}
+          `);
+        }).join("")}
+      </div>
+    `;
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 4: BUILDINGS
+  // =========================================================================
+  let buildingGroupFilter = "ALL";
+  let buildingSearch = "";
+  function renderBuildings(el) {
+    const allB = byThingSubcat("building");
+    const groups = [...new Set(allB.map(b => b.details.buildingGroup || "Other Buildings"))].sort();
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🏗️ 建筑与供暖基础设施 (${allB.length})</h1>
+          <div class="subtitle">包含能量塔、升级工地、管网、暖气片、蒸汽枢纽、蓄水箱、蒸汽发电机、采煤钻井、热气球、通讯电台与军事设施</div>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <input id="bldSearch" type="text" value="${esc(buildingSearch)}" placeholder="筛选建筑名称 / defName / 描述..." style="min-width:220px" />
+        <button class="pill ${buildingGroupFilter==="ALL"?"active":""}" data-grp="ALL">全部 (${allB.length})</button>
+        ${groups.map(g => {
+          const cnt = allB.filter(b => b.details.buildingGroup === g).length;
+          return `<button class="pill ${buildingGroupFilter===g?"active":""}" data-grp="${esc(g)}">${esc(g)} (${cnt})</button>`;
+        }).join("")}
+      </div>
+      <div class="card-grid" id="bldGrid"></div>
+    `;
+
+    const drawGrid = () => {
+      const filtered = allB.filter(b => {
+        if (buildingGroupFilter !== "ALL" && b.details.buildingGroup !== buildingGroupFilter) return false;
+        if (buildingSearch) {
+          const q = buildingSearch.toLowerCase();
+          return `${b.displayName} ${b.enLabel} ${b.defName} ${b.sourceFile} ${b.zhDesc}`.toLowerCase().includes(q);
+        }
+        return true;
+      });
+      const grid = el.querySelector("#bldGrid");
+      grid.innerHTML = filtered.map(b => {
+        const st = b.details.statBases || {};
+        const costs = Object.entries(b.details.costList || {});
+        const customStats = [];
+        if (b.details.size) customStats.push(["占地", b.details.size]);
+        if (st.MaxHitPoints) customStats.push(["耐久", st.MaxHitPoints]);
+        if (st.WorkToBuild) customStats.push(["建造工时", st.WorkToBuild]);
+        for (const ext of (b.details.modExtensions || [])) {
+          for (const [k,v] of Object.entries(ext)) {
+            if (k === "_class" || typeof v === "object") continue;
+            if (/(heat|power|storage|coal|melt|rate|radius|output|demand|capacity|efficiency)/i.test(k)) {
+              customStats.push([k, v]);
+            }
+          }
+        }
+        for (const c of (b.details.comps || [])) {
+          if (c.basePowerConsumption) customStats.push(["电力", c.basePowerConsumption]);
+          if (c.fuelCapacity) customStats.push(["燃料容积", c.fuelCapacity]);
+          if (c.heatDemand) customStats.push(["耗热", c.heatDemand]);
+          if (c.coalPerDay) customStats.push(["日产煤", c.coalPerDay]);
+        }
+        const variants = b.allTex.length > 1 ? `
+          <div class="variant-strip">
+            ${b.allTex.slice(0, 8).map(t => `<div class="variant-thumb" onclick="openLightbox('${esc(t)}','${esc(b.displayName)}')"><img src="${esc(t)}" loading="lazy" /></div>`).join("")}
+            ${b.allTex.length > 8 ? `<span class="tag">+${b.allTex.length-8} 贴图</span>` : ""}
+          </div>` : "";
+        const extra = `
+          <div class="tag-row"><span class="tag tag-amber">${esc(b.details.buildingGroup)}</span>${b.details.designationCategory ? `<span class="tag">${esc(b.details.designationCategory)}</span>` : ""}</div>
+          ${customStats.length ? `<div class="stat-grid">${customStats.slice(0,6).map(([k,v]) => `<div class="stat-cell"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>` : ""}
+          ${costs.length ? `<div class="tag-row">${costs.map(([k,v]) => `<span class="tag">${esc(DEFS_BY_NAME[k]?.displayName || k)} ×${esc(v)}</span>`).join("")}</div>` : ""}
+          ${variants}
+        `;
+        return renderDefCard(b, extra);
+      }).join("") || `<div style="color:var(--text-muted);padding:20px">没有匹配的建筑。</div>`;
+      bindProgressSelects(grid);
+    };
+
+    drawGrid();
+    el.querySelector("#bldSearch").oninput = (e) => { buildingSearch = e.target.value; drawGrid(); };
+    el.querySelectorAll("[data-grp]").forEach(btn => btn.onclick = () => {
+      buildingGroupFilter = btn.dataset.grp;
+      el.querySelectorAll("[data-grp]").forEach(b => b.classList.toggle("active", b.dataset.grp === buildingGroupFilter));
+      drawGrid();
+    });
+  }
+
+  // =========================================================================
+  // SECTION 5: WEAPONS & PROJECTILES
+  // =========================================================================
+  function renderWeapons(el) {
+    const weapons = byThingSubcat("weapon");
+    const projectiles = byThingSubcat("projectile");
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🔫 武器、装备工具与弹药 (${weapons.length} 武器 · ${projectiles.length} 弹道)</h1>
+          <div class="subtitle">含 6 把新注册的起义军地下兵工厂武器、雪雾精英狙击步枪、照明弹发射器及任务专用工具</div>
+        </div>
+      </div>
+
+      <div class="card-grid-wide" style="margin-bottom:22px">
+        ${weapons.map(w => {
+          const st = w.details.statBases || {};
+          const v0 = (w.details.verbs && w.details.verbs[0]) || {};
+          const lp = w.details.linkedProjectile || {};
+          const costs = Object.entries(w.details.costList || {});
+          const acc = [
+            ["贴脸", Number(st.AccuracyTouch || 0)],
+            ["近距", Number(st.AccuracyShort || 0)],
+            ["中距", Number(st.AccuracyMedium || 0)],
+            ["远距", Number(st.AccuracyLong || 0)],
+          ];
+          const hasAcc = acc.some(a => a[1] > 0);
+          const extra = `
+            <div class="stat-grid">
+              ${w.details.computedDps ? `<div class="stat-cell"><span class="k">理论 DPS</span><span class="v" style="color:var(--amber)">${w.details.computedDps}</span></div>` : ""}
+              ${lp.damage ? `<div class="stat-cell"><span class="k">单发伤害</span><span class="v" style="color:var(--red)">${lp.damage}${v0.burstShotCount > 1 ? ` ×${v0.burstShotCount}` : ""}</span></div>` : ""}
+              ${v0.range ? `<div class="stat-cell"><span class="k">射程</span><span class="v">${v0.range}</span></div>` : ""}
+              ${lp.ap ? `<div class="stat-cell"><span class="k">穿甲 AP</span><span class="v">${Math.round(Number(lp.ap)*100)}%</span></div>` : ""}
+              ${v0.warmupTime ? `<div class="stat-cell"><span class="k">预热/冷却</span><span class="v">${v0.warmupTime}s / ${st.RangedWeapon_Cooldown||"-"}s</span></div>` : ""}
+              ${st.Mass ? `<div class="stat-cell"><span class="k">重量</span><span class="v">${st.Mass} kg</span></div>` : ""}
+              ${st.WorkToMake ? `<div class="stat-cell"><span class="k">制作工时</span><span class="v">${st.WorkToMake}</span></div>` : ""}
+              ${lp.stoppingPower ? `<div class="stat-cell"><span class="k">制止力</span><span class="v">${lp.stoppingPower}</span></div>` : ""}
+            </div>
+            ${hasAcc ? `
+              <div class="acc-bars">
+                ${acc.map(([l,val]) => `<div class="acc-col"><span>${l} ${Math.round(val*100)}%</span><div class="acc-track"><div class="acc-fill" style="width:${Math.min(100,Math.round(val*100))}%"></div></div></div>`).join("")}
+              </div>
+            ` : ""}
+            ${costs.length ? `<div class="tag-row">${costs.map(([k,v]) => `<span class="tag">${esc(k)} ×${esc(v)}</span>`).join("")}</div>` : ""}
+            ${w.details.weaponTags?.length ? `<div class="tag-row">${w.details.weaponTags.map(t => `<span class="tag tag-purple">${esc(t)}</span>`).join("")}</div>` : ""}
+          `;
+          return renderDefCard(w, extra);
+        }).join("")}
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>💥 弹道与投射物定义 (Projectiles · ${projectiles.length})</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>名称</th><th>defName</th><th>伤害类型</th><th>伤害</th><th>穿甲</th><th>制止力</th><th>速度</th><th>来源文件</th><th>操作</th></tr></thead>
+            <tbody>
+              ${projectiles.map(p => {
+                const pr = p.details.projectile || {};
+                return `<tr>
+                  <td><b>${esc(p.displayName)}</b></td>
+                  <td style="font-family:var(--mono);font-size:11px">${esc(p.defName)}</td>
+                  <td><span class="tag tag-red">${esc(pr.damageDef || "-")}</span></td>
+                  <td style="font-family:var(--mono);font-weight:700">${esc(pr.damageAmountBase || "-")}</td>
+                  <td style="font-family:var(--mono)">${pr.armorPenetrationBase ? Math.round(Number(pr.armorPenetrationBase)*100)+"%" : "-"}</td>
+                  <td style="font-family:var(--mono)">${esc(pr.stoppingPower || "-")}</td>
+                  <td style="font-family:var(--mono)">${esc(pr.speed || "-")}</td>
+                  <td style="font-size:11px;color:var(--text-muted)">${esc(p.sourceFile)}</td>
+                  <td><button class="btn btn-sm" onclick="openDefModal('${esc(p.id)}')">XML</button></td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 6: APPAREL
+  // =========================================================================
+  function renderApparel(el) {
+    const apparel = byThingSubcat("apparel");
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🧥 服装与防具 (${apparel.length})</h1>
+          <div class="subtitle">包含雪雾狙击斗篷/兜帽、王国督军及护卫制服、游击队潜行大衣/制服/老兵服/头盔/军官帽、自爆背心、暖手宝腰带与死人开关</div>
+        </div>
+      </div>
+      <div class="card-grid-wide">
+        ${apparel.map(a => {
+          const st = a.details.statBases || {};
+          const eq = a.details.equippedStatOffsets || {};
+          const ap = a.details.apparel || {};
+          const stats = [];
+          if (st.ArmorRating_Sharp) stats.push(["利器护甲", `${Math.round(Number(st.ArmorRating_Sharp)*100)}%`]);
+          if (st.ArmorRating_Blunt) stats.push(["钝器护甲", `${Math.round(Number(st.ArmorRating_Blunt)*100)}%`]);
+          if (st.ArmorRating_Heat) stats.push(["热能护甲", `${Math.round(Number(st.ArmorRating_Heat)*100)}%`]);
+          if (st.Insulation_Cold) stats.push(["抗寒", `+${st.Insulation_Cold}°C`]);
+          if (st.Insulation_Heat) stats.push(["抗热", `+${st.Insulation_Heat}°C`]);
+          if (st.Mass) stats.push(["重量", `${st.Mass} kg`]);
+          const eqEntries = Object.entries(eq);
+          const worn = ap.wornSprites || [];
+          const extra = `
+            <div class="stat-grid">${stats.map(([k,v]) => `<div class="stat-cell"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
+            ${eqEntries.length ? `<div class="tag-row">${eqEntries.map(([k,v]) => `<span class="tag tag-green">${esc(k)}: ${esc(v)}</span>`).join("")}</div>` : ""}
+            <div class="tag-row">
+              ${(ap.layers||[]).map(l => `<span class="tag tag-amber">${esc(l)}</span>`).join("")}
+              ${(ap.bodyPartGroups||[]).map(b => `<span class="tag">${esc(b)}</span>`).join("")}
+            </div>
+            ${worn.length ? `
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="font-size:11px;color:var(--text-muted)">穿戴贴图:</span>
+                <div class="variant-strip">${worn.map(s => `<div class="variant-thumb" onclick="openLightbox('${esc(s)}','${esc(a.displayName)} — 穿戴图')"><img src="${esc(s)}" loading="lazy" /></div>`).join("")}</div>
+              </div>
+            ` : ""}
+          `;
+          return renderDefCard(a, extra);
+        }).join("")}
+      </div>
+    `;
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 7: ITEMS, CONSUMABLES, RECIPES & ETHEREALS
+  // =========================================================================
+  function renderItems(el) {
+    const items = byThingSubcat("item");
+    const consumables = byThingSubcat("consumable");
+    const ethereals = byThingSubcat("ethereal");
+    const recipes = byType("RecipeDef");
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>📦 物品、资源、药物、配方与飞行/特殊实体</h1>
+          <div class="subtitle">${items.length} 物品资源 · ${consumables.length} 消耗品/药物 · ${recipes.length} 加工配方 · ${ethereals.length} 飞行器/空投/特效实体</div>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px;color:var(--amber)">🧪 药物与消耗品 (${consumables.length})</h3>
+      <div class="card-grid" style="margin-bottom:20px">
+        ${consumables.map(c => renderDefCard(c, `
+          <div class="stat-grid">
+            ${c.details.statBases?.MarketValue ? `<div class="stat-cell"><span class="k">市场价值</span><span class="v">${c.details.statBases.MarketValue}</span></div>` : ""}
+            ${c.details.statBases?.Mass ? `<div class="stat-cell"><span class="k">重量</span><span class="v">${c.details.statBases.Mass}</span></div>` : ""}
+            ${c.details.stackLimit ? `<div class="stat-cell"><span class="k">堆叠</span><span class="v">${c.details.stackLimit}</span></div>` : ""}
+          </div>
+        `)).join("")}
+      </div>
+
+      <h3 style="margin:0 0 10px;color:var(--cyan)">📦 资源、蓝图与任务物品 (${items.length})</h3>
+      <div class="card-grid" style="margin-bottom:20px">
+        ${items.map(it => renderDefCard(it, `
+          <div class="stat-grid">
+            ${it.details.statBases?.MarketValue ? `<div class="stat-cell"><span class="k">市场价值</span><span class="v">${it.details.statBases.MarketValue}</span></div>` : ""}
+            ${it.details.statBases?.Mass ? `<div class="stat-cell"><span class="k">重量</span><span class="v">${it.details.statBases.Mass}</span></div>` : ""}
+            ${it.details.stackLimit ? `<div class="stat-cell"><span class="k">堆叠上限</span><span class="v">${it.details.stackLimit}</span></div>` : ""}
+          </div>
+        `)).join("")}
+      </div>
+
+      <h3 style="margin:0 0 10px;color:var(--green)">⚒️ 配方 (RecipeDefs · ${recipes.length})</h3>
+      <div class="tbl-wrap" style="margin-bottom:20px">
+        <table>
+          <thead><tr><th>配方名称</th><th>defName</th><th>工时</th><th>制作台</th><th>产物</th><th>前置科研</th><th>操作</th></tr></thead>
+          <tbody>
+            ${recipes.map(r => {
+              const rc = r.details.recipe || {};
+              const prods = Object.entries(rc.products || {}).map(([k,v]) => `${DEFS_BY_NAME[k]?.displayName || k}×${v}`).join(", ");
+              return `<tr>
+                <td><b>${esc(r.displayName)}</b></td>
+                <td style="font-family:var(--mono);font-size:11px">${esc(r.defName)}</td>
+                <td style="font-family:var(--mono)">${esc(rc.workAmount || "-")}</td>
+                <td style="font-family:var(--mono);font-size:11px">${esc((rc.recipeUsers||[]).join(", ") || "-")}</td>
+                <td>${esc(prods || "-")}</td>
+                <td>${esc((r.details.researchPrerequisites||[]).join(", ") || "-")}</td>
+                <td><button class="btn btn-sm" onclick="openDefModal('${esc(r.id)}')">XML</button></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:0 0 10px;color:var(--purple)">🎈 飞行物、空投舱、生成器与特殊实体 (${ethereals.length})</h3>
+      <div class="card-grid">
+        ${ethereals.map(et => renderDefCard(et, `
+          <div class="tag-row"><span class="tag tag-purple">${esc(et.details.thingClass || "Ethereal")}</span></div>
+        `)).join("")}
+      </div>
+    `;
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 8: FACTIONS, PAWNKINDS, BOSS XUE & COMBAT SYSTEMS
+  // =========================================================================
+  let pawnsTab = "units";
+  function renderPawns(el) {
+    const factions = byType("FactionDef");
+    const pawns = byType("PawnKindDef");
+    const abilities = byType("AbilityDef").concat(byType("AbilityGroupDef"));
+    const hediffs = byType("HediffDef");
+    const thoughts = byType("ThoughtDef");
+    const damages = byType("DamageDef");
+    const jobs = byType("JobDef");
+    const duties = byType("DutyDef");
+    const workGivers = byType("WorkGiverDef");
+    const xuePawn = pawns.find(p => p.defName === "LastAutumn_RebelXue");
+    const xueAbilities = abilities.filter(a => a.defName.includes("Xue"));
+    const xueHediffs = hediffs.filter(h => h.sourceFile.includes("RebelXue"));
+    const xueCs = DATA.csharp.files.filter(f => f.domain === "Boss Xue Combat & AI");
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🐭 阵营、兵种、Boss「雪」与战斗/AI 机制</h1>
+          <div class="subtitle">1 阵营 · ${pawns.length} 兵种 · ${abilities.length} 技能 · ${hediffs.length} 状态(Hediff) · ${thoughts.length} 心情 · ${jobs.length} Job · ${duties.length} Duty</div>
+        </div>
+      </div>
+
+      ${xuePawn ? `
+        <div class="xue-banner">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+            <div>
+              <span class="tag tag-red">BOSS SPOTLIGHT · 专属近战战术 Boss</span>
+              <h2 style="margin:6px 0 2px;font-size:20px">❄️ ${esc(xuePawn.displayName)} <span style="font-size:13px;font-weight:400;color:var(--text-dim)">(${esc(xuePawn.defName)})</span></h2>
+              <div style="font-size:12px;color:var(--text-dim)">固定女性 19 岁 · 近战 20 / 医疗 12 / 格斗者+轻盈+坚韧+钢铁意志 · 90% 弹反子弹 · 1/3 概率近战招架反击 · 深雪隐身 · ${xueCs.length} 个独立 C# 战斗模块 (${xueCs.reduce((a,b)=>a+b.loc,0).toLocaleString()} LOC)</div>
+            </div>
+            <button class="btn btn-red" onclick="openDefModal('${esc(xuePawn.id)}')">查看 Boss XML</button>
+          </div>
+          <div class="two-col" style="gap:12px">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px">⚡ 7 项专属主动技能 (AbilityDefs)</div>
+              <div class="tag-row">
+                ${xueAbilities.map(a => `<button class="btn btn-sm" onclick="openDefModal('${esc(a.id)}')">${esc(a.displayName)} <span style="color:var(--text-muted)">(${esc(a.enLabel)})</span></button>`).join("")}
+              </div>
+              <div style="font-size:12px;font-weight:700;color:var(--cyan);margin:10px 0 6px">🧬 专属强化状态 (HediffDefs)</div>
+              <div class="tag-row">
+                ${xueHediffs.map(h => `<button class="btn btn-sm btn-cyan" onclick="openDefModal('${esc(h.id)}')">${esc(h.displayName)}</button>`).join("")}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:6px">💻 Xue C# 战术 AI 与物理模块 (${xueCs.length} 文件)</div>
+              <div class="tag-row">
+                ${xueCs.map(f => `<a class="tag tag-purple" href="${esc(f.fileUri)}" target="_blank">${esc(f.name)} (${f.loc}L)</a>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="subtabs">
+        <button class="pill ${pawnsTab==="units"?"active":""}" data-pt="units">阵营 & 兵种 (${factions.length + pawns.length})</button>
+        <button class="pill ${pawnsTab==="abilities"?"active":""}" data-pt="abilities">技能 & 伤害 (${abilities.length + damages.length})</button>
+        <button class="pill ${pawnsTab==="hediffs"?"active":""}" data-pt="hediffs">健康状态 Hediffs (${hediffs.length})</button>
+        <button class="pill ${pawnsTab==="thoughts"?"active":""}" data-pt="thoughts">心情 Thoughts (${thoughts.length})</button>
+        <button class="pill ${pawnsTab==="ai"?"active":""}" data-pt="ai">AI Jobs / Duties / WorkGivers (${jobs.length + duties.length + workGivers.length})</button>
+      </div>
+      <div id="pawnsBody"></div>
+    `;
+
+    el.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { pawnsTab = b.dataset.pt; renderPawns(el); });
+    const body = el.querySelector("#pawnsBody");
+
+    if (pawnsTab === "units") {
+      body.innerHTML = `
+        ${factions.map(f => {
+          const fc = f.details.faction || {};
+          return `<div class="panel" style="border-color:rgba(229,91,91,0.4)">
+            <div class="panel-title"><span>🚩 阵营：${esc(f.displayName)} (${esc(f.defName)})</span><button class="btn btn-sm" onclick="openDefModal('${esc(f.id)}')">XML</button></div>
+            <div style="font-size:13px;color:var(--text-dim);margin-bottom:10px">${esc(f.zhDesc || f.enDesc)}</div>
+            <div class="tag-row">
+              <span class="tag tag-red">首领头衔: ${esc(fc.leaderTitle)}</span>
+              <span class="tag">科技: ${esc(fc.techLevel)}</span>
+              <span class="tag">基础兵种: ${esc(fc.basicMemberKind)}</span>
+              <span class="tag tag-cyan">允许到达温度: ${esc(fc.allowedTemp)}</span>
+              ${fc.permanentEnemies?.length ? `<span class="tag tag-red">永久敌对: ${esc(fc.permanentEnemies.join(", "))}</span>` : ""}
+              ${fc.hidden === "true" ? `<span class="tag">隐藏阵营</span>` : ""}
+            </div>
+          </div>`;
+        }).join("")}
+        <div class="card-grid">
+          ${pawns.map(p => {
+            const pk = p.details.pawnKind || {};
+            return renderDefCard(p, `
+              <div class="stat-grid">
+                <div class="stat-cell"><span class="k">战力 CP</span><span class="v" style="color:var(--amber)">${esc(pk.combatPower || "-")}</span></div>
+                <div class="stat-cell"><span class="k">装备品质</span><span class="v">${esc(pk.itemQuality || "-")}</span></div>
+                <div class="stat-cell"><span class="k">阵营</span><span class="v">${esc(pk.faction || "继承")}</span></div>
+                <div class="stat-cell"><span class="k">任务限定</span><span class="v">${pk.questOnly ? "是" : "否"}</span></div>
+              </div>
+              ${pk.apparelRequired?.length ? `<div class="tag-row">${pk.apparelRequired.map(a => `<span class="tag tag-purple">🧥 ${esc(DEFS_BY_NAME[a]?.displayName || a)}</span>`).join("")}</div>` : ""}
+              ${pk.weaponTags?.length ? `<div class="tag-row">${pk.weaponTags.map(w => `<span class="tag tag-amber">🔫 ${esc(w)}</span>`).join("")}</div>` : ""}
+              ${pk.skills?.length ? `<div class="tag-row">${pk.skills.slice(0,5).map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>` : ""}
+              ${pk.forcedTraits?.length ? `<div class="tag-row">${pk.forcedTraits.map(t => `<span class="tag tag-cyan">${esc(t)}</span>`).join("")}</div>` : ""}
+            `);
+          }).join("")}
+        </div>
+      `;
+    } else if (pawnsTab === "abilities") {
+      body.innerHTML = `<div class="card-grid">
+        ${abilities.concat(damages).map(a => {
+          const ab = a.details.ability || {};
+          return renderDefCard(a, `
+            <div class="tag-row">
+              <span class="tag tag-amber">${esc(a.defType)}</span>
+              ${ab.groupDef ? `<span class="tag">组: ${esc(ab.groupDef)}</span>` : ""}
+              ${ab.charges ? `<span class="tag tag-cyan">充能: ${esc(ab.charges)}</span>` : ""}
+              ${ab.cooldownTicksRange ? `<span class="tag">冷却 ticks: ${esc(ab.cooldownTicksRange)}</span>` : ""}
+              ${ab.verbProperties?.range ? `<span class="tag">射程: ${esc(ab.verbProperties.range)}</span>` : ""}
+            </div>
+          `);
+        }).join("")}
+      </div>`;
+    } else if (pawnsTab === "hediffs") {
+      body.innerHTML = `<div class="card-grid">
+        ${hediffs.map(h => {
+          const hd = h.details.hediff || {};
+          return renderDefCard(h, `
+            <div class="tag-row">
+              <span class="tag ${hd.isBad==="true"?"tag-red":"tag-green"}">${hd.isBad==="true" ? "负面状态" : "增益/中性"}</span>
+              <span class="tag">阶段数: ${(hd.stages||[]).length}</span>
+              ${hd.hediffClass ? `<span class="tag tag-purple">${esc(hd.hediffClass)}</span>` : ""}
+            </div>
+          `);
+        }).join("")}
+      </div>`;
+    } else if (pawnsTab === "thoughts") {
+      body.innerHTML = `<div class="card-grid">
+        ${thoughts.map(t => {
+          const th = t.details.thought || {};
+          const moods = (th.stages||[]).map(s => `${s.label||""}: ${s.baseMoodEffect||0}`).join(" | ");
+          return renderDefCard(t, `
+            <div class="tag-row">
+              ${th.durationDays ? `<span class="tag">持续 ${esc(th.durationDays)} 天</span>` : ""}
+              ${th.stackLimit ? `<span class="tag">叠层 ${esc(th.stackLimit)}</span>` : ""}
+              ${moods ? `<span class="tag tag-amber">${esc(moods)}</span>` : ""}
+            </div>
+          `);
+        }).join("")}
+      </div>`;
+    } else {
+      const aiAll = workGivers.concat(jobs).concat(duties).concat(byType("ThinkTreeDef")).concat(byType("InteractionDef"));
+      body.innerHTML = `<div class="tbl-wrap"><table>
+        <thead><tr><th>类型</th><th>defName</th><th>名称/报告文本</th><th>实现类 / 节点</th><th>来源</th><th>操作</th></tr></thead>
+        <tbody>
+          ${aiAll.map(x => `<tr>
+            <td><span class="tag">${esc(x.defType)}</span></td>
+            <td style="font-family:var(--mono);font-size:11.5px">${esc(x.defName)}</td>
+            <td>${esc(x.displayName)}</td>
+            <td style="font-family:var(--mono);font-size:11px;color:var(--cyan)">${esc(x.details.ai?.driverClass || x.details.ai?.giverClass || x.details.ai?.thinkNodeClass || "-")}</td>
+            <td style="font-size:11px;color:var(--text-muted)">${esc(x.sourceFile)}</td>
+            <td><button class="btn btn-sm" onclick="openDefModal('${esc(x.id)}')">XML</button></td>
+          </tr>`).join("")}
+        </tbody>
+      </table></div>`;
+    }
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 9: QUESTS, INCIDENTS, WORLD & HISTORY EVENTS
+  // =========================================================================
+  let questTrackFilter = "ALL";
+  let questSearch = "";
+  let questSubtab = "quests";
+  function renderQuests(el) {
+    const quests = byType("QuestScriptDef");
+    const incidents = byType("IncidentDef");
+    const conds = byType("GameConditionDef");
+    const worlds = byType("WorldObjectDef");
+    const sites = byType("SitePartDef");
+    const ships = byType("TransportShipDef");
+    const historyEvents = byType("HistoryEventDef");
+    const weathers = byType("WeatherDef").concat(byType("LetterDef"));
+
+    const trackLabels = {
+      kingdom: { name: "👑 王国电台任务", cls: "tag-amber" },
+      rebel: { name: "🚩 起义军电台任务", cls: "tag-red" },
+      story: { name: "⭐ 主线/多分支大事件", cls: "tag-purple" },
+      world: { name: "🌍 世界/难民/事件任务", cls: "tag-cyan" },
+    };
+
+    const qFiltered = quests.filter(q => {
+      if (questTrackFilter !== "ALL" && q.details.quest?.track !== questTrackFilter) return false;
+      if (questSearch) {
+        const s = questSearch.toLowerCase();
+        return `${q.displayName} ${q.enLabel} ${q.defName} ${q.zhDesc} ${q.sourceFile}`.toLowerCase().includes(s);
+      }
+      return true;
+    });
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>📜 任务脚本、剧情线、全局事件与世界实体</h1>
+          <div class="subtitle">${quests.length} 任务脚本 · ${incidents.length} 事件 · ${conds.length} 全局状态 · ${worlds.length} 世界物体 · ${sites.length} 站点组件 · ${historyEvents.length} 历史记录</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="pill ${questSubtab==="quests"?"active":""}" data-qst="quests">任务脚本 (${quests.length})</button>
+        <button class="pill ${questSubtab==="events"?"active":""}" data-qst="events">事件·气候·白幕 (${incidents.length+conds.length+weathers.length+ships.length})</button>
+        <button class="pill ${questSubtab==="world"?"active":""}" data-qst="world">世界物体 & 站点 (${worlds.length+sites.length})</button>
+        <button class="pill ${questSubtab==="history"?"active":""}" data-qst="history">HistoryEvents (${historyEvents.length})</button>
+      </div>
+      <div id="questBody"></div>
+    `;
+
+    el.querySelectorAll("[data-qst]").forEach(b => b.onclick = () => { questSubtab = b.dataset.qst; renderQuests(el); });
+    const body = el.querySelector("#questBody");
+
+    if (questSubtab === "quests") {
+      body.innerHTML = `
+        <div class="filter-bar">
+          <input id="qSearchInp" type="text" value="${esc(questSearch)}" placeholder="搜索任务中文名 / defName / 剧情简介..." style="min-width:240px" />
+          <button class="pill ${questTrackFilter==="ALL"?"active":""}" data-qt="ALL">全部 (${quests.length})</button>
+          ${Object.entries(trackLabels).map(([k, info]) => {
+            const cnt = quests.filter(q => q.details.quest?.track === k).length;
+            return `<button class="pill ${questTrackFilter===k?"active":""}" data-qt="${k}">${info.name} (${cnt})</button>`;
+          }).join("")}
+        </div>
+        <div class="card-grid" id="questGrid"></div>
+      `;
+      const drawQuests = () => {
+        const list = quests.filter(q => {
+          if (questTrackFilter !== "ALL" && q.details.quest?.track !== questTrackFilter) return false;
+          if (questSearch) {
+            const s = questSearch.toLowerCase();
+            return `${q.displayName} ${q.enLabel} ${q.defName} ${q.zhDesc} ${q.sourceFile}`.toLowerCase().includes(s);
+          }
+          return true;
+        });
+        const qg = body.querySelector("#questGrid");
+        qg.innerHTML = list.map(q => {
+          const qd = q.details.quest || {};
+          const tInfo = trackLabels[qd.track] || trackLabels.world;
+          return `
+            <div class="item-card">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+                <div>
+                  <div class="item-name">${esc(q.displayName)}</div>
+                  <div class="item-defname">${esc(q.defName)}</div>
+                </div>
+                <span class="tag ${tInfo.cls}">${tInfo.name}</span>
+              </div>
+              ${(q.zhDesc || q.enDesc) ? `<div class="item-desc" title="${esc(q.zhDesc||q.enDesc)}">${esc(q.zhDesc || q.enDesc)}</div>` : `<div style="font-size:11px;color:var(--text-muted)">(文本由 C# QuestNode 动态生成)</div>`}
+              <div class="tag-row">
+                ${qd.expireDaysRange ? `<span class="tag">过期天数: ${esc(qd.expireDaysRange)}</span>` : ""}
+                ${qd.rootSelectionWeight ? `<span class="tag">权重: ${esc(qd.rootSelectionWeight)}</span>` : ""}
+                ${qd.rootClass ? `<span class="tag tag-cyan">${esc(qd.rootClass)}</span>` : ""}
+              </div>
+              <div class="card-foot">
+                ${statusSelectHtml(q.id)}
+                <button class="btn btn-sm" onclick="openDefModal('${esc(q.id)}')">详情 / XML</button>
+              </div>
+            </div>
+          `;
+        }).join("") || `<div style="color:var(--text-muted);padding:20px">没有匹配的任务。</div>`;
+        bindProgressSelects(qg);
+      };
+      drawQuests();
+      body.querySelector("#qSearchInp").oninput = (e) => { questSearch = e.target.value; drawQuests(); };
+      body.querySelectorAll("[data-qt]").forEach(b => b.onclick = () => {
+        questTrackFilter = b.dataset.qt;
+        body.querySelectorAll("[data-qt]").forEach(x => x.classList.toggle("active", x.dataset.qt === questTrackFilter));
+        drawQuests();
+      });
+    } else if (questSubtab === "events") {
+      body.innerHTML = `<div class="card-grid">
+        ${incidents.concat(conds).concat(weathers).concat(ships).map(ev => renderDefCard(ev, `
+          <div class="tag-row">
+            <span class="tag tag-amber">${esc(ev.defType)}</span>
+            ${ev.details.incident?.category ? `<span class="tag">${esc(ev.details.incident.category)}</span>` : ""}
+            ${ev.details.incident?.workerClass ? `<span class="tag tag-cyan">${esc(ev.details.incident.workerClass)}</span>` : ""}
+            ${ev.details.gameCondition?.conditionClass ? `<span class="tag tag-purple">${esc(ev.details.gameCondition.conditionClass)}</span>` : ""}
+          </div>
+        `)).join("")}
+      </div>`;
+    } else if (questSubtab === "world") {
+      body.innerHTML = `<div class="card-grid">
+        ${worlds.concat(sites).map(w => renderDefCard(w, `
+          <div class="tag-row">
+            <span class="tag tag-cyan">${esc(w.defType)}</span>
+            ${w.details.worldObject?.worldObjectClass ? `<span class="tag">${esc(w.details.worldObject.worldObjectClass)}</span>` : ""}
+            ${w.details.sitePart?.workerClass ? `<span class="tag">${esc(w.details.sitePart.workerClass)}</span>` : ""}
+          </div>
+        `)).join("")}
+      </div>`;
+    } else {
+      body.innerHTML = `<div class="tbl-wrap"><table>
+        <thead><tr><th>中文标签</th><th>English</th><th>defName</th><th>来源</th><th>操作</th></tr></thead>
+        <tbody>
+          ${historyEvents.map(h => `<tr>
+            <td><b>${esc(h.displayName)}</b></td>
+            <td style="color:var(--text-dim)">${esc(h.enLabel)}</td>
+            <td style="font-family:var(--mono);font-size:11.5px">${esc(h.defName)}</td>
+            <td style="font-size:11px;color:var(--text-muted)">${esc(h.sourceFile)}</td>
+            <td><button class="btn btn-sm" onclick="openDefModal('${esc(h.id)}')">XML</button></td>
+          </tr>`).join("")}
+        </tbody>
+      </table></div>`;
+    }
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 10: MAP PREFABS
+  // =========================================================================
+  function renderPrefabs(el) {
+    const prefabs = byType("PrefabDef");
+    const mapGens = byType("MapGeneratorDef");
+    const genSteps = byType("GenStepDef");
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🗺️ 固定地图预制件 · 俯视渲染图集 (${prefabs.length} Prefabs)</h1>
+          <div class="subtitle">由 Tools/PrefabPreview/preview.py 真实渲染（含守军位置 G、工程人员 E/W 与建筑布局），点击可全屏放大检视</div>
+        </div>
+      </div>
+
+      <div class="card-grid-wide" style="margin-bottom:20px">
+        ${prefabs.map(pf => {
+          const p = pf.details.prefab || {};
+          return `
+            <div class="item-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <div class="item-name">${esc(pf.defName)}</div>
+                  <div class="item-defname">${esc(pf.sourceFile)}</div>
+                </div>
+                <span class="tag tag-cyan">${esc(p.size || "?")} 格</span>
+              </div>
+              <div class="prefab-img-box" onclick="${p.previewSrc ? `openLightbox('${esc(p.previewSrc)}','${esc(pf.defName)} (${esc(p.size)})')` : ""}">
+                ${p.previewSrc ? `<img src="${esc(p.previewSrc)}" loading="lazy" alt="${esc(pf.defName)}" />` : `<span class="no-tex">未生成预览图</span>`}
+              </div>
+              <div class="stat-grid">
+                <div class="stat-cell"><span class="k">地图尺寸</span><span class="v">${esc(p.size || "-")}</span></div>
+                <div class="stat-cell"><span class="k">物体组数</span><span class="v">${p.thingGroups}</span></div>
+                <div class="stat-cell"><span class="k">地形组数</span><span class="v">${p.terrainGroups}</span></div>
+                <div class="stat-cell"><span class="k">预览分辨率</span><span class="v">${p.previewWidth}×${p.previewHeight}</span></div>
+              </div>
+              ${pf.filePlaceholders.length ? `<div class="tag-row">${pf.filePlaceholders.map(ph => `<span class="tag tag-yellow">⚠ ${esc(ph.slice(0,80))}</span>`).join("")}</div>` : ""}
+              <div class="card-foot">
+                ${statusSelectHtml(pf.id)}
+                <div style="display:flex;gap:6px">
+                  ${p.previewSrc ? `<button class="btn btn-sm btn-cyan" onclick="openLightbox('${esc(p.previewSrc)}','${esc(pf.defName)}')">🔍 放大图</button>` : ""}
+                  <button class="btn btn-sm" onclick="openDefModal('${esc(pf.id)}')">XML</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title"><span>🧩 MapGeneratorDefs (${mapGens.length})</span></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>defName</th><th>来源</th><th>操作</th></tr></thead>
+            <tbody>${mapGens.map(m => `<tr><td style="font-family:var(--mono)">${esc(m.defName)}</td><td style="font-size:11px;color:var(--text-muted)">${esc(m.sourceFile)}</td><td><button class="btn btn-sm" onclick="openDefModal('${esc(m.id)}')">XML</button></td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>🏗️ GenStepDefs (${genSteps.length})</span></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>defName</th><th>来源</th><th>操作</th></tr></thead>
+            <tbody>${genSteps.map(g => `<tr><td style="font-family:var(--mono)">${esc(g.defName)}</td><td style="font-size:11px;color:var(--text-muted)">${esc(g.sourceFile)}</td><td><button class="btn btn-sm" onclick="openDefModal('${esc(g.id)}')">XML</button></td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      </div>
+    `;
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 11: CHAPTER 5 SPEC & ROADMAP
+  // =========================================================================
+  let ch5SchedTab = "rebel";
+  function renderChapter5(el) {
+    const c5 = DATA.chapter5;
+    if (!c5 || !c5.exists) {
+      el.innerHTML = `<div class="panel">未找到第五章规格书。</div>`;
+      return;
+    }
+
+    const schedHtml = () => {
+      if (ch5SchedTab === "rebel") {
+        return `
+          <h4 style="margin:0 0 8px;color:var(--red)">表 A · 纯起义军常规与终局波 (${c5.schedules.pureRebelWaves.length})</h4>
+          <div class="tbl-wrap" style="margin-bottom:14px"><table>
+            <thead><tr><th>槽位</th><th>触发日</th><th>点数系数</th><th>生成规则</th></tr></thead>
+            <tbody>${c5.schedules.pureRebelWaves.map(r => `<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+          <h4 style="margin:0 0 8px;color:var(--purple)">独立骚扰事件 (${c5.schedules.pureRebelIndep.length})</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>事件 ID</th><th>类型</th><th>触发日</th><th>调度说明</th></tr></thead>
+            <tbody>${c5.schedules.pureRebelIndep.map(r => `<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+        `;
+      } else if (ch5SchedTab === "kingdom") {
+        return `
+          <h4 style="margin:0 0 8px;color:var(--amber)">表 B · 纯王国组合袭击与终局波 (${c5.schedules.pureKingdomWaves.length})</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>槽位</th><th>触发日</th><th>点数系数</th><th>生成规则</th></tr></thead>
+            <tbody>${c5.schedules.pureKingdomWaves.map(r => `<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+        `;
+      } else {
+        return `
+          <h4 style="margin:0 0 8px;color:var(--cyan)">表 C · 王国 + 起义军混打日程表 (${c5.schedules.mixedWaves.length} 波)</h4>
+          <div class="tbl-wrap" style="margin-bottom:14px"><table>
+            <thead><tr><th>槽位</th><th>触发日</th><th>阵营</th><th>系数</th><th>生成规则</th></tr></thead>
+            <tbody>${c5.schedules.mixedWaves.map(r => `<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+          <h4 style="margin:0 0 8px;color:var(--purple)">混打表独立事件 (${c5.schedules.mixedIndep.length})</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>事件 ID</th><th>类型</th><th>触发日</th><th>说明</th></tr></thead>
+            <tbody>${c5.schedules.mixedIndep.map(r => `<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+        `;
+      }
+    };
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>❄️ 第五章白幕终局设计与开发追踪 (${esc(c5.version)})</h1>
+          <div class="subtitle">实时解析自 Docs/Chapter5白幕终局设计与开发规格书.md · 已锁定 ${c5.lockedCount} 项 · 待确认 ${c5.pendingCount} 项</div>
+        </div>
+        <a class="btn btn-cyan" href="${esc(c5.fileUri)}" target="_blank">📄 打开完整规格书</a>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>⚔️ 王国 (K-E0~K-E5) & 起义军 (R-E0~R-E4) 战斗模块落地状态</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>编号</th><th>阵营</th><th>战斗模块</th><th>规格状态</th><th>已落地代码</th><th>实现进度</th><th>个人标记</th></tr></thead>
+            <tbody>
+              ${c5.combatElements.map(ce => `<tr>
+                <td style="font-family:var(--mono);font-weight:700">${esc(ce.id)}</td>
+                <td><span class="tag ${ce.faction==="Kingdom"?"tag-amber":"tag-red"}">${esc(ce.faction)}</span></td>
+                <td><b>${esc(ce.name)}</b></td>
+                <td><span class="tag ${ce.specStatus.includes("TBD")?"tag-yellow":"tag-green"}">${esc(ce.specStatus)}</span></td>
+                <td style="font-family:var(--mono);font-size:11.5px;color:var(--cyan)">${ce.codeFiles.length ? esc(ce.codeFiles.join(", ")) : "—"}</td>
+                <td><span class="tag ${ce.implStatus==="Implemented"?"tag-green":"tag-amber"}">${esc(ce.implStatus)}</span></td>
+                <td>${statusSelectHtml("ch5:" + ce.id)}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🔀 四条终局分支路线与 6 种结局</span></div>
+        <div class="card-grid">
+          ${c5.branches.map(b => `
+            <div class="item-card">
+              <div style="display:flex;justify-content:space-between">
+                <b>${esc(b.name)}</b>
+                <span class="tag ${b.status==="Locked"?"tag-green":"tag-yellow"}">${esc(b.status)}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-dim)">核心事件: ${esc(b.event)}</div>
+              <div style="font-size:12px;color:var(--cyan)">袭击池: ${esc(b.pool)}</div>
+              <div class="tag-row">${b.endings.map(e => `<span class="tag tag-amber">🏆 ${esc(e)}</span>`).join("")}</div>
+              <div class="card-foot">${statusSelectHtml("ch5branch:" + b.id)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>📅 白幕 28 天三套独立袭击日程表</span></div>
+        <div class="subtabs">
+          <button class="pill ${ch5SchedTab==="rebel"?"active":""}" data-c5s="rebel">表 A · 纯起义军</button>
+          <button class="pill ${ch5SchedTab==="kingdom"?"active":""}" data-c5s="kingdom">表 B · 纯王国</button>
+          <button class="pill ${ch5SchedTab==="mixed"?"active":""}" data-c5s="mixed">表 C · 双阵营混打</button>
+        </div>
+        ${schedHtml()}
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>📋 决策总表 (TBD · ${c5.tbds.length} 项：✅ ${c5.lockedCount} 已锁定 / ⏳ ${c5.pendingCount} 待拍板)</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>编号</th><th>决策主题</th><th>默认推荐 / 锁定方案</th><th>状态</th><th>个人标记</th></tr></thead>
+            <tbody>
+              ${c5.tbds.map(t => `<tr>
+                <td style="font-family:var(--mono);font-weight:700;white-space:nowrap">${esc(t.id)}</td>
+                <td><b>${esc(t.topic)}</b></td>
+                <td style="font-size:12px;color:var(--text-dim)">${esc(t.recommendation)}</td>
+                <td style="white-space:nowrap"><span class="tag ${t.locked?"tag-green":"tag-yellow"}">${t.locked?"✅ 已锁定":"⏳ 待确认"}</span></td>
+                <td>${statusSelectHtml("tbd:" + t.id)}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🛡️ 全边界条件验收清单 (${c5.edgeCases.length} 项)</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>编号</th><th>边界场景</th><th>必须实现的精确行为</th><th>验证标记</th></tr></thead>
+            <tbody>
+              ${c5.edgeCases.map(ec => `<tr>
+                <td style="font-family:var(--mono);font-weight:700;white-space:nowrap">${esc(ec.id)}</td>
+                <td><b>${esc(ec.scenario)}</b></td>
+                <td style="font-size:12px;color:var(--text-dim)">${esc(ec.behavior)}</td>
+                <td>${statusSelectHtml("ec:" + ec.id)}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    el.querySelectorAll("[data-c5s]").forEach(b => b.onclick = () => { ch5SchedTab = b.dataset.c5s; renderChapter5(el); });
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 12: C# ARCHITECTURE, HARMONY, DEBUG & XML PATCHES
+  // =========================================================================
+  let codeTab = "files";
+  let codeDomainFilter = "ALL";
+  let codeSearch = "";
+  function renderCode(el) {
+    const cs = DATA.csharp;
+    const domains = [...new Set(cs.files.map(f => f.domain))].sort();
+    const filteredFiles = cs.files.filter(f => {
+      if (codeDomainFilter !== "ALL" && f.domain !== codeDomainFilter) return false;
+      if (codeSearch) {
+        const q = codeSearch.toLowerCase();
+        return `${f.name} ${f.domain} ${f.types.map(t=>t.name).join(" ")}`.toLowerCase().includes(q);
+      }
+      return true;
+    });
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>💻 C# 代码架构、Harmony 补丁、调试工具与 XML Patches</h1>
+          <div class="subtitle">${cs.totalFiles} 个 C# 文件 · ${cs.totalLoc.toLocaleString()} 行代码 · ${cs.harmonyPatches.length} 个 HarmonyPatch · ${cs.debugActions.length} 个 DebugAction · ${DATA.patches.length} 个 XML Patch</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="pill ${codeTab==="files"?"active":""}" data-ct="files">C# 源码模块 (${cs.totalFiles})</button>
+        <button class="pill ${codeTab==="harmony"?"active":""}" data-ct="harmony">Harmony 补丁 (${cs.harmonyPatches.length})</button>
+        <button class="pill ${codeTab==="debug"?"active":""}" data-ct="debug">开发者调试工具 (${cs.debugActions.length})</button>
+        <button class="pill ${codeTab==="patches"?"active":""}" data-ct="patches">XML Patches & 兼容补丁 (${DATA.patches.length})</button>
+      </div>
+      <div id="codeBody"></div>
+    `;
+
+    el.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => { codeTab = b.dataset.ct; renderCode(el); });
+    const body = el.querySelector("#codeBody");
+
+    if (codeTab === "files") {
+      body.innerHTML = `
+        <div class="filter-bar">
+          <input id="csSearchInp" type="text" value="${esc(codeSearch)}" placeholder="搜索文件名 / 类名 / 模块..." style="min-width:220px" />
+          <button class="pill ${codeDomainFilter==="ALL"?"active":""}" data-cd="ALL">全部 (${cs.totalFiles})</button>
+          ${domains.map(dm => {
+            const cnt = cs.files.filter(f => f.domain === dm).length;
+            return `<button class="pill ${codeDomainFilter===dm?"active":""}" data-cd="${esc(dm)}">${esc(dm)} (${cnt})</button>`;
+          }).join("")}
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>文件</th><th>子系统领域</th><th>行数</th><th>声明类型 (Class/Struct/Enum)</th><th>Harmony</th><th>Debug</th><th>占位/TODO</th><th>进度</th></tr></thead>
+            <tbody id="csFilesTbody"></tbody>
+          </table>
+        </div>
+      `;
+      const drawCs = () => {
+        const list = cs.files.filter(f => {
+          if (codeDomainFilter !== "ALL" && f.domain !== codeDomainFilter) return false;
+          if (codeSearch) {
+            const q = codeSearch.toLowerCase();
+            return `${f.name} ${f.domain} ${f.types.map(t=>t.name).join(" ")}`.toLowerCase().includes(q);
+          }
+          return true;
+        });
+        const tb = body.querySelector("#csFilesTbody");
+        tb.innerHTML = list.sort((a,b)=>b.loc-a.loc).map(f => `<tr>
+          <td style="white-space:nowrap"><a href="${esc(f.fileUri)}" target="_blank" style="font-family:var(--mono);font-weight:600">${esc(f.name)}</a></td>
+          <td><span class="tag tag-cyan">${esc(f.domain)}</span></td>
+          <td style="font-family:var(--mono);text-align:right">${f.loc.toLocaleString()}</td>
+          <td style="font-family:var(--mono);font-size:11px;color:var(--text-dim)">${esc(f.types.slice(0,5).map(t=>t.name).join(", "))}${f.types.length>5 ? ` +${f.types.length-5}` : ""}</td>
+          <td style="font-family:var(--mono);text-align:center">${f.harmonyCount || "—"}</td>
+          <td style="font-family:var(--mono);text-align:center">${f.debugCount || "—"}</td>
+          <td style="font-family:var(--mono);text-align:center">${f.todoCount ? `<span class="tag tag-yellow">${f.todoCount}</span>` : "—"}</td>
+          <td>${statusSelectHtml("cs:" + f.name)}</td>
+        </tr>`).join("");
+        bindProgressSelects(tb);
+      };
+      drawCs();
+      body.querySelector("#csSearchInp").oninput = (e) => { codeSearch = e.target.value; drawCs(); };
+      body.querySelectorAll("[data-cd]").forEach(b => b.onclick = () => {
+        codeDomainFilter = b.dataset.cd;
+        body.querySelectorAll("[data-cd]").forEach(x => x.classList.toggle("active", x.dataset.cd === codeDomainFilter));
+        drawCs();
+      });
+    } else if (codeTab === "harmony") {
+      body.innerHTML = `
+        <div class="filter-bar">
+          <input id="hpSearch" type="text" value="${esc(codeSearch)}" placeholder="按文件名或目标类/方法过滤 HarmonyPatch..." style="min-width:280px" />
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>源文件</th><th>行号</th><th>HarmonyPatch 目标参数</th></tr></thead>
+          <tbody id="hpTbody"></tbody>
+        </table></div>
+      `;
+      const drawHp = () => {
+        body.querySelector("#hpTbody").innerHTML = cs.harmonyPatches
+          .filter(h => !codeSearch || `${h.file} ${h.args}`.toLowerCase().includes(codeSearch.toLowerCase()))
+          .map(h => `<tr>
+            <td style="white-space:nowrap"><a href="${esc(h.fileUri)}" target="_blank" style="font-family:var(--mono)">${esc(h.file)}</a></td>
+            <td style="font-family:var(--mono);color:var(--text-muted)">L${h.line}</td>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--amber)">${esc(h.args)}</td>
+          </tr>`).join("");
+      };
+      drawHp();
+      body.querySelector("#hpSearch").oninput = (e) => { codeSearch = e.target.value; drawHp(); };
+    } else if (codeTab === "debug") {
+      body.innerHTML = `<div class="tbl-wrap"><table>
+        <thead><tr><th>类型</th><th>菜单 / 动作名称</th><th>所在文件</th><th>方法</th><th>行号</th></tr></thead>
+        <tbody>
+          ${cs.debugActions.map(da => `<tr>
+            <td><span class="tag ${da.kind==="DebugAction"?"tag-green":"tag-purple"}">${esc(da.kind)}</span></td>
+            <td><b>${esc(da.label)}</b></td>
+            <td><a href="${esc(da.fileUri)}" target="_blank" style="font-family:var(--mono)">${esc(da.file)}</a></td>
+            <td style="font-family:var(--mono);font-size:11.5px;color:var(--text-dim)">${esc(da.method)}</td>
+            <td style="font-family:var(--mono);color:var(--text-muted)">L${da.line}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table></div>`;
+    } else {
+      body.innerHTML = `<div class="card-grid-wide">
+        ${DATA.patches.map((pt, idx) => `
+          <div class="item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="item-name">${esc(pt.name)}</div>
+              <span class="tag ${pt.isCompat?"tag-purple":"tag-amber"}">${pt.isCompat ? `兼容补丁: ${pt.compatMod}` : "核心 XML Patch"}</span>
+            </div>
+            <div class="item-defname">${esc(pt.path)}</div>
+            <div class="tag-row">${pt.operations.map(o => `<span class="tag">${esc(o)}</span>`).join("")}</div>
+            <div style="font-size:11.5px;font-family:var(--mono);color:var(--cyan);word-break:break-all">
+              ${pt.xpaths.map(x => `<div>xpath: ${esc(x)}</div>`).join("")}
+            </div>
+            <div class="card-foot">
+              <a href="${esc(pt.fileUri)}" target="_blank" class="btn btn-sm">打开文件</a>
+              <button class="btn btn-sm btn-cyan" onclick="window._openPatch(${idx})">查看完整 XML</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>`;
+      window._openPatch = (i) => {
+        const pt = DATA.patches[i];
+        openTextModal(pt.name, pt.path, pt.rawXml, pt.fileUri);
+      };
+    }
+    bindProgressSelects(el);
+  }
+
+  // =========================================================================
+  // SECTION 13: TEXTURES, ARTSOURCE, SHADERS & AUDIO
+  // =========================================================================
+  let artTab = "textures";
+  let texUsageFilter = "ALL";
+  let texSearch = "";
+  let artGroupFilter = "ALL";
+  function renderArt(el) {
+    const tex = DATA.textures;
+    const flecks = byType("FleckDef");
+    const shaderDefs = byType("ShaderDef").concat(byType("ShaderTypeDef"));
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🎨 贴图图库、ArtSource 源稿、GLSL 着色器与音效</h1>
+          <div class="subtitle">${tex.length} 正式贴图 · ${DATA.summary.totalArtSourceFiles} ArtSource 源文件 (${DATA.artSource.length} 组) · ${DATA.shaders.length} GLSL 着色器 · ${flecks.length} 粒子 · ${DATA.sounds.length} 音效</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="pill ${artTab==="textures"?"active":""}" data-at="textures">正式贴图 Textures (${tex.length})</button>
+        <button class="pill ${artTab==="artsource"?"active":""}" data-at="artsource">ArtSource 源稿与工作流 (${DATA.summary.totalArtSourceFiles})</button>
+        <button class="pill ${artTab==="shaders"?"active":""}" data-at="shaders">GLSL 着色器 & 粒子 (${DATA.shaders.length + flecks.length})</button>
+        <button class="pill ${artTab==="audio"?"active":""}" data-at="audio">音频与音效 (${DATA.sounds.length})</button>
+      </div>
+      <div id="artBody"></div>
+    `;
+    el.querySelectorAll("[data-at]").forEach(b => b.onclick = () => { artTab = b.dataset.at; renderArt(el); });
+    const body = el.querySelector("#artBody");
+
+    if (artTab === "textures") {
+      const unrefCnt = tex.filter(t => t.usage === "unreferenced").length;
+      body.innerHTML = `
+        <div class="filter-bar">
+          <input id="texSearchInp" type="text" value="${esc(texSearch)}" placeholder="搜索贴图路径 / 引用的 Def..." style="min-width:240px" />
+          <button class="pill ${texUsageFilter==="ALL"?"active":""}" data-tu="ALL">全部 (${tex.length})</button>
+          <button class="pill ${texUsageFilter==="used"?"active":""}" data-tu="used">已引用 (${tex.length - unrefCnt})</button>
+          <button class="pill ${texUsageFilter==="unreferenced"?"active":""}" data-tu="unreferenced">⚠ 未引用/遗留 (${unrefCnt})</button>
+        </div>
+        <div class="tex-grid" id="texGrid"></div>
+      `;
+      const drawTex = () => {
+        const filtered = tex.filter(t => {
+          if (texUsageFilter === "used" && t.usage === "unreferenced") return false;
+          if (texUsageFilter === "unreferenced" && t.usage !== "unreferenced") return false;
+          if (texSearch && !`${t.rel} ${t.usedByXml.join(" ")} ${t.usedByCs.join(" ")}`.toLowerCase().includes(texSearch.toLowerCase())) return false;
+          return true;
+        });
+        body.querySelector("#texGrid").innerHTML = filtered.map(t => `
+          <div class="tex-tile">
+            <div class="thumb" onclick="openLightbox('${esc(t.src)}','${esc(t.rel)} (${t.width}×${t.height})')">
+              <img src="${esc(t.src)}" loading="lazy" alt="${esc(t.name)}" />
+            </div>
+            <div class="tname" title="${esc(t.rel)}">${esc(t.name)}</div>
+            <div class="tmeta">
+              <span>${t.width}×${t.height}</span>
+              <span>${fmtBytes(t.sizeBytes)}</span>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              ${t.usage === "unreferenced"
+                ? `<span class="tag tag-yellow" style="font-size:10px">未引用</span>`
+                : `<span class="tag tag-green" style="font-size:10px" title="${esc([...t.usedByXml, ...t.usedByCs].join(", "))}">已引用 (${t.usedByXml.length + t.usedByCs.length})</span>`}
+            </div>
+          </div>
+        `).join("") || `<div style="color:var(--text-muted);padding:20px">没有匹配的贴图。</div>`;
+      };
+      drawTex();
+      body.querySelector("#texSearchInp").oninput = (e) => { texSearch = e.target.value; drawTex(); };
+      body.querySelectorAll("[data-tu]").forEach(b => b.onclick = () => {
+        texUsageFilter = b.dataset.tu;
+        body.querySelectorAll("[data-tu]").forEach(x => x.classList.toggle("active", x.dataset.tu === texUsageFilter));
+        drawTex();
+      });
+    } else if (artTab === "artsource") {
+      const groups = DATA.artSource;
+      const shown = artGroupFilter === "ALL" ? groups : groups.filter(g => g.group === artGroupFilter);
+      body.innerHTML = `
+        <div class="filter-bar">
+          <button class="pill ${artGroupFilter==="ALL"?"active":""}" data-ag="ALL">全部组 (${groups.length})</button>
+          ${groups.map(g => `<button class="pill ${artGroupFilter===g.group?"active":""}" data-ag="${esc(g.group)}">${esc(g.group)} (${g.totalFiles})</button>`).join("")}
+        </div>
+        ${shown.map(g => `
+          <div class="panel">
+            <div class="panel-title">
+              <span>🎨 ${esc(g.group)}</span>
+              <span class="tag">${g.imageCount} PNG · ${g.svgCount} SVG · ${g.scriptCount} 脚本</span>
+            </div>
+            <div class="tex-grid">
+              ${g.files.filter(f => f.kind === "image" || f.kind === "svg").map(f => `
+                <div class="tex-tile">
+                  <div class="thumb" onclick="openLightbox('${esc(f.src)}','ArtSource/${esc(g.group)}/${esc(f.rel)}')">
+                    <img src="${esc(f.src)}" loading="lazy" alt="${esc(f.name)}" />
+                  </div>
+                  <div class="tname" title="${esc(f.rel)}">${esc(f.name)}</div>
+                  <div class="tmeta">
+                    <span>${f.kind === "svg" ? "SVG" : `${f.width}×${f.height}`}</span>
+                    <span>${fmtBytes(f.sizeBytes)}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            ${g.files.some(f => f.kind !== "image" && f.kind !== "svg") ? `
+              <div class="tag-row" style="margin-top:10px">
+                ${g.files.filter(f => f.kind !== "image" && f.kind !== "svg").map(f => `<a class="tag tag-cyan" href="${esc(f.fileUri)}" target="_blank">📄 ${esc(f.rel)}</a>`).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `).join("")}
+      `;
+      body.querySelectorAll("[data-ag]").forEach(b => b.onclick = () => { artGroupFilter = b.dataset.ag; renderArt(el); });
+    } else if (artTab === "shaders") {
+      body.innerHTML = `
+        <div class="card-grid" style="margin-bottom:18px">
+          ${DATA.shaders.map((sh, i) => `
+            <div class="item-card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="item-name">${esc(sh.name)}</div>
+                <span class="tag tag-cyan">${esc(sh.stage)} GLSL</span>
+              </div>
+              <div class="item-defname">${esc(sh.path)} · ${sh.loc} 行 · ${fmtBytes(sh.sizeBytes)}</div>
+              <div class="card-foot">
+                <a class="btn btn-sm" href="${esc(sh.fileUri)}" target="_blank">打开文件</a>
+                <button class="btn btn-sm btn-cyan" onclick="window._openShader(${i})">查看源码</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title"><span>✨ ShaderDefs & ShaderTypeDefs (${shaderDefs.length})</span></div>
+            <div class="tbl-wrap"><table>
+              <thead><tr><th>类型</th><th>defName</th><th>来源</th><th>XML</th></tr></thead>
+              <tbody>${shaderDefs.map(d => `<tr><td><span class="tag">${esc(d.defType)}</span></td><td style="font-family:var(--mono)">${esc(d.defName)}</td><td style="font-size:11px;color:var(--text-muted)">${esc(d.sourceFile)}</td><td><button class="btn btn-sm" onclick="openDefModal('${esc(d.id)}')">XML</button></td></tr>`).join("")}</tbody>
+            </table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>💨 粒子特效 FleckDefs (${flecks.length})</span></div>
+            <div class="tbl-wrap"><table>
+              <thead><tr><th>defName</th><th>来源</th><th>XML</th></tr></thead>
+              <tbody>${flecks.map(d => `<tr><td style="font-family:var(--mono)">${esc(d.defName)}</td><td style="font-size:11px;color:var(--text-muted)">${esc(d.sourceFile)}</td><td><button class="btn btn-sm" onclick="openDefModal('${esc(d.id)}')">XML</button></td></tr>`).join("")}</tbody>
+            </table></div>
+          </div>
+        </div>
+      `;
+      window._openShader = (i) => {
+        const sh = DATA.shaders[i];
+        openTextModal(sh.name, `${sh.path} (${sh.loc} lines)`, sh.code, sh.fileUri);
+      };
+    } else {
+      const soundDefs = byType("SoundDef");
+      body.innerHTML = `
+        <div class="card-grid" style="margin-bottom:16px">
+          ${DATA.sounds.map(so => `
+            <div class="item-card">
+              <div class="item-name">🔊 ${esc(so.name)}</div>
+              <div class="item-defname">${esc(so.path)}</div>
+              <div class="stat-grid">
+                <div class="stat-cell"><span class="k">时长</span><span class="v">${so.durationSec != null ? so.durationSec + " s" : "-"}</span></div>
+                <div class="stat-cell"><span class="k">采样率</span><span class="v">${so.sampleRate ? so.sampleRate + " Hz" : "-"}</span></div>
+                <div class="stat-cell"><span class="k">声道</span><span class="v">${so.channels || "-"}</span></div>
+                <div class="stat-cell"><span class="k">大小</span><span class="v">${fmtBytes(so.sizeBytes)}</span></div>
+              </div>
+              <audio controls src="${esc(so.src)}" style="width:100%;margin-top:6px"></audio>
+            </div>
+          `).join("")}
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>🎵 SoundDefs (${soundDefs.length})</span></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>defName</th><th>来源</th><th>XML</th></tr></thead>
+            <tbody>${soundDefs.map(sd => `<tr><td style="font-family:var(--mono)">${esc(sd.defName)}</td><td style="font-size:11px;color:var(--text-muted)">${esc(sd.sourceFile)}</td><td><button class="btn btn-sm" onclick="openDefModal('${esc(sd.id)}')">XML</button></td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // SECTION 14: LOCALIZATION AUDIT
+  // =========================================================================
+  function renderLocalization(el) {
+    const loc = DATA.localization;
+    const s = DATA.summary;
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>🌐 本地化覆盖率与双语一致性审计</h1>
+          <div class="subtitle">${s.totalKeyedFiles} 个 Keyed 文件 (${s.totalEnKeys} EN / ${s.totalZhKeys} ZH · 缺漏 ${s.missingZhKeys}) · ${s.totalDefInjectedFiles} 个 DefInjected 文件 (${s.locDefsTranslated}/${s.locDefsTotal} 已翻译)</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title"><span>📖 DefInjected 简中覆盖率 (按 Def 类型)</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>DefType</th><th>已翻译 / 总数</th><th>覆盖率</th><th>缺失项</th></tr></thead>
+              <tbody>
+                ${loc.defCoverageByType.map(row => {
+                  const pct = Math.round((row.translated / Math.max(1, row.total)) * 100);
+                  return `<tr>
+                    <td style="font-family:var(--mono)">${esc(row.defType)}</td>
+                    <td style="font-family:var(--mono)">${row.translated} / ${row.total}</td>
+                    <td><span class="tag ${pct===100?"tag-green":"tag-yellow"}">${pct}%</span></td>
+                    <td style="font-size:11px;color:var(--red)">${row.missing.map(m => m.defName).join(", ") || "—"}</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>🔑 Keyed 文件双语核对 (${loc.keyedFiles.length} 组)</span></div>
+          <div class="tbl-wrap" style="max-height:600px">
+            <table>
+              <thead><tr><th>文件名</th><th>EN</th><th>ZH</th><th>覆盖</th><th>差异</th></tr></thead>
+              <tbody>
+                ${loc.keyedFiles.map(k => `<tr>
+                  <td style="font-family:var(--mono);font-size:12px">${esc(k.file)}</td>
+                  <td style="font-family:var(--mono)">${k.enCount}</td>
+                  <td style="font-family:var(--mono)">${k.zhCount}</td>
+                  <td><span class="tag ${k.missingZh.length===0 && k.missingEn.length===0 ? "tag-green" : "tag-yellow"}">${k.coverage}%</span></td>
+                  <td style="font-size:11px;color:var(--red)">
+                    ${k.missingZh.length ? `缺ZH: ${esc(k.missingZh.slice(0,3).join(", "))}` : ""}
+                    ${k.missingEn.length ? `缺EN: ${esc(k.missingEn.slice(0,3).join(", "))}` : ""}
+                    ${!k.missingZh.length && !k.missingEn.length ? "完全对齐 ✓" : ""}
+                  </td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // SECTION 15: PLACEHOLDERS, TODOS & PERSONAL PROGRESS TRACKER
+  // =========================================================================
+  let trackerTab = "auto";
+  function renderTracker(el) {
+    const phXml = DATA.placeholders.xml;
+    const phCs = DATA.placeholders.csharp;
+    const vanArt = DATA.placeholders.vanillaArtTodo;
+    const cutPlaceholder = byType("CutsceneFramework.CutsceneDef").filter(c => c.details.cutscene?.isPlaceholder);
+    const pendingTbds = (DATA.chapter5.tbds || []).filter(t => !t.locked);
+    const unrefTex = DATA.textures.filter(t => t.usage === "unreferenced");
+    const taggedEntries = Object.entries(PROGRESS.items);
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>⚠️ 占位符自动扫描、待完善清单与个人进度板</h1>
+          <div class="subtitle">集中追踪所有需要替换美术、平衡数值、补全过场、锁定规格与你自己标记的开发进度</div>
+        </div>
+        <button class="btn btn-green" id="btnCopyMdReport">📋 复制 Markdown 进度报告</button>
+      </div>
+
+      <div class="subtabs">
+        <button class="pill ${trackerTab==="auto"?"active":""}" data-tt="auto">自动检出占位符 (${phXml.length + phCs.length})</button>
+        <button class="pill ${trackerTab==="art"?"active":""}" data-tt="art">待替换原版贴图 & 占位过场 (${vanArt.length + cutPlaceholder.length})</button>
+        <button class="pill ${trackerTab==="mine"?"active":""}" data-tt="mine">我的进度标记 (${taggedEntries.length}) & 待办清单 (${PROGRESS.milestones.length})</button>
+      </div>
+      <div id="trackerBody"></div>
+    `;
+
+    el.querySelectorAll("[data-tt]").forEach(b => b.onclick = () => { trackerTab = b.dataset.tt; renderTracker(el); });
+    el.querySelector("#btnCopyMdReport").onclick = () => {
+      const lines = [
+        `# 最后的秋天 (The Last Autumn) 开发进度快照 (${DATA.generatedAt})`,
+        `- 总计 Defs: ${DATA.summary.totalDefs} | C# 文件: ${DATA.summary.totalCsFiles} (${DATA.summary.totalCsLoc} LOC) | 贴图: ${DATA.summary.totalTextures} | Commits: ${DATA.summary.totalCommits}`,
+        `- 第五章规格书 (${DATA.chapter5.version}): ${DATA.summary.ch5Locked} 已锁定 / ${DATA.summary.ch5Pending} 待确认`,
+        `- 章节过场: ${DATA.summary.cutscenesCustom}/${DATA.summary.cutscenesTotal} 定制完成`,
+        `- 仍使用原版贴图的实体 (${vanArt.length}): ${vanArt.map(v => v.defName).join(", ")}`,
+        `- 检测到占位/临时数值注释: ${phXml.length} 处 XML + ${phCs.length} 处 C#`,
+        ``,
+        `## 个人进度标记 (${taggedEntries.length})`,
+        ...taggedEntries.map(([id, v]) => `- [${v.status || "note"}] \`${id}\`${v.note ? `: ${v.note}` : ""}`),
+        ``,
+        `## 自定义待办清单 (${PROGRESS.milestones.length})`,
+        ...PROGRESS.milestones.map(m => `- [${m.done ? "x" : " "}] ${m.text}`),
+      ];
+      navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("已复制 Markdown 进度报告到剪贴板！"));
+    };
+
+    const body = el.querySelector("#trackerBody");
+    if (trackerTab === "auto") {
+      body.innerHTML = `
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title"><span>📄 XML 占位 / 临时数值注释 (${phXml.length})</span></div>
+            <div class="tbl-wrap" style="max-height:600px"><table>
+              <thead><tr><th>文件</th><th>行号</th><th>注释内容</th></tr></thead>
+              <tbody>
+                ${phXml.map(x => `<tr>
+                  <td style="white-space:nowrap"><a href="${esc(x.fileUri)}" target="_blank" style="font-family:var(--mono);font-size:11.5px">${esc(x.file.replace("1.7/Defs/",""))}</a></td>
+                  <td style="font-family:var(--mono);color:var(--text-muted)">L${x.line}</td>
+                  <td style="font-size:12px">${esc(x.text)}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>💻 C# Placeholder / TODO 注释 (${phCs.length})</span></div>
+            <div class="tbl-wrap" style="max-height:600px"><table>
+              <thead><tr><th>文件</th><th>行号</th><th>注释内容</th></tr></thead>
+              <tbody>
+                ${phCs.map(x => `<tr>
+                  <td style="white-space:nowrap"><a href="${esc(x.fileUri)}" target="_blank" style="font-family:var(--mono);font-size:11.5px">${esc(x.file.replace("Source/LastAutumn/",""))}</a></td>
+                  <td style="font-family:var(--mono);color:var(--text-muted)">L${x.line}</td>
+                  <td style="font-size:12px;font-family:var(--mono)">${esc(x.text)}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      `;
+    } else if (trackerTab === "art") {
+      body.innerHTML = `
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title"><span>🎨 仍使用原版占位贴图的实体 (${vanArt.length})</span></div>
+            <div class="tbl-wrap"><table>
+              <thead><tr><th>类别</th><th>名称</th><th>当前原版贴图路径</th><th>标记</th></tr></thead>
+              <tbody>
+                ${vanArt.map(v => `<tr>
+                  <td><span class="tag tag-purple">${esc(v.subcat)}</span></td>
+                  <td><a href="javascript:void(0)" onclick="openDefModal('${esc(v.id)}')"><b>${esc(v.displayName)}</b></a><div style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted)">${esc(v.defName)}</div></td>
+                  <td style="font-family:var(--mono);font-size:11px;color:var(--yellow)">${esc(v.texPaths.join(", "))}</td>
+                  <td>${statusSelectHtml(v.id)}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>🎬 占位过场 (${cutPlaceholder.length}) & 待定 Ch5 规格 (${pendingTbds.length})</span></div>
+            <div style="margin-bottom:14px">
+              ${cutPlaceholder.map(c => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+                  <span>🎬 <b>${esc(c.defName)}</b> <span class="tag tag-red">占位过场</span></span>
+                  ${statusSelectHtml(c.id)}
+                </div>
+              `).join("")}
+            </div>
+            <div>
+              ${pendingTbds.map(t => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)">
+                  <span style="font-size:12px"><span class="tag tag-yellow">${esc(t.id)}</span> ${esc(t.topic)}</span>
+                  ${statusSelectHtml("tbd:" + t.id)}
+                </div>
+              `).join("")}
+            </div>
+            <div style="margin-top:14px;font-size:12px;color:var(--text-dim)">
+              另外在 <code>Textures/</code> 中检测到 <b>${unrefTex.length}</b> 张未被引用的贴图文件，可在 <a href="javascript:void(0)" onclick="window._nav('art')">贴图图库</a> 中筛选「未引用」核查是否需要清理或接入。
+            </div>
+          </div>
+        </div>
+      `;
+      bindProgressSelects(body);
+    } else {
+      body.innerHTML = `
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title"><span>✅ 自定义开发待办 / 里程碑清单 (${PROGRESS.milestones.length})</span></div>
+            <div style="display:flex;gap:8px;margin-bottom:12px">
+              <input id="newTodoInp" type="text" placeholder="添加一个新的开发待办事项 (例如: 给第3章做正式过场动画)..." style="flex:1;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 10px;font-size:12.5px" />
+              <button class="btn btn-amber" id="btnAddTodo">+ 添加</button>
+            </div>
+            <div id="todoList">
+              ${PROGRESS.milestones.length ? PROGRESS.milestones.map((m, idx) => `
+                <div class="todo-item ${m.done ? "done-item" : ""}">
+                  <input type="checkbox" ${m.done ? "checked" : ""} data-todo-chk="${idx}" />
+                  <span class="todo-txt" style="flex:1;font-size:13px">${esc(m.text)}</span>
+                  <button class="btn btn-sm btn-red" data-todo-del="${idx}">删除</button>
+                </div>
+              `).join("") : `<div style="color:var(--text-muted);font-size:12px;padding:12px 0">暂无自定义待办，在上方输入框添加吧。</div>`}
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span>🏷️ 你已标记进度的模组项目 (${taggedEntries.length})</span></div>
+            ${taggedEntries.length ? `
+              <div class="tbl-wrap"><table>
+                <thead><tr><th>目标 ID</th><th>状态</th><th>备注</th><th>操作</th></tr></thead>
+                <tbody>
+                  ${taggedEntries.map(([id, info]) => {
+                    const def = DEFS_BY_ID[id];
+                    return `<tr>
+                      <td>${def ? `<a href="javascript:void(0)" onclick="openDefModal('${esc(id)}')"><b>${esc(def.displayName)}</b></a><div style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted)">${esc(id)}</div>` : `<span style="font-family:var(--mono);font-size:12px">${esc(id)}</span>`}</td>
+                      <td>${statusSelectHtml(id)}</td>
+                      <td style="font-size:12px;color:var(--text-dim)">${esc(info.note || "—")}</td>
+                      <td><button class="btn btn-sm btn-red" data-clear-id="${esc(id)}">清除</button></td>
+                    </tr>`;
+                  }).join("")}
+                </tbody>
+              </table></div>
+            ` : `<div style="color:var(--text-muted);font-size:12px;padding:12px 0">还没有在任何卡片上设置状态。去任意板块的下拉框里标记即可出现在这里！</div>`}
+          </div>
+        </div>
+      `;
+      body.querySelector("#btnAddTodo").onclick = () => {
+        const inp = body.querySelector("#newTodoInp");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        PROGRESS.milestones.unshift({ text: txt, done: false, createdAt: new Date().toISOString() });
+        saveProgress();
+        renderTracker(el);
+      };
+      body.querySelector("#newTodoInp").onkeydown = (e) => { if (e.key === "Enter") body.querySelector("#btnAddTodo").click(); };
+      body.querySelectorAll("[data-todo-chk]").forEach(chk => chk.onchange = () => {
+        PROGRESS.milestones[Number(chk.dataset.todoChk)].done = chk.checked;
+        saveProgress();
+        renderTracker(el);
+      });
+      body.querySelectorAll("[data-todo-del]").forEach(btn => btn.onclick = () => {
+        PROGRESS.milestones.splice(Number(btn.dataset.todoDel), 1);
+        saveProgress();
+        renderTracker(el);
+      });
+      body.querySelectorAll("[data-clear-id]").forEach(btn => btn.onclick = () => {
+        delete PROGRESS.items[btn.dataset.clearId];
+        saveProgress();
+        renderTracker(el);
+      });
+      bindProgressSelects(body);
+    }
+  }
+
+  // =========================================================================
+  // SECTION 16: TIMELINE & COMPLETE MASTER DEF INDEX (ALL 447 DEFS)
+  // =========================================================================
+  let tlTab = "master";
+  let masterTypeFilter = "ALL";
+  let masterSearch = "";
+  let commitSearch = "";
+  function renderTimeline(el) {
+    const types = Object.keys(DATA.summary.defCounts);
+    const filteredDefs = DATA.defs.filter(d => {
+      if (masterTypeFilter !== "ALL" && d.defType !== masterTypeFilter) return false;
+      if (masterSearch) {
+        const q = masterSearch.toLowerCase();
+        return `${d.defName} ${d.displayName} ${d.enLabel} ${d.defType} ${d.sourceFile}`.toLowerCase().includes(q);
+      }
+      return true;
+    });
+
+    const maxDayCnt = Math.max(...(DATA.git.daily || []).map(x => x.count), 1);
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h1>📈 开发时间线 & 全量 ${DATA.defs.length} Defs 总索引</h1>
+          <div class="subtitle">涵盖 100% 全部 ${DATA.defs.length} 个 XML 定义（含抽象基类）以及全部 ${DATA.git.totalCommits} 条 Git 开发历史</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="pill ${tlTab==="master"?"active":""}" data-tlt="master">全量 XML Def 总表 (${DATA.defs.length})</button>
+        <button class="pill ${tlTab==="git"?"active":""}" data-tlt="git">Git 提交时间线 (${DATA.git.totalCommits})</button>
+      </div>
+      <div id="tlBody"></div>
+    `;
+    el.querySelectorAll("[data-tlt]").forEach(b => b.onclick = () => { tlTab = b.dataset.tlt; renderTimeline(el); });
+    const body = el.querySelector("#tlBody");
+
+    if (tlTab === "master") {
+      body.innerHTML = `
+        <div class="filter-bar">
+          <input id="masterSearchInp" type="text" value="${esc(masterSearch)}" placeholder="搜索任意 defName / 中文名 / 英文名 / XML 文件..." style="min-width:280px" />
+          <select id="masterTypeSel">
+            <option value="ALL">全部 36 种类型 (${DATA.defs.length})</option>
+            ${types.map(t => `<option value="${esc(t)}" ${masterTypeFilter===t?"selected":""}>${esc(t)} (${DATA.summary.defCounts[t]})</option>`).join("")}
+          </select>
+          <span id="masterCountLbl" style="font-size:12px;color:var(--text-muted);margin-left:auto"></span>
+        </div>
+        <div class="tbl-wrap" style="max-height:72vh">
+          <table>
+            <thead><tr><th>图</th><th>DefType</th><th>defName</th><th>中文名称</th><th>English</th><th>贴图</th><th>来源 XML</th><th>进度</th><th>操作</th></tr></thead>
+            <tbody id="masterTbody"></tbody>
+          </table>
+        </div>
+      `;
+      const drawMaster = () => {
+        const list = DATA.defs.filter(d => {
+          if (masterTypeFilter !== "ALL" && d.defType !== masterTypeFilter) return false;
+          if (masterSearch) {
+            const q = masterSearch.toLowerCase();
+            return `${d.defName} ${d.displayName} ${d.enLabel} ${d.defType} ${d.sourceFile}`.toLowerCase().includes(q);
+          }
+          return true;
+        });
+        body.querySelector("#masterCountLbl").textContent = `当前显示: ${list.length} / ${DATA.defs.length}`;
+        const tb = body.querySelector("#masterTbody");
+        tb.innerHTML = list.map(d => `<tr>
+          <td>${d.primaryTex ? `<img src="${esc(d.primaryTex)}" loading="lazy" style="width:28px;height:28px;object-fit:contain;cursor:zoom-in" onclick="openLightbox('${esc(d.primaryTex)}','${esc(d.defName)}')" />` : `<span style="color:var(--text-muted);font-size:10px">—</span>`}</td>
+          <td><span class="tag">${esc(d.defType)}</span>${d.isAbstract ? ` <span class="tag tag-purple">ABS</span>` : ""}</td>
+          <td style="font-family:var(--mono);font-size:11.5px">${esc(d.defName)}</td>
+          <td><b>${esc(d.zhLabel || "—")}</b></td>
+          <td style="color:var(--text-dim);font-size:12px">${esc(d.enLabel || "—")}</td>
+          <td>${d.texStatus==="custom" ? `<span class="tag tag-green">自定义</span>` : d.texStatus==="vanilla" ? `<span class="tag tag-yellow">原版</span>` : `<span style="color:var(--text-muted)">—</span>`}</td>
+          <td style="font-family:var(--mono);font-size:11px;color:var(--text-muted)">${esc(d.sourceFile.replace("1.7/Defs/",""))}</td>
+          <td>${statusSelectHtml(d.id)}</td>
+          <td><button class="btn btn-sm" onclick="openDefModal('${esc(d.id)}')">XML</button></td>
+        </tr>`).join("");
+        bindProgressSelects(tb);
+      };
+      drawMaster();
+      body.querySelector("#masterSearchInp").oninput = (e) => { masterSearch = e.target.value; drawMaster(); };
+      body.querySelector("#masterTypeSel").onchange = (e) => { masterTypeFilter = e.target.value; drawMaster(); };
+    } else {
+      body.innerHTML = `
+        <div class="panel">
+          <div class="panel-title"><span>📊 每日提交活跃度 (${esc(DATA.git.firstDate)} → ${esc(DATA.git.lastDate)})</span><span class="tag tag-amber">${DATA.git.daily.length} 个活跃开发日</span></div>
+          <div class="git-chart">
+            ${DATA.git.daily.map(day => `
+              <div class="git-bar-col" title="${day.date}: ${day.count} commits">
+                <div style="font-size:9px;font-family:var(--mono);color:var(--text-muted)">${day.count}</div>
+                <div class="git-bar" style="height:${Math.max(4, Math.round(day.count / maxDayCnt * 78))}px"></div>
+                <div style="font-size:9px;font-family:var(--mono);color:var(--text-muted);writing-mode:vertical-rl;transform:rotate(180deg);height:32px">${day.date.slice(5)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input id="commitSearchInp" type="text" value="${esc(commitSearch)}" placeholder="搜索提交记录 (例如: Xue / Snowpiercer / Weapon / Whiteout)..." style="min-width:320px" />
+          <span id="commitCountLbl" style="font-size:12px;color:var(--text-muted);margin-left:auto"></span>
+        </div>
+        <div class="tbl-wrap" style="max-height:60vh">
+          <table>
+            <thead><tr><th>Commit</th><th>日期</th><th>提交内容</th></tr></thead>
+            <tbody id="commitTbody"></tbody>
+          </table>
+        </div>
+      `;
+      const drawCommits = () => {
+        const commits = DATA.git.commits.filter(c => !commitSearch || `${c.hash} ${c.date} ${c.subject}`.toLowerCase().includes(commitSearch.toLowerCase()));
+        body.querySelector("#commitCountLbl").textContent = `${commits.length} / ${DATA.git.commits.length} 条提交`;
+        body.querySelector("#commitTbody").innerHTML = commits.map(c => `<tr>
+          <td style="font-family:var(--mono);color:var(--amber);white-space:nowrap">${esc(c.hash)}</td>
+          <td style="font-family:var(--mono);color:var(--text-muted);white-space:nowrap">${esc(c.date)}</td>
+          <td>${esc(c.subject)}</td>
+        </tr>`).join("");
+      };
+      drawCommits();
+      body.querySelector("#commitSearchInp").oninput = (e) => { commitSearch = e.target.value; drawCommits(); };
+    }
+  }
+
+  // Section router
+  const RENDERERS = {
+    overview: renderOverview,
+    chapters: renderChapters,
+    research: renderResearch,
+    buildings: renderBuildings,
+    weapons: renderWeapons,
+    apparel: renderApparel,
+    items: renderItems,
+    pawns: renderPawns,
+    quests: renderQuests,
+    prefabs: renderPrefabs,
+    chapter5: renderChapter5,
+    code: renderCode,
+    art: renderArt,
+    localization: renderLocalization,
+    tracker: renderTracker,
+    timeline: renderTimeline,
+  };
+
+  function renderSection(secId) {
+    const main = document.getElementById("mainContent");
+    const fn = RENDERERS[secId] || renderOverview;
+    fn(main);
+  }
+  window._nav = navigateTo;
+
+  // Global Search
+  const gInp = document.getElementById("globalSearch");
+  const gPop = document.getElementById("globalSearchPop");
+  gInp.oninput = () => {
+    const q = gInp.value.trim().toLowerCase();
+    if (!q) { gPop.classList.remove("open"); return; }
+    const hits = [];
+
+    for (const d of DATA.defs) {
+      if (`${d.defName} ${d.displayName} ${d.enLabel} ${d.defType} ${d.sourceFile}`.toLowerCase().includes(q)) {
+        hits.push({ kind: d.defType, title: d.displayName, sub: d.defName, action: () => openDefModal(d.id) });
+        if (hits.length >= 25) break;
+      }
+    }
+    for (const f of DATA.csharp.files) {
+      if (`${f.name} ${f.domain} ${f.types.map(t=>t.name).join(" ")}`.toLowerCase().includes(q)) {
+        hits.push({ kind: "C#", title: f.name, sub: `${f.domain} · ${f.loc} LOC`, action: () => { codeSearch = f.name; codeTab = "files"; navigateTo("code"); } });
+        if (hits.length >= 35) break;
+      }
+    }
+    for (const t of DATA.textures) {
+      if (t.rel.toLowerCase().includes(q)) {
+        hits.push({ kind: "Texture", title: t.name, sub: `${t.rel} (${t.width}×${t.height})`, action: () => openLightbox(t.src, t.rel) });
+        if (hits.length >= 45) break;
+      }
+    }
+    for (const c of DATA.git.commits) {
+      if (`${c.hash} ${c.subject}`.toLowerCase().includes(q)) {
+        hits.push({ kind: "Git", title: c.subject, sub: `${c.hash} · ${c.date}`, action: () => { commitSearch = c.hash; tlTab = "git"; navigateTo("timeline"); } });
+        if (hits.length >= 52) break;
+      }
+    }
+
+    if (!hits.length) {
+      gPop.innerHTML = `<div style="padding:14px;color:var(--text-muted);text-align:center">未找到匹配 "${esc(q)}" 的条目</div>`;
+    } else {
+      gPop.innerHTML = hits.map((h, i) => `
+        <div class="sr-item" data-sri="${i}">
+          <div style="min-width:0">
+            <div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(h.title)}</div>
+            <div style="font-size:11px;font-family:var(--mono);color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(h.sub)}</div>
+          </div>
+          <span class="tag tag-cyan">${esc(h.kind)}</span>
+        </div>
+      `).join("");
+      gPop.querySelectorAll("[data-sri]").forEach(el => {
+        el.onclick = () => {
+          hits[Number(el.dataset.sri)].action();
+          gPop.classList.remove("open");
+        };
+      });
+    }
+    gPop.classList.add("open");
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-box")) gPop.classList.remove("open");
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey && e.key.toLowerCase() === "k") || (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA")) {
+      e.preventDefault();
+      gInp.focus();
+      gInp.select();
+    } else if (e.key === "Escape") {
+      gPop.classList.remove("open");
+      detailModal.classList.remove("open");
+      lbModal.classList.remove("open");
+    }
+  });
+
+  // Topbar actions
+  document.getElementById("menuToggle").onclick = () => document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("btnTheme").onclick = () => {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+  };
+  document.getElementById("btnCopyRegen").onclick = () => {
+    navigator.clipboard.writeText("python Tools/ModShowcase/build_showcase.py --render-prefabs")
+      .then(() => showToast("已复制更新命令: python Tools/ModShowcase/build_showcase.py --render-prefabs"));
+  };
+  document.getElementById("btnExportProgress").onclick = () => {
+    const blob = new Blob([JSON.stringify(PROGRESS, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `LastAutumn-progress-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    showToast("已导出进度备份 JSON");
+  };
+  const impInp = document.getElementById("importFileInput");
+  document.getElementById("btnImportProgress").onclick = () => impInp.click();
+  impInp.onchange = () => {
+    const f = impInp.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        PROGRESS = { items: parsed.items || {}, milestones: parsed.milestones || [] };
+        saveProgress();
+        renderSection(activeSection);
+        showToast("已导入进度记录！");
+      } catch (e) { showToast("JSON 格式错误，导入失败"); }
+    };
+    reader.readAsText(f);
+  };
+
+  // Initial render
+  renderSidebar();
+  renderSection(activeSection);
+})();
+</script>
+</body>
+</html>
