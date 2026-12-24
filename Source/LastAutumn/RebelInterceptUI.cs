@@ -9,7 +9,7 @@ using Verse.Sound;
 namespace LastAutumn;
 
 [StaticConstructorOnStartup]
-public sealed class Dialog_RebelIntercept : Window
+public sealed partial class Dialog_RebelIntercept : Window
 {
     private enum InterceptStage
     {
@@ -64,9 +64,9 @@ public sealed class Dialog_RebelIntercept : Window
     private float streamRefreshAccum;
     private float highGainDrainAccum;
 
-    private int selectedCribPos;
-    private string selectedCribCode = "0104";
-    private string keyInput = string.Empty;
+    private int selectedCribPos { get => selected.cribPos; set => selected.cribPos=value; }
+    private string selectedCribCode { get => selected.crib; set => selected.crib=value; }
+    private string keyInput { get => selected.input; set => selected.input=value; }
     private string feedbackText;
     private bool feedbackIsError;
     private int lastEarnedIntel;
@@ -89,7 +89,7 @@ public sealed class Dialog_RebelIntercept : Window
         soundAmbient = SoundDefOf.RadioComms_Ambience;
 
         lastRealtime = Time.realtimeSinceStartup;
-        SyncStageWithActiveMessage();
+
     }
 
     public override Vector2 InitialSize => new Vector2(
@@ -107,7 +107,7 @@ public sealed class Dialog_RebelIntercept : Window
             return;
         }
 
-        InterceptedCh02Message msg = intel.EnsureCurrentCh02();
+        InterceptMessage msg = selected;
         if (msg.Solved)
             stage = InterceptStage.Result;
         else if (msg.Captured)
@@ -116,10 +116,13 @@ public sealed class Dialog_RebelIntercept : Window
             stage = InterceptStage.Spectrum;
 
         captureProgress = msg.Captured ? 1f : 0f;
-        keyInput = string.Empty;
         feedbackText = null;
-        selectedCribPos = 0;
-        selectedCribCode = "0104";
+        lastEarnedIntel = 0;
+        highGainEnabled = false;
+        currentFreqMHz = 10f;
+        selectedMode = InterceptDemodMode.RTTY;
+        currentStreamLine = "";
+        leadsScroll = codebookScroll = workspaceScroll = Vector2.zero;
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -132,8 +135,8 @@ public sealed class Dialog_RebelIntercept : Window
             return;
         }
 
-        InterceptedCh02Message msg = intel.EnsureCurrentCh02();
-        if (Event.current.type == EventType.Layout)
+        InterceptMessage msg = selected;
+        if (msg != null && Event.current.type == EventType.Layout)
             UpdateRealtimeSimulation(msg);
 
         Rect headerRect = new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight);
@@ -158,6 +161,15 @@ public sealed class Dialog_RebelIntercept : Window
             inner.width - 24f,
             Mathf.Max(120f, inner.yMax - bodyTop - 12f));
 
+        if (selected == null)
+        {
+            DrawOverview(bodyRect,intel);
+            return;
+        }
+        float height = Mathf.Max(570f, bodyRect.height);
+        Rect content = new Rect(0,0,Mathf.Max(984f,bodyRect.width - 18f),height);
+        Widgets.BeginScrollView(bodyRect,ref workspaceScroll,content);
+        bodyRect = content;
         const float columnGap = 12f;
         float leftWidth = Mathf.Floor((bodyRect.width - columnGap) * 0.64f);
         float rightWidth = bodyRect.width - columnGap - leftWidth;
@@ -167,6 +179,7 @@ public sealed class Dialog_RebelIntercept : Window
 
         DrawLeftWorkspace(leftRect, intel, msg);
         DrawRightSidebar(rightRect, intel, msg);
+        Widgets.EndScrollView();
 
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = GameFont.Small;
@@ -240,7 +253,7 @@ public sealed class Dialog_RebelIntercept : Window
         RadioTerminalHelper.DrawTelemetryStrip(stripRect, telemetryScratch);
     }
 
-    private void DrawLeftWorkspace(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawLeftWorkspace(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         float curY = rect.y;
 
@@ -258,7 +271,8 @@ public sealed class Dialog_RebelIntercept : Window
                 break;
 
             case InterceptStage.Decrypt:
-                DrawDecryptStage(stageRect, intel, msg);
+                if (msg.channel==2) DrawDecryptStage(stageRect, intel, msg);
+                else DrawBoard(stageRect,msg);
                 break;
 
             case InterceptStage.Result:
@@ -267,7 +281,7 @@ public sealed class Dialog_RebelIntercept : Window
         }
     }
 
-    private void DrawChannelStatusBar(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawChannelStatusBar(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, SubBorderColor);
         Rect inner = rect.ContractedBy(8f);
@@ -276,7 +290,7 @@ public sealed class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = TextPromptColor;
-        string channelTitle = "LastAutumn_RebelIntercept_Ch02Title".Translate(msg.InterceptId.ToString("000"));
+        string channelTitle = msg.channel!=2 ? msg.Name + $" #{msg.InterceptId:000}" : "LastAutumn_RebelIntercept_Ch02Title".Translate(msg.InterceptId.ToString("000"));
         Widgets.Label(new Rect(inner.x, inner.y, inner.width * 0.65f, 20f), channelTitle);
 
         Text.Anchor = TextAnchor.MiddleRight;
@@ -296,7 +310,7 @@ public sealed class Dialog_RebelIntercept : Window
             done: msg.Captured);
         x = DrawStepArrow(x, row2Y, row2H);
         x = DrawStepChip(x, row2Y, row2H,
-            "LastAutumn_RebelIntercept_Step2".Translate(),
+            msg.channel!=2 ? "2. " + T("Channel"+msg.channel) : "LastAutumn_RebelIntercept_Step2".Translate(),
             active: stage == InterceptStage.Decrypt,
             done: msg.Solved);
         x = DrawStepArrow(x, row2Y, row2H);
@@ -305,7 +319,7 @@ public sealed class Dialog_RebelIntercept : Window
             active: stage == InterceptStage.Result,
             done: msg.Solved);
 
-        if (stage == InterceptStage.Spectrum && !msg.Solved)
+        if ((Prefs.DevMode || msg.Captured) && stage == InterceptStage.Spectrum && !msg.Solved)
         {
             string skipLabel = "LastAutumn_RebelIntercept_SkipSpectrum".Translate();
             float skipW = Mathf.Max(110f, Text.CalcSize(skipLabel).x + 18f);
@@ -348,7 +362,7 @@ public sealed class Dialog_RebelIntercept : Window
         return r.xMax + 4f;
     }
 
-    private void UpdateRealtimeSimulation(InterceptedCh02Message msg)
+    private void UpdateRealtimeSimulation(InterceptMessage msg)
     {
         float now = Time.realtimeSinceStartup;
         float dt = Mathf.Clamp(now - lastRealtime, 0f, 0.1f);
@@ -435,7 +449,7 @@ public sealed class Dialog_RebelIntercept : Window
         }
     }
 
-    private string BuildLiveDemodStream(InterceptedCh02Message msg, float dist, bool modeMatched)
+    private string BuildLiveDemodStream(InterceptMessage msg, float dist, bool modeMatched)
     {
         if (currentCarrierLocked)
             return $"[LOCK {msg.TargetMode}] {string.Join("  ", msg.CipherGroups)}  // AR";
@@ -453,7 +467,7 @@ public sealed class Dialog_RebelIntercept : Window
         return sb.ToString();
     }
 
-    private void DrawSpectrumStage(Rect rect, InterceptedCh02Message msg)
+    private void DrawSpectrumStage(Rect rect, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, SubBorderColor);
         Rect inner = rect.ContractedBy(10f);
@@ -463,7 +477,7 @@ public sealed class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = TextWarningColor;
-        Widgets.Label(new Rect(inner.x, curY, inner.width * 0.62f, 22f), "LastAutumn_RebelIntercept_RfHintCh02".Translate());
+        Widgets.Label(new Rect(inner.x, curY, inner.width * 0.62f, 22f), msg.channel!=2 ? msg.Band : "LastAutumn_RebelIntercept_RfHintCh02".Translate().ToString().ToString());
 
         Text.Anchor = TextAnchor.MiddleRight;
         GUI.color = currentCarrierLocked ? TextSuccessColor : TextRedColor;
@@ -525,7 +539,7 @@ public sealed class Dialog_RebelIntercept : Window
         GUI.color = Color.white;
     }
 
-    private void DrawSpectrumGraph(Rect rect, InterceptedCh02Message msg)
+    private void DrawSpectrumGraph(Rect rect, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, DeepBoxBgColor, SubBorderColor);
         Rect plot = rect.ContractedBy(2f);
@@ -546,8 +560,8 @@ public sealed class Dialog_RebelIntercept : Window
         }
 
         // Clue band highlight: CH-02 logistics range (14.0 - 15.0 MHz)
-        float hx1 = plot.x + ((14.0f - MinFreqMHz) / (MaxFreqMHz - MinFreqMHz)) * plot.width;
-        float hx2 = plot.x + ((15.0f - MinFreqMHz) / (MaxFreqMHz - MinFreqMHz)) * plot.width;
+        float hx1 = plot.x + ((msg.Low - MinFreqMHz) / (MaxFreqMHz - MinFreqMHz)) * plot.width;
+        float hx2 = plot.x + ((msg.High - MinFreqMHz) / (MaxFreqMHz - MinFreqMHz)) * plot.width;
         Widgets.DrawBoxSolid(new Rect(hx1, plot.y, hx2 - hx1, plotHeight), SpectrumHintBandColor);
 
         // Dynamic spectrum bars
@@ -736,7 +750,7 @@ public sealed class Dialog_RebelIntercept : Window
         GUI.color = Color.white;
     }
 
-    private void DrawDecryptStage(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawDecryptStage(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, SubBorderColor);
         Rect inner = rect.ContractedBy(10f);
@@ -765,15 +779,15 @@ public sealed class Dialog_RebelIntercept : Window
         // 5 Cipher Group Cards
         float cardH = 102f;
         const float cardGap = 6f;
-        float cardW = (inner.width - cardGap * (InterceptedCh02Message.GroupCount - 1)) / InterceptedCh02Message.GroupCount;
-        bool hasFullKey = keyInput.Length == InterceptedCh02Message.GroupLength;
+        float cardW = (inner.width - cardGap * (InterceptMessage.GroupCount - 1)) / InterceptMessage.GroupCount;
+        bool hasFullKey = keyInput.Length == InterceptMessage.GroupLength;
 
-        for (int i = 0; i < InterceptedCh02Message.GroupCount; i++)
+        for (int i = 0; i < InterceptMessage.GroupCount; i++)
         {
             Rect cardRect = new Rect(inner.x + i * (cardW + cardGap), curY, cardW, cardH);
             bool isSelected = i == selectedCribPos;
             string cipherGroup = msg.CipherGroups[i];
-            string decodedGroup = hasFullKey ? InterceptedCh02Message.DecryptGroup(cipherGroup, keyInput) : "----";
+            string decodedGroup = hasFullKey ? InterceptMessage.DecryptGroup(cipherGroup, keyInput) : "----";
 
             Color bg = DeepBoxBgColor;
             Color border = isSelected ? ActiveBlueColor : SubBorderColor;
@@ -881,9 +895,9 @@ public sealed class Dialog_RebelIntercept : Window
                 : "LastAutumn_RebelIntercept_HintBasic".Translate();
         }
 
-        if (Widgets.ButtonText(new Rect(inner.xMax - autoW, curY, autoW, utilH), "LastAutumn_RebelIntercept_ColonistAutoButton".Translate()))
+        if (Prefs.DevMode && Widgets.ButtonText(new Rect(inner.xMax - autoW, curY, autoW, utilH), "LastAutumn_RebelIntercept_ColonistAutoButton".Translate()))
         {
-            lastEarnedIntel = intel.CompleteActiveCh02(byColonist: true);
+            lastEarnedIntel = intel.Complete(msg, byColonist: true);
             SoundDefOf.Tick_High.PlayOneShotOnCamera();
             stage = InterceptStage.Result;
             return;
@@ -909,7 +923,7 @@ public sealed class Dialog_RebelIntercept : Window
         GUI.color = Color.white;
     }
 
-    private void DrawCribToolPanel(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawCribToolPanel(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, DeepBoxBgColor, SubBorderColor);
         Rect inner = rect.ContractedBy(8f);
@@ -951,7 +965,7 @@ public sealed class Dialog_RebelIntercept : Window
         y += 36f;
 
         // Derived key box + Apply button
-        string derived = InterceptedCh02Message.DeriveKeyFromCrib(msg.CipherGroups[selectedCribPos], selectedCribCode);
+        string derived = InterceptMessage.DeriveKeyFromCrib(msg.CipherGroups[selectedCribPos], selectedCribCode);
         Rect derivedRect = new Rect(inner.x, y, inner.width, 32f);
         Widgets.DrawBoxSolidWithOutline(derivedRect, PanelBgColor, SubBorderColor);
 
@@ -976,7 +990,7 @@ public sealed class Dialog_RebelIntercept : Window
         GUI.color = Color.white;
     }
 
-    private void DrawKeySubmitPanel(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawKeySubmitPanel(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, DeepBoxBgColor, SubBorderColor);
         Rect inner = rect.ContractedBy(8f);
@@ -999,7 +1013,7 @@ public sealed class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Medium;
         GUI.color = TextSuccessColor;
         string raw = Widgets.TextField(fieldRect, keyInput);
-        keyInput = SanitizeDigits(raw, InterceptedCh02Message.GroupLength);
+        keyInput = SanitizeDigits(raw, InterceptMessage.GroupLength);
 
         Text.Font = GameFont.Small;
         GUI.color = TextSuccessColor;
@@ -1015,11 +1029,11 @@ public sealed class Dialog_RebelIntercept : Window
         Widgets.Label(new Rect(inner.x, y, inner.width, 32f), "LastAutumn_RebelIntercept_KeyToolTip".Translate());
     }
 
-    private void TrySubmitKey(LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void TrySubmitKey(LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         if (msg.MatchesKey(keyInput))
         {
-            lastEarnedIntel = intel.CompleteActiveCh02(byColonist: false);
+            lastEarnedIntel = intel.Complete(msg, byColonist: false);
             feedbackText = null;
             SoundDefOf.Tick_High.PlayOneShotOnCamera();
             stage = InterceptStage.Result;
@@ -1033,7 +1047,7 @@ public sealed class Dialog_RebelIntercept : Window
             LastAutumnRebelIntel.WrongKeyConcealmentPenalty.ToStringPercent("F0"));
     }
 
-    private void DrawResultStage(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawResultStage(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, TextSuccessColor, 2);
         Rect inner = rect.ContractedBy(14f);
@@ -1058,67 +1072,10 @@ public sealed class Dialog_RebelIntercept : Window
         Widgets.Label(new Rect(inner.x + inner.width * 0.65f, y, inner.width * 0.35f, 28f), badgeText);
         y += 38f;
 
-        // Translated plaintext box
-        Rect plainBox = new Rect(inner.x, y, inner.width, 130f);
-        Widgets.DrawBoxSolidWithOutline(plainBox, DeepBoxBgColor, new Color(0.24f, 0.45f, 0.30f, 0.90f));
-        Rect pi = plainBox.ContractedBy(10f);
-
-        Text.Font = GameFont.Tiny;
-        Text.Anchor = TextAnchor.UpperLeft;
-        GUI.color = TextMutedColor;
-        Widgets.Label(new Rect(pi.x, pi.y, pi.width, 18f),
-            $"IND LOG-{msg.InterceptId:000}   |   KEY: {msg.Key4}   |   BATCH: {msg.BatchRefCode}");
-
-        var sb = new StringBuilder();
-        for (int i = 0; i < msg.PlainGroups.Count; i++)
-        {
-            if (i > 0)
-                sb.Append("  →  ");
-            string code = msg.PlainGroups[i];
-            CodebookLookupResult lk = intel.LookupCode(code);
-            sb.Append('[').Append(code).Append(' ').Append(lk.DisplayLabel).Append(']');
-        }
-
-        Text.Font = GameFont.Small;
-        GUI.color = TextPromptColor;
-        Widgets.Label(new Rect(pi.x, pi.y + 24f, pi.width, 64f), sb.ToString());
-
-        Text.Font = GameFont.Tiny;
-        GUI.color = TextWarningColor;
-        string summaryLine = msg.SolvedByColonist
-            ? "LastAutumn_RebelIntercept_ResultAutoNote".Translate()
-            : "LastAutumn_RebelIntercept_ResultManualNote".Translate();
-        Widgets.Label(new Rect(pi.x, pi.y + 90f, pi.width, 22f), summaryLine);
-        y = plainBox.yMax + 18f;
-
-        // Next intercept cooldown / force scan
-        int cooldown = intel.NextInterceptCooldownRemaining;
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleLeft;
-        GUI.color = TextNormalColor;
-        string cooldownLine = cooldown > 0
-            ? "LastAutumn_RebelIntercept_NextCooldown".Translate(cooldown.ToStringTicksToPeriod())
-            : "LastAutumn_RebelIntercept_NextReady".Translate();
-        Widgets.Label(new Rect(inner.x, y, inner.width, 24f), cooldownLine);
-        y += 32f;
-
-        bool freeRefresh = cooldown <= 0 || Prefs.DevMode;
-        string nextBtnLabel = freeRefresh
-            ? "LastAutumn_RebelIntercept_ScanNextFree".Translate()
-            : "LastAutumn_RebelIntercept_ScanNextForce".Translate(
-                LastAutumnRebelIntel.ForceScanConcealmentPenalty.ToStringPercent("F0"));
-        GUI.color = freeRefresh ? TextSuccessColor : TextWarningColor;
-        if (Widgets.ButtonText(new Rect(inner.x, y, Mathf.Min(300f, inner.width), 34f), nextBtnLabel))
-        {
-            SoundDefOf.Click.PlayOneShotOnCamera();
-            intel.ForceGenerateNextCh02(applyConcealmentCost: !freeRefresh);
-            lastEarnedIntel = 0;
-            SyncStageWithActiveMessage();
-        }
-        GUI.color = Color.white;
+        DrawReport(new Rect(inner.x,y,inner.width,inner.yMax-y),msg,intel);
     }
 
-    private void DrawRightSidebar(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawRightSidebar(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         const float gap = 10f;
         float leadsH = Mathf.Floor(rect.height * 0.42f);
@@ -1129,7 +1086,7 @@ public sealed class Dialog_RebelIntercept : Window
         DrawCodebookPanel(codebookRect, intel);
     }
 
-    private void DrawLeadsPanel(Rect rect, LastAutumnRebelIntel intel, InterceptedCh02Message msg)
+    private void DrawLeadsPanel(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
     {
         Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, SubBorderColor);
         Rect inner = rect.ContractedBy(8f);
@@ -1159,16 +1116,16 @@ public sealed class Dialog_RebelIntercept : Window
         }
 
         leads.Add((
-            "LastAutumn_RebelIntercept_LeadCh02Band".Translate(),
+            msg.channel!=2 ? msg.Name+"  "+msg.Band : "LastAutumn_RebelIntercept_LeadCh02Band".Translate(),
             SubBorderColor,
             TextNormalColor));
 
         leads.Add((
-            "LastAutumn_RebelIntercept_LeadFormatAnchor".Translate(),
+            msg.channel!=2 ? T("Brief"+msg.channel) : "LastAutumn_RebelIntercept_LeadFormatAnchor".Translate(),
             SubBorderColor,
             TextNormalColor));
 
-        if (!msg.BatchClueRevealed || !intel.KingdomDocsCopied)
+        if ((msg.channel==2 && !msg.BatchClueRevealed) || !intel.KingdomDocsCopied)
         {
             leads.Add((
                 "LastAutumn_RebelIntercept_LeadKingdomTip".Translate(),
@@ -1223,7 +1180,7 @@ public sealed class Dialog_RebelIntercept : Window
 
         Text.Anchor = TextAnchor.UpperLeft;
         GUI.color = TextMutedColor;
-        Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, 28f), "LastAutumn_RebelIntercept_CodebookDesc".Translate());
+        Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, 28f), selected?.channel==2 ? "LastAutumn_RebelIntercept_CodebookDesc".Translate().ToString().ToString() : T("BookHelp"));
 
         Rect viewRect = new Rect(inner.x, inner.y + 58f, inner.width, Mathf.Max(60f, inner.yMax - (inner.y + 58f)));
         const int cols = 2;
@@ -1245,13 +1202,13 @@ public sealed class Dialog_RebelIntercept : Window
             int col = i % cols;
             Rect cell = new Rect(col * (cellW + cellGap), row * (cellH + cellGap), cellW, cellH);
 
-            bool selectedAsCrib = known && stage == InterceptStage.Decrypt && selectedCribCode == entry.Code;
+            bool selectedAsCrib = known && selected != null && stage == InterceptStage.Decrypt && (selected.channel==7 ? selected.guesses[selected.focus] : selectedCribCode) == entry.Code;
             Widgets.DrawBoxSolidWithOutline(
                 cell,
                 known ? DeepBoxBgColor : new Color(0.025f, 0.032f, 0.038f, 0.65f),
                 selectedAsCrib ? ActiveBlueColor : SubBorderColor);
 
-            if (known && stage == InterceptStage.Decrypt)
+            if (known && selected != null && stage == InterceptStage.Decrypt)
                 Widgets.DrawHighlightIfMouseover(cell);
 
             Text.Font = GameFont.Tiny;
@@ -1264,9 +1221,10 @@ public sealed class Dialog_RebelIntercept : Window
             string text = known ? entry.Label : "LastAutumn_RebelIntercept_CodebookUnknown".Translate().ToString();
             Widgets.Label(new Rect(cell.x + 42f, cell.y, cell.width - 48f, cell.height), text);
 
-            if (known && stage == InterceptStage.Decrypt && Widgets.ButtonInvisible(cell))
+            if (known && selected != null && stage == InterceptStage.Decrypt && Widgets.ButtonInvisible(cell))
             {
-                selectedCribCode = entry.Code;
+                if (selected.channel==7) Fill(selected,selected.focus,entry.Code);
+                else selectedCribCode = entry.Code;
                 SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
             }
         }
@@ -1282,6 +1240,8 @@ public sealed class Dialog_RebelIntercept : Window
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
 
+        if (selected != null && Widgets.ButtonText(new Rect(rect.x+190f,rect.y,152f,rect.height),T("Overview")))
+            ReturnToList();
         if (onBackToComms != null)
         {
             if (Widgets.ButtonText(new Rect(rect.x, rect.y, 180f, rect.height), "LastAutumn_RebelIntercept_BackToRebelRadio".Translate()))

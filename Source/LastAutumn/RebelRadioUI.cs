@@ -754,7 +754,7 @@ public sealed class Dialog_RebelRadio : Window
         }
 
         Rect interceptRect = new Rect(rect.x + (buttonWidth + gap), rect.y, buttonWidth, rect.height);
-        if (Widgets.ButtonText(interceptRect, "LastAutumn_RebelRadioInterceptKingdom".Translate()) &&
+        if (Widgets.ButtonText(interceptRect, "LastAutumn_RebelRadioInterceptKingdom".Translate().ToString() + $" ({Current.Game.GetComponent<LastAutumnRebelIntel>().Count(0)})") &&
             !LastAutumnCampaign.RebelsAreHostile)
         {
             SoundDefOf.Click.PlayOneShotOnCamera();

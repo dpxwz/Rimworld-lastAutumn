@@ -235,21 +235,25 @@ internal static class LastAutumnDebugActions
                     Find.WindowStack.Add(new Dialog_RebelIntercept(map));
             }
         });
-        rebelIntelMenu.AddChild(new DebugActionNode("Force New CH-02 Intercept")
-        {
-            labelGetter = () => "LastAutumn_DevRebelIntelNewCh02".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () =>
-            {
-                LastAutumnRebelIntel intel = Current.Game?.GetComponent<LastAutumnRebelIntel>();
-                if (intel != null)
+        foreach (int ch in new[]{2,5,7})
+            foreach (bool capture in new[]{false,true})
+                rebelIntelMenu.AddChild(new DebugActionNode((capture?"Capture ":"Broadcast ")+"CH-0"+ch)
                 {
-                    InterceptedCh02Message msg = intel.ForceGenerateNextCh02(applyConcealmentCost: false);
-                    Messages.Message($"CH-02 #{msg.InterceptId:000} @ {msg.TargetFrequency:F2} MHz (KEY {msg.Key4})",
-                        MessageTypeDefOf.NeutralEvent, historical: false);
-                }
-            }
-        });
+                    action = () =>
+                    {
+                        var p = Current.Game.GetComponent<LastAutumnRebelIntel>().Spawn(ch);
+                        if (capture) p.MarkCaptured();
+                    }
+                });
+        string[] actions = {"Schedule now","Expire signals","Clear inbox","Unlock codebook","Reset signals and book","Signal status"};
+        for (int i=0;i<actions.Length;i++)
+        {
+            int op=i;
+            rebelIntelMenu.AddChild(new DebugActionNode(actions[i])
+            {
+                action = () => Current.Game.GetComponent<LastAutumnRebelIntel>().DebugSignal(op)
+            });
+        }
         rebelIntelMenu.AddChild(new DebugActionNode("Add +25 Rebel Intel")
         {
             labelGetter = () => "LastAutumn_DevRebelIntelAdd25".Translate(),

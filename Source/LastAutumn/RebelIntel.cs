@@ -47,7 +47,7 @@ public readonly struct CodebookLookupResult
     }
 }
 
-public sealed class InterceptedCh02Message : IExposable
+public sealed partial class InterceptMessage : IExposable
 {
     public const int GroupCount = 5;
     public const int GroupLength = 4;
@@ -80,24 +80,6 @@ public sealed class InterceptedCh02Message : IExposable
     public bool BatchClueRevealed => batchClueRevealed;
     public int RewardIntel => rewardIntel;
 
-    public static InterceptedCh02Message Generate(int id)
-    {
-        var msg = new InterceptedCh02Message
-        {
-            interceptId = id,
-            // CH-02 logistics band: 14.05 ~ 14.95 MHz in 0.05 MHz steps.
-            targetFrequency = 14.05f + Rand.RangeInclusive(0, 18) * 0.05f,
-            targetMode = InterceptDemodMode.RTTY,
-            key4 = GenerateKey4(),
-            dtgStamp = $"{Rand.RangeInclusive(0, 23):00}{Rand.RangeInclusive(0, 59):00}Z",
-            rewardIntel = BaseIntelReward
-        };
-
-        msg.plainGroups = PickPlainGroups();
-        msg.cipherGroups = EncryptGroups(msg.plainGroups, msg.key4);
-        return msg;
-    }
-
     private static string GenerateKey4()
     {
         // Avoid trivial 0000 or all-same keys so the cipher always scrambles visibly.
@@ -111,28 +93,6 @@ public sealed class InterceptedCh02Message : IExposable
                 return $"{a}{b}{c}{d}";
         }
         return "4729";
-    }
-
-    private static List<string> PickPlainGroups()
-    {
-        // Structured logistics dispatches:
-        // [0] Station callsign anchor (0104 RAE-07)
-        // [1] Subject (coal convoy / ammo supply / provost corps / snowpiercer)
-        // [2] Location (transfer station / border weather station / artillery battery / south viaduct / north blindspot)
-        // [3] Action/time (04:00 departure / emergency reroute / whiteout lockdown / artillery calibration)
-        // [4] Terminator anchor (3099 OVER)
-        string[] subjects = { "0412", "6618", "0520", "0215" };
-        string[] locations = { "0740", "0619", "0881", "1024", "1150" };
-        string[] actions = { "2001", "1299", "4017", "2190" };
-
-        return new List<string>(GroupCount)
-        {
-            "0104",
-            subjects[Rand.Range(0, subjects.Length)],
-            locations[Rand.Range(0, locations.Length)],
-            actions[Rand.Range(0, actions.Length)],
-            "3099"
-        };
     }
 
     public static List<string> EncryptGroups(IReadOnlyList<string> plain, string key4)
@@ -210,6 +170,7 @@ public sealed class InterceptedCh02Message : IExposable
 
     public void ExposeData()
     {
+        SaveBoard();
         Scribe_Values.Look(ref interceptId, "interceptId", 1);
         Scribe_Values.Look(ref targetFrequency, "targetFrequency", 14.35f);
         Scribe_Values.Look(ref targetMode, "targetMode", InterceptDemodMode.RTTY);
@@ -225,19 +186,17 @@ public sealed class InterceptedCh02Message : IExposable
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            plainGroups ??= PickPlainGroups();
+            plainGroups ??= new List<string>();
             if (cipherGroups == null || cipherGroups.Count != plainGroups.Count)
                 cipherGroups = EncryptGroups(plainGroups, key4 ?? "4729");
         }
     }
 }
 
-public sealed class LastAutumnRebelIntel : GameComponent
+public sealed partial class LastAutumnRebelIntel : GameComponent
 {
-    public const int InterceptRefreshCooldownTicks = 2 * GenDate.TicksPerDay;
     public const float WrongKeyConcealmentPenalty = 0.02f;
     public const float HintConcealmentPenalty = 0.02f;
-    public const float ForceScanConcealmentPenalty = 0.03f;
     public const float CopyKingdomDocsConcealmentPenalty = 0.04f;
     public const float ColonistAutoDecryptRewardMultiplier = 0.65f;
 
@@ -264,7 +223,47 @@ public sealed class LastAutumnRebelIntel : GameComponent
         new("4017", "LastAutumn_Codebook_4017", "LastAutumn_CodebookCat_Weather", true),
         new("5502", "LastAutumn_Codebook_5502", "LastAutumn_CodebookCat_Clearance", true),
         new("6618", "LastAutumn_Codebook_6618", "LastAutumn_CodebookCat_Logistics", true),
-        new("7733", "LastAutumn_Codebook_7733", "LastAutumn_CodebookCat_Classified", false)
+        new("7733", "LastAutumn_Codebook_7733", "LastAutumn_CodebookCat_Classified", false),
+        new("8100", "LastAutumn_Codebook_8100", "LastAutumn_CodebookCat_Logistics", false),
+        new("8101", "LastAutumn_Codebook_8101", "LastAutumn_CodebookCat_Logistics", false),
+        new("8102", "LastAutumn_Codebook_8102", "LastAutumn_CodebookCat_Logistics", false),
+        new("8103", "LastAutumn_Codebook_8103", "LastAutumn_CodebookCat_Logistics", false),
+        new("8104", "LastAutumn_Codebook_8104", "LastAutumn_CodebookCat_Logistics", false),
+        new("8105", "LastAutumn_Codebook_8105", "LastAutumn_CodebookCat_Logistics", false),
+        new("8106", "LastAutumn_Codebook_8106", "LastAutumn_CodebookCat_Logistics", false),
+        new("8107", "LastAutumn_Codebook_8107", "LastAutumn_CodebookCat_Logistics", false),
+        new("8108", "LastAutumn_Codebook_8108", "LastAutumn_CodebookCat_Tactical", false),
+        new("8109", "LastAutumn_Codebook_8109", "LastAutumn_CodebookCat_Tactical", false),
+        new("8110", "LastAutumn_Codebook_8110", "LastAutumn_CodebookCat_Tactical", false),
+        new("8111", "LastAutumn_Codebook_8111", "LastAutumn_CodebookCat_Tactical", false),
+        new("8112", "LastAutumn_Codebook_8112", "LastAutumn_CodebookCat_Tactical", false),
+        new("8113", "LastAutumn_Codebook_8113", "LastAutumn_CodebookCat_Tactical", false),
+        new("8114", "LastAutumn_Codebook_8114", "LastAutumn_CodebookCat_Classified", false),
+        new("8115", "LastAutumn_Codebook_8115", "LastAutumn_CodebookCat_Classified", false),
+        new("8116", "LastAutumn_Codebook_8116", "LastAutumn_CodebookCat_Classified", false),
+        new("8117", "LastAutumn_Codebook_8117", "LastAutumn_CodebookCat_Classified", false),
+        new("8118", "LastAutumn_Codebook_8118", "LastAutumn_CodebookCat_Classified", false),
+        new("8119", "LastAutumn_Codebook_8119", "LastAutumn_CodebookCat_Site", true),
+        new("8120", "LastAutumn_Codebook_8120", "LastAutumn_CodebookCat_Site", true),
+        new("8121", "LastAutumn_Codebook_8121", "LastAutumn_CodebookCat_Site", true),
+        new("8122", "LastAutumn_Codebook_8122", "LastAutumn_CodebookCat_Site", true),
+        new("8123", "LastAutumn_Codebook_8123", "LastAutumn_CodebookCat_Schedule", true),
+        new("8124", "LastAutumn_Codebook_8124", "LastAutumn_CodebookCat_Schedule", true),
+        new("8125", "LastAutumn_Codebook_8125", "LastAutumn_CodebookCat_Schedule", true),
+        new("8126", "LastAutumn_Codebook_8126", "LastAutumn_CodebookCat_Schedule", true),
+        new("8127", "LastAutumn_Codebook_8127", "LastAutumn_CodebookCat_Action", false),
+        new("8128", "LastAutumn_Codebook_8128", "LastAutumn_CodebookCat_Action", false),
+        new("8129", "LastAutumn_Codebook_8129", "LastAutumn_CodebookCat_Action", false),
+        new("8130", "LastAutumn_Codebook_8130", "LastAutumn_CodebookCat_Action", false),
+        new("8131", "LastAutumn_Codebook_8131", "LastAutumn_CodebookCat_Action", false),
+        new("8132", "LastAutumn_Codebook_8132", "LastAutumn_CodebookCat_Action", false),
+        new("8133", "LastAutumn_Codebook_8133", "LastAutumn_CodebookCat_Action", false),
+        new("8134", "LastAutumn_Codebook_8134", "LastAutumn_CodebookCat_Action", false),
+        new("8135", "LastAutumn_Codebook_8135", "LastAutumn_CodebookCat_Action", false),
+        new("8136", "LastAutumn_Codebook_8136", "LastAutumn_CodebookCat_Callsign", true),
+        new("8137", "LastAutumn_Codebook_8137", "LastAutumn_CodebookCat_Callsign", true),
+        new("8138", "LastAutumn_Codebook_8138", "LastAutumn_CodebookCat_Callsign", true),
+        new("8139", "LastAutumn_Codebook_8139", "LastAutumn_CodebookCat_Callsign", false),
     };
 
     private static readonly Dictionary<string, KingdomCodebookEntry> CodebookByCode;
@@ -279,8 +278,6 @@ public sealed class LastAutumnRebelIntel : GameComponent
     private int rebelIntel;
     private int totalDecryptedCount;
     private int nextInterceptId = 1;
-    private int nextInterceptAvailableTick = -1;
-    private InterceptedCh02Message activeCh02;
     private HashSet<string> unlockedCodes = new HashSet<string>(StringComparer.Ordinal);
     private bool kingdomDocsCopied;
 
@@ -291,13 +288,6 @@ public sealed class LastAutumnRebelIntel : GameComponent
     public int RebelIntel => rebelIntel;
     public int TotalDecryptedCount => totalDecryptedCount;
     public bool KingdomDocsCopied => kingdomDocsCopied;
-    public InterceptedCh02Message ActiveCh02 => activeCh02;
-
-    public int NextInterceptCooldownRemaining =>
-        activeCh02 != null && activeCh02.Solved && nextInterceptAvailableTick > Find.TickManager.TicksGame
-            ? nextInterceptAvailableTick - Find.TickManager.TicksGame
-            : 0;
-
     public void AddRebelIntel(int delta)
     {
         rebelIntel = Math.Max(0, rebelIntel + delta);
@@ -344,49 +334,12 @@ public sealed class LastAutumnRebelIntel : GameComponent
         return unlockedCodes.Add(code);
     }
 
-    public InterceptedCh02Message EnsureCurrentCh02()
-    {
-        int now = Find.TickManager.TicksGame;
-        if (activeCh02 == null || (activeCh02.Solved && nextInterceptAvailableTick >= 0 && now >= nextInterceptAvailableTick))
-        {
-            activeCh02 = InterceptedCh02Message.Generate(nextInterceptId++);
-            nextInterceptAvailableTick = -1;
-        }
-        return activeCh02;
-    }
-
-    public InterceptedCh02Message ForceGenerateNextCh02(bool applyConcealmentCost)
-    {
-        if (applyConcealmentCost)
-            DrainConcealment(ForceScanConcealmentPenalty);
-
-        activeCh02 = InterceptedCh02Message.Generate(nextInterceptId++);
-        nextInterceptAvailableTick = -1;
-        return activeCh02;
-    }
-
-    public int CompleteActiveCh02(bool byColonist)
-    {
-        if (activeCh02 == null || activeCh02.Solved)
-            return 0;
-
-        int earned = byColonist
-            ? Math.Max(1, (int)Math.Round(activeCh02.RewardIntel * ColonistAutoDecryptRewardMultiplier))
-            : activeCh02.RewardIntel;
-
-        activeCh02.MarkSolved(byColonist);
-        rebelIntel += earned;
-        totalDecryptedCount++;
-        nextInterceptAvailableTick = Find.TickManager.TicksGame + InterceptRefreshCooldownTicks;
-        return earned;
-    }
-
     /// <summary>
     /// Kingdom Radio action: query current logistics manifest. Reveals the real K-XXXX batch key for the active CH-02 intercept.
     /// </summary>
     public bool TryQueryKingdomLogisticsManifest(out string batchRefCode, out bool hasUnsolvedIntercept)
     {
-        InterceptedCh02Message msg = EnsureCurrentCh02();
+        InterceptMessage msg = packets.FindLast(p => p.channel == 2 && !p.Solved && (p.Captured || p.Remaining > 0));
         if (msg != null && !msg.Solved)
         {
             msg.MarkBatchClueRevealed();
@@ -478,8 +431,9 @@ public sealed class LastAutumnRebelIntel : GameComponent
         Scribe_Values.Look(ref rebelIntel, "rebelIntel", 0);
         Scribe_Values.Look(ref totalDecryptedCount, "totalDecryptedCount", 0);
         Scribe_Values.Look(ref nextInterceptId, "nextInterceptId", 1);
-        Scribe_Values.Look(ref nextInterceptAvailableTick, "nextInterceptAvailableTick", -1);
-        Scribe_Deep.Look(ref activeCh02, "activeCh02");
+        Scribe_Values.Look(ref nextSignal, "nextSignal", -1);
+        Scribe_Collections.Look(ref packets, "packets", LookMode.Deep);
+        packets ??= new List<InterceptMessage>();
         Scribe_Collections.Look(ref unlockedCodes, "unlockedCodes", LookMode.Value);
         Scribe_Values.Look(ref kingdomDocsCopied, "kingdomDocsCopied", false);
 

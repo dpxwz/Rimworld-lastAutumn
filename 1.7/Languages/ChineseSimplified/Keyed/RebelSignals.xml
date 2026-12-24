@@ -1,0 +1,116 @@
+<LanguageData>
+  <LastAutumn_Codebook_8100>煤炭车队</LastAutumn_Codebook_8100>
+  <LastAutumn_Codebook_8101>弹药补给</LastAutumn_Codebook_8101>
+  <LastAutumn_Codebook_8102>药品运输</LastAutumn_Codebook_8102>
+  <LastAutumn_Codebook_8103>钢材专列</LastAutumn_Codebook_8103>
+  <LastAutumn_Codebook_8104>燃油罐车</LastAutumn_Codebook_8104>
+  <LastAutumn_Codebook_8105>冬季配给</LastAutumn_Codebook_8105>
+  <LastAutumn_Codebook_8106>锅炉备件</LastAutumn_Codebook_8106>
+  <LastAutumn_Codebook_8107>工程器材</LastAutumn_Codebook_8107>
+  <LastAutumn_Codebook_8108>炮兵换防</LastAutumn_Codebook_8108>
+  <LastAutumn_Codebook_8109>督军调遣</LastAutumn_Codebook_8109>
+  <LastAutumn_Codebook_8110>巡逻改线</LastAutumn_Codebook_8110>
+  <LastAutumn_Codebook_8111>要塞戒严</LastAutumn_Codebook_8111>
+  <LastAutumn_Codebook_8112>军列通行</LastAutumn_Codebook_8112>
+  <LastAutumn_Codebook_8113>哨站增援</LastAutumn_Codebook_8113>
+  <LastAutumn_Codebook_8114>人员复审</LastAutumn_Codebook_8114>
+  <LastAutumn_Codebook_8115>秘密运输</LastAutumn_Codebook_8115>
+  <LastAutumn_Codebook_8116>撤离预案</LastAutumn_Codebook_8116>
+  <LastAutumn_Codebook_8117>销毁卷宗</LastAutumn_Codebook_8117>
+  <LastAutumn_Codebook_8118>工区封锁</LastAutumn_Codebook_8118>
+  <LastAutumn_Codebook_8119>北部仓库</LastAutumn_Codebook_8119>
+  <LastAutumn_Codebook_8120>军用码头</LastAutumn_Codebook_8120>
+  <LastAutumn_Codebook_8121>西部山口</LastAutumn_Codebook_8121>
+  <LastAutumn_Codebook_8122>前沿哨所</LastAutumn_Codebook_8122>
+  <LastAutumn_Codebook_8123>黎明集结</LastAutumn_Codebook_8123>
+  <LastAutumn_Codebook_8124>午夜交接</LastAutumn_Codebook_8124>
+  <LastAutumn_Codebook_8125>待命</LastAutumn_Codebook_8125>
+  <LastAutumn_Codebook_8126>立即执行</LastAutumn_Codebook_8126>
+  <LastAutumn_Codebook_8127>核对封条</LastAutumn_Codebook_8127>
+  <LastAutumn_Codebook_8128>限时送达</LastAutumn_Codebook_8128>
+  <LastAutumn_Codebook_8129>禁止征用</LastAutumn_Codebook_8129>
+  <LastAutumn_Codebook_8130>双人签收</LastAutumn_Codebook_8130>
+  <LastAutumn_Codebook_8131>更换口令</LastAutumn_Codebook_8131>
+  <LastAutumn_Codebook_8132>无线电静默</LastAutumn_Codebook_8132>
+  <LastAutumn_Codebook_8133>加派岗哨</LastAutumn_Codebook_8133>
+  <LastAutumn_Codebook_8134>封存副本</LastAutumn_Codebook_8134>
+  <LastAutumn_Codebook_8135>阅后即焚</LastAutumn_Codebook_8135>
+  <LastAutumn_Codebook_8136>内务署</LastAutumn_Codebook_8136>
+  <LastAutumn_Codebook_8137>督军司令部</LastAutumn_Codebook_8137>
+  <LastAutumn_Codebook_8138>后勤总局</LastAutumn_Codebook_8138>
+  <LastAutumn_Codebook_8139>绝密签批</LastAutumn_Codebook_8139>
+  <LastAutumn_Channel2>物流短波</LastAutumn_Channel2>
+  <LastAutumn_Channel5>督军转轮</LastAutumn_Channel5>
+  <LastAutumn_Channel7>内务黑频</LastAutumn_Channel7>
+  <LastAutumn_Tier2>普通</LastAutumn_Tier2>
+  <LastAutumn_Tier5>加密</LastAutumn_Tier5>
+  <LastAutumn_Tier7>绝密</LastAutumn_Tier7>
+  <LastAutumn_NewSignal>起义军电台发现王国通信活动 · {0}（{1}）。请在 24 小时内录波。</LastAutumn_NewSignal>
+  <LastAutumn_Overview>监听总览</LastAutumn_Overview>
+  <LastAutumn_Desk0>活跃信号</LastAutumn_Desk0>
+  <LastAutumn_Desk1>待破译</LastAutumn_Desk1>
+  <LastAutumn_Desk2>情报档案</LastAutumn_Desk2>
+  <LastAutumn_Desk3>电码本</LastAutumn_Desk3>
+  <LastAutumn_Empty0>频段安静。发现通信时电台会发出提示。</LastAutumn_Empty0>
+  <LastAutumn_Empty1>暂无录波。请先监听活跃信号。</LastAutumn_Empty1>
+  <LastAutumn_Empty2>完成破译的密电将保留在此，最多 20 份。</LastAutumn_Empty2>
+  <LastAutumn_Open0>开始监听</LastAutumn_Open0>
+  <LastAutumn_Open1>继续破译</LastAutumn_Open1>
+  <LastAutumn_Open2>查看档案</LastAutumn_Open2>
+  <LastAutumn_Left>剩余 </LastAutumn_Left>
+  <LastAutumn_Drop>丢弃</LastAutumn_Drop>
+  <LastAutumn_Full>录波已满</LastAutumn_Full>
+  <LastAutumn_ConfirmDrop>永久丢弃这份录波及其破译进度？</LastAutumn_ConfirmDrop>
+  <LastAutumn_ReportTitle>战术情报 · </LastAutumn_ReportTitle>
+  <LastAutumn_Added>电码本新增  </LastAutumn_Added>
+  <LastAutumn_NextWave>下次扫描预计在 </LastAutumn_NextWave>
+  <LastAutumn_BookHelp>归档可收录新词条。双报文中点击已知词条填入选中格。</LastAutumn_BookHelp>
+  <LastAutumn_Brief5>内鬼确认本月轮序为 II - I - III，接入两组跳线。按前三张卡片的箭头拨轮，后两张卡片给出接线标记。</LastAutumn_Brief5>
+  <LastAutumn_Brief7>内务部两份电报出现重复页号。选中 A 或 B 栏，按报文语义试填参考词条。同列配对成功后两格同时亮绿。</LastAutumn_Brief7>
+  <LastAutumn_Badge5>皇家三转轮机 + 跳线盘</LastAutumn_Badge5>
+  <LastAutumn_Badge7>维诺那 · 双密电重用</LastAutumn_Badge7>
+  <LastAutumn_Tape>密</LastAutumn_Tape>
+  <LastAutumn_Bad>无效码</LastAutumn_Bad>
+  <LastAutumn_Offset>疑似跳线错位！</LastAutumn_Offset>
+  <LastAutumn_StepA>步骤 A · 转轮初始位（轮序 II - I - III）</LastAutumn_StepA>
+  <LastAutumn_StepB>步骤 B · 物理跳线盘 (PLUGBOARD)</LastAutumn_StepB>
+  <LastAutumn_Sweep>运行炸弹机筛查 (-4% 隐蔽)</LastAutumn_Sweep>
+  <LastAutumn_Swept>筛查完成。点击候选位，观察电码卡片的绿色指示。</LastAutumn_Swept>
+  <LastAutumn_Wheel>转轮</LastAutumn_Wheel>
+  <LastAutumn_NoSweep>尚未运行筛查。可手动拨轮，或使用炸弹机锁定候选位。</LastAutumn_NoSweep>
+  <LastAutumn_Candidates>炸弹机锚点 [组1=0104] 候选解</LastAutumn_Candidates>
+  <LastAutumn_ClearWires>拔除全部跳线</LastAutumn_ClearWires>
+  <LastAutumn_PlugHelp>按黄色标记依次点击两个数字建立跳线，点击已接插孔即可拔线。</LastAutumn_PlugHelp>
+  <LastAutumn_NoWires>未插线（最多 3 对）</LastAutumn_NoWires>
+  <LastAutumn_Submit5>校验并归档</LastAutumn_Submit5>
+  <LastAutumn_Venona>VENONA 双报文同深叠放面板</LastAutumn_Venona>
+  <LastAutumn_TwinHelp>在任意栏填 4 位电码，匹配后同步显示另一行译文</LastAutumn_TwinHelp>
+  <LastAutumn_Column>列 #</LastAutumn_Column>
+  <LastAutumn_Probe>待试探</LastAutumn_Probe>
+  <LastAutumn_Quick>快速参考高频电码</LastAutumn_Quick>
+  <LastAutumn_Submit7>确认双密电归档</LastAutumn_Submit7>
+  <LastAutumn_Hint5>轮位与跳线</LastAutumn_Hint5>
+  <LastAutumn_Hint7>密电 A</LastAutumn_Hint7>
+  <LastAutumn_Wrong5>仍有电码未还原。请检查轮位及多余跳线。隐蔽值 -2%。</LastAutumn_Wrong5>
+  <LastAutumn_Wrong7>仍有列未完成双重印证。隐蔽值 -2%。</LastAutumn_Wrong7>
+  <LastAutumn_Report0>{2} · {0} · {1}。车队装煤完毕，沿线哨所不得截留燃料。</LastAutumn_Report0>
+  <LastAutumn_Report1>{2} · {0} · {1}。弹药箱按批次分装，交接时复核铅封。</LastAutumn_Report1>
+  <LastAutumn_Report2>{2} · {0} · {1}。药箱移入保温车厢，优先交付前线医院。</LastAutumn_Report2>
+  <LastAutumn_Report3>{2} · {0} · {1}。桥梁抢修钢材已装车，预留一条卸货线。</LastAutumn_Report3>
+  <LastAutumn_Report4>{2} · {0} · {1}。罐车单独编组，沿途严禁明火。</LastAutumn_Report4>
+  <LastAutumn_Report5>{2} · {0} · {1}。按名册分发冬粮，缺额由仓库登记。</LastAutumn_Report5>
+  <LastAutumn_Report6>{2} · {0} · {1}。锅炉阀组随车押运，交由值班技师验收。</LastAutumn_Report6>
+  <LastAutumn_Report7>{2} · {0} · {1}。起重索具优先卸载，留出重车通道。</LastAutumn_Report7>
+  <LastAutumn_Report8>{2} · {0} · {1}。交班前清点炮闩，换防期间由观察哨接警。</LastAutumn_Report8>
+  <LastAutumn_Report9>{2} · {0} · {1}。督军卫队抽调一排，接替沿线护送。</LastAutumn_Report9>
+  <LastAutumn_Report10>{2} · {0} · {1}。巡逻队避开积雪路段，改走背风侧便道。</LastAutumn_Report10>
+  <LastAutumn_Report11>{2} · {0} · {1}。关闭侧门，所有来访人员须由军官领入。</LastAutumn_Report11>
+  <LastAutumn_Report12>{2} · {0} · {1}。清空站台，军列通过前暂停民用调度。</LastAutumn_Report12>
+  <LastAutumn_Report13>{2} · {0} · {1}。增援班携带三日口粮，接替外圈岗哨。</LastAutumn_Report13>
+  <LastAutumn_Report14>{2} · {0} · {1}。复查轮值名册，差异另封上报。</LastAutumn_Report14>
+  <LastAutumn_Report15>{2} · {0} · {1}。货箱隐去发货单位，凭双签回执交接。</LastAutumn_Report15>
+  <LastAutumn_Report16>{2} · {0} · {1}。撤离名单仅交车长，不得在站台宣读。</LastAutumn_Report16>
+  <LastAutumn_Report17>{2} · {0} · {1}。核对移交清册，销毁多余副本。</LastAutumn_Report17>
+  <LastAutumn_Report18>{2} · {0} · {1}。临时收回工牌，暂停外包人员入场。</LastAutumn_Report18>
+  <LastAutumn_Filed>电报已完整归档，全额情报点已入账。</LastAutumn_Filed>
+</LanguageData>
