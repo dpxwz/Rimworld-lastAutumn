@@ -872,7 +872,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
         }
     }
 
-    private static void PreserveSurvivingPawnsForReentry(List<Pawn> pawns, Map map, Faction kingdom)
+    internal static void PreserveSurvivingPawnsForReentry(List<Pawn> pawns, Map map, Faction kingdom)
     {
         for (int i = pawns.Count - 1; i >= 0; i--)
         {
@@ -1604,7 +1604,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
         return results;
     }
 
-    private static int EstimateOverlandMarchTicks(PlanetTile from, PlanetTile to, int curTicksAbs)
+    internal static int EstimateOverlandMarchTicks(PlanetTile from, PlanetTile to, int curTicksAbs)
     {
         using WorldPath path = from.Layer.Pather.FindPath(from, to, null);
         if (!path.Found)
@@ -2280,7 +2280,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
         }
     }
 
-    private static bool CanRespawnPreservedPawn(Pawn pawn, Faction kingdom) =>
+    internal static bool CanRespawnPreservedPawn(Pawn pawn, Faction kingdom) =>
         pawn != null &&
         !pawn.Dead &&
         !pawn.Destroyed &&
@@ -2290,7 +2290,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
         (kingdom == null || pawn.Faction == kingdom) &&
         pawn.GetCaravan() == null;
 
-    private static void RespawnPreservedPawn(Pawn pawn, IntVec3 cell, Map map)
+    internal static void RespawnPreservedPawn(Pawn pawn, IntVec3 cell, Map map)
     {
         if (Find.WorldPawns.Contains(pawn))
             Find.WorldPawns.RemovePawn(pawn);
@@ -2360,7 +2360,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
             ?? LastAutumnDefs.RatkinColonist;
     }
 
-    private static Pawn GenerateArtilleryPawn(PawnKindDef kind, Faction kingdom, PlanetTile tile)
+    internal static Pawn GenerateArtilleryPawn(PawnKindDef kind, Faction kingdom, PlanetTile tile)
     {
         if (kind == null || kingdom == null)
             return null;
@@ -2524,7 +2524,7 @@ public sealed class LordToil_ArtilleryBatteryDefend : LordToil
 // --- High-Altitude Plunging Artillery Shell with Dense Smoke Trail ---
 
 [StaticConstructorOnStartup]
-public sealed class IncomingArtilleryShell : Thing
+public class IncomingArtilleryShell : Thing
 {
     internal const float DefaultStartHeight = 165f;
     internal const float ViewportClearanceCells = 36f;
@@ -2563,9 +2563,9 @@ public sealed class IncomingArtilleryShell : Thing
             new Color(1f, 0.45f, 0.14f, 0.95f));
 
     private int age;
-    private int descentTicks = 50;
-    private float startHeight = DefaultStartHeight;
-    private float lateralOffsetX;
+    protected int descentTicks = 50;
+    protected float startHeight = DefaultStartHeight;
+    protected float lateralOffsetX;
     private bool isIncendiary;
     private ThingDef projectileDef;
     private bool whistlePlayed;
@@ -2726,7 +2726,7 @@ public sealed class IncomingArtilleryShell : Thing
             FleckMaker.ThrowFireGlow(toPos, Map, isIncendiary ? 1.1f : 0.7f);
     }
 
-    private void ImpactAndDestroy()
+    protected virtual void ImpactAndDestroy()
     {
         Map map = Map;
         IntVec3 pos = Position;
@@ -2897,6 +2897,7 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
         if (Find.CurrentMap != map)
             return;
 
+        GameComponent_KingdomRailwayGunBoss.Instance?.DrawWarnings(map);
         GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
         if (manager == null || !manager.HasAnyActiveWave)
             return;
@@ -3031,7 +3032,7 @@ public sealed class MapComponent_CounterBatteryVisuals : MapComponent
         }
     }
 
-    private static IntVec3 PickScatteredCell(Map map, IntVec3 center, float radius)
+    internal static IntVec3 PickScatteredCell(Map map, IntVec3 center, float radius)
     {
         var cells = new List<IntVec3>();
         foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, useCenter: true))
@@ -3224,7 +3225,8 @@ internal static class CounterBatteryPawnPatches
     private static void AppendGunnerInspectString(Pawn __instance, ref string __result)
     {
         GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
-        if (manager == null || !manager.HasAnyActiveWave || !manager.IsRegisteredDedicatedGunner(__instance))
+        if (!(__instance.Map?.Parent is Site_KingdomRailwayGun site && site.Unit.gunners.Contains(__instance)) &&
+            (manager == null || !manager.HasAnyActiveWave || !manager.IsRegisteredDedicatedGunner(__instance)))
             return;
 
         string tag = "LastAutumn_ArtilleryGunnerInspectTag".Translate();
@@ -3236,6 +3238,11 @@ internal static class CounterBatteryPawnPatches
         if (pawn == null)
             return;
 
+        if (Scribe.mode == LoadSaveMode.Inactive && GameComponent_KingdomRailwayGunBoss.Instance is { Active: true } boss)
+        {
+            if (boss.alpha.gunners.Contains(pawn)) boss.CheckDamage(boss.alpha);
+            if (boss.beta.gunners.Contains(pawn)) boss.CheckDamage(boss.beta);
+        }
         GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
         if (manager?.HasAnyActiveWave == true)
             manager.NotifyPawnStateChanged(pawn);

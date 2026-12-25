@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_RG_Alpha>α 霜锤号</LA_RG_Alpha>
+  <LA_RG_Beta>β 冬日审判号</LA_RG_Beta>
+  <LA_RG_Title>王国决战兵器 · 双列车炮</LA_RG_Title>
+  <LA_RG_Start>两条铁道同时出现重炮信号，预计 6 小时后首轮齐射。青线为轻护卫的 α 号，红线为重装的 β 号。方框标示岔道，搜索圈会在远行队接近或敌炮开火时收窄。\n\n让远行队在轨道格开启「铁道埋伏」，或在停站时直接突袭。清场后右键火控台接管，建议携带钢铁和零部件抢修。可用夺来的炮轰击另一列车，首发命中阵地后敌方将转火。\n\n摧毁或重创任一核心、击倒全部炮手或接管列车，均可解除该车威胁。</LA_RG_Start>
+  <LA_RG_Failed>无法部署双炮。请检查是否已有战斗、主基地是否存在及周边陆路是否足够。</LA_RG_Failed>
+  <LA_RG_Moving>行进中</LA_RG_Moving>
+  <LA_RG_Stop>已停驻</LA_RG_Stop>
+  <LA_RG_Controlled>已接管</LA_RG_Controlled>
+  <LA_RG_Disabled>已瘫痪</LA_RG_Disabled>
+  <LA_RG_Ambush>铁道埋伏</LA_RG_Ambush>
+  <LA_RG_AmbushDesc>停止行军并等待列车驶入此格。恢复行军会取消埋伏。</LA_RG_AmbushDesc>
+  <LA_RG_Contact>{0}已接触{1}。现在登车作战吗？</LA_RG_Contact>
+  <LA_RG_Assault>突袭阵地</LA_RG_Assault>
+  <LA_RG_Pass>放行</LA_RG_Pass>
+  <LA_RG_Retaliate>{0}已捕获炮口特征，火力转向我方列车！</LA_RG_Retaliate>
+  <LA_RG_Back>{0}失去列车目标，重新瞄准 143 工程。</LA_RG_Back>
+  <LA_RG_Warning>{0}已标定落弹区，距开火还有 {1}。</LA_RG_Warning>
+  <LA_RG_Kill>{0}停止作战。未被摧毁的核心仍可在清场后抢修并接管。</LA_RG_Kill>
+  <LA_RG_Won>两列王国列车炮均已解除威胁。143 工程不再受其炮火威胁。</LA_RG_Won>
+  <LA_RG_Delayed>白幕仍在持续。清除剩余的敌对列车炮才能结束决战。</LA_RG_Delayed>
+  <LA_RG_Spotting>校射</LA_RG_Spotting>
+  <LA_RG_HE>高爆</LA_RG_HE>
+  <LA_RG_AP>穿甲</LA_RG_AP>
+  <LA_RG_Hit>命中阵地</LA_RG_Hit>
+  <LA_RG_Blocked>顶盖拦截</LA_RG_Blocked>
+  <LA_RG_GunHit>直接命中主炮</LA_RG_GunHit>
+  <LA_RG_TerminalHit>直接命中火控台</LA_RG_TerminalHit>
+  <LA_RG_Miss>脱靶</LA_RG_Miss>
+  <LA_RG_Error>远近 {0} m　左右 {1} m</LA_RG_Error>
+  <LA_RG_Repair>战地抢修（15 钢铁、1 零部件）</LA_RG_Repair>
+  <LA_RG_Capture>接管列车炮火控</LA_RG_Capture>
+  <LA_RG_Clear>先清除王国守军</LA_RG_Clear>
+  <LA_RG_Captured>已接管{0}。可在火控台装定诸元并击发。</LA_RG_Captured>
+  <LA_RG_Open>进入炮兵火控台</LA_RG_Open>
+  <LA_RG_NoCrew>需要可用的双核心、可抵达火控台的清醒殖民者及敌对目标。</LA_RG_NoCrew>
+  <LA_RG_Damaged>另一核心已损坏或摧毁</LA_RG_Damaged>
+  <LA_RG_Need>缺少材料</LA_RG_Need>
+  <LA_RG_Card>标准射表　/　无风 · −20°C</LA_RG_Card>
+  <LA_RG_Fix>声测距离 {0} m　真方位 {1}°</LA_RG_Fix>
+  <LA_RG_Age>定位时间差　{0}</LA_RG_Age>
+  <LA_RG_Speed>均速约 10 km / 5 小时。请估算提前量。</LA_RG_Speed>
+  <LA_RG_Sidings>黄线为铁道，方框为岔道，红点为最近声测位置。</LA_RG_Sidings>
+  <LA_RG_Watch>命中阵地时自动切换视角观战</LA_RG_Watch>
+  <LA_RG_Under>警告 · 已锁定我方阵地</LA_RG_Under>
+  <LA_RG_Home>敌炮目标 · 143 工程</LA_RG_Home>
+  <LA_RG_Cold>药温 {0}°C　初速折损 {1}</LA_RG_Cold>
+  <LA_RG_Crew>炮组 {0} 人　装填效率 {1}</LA_RG_Crew>
+  <LA_RG_Heat>热负荷 {0}%　炮架 {1}°</LA_RG_Heat>
+  <LA_RG_Charge>{0} 号</LA_RG_Charge>
+  <LA_RG_Azimuth>方位角</LA_RG_Azimuth>
+  <LA_RG_Elevation>仰角</LA_RG_Elevation>
+  <LA_RG_Forecast>估算射程 {0} m　横风 {1} m\n右旋 {2}°　飞行 {3} 秒（1×）</LA_RG_Forecast>
+  <LA_RG_Adjust>查看上一发微调参考</LA_RG_Adjust>
+  <LA_RG_Hint>偏差正值为远弹、右偏。高角穿甲弹有额外威力。</LA_RG_Hint>
+  <LA_RG_Busy>炮组正在转向 / 装填</LA_RG_Busy>
+  <LA_RG_Cool>过热 · 等待冷却</LA_RG_Cool>
+  <LA_RG_Fire>装填并击发</LA_RG_Fire>
+  <LA_RG_Columns>仰角　 射程 m　  时间 s　 右偏　  m/0.1°</LA_RG_Columns>
+  <LA_RG_Reports>弹着声测记录</LA_RG_Reports>
+  <LA_RG_Order>皇室索取 143 工程控制权</LA_RG_Order>
+  <LA_RG_Demand>皇室要求在 48 小时内移交 143 工程。接受将结束本局游戏。拒绝或逾期不答复将使王国永久敌对，白幕第 24 天将迎来双列车炮。若能量塔仍受远程控制，请尽快解除锁定。</LA_RG_Demand>
+  <LA_RG_Refuse>拒绝交权，迎战王国</LA_RG_Refuse>
+  <LA_RG_GiveUp>接受交权（结束游戏）</LA_RG_GiveUp>
+  <LA_RG_Confirm>所有殖民者将移交王国，本局游戏将立即结束。确定交权吗？</LA_RG_Confirm>
+  <LA_RG_Lost>皇室已接管 143 工程。你的指挥权到此为止。</LA_RG_Lost>
+  <LA_RG_Defied>143 工程拒绝交权。王国已永久敌对。</LA_RG_Defied>
+  <LA_RG_DebugStart>第五章 Boss · 触发王国双列车炮（王国转敌对）</LA_RG_DebugStart>
+  <LA_RG_DebugMenu>第五章 · 双列车炮测试…</LA_RG_DebugMenu>
+  <LA_RG_DebugTake>截停并接管 α（补充测试炮手）</LA_RG_DebugTake>
+  <LA_RG_DebugWind>显示真实风场与 α → β 真诸元</LA_RG_DebugWind>
+  <LA_RG_DebugHit>α → β 必中穿甲校验弹</LA_RG_DebugHit>
+  <LA_RG_DebugWarn>快进至反炮兵预告</LA_RG_DebugWarn>
+  <LA_RG_DebugFire>立即执行敌方齐射</LA_RG_DebugFire>
+</LanguageData>

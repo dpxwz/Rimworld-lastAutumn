@@ -140,6 +140,28 @@ internal static class LastAutumnDebugActions
         });
         yield return project144Menu;
 
+        yield return new DebugActionNode("LastAutumn_RailwayBoss")
+        {
+            category = Category, displayPriority = IncidentDisplayPriority - 9,
+            labelGetter = () => "LA_RG_DebugStart".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => GameComponent_KingdomRailwayGunBoss.Instance.Start(
+                GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap()), true)
+        };
+        var railway = new DebugActionNode("Chapter 5 Railway Guns...")
+        {
+            category = Category, displayPriority = IncidentDisplayPriority - 10,
+            labelGetter = () => "LA_RG_DebugMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        foreach (string test in new[] { "Take", "Wind", "Hit", "Warn", "Fire" })
+            railway.AddChild(new DebugActionNode("Railway " + test)
+            {
+                labelGetter = () => ("LA_RG_Debug" + test).Translate(),
+                action = () => GameComponent_KingdomRailwayGunBoss.Instance.DebugTest(test)
+            });
+        yield return railway;
+
         // Direct one-click button to trigger Kingdom Counter-Battery Ops (K-E1).
         yield return new DebugActionNode("LastAutumn_TriggerCounterBatteryOps")
         {

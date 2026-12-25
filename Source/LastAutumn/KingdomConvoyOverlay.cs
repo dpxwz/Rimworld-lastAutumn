@@ -18,6 +18,9 @@ internal static class ConvoyAmbushCommand
     {
         foreach (Gizmo gizmo in gizmos)
             yield return gizmo;
+        if (__instance.IsPlayerControlled && Find.WorldSelector.SingleSelectedObject == __instance &&
+            GameComponent_KingdomRailwayGunBoss.Instance?.AmbushCommand(__instance) is { } rail)
+            yield return rail;
         if (!__instance.IsPlayerControlled || Find.WorldSelector.SingleSelectedObject != __instance ||
             QuestPart_KingdomConvoy.Active is not { } convoy || __instance.Tile.Layer != convoy.Position.Layer)
             yield break;
@@ -54,6 +57,8 @@ public sealed class KingdomConvoyOverlay : WorldComponent
 
     public override void WorldComponentUpdate()
     {
+        if (Current.ProgramState == ProgramState.Playing && WorldRendererUtility.WorldSelected)
+            DrawRailways(false);
         if (Visible is not { } convoy)
             return;
 
@@ -99,6 +104,9 @@ public sealed class KingdomConvoyOverlay : WorldComponent
 
     public override void WorldComponentOnGUI()
     {
+        if (Event.current.type == EventType.Repaint && Current.ProgramState == ProgramState.Playing &&
+            WorldRendererUtility.WorldSelected)
+            DrawRailways(true);
         if (Event.current.type != EventType.Repaint || Visible is not { } convoy)
             return;
         bool seen = convoy.Radius == 0;
@@ -108,6 +116,35 @@ public sealed class KingdomConvoyOverlay : WorldComponent
         {
             string age = (Find.TickManager.TicksGame - convoy.fixTick).ToStringTicksToPeriod();
             Label(convoy.fix, "LastAutumn_ConvoyFix".Translate(age), Cyan, 12f);
+        }
+    }
+
+    private Material alphaLine, betaLine;
+
+    private void DrawRailways(bool labels)
+    {
+        if (GameComponent_KingdomRailwayGunBoss.Instance is not { Active: true } boss)
+            return;
+        foreach (var train in boss.Trains)
+        {
+            if (!train.Hostile || !train.Tile.Layer.IsSelected)
+                continue;
+            Color color = train.beta ? Red : Cyan;
+            if (labels)
+            {
+                string status = train.Moving ? "LA_RG_Moving".Translate() : train.Countdown;
+                Label(train.Fix, train.Name + " · " + status, color, -26);
+                continue;
+            }
+            Material line = train.beta ? betaLine ??= Line(Red) : alphaLine ??= Line(Cyan);
+            for (int i = 1; i < train.route.Count; i++)
+                GenDraw.DrawWorldLineBetween(Point(train.route[i - 1]), Point(train.route[i]), line, 2);
+            foreach (int i in train.sidings)
+                Outline(train.route[i], line);
+            if (train.radius == 0)
+                Outline(train.Tile, sighting ??= Line(Amber));
+            else
+                GenDraw.DrawWorldRadiusRing(train.Fix, train.radius, line);
         }
     }
 

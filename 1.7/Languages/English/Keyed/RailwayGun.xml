@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_RG_Alpha>α Frosthammer</LA_RG_Alpha>
+  <LA_RG_Beta>β Winter Judgment</LA_RG_Beta>
+  <LA_RG_Title>Kingdom siege • Twin railway guns</LA_RG_Title>
+  <LA_RG_Start>Two railway guns have been detected. The first salvo is due in six hours. Cyan tracks mark the lightly guarded α, red tracks the armoured β. Squares mark sidings. Approach the tracks or watch for muzzle flashes to narrow the search.\n\nSet a railway ambush on a track tile, or raid a stopped train. Clear the guards and right-click the terminal to take control. Bring steel and components for repairs. Hitting the opposing position will draw return fire.\n\nDisable either core, incapacitate all gunners or capture the train to silence it.</LA_RG_Start>
+  <LA_RG_Failed>Cannot deploy the guns. Check for an existing battle, a home base and sufficient accessible land.</LA_RG_Failed>
+  <LA_RG_Moving>Moving</LA_RG_Moving>
+  <LA_RG_Stop>Stationary</LA_RG_Stop>
+  <LA_RG_Controlled>Captured</LA_RG_Controlled>
+  <LA_RG_Disabled>Disabled</LA_RG_Disabled>
+  <LA_RG_Ambush>Railway ambush</LA_RG_Ambush>
+  <LA_RG_AmbushDesc>Stop and wait to intercept a train on this tile. Moving cancels the ambush.</LA_RG_AmbushDesc>
+  <LA_RG_Contact>{0} has intercepted {1}. Board the train now?</LA_RG_Contact>
+  <LA_RG_Assault>Storm the position</LA_RG_Assault>
+  <LA_RG_Pass>Let it pass</LA_RG_Pass>
+  <LA_RG_Retaliate>{0} has located our gun and is returning fire!</LA_RG_Retaliate>
+  <LA_RG_Back>{0} has lost its target and is aiming at Project 143 again.</LA_RG_Back>
+  <LA_RG_Warning>{0} has ranged the marked area. Firing in {1}.</LA_RG_Warning>
+  <LA_RG_Kill>{0} has fallen silent. Surviving systems can be repaired and captured once the area is clear.</LA_RG_Kill>
+  <LA_RG_Won>Both railway guns have been silenced. Project 143 is safe from their fire.</LA_RG_Won>
+  <LA_RG_Delayed>The whiteout continues. Silence the remaining hostile railway guns to end the battle.</LA_RG_Delayed>
+  <LA_RG_Spotting>Spotting</LA_RG_Spotting>
+  <LA_RG_HE>HE</LA_RG_HE>
+  <LA_RG_AP>AP</LA_RG_AP>
+  <LA_RG_Hit>On site</LA_RG_Hit>
+  <LA_RG_Blocked>Stopped by roof</LA_RG_Blocked>
+  <LA_RG_GunHit>Direct hit on gun</LA_RG_GunHit>
+  <LA_RG_TerminalHit>Fire control hit</LA_RG_TerminalHit>
+  <LA_RG_Miss>Miss</LA_RG_Miss>
+  <LA_RG_Error>Range {0} m   Right {1} m</LA_RG_Error>
+  <LA_RG_Repair>Field repair (15 steel, 1 component)</LA_RG_Repair>
+  <LA_RG_Capture>Seize fire control</LA_RG_Capture>
+  <LA_RG_Clear>Clear the Kingdom defenders first</LA_RG_Clear>
+  <LA_RG_Captured>{0} captured. Set the firing data at its terminal.</LA_RG_Captured>
+  <LA_RG_Open>Artillery fire control</LA_RG_Open>
+  <LA_RG_NoCrew>Requires intact systems, an awake operator able to reach the terminal and a hostile target.</LA_RG_NoCrew>
+  <LA_RG_Damaged>A core is damaged or destroyed</LA_RG_Damaged>
+  <LA_RG_Need>Missing materials</LA_RG_Need>
+  <LA_RG_Card>Range table   /   calm · −20°C</LA_RG_Card>
+  <LA_RG_Fix>Sound fix   {0} m   •   {1}° true</LA_RG_Fix>
+  <LA_RG_Age>Age of fix   {0}</LA_RG_Age>
+  <LA_RG_Speed>About 10 km per 5 hours. Allow for movement.</LA_RG_Speed>
+  <LA_RG_Sidings>Amber track • square sidings • red sound fix</LA_RG_Sidings>
+  <LA_RG_Watch>Jump to the target on impact</LA_RG_Watch>
+  <LA_RG_Under>Targeting our gun</LA_RG_Under>
+  <LA_RG_Home>Targeting Project 143</LA_RG_Home>
+  <LA_RG_Cold>Charge {0}°C   Velocity loss {1}</LA_RG_Cold>
+  <LA_RG_Crew>Crew {0}   Load rate {1}</LA_RG_Crew>
+  <LA_RG_Heat>Heat {0}%   Traverse {1}°</LA_RG_Heat>
+  <LA_RG_Charge>C{0}</LA_RG_Charge>
+  <LA_RG_Azimuth>Azimuth</LA_RG_Azimuth>
+  <LA_RG_Elevation>Elevation</LA_RG_Elevation>
+  <LA_RG_Forecast>Est. {0} m   Crosswind {1} m\nDrift {2}° right   Flight {3} s (1×)</LA_RG_Forecast>
+  <LA_RG_Adjust>Show last shot correction</LA_RG_Adjust>
+  <LA_RG_Hint>Positive = long or right. High-angle AP hits harder.</LA_RG_Hint>
+  <LA_RG_Busy>Traversing / loading</LA_RG_Busy>
+  <LA_RG_Cool>Overheated • cooling</LA_RG_Cool>
+  <LA_RG_Fire>Load and fire</LA_RG_Fire>
+  <LA_RG_Columns>Elev.      Range m    Time s     Drift      m/0.1°</LA_RG_Columns>
+  <LA_RG_Reports>Impact reports</LA_RG_Reports>
+  <LA_RG_Order>Royal demand for Project 143</LA_RG_Order>
+  <LA_RG_Demand>The Crown demands control within 48 hours. Surrender ends the game. Refusal or silence makes the Kingdom permanently hostile and brings two railway guns on day 24 of the whiteout. Disable any remaining tower remote control.</LA_RG_Demand>
+  <LA_RG_Refuse>Refuse and face the Kingdom</LA_RG_Refuse>
+  <LA_RG_GiveUp>Surrender (end game)</LA_RG_GiveUp>
+  <LA_RG_Confirm>All colonists will be handed over to the Kingdom and the game will end immediately. Surrender?</LA_RG_Confirm>
+  <LA_RG_Lost>The Crown has taken over Project 143. Your command has ended.</LA_RG_Lost>
+  <LA_RG_Defied>Project 143 has defied the Crown. The Kingdom is now permanently hostile.</LA_RG_Defied>
+  <LA_RG_DebugStart>Ch5 Boss • Start twin railway guns (Kingdom turns hostile)</LA_RG_DebugStart>
+  <LA_RG_DebugMenu>Ch5 • Railway gun tests…</LA_RG_DebugMenu>
+  <LA_RG_DebugTake>Capture α and add test crew if needed</LA_RG_DebugTake>
+  <LA_RG_DebugWind>Show true wind and α → β solution</LA_RG_DebugWind>
+  <LA_RG_DebugHit>Guaranteed α → β AP round</LA_RG_DebugHit>
+  <LA_RG_DebugWarn>Advance to barrage warning</LA_RG_DebugWarn>
+  <LA_RG_DebugFire>Fire enemy salvo now</LA_RG_DebugFire>
+</LanguageData>

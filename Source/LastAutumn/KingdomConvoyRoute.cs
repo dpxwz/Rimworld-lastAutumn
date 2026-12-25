@@ -7,6 +7,9 @@ namespace LastAutumn;
 
 internal static class KingdomConvoyRoute
 {
+    internal static bool CanUseTile(PlanetTile tile) =>
+        !Find.World.Impassable(tile) && !tile.Tile.WaterCovered && !Find.WorldObjects.AnyMapParentAt(tile);
+
     internal const int OuterRadius = 30;
     internal const int PassRadius = 10;
     private const int TicksPerMove = 1500;
@@ -25,8 +28,7 @@ internal static class KingdomConvoyRoute
         {
             if (depth > OuterRadius + 1)
                 return true;
-            if (depth > 0 && !Find.World.Impassable(tile) && !tile.Tile.WaterCovered &&
-                !Find.WorldObjects.AnyMapParentAt(tile))
+            if (depth > 0 && CanUseTile(tile))
             {
                 radius.Add(tile, depth);
                 if (depth <= PassRadius)

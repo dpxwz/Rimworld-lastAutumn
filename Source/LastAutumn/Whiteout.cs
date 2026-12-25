@@ -65,6 +65,58 @@ public sealed class GameCondition_Whiteout : GameCondition
         0.42f);
 
     private bool watchingPawns;
+    private bool royalDemandSent;
+    private bool battleScheduled;
+    private int retryBattle;
+
+    private void TickRailwayBattle()
+    {
+        if (Permanent || !SingleMap.IsPlayerHome) return;
+        var campaign = Current.Game.GetComponent<LastAutumnCampaign>();
+        if (!campaign.Chapter5WhiteoutTriggered || campaign.CurrentChapter?.number != 5 ||
+            SingleMap != GameComponent_KingdomCounterBattery.ResolveHomeTargetMap()) return;
+        var boss = GameComponent_KingdomRailwayGunBoss.Instance;
+        if (!battleScheduled)
+        {
+            battleScheduled = true;
+            kingdomEnemy = LastAutumnCampaign.KingdomIsHostile;
+            nonAlly = !kingdomEnemy && !LastAutumnCampaign.KingdomIsAlly;
+            if (kingdomEnemy) campaign.LockKingdomPermanentlyHostileToPlayer();
+            if (!LastAutumnCampaign.RebelsAreHostile &&
+                (!kingdomEnemy || campaign.EffectiveProject144EndgameTrack != Project144EndgameTrack.Rebel))
+                campaign.LockRebelsPermanentlyHostileToPlayer();
+        }
+        if (nonAlly && !royalDemandSent && TicksPassed >= 6 * GenDate.TicksPerDay)
+        {
+            royalDemandSent = true;
+            if (!LastAutumnCampaign.KingdomIsHostile) ChoiceLetter_RailwayDemand.Send(SingleMap);
+        }
+        if (nonAlly && royalDemandSent && LastAutumnCampaign.KingdomIsHostile)
+            kingdomEnemy = true;
+        if (!kingdomEnemy || TicksPassed < RailwayTuning.StartDay * GenDate.TicksPerDay ||
+            Find.Storyteller.difficulty.threatScale <= 0) return;
+        if (boss.alpha == null && TicksPassed >= retryBattle)
+        {
+            retryBattle = TicksPassed + GenDate.TicksPerDay;
+            boss.Start(SingleMap, false);
+        }
+        if (TicksPassed < RailwayTuning.EndDay * GenDate.TicksPerDay) return;
+        if (!boss.Active)
+        {
+            if (boss.delayed) TicksLeft = 0;
+            return;
+        }
+        if (!boss.delayed)
+        {
+            boss.delayed = true;
+            Find.LetterStack.ReceiveLetter("LA_RG_Title".Translate(), "LA_RG_Delayed".Translate(),
+                LetterDefOf.ThreatBig, SingleMap.Parent);
+        }
+        // Keep the original weather and exposure state. End on the first tick after both threats cease.
+        TicksLeft = GenDate.TicksPerHour;
+    }
+
+    private bool kingdomEnemy, nonAlly;
     private bool roofCollapseWarningSent;
     private int roofCollapseNoticeTick = -1;
     private int lastRoofCollapseTick = -1;
@@ -100,6 +152,8 @@ public sealed class GameCondition_Whiteout : GameCondition
         if (SingleMap == null)
             return;
 
+        TickRailwayBattle();
+
         // RimWorld restores saved conditions without calling Init again.
         if (!watchingPawns)
             WatchPawns();
@@ -113,6 +167,11 @@ public sealed class GameCondition_Whiteout : GameCondition
     public override void ExposeData()
     {
         base.ExposeData();
+        Scribe_Values.Look(ref battleScheduled, "battleScheduled");
+        Scribe_Values.Look(ref kingdomEnemy, "kingdomEnemy");
+        Scribe_Values.Look(ref nonAlly, "nonAlly");
+        Scribe_Values.Look(ref royalDemandSent, "royalDemandSent");
+        Scribe_Values.Look(ref retryBattle, "retryBattle");
         Scribe_Values.Look(ref roofCollapseWarningSent, "roofCollapseWarningSent", false);
         Scribe_Values.Look(ref roofCollapseNoticeTick, "roofCollapseNoticeTick", -1);
         Scribe_Values.Look(ref lastRoofCollapseTick, "lastRoofCollapseTick", -1);

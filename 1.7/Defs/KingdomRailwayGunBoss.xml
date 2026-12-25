@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RoofDef>
+    <defName>LastAutumn_RailwayArmor</defName>
+    <label>armoured carriage roof</label>
+    <isThickRoof>true</isThickRoof>
+    <filthLeaving>Filth_RubbleBuilding</filthLeaving>
+    <soundPunchThrough>PunchThroughRoofMetal</soundPunchThrough>
+  </RoofDef>
+
+  <ThingDef Abstract="True" Name="LastAutumn_RailwayCore" ParentName="BuildingBase">
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.75</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <neverBuildable>true</neverBuildable>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_RailwayCore">
+    <defName>LastAutumn_KingdomRailwayGun</defName>
+    <label>Kingdom railway gun</label>
+    <description>A siege gun mounted on a reinforced railway chassis. Disable the gun or its command terminal to stop the bombardment.</description>
+    <thingClass>LastAutumn.Building_KingdomRailwayGun</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Building/LastAutumn/KingdomRailwayGun</texPath>
+      <drawSize>(17,5)</drawSize>
+    </graphicData>
+    <drawerType>RealtimeOnly</drawerType>
+    <size>(17,5)</size>
+    <statBases>
+      <MaxHitPoints>2400</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_RailwayCore">
+    <defName>LastAutumn_KingdomRailwayGunArmored</defName>
+    <label>armoured Kingdom railway gun</label>
+    <description>A siege gun mounted on a reinforced railway chassis. Disable the gun or its command terminal to stop the bombardment.</description>
+    <thingClass>LastAutumn.Building_KingdomRailwayGun</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Building/LastAutumn/KingdomRailwayGun</texPath>
+      <drawSize>(17,5)</drawSize>
+    </graphicData>
+    <drawerType>RealtimeOnly</drawerType>
+    <size>(17,5)</size>
+    <statBases>
+      <MaxHitPoints>4500</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_RailwayCore">
+    <defName>LastAutumn_RailwayGunCommandTerminal</defName>
+    <label>railway gun fire control</label>
+    <description>Clear the train and order a colonist to take control. Both systems must be above 25% integrity.</description>
+    <thingClass>LastAutumn.Building_RailwayGunCommandTerminal</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/LastAutumn/RailwayGunCommandTerminal/RailwayGunCommandTerminal</texPath>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/LastAutumn/RailwayGunCommandTerminal/RailwayGunCommandTerminal_MenuIcon</uiIconPath>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="LastAutumn_RailwayCore">
+    <defName>LastAutumn_RailwayGunCommandTerminalArmored</defName>
+    <label>armoured railway gun fire control</label>
+    <description>Clear the train and order a colonist to take control. Both systems must be above 25% integrity.</description>
+    <thingClass>LastAutumn.Building_RailwayGunCommandTerminal</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/LastAutumn/RailwayGunCommandTerminal/RailwayGunCommandTerminal</texPath>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/LastAutumn/RailwayGunCommandTerminal/RailwayGunCommandTerminal_MenuIcon</uiIconPath>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>1800</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>LastAutumn_RailwayIncoming</defName>
+    <label>incoming railway shell</label>
+    <thingClass>LastAutumn.RailwayGunIncomingShell</thingClass>
+    <category>Ethereal</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <WorldObjectDef ParentName="Site">
+    <defName>LastAutumn_RailwayGunSite</defName>
+    <label>railway gun position</label>
+    <worldObjectClass>LastAutumn.Site_KingdomRailwayGun</worldObjectClass>
+    <mapGenerator>LastAutumn_RailwayGunMap</mapGenerator>
+  </WorldObjectDef>
+  <SitePartDef>
+    <defName>LastAutumn_RailwayGunPart</defName>
+    <label>Kingdom railway gun</label>
+    <description>A stationary railway battery. Silence its gun or take over its fire control terminal.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Turrets</expandingIconTexture>
+    <considerEnteringAsAttack>true</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+  </SitePartDef>
+  <MapGeneratorDef ParentName="MapCommonBase">
+    <defName>LastAutumn_RailwayGunMap</defName>
+    <genSteps>
+      <li>RocksFromGrid_NoMinerals</li>
+      <li>LastAutumn_RailwayGunLayout</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <GenStepDef>
+    <defName>LastAutumn_RailwayGunLayout</defName>
+    <order>400</order>
+    <genStep Class="LastAutumn.GenStep_KingdomRailwayGun"/>
+  </GenStepDef>
+
+  <JobDef>
+    <defName>LastAutumn_RailwayFire</defName>
+    <driverClass>LastAutumn.JobDriver_RailwayGun</driverClass>
+    <reportString>operating railway gun.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>LastAutumn_RailwayCapture</defName>
+    <driverClass>LastAutumn.JobDriver_RailwayGun</driverClass>
+    <reportString>taking over fire control.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>LastAutumn_RailwayRepair</defName>
+    <driverClass>LastAutumn.JobDriver_RailwayGun</driverClass>
+    <reportString>repairing railway equipment.</reportString>
+  </JobDef>
+  <LetterDef>
+    <defName>LastAutumn_RailwayDemand</defName>
+    <color>(255,155,90)</color>
+    <flashColor>(255,195,95)</flashColor>
+    <flashInterval>80</flashInterval>
+    <bounce>true</bounce>
+    <arriveSound>LetterArrive_BadUrgent</arriveSound>
+    <letterClass>LastAutumn.ChoiceLetter_RailwayDemand</letterClass>
+  </LetterDef>
+</Defs>
