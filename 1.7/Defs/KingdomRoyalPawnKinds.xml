@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chapter 5 王室人物与皇室护卫 PawnKindDef（均挂 LastAutumn.QuestOnlyPawnKind，不进入随机生成与普通袭击池；数值与技能范围为占位值）。 -->
+<Defs>
+  <!-- 鼠族君主（M1 霜貂大礼服大衣 + 霜貂绒边皇冠） -->
+  <PawnKindDef ParentName="RKBasePawnKind">
+    <defName>LastAutumn_RoyalMonarch</defName>
+    <label>Ratkin Kingdom monarch</label>
+    <!-- Placeholder combatPower, age, resistance, and skill ranges -->
+    <combatPower>45</combatPower>
+    <isFighter>false</isFighter>
+    <factionLeader>true</factionLeader>
+    <canBeScattered>false</canBeScattered>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <minGenerationAge>28</minGenerationAge>
+    <maxGenerationAge>45</maxGenerationAge>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <itemQuality>Excellent</itemQuality>
+    <initialResistanceRange>25~40</initialResistanceRange>
+    <initialWillRange>15~25</initialWillRange>
+    <!-- Lock both childhood and adulthood to RatkinNoble; exclude RatkinPriest (prevents rolling Ratkin_Sister). -->
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinNoble</li>
+        </categories>
+        <exclude>
+          <li>RatkinPriest</li>
+        </exclude>
+      </li>
+    </backstoryFiltersOverride>
+    <disallowedTraits>
+      <li>Nudist</li>
+      <li>Ascetic</li>
+      <li>Pyromaniac</li>
+    </disallowedTraits>
+    <gearHealthRange>
+      <min>0.95</min>
+      <max>1.0</max>
+    </gearHealthRange>
+    <apparelRequired>
+      <li>LastAutumn_RoyalMonarchGreatcoat</li>
+      <li>LastAutumn_RoyalMonarchCrown</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>5000</min>
+      <max>9000</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>LastAutumn_RoyalMonarch</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <weaponMoney>
+      <min>0</min>
+      <max>0</max>
+    </weaponMoney>
+    <weaponTags Inherit="False" />
+    <skills>
+      <li>
+        <skill>Social</skill>
+        <range>10~16</range>
+      </li>
+      <li>
+        <skill>Intellectual</skill>
+        <range>8~14</range>
+      </li>
+    </skills>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind" />
+    </modExtensions>
+  </PawnKindDef>
+
+  <!-- 鼠族王储（R1 宫廷冬装斗篷裙袍 + 毛边宫廷小礼帽） -->
+  <PawnKindDef ParentName="RKBasePawnKind">
+    <defName>LastAutumn_RoyalHeir</defName>
+    <label>Ratkin royal heir</label>
+    <!-- Placeholder combatPower, age, resistance, and skill ranges -->
+    <combatPower>40</combatPower>
+    <isFighter>false</isFighter>
+    <canBeScattered>false</canBeScattered>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <minGenerationAge>16</minGenerationAge>
+    <maxGenerationAge>24</maxGenerationAge>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <itemQuality>Excellent</itemQuality>
+    <initialResistanceRange>20~35</initialResistanceRange>
+    <initialWillRange>12~20</initialWillRange>
+    <!-- Lock both childhood and adulthood to RatkinNoble; exclude RatkinPriest (prevents rolling Ratkin_Sister). -->
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinNoble</li>
+        </categories>
+        <exclude>
+          <li>RatkinPriest</li>
+        </exclude>
+      </li>
+    </backstoryFiltersOverride>
+    <disallowedTraits>
+      <li>Nudist</li>
+      <li>Ascetic</li>
+      <li>Pyromaniac</li>
+    </disallowedTraits>
+    <gearHealthRange>
+      <min>0.95</min>
+      <max>1.0</max>
+    </gearHealthRange>
+    <apparelRequired>
+      <li>LastAutumn_RoyalCourtMantle</li>
+      <li>LastAutumn_RoyalCourtPillboxHat</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>4000</min>
+      <max>7500</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>LastAutumn_RoyalHeir</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <weaponMoney>
+      <min>0</min>
+      <max>0</max>
+    </weaponMoney>
+    <weaponTags Inherit="False" />
+    <skills>
+      <li>
+        <skill>Social</skill>
+        <range>8~14</range>
+      </li>
+      <li>
+        <skill>Artistic</skill>
+        <range>6~12</range>
+      </li>
+      <li>
+        <skill>Intellectual</skill>
+        <range>6~12</range>
+      </li>
+    </skills>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind" />
+    </modExtensions>
+  </PawnKindDef>
+
+  <!-- 皇室护卫（G1 白霜胸甲近卫大衣 + 白霜禁卫羽饰金脊盔 + 督军保暖内衬） -->
+  <PawnKindDef ParentName="RKCombatantBase">
+    <defName>LastAutumn_RoyalGuard</defName>
+    <label>Ratkin royal guard</label>
+    <!-- Placeholder combatPower, age, resistance, and skill ranges -->
+    <combatPower>150</combatPower>
+    <isFighter>true</isFighter>
+    <canBeScattered>false</canBeScattered>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <minGenerationAge>20</minGenerationAge>
+    <maxGenerationAge>35</maxGenerationAge>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <itemQuality>Excellent</itemQuality>
+    <initialResistanceRange>20~32</initialResistanceRange>
+    <initialWillRange>12~18</initialWillRange>
+    <!-- Hard guarantee: capable of Violent work, combat/knight backstories only, no pacifist or anti-combat traits. -->
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>RatkinKnight</li>
+          <li>RatkinKnightCommander</li>
+          <li>RatkinEliteDefender</li>
+          <li>RatkinSoldier</li>
+          <li>RatkinCombatant</li>
+          <li>RatkinViolence</li>
+        </categories>
+        <exclude>
+          <li>RatkinNonViolence</li>
+        </exclude>
+      </li>
+    </backstoryFiltersOverride>
+    <disallowedTraits>
+      <li>Wimp</li>
+      <li>Brawler</li>
+      <li>Nudist</li>
+      <li>Pyromaniac</li>
+    </disallowedTraits>
+    <gearHealthRange>
+      <min>0.9</min>
+      <max>1.0</max>
+    </gearHealthRange>
+    <apparelRequired>
+      <li>LastAutumn_KingdomCommissarUnderlayer</li>
+      <li>LastAutumn_RoyalFrostguardCoat</li>
+      <li>LastAutumn_RoyalFrostguardHelmet</li>
+    </apparelRequired>
+    <apparelMoney>
+      <min>5000</min>
+      <max>8500</max>
+    </apparelMoney>
+    <apparelTags>
+      <li>LastAutumn_RoyalGuard</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <weaponMoney>
+      <min>2200</min>
+      <max>5000</max>
+    </weaponMoney>
+    <weaponTags>
+      <li>RK_Rifle</li>
+      <li>RK_4TierWeapon</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>11~16</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>9~14</range>
+      </li>
+    </skills>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind" />
+    </modExtensions>
+  </PawnKindDef>
+</Defs>
