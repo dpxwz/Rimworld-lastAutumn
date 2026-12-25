@@ -1158,6 +1158,10 @@ internal static class SnowpiercerUtility
 
         if (map.weatherManager.curWeather != LastAutumnDefs.LastAutumn_Whiteout)
             map.weatherManager.TransitionTo(LastAutumnDefs.LastAutumn_Whiteout);
+
+        // The storm is already underway when the caravan arrives at either site.
+        map.weatherManager.curWeatherAge = Math.Max(map.weatherManager.curWeatherAge, (int)WeatherManager.TransitionTicks);
+        map.GetComponent<MapComponent_WhiteoutVisuals>()?.SkipArrivalSweep();
     }
 
     internal static void ApplyHandWarmerWarmth(Pawn pawn)

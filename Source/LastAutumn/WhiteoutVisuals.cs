@@ -120,15 +120,20 @@ public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
         Scribe_Values.Look(ref arrivalSweepElapsed, "whiteoutArrivalSweepElapsed", 0);
     }
 
+    internal void SkipArrivalSweep()
+    {
+        arrivalSweepActive = false;
+        arrivalSweepComplete = true;
+        smoothedWallActive = 0f;
+        wallFrontX = -9999f;
+        wallDirection = 1f;
+    }
+
     public void StartArrivalSweep()
     {
         if (!LastAutumnMod.Settings.whiteoutSnowWallTransition)
         {
-            arrivalSweepActive = false;
-            arrivalSweepComplete = true;
-            smoothedWallActive = 0f;
-            wallFrontX = -9999f;
-            wallDirection = 1f;
+            SkipArrivalSweep();
             return;
         }
 
@@ -449,11 +454,7 @@ public sealed partial class MapComponent_WhiteoutVisuals : MapComponent
     {
         if (!LastAutumnMod.Settings.whiteoutSnowWallTransition)
         {
-            arrivalSweepActive = false;
-            arrivalSweepComplete = true;
-            smoothedWallActive = 0f;
-            wallFrontX = -9999f;
-            wallDirection = 1f;
+            SkipArrivalSweep();
             return;
         }
 
