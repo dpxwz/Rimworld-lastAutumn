@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chapter 5 王室与皇室护卫专属服饰（M1 君主大衣+皇冠、R1 宫廷斗篷+小礼帽、G1 白霜近卫大衣+羽饰盔）。当前数值与市场价均为占位值，待平衡阶段统一调参。 -->
+<!-- Chapter 5 王室与皇室护卫专属服饰（M1 君主大衣+皇冠、R1 宫廷斗篷+小礼帽、G1 白霜近卫大衣+羽饰盔），统一挂在 NewRatkinPlus 鼠族贵族衣物科技（RK_Research_NobleApparel）下。 -->
 <Defs>
   <!-- ==================== M1：鼠族君主（Monarch） ==================== -->
-  <ThingDef ParentName="RK_ApparelBase">
+  <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RoyalMonarchGreatcoat</defName>
     <label>imperial ermine greatcoat</label>
-    <description>A floor-length midnight-navy winter greatcoat worn by the Ratkin Kingdom monarch, draped in a snowy-white ermine fur mantle with a crimson royal cape, ceremonial sash, and gilded regalia.</description>
+    <description>A floor-length midnight-navy winter greatcoat worn by the Ratkin Kingdom monarch, draped in a snowy-white ermine fur mantle with a crimson royal cape, ceremonial sash, and gilded regalia. Tailored with thick insulated lining for extreme polar freezes.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ApparelNoble</li>
@@ -19,22 +19,38 @@
     <colorGenerator Class="ColorGenerator_Single">
       <color>(1, 1, 1)</color>
     </colorGenerator>
-    <!-- Placeholder stats -->
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_NobleApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>47294</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>140</Cloth>
+      <DevilstrandCloth>40</DevilstrandCloth>
+      <Steel>20</Steel>
+      <Gold>12</Gold>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
     <statBases>
-      <MaxHitPoints>260</MaxHitPoints>
-      <MarketValue>1200</MarketValue>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToMake>34000</WorkToMake>
       <Mass>3.4</Mass>
       <Flammability>0.4</Flammability>
-      <ArmorRating_Sharp>0.24</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.14</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.18</ArmorRating_Heat>
-      <Insulation_Cold>48</Insulation_Cold>
-      <Insulation_Heat>4</Insulation_Heat>
+      <ArmorRating_Sharp>0.48</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.24</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.24</ArmorRating_Heat>
+      <Insulation_Cold>62</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
       <EquipDelay>2.8</EquipDelay>
     </statBases>
     <equippedStatOffsets>
-      <SocialImpact>0.30</SocialImpact>
-      <NegotiationAbility>0.25</NegotiationAbility>
+      <SocialImpact>0.35</SocialImpact>
+      <NegotiationAbility>0.30</NegotiationAbility>
+      <TradePriceImprovement>0.15</TradePriceImprovement>
+      <MentalBreakThreshold>-0.10</MentalBreakThreshold>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.35</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <apparel>
       <bodyPartGroups>
@@ -58,10 +74,10 @@
     </apparel>
   </ThingDef>
 
-  <ThingDef ParentName="RK_ApparelBase">
+  <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_RoyalMonarchCrown</defName>
     <label>imperial winter crown</label>
-    <description>The sovereign winter crown of the Ratkin Kingdom, rimmed in snowy ermine fur and wrought in gilded gold with crimson velvet, faceted rubies, and a gear-and-orb royal finial.</description>
+    <description>The sovereign winter crown of the Ratkin Kingdom, rimmed in thick snowy ermine fur and wrought in gilded gold with crimson velvet, faceted rubies, and a gear-and-orb royal finial.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_HeadgearNoble</li>
@@ -75,21 +91,43 @@
     <colorGenerator Class="ColorGenerator_Single">
       <color>(1, 1, 1)</color>
     </colorGenerator>
-    <!-- Placeholder stats -->
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <researchPrerequisite>RK_Research_NobleApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="false">
+        <li>RK_FueledSmithy</li>
+        <li>RK_ElectricSmithy</li>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <displayPriority>47295</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Gold>18</Gold>
+      <Steel>25</Steel>
+      <Cloth>25</Cloth>
+    </costList>
     <statBases>
-      <MaxHitPoints>140</MaxHitPoints>
-      <MarketValue>1500</MarketValue>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToMake>18000</WorkToMake>
       <Mass>0.7</Mass>
       <Flammability>0.2</Flammability>
-      <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.10</ArmorRating_Heat>
-      <Insulation_Cold>14</Insulation_Cold>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.16</ArmorRating_Heat>
+      <Insulation_Cold>26</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
       <EquipDelay>0.8</EquipDelay>
     </statBases>
     <equippedStatOffsets>
-      <SocialImpact>0.30</SocialImpact>
-      <NegotiationAbility>0.25</NegotiationAbility>
+      <SocialImpact>0.35</SocialImpact>
+      <NegotiationAbility>0.30</NegotiationAbility>
+      <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.30</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -114,10 +152,10 @@
   </ThingDef>
 
   <!-- ==================== R1：鼠族王储 / 王室成员（Royal Heir） ==================== -->
-  <ThingDef ParentName="RK_ApparelBase">
+  <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RoyalCourtMantle</defName>
     <label>royal court winter mantle</label>
-    <description>An aristocratic crimson-burgundy winter dress-coat and fur-trimmed shoulder capelet embroidered in fine gold thread, complete with braided clasp cords and a cream fur hand-muff.</description>
+    <description>An aristocratic crimson-burgundy winter dress-coat and fur-trimmed shoulder capelet embroidered in fine gold thread, complete with braided clasp cords and a cream fur hand-muff designed for bitter cold.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ApparelNoble</li>
@@ -131,22 +169,36 @@
     <colorGenerator Class="ColorGenerator_Single">
       <color>(1, 1, 1)</color>
     </colorGenerator>
-    <!-- Placeholder stats -->
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_NobleApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>47296</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>120</Cloth>
+      <DevilstrandCloth>25</DevilstrandCloth>
+      <Gold>6</Gold>
+    </costList>
     <statBases>
-      <MaxHitPoints>220</MaxHitPoints>
-      <MarketValue>850</MarketValue>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToMake>24000</WorkToMake>
       <Mass>2.8</Mass>
       <Flammability>0.45</Flammability>
-      <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.14</ArmorRating_Heat>
-      <Insulation_Cold>44</Insulation_Cold>
-      <Insulation_Heat>4</Insulation_Heat>
+      <ArmorRating_Sharp>0.36</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.18</ArmorRating_Heat>
+      <Insulation_Cold>58</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
       <EquipDelay>2.4</EquipDelay>
     </statBases>
     <equippedStatOffsets>
-      <SocialImpact>0.20</SocialImpact>
-      <NegotiationAbility>0.15</NegotiationAbility>
+      <SocialImpact>0.24</SocialImpact>
+      <NegotiationAbility>0.20</NegotiationAbility>
+      <TradePriceImprovement>0.12</TradePriceImprovement>
+      <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.25</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <apparel>
       <bodyPartGroups>
@@ -170,10 +222,10 @@
     </apparel>
   </ThingDef>
 
-  <ThingDef ParentName="RK_ApparelBase">
+  <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_RoyalCourtPillboxHat</defName>
     <label>royal court pillbox hat</label>
-    <description>A crimson velvet court winter pillbox hat bordered in soft cream fur and braided gold cord, accented with a gilded rose brooch and twin white plumes.</description>
+    <description>A crimson velvet court winter pillbox hat bordered in plush cream fur and braided gold cord, accented with a gilded rose brooch and twin white plumes.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_HeadgearNoble</li>
@@ -187,21 +239,33 @@
     <colorGenerator Class="ColorGenerator_Single">
       <color>(1, 1, 1)</color>
     </colorGenerator>
-    <!-- Placeholder stats -->
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_NobleApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>47297</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>45</Cloth>
+      <Gold>3</Gold>
+    </costList>
     <statBases>
-      <MaxHitPoints>120</MaxHitPoints>
-      <MarketValue>480</MarketValue>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>10500</WorkToMake>
       <Mass>0.35</Mass>
       <Flammability>0.5</Flammability>
-      <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.08</ArmorRating_Heat>
-      <Insulation_Cold>18</Insulation_Cold>
+      <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+      <Insulation_Cold>28</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
       <EquipDelay>0.8</EquipDelay>
     </statBases>
     <equippedStatOffsets>
-      <SocialImpact>0.16</SocialImpact>
-      <NegotiationAbility>0.10</NegotiationAbility>
+      <SocialImpact>0.20</SocialImpact>
+      <NegotiationAbility>0.15</NegotiationAbility>
+      <MentalBreakThreshold>-0.05</MentalBreakThreshold>
     </equippedStatOffsets>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -226,10 +290,10 @@
   </ThingDef>
 
   <!-- ==================== G1：皇室护卫（Royal Guard） ==================== -->
-  <ThingDef ParentName="RK_ApparelBase">
+  <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RoyalFrostguardCoat</defName>
     <label>frostguard cuirass greatcoat</label>
-    <description>An ivory-white heavy winter greatcoat paired with a dark-steel and gilded-brass cuirass, contoured steel pauldrons, and a crimson palace guard shoulder capelet.</description>
+    <description>An ivory-white heavy winter greatcoat reinforced with a dark-steel and plasteel-backed cuirass, gilded brass trim, contoured steel pauldrons, and a crimson palace guard shoulder capelet. Built to withstand fierce gunfire and whiteout blizzards alike.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ApparelArmor</li>
@@ -243,23 +307,38 @@
     <colorGenerator Class="ColorGenerator_Single">
       <color>(1, 1, 1)</color>
     </colorGenerator>
-    <!-- Placeholder stats -->
+    <recipeMaker>
+      <researchPrerequisite>RK_Research_NobleApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>47298</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Cloth>120</Cloth>
+      <Steel>80</Steel>
+      <Plasteel>35</Plasteel>
+      <Gold>8</Gold>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
     <statBases>
-      <MaxHitPoints>360</MaxHitPoints>
-      <MarketValue>1100</MarketValue>
-      <Mass>5.2</Mass>
-      <Flammability>0.3</Flammability>
-      <ArmorRating_Sharp>0.90</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.42</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.35</ArmorRating_Heat>
-      <Insulation_Cold>46</Insulation_Cold>
-      <Insulation_Heat>6</Insulation_Heat>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToMake>36000</WorkToMake>
+      <Mass>5.0</Mass>
+      <Flammability>0.25</Flammability>
+      <ArmorRating_Sharp>1.04</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.56</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.45</ArmorRating_Heat>
+      <Insulation_Cold>56</Insulation_Cold>
+      <Insulation_Heat>8</Insulation_Heat>
       <EquipDelay>3.5</EquipDelay>
     </statBases>
     <equippedStatOffsets>
-      <SocialImpact>0.10</SocialImpact>
-      <PainShockThreshold>0.10</PainShockThreshold>
-      <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+      <ShootingAccuracyPawn>2.0</ShootingAccuracyPawn>
+      <MeleeHitChance>2.0</MeleeHitChance>
+      <PainShockThreshold>0.15</PainShockThreshold>
+      <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+      <SocialImpact>0.12</SocialImpact>
     </equippedStatOffsets>
     <apparel>
       <bodyPartGroups>
@@ -283,10 +362,10 @@
     </apparel>
   </ThingDef>
 
-  <ThingDef ParentName="RK_ApparelBase">
+  <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_RoyalFrostguardHelmet</defName>
     <label>crested frostguard helmet</label>
-    <description>An open-face dark-steel winter combat helmet worn by Ratkin royal palace guards, fitted with an ornate gilded brow plate, crimson horsehair crest, and sheepskin-lined ear and nape flaps.</description>
+    <description>An open-face dark-steel and plasteel-lined winter combat helmet worn by Ratkin royal palace guards, fitted with an ornate gilded brow plate, crimson horsehair crest, and thick sheepskin-lined ear and nape flaps.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ArmorHeadgear</li>
@@ -300,22 +379,45 @@
     <colorGenerator Class="ColorGenerator_Single">
       <color>(1, 1, 1)</color>
     </colorGenerator>
-    <!-- Placeholder stats -->
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <researchPrerequisite>RK_Research_NobleApparel</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="false">
+        <li>RK_FueledSmithy</li>
+        <li>RK_ElectricSmithy</li>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <displayPriority>47299</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Steel>45</Steel>
+      <Plasteel>20</Plasteel>
+      <Cloth>30</Cloth>
+      <Gold>4</Gold>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
     <statBases>
-      <MaxHitPoints>220</MaxHitPoints>
-      <MarketValue>520</MarketValue>
-      <Mass>1.5</Mass>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToMake>16000</WorkToMake>
+      <Mass>1.4</Mass>
       <Flammability>0.2</Flammability>
-      <ArmorRating_Sharp>0.72</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.36</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.25</ArmorRating_Heat>
-      <Insulation_Cold>20</Insulation_Cold>
-      <Insulation_Heat>2</Insulation_Heat>
+      <ArmorRating_Sharp>0.88</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.48</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.36</ArmorRating_Heat>
+      <Insulation_Cold>28</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
       <EquipDelay>1.5</EquipDelay>
     </statBases>
     <equippedStatOffsets>
-      <SocialImpact>0.08</SocialImpact>
-      <PainShockThreshold>0.06</PainShockThreshold>
+      <ShootingAccuracyPawn>1.5</ShootingAccuracyPawn>
+      <AimingDelayFactor>-0.10</AimingDelayFactor>
+      <PainShockThreshold>0.08</PainShockThreshold>
+      <MentalBreakThreshold>-0.05</MentalBreakThreshold>
     </equippedStatOffsets>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>

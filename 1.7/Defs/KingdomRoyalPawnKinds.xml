@@ -146,8 +146,8 @@
   <PawnKindDef ParentName="RKCombatantBase">
     <defName>LastAutumn_RoyalGuard</defName>
     <label>Ratkin royal guard</label>
-    <!-- Placeholder combatPower, age, resistance, and skill ranges -->
-    <combatPower>150</combatPower>
+    <!-- Calibrated above KingdomEliteCommissar (135) and just below RatkinEliteDefender (180). -->
+    <combatPower>175</combatPower>
     <isFighter>true</isFighter>
     <canBeScattered>false</canBeScattered>
     <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
