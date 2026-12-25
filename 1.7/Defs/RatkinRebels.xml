@@ -273,6 +273,8 @@
     <minGenerationAge>19</minGenerationAge>
     <maxGenerationAge>19</maxGenerationAge>
     <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <forcedHair>RK_MPony</forcedHair>
+    <forcedHairColor>(250, 250, 250)</forcedHairColor>
     <weaponMoney Inherit="False">0</weaponMoney>
     <weaponTags Inherit="False" />
     <forcedTraits>
