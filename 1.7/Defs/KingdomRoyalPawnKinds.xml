@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Chapter 5 王室人物与皇室护卫 PawnKindDef（均挂 LastAutumn.QuestOnlyPawnKind，不进入随机生成与普通袭击池；数值与技能范围为占位值）。 -->
 <Defs>
+  <HediffDef ParentName="LastAutumn_RefugeeStatus">
+    <defName>LastAutumn_RoyalGuest</defName>
+    <label>royal guest</label>
+    <description>Under the protection of Project 143 until the end of the whiteout. Cannot work or be drafted.</description>
+    <modExtensions>
+      <li Class="LastAutumn.RefugeeWorkRestriction">
+        <allowedWorkTags>None</allowedWorkTags>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
   <!-- 鼠族君主（M1 霜貂大礼服大衣 + 霜貂绒边皇冠） -->
   <PawnKindDef ParentName="RKBasePawnKind">
     <defName>LastAutumn_RoyalMonarch</defName>

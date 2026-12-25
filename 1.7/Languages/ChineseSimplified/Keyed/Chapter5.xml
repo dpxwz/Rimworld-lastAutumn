@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_C5_Brief>白幕下的 143 工程</LA_C5_Brief>
+  <LA_C5_KingdomAlly>王国将 143 工程选作最后的避难所。守住接下来 28 天的起义军攻势，保护即将到来的君主和两名王储。三人必须全部活到战斗结束。</LA_C5_KingdomAlly>
+  <LA_C5_KingdomNonAlly>起义军正向 143 工程推进。王室尚未承认我们的自治权，请留意接下来的王国通讯。</LA_C5_KingdomNonAlly>
+  <LA_C5_RebelAligned>起义军将与你们并肩守住 143 工程。撑过 28 天白幕，击退王国的所有攻势，解除双列车炮的威胁，即可取得胜利。</LA_C5_RebelAligned>
+  <LA_C5_BothHostile>王国和起义军都把 143 工程列作了进攻目标。撑过 28 天白幕，击退两军的攻势。</LA_C5_BothHostile>
+  <LA_C5_Balance>144 工程战后军力\n王国　{0}\n起义军　{1}</LA_C5_Balance>
+  <LA_C5_Weakened>削弱（×0.85）</LA_C5_Weakened>
+  <LA_C5_Normal>正常（×1.00）</LA_C5_Normal>
+  <LA_C5_Empowered>增强（×1.15）</LA_C5_Empowered>
+  <LA_C5_Notice>王室迁都</LA_C5_Notice>
+  <LA_C5_NoticeText>王都供暖网已经瘫痪。君主和两名王储将在三天后经地下通道抵达 143 工程，随行的四名禁卫负责驻防。请准备三张床和有供暖的房间。</LA_C5_NoticeText>
+  <LA_C5_Arrived>王室抵达</LA_C5_Arrived>
+  <LA_C5_ArrivedText>君主 {0} 和两名王储 {1}、{2} 已抵达能量塔附近。他们将暂住在殖民地，不能工作或被征召。三人必须全部存活，护卫的伤亡不影响结局。</LA_C5_ArrivedText>
+  <LA_C5_NoDraft>王室成员不能被征召。</LA_C5_NoDraft>
+  <LA_C5_Alive>王室存活 {0}/3</LA_C5_Alive>
+  <LA_C5_Protect>君主和两名王储必须全部活到终局。仍然健在的王室成员如下。</LA_C5_Protect>
+  <LA_C5_Xue>起义军总攻</LA_C5_Xue>
+  <LA_C5_XueText>起义军的「雪」亲自率队突入了 143 工程。守住能量塔，击退最后的进攻。</LA_C5_XueText>
+  <LA_C5_Hold>白幕中的最后一战</LA_C5_Hold>
+  <LA_C5_HoldText>白幕已持续 28 天。击退仍在作战的袭击者，解除所有敌对列车炮的威胁，战役才会结束。</LA_C5_HoldText>
+  <LA_C5_NewCapital>胜利 · 新王都</LA_C5_NewCapital>
+  <LA_C5_NewCapitalText>白幕散去，君主和两名王储都活了下来。王室在能量塔下宣布，143 工程从今天起就是王国的新都。</LA_C5_NewCapitalText>
+  <LA_C5_RoyalLoss>失败 · 王室蒙难</LA_C5_RoyalLoss>
+  <LA_C5_RoyalLossText>143 工程守住了防线，却没能保全王室。迁都计划失败，你们未能履行盟约。</LA_C5_RoyalLossText>
+  <LA_C5_RebelLegacy>胜利 · 起义军的遗产</LA_C5_RebelLegacy>
+  <LA_C5_RebelLegacyText>王国的最后一次进攻已经瓦解。白幕散去，143 工程仍由你们掌握。起义军发来贺电，向所有守城者致敬。</LA_C5_RebelLegacyText>
+  <LA_C5_IsolatedBastion>胜利 · 孤岛</LA_C5_IsolatedBastion>
+  <LA_C5_IsolatedBastionText>你们拒绝交权，守住了能量塔。白幕散去后，143 工程仍然独立。</LA_C5_IsolatedBastionText>
+  <LA_C5_LoneCitadel>胜利 · 焦土孤城</LA_C5_LoneCitadel>
+  <LA_C5_LoneCitadelText>两支军队都未能夺走 143 工程。风雪止息，能量塔下的幸存者迎来了清晨。</LA_C5_LoneCitadelText>
+  <LA_C5_Debug>第五章 · 白幕日程…</LA_C5_Debug>
+  <LA_C5_Next>推进至下一事件或结算</LA_C5_Next>
+  <LA_C5_Answer>请先回复王室的交权要求。</LA_C5_Answer>
+  <LA_C5_StartKingdomAlly>开始白幕 · 王国盟友</LA_C5_StartKingdomAlly>
+  <LA_C5_StartKingdomNonAlly>开始白幕 · 王国非盟友</LA_C5_StartKingdomNonAlly>
+  <LA_C5_StartRebelAligned>开始白幕 · 起义军盟友</LA_C5_StartRebelAligned>
+  <LA_C5_StartBothHostile>开始白幕 · 双方敌对</LA_C5_StartBothHostile>
+</LanguageData>

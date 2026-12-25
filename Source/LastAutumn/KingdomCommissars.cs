@@ -991,7 +991,8 @@ internal static class KingdomCommissarPatches
     [HarmonyPatch(typeof(Pawn_DraftController), nameof(Pawn_DraftController.Drafted), MethodType.Setter)]
     private static bool PreventCommissarDrafting(Pawn_DraftController __instance, bool value)
     {
-        if (value && KingdomCommissarUtility.IsCommissar(__instance?.pawn))
+        if (value && (KingdomCommissarUtility.IsCommissar(__instance?.pawn) ||
+                      Chapter5RoyalParty.IsGuest(__instance?.pawn)))
             return false;
 
         return true;
@@ -1004,12 +1005,13 @@ internal static class KingdomCommissarPatches
         IEnumerable<Gizmo> gizmos, Pawn __instance)
     {
         bool isCommissar = KingdomCommissarUtility.IsCommissar(__instance);
+        bool royal = Chapter5RoyalParty.IsGuest(__instance);
         foreach (Gizmo gizmo in gizmos)
         {
-            if (isCommissar && gizmo is Command_Toggle toggle &&
+            if ((isCommissar || royal) && gizmo is Command_Toggle toggle &&
                 toggle.hotKey == KeyBindingDefOf.Command_ColonistDraft)
             {
-                toggle.Disable("LastAutumn_CommissarCannotDraft".Translate());
+                toggle.Disable((royal ? "LA_C5_NoDraft" : "LastAutumn_CommissarCannotDraft").Translate());
             }
 
             yield return gizmo;

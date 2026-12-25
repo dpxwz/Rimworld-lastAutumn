@@ -473,7 +473,8 @@ public sealed class GameComponent_KingdomCommissarPush : GameComponent
         bool sendLetter,
         bool ensureHostile,
         out CommissarPushResult result,
-        out string failReason)
+        out string failReason,
+        IntVec3? plannedEntry = null)
     {
         result = null;
         failReason = null;
@@ -506,7 +507,8 @@ public sealed class GameComponent_KingdomCommissarPush : GameComponent
             return false;
         }
 
-        if (!TryFindAssaultEntryCell(homeMap, out IntVec3 entryCell))
+        IntVec3 entryCell = plannedEntry ?? IntVec3.Invalid;
+        if (!entryCell.IsValid && !TryFindAssaultEntryCell(homeMap, out entryCell))
         {
             failReason = "LastAutumn_CommissarPushFailNoEntryCell".Translate();
             return false;
@@ -677,7 +679,7 @@ public sealed class GameComponent_KingdomCommissarPush : GameComponent
         return sb.ToString().TrimEnd();
     }
 
-    private static bool TryFindAssaultEntryCell(Map map, out IntVec3 entryCell)
+    internal static bool TryFindAssaultEntryCell(Map map, out IntVec3 entryCell)
     {
         if (RCellFinder.TryFindRandomPawnEntryCell(out entryCell, map, CellFinder.EdgeRoadChance_Hostile))
             return true;

@@ -60,7 +60,7 @@
   <LA_RG_Columns>仰角　 射程 m　  时间 s　 右偏　  m/0.1°</LA_RG_Columns>
   <LA_RG_Reports>弹着声测记录</LA_RG_Reports>
   <LA_RG_Order>皇室索取 143 工程控制权</LA_RG_Order>
-  <LA_RG_Demand>皇室要求在 48 小时内移交 143 工程。接受将结束本局游戏。拒绝或逾期不答复将使王国永久敌对，白幕第 24 天将迎来双列车炮。若能量塔仍受远程控制，请尽快解除锁定。</LA_RG_Demand>
+  <LA_RG_Demand>王室要求在 48 小时内移交 143 工程。接受将结束本局游戏。拒绝或逾期不答复将使王国永久敌对。从白幕第 9 天起，你们将同时面对王国和起义军的攻势。若能量塔仍受远程控制，请尽快解除锁定。</LA_RG_Demand>
   <LA_RG_Refuse>拒绝交权，迎战王国</LA_RG_Refuse>
   <LA_RG_GiveUp>接受交权（结束游戏）</LA_RG_GiveUp>
   <LA_RG_Confirm>所有殖民者将移交王国，本局游戏将立即结束。确定交权吗？</LA_RG_Confirm>

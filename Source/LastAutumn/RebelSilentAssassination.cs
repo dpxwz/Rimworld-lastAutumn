@@ -30,7 +30,7 @@ public sealed class IncidentWorker_RebelSilentAssassination : IncidentWorker, ID
 
     // Pass the royal party only after its arrival on the KingdomAlly route.
     internal bool TryTrigger(Map home, float multiplier = 1f, int minCount = 2, int maxCount = 5,
-        IEnumerable<Pawn> royalParty = null, bool debug = false)
+        IEnumerable<Pawn> royalParty = null, bool debug = false, Chapter5Director director = null)
     {
         home = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(home);
         if (home == null || !home.IsPlayerHome || multiplier <= 0f)
@@ -82,6 +82,7 @@ public sealed class IncidentWorker_RebelSilentAssassination : IncidentWorker, ID
             GenSpawn.Spawn(team[i], cells[i], home, Rot4.FromAngleFlat((mission.Target.Position - cells[i]).AngleFlat));
         TravelWarmth.Equip(home, team, caravan: false);
         LordMaker.MakeNewLord(attackers, mission, home, team);
+        director?.Track(team);
         if (debug)
             Log.Message($"[Last Autumn] Assassins: {count}, entry {cells[0]}, target {mission.Target.LabelShort}.");
         return true;

@@ -140,6 +140,35 @@ internal static class LastAutumnDebugActions
         });
         yield return project144Menu;
 
+        var schedule = new DebugActionNode("Chapter 5 Whiteout...")
+        {
+            category = Category, displayPriority = IncidentDisplayPriority - 8,
+            labelGetter = () => "LA_C5_Debug".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        foreach (var branch in Enum.GetValues<Chapter5Branch>())
+        {
+            if (branch == Chapter5Branch.None) continue;
+            schedule.AddChild(new DebugActionNode("Start " + branch)
+            {
+                labelGetter = () => ("LA_C5_Start" + branch).Translate(),
+                visibilityGetter = () => Current.Game.GetComponent<LastAutumnCampaign>() is
+                    { Chapter5WhiteoutTriggered: false, Tower.Spawned: true },
+                action = () => Current.Game.GetComponent<LastAutumnCampaign>().DebugStartWhiteout(branch)
+            });
+        }
+        schedule.AddChild(new DebugActionNode("Next Whiteout Event")
+        {
+            labelGetter = () => "LA_C5_Next".Translate(),
+            visibilityGetter = () => Current.Game.GetComponent<LastAutumnCampaign>().Director?.Active == true,
+            action = () =>
+            {
+                var campaign = Current.Game.GetComponent<LastAutumnCampaign>();
+                campaign.Director.DebugAdvance(campaign);
+            }
+        });
+        yield return schedule;
+
         yield return new DebugActionNode("LastAutumn_RailwayBoss")
         {
             category = Category, displayPriority = IncidentDisplayPriority - 9,
@@ -715,12 +744,6 @@ internal static class LastAutumnDebugActions
     private static void TriggerXueAssaultForDebug()
     {
         Map map = ResolveTargetMap();
-        if (map == null || !RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 cell, map, 0f,
-                extraValidator: c => c.GetFirstPawn(map) == null))
-        {
-            Messages.Message("LastAutumn_DevXueNoEntry".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
 
         // Keep friendly rebel relations intact when testing outside the hostile route.
         Faction attackers = LastAutumnCampaign.FindRebelFaction();
@@ -732,20 +755,12 @@ internal static class LastAutumnDebugActions
             return;
         }
 
-        Pawn xue = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
-            LastAutumnDefs.LastAutumn_RebelXue, faction: attackers, tile: map.Tile,
-            allowDowned: false, mustBeCapableOfViolence: true, developmentalStages: DevelopmentalStage.Adult));
+        Pawn xue = RebelXueAssault.Spawn(map, attackers);
         if (xue == null)
         {
             Messages.Message("LastAutumn_DevXueNoSpawn".Translate(), MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-
-        GenSpawn.Spawn(xue, cell, map, Rot4.FromAngleFlat((map.Center - cell).AngleFlat));
-        var team = new List<Pawn> { xue };
-        TravelWarmth.Equip(map, team, caravan: false);
-        LordMaker.MakeNewLord(attackers, new LordJob_AssaultColony(attackers,
-            canKidnap: false, canTimeoutOrFlee: false, canSteal: false), map, team);
         Messages.Message("LastAutumn_DevXueAssaultStarted".Translate(attackers.Name), xue,
             MessageTypeDefOf.ThreatBig, historical: false);
     }

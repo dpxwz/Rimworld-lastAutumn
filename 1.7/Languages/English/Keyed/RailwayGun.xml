@@ -60,7 +60,7 @@
   <LA_RG_Columns>Elev.      Range m    Time s     Drift      m/0.1°</LA_RG_Columns>
   <LA_RG_Reports>Impact reports</LA_RG_Reports>
   <LA_RG_Order>Royal demand for Project 143</LA_RG_Order>
-  <LA_RG_Demand>The Crown demands control within 48 hours. Surrender ends the game. Refusal or silence makes the Kingdom permanently hostile and brings two railway guns on day 24 of the whiteout. Disable any remaining tower remote control.</LA_RG_Demand>
+  <LA_RG_Demand>The Crown demands control within 48 hours. Surrender ends the game. Refusal or silence makes the Kingdom permanently hostile. From day 9 of the whiteout, both armies will attack. Disable any remaining tower remote control.</LA_RG_Demand>
   <LA_RG_Refuse>Refuse and face the Kingdom</LA_RG_Refuse>
   <LA_RG_GiveUp>Surrender (end game)</LA_RG_GiveUp>
   <LA_RG_Confirm>All colonists will be handed over to the Kingdom and the game will end immediately. Surrender?</LA_RG_Confirm>

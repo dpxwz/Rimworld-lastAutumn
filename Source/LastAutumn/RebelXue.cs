@@ -1,9 +1,32 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 
 namespace LastAutumn;
+
+internal static class RebelXueAssault
+{
+    internal static Pawn Spawn(Map map, Faction attackers)
+    {
+        if (map == null || attackers?.HostileTo(Faction.OfPlayer) != true ||
+            !GameComponent_KingdomCommissarPush.TryFindAssaultEntryCell(map, out IntVec3 cell))
+            return null;
+        Pawn xue = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+            LastAutumnDefs.LastAutumn_RebelXue, faction: attackers, tile: map.Tile,
+            allowDowned: false, mustBeCapableOfViolence: true, developmentalStages: DevelopmentalStage.Adult));
+        if (xue == null) return null;
+
+        GenSpawn.Spawn(xue, cell, map, Rot4.FromAngleFlat((map.Center - cell).AngleFlat));
+        var team = new List<Pawn> { xue };
+        TravelWarmth.Equip(map, team, caravan: false);
+        LordMaker.MakeNewLord(attackers, new LordJob_AssaultColony(attackers,
+            canKidnap: false, canTimeoutOrFlee: false, canSteal: false), map, team);
+        return xue;
+    }
+}
 
 [StaticConstructorOnStartup]
 [HarmonyPatch(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), new[] { typeof(PawnGenerationRequest) })]

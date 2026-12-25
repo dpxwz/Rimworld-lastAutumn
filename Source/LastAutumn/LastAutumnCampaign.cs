@@ -141,6 +141,10 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool snowpiercerIssued;
     private int chapter5WhiteoutTick = -1;
     private bool chapter5WhiteoutTriggered;
+    private Chapter5Director chapter5Director;
+    internal Chapter5Director Director => chapter5Director;
+    public Chapter5Branch WhiteoutBranch => chapter5Director?.Branch ?? Chapter5Branch.None;
+    public Chapter5Ending WhiteoutEnding => chapter5Director?.Outcome ?? Chapter5Ending.None;
     private List<PendingKingdomSpecialComms> pendingSpecialComms = new List<PendingKingdomSpecialComms>();
     private bool introHazelnutCommsScheduled;
     private bool introMetaHintsCommsScheduled;
@@ -1845,6 +1849,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref snowpiercerIssued, "snowpiercerIssued");
         Scribe_Values.Look(ref chapter5WhiteoutTick, "chapter5WhiteoutTick", -1);
         Scribe_Values.Look(ref chapter5WhiteoutTriggered, "chapter5WhiteoutTriggered");
+        Scribe_Deep.Look(ref chapter5Director, "chapter5Director");
         Scribe_Collections.Look(ref pendingSpecialComms, "pendingSpecialComms", LookMode.Deep);
         Scribe_Values.Look(ref introHazelnutCommsScheduled, "introHazelnutCommsScheduled");
         Scribe_Values.Look(ref introMetaHintsCommsScheduled, "introMetaHintsCommsScheduled");
@@ -2379,7 +2384,22 @@ public sealed class LastAutumnCampaign : GameComponent
             QuestUtility.SendLetterQuestAvailable(quest);
     }
 
-    private void TryTriggerChapter5Whiteout()
+    internal void BeginWhiteoutSchedule(Map map, Chapter5Branch branch, int elapsed = 0, bool demandSent = false)
+    {
+        if (chapter5Director != null) return;
+        chapter5Director = new();
+        chapter5Director.Start(this, map, branch, elapsed, demandSent);
+    }
+
+    internal void DebugStartWhiteout(Chapter5Branch branch)
+    {
+        if (!Prefs.DevMode || chapter5WhiteoutTriggered || tower?.Spawned != true) return;
+        if (currentChapter?.number != 5) EnterChapter(LastAutumnDefs.LastAutumn_Chapter5);
+        chapter5WhiteoutTick = Find.TickManager.TicksGame;
+        TryTriggerChapter5Whiteout(branch);
+    }
+
+    private void TryTriggerChapter5Whiteout(Chapter5Branch branch = Chapter5Branch.None)
     {
         if (chapter5WhiteoutTriggered || chapter5WhiteoutTick < 0 ||
             Find.TickManager.TicksGame < chapter5WhiteoutTick ||
@@ -2388,7 +2408,7 @@ public sealed class LastAutumnCampaign : GameComponent
             return;
         }
 
-        Map map = tower?.Map ?? Find.AnyPlayerHomeMap;
+        Map map = tower?.Map;
         IncidentDef incidentDef = LastAutumnDefs.ResolveWhiteoutIncidentDef();
         if (map == null || incidentDef?.Worker is not IncidentWorker_Whiteout worker)
             return;
@@ -2398,7 +2418,10 @@ public sealed class LastAutumnCampaign : GameComponent
         parms.bypassStorytellerSettings = true;
 
         if (worker.TryTriggerFromCampaign(parms))
+        {
             chapter5WhiteoutTriggered = true;
+            BeginWhiteoutSchedule(map, branch);
+        }
     }
 
     internal void NotifyBoilerProgress(Frame frame)

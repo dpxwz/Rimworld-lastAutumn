@@ -186,6 +186,10 @@ public static class LastAutumnDefs
     public static PawnKindDef RatkinRebel;
     public static PawnKindDef RatkinRebelElite;
     public static PawnKindDef LastAutumn_RebelXue;
+    public static PawnKindDef LastAutumn_RoyalMonarch;
+    public static PawnKindDef LastAutumn_RoyalHeir;
+    public static PawnKindDef LastAutumn_RoyalGuard;
+    public static HediffDef LastAutumn_RoyalGuest;
     public static AbilityDef LastAutumn_XueKnockback;
     public static AbilityDef LastAutumn_XueThrow;
     public static AbilityDef LastAutumn_XueHumanShield;

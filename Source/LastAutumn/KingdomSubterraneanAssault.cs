@@ -654,7 +654,8 @@ public sealed class MapComponent_KingdomSubterraneanAssault : MapComponent
         int maxExits,
         bool spawnFlares,
         out SubterraneanAssaultWave createdWave,
-        out string failReason)
+        out string failReason,
+        List<SelectedExitCandidate> plannedExits = null)
     {
         createdWave = null;
         failReason = null;
@@ -695,7 +696,7 @@ public sealed class MapComponent_KingdomSubterraneanAssault : MapComponent
         }
 
         // Select all exit locations BEFORE creating any warning spawners, flares, or letters.
-        List<SelectedExitCandidate> selectedExits = SelectExitCells(desiredExits);
+        List<SelectedExitCandidate> selectedExits = plannedExits ?? SelectExitCells(desiredExits);
         if (selectedExits.Count == 0)
         {
             failReason = "LastAutumn_SubterraneanFailNoSafeCell".Translate();
@@ -1053,7 +1054,7 @@ public sealed class MapComponent_KingdomSubterraneanAssault : MapComponent
 
     // --- Multi-point site selection (12..32 ring, 3 thematic buckets, EC-07 fallback, >=15 spacing) ---
 
-    private readonly struct SelectedExitCandidate(IntVec3 cell, int categoryId, string categoryLabel, Room room, float angleDeg)
+    internal readonly struct SelectedExitCandidate(IntVec3 cell, int categoryId, string categoryLabel, Room room, float angleDeg)
     {
         public readonly IntVec3 Cell = cell;
         public readonly int CategoryId = categoryId;
@@ -1062,7 +1063,7 @@ public sealed class MapComponent_KingdomSubterraneanAssault : MapComponent
         public readonly float AngleDeg = angleDeg;
     }
 
-    private List<SelectedExitCandidate> SelectExitCells(int desiredCount)
+    internal List<SelectedExitCandidate> SelectExitCells(int desiredCount)
     {
         var chosen = new List<SelectedExitCandidate>(desiredCount);
         if (desiredCount <= 0 || map == null)

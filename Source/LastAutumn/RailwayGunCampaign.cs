@@ -49,6 +49,8 @@ public sealed class ChoiceLetter_RailwayDemand : ChoiceLetter
 {
     private bool answered;
     public override bool CanDismissWithRightClick => false;
+    // Present the choice when it arrives. A postponed demand must be allowed to expire.
+    public override bool ShouldAutomaticallyOpenLetter => false;
     internal static void Send(Map home)
     {
         var letter = (ChoiceLetter_RailwayDemand)LetterMaker.MakeLetter(
@@ -58,6 +60,7 @@ public sealed class ChoiceLetter_RailwayDemand : ChoiceLetter
         letter.lookTargets = new LookTargets(home.Center, home);
         letter.StartTimeout(2 * GenDate.TicksPerDay);
         Find.LetterStack.ReceiveLetter(letter);
+        letter.OpenLetter();
     }
 
     public override IEnumerable<DiaOption> Choices
@@ -88,6 +91,7 @@ public sealed class ChoiceLetter_RailwayDemand : ChoiceLetter
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
         if (kingdom == null) return;
         answered = true;
+        Current.Game.GetComponent<LastAutumnCampaign>().Director?.Surrender();
         Find.LetterStack.RemoveLetter(this);
         var people = new List<Pawn>(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive);
         foreach (var p in people)
@@ -102,9 +106,7 @@ public sealed class ChoiceLetter_RailwayDemand : ChoiceLetter
         base.Removed();
         if (answered) return;
         answered = true;
-        Faction.OfPlayer.TryAffectGoodwillWith(LastAutumnCampaign.GetOrCreateKingdom(), -200);
-        Current.Game.GetComponent<LastAutumnCampaign>().LockKingdomPermanentlyHostileToPlayer();
-        Messages.Message("LA_RG_Defied".Translate(), MessageTypeDefOf.ThreatBig);
+        Chapter5Director.RefuseDemand();
     }
 
     public override void ExposeData()

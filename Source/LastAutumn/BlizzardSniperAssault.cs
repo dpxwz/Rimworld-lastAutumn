@@ -85,7 +85,7 @@ internal static class BlizzardSniperAssault
 
     // Independent R-E3 entry point. Only explicit debug invocations bypass the normal gates.
     internal static bool TryTrigger(Map home, out string failure, float multiplier = 1f,
-        bool debug = false, int preset = 0)
+        bool debug = false, int preset = 0, Chapter5Director director = null)
     {
         failure = null;
         home = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(home);
@@ -179,6 +179,7 @@ internal static class BlizzardSniperAssault
         }
         TravelWarmth.Equip(home, team, false, Duration, maintainInsulation: true);
         Lord squad = LordMaker.MakeNewLord(rebels, new LordJob_BlizzardSniperHarass(team, points), home, team);
+        director?.Track(team);
         Find.LetterStack.ReceiveLetter("LastAutumn_SnipersLabel".Translate(),
             "LastAutumn_SnipersLetter".Translate(), LetterDefOf.ThreatBig);
         Log.Message($"[Last Autumn] Blizzard snipers #{squad.loadID} raw={raw:F1} multiplier={multiplier} " +

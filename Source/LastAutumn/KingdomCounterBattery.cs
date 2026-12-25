@@ -587,7 +587,8 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
         bool? forceFirstOverride,
         bool spawnFlares,
         out CounterBatteryWave createdWave,
-        out string failReason)
+        out string failReason,
+        List<PlanetTile> plannedSites = null)
     {
         createdWave = null;
         failReason = null;
@@ -615,7 +616,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
 
         bool isFirst = forceFirstOverride ?? !hasTriggeredCounterBatteryOnce;
         int desiredSites = CounterBatteryTuning.DesiredSitesForBudget(allocatedBudget, isFirst);
-        List<PlanetTile> siteTiles = FindArtillerySiteTiles(homeMap.Tile, desiredSites);
+        List<PlanetTile> siteTiles = plannedSites ?? FindArtillerySiteTiles(homeMap.Tile, desiredSites);
         if (siteTiles.Count == 0)
         {
             failReason = "LastAutumn_CounterBatteryFailNoWorldTile".Translate();
@@ -1486,7 +1487,7 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
 
     // --- World tile selection accounting for Whiteout overland march time (TBD-3.5) ---
 
-    private static List<PlanetTile> FindArtillerySiteTiles(PlanetTile homeTile, int desiredCount)
+    internal static List<PlanetTile> FindArtillerySiteTiles(PlanetTile homeTile, int desiredCount)
     {
         var chosen = new List<PlanetTile>(desiredCount);
         if (!homeTile.Valid || desiredCount <= 0)

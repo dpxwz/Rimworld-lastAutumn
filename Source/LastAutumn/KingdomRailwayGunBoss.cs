@@ -22,7 +22,6 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
     internal RailwayGunUnit beta;
     internal Map home;
     internal bool resolved;
-    internal bool delayed;
     internal float points;
     internal float windSpeed;
     internal float windDir;
@@ -39,7 +38,6 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         Scribe_Deep.Look(ref beta, "beta");
         Scribe_References.Look(ref home, "home");
         Scribe_Values.Look(ref resolved, "resolved");
-        Scribe_Values.Look(ref delayed, "delayed");
         Scribe_Values.Look(ref points, "points");
         Scribe_Values.Look(ref windSpeed, "windSpeed");
         Scribe_Values.Look(ref windDir, "windDir");
