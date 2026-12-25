@@ -1271,11 +1271,15 @@ internal static class Chapter5WhiteoutMobilityMod
     private static List<PawnCapacityModifier> cachedSuicideBomberMods;
     private static List<PawnCapacityModifier> cachedSniperMods;
     private static List<PawnCapacityModifier> cachedHoodedSniperMods;
+    private static List<PawnCapacityModifier> cachedAssassinMods;
 
     internal static List<PawnCapacityModifier> AdjustHowlingWindCapMods(Pawn pawn, List<PawnCapacityModifier> baseMods)
     {
         if (pawn == null || baseMods == null || pawn.Faction == Faction.OfPlayer)
             return baseMods;
+
+        if (LordJob_RebelAssassination.WearingCoat(pawn))
+            return cachedAssassinMods ??= CloneWithMovingFactor(baseMods, 0.75f);
 
         if (BlizzardSniperAssault.IsMember(pawn))
         {

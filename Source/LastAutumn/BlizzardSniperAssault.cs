@@ -25,17 +25,18 @@ internal static class BlizzardSniperPatches
     private static bool DrawName(Pawn pawn) => !BlizzardSniperAssault.IsMember(pawn);
 
     // PathGrid is shared. Limit the snow discount to the moving pawn's actual step.
-    [ThreadStatic] internal static bool SniperStep;
+    [ThreadStatic] internal static float SnowDiscount;
 
     [HarmonyPrefix, HarmonyPatch(typeof(Pawn_PathFollower), "CostToMoveIntoCell", new[] { typeof(Pawn), typeof(IntVec3) })]
-    private static void BeginStep(Pawn pawn, out bool __state)
+    private static void BeginStep(Pawn pawn, out float __state)
     {
-        __state = SniperStep;
-        SniperStep = BlizzardSniperAssault.IsMember(pawn);
+        __state = SnowDiscount;
+        SnowDiscount = BlizzardSniperAssault.IsMember(pawn) ? 0.70f :
+            LordJob_RebelAssassination.WearingCoat(pawn) ? 0.60f : 0f;
     }
 
     [HarmonyFinalizer, HarmonyPatch(typeof(Pawn_PathFollower), "CostToMoveIntoCell", new[] { typeof(Pawn), typeof(IntVec3) })]
-    private static void EndStep(bool __state) => SniperStep = __state;
+    private static void EndStep(float __state) => SnowDiscount = __state;
 
     [HarmonyPostfix, HarmonyPatch(typeof(Pawn_HealthTracker), "MakeDowned")]
     private static void Downed(Pawn ___pawn, DamageInfo? dinfo) => Credit(___pawn, dinfo);

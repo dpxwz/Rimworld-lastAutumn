@@ -199,6 +199,9 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_XueJumpFlyer;
     public static ThingDef LastAutumn_XueKnockbackFlyer;
     public static ThingDef RK_Dagger;
+    public static IncidentDef LastAutumn_RebelSilentAssassination;
+    public static PawnKindDef LastAutumn_RebelAssassin;
+    public static DutyDef LastAutumn_RebelAssassination;
     public static PawnKindDef LastAutumn_BlizzardSniper;
     public static DutyDef LastAutumn_BlizzardSniperHarass;
     public static HediffDef LastAutumn_SniperSupplies;

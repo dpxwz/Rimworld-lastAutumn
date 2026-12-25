@@ -656,6 +656,15 @@ internal static class LastAutumnDebugActions
         });
         yield return suicideBomberMenu;
 
+        yield return new DebugActionNode("LastAutumn_TriggerRebelAssassination")
+        {
+            category = Category,
+            displayPriority = IncidentDisplayPriority - 19,
+            labelGetter = () => "LastAutumn_DevAssassination".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerIncidentBypassingPreconditions(LastAutumnDefs.LastAutumn_RebelSilentAssassination)
+        };
+
         yield return new DebugActionNode("LastAutumn_TriggerBlizzardSniperAssault")
         {
             category = Category,

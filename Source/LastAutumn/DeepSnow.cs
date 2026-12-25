@@ -364,8 +364,8 @@ internal static class PathGrid_CalculatedCostAt_Patch
             return;
 
         int deepCost = deepSnow.GetMovementTicksAddOn(c);
-        if (!perceivedStatic && BlizzardSniperPatches.SniperStep)
-            deepCost = Mathf.RoundToInt(deepCost * 0.30f);
+        if (!perceivedStatic && BlizzardSniperPatches.SnowDiscount > 0f)
+            deepCost = Mathf.RoundToInt(deepCost * (1f - BlizzardSniperPatches.SnowDiscount));
         if (deepCost > __result)
             __result = deepCost;
     }

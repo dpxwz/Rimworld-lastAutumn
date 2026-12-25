@@ -302,6 +302,31 @@
     </startingHediffs>
   </PawnKindDef>
 
+  <PawnKindDef ParentName="LastAutumn_RebelEliteBase">
+    <defName>LastAutumn_RebelAssassin</defName>
+    <label>ratkin rebel assassin</label>
+    <combatPower>145</combatPower>
+    <canUseAvoidGrid>true</canUseAvoidGrid>
+    <modExtensions>
+      <li Class="LastAutumn.QuestOnlyPawnKind" />
+    </modExtensions>
+    <apparelRequired Inherit="False">
+      <li>LastAutumn_RatkinGuerrillaUnderlayer</li>
+      <li>LastAutumn_RatkinGuerrillaStealthCoat</li>
+    </apparelRequired>
+    <apparelTags Inherit="False">
+      <li>LastAutumn_GuerrillaStealth</li>
+    </apparelTags>
+    <!-- The assassination worker issues a plasteel longsword. -->
+    <weaponTags Inherit="False" />
+    <skills Inherit="False">
+      <li>
+        <skill>Melee</skill>
+        <range>13~17</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
   <!-- Spawned explicitly by the independent blizzard sniper event. -->
   <PawnKindDef ParentName="LastAutumn_RebelEliteBase">
     <defName>LastAutumn_BlizzardSniper</defName>

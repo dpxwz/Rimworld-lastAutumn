@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>LastAutumn_RebelSilentAssassination</defName>
+    <label>silent assassination</label>
+    <workerClass>LastAutumn.IncidentWorker_RebelSilentAssassination</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+    <hidden>true</hidden>
+  </IncidentDef>
+  <DutyDef>
+    <defName>LastAutumn_RebelAssassination</defName>
+    <thinkNode Class="LastAutumn.JobGiver_RebelAssassination" />
+  </DutyDef>
+</Defs>
