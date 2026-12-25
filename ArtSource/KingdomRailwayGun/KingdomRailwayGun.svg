@@ -1,0 +1,566 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1700" height="500" viewBox="0 0 1700 500" stroke-linejoin="round" stroke-linecap="round">
+  <title>王国巨型列车炮</title>
+  <desc>17 × 5 cells, east facing. The open mount pivots about (850,250). One cell is 100 units.</desc>
+  <defs>
+    <!-- Horizontal turned parts, brushed plate, painted casting and polished rods -->
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#303a40"/><stop offset=".055" stop-color="#647279"/>
+      <stop offset=".23" stop-color="#a1adb0"/><stop offset=".34" stop-color="#909fa3"/>
+      <stop offset=".57" stop-color="#718187"/><stop offset=".72" stop-color="#5d6c72"/>
+      <stop offset=".74" stop-color="#454f55"/><stop offset=".93" stop-color="#30383f"/>
+      <stop offset="1" stop-color="#505b5e"/>
+    </linearGradient>
+    <linearGradient id="blacksteel" x2="0" y2="1">
+      <stop stop-color="#1e242b"/><stop offset=".16" stop-color="#495861"/>
+      <stop offset=".29" stop-color="#68757b"/><stop offset=".55" stop-color="#3c474f"/>
+      <stop offset=".81" stop-color="#262d33"/><stop offset="1" stop-color="#181e23"/>
+    </linearGradient>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#424d53"/><stop offset=".15" stop-color="#8c999b"/>
+      <stop offset=".28" stop-color="#e3e3d1"/><stop offset=".42" stop-color="#afb9b7"/>
+      <stop offset=".63" stop-color="#76848a"/><stop offset=".73" stop-color="#49555c"/>
+      <stop offset=".9" stop-color="#323940"/><stop offset="1" stop-color="#717e80"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#694329"/><stop offset=".22" stop-color="#c99450"/>
+      <stop offset=".31" stop-color="#ebc67e"/><stop offset=".48" stop-color="#ca9656"/>
+      <stop offset=".72" stop-color="#9b6639"/><stop offset=".77" stop-color="#74452b"/>
+      <stop offset="1" stop-color="#503427"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#5a2927"/><stop offset=".26" stop-color="#bd5742"/>
+      <stop offset=".56" stop-color="#92372e"/><stop offset=".76" stop-color="#692722"/>
+      <stop offset="1" stop-color="#391f20"/>
+    </linearGradient>
+    <linearGradient id="deck" x2=".3" y2="1">
+      <stop stop-color="#60696a"/><stop offset=".54" stop-color="#444e51"/><stop offset="1" stop-color="#32383c"/>
+    </linearGradient>
+    <linearGradient id="cast" x2=".25" y2="1">
+      <stop stop-color="#909b9a"/><stop offset=".16" stop-color="#738282"/>
+      <stop offset=".64" stop-color="#536165"/><stop offset="1" stop-color="#353f46"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".7" y2="1">
+      <stop stop-color="#bcc2b5"/><stop offset=".29" stop-color="#707f81"/>
+      <stop offset=".62" stop-color="#586468"/><stop offset="1" stop-color="#343d44"/>
+    </linearGradient>
+    <linearGradient id="roller">
+      <stop stop-color="#283139"/><stop offset=".31" stop-color="#869493"/><stop offset=".4" stop-color="#abb3a8"/>
+      <stop offset=".65" stop-color="#677276"/><stop offset="1" stop-color="#20272d"/>
+    </linearGradient>
+    <linearGradient id="occlusion">
+      <stop stop-color="#091216" stop-opacity=".72"/><stop offset="1" stop-color="#0c1216" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="boreFinish">
+      <stop stop-color="#080f15" stop-opacity=".52"/><stop offset=".18" stop-color="#161b20" stop-opacity=".14"/>
+      <stop offset=".5" stop-color="#abb2a8" stop-opacity=".06"/><stop offset=".75" stop-color="#161b20" stop-opacity="0"/>
+      <stop offset="1" stop-color="#161a1e" stop-opacity=".36"/>
+    </linearGradient>
+    <pattern id="tread" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M2 7l5 -5m4 9l5 5" stroke="#141b21" stroke-width="3" opacity=".6"/>
+      <path d="M2 5l4 -4m6 8l5 5" stroke="#aab4ad" stroke-width="1.5" opacity=".5"/>
+    </pattern>
+    <pattern id="grate" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0H10M0 0V10" stroke="#13191e" stroke-width="9"/>
+      <path d="M0 0H10M0 0V10" stroke="#7d8886" stroke-width="4"/>
+    </pattern>
+    <pattern id="stripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="26" height="26" fill="#24292b"/>
+      <rect width="12" height="26" fill="#c49650"/>
+    </pattern>
+    <g id="bolt" stroke="none">
+      <circle cy="1" r="4.6" fill="#161b20"/>
+      <path d="M-3 -1L-1 -3H2L3 0L1 3H-2Z" fill="#87908b"/>
+      <path d="M-3 -1L-1 -3H2L0 -1Z" fill="#d5d5c3"/>
+    </g>
+    <g id="pin" stroke="#14191d" stroke-width="3">
+      <circle r="12" fill="url(#rim)"/>
+      <path d="M-8 0L-4 -7H4L8 0L4 7H-4Z" fill="#394346" stroke-width="1.8"/>
+      <path d="M-5 -3L-3 -6H3" stroke="#afbab5" stroke-width="2" fill="none"/>
+    </g>
+    <g id="valve" fill="none">
+      <circle r="22" stroke="#101619" stroke-width="11"/>
+      <path d="M0 -22V22M19 -11L-19 11M-19 -11L19 11" stroke="#181a1c" stroke-width="9"/>
+      <path d="M0 -22V22M19 -11L-19 11M-19 -11L19 11" stroke="#a64a36" stroke-width="5"/>
+      <circle r="22" stroke="#b34a37" stroke-width="6"/>
+      <path d="M-22 -2A22 22 0 0 1 18 -13" stroke="#e48858" stroke-width="2.5"/>
+      <circle r="7" fill="url(#gold)" stroke="#1c1c1c" stroke-width="2"/>
+      <circle r="2.6" fill="#463227"/>
+    </g>
+    <g id="crown" fill="#ebcd84" stroke="#412722" stroke-width="1.6">
+      <path d="M-23 -10L-10 -2L0 -16L10 -2L23 -10L17 9H-17Z"/>
+      <path d="M-17 11H17V16H-17Z"/>
+      <path d="M0 -7L4 0L0 6L-4 0Z" fill="#843528" stroke="none"/>
+      <circle cy="-17" r="3"/><circle cx="-23" cy="-11" r="2.8"/><circle cx="23" cy="-11" r="2.8"/>
+    </g>
+
+    <!-- End trucks. Each pair of bearing housings shares a sprung equalizer. -->
+    <g id="spring">
+      <rect width="40" height="19" y="-9" rx="4" fill="#171c21" stroke-width="3"/>
+      <path d="M6 8L10 -8M14 8L18 -8M22 8L26 -8M30 8L34 -8" stroke="#7e8580" stroke-width="5"/>
+      <path d="M8 1L10 -8M16 1L18 -8M24 1L26 -8M32 1L34 -8" stroke="#b0aea0" stroke-width="2"/>
+    </g>
+    <g id="axle">
+      <rect x="-26" y="6" width="52" height="48" rx="8" fill="url(#blacksteel)" stroke-width="5"/>
+      <path d="M-19 13H19" stroke="#969c97" stroke-width="3"/>
+      <path d="M-24 34L-14 20H14L24 34V60H-24Z" fill="url(#cast)" stroke-width="4"/>
+      <circle cy="41" r="16" fill="#2c3337" stroke-width="3"/>
+      <circle cy="41" r="11" fill="url(#rim)" stroke="#919a95" stroke-width="1.5"/>
+      <path d="M-6 41H6" stroke="#2a3034" stroke-width="4"/>
+    </g>
+    <g id="bogie">
+      <path d="M78 75V35L98 22H323L342 38V75" fill="#22292e" stroke-width="6"/>
+      <use xlink:href="#spring" x="118" y="35"/><use xlink:href="#spring" x="194" y="35"/>
+      <use xlink:href="#spring" x="270" y="35"/>
+      <path d="M91 41L150 51H275L328 41V68H91Z" fill="url(#cast)" stroke-width="4"/>
+      <use xlink:href="#axle" x="98"/><use xlink:href="#axle" x="174"/>
+      <use xlink:href="#axle" x="250"/><use xlink:href="#axle" x="326"/>
+      <path d="M85 56H338L353 69H75Z" fill="#4d575a" stroke-width="4"/>
+      <path d="M96 59H329" stroke="#899493" stroke-width="2"/>
+    </g>
+    <g id="buffer">
+      <rect x="15" y="-14" width="47" height="28" fill="url(#silver)" stroke-width="4"/>
+      <rect x="36" y="-21" width="15" height="42" fill="url(#blacksteel)" stroke-width="4"/>
+      <circle cx="23" r="19" fill="url(#rim)" stroke-width="6"/>
+      <circle cx="23" r="12" fill="#353d42" stroke-width="2.5"/>
+      <path d="M14 -6Q20 -15 31 -8" stroke="#838a86" stroke-width="3" fill="none"/>
+    </g>
+    <g id="endHalf">
+      <use xlink:href="#bogie"/>
+      <path d="M62 64H203V190L175 216V253H62Z" fill="url(#deck)" stroke-width="5"/>
+      <path d="M67 68H199V190L170 212V251H67Z" fill="url(#tread)" stroke="none"/>
+      <path d="M80 74H191V178M84 187H192" stroke="#858e88" stroke-width="3" fill="none"/>
+      <path d="M45 80L57 64H74V252H44Z" fill="#7d332c" stroke-width="6"/>
+      <path d="M51 85V218" stroke="#b96248" stroke-width="4"/>
+      <path d="M58 158V199" stroke="#e0cba0" stroke-width="14" stroke-dasharray="11 12" stroke-linecap="butt"/>
+      <use xlink:href="#buffer" y="142"/>
+      <path d="M49 85H28V110H49M29 97H48" stroke-width="10" fill="none"/>
+      <path d="M49 85H28V110H49M29 97H48" stroke="#879290" stroke-width="4" fill="none"/>
+      <use xlink:href="#bolt" x="62" y="77"/><use xlink:href="#bolt" x="62" y="208"/>
+      <path d="M104 117L116 105H169L180 117V154L169 166H116L104 154Z" fill="#30373a" stroke-width="4"/>
+      <path d="M109 117L119 109H166L175 117V149L166 158H119L109 149Z" fill="url(#cast)" stroke="#171f21" stroke-width="2"/>
+      <path d="M118 119H166M118 131H166M118 143H166" stroke="#262e31" stroke-width="7"/>
+      <path d="M119 123H164M119 135H164M119 147H164" stroke="#838e89" stroke-width="2.5"/>
+      <use xlink:href="#bolt" x="93" y="176"/><use xlink:href="#bolt" x="188" y="176"/>
+    </g>
+    <g id="end">
+      <use xlink:href="#endHalf"/><use xlink:href="#endHalf" transform="translate(0 500) scale(1 -1)"/>
+      <path d="M48 214H75V286H48Z" fill="url(#blacksteel)" stroke-width="5"/>
+      <path d="M24 233H62V267H24Z" fill="url(#steel)" stroke-width="5"/>
+      <path d="M41 233L30 223H10L4 235V248H16L20 240H26V258H11V272H29L41 262Z" fill="url(#cast)" stroke-width="5"/>
+      <path d="M10 234L14 229H28" stroke="#b9bfad" stroke-width="3" fill="none"/>
+      <use xlink:href="#bolt" x="57" y="249"/>
+      <path d="M84 224V276M100 224V276" stroke-width="9"/>
+      <path d="M84 224V276M100 224V276" stroke="#827f6c" stroke-width="4"/>
+    </g>
+    <g id="rail">
+      <path d="M0 15V0H133V15M66 0V15" stroke="#14191b" stroke-width="11" fill="none"/>
+      <path d="M0 15V0H133V15M66 0V15" stroke="#747e7c" stroke-width="6" fill="none"/>
+      <path d="M1 -1H132" stroke="#c1c4b6" stroke-width="2"/>
+      <path d="M-4 15H4M62 15H70M129 15H137" stroke-width="7"/>
+    </g>
+    <g id="walk">
+      <path d="M198 60H345L367 39H601V91H198Z" fill="url(#deck)" stroke-width="5"/>
+      <path d="M205 67H350L370 45H594V87H205Z" fill="url(#tread)" stroke="none"/>
+      <path d="M205 88H588" stroke="#828b85" stroke-width="3"/>
+      <use xlink:href="#rail" x="87" y="65"/><use xlink:href="#rail" transform="translate(234 65) scale(.87 1)"/>
+      <use xlink:href="#rail" transform="translate(368 37) scale(1.35 1)"/>
+      <path d="M357 58V88M482 43V88M586 43V88" stroke-width="4"/>
+      <use xlink:href="#bolt" x="368" y="76"/><use xlink:href="#bolt" x="493" y="76"/>
+    </g>
+    <g id="ends">
+      <use xlink:href="#end"/>
+      <use xlink:href="#walk"/><use xlink:href="#walk" transform="translate(0 500) scale(1 -1)"/>
+    </g>
+    <!-- Depressed front frame -->
+    <g id="web">
+      <path d="M-16 114H16V386H-16Z" fill="url(#roller)" stroke-width="5"/>
+      <path d="M-33 118H33L12 161H-12ZM-33 382H33L12 339H-12Z" fill="url(#cast)" stroke-width="4"/>
+      <use xlink:href="#bolt" y="141"/><use xlink:href="#bolt" y="359"/>
+    </g>
+    <g id="chord">
+      <path d="M1080 92H1499L1512 115V136H1080Z" fill="#232c31" stroke-width="5"/>
+      <path d="M1094 94H1497L1508 111H1094Z" fill="url(#cast)" stroke-width="3"/>
+      <path d="M1090 128H1511" stroke="#637071" stroke-width="8"/>
+      <path d="M1090 96H1502" stroke="#95a09b" stroke-width="3"/>
+      <path d="M1111 102H1498" stroke-dasharray="1 24" stroke-width="5"/>
+      <path d="M1136 146H1436L1470 179H1508" stroke-width="13" fill="none"/>
+      <path d="M1136 146H1436L1470 179H1508" stroke="#986441" stroke-width="7" fill="none"/>
+      <path d="M1138 144H1435L1470 177H1508" stroke="#c79462" stroke-width="2" fill="none"/>
+      <path d="M1170 140V151M1270 140V151M1370 140V151" stroke-width="8"/>
+    </g>
+    <g id="saddle">
+      <path d="M1356 109H1444L1427 156V229H1373V156Z" fill="url(#cast)" stroke-width="5"/>
+      <path d="M1370 120L1391 165V220M1430 120L1409 165V220" fill="none" stroke="#30393c" stroke-width="10"/>
+      <path d="M1370 120L1391 165V220M1430 120L1409 165V220" fill="none" stroke="#94a09e" stroke-width="4"/>
+      <rect x="1357" y="106" width="86" height="24" rx="4" fill="url(#blacksteel)" stroke-width="4"/>
+      <use xlink:href="#bolt" x="1368" y="117"/><use xlink:href="#bolt" x="1432" y="117"/>
+      <path d="M1369 190L1381 172H1419L1431 190V221H1369Z" fill="url(#red)" stroke-width="5"/>
+      <rect x="1364" y="202" width="72" height="19" rx="4" fill="url(#gold)" stroke-width="4"/>
+      <use xlink:href="#pin" x="1400" y="188"/>
+    </g>
+
+    <!-- Feed bed, crane and instruments -->
+    <g id="feedRoll">
+      <rect width="29" height="108" x="-14.5" y="196" rx="6" fill="url(#roller)" stroke-width="4"/>
+      <path d="M-13 208H13M-13 292H13" stroke="#252c30" stroke-width="6"/>
+      <path d="M-35 -11H35V11H-35Z" fill="url(#boreFinish)" transform="translate(0 250) rotate(90)" stroke="none"/>
+      <path d="M-9 217V283" stroke="#cad0bf" stroke-width="2" opacity=".57"/>
+    </g>
+    <g id="feedRail">
+      <path d="M174 213V185L196 174H583V213Z" fill="url(#blacksteel)" stroke-width="5"/>
+      <path d="M181 192H575V204H181Z" fill="url(#silver)" stroke-width="3"/>
+      <path d="M194 183H575" stroke="#9a9b88" stroke-width="5" stroke-dasharray="1 22"/>
+    </g>
+    <g id="dial">
+      <circle r="21" fill="url(#gold)" stroke-width="4"/>
+      <circle r="15.5" fill="#dfd6b8" stroke-width="2.5"/>
+      <path d="M-12 4A13 13 0 1 1 12 4" stroke="#544d41" stroke-width="3" stroke-dasharray="1 5" fill="none"/>
+      <path d="M8 -10L12 -5" stroke="#b4442c" stroke-width="3"/>
+      <path d="M-3 4L6 -8" stroke-width="2.5"/>
+      <circle r="3"/>
+    </g>
+    <g id="pipeClip">
+      <rect width="14" height="49" x="-7" y="-24" rx="3" fill="url(#steel)" stroke-width="3"/>
+      <use xlink:href="#bolt" y="-17"/><use xlink:href="#bolt" y="17"/>
+    </g>
+    <g id="jack">
+      <path d="M693 111L630 41" stroke-width="36"/>
+      <path d="M693 111L630 41" stroke="#5a6364" stroke-width="26"/>
+      <path d="M696 98L646 38L626 53L677 115Z" fill="#1e2529" stroke-width="4"/>
+      <g transform="translate(628 40) rotate(48) scale(.8 .9)">
+        <rect x="0" y="-10" width="104" height="20" fill="url(#silver)" stroke-width="4"/>
+        <rect x="52" y="-17" width="52" height="34" rx="5" fill="url(#red)" stroke-width="4"/>
+        <rect x="49" y="-18" width="11" height="36" fill="url(#gold)" stroke-width="3"/>
+        <path d="M63 -19V-25H85Q98 -25 106 -12" stroke-width="8" fill="none"/>
+        <path d="M63 -19V-25H85Q98 -25 106 -12" stroke="#a47649" stroke-width="4" fill="none"/>
+        <path d="M94 -21H116L129 -10V10L116 21H94Z" fill="url(#cast)" stroke-width="4"/>
+        <use xlink:href="#pin" x="111"/>
+      </g>
+      <path d="M600 15H662V47L646 55H616L600 47Z" fill="url(#cast)" stroke-width="5"/>
+      <path d="M600 9H666V24H600Z" fill="url(#stripes)" stroke-width="4"/>
+      <path d="M606 9V22M620 9V22M634 9V22M648 9V22M662 9V22" stroke-width="8"/>
+      <path d="M606 6V17M620 6V17M634 6V17M648 6V17M662 6V17" stroke="#909791" stroke-width="4"/>
+      <path d="M610 30V45M651 30V45" stroke="#293136" stroke-width="6"/>
+      <use xlink:href="#pin" x="628" y="39"/>
+    </g>
+    <!-- Indexing ring drawn in local pivot coordinates -->
+    <g id="tooth">
+      <path d="M-9 -228L-7 -246H7L9 -228Z" fill="#717b7b" stroke-width="3.6"/>
+      <path d="M-5 -243H5" stroke="#c2c3ae" stroke-width="3"/>
+      <path d="M-6 -233H6" stroke="#303c40" stroke-width="5"/>
+    </g>
+    <g id="sector">
+      <use xlink:href="#tooth" transform="rotate(0)"/>
+      <use xlink:href="#tooth" transform="rotate(5)"/>
+      <use xlink:href="#tooth" transform="rotate(10)"/>
+      <use xlink:href="#tooth" transform="rotate(15)"/>
+    </g>
+    <g id="rib">
+      <path d="M-16 -124L-10 -199H10L16 -124Z" stroke-width="4" fill="url(#roller)"/>
+      <path d="M-5 -131V-190" stroke="#a8afaa" stroke-width="3"/>
+      <use xlink:href="#bolt" y="-176"/>
+      <path d="M-13 -193L-9 -226H9L13 -193Z" fill="url(#roller)" stroke-width="3"/>
+      <path d="M-7 -223H7" stroke="#c6c7b5" stroke-width="2"/>
+      <use xlink:href="#bolt" y="-211"/>
+      <use xlink:href="#bolt" y="-215" transform="rotate(10)"/>
+    </g>
+    <g id="ring">
+      <use xlink:href="#sector" transform="rotate(0)"/>
+      <use xlink:href="#sector" transform="rotate(20)"/>
+      <use xlink:href="#sector" transform="rotate(40)"/>
+      <use xlink:href="#sector" transform="rotate(60)"/>
+      <use xlink:href="#sector" transform="rotate(80)"/>
+      <use xlink:href="#sector" transform="rotate(100)"/>
+      <use xlink:href="#sector" transform="rotate(120)"/>
+      <use xlink:href="#sector" transform="rotate(140)"/>
+      <use xlink:href="#sector" transform="rotate(160)"/>
+      <use xlink:href="#sector" transform="rotate(180)"/>
+      <use xlink:href="#sector" transform="rotate(200)"/>
+      <use xlink:href="#sector" transform="rotate(220)"/>
+      <use xlink:href="#sector" transform="rotate(240)"/>
+      <use xlink:href="#sector" transform="rotate(260)"/>
+      <use xlink:href="#sector" transform="rotate(280)"/>
+      <use xlink:href="#sector" transform="rotate(300)"/>
+      <use xlink:href="#sector" transform="rotate(320)"/>
+      <use xlink:href="#sector" transform="rotate(340)"/>
+      <circle r="232" fill="url(#rim)" stroke-width="6"/>
+      <circle r="226" fill="none" stroke="#adb3a9" stroke-width="2"/>
+      <circle r="204" fill="#70362c" stroke-width="5"/>
+      <circle r="189" fill="#232d32" stroke-width="5"/>
+      <circle r="196" stroke="#bd7251" stroke-width="3" fill="none"/>
+      <circle r="165" stroke="#414f54" stroke-width="36" fill="none"/>
+      <use xlink:href="#rib" transform="rotate(0)"/>
+      <use xlink:href="#rib" transform="rotate(20)"/>
+      <use xlink:href="#rib" transform="rotate(40)"/>
+      <use xlink:href="#rib" transform="rotate(60)"/>
+      <use xlink:href="#rib" transform="rotate(80)"/>
+      <use xlink:href="#rib" transform="rotate(100)"/>
+      <use xlink:href="#rib" transform="rotate(120)"/>
+      <use xlink:href="#rib" transform="rotate(140)"/>
+      <use xlink:href="#rib" transform="rotate(160)"/>
+      <use xlink:href="#rib" transform="rotate(180)"/>
+      <use xlink:href="#rib" transform="rotate(200)"/>
+      <use xlink:href="#rib" transform="rotate(220)"/>
+      <use xlink:href="#rib" transform="rotate(240)"/>
+      <use xlink:href="#rib" transform="rotate(260)"/>
+      <use xlink:href="#rib" transform="rotate(280)"/>
+      <use xlink:href="#rib" transform="rotate(300)"/>
+      <use xlink:href="#rib" transform="rotate(320)"/>
+      <use xlink:href="#rib" transform="rotate(340)"/>
+      <circle r="141" fill="url(#rim)" stroke-width="6"/>
+      <circle r="123" fill="#303b41" stroke-width="4"/>
+      <circle r="104" fill="url(#cast)" stroke-width="5"/>
+      <circle r="82" fill="url(#gold)" stroke-width="6"/>
+      <circle r="64" fill="url(#steel)" stroke-width="4"/>
+    </g>
+    <g id="platform" transform="translate(0 24) scale(1 .82)">
+      <path d="M709 145V100L740 71H796V138Z" fill="#192127" stroke-width="6"/>
+      <path d="M714 139V103L742 76H791V134Z" fill="url(#grate)" stroke="#87908a" stroke-width="4"/>
+      <path d="M706 125V99L738 68H785V80M744 69V84" stroke-width="10" fill="none"/>
+      <path d="M706 125V99L738 68H785V80M744 69V84" stroke="#b0a588" stroke-width="4.5" fill="none"/>
+    </g>
+    <g id="wormThread">
+      <path d="M0 10L6 -10" stroke-width="9"/>
+      <path d="M0 10L6 -10" stroke="#bd8954" stroke-width="6"/>
+      <path d="M4 -4L6 -10" stroke="#efca8c" stroke-width="3"/>
+    </g>
+    <g id="mountSide">
+      <use xlink:href="#platform"/><use xlink:href="#platform" transform="translate(1700 0) scale(-1 1)"/>
+      <path d="M762 138Q850 43 938 138L887 175H813Z" fill="url(#cast)" stroke-width="6"/>
+      <path d="M761 132A123 123 0 0 1 939 132" stroke-width="24" fill="none"/>
+      <path d="M761 132A123 123 0 0 1 939 132" stroke="#bd8954" stroke-width="16" stroke-dasharray="4 10" stroke-linecap="butt" fill="none"/>
+      <path d="M769 141A114 114 0 0 1 931 141" stroke="#6b452e" stroke-width="10" fill="none"/>
+      <path d="M776 143A110 110 0 0 1 924 143" stroke="#e0b575" stroke-width="3" fill="none"/>
+      <rect x="779" y="70" width="140" height="17" rx="3" fill="url(#silver)" stroke-width="4"/>
+      <g transform="translate(811 78)">
+        <use xlink:href="#wormThread" x="0"/>
+        <use xlink:href="#wormThread" x="9"/>
+        <use xlink:href="#wormThread" x="18"/>
+        <use xlink:href="#wormThread" x="27"/>
+        <use xlink:href="#wormThread" x="36"/>
+        <use xlink:href="#wormThread" x="45"/>
+        <use xlink:href="#wormThread" x="54"/>
+        <use xlink:href="#wormThread" x="63"/>
+        <use xlink:href="#wormThread" x="72"/>
+      </g>
+      <path d="M790 65H806V94H790ZM894 65H910V94H894Z" fill="url(#steel)" stroke-width="4"/>
+      <path d="M685 157L735 128L806 122L832 111H868L894 122L952 128L1010 159V205H685Z" fill="url(#cast)" stroke-width="6"/>
+      <path d="M730 163L755 139L816 133L804 163ZM896 163L884 133L939 139L970 163Z" fill="#283237" stroke-width="4"/>
+      <path d="M742 161L759 145L803 140M899 140L936 145L957 161" stroke="#141b20" stroke-width="4" fill="none"/>
+      <path d="M730 165H813M893 165H959M747 132L806 126M895 126L951 132" stroke="#a7b1ab" stroke-width="3"/>
+      <path d="M802 187L828 124H872L898 187Z" fill="url(#roller)" stroke-width="4"/>
+      <path d="M823 127L834 115H866L877 127V200H823Z" fill="url(#roller)" stroke-width="5"/>
+      <rect x="813" y="135" width="74" height="40" rx="7" fill="url(#cast)" stroke-width="5"/>
+      <path d="M821 142H879" stroke="#b8bdae" stroke-width="3"/>
+      <use xlink:href="#bolt" x="825" y="156"/><use xlink:href="#bolt" x="875" y="156"/>
+      <use xlink:href="#pin" x="850" y="156"/>
+      <path d="M953 96V137" stroke-width="18"/><path d="M953 96V137" stroke="#798688" stroke-width="9"/>
+      <use xlink:href="#valve" x="953" y="108"/>
+    </g>
+    <!-- Recoil piston and flexible lines on each side of the tube -->
+    <g id="recoil">
+      <path d="M915 179H1224L1246 200V217H916Z" fill="#202a30" stroke-width="4"/>
+      <path d="M917 154H958V193H917ZM1191 163H1232V218H1191Z" fill="url(#cast)" stroke-width="5"/>
+      <rect x="1070" y="161" width="149" height="22" fill="url(#silver)" stroke-width="4"/>
+      <path d="M1116 168H1192" stroke="#e7e9db" stroke-width="3"/>
+      <rect x="912" y="148" width="193" height="48" rx="11" fill="url(#blacksteel)" stroke-width="5"/>
+      <rect x="944" y="150" width="131" height="43" fill="url(#steel)" stroke-width="3"/>
+      <path d="M948 159H1069" stroke="#bec6c1" stroke-width="3"/>
+      <path d="M926 145H942V199H926ZM1049 145H1064V199H1049ZM1201 153H1221V190H1201Z" fill="url(#blacksteel)" stroke-width="4"/>
+      <path d="M1083 147H1099V197H1083Z" fill="url(#gold)" stroke-width="3"/>
+      <path d="M944 151H981V193H944ZM1066 150H1086V193H1066ZM1102 163H1141V181H1102Z" fill="url(#occlusion)" stroke="none"/>
+      <path d="M959 175H976M981 175H987M1023 164H1043" stroke="#d3d7c8" stroke-width="2" opacity=".4"/>
+      <use xlink:href="#bolt" x="934" y="171"/><use xlink:href="#bolt" x="1056" y="171"/>
+      <use xlink:href="#bolt" x="1211" y="171"/>
+      <path d="M964 150V141C967 111 1031 117 1048 130S1115 154 1143 140Q1159 132 1177 150L1197 195" stroke-width="12" fill="none"/>
+      <path d="M964 150V141C967 111 1031 117 1048 130S1115 154 1143 140Q1159 132 1177 150L1197 195" stroke="#515a59" stroke-width="6" fill="none"/>
+      <path d="M974 128C1024 103 1029 187 1067 190L1077 190" stroke-width="11" fill="none"/>
+      <path d="M974 128C1024 103 1029 187 1067 190L1077 190" stroke="#824f32" stroke-width="6" fill="none"/>
+      <path d="M975 126Q1002 112 1021 146L1038 166" stroke="#cd9361" stroke-width="2" fill="none"/>
+      <rect x="955" y="137" width="18" height="12" rx="2" fill="url(#gold)" stroke-width="3"/>
+      <path d="M1156 137L1152 147M1182 153L1173 158" stroke="#bfa275" stroke-width="5"/>
+    </g>
+    <g id="slide">
+      <path d="M598 189V161L612 150H786L807 167H894V202H598Z" fill="url(#cast)" stroke-width="5"/>
+      <rect x="607" y="162" width="207" height="20" rx="4" fill="#141c20" stroke-width="3"/>
+      <rect x="620" y="165" width="186" height="12" rx="3" fill="url(#silver)" stroke-width="2"/>
+      <path d="M614 155H641V186H614ZM750 154H772V188H750Z" fill="url(#blacksteel)" stroke-width="3"/>
+      <use xlink:href="#bolt" x="628" y="169"/><use xlink:href="#bolt" x="761" y="169"/>
+    </g>
+  </defs>
+
+  <g id="fixed-flatcar" stroke="#101519" stroke-width="4" fill="#171e23">
+    <path d="M73 81H360L385 49H591L613 23H1087L1109 49H1315L1340 81H1627V419H1340L1315 451H1109L1087 477H613L591 451H385L360 419H73Z" stroke-width="7"/>
+    <path d="M174 78H606V422H174Z" fill="url(#deck)"/>
+    <path d="M202 83V415M355 83V415M510 83V415M204 155H606M204 345H606" stroke="#222a30"/>
+    <path d="M207 94V411M359 94V411M514 94V411M207 158H596M206 349H596" stroke="#788384" stroke-width="2"/>
+    <path d="M362 96H502V150H362ZM520 96H592V150H520ZM207 355H345V408H207Z" fill="url(#tread)" stroke="none"/>
+    <use xlink:href="#ends"/><use xlink:href="#ends" transform="translate(1700 0) scale(-1 1)"/>
+    <g id="sunken-frame">
+      <path d="M1090 118H1498V382H1090Z" fill="#22292e"/>
+      <path d="M1100 146L1204 252L1306 146L1408 252L1510 146M1100 354L1204 248L1306 354L1408 248L1510 354" stroke-width="26" fill="none"/>
+      <path d="M1100 146L1204 252L1306 146L1408 252L1510 146M1100 354L1204 248L1306 354L1408 248L1510 354" stroke="#444f55" stroke-width="17" fill="none"/>
+      <path d="M1100 141L1204 247L1306 141L1408 247L1510 141M1100 349L1204 243L1306 349L1408 243L1510 349" stroke="#647173" stroke-width="3" fill="none"/>
+      <use xlink:href="#web" x="1102"/><use xlink:href="#web" x="1204"/>
+      <use xlink:href="#web" x="1306"/><use xlink:href="#web" x="1408"/><use xlink:href="#web" x="1496"/>
+      <use xlink:href="#chord"/><use xlink:href="#chord" transform="translate(0 500) scale(1 -1)"/>
+      <use xlink:href="#saddle"/><use xlink:href="#saddle" transform="translate(0 500) scale(1 -1)"/>
+    </g>
+
+    <g id="shell-conveyor">
+      <rect x="155" y="185" width="458" height="130" rx="16" fill="#0e1419" stroke-width="7"/>
+      <path d="M162 199H191V301H162Z" fill="url(#stripes)"/>
+      <use xlink:href="#feedRoll" x="208"/>
+      <use xlink:href="#feedRoll" x="244"/>
+      <use xlink:href="#feedRoll" x="280"/>
+      <use xlink:href="#feedRoll" x="316"/>
+      <use xlink:href="#feedRoll" x="352"/>
+      <use xlink:href="#feedRoll" x="388"/>
+      <use xlink:href="#feedRoll" x="424"/>
+      <use xlink:href="#feedRoll" x="460"/>
+      <use xlink:href="#feedRoll" x="496"/>
+      <use xlink:href="#feedRoll" x="532"/>
+      <use xlink:href="#feedRail"/><use xlink:href="#feedRail" transform="translate(0 500) scale(1 -1)"/>
+      <path d="M176 210V290" stroke="#828984" stroke-width="8"/>
+      <path d="M187 221V279" stroke-width="9"/>
+    </g>
+    <g id="hydraulics">
+      <path d="M223 314V364Q223 389 245 389H570L608 355M250 314V357Q250 369 269 369H543L593 321" fill="none" stroke-width="20"/>
+      <path d="M223 314V364Q223 389 245 389H570L608 355M250 314V357Q250 369 269 369H543L593 321" fill="none" stroke="#885338" stroke-width="12"/>
+      <path d="M220 314V364Q220 386 245 386H568L606 352M247 315V357Q247 366 269 366H541L591 318" fill="none" stroke="#d39866" stroke-width="4"/>
+      <use xlink:href="#pipeClip" x="276" y="379"/><use xlink:href="#pipeClip" x="530" y="379"/>
+      <path d="M300 410V342L315 329H411L425 342V410Z" fill="url(#cast)" stroke-width="5"/>
+      <path d="M307 348L320 337H407L418 348V389H307Z" fill="#313b40" stroke-width="3"/>
+      <use xlink:href="#dial" x="337" y="362"/>
+      <use xlink:href="#dial" transform="translate(389 362) rotate(-56)"/>
+      <use xlink:href="#bolt" x="314" y="400"/><use xlink:href="#bolt" x="412" y="400"/>
+      <path d="M332 398H354M370 398H392" stroke-width="6"/>
+      <rect x="460" y="344" width="27" height="59" rx="6" fill="url(#gold)"/>
+      <use xlink:href="#valve" x="473" y="360"/>
+      <use xlink:href="#valve" transform="translate(550 335) scale(.72)"/>
+    </g>
+    <g id="loader-crane">
+      <circle cx="282" cy="122" r="55" fill="#13191d" opacity=".65"/>
+      <circle cx="277" cy="116" r="51" fill="url(#cast)" stroke-width="6"/>
+      <circle cx="277" cy="116" r="42" stroke="#23292d" stroke-width="6" stroke-dasharray="1 12" fill="none"/>
+      <circle cx="277" cy="116" r="35" fill="url(#red)"/>
+      <g transform="translate(277 116) rotate(26) scale(.92 1)">
+        <path d="M-41 34H39L224 26L247 14L229 -9L-32 -18Z" stroke="none" fill="#101417" opacity=".62"/>
+        <path d="M-53 -24H8L218 -11V11L8 24H-53Z" fill="url(#gold)" stroke-width="5"/>
+        <path d="M18 -13L204 -5V5L18 13Z" fill="#2d2c2c" stroke-width="3"/>
+        <path d="M27 11L52 -11L78 10L103 -9L126 8L150 -7L170 6L188 -5" stroke="#bb884b" stroke-width="6" fill="none"/>
+        <path d="M-41 -20L37 -42L218 -13M-41 20L37 42L218 13" fill="none" stroke-width="6"/>
+        <path d="M-41 -20L37 -42L218 -13M-41 20L37 42L218 13" fill="none" stroke="#a0a499" stroke-width="2"/>
+        <rect x="29" y="-44" width="14" height="88" rx="3" fill="url(#steel)" stroke-width="3"/>
+        <rect x="-60" y="-29" width="33" height="58" rx="5" fill="url(#blacksteel)"/>
+        <path d="M-55 -21H-32M-55 -11H-32M-55 11H-32M-55 21H-32" stroke="#7c8786" stroke-width="4"/>
+        <circle r="24" fill="url(#cast)"/><use xlink:href="#pin"/>
+        <rect x="198" y="-17" width="35" height="34" rx="6" fill="url(#red)"/>
+        <use xlink:href="#pin" x="216"/>
+        <path d="M226 -6H249M226 6H249" stroke-width="5"/>
+        <path d="M256 0H267C287 0 276 24 264 14" fill="none" stroke-width="12"/>
+        <path d="M256 0H267C287 0 276 24 264 14" fill="none" stroke="#aeb1a3" stroke-width="6"/>
+        <circle cx="250" r="12" fill="url(#gold)"/><use xlink:href="#bolt" x="250"/>
+      </g>
+    </g>
+
+    <g id="bearing-and-anchors">
+      <path d="M598 32H1102V468H598Z" fill="url(#deck)" stroke-width="6"/>
+      <path d="M605 39H1095V461H605Z" fill="url(#tread)" stroke="none"/>
+      <circle cx="850" cy="250" r="237" fill="#11171b"/>
+      <use xlink:href="#ring" x="850" y="250"/>
+      <use xlink:href="#jack"/><use xlink:href="#jack" transform="translate(1700 0) scale(-1 1)"/>
+      <use xlink:href="#jack" transform="translate(0 500) scale(1 -1)"/>
+      <use xlink:href="#jack" transform="translate(1700 500) scale(-1 -1)"/>
+    </g>
+  </g>
+
+  <g id="rotating-mount" transform="rotate(0 850 250)" stroke="#101519" stroke-width="4" fill="#171e23">
+    <g id="open-carriage">
+      <path d="M600 155H996L1030 188V328L996 360H600Z" stroke-width="10" opacity=".68"/>
+      <use xlink:href="#mountSide"/><use xlink:href="#mountSide" transform="translate(0 500) scale(1 -1)"/>
+      <use xlink:href="#slide"/><use xlink:href="#slide" transform="translate(0 500) scale(1 -1)"/>
+    </g>
+    <g id="loading-tray">
+      <path d="M510 209L529 192H632V308H529L510 291Z" fill="url(#cast)" stroke-width="5"/>
+      <path d="M511 215H627V285H511Z" fill="url(#blacksteel)"/>
+      <path d="M520 223H618M520 277H618" stroke="#a0aaa8" stroke-width="6"/>
+      <path d="M525 247H604" stroke="#1f292d" stroke-width="24"/>
+      <path d="M539 237L551 249L539 261M561 237L573 249L561 261" fill="none" stroke="#c5a264" stroke-width="5"/>
+      <use xlink:href="#bolt" x="537" y="204"/><use xlink:href="#bolt" x="537" y="296"/>
+    </g>
+    <path d="M733 211H1234V231H1627V310H1553V300H1234V320H733Z" stroke-width="9" opacity=".7" fill="#0a0f13"/>
+    <path d="M910 155H1117V196H1225V215H910ZM910 345H1117V304H1225V319H1117V360H910Z" opacity=".68" fill="#080d10" stroke-width="8"/>
+    <use xlink:href="#recoil"/><use xlink:href="#recoil" transform="translate(0 500) scale(1 -1)"/>
+
+    <!-- One coaxial barrel. The march rest and its two hinges stay on the flatcar. -->
+    <g id="barrel">
+      <path d="M754 182H921L964 191H1059L1110 203H1223L1273 215L1531 221H1586V279H1531L1273 285L1223 297H1110L1059 309H964L921 318H754Z" fill="url(#steel)" stroke-width="7"/>
+      <path d="M934 185L970 192H1060L1110 204V296L1060 308H970L934 315Z" fill="url(#steel)" stroke-width="3"/>
+      <path d="M1105 203H1223L1273 215V285L1223 297H1105Z" fill="url(#steel)" stroke-width="4"/>
+      <path d="M1253 212L1274 215L1547 220V280L1274 285L1253 288Z" fill="url(#steel)" stroke-width="4"/>
+      <path d="M1259 229L1526 234M1111 223H1214L1240 228M982 215H1057L1094 223" fill="none" stroke="#c8d0ca" opacity=".62" stroke-width="4"/>
+      <path d="M963 194H1052V306H963ZM1112 206H1214V294H1112ZM1272 218L1514 223V277L1272 282Z" fill="url(#boreFinish)" stroke="none"/>
+      <path d="M1276 275L1523 271M1120 282H1223M982 291H1050" stroke="#293238" opacity=".65" stroke-width="3"/>
+      <path d="M900 179H933V321H900ZM948 185H967V315H948ZM1052 189H1071V311H1052ZM1214 198H1234V302H1214Z" fill="url(#blacksteel)"/>
+      <path d="M936 184H946V316H936ZM1095 198H1113V302H1095ZM1251 208H1273V292H1251Z" fill="url(#silver)" stroke-width="3"/>
+      <path d="M1284 216V284M1456 220V280" stroke="#323c40" stroke-width="3"/>
+      <path d="M1288 218V282M1460 222V278" stroke="#a2aeab" stroke-width="2.5"/>
+      <path d="M1074 206V291M1118 211V289M1239 213V287M1278 220V280" stroke="#17232c" stroke-width="8" opacity=".44"/>
+      <path d="M1513 217H1558V283H1513Z" fill="url(#red)" stroke-width="3"/>
+      <path d="M1523 220V280M1534 220V280" stroke="#e2ce9f" stroke-width="5" opacity=".82"/>
+      <path d="M1548 212L1561 205H1611L1621 213V287L1611 295H1561L1548 288Z" fill="url(#blacksteel)" stroke-width="6"/>
+      <path d="M1560 206H1598V294H1560Z" fill="url(#steel)" stroke-width="3"/>
+      <path d="M1565 223H1591M1565 277H1591" stroke-width="6"/>
+      <path d="M1565 227H1591M1565 281H1591" stroke="#97a29f" stroke-width="2.5"/>
+      <path d="M1603 205H1614L1622 213V287L1614 295H1603Z" fill="url(#silver)" stroke-width="4"/>
+      <path d="M1618 222V278" stroke-width="5"/>
+      <!-- Scuffing along the edges that contact the rest, hoops and muzzle -->
+      <g fill="none" stroke-linecap="butt">
+        <path d="M975 222H992M1038 215H1049M1143 229H1186M1190 229H1195M1265 225H1270M1289 235H1344M1348 236H1358M1371 230H1386M1407 231H1424M1443 247H1453M1478 232H1504M1565 234H1578M1608 217V230" stroke="#f3eddb" stroke-width="2.4" opacity=".46"/>
+        <path d="M977 282H999M1036 274H1049M1149 261H1173M1118 262H1131M1255 273H1262M1297 270H1348M1359 270H1371M1429 260H1451M1469 268H1484M1520 265H1526M1578 285H1590" stroke="#162027" stroke-width="2.6" opacity=".46"/>
+      </g>
+      <path d="M1121 207L1139 207L1133 212L1126 210L1121 214ZM1336 219L1357 220L1352 223H1340ZM1390 222L1399 220L1409 225L1392 224ZM1483 222L1501 222L1487 225Z" fill="#3c464a" stroke="none"/>
+      <use xlink:href="#bolt" x="916" y="209"/><use xlink:href="#bolt" x="916" y="291"/>
+      <use xlink:href="#bolt" x="1061" y="213"/><use xlink:href="#bolt" x="1061" y="287"/>
+      <use xlink:href="#bolt" x="1224" y="221"/><use xlink:href="#bolt" x="1224" y="279"/>
+    </g>
+    <g id="chamber">
+      <rect x="748" y="179" width="155" height="142" rx="7" fill="url(#steel)" stroke-width="6"/>
+      <path d="M776 203H889M776 298H887" stroke="#293338" stroke-width="8"/>
+      <path d="M777 208H891M777 303H889" stroke="#bac3bb" stroke-width="3" opacity=".65"/>
+      <rect x="808" y="181" width="72" height="138" fill="url(#red)"/>
+      <path d="M824 188L836 184L839 191L828 190ZM857 184H867L865 187ZM820 283L829 280L826 287L819 290ZM859 271L867 265L868 274Z" fill="#4e342c" opacity=".76" stroke="none"/>
+      <path d="M823 213H843M847 213H855M864 227L860 231" stroke="#e1a377" stroke-width="2.4" opacity=".52"/>
+      <path d="M811 183H818V317H811ZM870 183H877V317H870Z" stroke="none" fill="url(#gold)"/>
+      <use xlink:href="#crown" transform="translate(844 251) scale(1.04)"/>
+      <path d="M776 179H792V321H776ZM889 179H904V321H889Z" fill="url(#blacksteel)" stroke-width="3"/>
+      <path d="M789 196V276M901 196V276" stroke="#858f8b" stroke-width="2.5"/>
+      <path d="M748 172H774V328H748Z" fill="url(#silver)"/>
+      <use xlink:href="#bolt" x="761" y="191"/><use xlink:href="#bolt" x="761" y="228"/>
+      <use xlink:href="#bolt" x="761" y="272"/><use xlink:href="#bolt" x="761" y="309"/>
+    </g>
+    <g id="open-wedge-breech">
+      <path d="M597 193L617 179H729L747 193V307L729 321H617L597 307V288H691V212H597Z" fill="url(#steel)" stroke-width="6"/>
+      <path d="M602 211H708V289H602Z" fill="#0c1216"/>
+      <path d="M601 218H681L697 230V270L681 282H601Z" fill="url(#blacksteel)" stroke="#3e4a50" stroke-width="3"/>
+      <path d="M603 234H675V266H603Z" fill="#10171a" stroke="none"/>
+      <path d="M601 228H670M601 272H670" stroke="#c28e50" stroke-width="5"/>
+      <path d="M677 218L686 227V273L677 282M690 220L699 229V271L690 280" stroke="#8f9790" stroke-width="4" fill="none"/>
+      <path d="M705 191H734V309H705Z" fill="url(#blacksteel)"/>
+      <path d="M712 203H726M712 212H726M712 221H726M712 279H726M712 288H726M712 297H726" stroke="#86918c" stroke-width="4"/>
+      <use xlink:href="#pin" x="719" y="250"/>
+      <path d="M617 199V132L630 120H679L692 132V199L681 211H627Z" fill="url(#cast)" stroke-width="5"/>
+      <path d="M629 130H680V196H629Z" fill="url(#roller)" stroke-width="3"/>
+      <path d="M633 138H673M633 147H673M633 182H673M633 191H673" stroke="#273035" stroke-width="5"/>
+      <path d="M651 167L611 137L598 107" stroke-width="14" fill="none"/>
+      <path d="M651 167L611 137L598 107" stroke="#c3a06a" stroke-width="7" fill="none"/>
+      <circle cx="598" cy="107" r="11" fill="url(#red)"/>
+      <use xlink:href="#pin" x="653" y="166"/>
+      <rect x="613" y="290" width="81" height="22" rx="5" fill="url(#blacksteel)" stroke-width="3"/>
+      <path d="M629 300H678" stroke="#b8844f" stroke-width="9"/>
+      <use xlink:href="#bolt" x="620" y="300"/><use xlink:href="#bolt" x="687" y="300"/>
+    </g>
+  </g>
+</svg>
