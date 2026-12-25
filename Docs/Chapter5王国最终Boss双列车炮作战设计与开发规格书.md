@@ -34,6 +34,7 @@ Chapter 5 王国敌对线（路线 3 `RebelAligned`、路线 4 `BothHostile`、�
 | 现有文件 / 资源 | 已有能力 | 本系统接入方式 |
 | :--- | :--- | :--- |
 | [KingdomRailwayGun.png](file:///c:/Projects/Last-autumn/Textures/Things/Building/LastAutumn/KingdomRailwayGun.png) | 已完成的 `17×5` 原版风格巨型列车炮主体贴图（含双转向架、回转炮架、长身管、供弹吊臂、操炮位与蒸汽压力表） | 直接作为 `LastAutumn_KingdomRailwayGun`（`size (17,5)`）的核心贴图 |
+| [RailwayGunCommandTerminal](file:///c:/Projects/Last-autumn/Textures/Things/Building/LastAutumn/RailwayGunCommandTerminal/RailwayGunCommandTerminal_south.png) | 已完成的 `3×2` 四向列车炮指挥火控台贴图（`_south/_north` `384×256`、`_east/_west` `256×384` 及 `256×256` `_MenuIcon`） | 直接作为 `Building_RailwayGunCommandTerminal`（`Graphic_Multi`，`size (3,2)`）的建筑贴图与菜单图标 |
 | [KingdomCounterBattery.cs](file:///c:/Projects/Last-autumn/Source/LastAutumn/KingdomCounterBattery.cs) | `CounterBatteryTuning` 倒计时节奏、`SelectTargetCellForSite` 目标优先级、`MapComponent_CounterBatteryVisuals` 预告与落弹表现、`SnapshotSiteBeforeMapUnload` 战损跨图快照、`SpawnKingdomWaveFlares` 照明弹 | 复用于双车反炮兵倒计时、主基地选点、落弹预告与无殖民者地图卸载前的真实战损快照 |
 | [KingdomConvoyRoute.cs](file:///c:/Projects/Last-autumn/Source/LastAutumn/KingdomConvoyRoute.cs) & [KingdomConvoyOverlay.cs](file:///c:/Projects/Last-autumn/Source/LastAutumn/KingdomConvoyOverlay.cs) | 世界地图路径规划、线路/搜索圈渲染、`ConvoyAmbushCommand` 远行队埋伏截停按钮 | 扩展供双列车炮轨道展示、声测定位圈与远行队铁道埋伏截停使用 |
 | [GenStep_Snowpiercer.cs](file:///c:/Projects/Last-autumn/Source/LastAutumn/GenStep_Snowpiercer.cs) | `SnowpiercerTrack.Lay` 横向铁轨铺设、`FixedPrefabUtility.SpawnFixedPrefab`、车厢室内清雪 | 复用铺轨与固定列车 Prefab 生成逻辑 |
