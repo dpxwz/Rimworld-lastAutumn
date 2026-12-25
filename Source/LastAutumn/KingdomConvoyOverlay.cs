@@ -123,8 +123,17 @@ public sealed class KingdomConvoyOverlay : WorldComponent
 
     private void DrawRailways(bool labels)
     {
-        if (GameComponent_KingdomRailwayGunBoss.Instance is not { Active: true } boss)
-            return;
+        var boss = GameComponent_KingdomRailwayGunBoss.Instance;
+        if (labels)
+            foreach (var flight in RailwayFlight.Active(boss))
+            {
+                if (!flight.Origin.Layer.IsSelected) continue;
+                Vector3 head = flight.WorldPoint(flight.Progress);
+                if (WorldRendererUtility.HiddenBehindTerrainNow(head)) continue;
+                Vector3 trail = flight.WorldPoint(Mathf.Max(0, flight.Progress - .12f));
+                flight.DrawMarker(GenWorldUI.WorldToUIPosition(head), GenWorldUI.WorldToUIPosition(trail), false);
+            }
+        if (boss?.Active != true) return;
         foreach (var train in boss.Trains)
         {
             if (!train.Hostile || !train.Tile.Layer.IsSelected)

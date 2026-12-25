@@ -2562,7 +2562,7 @@ public class IncomingArtilleryShell : Thing
             new Vector2(3.4f, 3.4f),
             new Color(1f, 0.45f, 0.14f, 0.95f));
 
-    private int age;
+    protected int age;
     protected int descentTicks = 50;
     protected float startHeight = DefaultStartHeight;
     protected float lateralOffsetX;

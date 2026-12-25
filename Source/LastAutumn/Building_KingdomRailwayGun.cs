@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -96,22 +97,18 @@ public sealed class Building_KingdomRailwayGun : Building_RailwayCore
         Scribe_Values.Look(ref fired, "fired", -100);
     }
 
-    internal void Flash()
+    internal int ShotAge => Find.TickManager.TicksGame - fired;
+
+    internal void Flash(float azimuth, bool player)
     {
         if (!Spawned) return;
         fired = Find.TickManager.TicksGame;
-        FleckMaker.ThrowFireGlow(DrawPos, Map, 5);
-        FleckMaker.ThrowSmoke(DrawPos, Map, 4);
-        FleckMaker.ThrowMicroSparks(DrawPos, Map);
+        RailwayGunRendering.Fire(this, azimuth, player);
     }
 
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
-        // The supplied sprite contains the chassis too. Limit visible sway to keep the bogies on the rails.
-        float angle = Unit?.azimuth ?? 0;
-        float recoil = Mathf.Clamp01(1 - (Find.TickManager.TicksGame - fired) / 30f);
-        drawLoc.x += .42f * recoil;
-        Graphic.Draw(drawLoc, Rot4.North, this, Mathf.Sin(angle * Mathf.Deg2Rad) * 4f);
+        RailwayGunRendering.Draw(this, drawLoc, Unit?.azimuth ?? 90f, ShotAge);
     }
 }
 
@@ -252,6 +249,20 @@ public sealed class RailwayGunIncomingShell : IncomingArtilleryShell
     private RailwayShellKind kind;
     private bool high, fromPlayer;
     private int number;
+    private PlanetTile origin = PlanetTile.Invalid;
+    private Vector2 endpoint;
+
+    internal RailwayFlight Flight
+    {
+        get
+        {
+            if (!origin.Valid || !Spawned) return default;
+            // Hostile salvos already use the local descent as their entire flight clock.
+            // Player shells have already reached the target tile when descent starts.
+            return new RailwayFlight(origin, endpoint, fromPlayer ? 1f : (float)age / descentTicks,
+                descentTicks - age, number, !fromPlayer);
+        }
+    }
     public override void ExposeData()
     {
         base.ExposeData();
@@ -259,14 +270,21 @@ public sealed class RailwayGunIncomingShell : IncomingArtilleryShell
         Scribe_Values.Look(ref high, "high");
         Scribe_Values.Look(ref fromPlayer, "fromPlayer");
         Scribe_Values.Look(ref number, "number");
+        Scribe_Values.Look(ref origin, "origin", PlanetTile.Invalid);
+        Scribe_Values.Look(ref endpoint.x, "endEast");
+        Scribe_Values.Look(ref endpoint.y, "endNorth");
     }
 
-    internal static void Drop(Map map, IntVec3 cell, RailwayShellKind kind, float angle, bool high, bool player, int number = 0)
+    internal static void Drop(Map map, IntVec3 cell, RailwayShellKind kind, float angle, bool high, bool player,
+        PlanetTile origin, int number, Vector2? landing = null)
     {
         var shell = (RailwayGunIncomingShell)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("LastAutumn_RailwayIncoming"));
         shell.kind = kind;
         shell.high = high;
         shell.fromPlayer = player;
+        shell.origin = origin;
+        var error = cell - map.Center;
+        shell.endpoint = landing ?? RailwayGunUnit.Offset(origin, map.Tile) + new Vector2(error.x, error.z) * ImpactMetersPerCell;
         shell.number = number;
         shell.descentTicks = Descent;
         shell.startHeight = 100f;

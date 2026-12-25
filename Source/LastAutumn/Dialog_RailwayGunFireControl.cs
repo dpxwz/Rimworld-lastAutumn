@@ -26,6 +26,7 @@ public sealed class Dialog_RailwayGunFireControl : Window
         doCloseX = true;
         forcePause = false;
         absorbInputAroundWindow = false;
+        preventCameraMotion = false;
         draggable = true;
         bearingText = source.bearing.ToString();
         elevationText = source.elevation.ToString();
@@ -111,11 +112,24 @@ public sealed class Dialog_RailwayGunFireControl : Window
             Widgets.DrawBoxSolid(Mark(mark, 5), color);
             Label(mark.x + 3, mark.y - 18, 40, "#" + report.number, color);
         }
+        if (Event.current.type == EventType.Repaint)
+            foreach (var flight in RailwayFlight.Active(boss))
+            {
+                if (flight.Origin.Layer != source.Tile.Layer) continue;
+                var head = flight.RadarPoint(source.Tile, flight.Progress);
+                var tail = flight.RadarPoint(source.Tile, Mathf.Max(0, flight.Progress - .12f));
+                flight.DrawMarker(Screen(head), Screen(tail), true);
+            }
         Text.Font = GameFont.Small;
         Label(14, 449, 375, target.Name + "  /  " + (target.Moving ? "LA_RG_Moving" : "LA_RG_Stop").Translate(), Amber);
         Label(14, 478, 375, "LA_RG_Fix".Translate(fix.magnitude.ToString("0"), RailwayBallistics.Bearing(fix).ToString("0.00")), Paper);
-        Label(14, 506, 375, "LA_RG_Age".Translate((Find.TickManager.TicksGame - target.fixTick).ToStringTicksToPeriod()), Paper);
-        Label(14, 537, 375, target.Moving ? "LA_RG_Speed".Translate() : "LA_RG_Sidings".Translate(), Paper, 42);
+        if (source.gun.ShotAge is >= 0 and < 90)
+            RailwayGunRendering.DrawDischarge(new Rect(14, 505, 374, 74), source.gun);
+        else
+        {
+            Label(14, 506, 375, "LA_RG_Age".Translate((Find.TickManager.TicksGame - target.fixTick).ToStringTicksToPeriod()), Paper);
+            Label(14, 537, 375, target.Moving ? "LA_RG_Speed".Translate() : "LA_RG_Sidings".Translate(), Paper, 42);
+        }
         Widgets.CheckboxLabeled(new Rect(14, 590, 370, 32), "LA_RG_Watch".Translate(), ref source.autoWatch);
     }
 

@@ -139,6 +139,9 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         if (u.Moving) return;
         if (u.retaliating && (!other.captured || !other.Ready || other.site.Map.mapPawns.FreeColonistsSpawned.Count == 0))
             Retarget(u, false);
+        if (u.gun?.Spawned == true && Target(u) is { } destination)
+            u.azimuth = Mathf.MoveTowardsAngle(u.azimuth, u.Tile.Layer.GetHeadingFromTo(u.Tile, destination.Tile),
+                1f / TraverseTicksPerDegree);
         if (Now >= u.nextFire - CounterBatteryTuning.TelegraphLeadTicks && !u.aim.IsValid)
             Telegraph(u, other);
         if (Now >= u.nextFire && u.aim.IsValid)
@@ -243,12 +246,14 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
     {
         Map map = Target(u);
         if (map == null) return;
+        u.azimuth = u.Tile.Layer.GetHeadingFromTo(u.Tile, map.Tile);
         for (int i = 0; i < (u.beta ? 2 : 1); i++)
         {
             var cell = MapComponent_CounterBatteryVisuals.PickScatteredCell(map, u.aim, CounterBatteryTuning.ShellScatterRadius);
-            RailwayGunIncomingShell.Drop(map, cell, RailwayShellKind.HE, u.Tile.Layer.GetHeadingFromTo(u.Tile, map.Tile), false, false);
+            RailwayGunIncomingShell.Drop(map, cell, RailwayShellKind.HE, u.azimuth, false, false, u.Tile, i + 1);
         }
-        u.gun?.Flash();
+        if (u.gun?.Spawned == true) u.gun.Flash(u.azimuth, false);
+        else RailwayGunRendering.Fire(null, u.azimuth, false);
         u.aim = IntVec3.Invalid;
         u.flashUntil = Now + FixInterval / 2;
         u.fix = u.Tile;
@@ -291,20 +296,22 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         Vector2 point = shot.Point + Rand.InsideUnitCircle * (30 + 550 * RailwayBallistics.Excess(u.heat));
         shells.Add(new PendingRailwayShell
         {
+            origin = u.Tile, launchTick = Now,
             fromBeta = u.beta, number = ++u.shots, kind = u.kind, impactTick = Now + shot.Ticks,
             high = u.elevation > 45, east = point.x, north = point.y, azimuth = u.bearing,
             charge = u.charge, elevation = u.elevation
         });
         u.heat = Mathf.Min(100, u.heat + RailwayBallistics.Heat(u.charge, u.kind));
         u.overheated = u.heat >= 100;
-        u.gun.Flash();
+        u.gun.Flash(u.azimuth, true);
     }
 
     private void Arrive(PendingRailwayShell shell)
     {
         RailwayGunUnit source = Unit(shell.fromBeta), target = Unit(!shell.fromBeta);
         bool available = target.EnsureFreeTile();
-        Vector2 center = target.PositionFrom(source.Tile);
+        PlanetTile origin = shell.origin.Valid ? shell.origin : source.Tile;
+        Vector2 center = target.PositionFrom(origin);
         Vector2 point = shell.guaranteed ? center : new Vector2(shell.east, shell.north);
         Vector2 error = point - center;
         bool hit = available && RailwayBallistics.OnMap(error);
@@ -339,7 +346,7 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
             CameraJumper.TryJump(where);
         }
         Messages.Message(entry.Text, where, MessageTypeDefOf.NeutralEvent);
-        RailwayGunIncomingShell.Drop(map, cell, shell.kind, shell.azimuth, shell.high, true, shell.number);
+        RailwayGunIncomingShell.Drop(map, cell, shell.kind, shell.azimuth, shell.high, true, origin, shell.number, point);
     }
 
     internal void DebugTest(string test)
@@ -412,10 +419,14 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
                     $"W   {windSpeed:F2} m/s   {windDir:F2}°    T {temperature:F1}°C\n{setting}"));
                 break;
             case "Hit":
+                var debugPoint = beta.PositionFrom(alpha.Tile);
+                alpha.azimuth = RailwayBallistics.Bearing(debugPoint);
+                alpha.gun?.Flash(alpha.azimuth, true);
                 shells.Add(new PendingRailwayShell
                 {
-                    guaranteed = true, kind = RailwayShellKind.AP, high = true, impactTick = Now + 1,
-                    number = ++alpha.shots, azimuth = RailwayBallistics.Bearing(beta.PositionFrom(alpha.Tile))
+                    origin = alpha.Tile, launchTick = Now, east = debugPoint.x, north = debugPoint.y,
+                    guaranteed = true, kind = RailwayShellKind.AP, high = true, impactTick = Now + MinFlightTicks,
+                    number = ++alpha.shots, azimuth = alpha.azimuth
                 });
                 break;
             default:

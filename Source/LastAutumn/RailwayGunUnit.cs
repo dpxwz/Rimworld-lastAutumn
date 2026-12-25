@@ -17,6 +17,8 @@ internal sealed class PendingRailwayShell : IExposable
     internal bool high;
     internal bool guaranteed;
     internal RailwayShellKind kind;
+    internal int launchTick = -1;
+    internal PlanetTile origin = PlanetTile.Invalid;
     internal int impactTick;
     internal int number;
     internal float east;
@@ -31,6 +33,8 @@ internal sealed class PendingRailwayShell : IExposable
         Scribe_Values.Look(ref high, "high");
         Scribe_Values.Look(ref guaranteed, "guaranteed");
         Scribe_Values.Look(ref kind, "kind");
+        Scribe_Values.Look(ref launchTick, "launchTick", -1);
+        Scribe_Values.Look(ref origin, "origin", PlanetTile.Invalid);
         Scribe_Values.Look(ref impactTick, "impactTick");
         Scribe_Values.Look(ref number, "number");
         Scribe_Values.Look(ref east, "east");
