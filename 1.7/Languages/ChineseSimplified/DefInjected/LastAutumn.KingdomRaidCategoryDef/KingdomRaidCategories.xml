@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_RaidCategory_Research.label>科研类</LastAutumn_RaidCategory_Research.label>
+  <LastAutumn_RaidCategory_Research.outpostLabel>皇家工程院科研站</LastAutumn_RaidCategory_Research.outpostLabel>
+  <LastAutumn_RaidCategory_Research.convoyLabel>工程院科考车队</LastAutumn_RaidCategory_Research.convoyLabel>
+
+  <LastAutumn_RaidCategory_Industrial.label>工业类</LastAutumn_RaidCategory_Industrial.label>
+  <LastAutumn_RaidCategory_Industrial.outpostLabel>工业建材转运站</LastAutumn_RaidCategory_Industrial.outpostLabel>
+  <LastAutumn_RaidCategory_Industrial.convoyLabel>重型建材运输车队</LastAutumn_RaidCategory_Industrial.convoyLabel>
+
+  <LastAutumn_RaidCategory_Energy.label>能源类</LastAutumn_RaidCategory_Energy.label>
+  <LastAutumn_RaidCategory_Energy.outpostLabel>煤矿燃料集运站</LastAutumn_RaidCategory_Energy.outpostLabel>
+  <LastAutumn_RaidCategory_Energy.convoyLabel>燃料防寒补给车队</LastAutumn_RaidCategory_Energy.convoyLabel>
+
+  <LastAutumn_RaidCategory_Military.label>军械类</LastAutumn_RaidCategory_Military.label>
+  <LastAutumn_RaidCategory_Military.outpostLabel>军械整备哨所</LastAutumn_RaidCategory_Military.outpostLabel>
+  <LastAutumn_RaidCategory_Military.convoyLabel>军械弹药押运车队</LastAutumn_RaidCategory_Military.convoyLabel>
+
+  <LastAutumn_RaidCategory_MedicalLogistics.label>医疗与后勤类</LastAutumn_RaidCategory_MedicalLogistics.label>
+  <LastAutumn_RaidCategory_MedicalLogistics.outpostLabel>战地医疗后勤站</LastAutumn_RaidCategory_MedicalLogistics.outpostLabel>
+  <LastAutumn_RaidCategory_MedicalLogistics.convoyLabel>野战救护补给车队</LastAutumn_RaidCategory_MedicalLogistics.convoyLabel>
+
+  <LastAutumn_RaidCategory_IntelligenceTreasury.label>情报与内务财税类</LastAutumn_RaidCategory_IntelligenceTreasury.label>
+  <LastAutumn_RaidCategory_IntelligenceTreasury.outpostLabel>内务机要财税站</LastAutumn_RaidCategory_IntelligenceTreasury.outpostLabel>
+  <LastAutumn_RaidCategory_IntelligenceTreasury.convoyLabel>内务机要冬税车队</LastAutumn_RaidCategory_IntelligenceTreasury.convoyLabel>
+</LanguageData>

@@ -35,7 +35,9 @@ public sealed class GenStep_KingdomOutpost : GenStep
             });
 
         IntVec3 root = PrefabUtility.GetRoot(prefab, center, Rot4.North);
-        StockWarehouse(map, root, prefab.GetModExtension<OutpostStockpile>().area);
+        bool isConvoy = parms.sitePart?.def == LastAutumnDefs.LastAutumn_KingdomConvoy;
+        KingdomRaidCategoryDef category = KingdomRaidCategoryRegistry.GetOrRoll(map.Parent as Site, isConvoy);
+        StockWarehouse(map, root, prefab.GetModExtension<OutpostStockpile>().area, category, isConvoy);
 
         // Use the same settlement group and seed as SitePartWorker_Outpost's enemy count.
         SitePartParams siteParams = parms.sitePart.parms;
@@ -58,52 +60,15 @@ public sealed class GenStep_KingdomOutpost : GenStep
         BaseGen.Generate();
     }
 
-    private static void StockWarehouse(Map map, IntVec3 root, CellRect area)
+    private static void StockWarehouse(Map map, IntVec3 root, CellRect area,
+        KingdomRaidCategoryDef category, bool isConvoy)
     {
         var cells = new List<IntVec3>();
         foreach (IntVec3 local in area)
             cells.Add(root + local);
         cells.Shuffle();
         int next = 0;
-        ResearchProjectDef project = LastAutumnDefs.ResolvePrefabricatedMaterialResearch();
-        bool needsPrint = project != null && !project.IsFinished && !project.TechprintRequirementMet;
-        foreach (ThingDefCount reward in RollLoot(needsPrint))
-        {
-            for (int left = reward.Count; left > 0; left -= reward.ThingDef.stackLimit)
-            {
-                Thing stack = ThingMaker.MakeThing(reward.ThingDef);
-                stack.stackCount = Math.Min(left, reward.ThingDef.stackLimit);
-                GenPlace.TryPlaceThing(stack, cells[next++ % cells.Count], map, ThingPlaceMode.Near);
-            }
-        }
-    }
-
-    internal static IEnumerable<ThingDefCount> RollLoot(bool needsPrefabPrint)
-    {
-        const float high = 0.65f, medium = 0.35f, low = 0.10f, veryLow = 0.02f;
-        yield return new(ThingDefOf.MealSurvivalPack, Rand.RangeInclusive(12, 20));
-        yield return new(LastAutumnDefs.LastAutumn_PrefabricatedMaterial, Rand.RangeInclusive(40, 75));
-        yield return new(ThingDefOf.Plasteel, Rand.RangeInclusive(25, 50));
-        yield return new(ThingDefOf.ComponentIndustrial, Rand.RangeInclusive(6, 12));
-        if (Rand.Chance(high))
-            yield return new(ThingDefOf.ComponentSpacer, Rand.RangeInclusive(1, 3));
-        if (Rand.Chance(high))
-            yield return new(ThingDefOf.MedicineUltratech, Rand.RangeInclusive(2, 5));
-        if (needsPrefabPrint && Rand.Chance(medium) &&
-            LastAutumnDefs.ResolvePrefabricatedMaterialTechprintDef() is { } print)
-            yield return new(print, 1);
-        if (Rand.Chance(medium))
-            yield return new(LastAutumnDefs.LastAutumn_KingdomIntelCommon, 1);
-        if (Rand.Chance(medium))
-            yield return Rand.Bool ? new(ThingDefOf.Silver, Rand.RangeInclusive(200, 400))
-                : new(ThingDefOf.Gold, Rand.RangeInclusive(20, 40));
-        if (Rand.Chance(low))
-            yield return new(LastAutumnDefs.LastAutumn_EnergyTowerCore, 1);
-        if (Rand.Chance(low))
-            yield return new(LastAutumnDefs.LastAutumn_KingdomIntelEncrypted, 1);
-        if (Rand.Chance(veryLow) && LastAutumnDefs.ResolveEnergyTowerDecoderTechprintDef() is { } decoder)
-            yield return new(decoder, 1);
-        if (Rand.Chance(veryLow))
-            yield return new(LastAutumnDefs.LastAutumn_KingdomIntelTopSecret, 1);
+        foreach (Thing item in KingdomRaidLoot.GenerateLoot(category, isConvoy))
+            GenPlace.TryPlaceThing(item, cells[next++ % cells.Count], map, ThingPlaceMode.Near);
     }
 }

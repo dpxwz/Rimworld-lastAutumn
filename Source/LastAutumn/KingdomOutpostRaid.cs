@@ -56,9 +56,12 @@ public sealed class QuestNode_KingdomOutpostRaid : QuestNode
     {
         Quest quest = QuestGen.quest;
         Slate slate = QuestGen.slate;
+        KingdomRaidCategoryDef category = KingdomRaidLoot.RollCategory(isConvoy: false);
+        float threatPoints = slate.Get<float>("points") * (category?.threatPointsFactor ?? 1f);
         Site site = SiteMaker.MakeSite(LastAutumnDefs.LastAutumn_KingdomOutpost,
             slate.Get<PlanetTile>("siteTile"), LastAutumnCampaign.GetOrCreateKingdom(),
-            threatPoints: slate.Get<float>("points"));
+            threatPoints: threatPoints);
+        KingdomRaidCategoryRegistry.Register(site, category);
         slate.Set("site", site);
         slate.Set("resolvedQuestName", "LastAutumn_OutpostRaidName".Translate().RawText);
         slate.Set("resolvedQuestDescription", "LastAutumn_OutpostRaidDescription".Translate(

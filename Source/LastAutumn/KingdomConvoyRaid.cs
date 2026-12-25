@@ -66,6 +66,7 @@ public sealed class QuestNode_KingdomConvoyRaid : QuestNode
         convoy.siteTag = QuestGenUtility.HardcodedTargetQuestTagWithQuestID("site");
         convoy.route = slate.Get<List<PlanetTile>>("route");
         convoy.arrivals = slate.Get<List<int>>("arrivals");
+        convoy.category = KingdomRaidLoot.RollCategory(isConvoy: true);
         slate.Set("resolvedQuestName", "LastAutumn_ConvoyName".Translate().RawText);
         slate.Set("resolvedQuestDescription", "LastAutumn_ConvoyDescription".Translate(
             KingdomConvoyRoute.PassRadius, KingdomConvoyRoute.OuterRadius).RawText);
@@ -79,6 +80,7 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
 {
     internal List<PlanetTile> route;
     internal List<int> arrivals;
+    internal KingdomRaidCategoryDef category;
     internal string siteTag;
     internal int index;
     internal bool corridor, itinerary;
@@ -278,9 +280,12 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
             return;
 
         c.pather.StopDead();
+        category ??= KingdomRaidLoot.RollCategory(isConvoy: true);
+        float threatPoints = StorytellerUtility.DefaultSiteThreatPointsNow() * (category?.threatPointsFactor ?? 1f);
         // QuestPart_SpawnWorldObject would relocate the site away from the waiting caravan.
         site = SiteMaker.MakeSite(LastAutumnDefs.LastAutumn_KingdomConvoy, Position,
-            LastAutumnCampaign.GetOrCreateKingdom());
+            LastAutumnCampaign.GetOrCreateKingdom(), threatPoints: threatPoints);
+        KingdomRaidCategoryRegistry.Register(site, category);
         QuestUtility.AddQuestTag(ref site.questTags, siteTag);
         quest.GetFirstPartOfType<QuestPart_Notify_PlayerRaidedSomeone>().getRaidersFromMapParent = site;
         Find.WorldObjects.Add(site);
@@ -303,6 +308,7 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
         Scribe_Values.Look(ref fix, "fix", PlanetTile.Invalid);
         Scribe_Values.Look(ref fixTick, "fixTick", -1);
         Scribe_Values.Look(ref declinedAt, "declinedAt", -1);
+        Scribe_Defs.Look(ref category, "category");
         Scribe_References.Look(ref site, "site");
     }
 }
