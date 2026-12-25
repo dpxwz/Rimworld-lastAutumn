@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Shared textbox & entry points -->
+  <LastAutumn_Tut_SpeakerCallsign>[ RX · REBEL LISTENING POST ]</LastAutumn_Tut_SpeakerCallsign>
+  <LastAutumn_Tut_StepProgress>{0} Tape Drill ({1} / {2}) · {3}</LastAutumn_Tut_StepProgress>
+  <LastAutumn_Tut_BtnReset>↺ Rewind</LastAutumn_Tut_BtnReset>
+  <LastAutumn_Tut_BtnExit>✕ Hang Up</LastAutumn_Tut_BtnExit>
+  <LastAutumn_Tut_BtnPrev>← Repeat</LastAutumn_Tut_BtnPrev>
+  <LastAutumn_Tut_BtnNext>Continue →</LastAutumn_Tut_BtnNext>
+  <LastAutumn_Tut_StatusReadyNext>✓ Got it? Hit "Continue →" on the right and we'll keep moving.</LastAutumn_Tut_StatusReadyNext>
+  <LastAutumn_Tut_StatusWatching>◉ Operator watching your desk — follow the highlighted step above.</LastAutumn_Tut_StatusWatching>
+  <LastAutumn_Tut_PointHere>▼ Click here</LastAutumn_Tut_PointHere>
+  <LastAutumn_Tut_AmberTag>▼ Amber = Valid</LastAutumn_Tut_AmberTag>
+
+  <LastAutumn_Tut_TapeChannelTitle>[Tape Drill] {0}</LastAutumn_Tut_TapeChannelTitle>
+  <LastAutumn_Tut_OfflineBadge>OFFLINE DRILL · FREE</LastAutumn_Tut_OfflineBadge>
+  <LastAutumn_Tut_QuickHelpButton>? Coach Me</LastAutumn_Tut_QuickHelpButton>
+  <LastAutumn_Tut_BackToRealDispatch>← Back to Real Dispatch</LastAutumn_Tut_BackToRealDispatch>
+
+  <LastAutumn_Tut_OverviewNewbieBanner>"Commander, radio's fresh out of the crate, yeah? While we wait for live Kingdom traffic, want me to run an old CH-02 tape through it with you? Zero intel cost."</LastAutumn_Tut_OverviewNewbieBanner>
+  <LastAutumn_Tut_OverviewStartCh02>Run CH-02 Tape Drill</LastAutumn_Tut_OverviewStartCh02>
+  <LastAutumn_Tut_OverviewButton>Tape Drills / Tutorials ({0}/3)</LastAutumn_Tut_OverviewButton>
+  <LastAutumn_Tut_MenuCh02>CH-02 Logistics Drill (Tuning + Crib Drag)</LastAutumn_Tut_MenuCh02>
+  <LastAutumn_Tut_MenuCh05>CH-05 Provost Rotors Drill (Orders + Bombe)</LastAutumn_Tut_MenuCh05>
+  <LastAutumn_Tut_MenuCh07>CH-07 Interior Black Drill (Venona Twin)</LastAutumn_Tut_MenuCh07>
+
+  <LastAutumn_Tut_FirstTimeBanner>"First time running into {0}, Commander? Want me to walk you through an old tape first? Don't worry, I'll hold your real intercept right where it is."</LastAutumn_Tut_FirstTimeBanner>
+  <LastAutumn_Tut_AcceptFirstTime>Walk Me Through</LastAutumn_Tut_AcceptFirstTime>
+  <LastAutumn_Tut_DismissPrompt>I've Got It</LastAutumn_Tut_DismissPrompt>
+
+  <LastAutumn_Tut_Ch02_LeadReceipt>Simulated receipt · Stop confirmed as "0740 Transfer Station" (in live ops, check receipts free via Kingdom Radio → Logistics).</LastAutumn_Tut_Ch02_LeadReceipt>
+  <LastAutumn_Tut_Ch05CycleTag>Drill Cycle #00 (Offline)</LastAutumn_Tut_Ch05CycleTag>
+  <LastAutumn_Tut_HintFree>Get clue (Drill free)</LastAutumn_Tut_HintFree>
+  <LastAutumn_Tut_BombeFree>Bombe sweep (Drill free)</LastAutumn_Tut_BombeFree>
+
+  <!-- Completion screen -->
+  <LastAutumn_Tut_CompleteTitle>[ {0} Tape Drill Complete ]</LastAutumn_Tut_CompleteTitle>
+  <LastAutumn_Tut_DecodedSampleLabel>Restored Drill Tape Plaintext</LastAutumn_Tut_DecodedSampleLabel>
+  <LastAutumn_Tut_TakeawaysTitle>Operator's Field Notes</LastAutumn_Tut_TakeawaysTitle>
+  <LastAutumn_Tut_NextChannelButton>Next: {0} Drill →</LastAutumn_Tut_NextChannelButton>
+
+  <LastAutumn_Tut_Ch02_WrapUpSpeech>"Clean work, Commander! From catching the carrier to pulling the key, you handled that faster than half our rookies. Next time live logistics traffic pops up, strip it clean the exact same way."</LastAutumn_Tut_Ch02_WrapUpSpeech>
+  <LastAutumn_Tut_Ch02_Takeaways>• Tuning 1-2-3: Click a carrier peak → match the demodulator (RTTY / CW / BURST) → hold lock for 5/5 blocks. Use High Gain or build the Blindspot Relay during whiteouts.\n• Three-state colors: Green = confirmed term, Amber = valid Kingdom code missing from our notes (auto-fills with bonus intel once you find new papers), Red = gibberish.\n• Need a crib? Use Kingdom Radio → Logistics to verify CH-02 dispatch receipts for free!</LastAutumn_Tut_Ch02_Takeaways>
+
+  <LastAutumn_Tut_Ch05_WrapUpSpeech>"Hah, those Provost brass would choke if they knew how fast you cracked their 4-day rotor key. Next time another dispatch lands in the same cycle, hit that green one-click banner and collect!"</LastAutumn_Tut_Ch05_WrapUpSpeech>
+  <LastAutumn_Tut_Ch05_Takeaways>• Cycle bonus: All CH-05 dispatches in the same 4-day cycle share one rotor order + base key. Crack one, and every other recording in that cycle files in one click.\n• Anchor green, rest red? Your term is right, but the rotor order is wrong. Try other orders or spend 5 intel on the Bombe sweep to cross out 4 wrong orders instantly.\n• Gardening bait: Stuck without a crib? Send a bait inquiry via Kingdom Radio → Logistics to force a Provost reply containing a guaranteed known term.</LastAutumn_Tut_Ch05_Takeaways>
+
+  <LastAutumn_Tut_Ch07_WrapUpSpeech>"Five for five, spotless! If the Interior Office ever realizes Project 143 caught them reusing one-time pads, their clerk is heading straight to the coal pits. You've mastered all three channels, Commander!"</LastAutumn_Tut_Ch07_WrapUpSpeech>
+  <LastAutumn_Tut_Ch07_Takeaways>• Venona cancellation: Each column has its own pad. Testing a term on either row A or B derives the opposite row immediately — green "PAD ✓" guarantees a mathematically unique match.\n• Drag the known side: When Row A hides an unlocked Top-Secret subject (often Column 2), click Row B instead and drag a known term to pry open the amber code in Row A.\n• Grow your notes: Capturing dossiers and copying Kingdom appendices automatically updates old CH-07 archives and pays out the remaining intel.</LastAutumn_Tut_Ch07_Takeaways>
+
+  <!-- ==================== CH-02 Logistics (9 Steps) ==================== -->
+  <LastAutumn_Tut_Ch02_S1_Title>Line Open</LastAutumn_Tut_Ch02_S1_Title>
+  <LastAutumn_Tut_Ch02_S1_Speech>"Hey Commander, copy me? That listening rig can look intimidating fresh out of the crate, so I loaded an old Kingdom logistics tape offline. Zero intel cost, zero risk—let's walk through a full intercept together."</LastAutumn_Tut_Ch02_S1_Speech>
+  <LastAutumn_Tut_Ch02_S1_Action>Click the green "Continue →" button at the bottom right of this box to start tuning.</LastAutumn_Tut_Ch02_S1_Action>
+
+  <LastAutumn_Tut_Ch02_S2_Title>Find the Carrier Peak</LastAutumn_Tut_Ch02_S2_Title>
+  <LastAutumn_Tut_Ch02_S2_Speech>"Look at the dark spectrum below—three spikes. Ignore the weather broadcast and noise; Kingdom logistics hide up on the right. I marked a dashed guide at 14.40 MHz for you—move the red cursor onto it."</LastAutumn_Tut_Ch02_S2_Speech>
+  <LastAutumn_Tut_Ch02_S2_Action>Click the "▼ 14.40 MHz" peak on the spectrum graph (or use the slider / ±0.05 buttons) to tune to 14.40 MHz.</LastAutumn_Tut_Ch02_S2_Action>
+
+  <LastAutumn_Tut_Ch02_S3_Title>Match Demodulator Mode</LastAutumn_Tut_Ch02_S3_Title>
+  <LastAutumn_Tut_Ch02_S3_Speech>"Dead on frequency, yet the live stream says SYNC_ERR—that's because we're still parked on CW, while logistics convoys run RTTY teleprinter. On mystery signals, just click through all three modes."</LastAutumn_Tut_Ch02_S3_Speech>
+  <LastAutumn_Tut_Ch02_S3_Action>Click the "RTTY" button under DEMODULATOR on the right below the spectrum.</LastAutumn_Tut_Ch02_S3_Action>
+
+  <LastAutumn_Tut_Ch02_S4_Title>Record 5 Blocks</LastAutumn_Tut_Ch02_S4_Title>
+  <LastAutumn_Tut_Ch02_S4_Speech>"Beauty! Spectrum turned green and locked on. Watch the 5 capture blocks fill up. Quick tip: during whiteout storms the signal drifts—flip High Gain on, or install our Blindspot Relay to lock it steady."</LastAutumn_Tut_Ch02_S4_Speech>
+  <LastAutumn_Tut_Ch02_S4_Action>Hold frequency steady and let all 5/5 recording blocks finish to open the decrypt desk.</LastAutumn_Tut_Ch02_S4_Action>
+
+  <LastAutumn_Tut_Ch02_S5_Title>Check Leads &amp; Pick Anchor</LastAutumn_Tut_Ch02_S5_Title>
+  <LastAutumn_Tut_Ch02_S5_Speech>"Crisp recording! CH-02 adds the same 4-digit key to every group. Check Field Leads on the top right: our simulated receipt says Group #3 is '0740 Transfer Station'. Let's pin Group #3 as our crib anchor."</LastAutumn_Tut_Ch02_S5_Speech>
+  <LastAutumn_Tut_Ch02_S5_Action>Click the 3rd cipher card on the left: "Grp #3 (Cipher: 2254)".</LastAutumn_Tut_Ch02_S5_Action>
+
+  <LastAutumn_Tut_Ch02_S6_Title>Pick Term from Field Notes</LastAutumn_Tut_Ch02_S6_Title>
+  <LastAutumn_Tut_Ch02_S6_Speech>"That's it—Grp #3 is outlined in blue. Now grab the matching known term from Field Notes on the bottom right. Tap the 'Location' filter chip if you want to narrow the list first."</LastAutumn_Tut_Ch02_S6_Speech>
+  <LastAutumn_Tut_Ch02_S6_Action>In Field Notes (bottom right), click "0740 Transfer Station" (tip: filter by "Location" first).</LastAutumn_Tut_Ch02_S6_Action>
+
+  <LastAutumn_Tut_Ch02_S7_Title>Apply Derived Key</LastAutumn_Tut_Ch02_S7_Title>
+  <LastAutumn_Tut_Ch02_S7_Speech>"See Step A on the bottom left? The rig already subtracted plaintext from ciphertext and spat out candidate key 2514—no mental math needed. Plug it in and see how the whole dispatch reads!"</LastAutumn_Tut_Ch02_S7_Speech>
+  <LastAutumn_Tut_Ch02_S7_Action>Click the "Apply Key" button next to Trial reading "2514" on the bottom left.</LastAutumn_Tut_Ch02_S7_Action>
+
+  <LastAutumn_Tut_Ch02_S8_Title>Read Three-State Colors</LastAutumn_Tut_Ch02_S8_Title>
+  <LastAutumn_Tut_Ch02_S8_Speech>"Look at all 5 cards: four green, plus Group #2 in amber ('Pending · Logistics'). Don't let amber spook you! It means a real Kingdom code we just haven't translated yet—it auto-updates later with bonus intel. Zero red means we nailed the key!"</LastAutumn_Tut_Ch02_S8_Speech>
+  <LastAutumn_Tut_Ch02_S8_Action>Remember "Green = known, Amber = valid unknown, Red = gibberish", then click "Continue →".</LastAutumn_Tut_Ch02_S8_Action>
+
+  <LastAutumn_Tut_Ch02_S9_Title>Verify &amp; File</LastAutumn_Tut_Ch02_S9_Title>
+  <LastAutumn_Tut_Ch02_S9_Speech>"In live ops, if a CH-02 slip isn't enough, hit Kingdom Radio → Logistics to verify dispatch receipts for free—their clerks never check twice. Go ahead and file this drill tape!"</LastAutumn_Tut_Ch02_S9_Speech>
+  <LastAutumn_Tut_Ch02_S9_Action>Click "Verify &amp; Decrypt" in Step B on the right to complete the CH-02 drill!</LastAutumn_Tut_Ch02_S9_Action>
+
+  <LastAutumn_Tut_Ch02_NudgeDriftAway>"Whoa, you drifted off frequency, Commander! Pull back to 14.40 MHz until all 5 blocks finish."</LastAutumn_Tut_Ch02_NudgeDriftAway>
+  <LastAutumn_Tut_Ch02_NudgeWrongMode>"Wrong mode—Kingdom logistics runs on RTTY. Hit the middle 'RTTY' button."</LastAutumn_Tut_Ch02_NudgeWrongMode>
+  <LastAutumn_Tut_Ch02_NudgeWrongCard>"Wrong card, Commander! You clicked Grp #{0}, but the receipt points to Group 3—click 'Grp #3 (2254)'."</LastAutumn_Tut_Ch02_NudgeWrongCard>
+  <LastAutumn_Tut_Ch02_NudgeSelectCardFirst>"Hold on—click 'Grp #3' on the left first so the crib slider knows which group you're testing!"</LastAutumn_Tut_Ch02_NudgeSelectCardFirst>
+  <LastAutumn_Tut_Ch02_NudgeWrongTerm>"{0} {1} isn't the stop on our receipt—click '0740 Transfer Station' in Field Notes instead."</LastAutumn_Tut_Ch02_NudgeWrongTerm>
+
+  <!-- ==================== CH-05 Provost Rotors (8 Steps) ==================== -->
+  <LastAutumn_Tut_Ch05_S1_Title>Provost Stepping Rotors</LastAutumn_Tut_Ch05_S1_Title>
+  <LastAutumn_Tut_Ch05_S1_Speech>"Commander, time to crack the Provost Corps' CH-05. Their 3-rotor rig uses two things: 1 of 6 rotor orders plus a 4-digit base key. Best part? They only rotate keys every 4 days—crack one dispatch, and the rest of the cycle reads in one click!"</LastAutumn_Tut_Ch05_S1_Speech>
+  <LastAutumn_Tut_Ch05_S1_Action>Click "Continue →" below—I already recorded an old bait tape for us to practice on.</LastAutumn_Tut_Ch05_S1_Action>
+
+  <LastAutumn_Tut_Ch05_S2_Title>Pin the Bait Anchor</LastAutumn_Tut_Ch05_S2_Title>
+  <LastAutumn_Tut_Ch05_S2_Speech>"In live ops, you can send a bait inquiry via Kingdom Radio → Logistics to force a Provost reply with a known word. Check Leads on the right: this reply is guaranteed to have '8119 North depot' in Group #2. Select it first!"</LastAutumn_Tut_Ch05_S2_Speech>
+  <LastAutumn_Tut_Ch05_S2_Action>Click the 2nd cipher card on the left: "Grp #2 ★Bait".</LastAutumn_Tut_Ch05_S2_Action>
+
+  <LastAutumn_Tut_Ch05_S3_Title>Test the Known Term</LastAutumn_Tut_Ch05_S3_Title>
+  <LastAutumn_Tut_Ch05_S3_Speech>"Great—now click '8119 North depot' in Field Notes on the bottom right. On CH-05, picking a term automatically derives the base key for the active rotor order and live-tests both this dispatch and the same-cycle peer bar below."</LastAutumn_Tut_Ch05_S3_Speech>
+  <LastAutumn_Tut_Ch05_S3_Action>In Field Notes (bottom right), click "8119 North depot" (tip: filter by "Location" first).</LastAutumn_Tut_Ch05_S3_Action>
+
+  <LastAutumn_Tut_Ch05_S4_Title>Spot the Wrong Rotor Order</LastAutumn_Tut_Ch05_S4_Title>
+  <LastAutumn_Tut_Ch05_S4_Speech>"Hah, look at that: Grp #2 turned green, yet the other four groups and the peer strip below are a wall of red gibberish! Your term isn't wrong—rotor order I - II - III is wrong, so its stepping throws off the derived key (5942)."</LastAutumn_Tut_Ch05_S4_Speech>
+  <LastAutumn_Tut_Ch05_S4_Action>Remember "anchor green, everything else red = wrong rotor order", then click "Continue →".</LastAutumn_Tut_Ch05_S4_Action>
+
+  <LastAutumn_Tut_Ch05_S5_Title>Run the Bombe Sweep</LastAutumn_Tut_Ch05_S5_Title>
+  <LastAutumn_Tut_Ch05_S5_Speech>"You can click through all 6 orders by hand, or fire up our jury-rigged Bombe—in live ops it costs 5 intel and crosses out 4 wrong rotor orders in one shot. It's free on this drill tape, give it a spin!"</LastAutumn_Tut_Ch05_S5_Speech>
+  <LastAutumn_Tut_Ch05_S5_Action>Click the "Bombe sweep (Drill free)" button at the bottom of Step A on the left.</LastAutumn_Tut_Ch05_S5_Action>
+
+  <LastAutumn_Tut_Ch05_S6_Title>Switch Rotor Order</LastAutumn_Tut_Ch05_S6_Title>
+  <LastAutumn_Tut_Ch05_S6_Speech>"Boom—four wrong orders grayed out! We already saw I - II - III spit red, leaving one real contender. Keep your eyes on the 4-digit base key and the peer strip when you click it!"</LastAutumn_Tut_Ch05_S6_Speech>
+  <LastAutumn_Tut_Ch05_S6_Action>Click the remaining candidate rotor order button: "II - I - III".</LastAutumn_Tut_Ch05_S6_Action>
+
+  <LastAutumn_Tut_Ch05_S7_Title>Same-Cycle Peer Verification</LastAutumn_Tut_Ch05_S7_Title>
+  <LastAutumn_Tut_Ch05_S7_Speech>"Look at that—base key snapped to 3142, and BOTH the main dispatch (4 green, 1 amber) and the same-cycle peer strip below went completely clean! Even without bait, comparing two same-cycle CH-05 tapes makes the right order unmistakable."</LastAutumn_Tut_Ch05_S7_Speech>
+  <LastAutumn_Tut_Ch05_S7_Action>Confirm both the main cards and peer strip have zero red errors, then click "Continue →".</LastAutumn_Tut_Ch05_S7_Action>
+
+  <LastAutumn_Tut_Ch05_S8_Title>Lock the Cycle Key</LastAutumn_Tut_Ch05_S8_Title>
+  <LastAutumn_Tut_Ch05_S8_Speech>"Textbook finish! Remember: once you lock a live cycle key, every remaining CH-05 dispatch from that cycle gets a green one-click decrypt banner at the top. Lock it in!"</LastAutumn_Tut_Ch05_S8_Speech>
+  <LastAutumn_Tut_Ch05_S8_Action>Click "Lock cycle key &amp; file" in Step B on the right to complete the CH-05 drill!</LastAutumn_Tut_Ch05_S8_Action>
+
+  <LastAutumn_Tut_Ch05_NudgeWrongCard>"Our bait landed in Group 2—click the card marked 'Grp #2 ★Bait'!"</LastAutumn_Tut_Ch05_NudgeWrongCard>
+  <LastAutumn_Tut_Ch05_NudgeSelectCardFirst>"Select 'Grp #2 ★Bait' on the left first before picking a term!"</LastAutumn_Tut_Ch05_NudgeSelectCardFirst>
+  <LastAutumn_Tut_Ch05_NudgeWrongTerm>"{0} {1} isn't our bait term—click '8119 North depot' in Field Notes."</LastAutumn_Tut_Ch05_NudgeWrongTerm>
+  <LastAutumn_Tut_Ch05_NudgeWaitForBombe>"Hold off on brute-forcing the rotors—set your bait crib first, then I'll show you the Bombe sweep!"</LastAutumn_Tut_Ch05_NudgeWaitForBombe>
+  <LastAutumn_Tut_Ch05_NudgeWrongRotor>"{0} already gave us red gibberish—click 'II - I - III' right next to it!"</LastAutumn_Tut_Ch05_NudgeWrongRotor>
+
+  <!-- ==================== CH-07 Interior Black (8 Steps) ==================== -->
+  <LastAutumn_Tut_Ch07_S1_Title>Two-Time Pad Blunder</LastAutumn_Tut_Ch07_S1_Title>
+  <LastAutumn_Tut_Ch07_S1_Speech>"Commander, here's the big prize: CH-07 Interior Black. One-time pads should be unbreakable, except their clerks got sloppy and reused the SAME pad for bursts A and B! Test a term in any A or B slot, and the desk cancels the pad to reveal the opposite row."</LastAutumn_Tut_Ch07_S1_Speech>
+  <LastAutumn_Tut_Ch07_S1_Action>Click "Continue →" below to crack Column 1 together.</LastAutumn_Tut_Ch07_S1_Action>
+
+  <LastAutumn_Tut_Ch07_S2_Title>Column 1 Crib Drag</LastAutumn_Tut_Ch07_S2_Title>
+  <LastAutumn_Tut_Ch07_S2_Speech>"Each column follows a fixed theme—check the headers: 1 Callsign, 2 Subject, 3 Location, 4 Schedule, 5 Closing. Col 1 Row A is already selected in blue; filter by 'Callsign' on the right and try a term."</LastAutumn_Tut_Ch07_S2_Speech>
+  <LastAutumn_Tut_Ch07_S2_Action>In Field Notes (bottom right), click the "Callsign" filter chip, then click "5502 Interior Directive".</LastAutumn_Tut_Ch07_S2_Action>
+
+  <LastAutumn_Tut_Ch07_S3_Title>Green PAD ✓ Means Locked</LastAutumn_Tut_Ch07_S3_Title>
+  <LastAutumn_Tut_Ch07_S3_Speech>"Clean hit! Row B instantly snapped to '8136 Interior Office' and the middle bar turned green: PAD 3914 ✓. Every column's difference is mathematically unique in the codebook—so a green PAD ✓ guarantees that column is 100% solved!"</LastAutumn_Tut_Ch07_S3_Speech>
+  <LastAutumn_Tut_Ch07_S3_Action>Keep "green PAD ✓ = 100% unique match" in mind, then click "Continue →".</LastAutumn_Tut_Ch07_S3_Action>
+
+  <LastAutumn_Tut_Ch07_S4_Title>Flip Rows for Secret Columns</LastAutumn_Tut_Ch07_S4_Title>
+  <LastAutumn_Tut_Ch07_S4_Speech>"Now watch closely on Column 2: Row A usually hides an unlocked Top-Secret subject you won't find in our notes yet. The trick? Row B in that same column IS a known term—click Row B to pry open Row A from below!"</LastAutumn_Tut_Ch07_S4_Speech>
+  <LastAutumn_Tut_Ch07_S4_Action>Click the Row B card in Column 2 (directly beneath "Δ 8695").</LastAutumn_Tut_Ch07_S4_Action>
+
+  <LastAutumn_Tut_Ch07_S5_Title>Drag Row B to Unlock Row A</LastAutumn_Tut_Ch07_S5_Title>
+  <LastAutumn_Tut_Ch07_S5_Speech>"Good, Col 2 Row B is selected in blue. Column 2's Row B is usually a military unit or target—filter by 'Tactical' on the right and drop it in."</LastAutumn_Tut_Ch07_S5_Speech>
+  <LastAutumn_Tut_Ch07_S5_Action>In Field Notes (bottom right), click the "Tactical" filter chip, then click "0520 Provost Corps".</LastAutumn_Tut_Ch07_S5_Action>
+
+  <LastAutumn_Tut_Ch07_S6_Title>Amber + Green Still Locks!</LastAutumn_Tut_Ch07_S6_Title>
+  <LastAutumn_Tut_Ch07_S6_Speech>"Boom! Row A popped out amber ('8115 Pending · Classified') and the middle bar still turned green: PAD 6281 ✓! Amber means we pried out a valid secret code we haven't translated yet—still 100% solved, and new dossiers will pay out the bonus intel later!"</LastAutumn_Tut_Ch07_S6_Speech>
+  <LastAutumn_Tut_Ch07_S6_Action>Click "Continue →" and tackle the remaining 3 columns on your own!</LastAutumn_Tut_Ch07_S6_Action>
+
+  <LastAutumn_Tut_Ch07_S7_Title>Crack Columns 3–5 Yourself</LastAutumn_Tut_Ch07_S7_Title>
+  <LastAutumn_Tut_Ch07_S7_Speech>"Col 3 is Location, Col 4 is Schedule, Col 5 is Closing—same drill: select a slot in an unlocked column, filter Field Notes by category, and test terms until all 5 columns show green PAD ✓. Tap 'Get clue (Drill free)' if you want a peek at Col 3."</LastAutumn_Tut_Ch07_S7_Speech>
+  <LastAutumn_Tut_Ch07_S7_Action>Lock Columns 3, 4, and 5 ({0}/{1} locked · Next tip: select Col {2} and try the "{3}" filter).</LastAutumn_Tut_Ch07_S7_Action>
+
+  <LastAutumn_Tut_Ch07_S8_Title>Verify &amp; File Twin Dispatch</LastAutumn_Tut_Ch07_S8_Title>
+  <LastAutumn_Tut_Ch07_S8_Speech>"Five for five, not a single smudge! You're sharper on this desk than half our own operators, Commander. Go ahead and verify the twin dispatch!"</LastAutumn_Tut_Ch07_S8_Speech>
+  <LastAutumn_Tut_Ch07_S8_Action>Click "Verify &amp; file twin dispatch" on the bottom right to finish the CH-07 drill!</LastAutumn_Tut_Ch07_S8_Action>
+
+  <LastAutumn_Tut_Ch07_NudgeCol1Wrong>"See that red ✗? {0} doesn't fit—try '5502 Interior Directive' under the 'Callsign' filter."</LastAutumn_Tut_Ch07_NudgeCol1Wrong>
+  <LastAutumn_Tut_Ch07_NudgePickCol2BFirst>"Click the bottom Row B card in Column 2 first before picking a term!"</LastAutumn_Tut_Ch07_NudgePickCol2BFirst>
+  <LastAutumn_Tut_Ch07_NudgeCol2A>"Row A in Col 2 is an unlocked secret term—it's not in our notes yet! Click the bottom 'Col 2 Row B' card right below Δ 8695."</LastAutumn_Tut_Ch07_NudgeCol2A>
+  <LastAutumn_Tut_Ch07_NudgeCol2Wrong>"Still red ✗—Col 2 Row B is a military force. Try '0520 Provost Corps' under 'Tactical'."</LastAutumn_Tut_Ch07_NudgeCol2Wrong>
+  <LastAutumn_Tut_Ch07_Step7ColLockedGood>"Nice! Column {0} locked green—on to the next column!"</LastAutumn_Tut_Ch07_Step7ColLockedGood>
+  <LastAutumn_Tut_Ch07_Step7WrongTry>"Column {0} is still red ✗—try another term matching that column's theme, or hit the free clue button."</LastAutumn_Tut_Ch07_Step7WrongTry>
+  <LastAutumn_Tut_Ch07_Step7DirectTip>"Stuck? Here's a quiet tip: select Col {0} Row A and try '{1} {2}'!"</LastAutumn_Tut_Ch07_Step7DirectTip>
+  <LastAutumn_Tut_Ch07_HintNoted>"Clue's up in Leads and below—try those two candidates in Column 3 Row A!"</LastAutumn_Tut_Ch07_HintNoted>
+</LanguageData>

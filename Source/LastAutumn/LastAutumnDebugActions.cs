@@ -339,6 +339,38 @@ internal static class LastAutumnDebugActions
                 Messages.Message(msg, msg.Contains("FAILED") ? MessageTypeDefOf.RejectInput : MessageTypeDefOf.PositiveEvent, historical: false);
             }
         });
+        foreach (int ch in new[] { 2, 5, 7 })
+        {
+            int localCh = ch;
+            rebelIntelMenu.AddChild(new DebugActionNode($"Start Intercept Tutorial: CH-0{ch}")
+            {
+                visibilityGetter = CanTriggerInCurrentGameState,
+                action = () =>
+                {
+                    Map map = Find.CurrentMap ?? Find.AnyPlayerHomeMap;
+                    if (map != null)
+                        Find.WindowStack.Add(new Dialog_RebelIntercept(map, onBackToComms: null, initialTutorialChannel: localCh));
+                }
+            });
+        }
+        rebelIntelMenu.AddChild(new DebugActionNode("Reset Intercept Tutorial Progress")
+        {
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () =>
+            {
+                Current.Game?.GetComponent<LastAutumnRebelIntel>()?.ResetTutorialProgressForDebug();
+                Messages.Message("[DEV] Reset CH-02/05/07 intercept tutorial progress.", MessageTypeDefOf.NeutralEvent, historical: false);
+            }
+        });
+        rebelIntelMenu.AddChild(new DebugActionNode("Verify Tutorial Payloads (CH-02/05/07)")
+        {
+            action = () =>
+            {
+                string msg = LastAutumnRebelIntel.DebugVerifyTutorialPayloads();
+                Log.Message("[Last Autumn] " + msg);
+                Messages.Message(msg, msg.Contains("FAILED") ? MessageTypeDefOf.RejectInput : MessageTypeDefOf.PositiveEvent, historical: false);
+            }
+        });
         string[] actions = {"Schedule now","Expire signals","Clear inbox","Unlock codebook","Reset signals and book","Signal status"};
         for (int i=0;i<actions.Length;i++)
         {

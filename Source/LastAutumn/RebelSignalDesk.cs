@@ -53,6 +53,35 @@ public sealed partial class Dialog_RebelIntercept
         }
         GUI.color = Color.white;
         var area = new Rect(r.x, r.y + 44, r.width, r.height - 84);
+        if (intel.TotalDecryptedCount == 0 && intel.ShouldOfferFirstTimeTutorial(2))
+        {
+            Rect banner = new Rect(area.x, area.y, area.width, 40f);
+            Widgets.DrawBoxSolidWithOutline(banner, BlueBgTint, TelemetryCyanColor);
+            Text.Font = GameFont.Tiny;
+            Line(new Rect(banner.x + 10f, banner.y, banner.width - 256f, banner.height),
+                "LastAutumn_Tut_OverviewNewbieBanner".Translate(), TextPromptColor);
+            GUI.color = TextSuccessColor;
+            if (Widgets.ButtonText(new Rect(banner.xMax - 242f, banner.y + 6f, 154f, 28f),
+                "LastAutumn_Tut_OverviewStartCh02".Translate()))
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                StartTutorial(2, keepCurrentRealMessage: false);
+                GUI.color = Color.white;
+                Text.Font = GameFont.Small;
+                return;
+            }
+            GUI.color = TextMutedColor;
+            if (Widgets.ButtonText(new Rect(banner.xMax - 82f, banner.y + 6f, 74f, 28f),
+                "LastAutumn_Tut_DismissPrompt".Translate()))
+            {
+                SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                intel.DismissTutorialPrompt(2);
+            }
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+            area.yMin += 48f;
+        }
+
         if (tab == 3) DrawCodebookPanel(area, intel);
         else
         {
@@ -154,9 +183,172 @@ public sealed partial class Dialog_RebelIntercept
                 SyncStageWithActiveMessage();
             }
         }
-        Line(new Rect(r.x, r.yMax - 34, r.width, 32),
+        float tutBtnW = 228f;
+        Line(new Rect(r.x, r.yMax - 34, r.width - tutBtnW - 10f, 32),
             $"{T("Desk1")} {intel.Count(1)}/5      {T("Desk3")} {intel.KnownCodeCount}      " +
             "LastAutumn_RebelIntercept_DecryptedCount".Translate(intel.TotalDecryptedCount), TextMutedColor);
+
+        Rect tutBtnRect = new Rect(r.xMax - tutBtnW, r.yMax - 34, tutBtnW, 30f);
+        GUI.color = TelemetryCyanColor;
+        if (Widgets.ButtonText(tutBtnRect, "LastAutumn_Tut_OverviewButton".Translate(intel.CompletedTutorialCount)))
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            var opts = new List<FloatMenuOption>(3);
+            foreach (int ch in new[] { 2, 5, 7 })
+            {
+                int localCh = ch;
+                bool done = intel.IsTutorialCompleted(ch);
+                string tag = done ? "  ✓" : "";
+                string label = $"LastAutumn_Tut_MenuCh0{ch}".Translate() + tag;
+                opts.Add(new FloatMenuOption(label, () => StartTutorial(localCh, keepCurrentRealMessage: false)));
+            }
+            Find.WindowStack.Add(new FloatMenu(opts));
+        }
+        GUI.color = Color.white;
+    }
+
+    private void DrawFirstTimeTutorialOfferBanner(Rect rect, LastAutumnRebelIntel intel, int channel)
+    {
+        Widgets.DrawBoxSolidWithOutline(rect, BlueBgTint, TelemetryCyanColor);
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(rect.x + 8f, rect.y, rect.width - 216f, rect.height),
+            "LastAutumn_Tut_FirstTimeBanner".Translate($"CH-0{channel}"), TextPromptColor);
+        GUI.color = TextSuccessColor;
+        if (Widgets.ButtonText(new Rect(rect.xMax - 204f, rect.y + 6f, 122f, 28f),
+            "LastAutumn_Tut_AcceptFirstTime".Translate()))
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            StartTutorial(channel, keepCurrentRealMessage: true);
+        }
+        GUI.color = TextMutedColor;
+        if (Widgets.ButtonText(new Rect(rect.xMax - 76f, rect.y + 6f, 68f, 28f),
+            "LastAutumn_Tut_DismissPrompt".Translate()))
+        {
+            SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+            intel.DismissTutorialPrompt(channel);
+        }
+        GUI.color = Color.white;
+        Text.Font = GameFont.Small;
+    }
+
+    private void DrawTutorialResultStage(Rect rect, LastAutumnRebelIntel intel, InterceptMessage msg)
+    {
+        Widgets.DrawBoxSolidWithOutline(rect, PanelBgColor, TextSuccessColor, 2);
+        Rect inner = rect.ContractedBy(14f);
+        float y = inner.y;
+
+        Text.Font = GameFont.Medium;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        GUI.color = TextSuccessColor;
+        Widgets.Label(new Rect(inner.x, y, inner.width * 0.65f, 28f),
+            "LastAutumn_Tut_CompleteTitle".Translate($"CH-0{msg.channel}"));
+
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.MiddleRight;
+        GUI.color = TelemetryCyanColor;
+        Widgets.Label(new Rect(inner.x + inner.width * 0.65f, y, inner.width * 0.35f, 28f),
+            "LastAutumn_Tut_OfflineBadge".Translate());
+        y += 34f;
+
+        // Operator congratulations speech box
+        Rect speechBox = new Rect(inner.x, y, inner.width, 76f);
+        Widgets.DrawBoxSolidWithOutline(speechBox, DeepBoxBgColor, TelemetryCyanColor);
+        Rect si = speechBox.ContractedBy(10f, 6f);
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(si.x, si.y, si.width, 18f), "LastAutumn_Tut_SpeakerCallsign".Translate(), TelemetryCyanColor);
+        Text.Font = GameFont.Small;
+        Line(new Rect(si.x, si.y + 20f, si.width, si.height - 20f),
+            $"LastAutumn_Tut_Ch0{msg.channel}_WrapUpSpeech".Translate(), TextPromptColor, TextAnchor.UpperLeft);
+        y = speechBox.yMax + 10f;
+
+        // Decoded plaintext preview of the tutorial tape
+        float previewH = msg.channel == 7 ? 110f : 72f;
+        Rect previewBox = new Rect(inner.x, y, inner.width, previewH);
+        Widgets.DrawBoxSolidWithOutline(previewBox, DeepBoxBgColor, TextSuccessColor);
+        Rect pi = previewBox.ContractedBy(8f, 6f);
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(pi.x, pi.y, pi.width, 18f),
+            $"{msg.ChannelCode}  DTG {msg.DtgStamp}   " + "LastAutumn_Tut_DecodedSampleLabel".Translate(), TextSuccessColor);
+        string FormatRow(IReadOnlyList<string> codes)
+        {
+            var words = new List<string>(codes.Count);
+            foreach (string c in codes) words.Add($"[{c} {ReadGroupInView(intel, c)}]");
+            return string.Join("  ", words);
+        }
+        Line(new Rect(pi.x, pi.y + 20f, pi.width, 38f),
+            (msg.channel == 7 ? "A  " : "") + FormatRow(msg.PlainGroups), TextNormalColor, TextAnchor.UpperLeft);
+        if (msg.channel == 7)
+            Line(new Rect(pi.x, pi.y + 58f, pi.width, 38f),
+                "B  " + FormatRow(msg.second), TextNormalColor, TextAnchor.UpperLeft);
+        y = previewBox.yMax + 10f;
+
+        // 3 Key takeaways
+        Rect tipsBox = new Rect(inner.x, y, inner.width, 130f);
+        Widgets.DrawBoxSolidWithOutline(tipsBox, DeepBoxBgColor, SubBorderColor);
+        Rect ti = tipsBox.ContractedBy(10f, 6f);
+        Text.Font = GameFont.Small;
+        Line(new Rect(ti.x, ti.y, ti.width, 22f), "LastAutumn_Tut_TakeawaysTitle".Translate(), TextWarningColor);
+        Text.Font = GameFont.Tiny;
+        Line(new Rect(ti.x, ti.y + 24f, ti.width, 94f),
+            $"LastAutumn_Tut_Ch0{msg.channel}_Takeaways".Translate(), TextNormalColor, TextAnchor.UpperLeft);
+        y = tipsBox.yMax + 14f;
+
+        // Action buttons row
+        Text.Font = GameFont.Small;
+        float bx = inner.x;
+        const float btnH = 34f;
+        const float gap = 8f;
+
+        if (pausedRealMessage != null)
+        {
+            float w = 172f;
+            GUI.color = TextSuccessColor;
+            if (Widgets.ButtonText(new Rect(bx, y, w, btnH), "LastAutumn_Tut_BackToRealDispatch".Translate()))
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                ExitTutorial(resumePausedReal: true);
+                GUI.color = Color.white;
+                return;
+            }
+            GUI.color = Color.white;
+            bx += w + gap;
+        }
+
+        int nextCh = msg.channel == 2 ? 5 : msg.channel == 5 ? 7 : 0;
+        if (nextCh != 0)
+        {
+            float w = 176f;
+            GUI.color = TelemetryCyanColor;
+            if (Widgets.ButtonText(new Rect(bx, y, w, btnH), "LastAutumn_Tut_NextChannelButton".Translate($"CH-0{nextCh}")))
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                InterceptMessage saved = pausedRealMessage;
+                StartTutorial(nextCh, keepCurrentRealMessage: false);
+                pausedRealMessage = saved;
+                GUI.color = Color.white;
+                return;
+            }
+            GUI.color = Color.white;
+            bx += w + gap;
+        }
+
+        float replayW = 118f;
+        if (Widgets.ButtonText(new Rect(bx, y, replayW, btnH), "LastAutumn_Tut_BtnReset".Translate()))
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            InterceptMessage saved = pausedRealMessage;
+            StartTutorial(msg.channel, keepCurrentRealMessage: false);
+            pausedRealMessage = saved;
+            return;
+        }
+        bx += replayW + gap;
+
+        float overviewW = 126f;
+        if (Widgets.ButtonText(new Rect(bx, y, overviewW, btnH), T("Overview")))
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            ExitTutorial(resumePausedReal: false);
+        }
     }
 
     private void DrawReport(Rect r, InterceptMessage p, LastAutumnRebelIntel intel)
@@ -214,6 +406,8 @@ public sealed partial class Dialog_RebelIntercept
             return $"[ENG-00] DTG {p.DtgStamp}  {p.TargetFrequency:F2} MHz {p.TargetMode}  {p.Name}";
         if (p.channel == 5)
         {
+            if (IsTutorialActive)
+                return $"[ART-03] DTG {p.DtgStamp}  GRP 05  " + "LastAutumn_Tut_Ch05CycleTag".Translate();
             int rem = intel.Ch05CycleRemainingTicks(p.cycleId);
             string cycleInfo = rem > 0
                 ? "LastAutumn_Ch05HeaderCycleActive".Translate(p.cycleId.ToString("00"), rem.ToStringTicksToPeriod())
@@ -249,6 +443,7 @@ public sealed partial class Dialog_RebelIntercept
     private string HintButton(InterceptMessage p)
     {
         if (p.hintUsed) return T("ReviewHint");
+        if (IsTutorialActive) return "LastAutumn_Tut_HintFree".Translate().ToString();
         int price = IntelTracker.HintCost(p);
         return price == 0 ? T("FreeHint") : "LastAutumn_RebelIntercept_HintButton".Translate(price).ToString();
     }
@@ -284,6 +479,14 @@ public sealed partial class Dialog_RebelIntercept
 
     private void ShowHint(InterceptMessage p)
     {
+        if (IsTutorialActive)
+        {
+            p.hintUsed = true;
+            feedbackIsError = false;
+            feedbackText = HintText(p);
+            tutorialSession?.OnCh07HintViewed();
+            return;
+        }
         feedbackIsError = !IntelTracker.RequestHint(p);
         feedbackText = feedbackIsError ? T("NoIntel") : HintText(p);
     }
@@ -301,7 +504,10 @@ public sealed partial class Dialog_RebelIntercept
     {
         if (ok)
         {
-            ArchiveIntercept(p);
+            if (IsTutorialActive)
+                CompleteTutorialSession(IntelTracker);
+            else
+                ArchiveIntercept(p);
         }
         else
         {
@@ -337,7 +543,7 @@ public sealed partial class Dialog_RebelIntercept
     {
         if (p.channel != 5 || selectedCribPos < 0 || selectedCribPos >= p.CipherGroups.Count)
             return;
-        if (!intel.IsCodeKnown(selectedCribCode))
+        if (!IsCodeKnownInView(intel, selectedCribCode))
             return;
         string derived = InterceptMessage.DeriveCh05BaseKey(
             p.CipherGroups[selectedCribPos], selectedCribCode, selectedCribPos, p.trialRotorOrder);
@@ -349,8 +555,8 @@ public sealed partial class Dialog_RebelIntercept
     {
         float curY = r.y;
 
-        // Solved-cycle one-click apply banner
-        if (intel.TryGetSolvedCh05Cycle(p.cycleId, out SolvedCh05Cycle solvedCycle))
+        // Solved-cycle one-click apply banner (real game only)
+        if (!IsTutorialActive && intel.TryGetSolvedCh05Cycle(p.cycleId, out SolvedCh05Cycle solvedCycle))
         {
             Rect bannerRect = new Rect(r.x, curY, r.width, 28f);
             Widgets.DrawBoxSolidWithOutline(bannerRect, SuccessBgTint, TextSuccessColor);
@@ -397,7 +603,7 @@ public sealed partial class Dialog_RebelIntercept
 
             if (hasFullKey)
             {
-                CodebookLookupResult lk = intel.LookupCode(decodedGroup);
+                CodebookLookupResult lk = LookupCodeInView(intel, decodedGroup);
                 LookupColors(lk, out bg, out Color stateBorder, out Color stateText);
                 border = isSelected ? ActiveBlueColor : stateBorder;
                 decColor = stateText;
@@ -441,12 +647,16 @@ public sealed partial class Dialog_RebelIntercept
                 feedbackText = null;
                 SyncCh05DerivedKey(p, intel);
                 SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                tutorialSession?.OnCardSelected(i);
             }
+
+            if (IsTutorialActive && i == 1 && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch05Card1))
+                RebelInterceptTutorialSession.DrawPulseHighlight(cardRect, showTag: true);
         }
         curY += cardH + 6f;
 
         // Same-cycle peer comparison strip
-        List<InterceptMessage> peers = intel.GetSameCycleCh05InboxPeers(p);
+        List<InterceptMessage> peers = IsTutorialActive ? tutorialSession.Ch05Peers : intel.GetSameCycleCh05InboxPeers(p);
         float peerH = peers.Count > 0 ? 46f : 36f;
         Rect peerRect = new Rect(r.x, curY, r.width, peerH);
         Widgets.DrawBoxSolidWithOutline(peerRect, DeepBoxBgColor, SubBorderColor);
@@ -487,7 +697,7 @@ public sealed partial class Dialog_RebelIntercept
                 string cLabel = peerCipher;
                 if (hasFullKey)
                 {
-                    CodebookLookupResult lk = intel.LookupCode(peerDec);
+                    CodebookLookupResult lk = LookupCodeInView(intel, peerDec);
                     LookupColors(lk, out cBg, out cBorder, out cText);
                     cLabel = lk.DisplayLabel;
                 }
@@ -502,6 +712,11 @@ public sealed partial class Dialog_RebelIntercept
             Text.Font = GameFont.Tiny;
             Line(peerRect.ContractedBy(8f, 2f),
                 "LastAutumn_Ch05NoPeerHint".Translate(p.cycleId.ToString("00")), TextMutedColor);
+        }
+        if (IsTutorialActive && (tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch05CardsAndPeer) ||
+                                 tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch05KeyAndBoards)))
+        {
+            RebelInterceptTutorialSession.DrawPulseHighlight(peerRect);
         }
         curY += peerH + 8f;
 
@@ -543,23 +758,34 @@ public sealed partial class Dialog_RebelIntercept
                 GUI.color = active ? ActiveBlueColor : Color.white;
                 if (Widgets.ButtonText(btn, InterceptMessage.RotorOrderNames[idx]))
                 {
-                    p.trialRotorOrder = idx;
-                    feedbackText = null;
-                    SyncCh05DerivedKey(p, intel);
-                    SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                    if (IsTutorialActive && tutorialSession.BlockCh05RotorSwitchBeforeBombe())
+                    {
+                        SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                        tutorialSession.OnCh05RotorClicked(idx);
+                    }
+                    else
+                    {
+                        p.trialRotorOrder = idx;
+                        feedbackText = null;
+                        SyncCh05DerivedKey(p, intel);
+                        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                        tutorialSession?.OnCh05RotorClicked(idx);
+                    }
                 }
                 if (active)
                 {
                     GUI.color = ActiveBlueColor;
                     Widgets.DrawBox(btn, 2);
                 }
+                if (IsTutorialActive && idx == 2 && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch05RotorOrder2))
+                    RebelInterceptTutorialSession.DrawPulseHighlight(btn, showTag: true);
                 GUI.color = Color.white;
             }
         }
         ly += 2 * rBtnH + 10f;
 
         // Crib dropdown picker
-        CodebookLookupResult currentCrib = intel.LookupCode(selectedCribCode);
+        CodebookLookupResult currentCrib = LookupCodeInView(intel, selectedCribCode);
         string pickerLabel = currentCrib.IsKnown ? $"{selectedCribCode} · {currentCrib.DisplayLabel}" : T("PickCode");
         if (selectedCribPos >= 0) pickerLabel += $" → #{selectedCribPos + 1}";
         if (Widgets.ButtonText(new Rect(li.x, ly, li.width, 26f), pickerLabel))
@@ -568,7 +794,7 @@ public sealed partial class Dialog_RebelIntercept
             for (int i = 0; i < LastAutumnRebelIntel.AllCodebookEntries.Length; i++)
             {
                 KingdomCodebookEntry entry = LastAutumnRebelIntel.AllCodebookEntries[i];
-                if (!intel.IsCodeKnown(entry.Code))
+                if (!IsCodeKnownInView(intel, entry.Code))
                     continue;
                 string localCode = entry.Code;
                 options.Add(new FloatMenuOption($"{entry.Code} · {entry.Label}", () =>
@@ -577,6 +803,7 @@ public sealed partial class Dialog_RebelIntercept
                     feedbackText = null;
                     SyncCh05DerivedKey(p, intel);
                     SoundDefOf.Click.PlayOneShotOnCamera();
+                    tutorialSession?.OnCodebookTermPicked(localCode);
                 }));
             }
             Find.WindowStack.Add(new FloatMenu(options));
@@ -609,20 +836,37 @@ public sealed partial class Dialog_RebelIntercept
         Rect sweepRect = new Rect(li.x, ly, li.width, 28f);
         if (!p.screened)
         {
-            if (Widgets.ButtonText(sweepRect, "LastAutumn_Sweep".Translate(LastAutumnRebelIntel.SweepCost)))
+            string sweepLabel = IsTutorialActive
+                ? "LastAutumn_Tut_BombeFree".Translate().ToString()
+                : "LastAutumn_Sweep".Translate(LastAutumnRebelIntel.SweepCost).ToString();
+            if (Widgets.ButtonText(sweepRect, sweepLabel))
             {
-                feedbackIsError = !intel.RequestSweep(p);
-                feedbackText = T(feedbackIsError ? "NoIntel" : "Swept");
-                if (!feedbackIsError)
+                if (IsTutorialActive)
                 {
+                    p.ApplyTutorialBombesSweep();
+                    feedbackIsError = false;
+                    feedbackText = T("Swept");
                     SyncCh05DerivedKey(p, intel);
                     SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                    tutorialSession?.OnCh05BombesSwept();
                 }
                 else
                 {
-                    SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                    feedbackIsError = !intel.RequestSweep(p);
+                    feedbackText = T(feedbackIsError ? "NoIntel" : "Swept");
+                    if (!feedbackIsError)
+                    {
+                        SyncCh05DerivedKey(p, intel);
+                        SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                    }
+                    else
+                    {
+                        SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                    }
                 }
             }
+            if (IsTutorialActive && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch05BombeButton))
+                RebelInterceptTutorialSession.DrawPulseHighlight(sweepRect, showTag: true);
         }
         else
         {
@@ -646,6 +890,8 @@ public sealed partial class Dialog_RebelIntercept
         GUI.color = TextSuccessColor;
         string raw = Widgets.TextField(fieldRect, keyInput);
         keyInput = SanitizeDigits(raw, InterceptMessage.GroupLength);
+        if (IsTutorialActive && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch05KeyAndBoards))
+            RebelInterceptTutorialSession.DrawPulseHighlight(fieldRect);
 
         Text.Font = GameFont.Tiny;
         bool allValid = hasFullKey && invalidCount == 0;
@@ -664,6 +910,8 @@ public sealed partial class Dialog_RebelIntercept
                 Finish(p, p.MatchesCh05(p.trialRotorOrder, keyInput));
             }
         }
+        if (IsTutorialActive && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch05Submit))
+            RebelInterceptTutorialSession.DrawPulseHighlight(submitRect, showTag: true);
         GUI.color = Color.white;
         ry += 40f;
 
@@ -753,7 +1001,19 @@ public sealed partial class Dialog_RebelIntercept
 
             // Row B Card
             DrawTwinSlotCard(new Rect(cx, curY + cardH + 3f + midH + 3f, colW, cardH), p, intel, row: 1, col: col, hasPad: hasPad);
+
+            if (IsTutorialActive)
+            {
+                Rect fullColRect = new Rect(cx, curY, colW, cardH * 2f + midH + 6f);
+                if (col == 0 && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07Col0Locked))
+                    RebelInterceptTutorialSession.DrawPulseHighlight(fullColRect);
+                else if (col == 1 && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07Col1Locked))
+                    RebelInterceptTutorialSession.DrawPulseHighlight(fullColRect);
+            }
         }
+
+        if (IsTutorialActive && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07MatrixOverview))
+            RebelInterceptTutorialSession.DrawPulseHighlight(new Rect(r.x, curY, r.width, cardH * 2f + midH + 6f));
 
         curY += cardH * 2f + midH + 14f;
 
@@ -785,17 +1045,23 @@ public sealed partial class Dialog_RebelIntercept
             stage = InterceptStage.Spectrum;
             captureProgress = p.RecordedFraction;
         }
-        if (Widgets.ButtonText(new Rect(r.x + 128f, curY, 210f, btnH), HintButton(p)))
+        Rect hintBtnRect = new Rect(r.x + 128f, curY, 210f, btnH);
+        if (Widgets.ButtonText(hintBtnRect, HintButton(p)))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
             ShowHint(p);
         }
+        if (IsTutorialActive && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07HintButton))
+            RebelInterceptTutorialSession.DrawPulseHighlight(hintBtnRect);
 
         GUI.color = allDualValid ? TextSuccessColor : Color.white;
-        if (Widgets.ButtonText(new Rect(r.xMax - 204f, curY, 204f, btnH), T("Submit7")))
+        Rect submit7Rect = new Rect(r.xMax - 204f, curY, 204f, btnH);
+        if (Widgets.ButtonText(submit7Rect, T("Submit7")))
         {
             Finish(p, p.TwinMatch());
         }
+        if (IsTutorialActive && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07Submit))
+            RebelInterceptTutorialSession.DrawPulseHighlight(submit7Rect, showTag: true);
         GUI.color = Color.white;
         curY += btnH + 8f;
 
@@ -817,7 +1083,7 @@ public sealed partial class Dialog_RebelIntercept
 
         if (hasPad)
         {
-            CodebookLookupResult lk = intel.LookupCode(decoded);
+            CodebookLookupResult lk = LookupCodeInView(intel, decoded);
             LookupColors(lk, out Color stateBg, out Color stateBorder, out Color stateText);
             bg = stateBg;
             border = isSelected ? ActiveBlueColor : stateBorder;
@@ -850,6 +1116,18 @@ public sealed partial class Dialog_RebelIntercept
             p.activeCol = col;
             feedbackText = null;
             SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+            tutorialSession?.OnCh07SlotSelected(row, col);
+        }
+
+        if (IsTutorialActive)
+        {
+            if (row == 0 && col == 0 && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07Col0SlotA))
+                RebelInterceptTutorialSession.DrawPulseHighlight(cardRect, showTag: true);
+            else if (row == 1 && col == 1 && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07Col1SlotB))
+                RebelInterceptTutorialSession.DrawPulseHighlight(cardRect, showTag: true);
+            else if (row == 0 && tutorialSession.ShouldHighlight(TutorialHighlightTarget.Ch07NextUnsolvedSlot) &&
+                     col == tutorialSession.GetNextUnsolvedCh07Col() && p.activeCol != col)
+                RebelInterceptTutorialSession.DrawPulseHighlight(cardRect, showTag: true);
         }
     }
 

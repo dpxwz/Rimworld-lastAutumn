@@ -293,6 +293,8 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
     private int nextInterceptId = 1;
     private HashSet<string> unlockedCodes = new HashSet<string>(StringComparer.Ordinal);
     private bool kingdomDocsCopied;
+    private int tutorialCompletedMask;
+    private int tutorialPromptDismissedMask;
 
     public LastAutumnRebelIntel(Game game)
     {
@@ -301,6 +303,51 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
     public int RebelIntel => rebelIntel;
     public int TotalDecryptedCount => totalDecryptedCount;
     public bool KingdomDocsCopied => kingdomDocsCopied;
+
+    private static int TutorialBit(int channel) => channel switch
+    {
+        2 => 1,
+        5 => 2,
+        7 => 4,
+        _ => 0
+    };
+
+    internal bool IsTutorialCompleted(int channel) =>
+        (tutorialCompletedMask & TutorialBit(channel)) != 0;
+
+    internal int CompletedTutorialCount =>
+        (IsTutorialCompleted(2) ? 1 : 0) +
+        (IsTutorialCompleted(5) ? 1 : 0) +
+        (IsTutorialCompleted(7) ? 1 : 0);
+
+    internal void MarkTutorialCompleted(int channel)
+    {
+        int bit = TutorialBit(channel);
+        if (bit == 0) return;
+        tutorialCompletedMask |= bit;
+        tutorialPromptDismissedMask |= bit;
+    }
+
+    internal bool ShouldOfferFirstTimeTutorial(int channel)
+    {
+        int bit = TutorialBit(channel);
+        return bit != 0 &&
+               (tutorialCompletedMask & bit) == 0 &&
+               (tutorialPromptDismissedMask & bit) == 0;
+    }
+
+    internal void DismissTutorialPrompt(int channel)
+    {
+        int bit = TutorialBit(channel);
+        if (bit != 0)
+            tutorialPromptDismissedMask |= bit;
+    }
+
+    internal void ResetTutorialProgressForDebug()
+    {
+        tutorialCompletedMask = 0;
+        tutorialPromptDismissedMask = 0;
+    }
     public void AddRebelIntel(int delta)
     {
         rebelIntel = Math.Max(0, rebelIntel + delta);
@@ -342,6 +389,35 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
 
     public static bool IsCodeDefaultKnown(string code) =>
         TryGetCodebookEntry(code, out KingdomCodebookEntry entry) && entry.DefaultKnown;
+
+    public static bool IsCodeTutorialKnown(string code) => IsCodeDefaultKnown(code);
+
+    public static int TutorialKnownCodeCount
+    {
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < AllCodebookEntries.Length; i++)
+            {
+                if (AllCodebookEntries[i].DefaultKnown)
+                    count++;
+            }
+            return count;
+        }
+    }
+
+    public static CodebookLookupResult LookupCodeTutorialSnapshot(string code)
+    {
+        if (code.NullOrEmpty() || !CodebookByCode.TryGetValue(code, out KingdomCodebookEntry entry))
+            return new CodebookLookupResult(CodebookLookupState.Invalid, code, "LastAutumn_RebelIntercept_InvalidCode".Translate(), "");
+        if (entry.DefaultKnown)
+            return new CodebookLookupResult(CodebookLookupState.Known, code, entry.Label, entry.Category);
+        return new CodebookLookupResult(CodebookLookupState.ValidUnknown, code,
+            "LastAutumn_CodebookValidUnknown".Translate(entry.Category), entry.Category);
+    }
+
+    public static string ReadGroupTutorialSnapshot(string code) =>
+        TryGetCodebookEntry(code, out KingdomCodebookEntry entry) && entry.DefaultKnown ? entry.Label : "——";
 
     // 6-group filter for the codebook sidebar:
     // 0: All
@@ -419,6 +495,8 @@ public sealed partial class LastAutumnRebelIntel : GameComponent
         Scribe_Collections.Look(ref sources, "codeSources", LookMode.Deep);
         sources ??= new List<SignalSource>();
         Scribe_Values.Look(ref kingdomDocsCopied, "kingdomDocsCopied", false);
+        Scribe_Values.Look(ref tutorialCompletedMask, "tutorialCompletedMask", 0);
+        Scribe_Values.Look(ref tutorialPromptDismissedMask, "tutorialPromptDismissedMask", 0);
         SaveCh05CycleData();
         SaveDecoderVaultData();
 

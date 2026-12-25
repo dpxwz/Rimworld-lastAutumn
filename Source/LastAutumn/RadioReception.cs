@@ -41,6 +41,13 @@ public sealed partial class InterceptMessage
         stationVariant = random.Next(6);
     }
 
+    internal void SetTutorialStations(int pubStep, int intStep, int variant)
+    {
+        publicStep = pubStep;
+        interferenceStep = intStep;
+        stationVariant = variant;
+    }
+
     private void SaveReception()
     {
         Scribe_Values.Look(ref recorded, "recordedGroups");

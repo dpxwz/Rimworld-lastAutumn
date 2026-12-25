@@ -260,6 +260,15 @@ public sealed partial class InterceptMessage
         }
     }
 
+    internal void ApplyTutorialBombesSweep()
+    {
+        screened = true;
+        // Eliminate wrong orders 1, 3, 4, 5; retain 0 (I-II-III decoy) and 2 (II-I-III true).
+        eliminatedRotorMask = (1 << 1) | (1 << 3) | (1 << 4) | (1 << 5);
+        if (IsRotorEliminated(trialRotorOrder))
+            trialRotorOrder = 0;
+    }
+
     internal int Ch05ClueAnchorPosition()
     {
         if (isBait && baitPos >= 0 && baitPos < plainGroups.Count)
@@ -1235,6 +1244,113 @@ public sealed partial class InterceptMessage
         return m;
     }
 
+    internal static InterceptMessage CreateTutorialCh02()
+    {
+        var m = new InterceptMessage
+        {
+            interceptId = 0,
+            channel = 2,
+            expires = int.MaxValue,
+            dtgStamp = "0615Z",
+            targetMode = InterceptDemodMode.RTTY,
+            targetFrequency = 14.40f,
+            rewardIntel = 0,
+            topic = 0,
+            routeSlip = true,
+            batchClueRevealed = true,
+            key4 = "2514",
+            plainGroups = new List<string> { "0104", "8100", "0740", "8123", "3099" }
+        };
+        m.cipherGroups = EncryptGroups(m.plainGroups, m.key4);
+        m.SetTutorialStations(pubStep: 124, intStep: 220, variant: 0);
+        return m;
+    }
+
+    internal static InterceptMessage CreateTutorialCh05Main()
+    {
+        var m = new InterceptMessage
+        {
+            interceptId = 0,
+            channel = 5,
+            expires = int.MaxValue,
+            dtgStamp = "0840Z",
+            targetMode = InterceptDemodMode.CW,
+            targetFrequency = 8.80f,
+            rewardIntel = 0,
+            topic = 8,
+            cycleId = 0,
+            rotorOrder = 2, // II - I - III
+            trialRotorOrder = 0, // Intentionally wrong initial order (I - II - III)
+            key4 = "3142",
+            isBait = true,
+            baitCode = "8119",
+            baitPos = 1,
+            ch05FormatClue = 1,
+            plainGroups = new List<string> { "8137", "8119", "8108", "8123", "2190" }
+        };
+        m.cipherGroups = EncryptCh05Groups(m.plainGroups, m.rotorOrder, m.key4);
+        m.SetTutorialStations(pubStep: 112, intStep: 270, variant: 1);
+        m.MarkCaptured();
+        return m;
+    }
+
+    internal static InterceptMessage CreateTutorialCh05Peer()
+    {
+        var m = new InterceptMessage
+        {
+            interceptId = 99,
+            channel = 5,
+            expires = int.MaxValue,
+            dtgStamp = "0915Z",
+            targetMode = InterceptDemodMode.CW,
+            targetFrequency = 8.95f,
+            rewardIntel = 0,
+            topic = 9,
+            cycleId = 0,
+            rotorOrder = 2,
+            key4 = "3142",
+            plainGroups = new List<string> { "0520", "8109", "1024", "8125", "2190" }
+        };
+        m.cipherGroups = EncryptCh05Groups(m.plainGroups, m.rotorOrder, m.key4);
+        m.SetTutorialStations(pubStep: 112, intStep: 270, variant: 1);
+        m.MarkCaptured();
+        return m;
+    }
+
+    internal static InterceptMessage CreateTutorialCh07()
+    {
+        var m = new InterceptMessage
+        {
+            interceptId = 0,
+            channel = 7,
+            expires = int.MaxValue,
+            dtgStamp = "2115Z",
+            targetMode = InterceptDemodMode.BURST,
+            targetFrequency = 17.60f,
+            rewardIntel = 0,
+            topic = 15,
+            plainGroups = new List<string> { "5502", "8115", "0740", "8123", "3099" },
+            second = new List<string> { "8136", "0520", "0881", "1299", "4017" },
+            padKeys = new List<string> { "3914", "6281", "4725", "1853", "7346" },
+            trialPads = new List<string> { "", "", "", "", "" },
+            activeCol = 0,
+            activeRow = 0,
+            colHintIndex = 2,
+            colHintRow = 0,
+            colHintDecoy = "8119"
+        };
+        m.cipherGroups = new List<string>(GroupCount);
+        m.secondCipher = new List<string>(GroupCount);
+        for (int i = 0; i < GroupCount; i++)
+        {
+            m.cipherGroups.Add(AddMod10(m.plainGroups[i], m.padKeys[i]));
+            m.secondCipher.Add(AddMod10(m.second[i], m.padKeys[i]));
+        }
+        m.SetTutorialStations(pubStep: 100, intStep: 230, variant: 2);
+        m.MarkCaptured();
+        return m;
+    }
+
     internal void MigrateLegacyCh05(int targetCycleId, int targetRotorOrder, string targetBaseKey)
     {
         cycleId = targetCycleId;
@@ -1631,6 +1747,34 @@ public sealed partial class LastAutumnRebelIntel
             passed++;
         }
         return $"[DEV] CH-07 verified {passed}/{samples} dispatches ({passed * InterceptMessage.GroupCount} columns): 0 errors.";
+    }
+
+    internal static string DebugVerifyTutorialPayloads()
+    {
+        var ch02 = InterceptMessage.CreateTutorialCh02();
+        if (InterceptMessage.DeriveKeyFromCrib(ch02.CipherGroups[2], "0740") != "2514")
+            return "[DEV] Tutorial CH-02 crib derivation FAILED";
+
+        var ch05 = InterceptMessage.CreateTutorialCh05Main();
+        string wrongDerived = InterceptMessage.DeriveCh05BaseKey(ch05.CipherGroups[1], "8119", 1, 0);
+        if (wrongDerived != "5942")
+            return $"[DEV] Tutorial CH-05 wrong-order derived key expected 5942, got {wrongDerived}";
+        for (int g = 0; g < InterceptMessage.GroupCount; g++)
+        {
+            if (g == 1) continue;
+            string decWrong = InterceptMessage.DecryptCh05Group(ch05.CipherGroups[g], g, 0, wrongDerived);
+            if (IsCodeValid(decWrong))
+                return $"[DEV] Tutorial CH-05 wrong-order group {g + 1} unexpectedly valid: {decWrong}";
+        }
+        string rightDerived = InterceptMessage.DeriveCh05BaseKey(ch05.CipherGroups[1], "8119", 1, 2);
+        if (rightDerived != "3142")
+            return $"[DEV] Tutorial CH-05 right-order derived key expected 3142, got {rightDerived}";
+
+        var ch07 = InterceptMessage.CreateTutorialCh07();
+        if (!ch07.VerifyCh07Invariants(out string err))
+            return $"[DEV] Tutorial CH-07 invariant FAILED: {err}";
+
+        return "[DEV] Tutorial payloads verified (CH-02 / CH-05 / CH-07): 0 errors.";
     }
 
     internal void DebugSignal(int op)
