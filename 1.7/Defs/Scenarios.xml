@@ -8,7 +8,7 @@
       <summary>A secret Ratkin Kingdom engineering team sent to build the Energy Tower before the endless winter.</summary>
       <playerFaction>
         <def>PlayerFaction</def>
-        <factionDef>RK_PlayerFaction</factionDef>
+        <factionDef>LastAutumn_RatkinPlayerFaction</factionDef>
       </playerFaction>
       <parts>
         <!-- Config pages -->
@@ -29,7 +29,7 @@
           <def>LastAutumn_Enable</def>
         </li>
 
-        <!-- Starting research: practical engineering baseline on top of Ratkin Medieval start -->
+        <!-- Additional engineering research on top of the standard Ratkin starting projects -->
         <li Class="ScenPart_StartingResearch">
           <def>StartingResearch</def>
           <project>Electricity</project>
@@ -86,7 +86,7 @@
         <li Class="ScenPart_StartingThing_Defined">
           <def>StartingThing_Defined</def>
           <thingDef>ComponentIndustrial</thingDef>
-          <count>30</count>
+          <count>60</count>
         </li>
 
         <!-- Weapons and engineering tools -->

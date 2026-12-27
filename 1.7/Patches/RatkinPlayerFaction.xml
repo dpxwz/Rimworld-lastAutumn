@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.RaceSettings[defName="RK_Race_Setting"]/pawnKindSettings/startingColonists/li/factionDefs[li="RK_PlayerFaction"]</xpath>
+    <value>
+      <li>LastAutumn_RatkinPlayerFaction</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/FactionDef[defName="Empire"]/permanentEnemyToEveryoneExcept</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/FactionDef[defName="Empire"]/permanentEnemyToEveryoneExcept</xpath>
+      <value>
+        <li>LastAutumn_RatkinPlayerFaction</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

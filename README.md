@@ -6,7 +6,9 @@
 
 1. 启用 Royalty DLC、[Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)、Cutscene Framework 和 [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166)。按各自的依赖要求安装，确保本 Mod 在它们之后加载。完整的包 ID 见 [About.xml](About/About.xml)。
 2. 手动安装时，将 `About`、`LoadFolders.xml`、`1.7` 和 `Textures` 放入同一个目录，例如 `RimWorld/Mods/LastAutumn/`。仓库已包含编译好的 DLL。
-3. 新建游戏，在「剧本编辑器 → 添加部件」选择「启用最后的秋天」。这个部件适用于任意玩家阵营。开局时，能量塔基座会尽量放在初始地图中央。如果中心被占用，游戏会寻找最近的可施工位置。
+3. 新建游戏，选择「最后的秋天」剧本，使用独立的鼠族玩家派系「新开端（工业时代）」开局，初始物资包含 60 个零部件。也可以在其他剧本中通过「剧本编辑器 → 添加部件」选择「启用最后的秋天」，保留该剧本的玩家派系和开局物资。
+
+开局时，能量塔基座会尽量放在初始地图中央。如果中心被占用，游戏会寻找最近的可施工位置。
 
 **第一次游玩**建议先查看塔的升级需求，安排建造者和采矿工，尽早研究「基础采煤」和「基础供暖设施」。前期先保证煤炭供应，能量塔进入可供暖阶段后再检查各房间的管网连接与热量分配。
 

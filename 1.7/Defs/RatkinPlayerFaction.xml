@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Match NewRatkinPlus's RK_PlayerFaction, including its starting research tags. -->
+  <FactionDef ParentName="RK_PlayerFactionBase">
+    <defName>LastAutumn_RatkinPlayerFaction</defName>
+    <label>Ratkin Settlers (Industrial)</label>
+    <description>A recently-formed group of independent Ratkin looking to make a new home for themselves.</description>
+    <isPlayer>true</isPlayer>
+    <basicMemberKind>RatkinColonist</basicMemberKind>
+    <pawnSingular>pioneer</pawnSingular>
+    <pawnsPlural>pioneers</pawnsPlural>
+    <leaderTitle>lead pioneer</leaderTitle>
+    <techLevel>Industrial</techLevel>
+    <backstoryCategories>
+      <li>Offworld</li>
+    </backstoryCategories>
+    <factionIconPath>Icon/RK_icon</factionIconPath>
+    <playerInitialSettlementNameMaker>NamerInitialSettlementColony</playerInitialSettlementNameMaker>
+    <factionNameMaker>NamerFaction_RatkinKingdom</factionNameMaker>
+    <settlementNameMaker>NamerSettlement_RatkinKingdom</settlementNameMaker>
+    <startingResearchTags>
+      <li>RK_ResearchTag_MedievalBasic</li>
+      <li>TribalStart</li>
+      <li>TribalStartTechprints</li>
+    </startingResearchTags>
+    <startingTechprintsResearchTags>
+      <li>RK_ResearchTag_MedievalBasic</li>
+      <li>TribalStart</li>
+      <li>TribalStartTechprints</li>
+    </startingTechprintsResearchTags>
+    <apparelStuffFilter>
+      <thingDefs>
+        <li>Cloth</li>
+      </thingDefs>
+    </apparelStuffFilter>
+  </FactionDef>
+</Defs>
