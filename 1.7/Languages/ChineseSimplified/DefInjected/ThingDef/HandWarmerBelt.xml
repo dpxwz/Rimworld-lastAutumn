@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_HandWarmerBelt.label>暖宝宝腰带</LastAutumn_HandWarmerBelt.label>
-  <LastAutumn_HandWarmerBelt.description>缝有隔热口袋的实用腰带，可预先装填数个暖宝宝。穿戴者能随时启用随身暖宝宝以抵御严寒，但腰带本身几乎没有防护或保暖效果。</LastAutumn_HandWarmerBelt.description>
+  <LastAutumn_HandWarmerBelt.description>缝有隔热口袋的实用腰带，可预先装填数个暖宝宝，方便穿戴者在严寒中随时取用。</LastAutumn_HandWarmerBelt.description>
   <LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.chargeNoun>暖宝宝</LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.chargeNoun>
   <LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.cooldownGerund>冷却中</LastAutumn_HandWarmerBelt.comps.CompHandWarmerBelt.cooldownGerund>
   <LastAutumn_HandWarmerBelt.verbs.use_hand_warmer.label>使用暖宝宝</LastAutumn_HandWarmerBelt.verbs.use_hand_warmer.label>

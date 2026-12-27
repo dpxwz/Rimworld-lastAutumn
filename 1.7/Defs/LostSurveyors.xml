@@ -12,7 +12,7 @@
     <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
     <letterDef>ThreatSmall</letterDef>
     <letterLabel>Lost surveyors</letterLabel>
-    <letterText>After days of wandering lost, a team from the Kingdom's Survey Department stumbled across the Project 143 worksite and saw the Energy Tower under construction. The Royal Academy of Engineering has a simple instruction: deal with the witnesses. As long as word doesn't get out, the Crown won't ask questions.\n\nPaying for silence is the simplest solution. Who would turn down a little silver? Or you could invoke your authority under the Crown and threaten the trespassers. That would be cheaper.\n\nThen again, only the dead can keep a secret forever.</letterText>
+    <letterText>Several lost Kingdom surveyors have wandered near Project 143 and spotted the energy tower under construction. The Royal Academy of Engineering's stance is clear: word must not get out. Whether you buy their silence, intimidate them with Crown authority, or silence them permanently is up to you.</letterText>
     <baseChance>1</baseChance>
   </IncidentDef>
 

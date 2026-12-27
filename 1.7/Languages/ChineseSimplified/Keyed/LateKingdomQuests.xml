@@ -2,45 +2,45 @@
 <LanguageData>
   <!-- 1. 抗寒材料征收 -->
   <LastAutumn_ColdWeatherRequisitionName>抗寒材料征收</LastAutumn_ColdWeatherRequisitionName>
-  <LastAutumn_ColdWeatherRequisitionDescription>寒潮持续恶化，皇家工程院各处前线工地急缺抗寒物资，连夜向 143 号工程下达了征收调令。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 份{0}放入已通电的轨道贸易信标范围内提交给鼠族王国。</LastAutumn_ColdWeatherRequisitionDescription>
+  <LastAutumn_ColdWeatherRequisitionDescription>寒潮持续恶化，前线工地急缺抗寒物资，皇家工程院连夜向 143 号工程下达了征收调令。\n\n请在 {2} 天内通过轨道贸易信标提交 {1} 份{0}。</LastAutumn_ColdWeatherRequisitionDescription>
   <LastAutumn_ColdWeatherRequisitionSubmit>提交{0}（还需 {1}）</LastAutumn_ColdWeatherRequisitionSubmit>
-  <LastAutumn_ColdWeatherRequisitionInsufficient>已通电的轨道贸易信标范围内可用的{0}不足（{1}/{2}）。</LastAutumn_ColdWeatherRequisitionInsufficient>
+  <LastAutumn_ColdWeatherRequisitionInsufficient>信标范围内可用{0}不足（{1}/{2}）。</LastAutumn_ColdWeatherRequisitionInsufficient>
 
   <!-- 2. 战备物资抽检 -->
   <LastAutumn_WarReserveInspectionName>战备物资抽检</LastAutumn_WarReserveInspectionName>
-  <LastAutumn_WarReserveInspectionDescription>王国总后勤署发来加急公文，声称要对 143 号工程进行“战备物资抽检”——明眼人都看得出，不过是王都仓库见了底，换个名头变相征收罢了。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 份{0}放入已通电的轨道贸易信标范围内提交给鼠族王国。</LastAutumn_WarReserveInspectionDescription>
+  <LastAutumn_WarReserveInspectionDescription>王国总后勤署发来加急公文，声称要对 143 号工程进行“战备物资抽检”——明眼人都看得出，不过是王都仓库见了底，换个名头变相征收罢了。\n\n请在 {2} 天内通过轨道贸易信标提交 {1} 份{0}。</LastAutumn_WarReserveInspectionDescription>
   <LastAutumn_WarReserveInspectionSubmit>提交{0}（还需 {1}）</LastAutumn_WarReserveInspectionSubmit>
-  <LastAutumn_WarReserveInspectionInsufficient>已通电的轨道贸易信标范围内可用的{0}不足（{1}/{2}）。</LastAutumn_WarReserveInspectionInsufficient>
+  <LastAutumn_WarReserveInspectionInsufficient>信标范围内可用{0}不足（{1}/{2}）。</LastAutumn_WarReserveInspectionInsufficient>
 
   <!-- 3. 锅炉备件紧急调拨 -->
   <LastAutumn_BoilerSparesTransferName>锅炉备件紧急调拨</LastAutumn_BoilerSparesTransferName>
-  <LastAutumn_BoilerSparesTransferDescription>147 号工程的能量塔突发故障且备件耗尽，王都补给线又受暴雪阻断，皇家工程院只得勒令 143 号工程紧急调拨一批零部件前去支援。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 个零部件放入已通电的轨道贸易信标范围内提交。除常规报酬外，147 号工程还将在 {2} 天后通过空投舱如数归还这批零部件。</LastAutumn_BoilerSparesTransferDescription>
+  <LastAutumn_BoilerSparesTransferDescription>147 号工程的能量塔突发故障且备件耗尽，王都补给线受暴雪阻断，皇家工程院勒令 143 号工程紧急调拨一批零部件支援。\n\n请在 {1} 天内通过轨道贸易信标提交 {0} 个零部件，147 号工程将在 {2} 天后如数归还。</LastAutumn_BoilerSparesTransferDescription>
   <LastAutumn_BoilerSparesTransferSubmit>调拨{0}（还需 {1} 个）</LastAutumn_BoilerSparesTransferSubmit>
-  <LastAutumn_BoilerSparesTransferInsufficient>已通电的轨道贸易信标范围内{0}不足（{1}/{2}）。</LastAutumn_BoilerSparesTransferInsufficient>
-  <LastAutumn_BoilerSparesTransferReturnLabel>147 号工程备件回礼抵达</LastAutumn_BoilerSparesTransferReturnLabel>
-  <LastAutumn_BoilerSparesTransferReturnText>147 号工程的能量塔已顺利完成抢修。按照先前的调拨承诺，对方发来了一批回礼空投舱，如数归还了你此前紧急借出的 {0} 个零部件，并附信致谢。</LastAutumn_BoilerSparesTransferReturnText>
+  <LastAutumn_BoilerSparesTransferInsufficient>信标范围内{0}不足（{1}/{2}）。</LastAutumn_BoilerSparesTransferInsufficient>
+  <LastAutumn_BoilerSparesTransferReturnLabel>147 号工程备件归还</LastAutumn_BoilerSparesTransferReturnLabel>
+  <LastAutumn_BoilerSparesTransferReturnText>147 号工程已完成抢修，如约空投归还了此前调拨的 {0} 个零部件。</LastAutumn_BoilerSparesTransferReturnText>
 
   <!-- 4. 临时羁押煽动者 -->
   <LastAutumn_TemporaryAgitatorDetentionName>临时羁押煽动者</LastAutumn_TemporaryAgitatorDetentionName>
-  <LastAutumn_TemporaryAgitatorDetentionDescription>督军队在周边工地镇压骚乱时抓获了一批煽动者，因看守所人满为患，只好分批外派给其他工程点临时羁押。\n\n如果你接受任务，{0} 名处于麻醉状态的鼠族囚犯将被空投至你的殖民地。他们苏醒后具有正常行动与越狱能力，你需要将其关押看管 {1} 天，直至鼠族王国派穿梭机接走。\n\n注意：羁押期间任何一名囚犯死亡、逃离地图、被招募、被奴役、被出售或遭受违规手术，任务都会失败。</LastAutumn_TemporaryAgitatorDetentionDescription>
+  <LastAutumn_TemporaryAgitatorDetentionDescription>督军队在周边工地镇压骚乱时抓获了一批煽动者，因看守所人满为患，只好分批交由周边站点临时羁押。\n\n{0} 名处于麻醉状态的囚犯将空投送达，请收押看管 {1} 天，直至穿梭机前来押走。</LastAutumn_TemporaryAgitatorDetentionDescription>
   <LastAutumn_TemporaryAgitatorDetentionArrivalLabel>羁押煽动者抵达</LastAutumn_TemporaryAgitatorDetentionArrivalLabel>
-  <LastAutumn_TemporaryAgitatorDetentionArrivalText>督军队外派羁押的 {0} 名鼠族煽动者已空投抵达，目前正处于麻醉状态。请尽快将他们收押进保暖牢房并看管 {1} 天，等待接送穿梭机抵达。</LastAutumn_TemporaryAgitatorDetentionArrivalText>
+  <LastAutumn_TemporaryAgitatorDetentionArrivalText>督军队移交的 {0} 名煽动者已空投抵达，请收押看管 {1} 天，等待穿梭机押走。</LastAutumn_TemporaryAgitatorDetentionArrivalText>
   <LastAutumn_TemporaryAgitatorDetentionPickupLabel>押送穿梭机抵达</LastAutumn_TemporaryAgitatorDetentionPickupLabel>
-  <LastAutumn_TemporaryAgitatorDetentionPickupText>鼠族王国督军队派来押走犯人的穿梭机已着陆。请在三天内将所有临时羁押的煽动者押送上穿梭机，全员登机后穿梭机将立即起飞。</LastAutumn_TemporaryAgitatorDetentionPickupText>
+  <LastAutumn_TemporaryAgitatorDetentionPickupText>押送煽动者的穿梭机已抵达，请在 3 天内将全部囚犯押送上机。</LastAutumn_TemporaryAgitatorDetentionPickupText>
   <LastAutumn_TemporaryAgitatorDetentionInspectDepart>应由穿梭机押送离开</LastAutumn_TemporaryAgitatorDetentionInspectDepart>
 
   <!-- 5. 跨站点应急支援借调 -->
   <LastAutumn_CrossSiteEmergencySupportName>跨站点应急支援借调</LastAutumn_CrossSiteEmergencySupportName>
-  <LastAutumn_CrossSiteEmergencySupportIncidentFlu>{0} 号工程爆发了大规模寒地流感，当地医务室人手彻底告急，皇家工程院急需抽调具备医疗能力的人员前往救治</LastAutumn_CrossSiteEmergencySupportIncidentFlu>
-  <LastAutumn_CrossSiteEmergencySupportIncidentAmbush>一支王室补给队在冰原途中遭遇伏击，负责护航的督军队人手严重不足，急需抽调擅长远程作战的射手前去协防与清剿</LastAutumn_CrossSiteEmergencySupportIncidentAmbush>
-  <LastAutumn_CrossSiteEmergencySupportIncidentBoiler>{0} 号工程的能量塔锅炉长期欠校准，核心监测数据出现严重异常，急需抽调具备智识能力的技术人员前往协助重新标定</LastAutumn_CrossSiteEmergencySupportIncidentBoiler>
+  <LastAutumn_CrossSiteEmergencySupportIncidentFlu>{0} 号工程爆发寒地流感，医务室人手告急，急需医疗人员前往救治</LastAutumn_CrossSiteEmergencySupportIncidentFlu>
+  <LastAutumn_CrossSiteEmergencySupportIncidentAmbush>一支王室补给队在冰原遇袭，护航人手不足，急需远程射手前去协防</LastAutumn_CrossSiteEmergencySupportIncidentAmbush>
+  <LastAutumn_CrossSiteEmergencySupportIncidentBoiler>{0} 号工程的能量塔锅炉监测异常，急需技术人员前往重新标定</LastAutumn_CrossSiteEmergencySupportIncidentBoiler>
   <LastAutumn_CrossSiteEmergencySupportDestSite>{0} 号工程</LastAutumn_CrossSiteEmergencySupportDestSite>
   <LastAutumn_CrossSiteEmergencySupportDestConvoy>王室补给队遇袭点</LastAutumn_CrossSiteEmergencySupportDestConvoy>
-  <LastAutumn_CrossSiteEmergencySupportDescription>紧急通报：{0}。\n\n如果你接受任务，鼠族王国很快会派来一艘穿梭机。你可以自行决定派出多少名健康成年殖民者（至少 1 名），他们将在 {2} 天后返回你的殖民地。\n\n殖民者顺利返回后，除常规报酬外，鼠族王国还将根据外派人员的{1}技能发放额外王国贡献。</LastAutumn_CrossSiteEmergencySupportDescription>
+  <LastAutumn_CrossSiteEmergencySupportDescription>紧急通报：{0}。\n\n接受任务后王国会派来穿梭机。请派出至少 1 名健康成年殖民者，他们将在 {2} 天后返回；届时将根据外派人员的{1}技能发放额外王国贡献。</LastAutumn_CrossSiteEmergencySupportDescription>
   <LastAutumn_CrossSiteEmergencySupportShuttleLabel>应急支援穿梭机抵达</LastAutumn_CrossSiteEmergencySupportShuttleLabel>
-  <LastAutumn_CrossSiteEmergencySupportShuttleText>鼠族王国派来接送应急支援人员的穿梭机已着陆。请安排前往{0}的健康成年殖民者登机（建议挑选擅长{1}者，至少 1 名），他们将在 {2} 天后返回。</LastAutumn_CrossSiteEmergencySupportShuttleText>
+  <LastAutumn_CrossSiteEmergencySupportShuttleText>前往{0}的支援穿梭机已着陆，请安排至少 1 名健康成年殖民者登机（侧重{1}技能），他们将在 {2} 天后返回。</LastAutumn_CrossSiteEmergencySupportShuttleText>
   <LastAutumn_CrossSiteEmergencySupportReturnLabel>应急支援人员返回</LastAutumn_CrossSiteEmergencySupportReturnLabel>
-  <LastAutumn_CrossSiteEmergencySupportReturnText>{PAWNS} 已顺利完成前往{0}的应急支援任务，并由鼠族王国送回你的殖民地。</LastAutumn_CrossSiteEmergencySupportReturnText>
-  <LastAutumn_CrossSiteEmergencySupportPendingContribution>已外派人员{0}等级总和：{1}（返回后将获得王国贡献 +{2}）</LastAutumn_CrossSiteEmergencySupportPendingContribution>
+  <LastAutumn_CrossSiteEmergencySupportReturnText>{PAWNS} 已完成前往{0}的支援任务并返回。</LastAutumn_CrossSiteEmergencySupportReturnText>
+  <LastAutumn_CrossSiteEmergencySupportPendingContribution>外派{0}等级总计：{1}（返回后王国贡献 +{2}）</LastAutumn_CrossSiteEmergencySupportPendingContribution>
   <LastAutumn_CrossSiteEmergencySupportRewardFormula>额外王国贡献（随外派人员{0}技能提高）</LastAutumn_CrossSiteEmergencySupportRewardFormula>
 </LanguageData>

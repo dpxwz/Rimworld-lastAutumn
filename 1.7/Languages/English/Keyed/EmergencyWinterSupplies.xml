@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_EmergencyWinterSuppliesName>Emergency Winter Supplies</LastAutumn_EmergencyWinterSuppliesName>
-  <LastAutumn_EmergencyWinterSuppliesDescription>With Kingdom logistics paralyzed outside the capital, a nearby resource station has burned through its coal and is offering high prices over public radio for winter clothing.\n\nIf you accept, {0} will be revealed on the world map for {1} days. Deliveries can be sent by drop pod, shuttle, or caravan; the station pays {3} silver for every garment with at least {2}°C of cold insulation, sent to your colony by drop pod.</LastAutumn_EmergencyWinterSuppliesDescription>
-  <LastAutumn_WinterClothingStationCaravanOption>Sell all eligible clothing in inventory at {0}</LastAutumn_WinterClothingStationCaravanOption>
+  <LastAutumn_EmergencyWinterSuppliesDescription>With logistics paralyzed by the deep freeze, a nearby resource station is out of coal and winter gear, offering high prices over public radio for warm clothing.\n\n{0} will remain open on the world map for {1} days, paying {3} silver by drop pod for each garment with at least {2}°C cold insulation.</LastAutumn_EmergencyWinterSuppliesDescription>
+  <LastAutumn_WinterClothingStationCaravanOption>Sell eligible clothing at {0}</LastAutumn_WinterClothingStationCaravanOption>
   <LastAutumn_WinterClothingStationCaravanReport>Traveling to {0} to sell clothing.</LastAutumn_WinterClothingStationCaravanReport>
   <LastAutumn_WinterClothingStationTransportOption>Deliver clothing for sale at {0}</LastAutumn_WinterClothingStationTransportOption>
-  <LastAutumn_WinterClothingStationNoClothes>The cargo has no clothing with at least {0}°C of cold insulation.</LastAutumn_WinterClothingStationNoClothes>
-  <LastAutumn_WinterClothingStationNoTile>No nearby tile is available for the resource station. The deal has been canceled.</LastAutumn_WinterClothingStationNoTile>
-  <LastAutumn_WinterClothingStationNoColony>There is no colony that can receive the payment by drop pod.</LastAutumn_WinterClothingStationNoColony>
-  <LastAutumn_WinterClothingStationNoDropSpot>The colony has no suitable drop spot. The sale has been canceled.</LastAutumn_WinterClothingStationNoDropSpot>
-  <LastAutumn_WinterClothingStationPaid>The resource station bought {0} items of clothing and sent {1} silver by drop pod.</LastAutumn_WinterClothingStationPaid>
+  <LastAutumn_WinterClothingStationNoClothes>No clothing with at least {0}°C cold insulation.</LastAutumn_WinterClothingStationNoClothes>
+  <LastAutumn_WinterClothingStationNoTile>No nearby tile available for the station.</LastAutumn_WinterClothingStationNoTile>
+  <LastAutumn_WinterClothingStationNoColony>No colony available to receive payment.</LastAutumn_WinterClothingStationNoColony>
+  <LastAutumn_WinterClothingStationNoDropSpot>No drop spot available at the colony; sale canceled.</LastAutumn_WinterClothingStationNoDropSpot>
+  <LastAutumn_WinterClothingStationPaid>The station bought {0} garments and drop-podded {1} silver.</LastAutumn_WinterClothingStationPaid>
 </LanguageData>

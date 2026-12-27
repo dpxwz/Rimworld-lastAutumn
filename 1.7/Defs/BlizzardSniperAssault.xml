@@ -7,7 +7,7 @@
   <HediffDef>
     <defName>LastAutumn_SniperSupplies</defName>
     <label>snowfield supplies</label>
-    <description>Field rations and stimulants keep this sniper fed and rested, and prevent further cold stress during the mission.</description>
+    <description>Field rations and stimulants keep this sniper fed and rested while staving off cold stress syndrome during the operation.</description>
     <hediffClass>Hediff</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>

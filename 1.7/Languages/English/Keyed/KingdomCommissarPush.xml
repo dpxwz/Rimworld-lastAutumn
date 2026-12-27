@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Raid letters -->
-  <LastAutumn_CommissarPushLetterLabel>Kingdom raid: Commissar-driven push</LastAutumn_CommissarPushLetterLabel>
-  <LastAutumn_CommissarPushLetterText>A Ratkin Kingdom frontal assault force led by {0} elite commissar(s) ({1} troops, {2} raiders total) is advancing on Project 143 through the snow!\n\nAs long as even one Kingdom elite commissar remains standing and in command, the entire assault force will refuse to flee.\n\nTactical note: Prioritize neutralizing every elite commissar. The moment the last elite commissar falls, enemy morale will waver—and if their casualties have already passed the rout threshold, the surviving raiders will panic and flee immediately.</LastAutumn_CommissarPushLetterText>
+  <LastAutumn_CommissarPushLetterLabel>Kingdom raid: Commissar push</LastAutumn_CommissarPushLetterLabel>
+  <LastAutumn_CommissarPushLetterText>{0} Kingdom elite commissar(s) are leading {1} soldier(s) ({2} total) against Project 143. The force will not rout while any elite commissar remains standing; neutralizing all commissars breaks their morale lock.</LastAutumn_CommissarPushLetterText>
   <LastAutumn_CommissarPushFallbackLetterLabel>Kingdom raid: Frontal assault</LastAutumn_CommissarPushFallbackLetterLabel>
-  <LastAutumn_CommissarPushFallbackLetterText>A Ratkin Kingdom frontal infantry force of {0} soldier(s) is assaulting Project 143. (Frontline budget was below the commissar-push threshold, so no elite commissars were assigned.)</LastAutumn_CommissarPushFallbackLetterText>
+  <LastAutumn_CommissarPushFallbackLetterText>A Ratkin Kingdom infantry force of {0} soldier(s) is launching a frontal assault on Project 143.</LastAutumn_CommissarPushFallbackLetterText>
 
   <!-- Decapitation & rout feedback -->
-  <LastAutumn_CommissarPushCommissarDown>A Kingdom elite commissar is out of action! {0} elite commissar(s) still enforcing discipline.</LastAutumn_CommissarPushCommissarDown>
-  <LastAutumn_CommissarPushAllCommissarsDown>All Kingdom elite commissars neutralized—enemy morale is wavering!</LastAutumn_CommissarPushAllCommissarsDown>
-  <LastAutumn_CommissarPushFleeing>With their commissars gone, the {0} assault force's morale has shattered and they are fleeing!</LastAutumn_CommissarPushFleeing>
-  <LastAutumn_CommissarPushGiveUp>The {0} assault force has given up the attack and is leaving the map.</LastAutumn_CommissarPushGiveUp>
+  <LastAutumn_CommissarPushCommissarDown>A Kingdom elite commissar is down. {0} remaining.</LastAutumn_CommissarPushCommissarDown>
+  <LastAutumn_CommissarPushAllCommissarsDown>All Kingdom elite commissars neutralized; enemy morale is wavering.</LastAutumn_CommissarPushAllCommissarsDown>
+  <LastAutumn_CommissarPushFleeing>With their commissars gone, the {0} assault force is fleeing.</LastAutumn_CommissarPushFleeing>
+  <LastAutumn_CommissarPushGiveUp>The {0} assault force has called off the attack and is withdrawing.</LastAutumn_CommissarPushGiveUp>
 
   <!-- Map overlay, alert & inspect strings -->
   <LastAutumn_CommissarOverlayTag>Elite Commissar</LastAutumn_CommissarOverlayTag>
   <LastAutumn_CommissarAlertLabel>Commissar push: {0} commissar(s)</LastAutumn_CommissarAlertLabel>
-  <LastAutumn_CommissarAlertWaveLine>- Push #{0}: Standing commissars {1}/{2} · Surviving raiders {3} · Casualties {4} (rout threshold {5})</LastAutumn_CommissarAlertWaveLine>
-  <LastAutumn_CommissarAlertHint>Kingdom assault troops refuse to flee while any elite commissar remains standing. Neutralizing every elite commissar lifts the lock and immediately re-checks morale. Click to cycle through standing elite commissars.</LastAutumn_CommissarAlertHint>
-  <LastAutumn_CommissarInspectSelf>Role: Kingdom elite commissar (prevents squad rout while standing · {0} remaining)</LastAutumn_CommissarInspectSelf>
-  <LastAutumn_CommissarInspectEnforced>Commissar discipline: Refuses to flee ({0} standing commissar(s) remaining)</LastAutumn_CommissarInspectEnforced>
-  <LastAutumn_CommissarInspectMoraleBroken>Commissar discipline broken: Morale wavering ({0} casualties / {1} rout threshold)</LastAutumn_CommissarInspectMoraleBroken>
+  <LastAutumn_CommissarAlertWaveLine>- Wave #{0}: Elite commissars {1}/{2} · Alive {3} · Casualties {4}</LastAutumn_CommissarAlertWaveLine>
+  <LastAutumn_CommissarAlertHint>Enemy troops will not rout while an elite commissar remains standing. Click to cycle through standing elite commissars.</LastAutumn_CommissarAlertHint>
+  <LastAutumn_CommissarInspectSelf>Kingdom elite commissar (prevents squad rout while standing, {0} remaining)</LastAutumn_CommissarInspectSelf>
+  <LastAutumn_CommissarInspectEnforced>Under commissar discipline: Will not rout ({0} commissar(s) remaining)</LastAutumn_CommissarInspectEnforced>
+  <LastAutumn_CommissarInspectMoraleBroken>Commissars neutralized; morale wavering</LastAutumn_CommissarInspectMoraleBroken>
 
   <!-- Failure messages -->
   <LastAutumn_CommissarPushFailNoHomeMap>No player home map found.</LastAutumn_CommissarPushFailNoHomeMap>

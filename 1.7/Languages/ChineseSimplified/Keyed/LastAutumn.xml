@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CoverProjectName>幌子工程</LastAutumn_CoverProjectName>
-  <LastAutumn_CoverProjectDescription>皇家工程院对外宣称 143 号工程只是一座“皇家寒地农业试验场”，如今下令让你按期上缴一批农产品以掩人耳目。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位水稻放入已通电的轨道贸易信标范围内提交给鼠族王国。\n\n注意：若逾期未接取或未能按时完成，鼠族王国对你的好感度将会下降。</LastAutumn_CoverProjectDescription>
+  <LastAutumn_CoverProjectDescription>皇家工程院对外宣称 143 号工程是一座“皇家寒地农业试验场”，现要求按期上缴农产品以掩人耳目。\n\n在 {1} 天内通过贸易信标提交 {0} 单位水稻。逾期未接取或未完成将降低王国好感。</LastAutumn_CoverProjectDescription>
   <LastAutumn_CoverProjectSubmit>提交水稻（还需 {0} 单位）</LastAutumn_CoverProjectSubmit>
-  <LastAutumn_CoverProjectMapRequired>请切换到放有水稻和轨道贸易信标的地图。</LastAutumn_CoverProjectMapRequired>
-  <LastAutumn_CoverProjectInsufficientRice>已通电的轨道贸易信标范围内水稻不足（{0}/{1}）。</LastAutumn_CoverProjectInsufficientRice>
+  <LastAutumn_CoverProjectMapRequired>请切换到放有贸易信标与水稻的地图。</LastAutumn_CoverProjectMapRequired>
+  <LastAutumn_CoverProjectInsufficientRice>贸易信标范围内水稻不足（{0}/{1}）。</LastAutumn_CoverProjectInsufficientRice>
   <LastAutumn_RefugeeNoblesName>逃难贵族</LastAutumn_RefugeeNoblesName>
-  <LastAutumn_RefugeeNoblesDescription>尽管 143 号工程高度机密，王都贵族总有办法打听到皇室的动向。\n\n包括 {0} 在内的 {1} 名王国贵族查到了你的站点位置，请求在外部秩序崩塌前前来你的殖民地避难。如果你接受请求，这批贵族将加入殖民地，并动用王室人脉为你换取更多援助。\n\n注意：逃难贵族只会从事艺术与科研工作。</LastAutumn_RefugeeNoblesDescription>
+  <LastAutumn_RefugeeNoblesDescription>尽管 143 号工程高度机密，王都贵族总有办法打听到皇室的动向。\n\n包括 {0} 在内的 {1} 名王国贵族查到了你的站点位置，请求前来避难。接纳后他们将加入殖民地，并动用人脉为你换取援助。逃难贵族仅从事艺术与科研工作。</LastAutumn_RefugeeNoblesDescription>
   <LastAutumn_PaperworkName>文书处理</LastAutumn_PaperworkName>
-  <LastAutumn_PaperworkDescription>皇家工程院向你下达了新的文书任务——暴风雪或许还有一段时间才到，但领导下周就要看到你的报告。\n\n如果你接受任务，鼠族王国会通过空投舱送来 {0} 份报告文件。你需要在 {1} 天内指派殖民者在研究台将其全部处理归档。\n\n注意：若逾期未接取或未能按时完成，鼠族王国对你的好感度将会下降。</LastAutumn_PaperworkDescription>
+  <LastAutumn_PaperworkDescription>皇家工程院下达了新的文书任务——暴风雪或许还有一段时间才到，但领导下周就要看到报告。\n\n接受后将空投 {0} 份报告，需在 {1} 天内于研究台全部处理归档。逾期未接取或未完成将降低王国好感。</LastAutumn_PaperworkDescription>
   <LastAutumn_PaperworkProgress>已归档报告：{0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>第 {0} 章 · {1}</LastAutumn_ChapterStatus>
   <LastAutumn_Upgrade>升级为{0}</LastAutumn_Upgrade>
-  <LastAutumn_UpgradeDesc>在能量塔原址设立升级工程。施工需要建造等级 5，建造能量塔不会发生施工失误。</LastAutumn_UpgradeDesc>
+  <LastAutumn_UpgradeDesc>在能量塔原址设立升级工程（需建造等级 5，不会施工失误）。</LastAutumn_UpgradeDesc>
   <LastAutumn_TowerSkillRequired>需要建造等级 {0}</LastAutumn_TowerSkillRequired>
   <LastAutumn_TowerWorkProgress>已施工 {0} · 当前上限 {1}</LastAutumn_TowerWorkProgress>
   <LastAutumn_TowerWaitingFor>等待送达{0}</LastAutumn_TowerWaitingFor>
-  <LastAutumn_PartialTowerUpgradeDesc>预制材料送达多少，就能完成相应比例的工作量。施工超过 50% 需要先送达本次升级的蓝图。</LastAutumn_PartialTowerUpgradeDesc>
-  <LastAutumn_CoreTowerUpgradeDesc>炉芯工程初始解锁 25% 的工作量。高级零部件、能量塔核心和锅炉蓝图每交齐一类，再解锁 25%。施工进度同时受预制材料送达比例限制。</LastAutumn_CoreTowerUpgradeDesc>
-  <LastAutumn_WaitingForCoreParts>等待补齐高级零部件、能量塔核心或锅炉蓝图中的任一缺项。</LastAutumn_WaitingForCoreParts>
+  <LastAutumn_PartialTowerUpgradeDesc>可随预制材料送达比例同步施工；超过 50% 需先送达对应蓝图。</LastAutumn_PartialTowerUpgradeDesc>
+  <LastAutumn_CoreTowerUpgradeDesc>初始可施工 25%，交齐高级零部件、能量塔核心、锅炉蓝图各再解锁 25%，同时受预制材料送达比例限制。</LastAutumn_CoreTowerUpgradeDesc>
+  <LastAutumn_WaitingForCoreParts>等待补齐高级零部件、能量塔核心或锅炉蓝图。</LastAutumn_WaitingForCoreParts>
   <LastAutumn_DevAdvanceUpgrade>DEV：立即升级为{0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>跳过材料和工时，立即进入下一建造阶段。正在进行的升级工程会按原版规则取消。</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevAdvanceIceAge>冰气时代推进 10%</LastAutumn_DevAdvanceIceAge>
@@ -37,11 +37,11 @@
   <LastAutumn_ConcealmentHudLabel>隐蔽值：{0}</LastAutumn_ConcealmentHudLabel>
   <LastAutumn_TowerConcealmentStatus>隐蔽值：{0}（当前稳态 {1}，袭击强度 {2}，{3}／天）</LastAutumn_TowerConcealmentStatus>
   <LastAutumn_SteamHubChapterCount>本章蒸汽枢纽数量：{0} / {1}</LastAutumn_SteamHubChapterCount>
-  <LastAutumn_SteamHubChapterLimitReached>第 {2} 章蒸汽枢纽建造数量已达上限（{0}/{1}）。升级能量塔可解锁更多数量上限。</LastAutumn_SteamHubChapterLimitReached>
+  <LastAutumn_SteamHubChapterLimitReached>第 {2} 章蒸汽枢纽已达上限（{0}/{1}），升级能量塔可提高上限。</LastAutumn_SteamHubChapterLimitReached>
   <LastAutumn_SelectUpgrade>选择升级工程</LastAutumn_SelectUpgrade>
-  <LastAutumn_SelectUpgradeDesc>选中当前的蓝图或框架，可查看施工进度或取消工程。</LastAutumn_SelectUpgradeDesc>
+  <LastAutumn_SelectUpgradeDesc>选中当前正在进行的升级工程。</LastAutumn_SelectUpgradeDesc>
   <LastAutumn_UpgradeRequiresTower>此升级只能在能量塔原址启动。</LastAutumn_UpgradeRequiresTower>
-  <LastAutumn_NoTowerSite>最后的秋天未能在初始地图上找到可放置能量塔的位置。</LastAutumn_NoTowerSite>
+  <LastAutumn_NoTowerSite>未能在初始地图上找到可放置能量塔的位置。</LastAutumn_NoTowerSite>
   <LastAutumn_HeatOutput>供热量 {0}／秒</LastAutumn_HeatOutput>
   <LastAutumn_HeatDemand>全功率需热量 {0}／秒</LastAutumn_HeatDemand>
   <LastAutumn_StandbyHeatDemand>待机需热量 {0}／秒</LastAutumn_StandbyHeatDemand>
@@ -50,8 +50,8 @@
   <LastAutumn_HeatDisconnected>管道未接通热源</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>未接入供暖管道</LastAutumn_HeatNoPipe>
   <LastAutumn_HeatNetworkSummary>供暖管网：{0} 段管道，{1} 台用热设备，当前供热 {2}／秒（上限 {3}／秒）</LastAutumn_HeatNetworkSummary>
-  <LastAutumn_HeatStatusSwitchedOff>供热状态：已关闭（不消耗热量）</LastAutumn_HeatStatusSwitchedOff>
-  <LastAutumn_HeatStatusBrokenDown>供热状态：设备故障（不消耗热量）</LastAutumn_HeatStatusBrokenDown>
+  <LastAutumn_HeatStatusSwitchedOff>供热状态：已关闭</LastAutumn_HeatStatusSwitchedOff>
+  <LastAutumn_HeatStatusBrokenDown>供热状态：设备故障</LastAutumn_HeatStatusBrokenDown>
   <LastAutumn_HeatStatusNoPipe>供热状态：未接入供暖管道</LastAutumn_HeatStatusNoPipe>
   <LastAutumn_HeatStatusNoSource>供热状态：已断供（未接通热源，需要 {0}／秒）</LastAutumn_HeatStatusNoSource>
   <LastAutumn_HeatStatusCutOff>供热状态：已断供（热源无输出，需要 {0}／秒）</LastAutumn_HeatStatusCutOff>
@@ -81,7 +81,7 @@
   <LastAutumn_HeatNetCompositionRated>管网构成：{0} 段管道，{1} 处热源，{2} 台用热设备（额定上限 {3}／秒）</LastAutumn_HeatNetCompositionRated>
   <LastAutumn_HeatNetStorageLine>蓄热水箱：{0} / {1}（共 {2} 座）</LastAutumn_HeatNetStorageLine>
   <LastAutumn_WaterTankAllowChargingLabel>允许充热</LastAutumn_WaterTankAllowChargingLabel>
-  <LastAutumn_WaterTankAllowChargingDesc>开启时，水箱会在管网有热量盈余时吸收热量充能（自动模式能量塔也会为其补热以抵消自然损失）。关闭时，水箱仅在管网缺热赤字时输出热量。</LastAutumn_WaterTankAllowChargingDesc>
+  <LastAutumn_WaterTankAllowChargingDesc>开启时，水箱会在管网有热量盈余时蓄热。关闭时，水箱仅在管网缺热时输出热量。</LastAutumn_WaterTankAllowChargingDesc>
   <LastAutumn_WaterTankStoredLine>当前储热：{0} / {1}（{2}）</LastAutumn_WaterTankStoredLine>
   <LastAutumn_WaterTankLossActiveLine>自然热损：{0}／秒（室温 {1} · {3} 时最低 {2}／秒）</LastAutumn_WaterTankLossActiveLine>
   <LastAutumn_WaterTankLossEmptyLine>自然热损：0／秒（空箱；存热时 {1} 下为 {0}／秒，{3} 时最低 {2}／秒）</LastAutumn_WaterTankLossEmptyLine>
@@ -90,11 +90,11 @@
   <LastAutumn_WaterTankStatusMaintaining>运行状态：已充满 · 保温维持（+{0}／秒）</LastAutumn_WaterTankStatusMaintaining>
   <LastAutumn_WaterTankStatusCharging>运行状态：充热中 +{0}／秒（净变化 {1}／秒）</LastAutumn_WaterTankStatusCharging>
   <LastAutumn_WaterTankStatusDischarging>运行状态：放热补供 -{0}／秒</LastAutumn_WaterTankStatusDischarging>
-  <LastAutumn_WaterTankStatusDischargeOnly>运行状态：仅放热（已禁止充热）</LastAutumn_WaterTankStatusDischargeOnly>
-  <LastAutumn_WaterTankStatusEmpty>运行状态：空箱（等待管网盈余热量）</LastAutumn_WaterTankStatusEmpty>
-  <LastAutumn_WaterTankStatusIdle>运行状态：待机（无盈余或赤字）</LastAutumn_WaterTankStatusIdle>
+  <LastAutumn_WaterTankStatusDischargeOnly>运行状态：仅放热</LastAutumn_WaterTankStatusDischargeOnly>
+  <LastAutumn_WaterTankStatusEmpty>运行状态：空箱</LastAutumn_WaterTankStatusEmpty>
+  <LastAutumn_WaterTankStatusIdle>运行状态：待机</LastAutumn_WaterTankStatusIdle>
   <LastAutumn_WaterTankGizmoLabel>储热量</LastAutumn_WaterTankGizmoLabel>
-  <LastAutumn_WaterTankGizmoTip>当前储热：{0} / {1}（{2}）\n最大充热速率：{3}／秒 · 最大放热速率：{4}／秒\n当前自然热损：{5}／秒（存热时在 {7} 室温下为 {6}／秒）\n最低自然热损：{8}／秒（房间温度达到 {9} 及以上时达到最低）\n\n在供暖管网有热量盈余时吸收储存热量，在出现热力赤字时反向输出补热。</LastAutumn_WaterTankGizmoTip>
+  <LastAutumn_WaterTankGizmoTip>当前储热：{0} / {1}（{2}）\n最大充热：{3}／秒 · 最大放热：{4}／秒\n自然热损：{5}／秒（存热且室温 {7} 时 {6}／秒；{9} 以上最低 {8}／秒）\n\n管网盈余时蓄热，缺热时放热补供。</LastAutumn_WaterTankGizmoTip>
   <LastAutumn_TowerHeatOutput>当前供热量：{0} / {1}／秒</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerHeatOutputAuto>当前供热量：{0} / {1}／秒（自动模式）</LastAutumn_TowerHeatOutputAuto>
   <LastAutumn_TowerHeatOutputManual>当前供热量：{0} / {1}／秒（手动：目标 {2}／秒）</LastAutumn_TowerHeatOutputManual>
@@ -102,37 +102,37 @@
   <LastAutumn_TowerHeatOutputManualDegraded>当前供热量：{0} / {1}（额定 {2}）／秒（手动：目标 {3}／秒 · 维护降载）</LastAutumn_TowerHeatOutputManualDegraded>
   <LastAutumn_TowerHeatOutputMaintenanceShutdown>当前供热量：0 / 0（额定 {0}）／秒（维护停机）</LastAutumn_TowerHeatOutputMaintenanceShutdown>
   <LastAutumn_TowerHeatOutputRoofed>当前供热量：0 / 0（额定 {0}）／秒（屋顶遮挡）</LastAutumn_TowerHeatOutputRoofed>
-  <LastAutumn_TowerRoofedNotice>无法在屋顶下工作（上方有 {0} 格屋顶，需全部拆除）</LastAutumn_TowerRoofedNotice>
+  <LastAutumn_TowerRoofedNotice>上方有 {0} 格屋顶遮挡，无法工作</LastAutumn_TowerRoofedNotice>
   <LastAutumn_TowerMaintenanceStatus>维护值：{0} / 100（目标 {1} · 自然衰减 {2}／天）</LastAutumn_TowerMaintenanceStatus>
   <LastAutumn_TowerMaintenanceDegradedStatus>维护值：{0} / 100（目标 {1} · 最大输出 {2} · 自然衰减 {3}／天）</LastAutumn_TowerMaintenanceDegradedStatus>
-  <LastAutumn_TowerMaintenanceShutdownStatus>维护值：{0} / 100（已停机，需维护回 100 才可开机 · 自然衰减 {1}／天）</LastAutumn_TowerMaintenanceShutdownStatus>
-  <LastAutumn_TowerMaintenanceWhiteoutActiveLine>白幕影响：维护值下降速度为正常状态的 3 倍</LastAutumn_TowerMaintenanceWhiteoutActiveLine>
+  <LastAutumn_TowerMaintenanceShutdownStatus>维护值：{0} / 100（已停机 · 自然衰减 {1}／天）</LastAutumn_TowerMaintenanceShutdownStatus>
+  <LastAutumn_TowerMaintenanceWhiteoutActiveLine>白幕影响：维护衰减 ×3</LastAutumn_TowerMaintenanceWhiteoutActiveLine>
   <LastAutumn_TowerMaintenanceGizmoLabel>维护值</LastAutumn_TowerMaintenanceGizmoLabel>
   <LastAutumn_TowerMaintenanceGizmoShutdown>维护停机</LastAutumn_TowerMaintenanceGizmoShutdown>
   <LastAutumn_TowerMaintenanceGizmoTargetShort>目标 {0}</LastAutumn_TowerMaintenanceGizmoTargetShort>
-  <LastAutumn_TowerMaintenanceGizmoTip>能量塔维护值：{0} / 100\n目标维护值：{1}\n当前自然衰减：{2}／天（维护值越高衰减越快，正常状态满值 100 时为 40／天）\n当前最大输出：{4} / {5}／秒（{3}）\n\n· 维护值低于 75 时，能量塔最大输出开始降低。\n· 维护值低于 25 时，能量塔会彻底停机，必须维护回 100 才能重新开机。\n· 白幕期间，维护值下降速度为正常状态的 3 倍。\n· 点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTip>
-  <LastAutumn_TowerMaintenanceGizmoTipShutdown>能量塔维护值：{0} / 100（已彻底停机）\n当前自然衰减：{1}／天\n\n维护值已跌破 25，能量塔停止供热。殖民者必须将其维护回 100 才能重新开机。\n白幕期间，维护值下降速度为正常状态的 3 倍。\n点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTipShutdown>
-  <LastAutumn_TowerMaintenanceWhiteoutActiveWarning>当前处于“白幕”期间：能量塔维护值下降速度 ×3！</LastAutumn_TowerMaintenanceWhiteoutActiveWarning>
+  <LastAutumn_TowerMaintenanceGizmoTip>能量塔维护值：{0} / 100\n目标维护值：{1}\n当前自然衰减：{2}／天\n当前最大输出：{4} / {5}／秒（{3}）\n\n· 维护值低于 75 时，能量塔最大输出开始降低。\n· 维护值低于 25 时，能量塔会彻底停机，必须维护回 100 才能重新开机。\n· 白幕期间，维护值下降速度为正常状态的 3 倍。\n· 点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTip>
+  <LastAutumn_TowerMaintenanceGizmoTipShutdown>能量塔维护值：{0} / 100（维护停机）\n当前自然衰减：{1}／天\n\n点击可调整目标维护值。</LastAutumn_TowerMaintenanceGizmoTipShutdown>
+  <LastAutumn_TowerMaintenanceWhiteoutActiveWarning>白幕期间：能量塔维护衰减 ×3</LastAutumn_TowerMaintenanceWhiteoutActiveWarning>
   <LastAutumn_TowerSetTargetMaintenanceButton>目标维护：{0}</LastAutumn_TowerSetTargetMaintenanceButton>
-  <LastAutumn_TowerSetTargetMaintenanceDesc>设定能量塔的目标维护值。当维护值低于目标时，建造殖民者会以最高建造优先级前来维护。\n当前目标：{0} · 当前维护值：{1} · 当前衰减：{2}／天。</LastAutumn_TowerSetTargetMaintenanceDesc>
+  <LastAutumn_TowerSetTargetMaintenanceDesc>设定能量塔的目标维护值。\n当前目标：{0} · 当前维护值：{1} · 当前衰减：{2}／天。</LastAutumn_TowerSetTargetMaintenanceDesc>
   <LastAutumn_SetTargetMaintenanceTitle>设定目标维护值：{0}</LastAutumn_SetTargetMaintenanceTitle>
   <LastAutumn_SetTargetMaintenanceCurrent>当前维护值：{0} / 100 · 当前衰减 {1}／天</LastAutumn_SetTargetMaintenanceCurrent>
   <LastAutumn_SetTargetMaintenanceCurrentWhiteout>当前维护值：{0} / 100 · 当前衰减 {1}／天（白幕 ×3）</LastAutumn_SetTargetMaintenanceCurrentWhiteout>
-  <LastAutumn_SetTargetMaintenanceCurrentShutdown>当前维护值：{0} / 100（已停机，需维护回 100 才可开机）</LastAutumn_SetTargetMaintenanceCurrentShutdown>
+  <LastAutumn_SetTargetMaintenanceCurrentShutdown>当前维护值：{0} / 100</LastAutumn_SetTargetMaintenanceCurrentShutdown>
   <LastAutumn_SetTargetMaintenancePreview>维持在 {0} 时：衰减约 {1}／天 · 最大输出 {2}</LastAutumn_SetTargetMaintenancePreview>
-  <LastAutumn_SetTargetMaintenanceDisabledHint>设为 0 将禁用自动维护（仍可右键强制指派维护）</LastAutumn_SetTargetMaintenanceDisabledHint>
-  <LastAutumn_SetTargetMaintenanceShutdownWarning>警告：低于 25 将触发能量塔彻底停机！（衰减约 {0}／天）</LastAutumn_SetTargetMaintenanceShutdownWarning>
+  <LastAutumn_SetTargetMaintenanceDisabledHint>设为 0 将禁用自动维护</LastAutumn_SetTargetMaintenanceDisabledHint>
+  <LastAutumn_SetTargetMaintenanceShutdownWarning>警告：低于 25 将触发能量塔彻底停机！</LastAutumn_SetTargetMaintenanceShutdownWarning>
   <LastAutumn_TargetMaintenanceInputLabel>目标维护值</LastAutumn_TargetMaintenanceInputLabel>
   <LastAutumn_TowerMaintenanceAlreadyFull>维护值已满</LastAutumn_TowerMaintenanceAlreadyFull>
   <LastAutumn_TowerMaintenanceShutdownLetterLabel>能量塔维护停机</LastAutumn_TowerMaintenanceShutdownLetterLabel>
-  <LastAutumn_TowerMaintenanceShutdownLetterText>能量塔的维护值已跌破 25，核心机件已触发强制停机并停止供热。\n\n请尽快指派建造殖民者前往维护——能量塔必须完全维护回 100 才能重新开机。</LastAutumn_TowerMaintenanceShutdownLetterText>
-  <LastAutumn_TowerMaintenanceRestartedMessage>能量塔已维护回 100，重新开机并恢复供热。</LastAutumn_TowerMaintenanceRestartedMessage>
+  <LastAutumn_TowerMaintenanceShutdownLetterText>能量塔维护值已跌破 25，核心机件强制停机并停止供热。\n\n须将维护值修复至 100 方可重新开机。</LastAutumn_TowerMaintenanceShutdownLetterText>
+  <LastAutumn_TowerMaintenanceRestartedMessage>能量塔已重新开机并恢复供热。</LastAutumn_TowerMaintenanceRestartedMessage>
   <LastAutumn_AlertTowerMaintenanceShutdownLabel>能量塔维护停机</LastAutumn_AlertTowerMaintenanceShutdownLabel>
-  <LastAutumn_AlertTowerMaintenanceShutdownDesc>能量塔的维护值跌破 25 并已彻底停机，当前无法供热。\n\n需要负责建造的殖民者将其维护回 100 才能重新开机。</LastAutumn_AlertTowerMaintenanceShutdownDesc>
+  <LastAutumn_AlertTowerMaintenanceShutdownDesc>能量塔已因维护不足彻底停机，当前无法供热。</LastAutumn_AlertTowerMaintenanceShutdownDesc>
   <LastAutumn_AlertTowerLowMaintenanceLabel>能量塔维护不足</LastAutumn_AlertTowerLowMaintenanceLabel>
-  <LastAutumn_AlertTowerLowMaintenanceDesc>能量塔的维护值已低于 75，最大供热输出正在下降。\n\n若继续降至 25 以下，能量塔将彻底停机，必须维护回 100 才能开机。</LastAutumn_AlertTowerLowMaintenanceDesc>
+  <LastAutumn_AlertTowerLowMaintenanceDesc>能量塔维护值过低，供热上限正在下降。</LastAutumn_AlertTowerLowMaintenanceDesc>
   <LastAutumn_AlertTowerRoofedLabel>能量塔被屋顶遮挡</LastAutumn_AlertTowerRoofedLabel>
-  <LastAutumn_AlertTowerRoofedDesc>能量塔无法在屋顶下工作，当前已停止供热。\n\n请拆除能量塔占地范围内的所有屋顶以恢复运转。</LastAutumn_AlertTowerRoofedDesc>
+  <LastAutumn_AlertTowerRoofedDesc>能量塔上方存在屋顶遮挡，当前已停止供热。</LastAutumn_AlertTowerRoofedDesc>
   <LastAutumn_MapBadgeSourceRoofed>屋顶遮挡</LastAutumn_MapBadgeSourceRoofed>
   <LastAutumn_OverviewSourceRoofed>屋顶遮挡</LastAutumn_OverviewSourceRoofed>
   <LastAutumn_MapBadgeSourceMaintenanceShutdown>维护停机</LastAutumn_MapBadgeSourceMaintenanceShutdown>
@@ -143,10 +143,10 @@
   <LastAutumn_DevMaintenanceOption>设为 {0}</LastAutumn_DevMaintenanceOption>
   <LastAutumn_TowerHeatModeAutoButton>供热模式：自动</LastAutumn_TowerHeatModeAutoButton>
   <LastAutumn_TowerHeatModeManualButton>供热模式：手动</LastAutumn_TowerHeatModeManualButton>
-  <LastAutumn_TowerHeatModeAutoDesc>当前为自动模式：能量塔会自动调节供热量，以尽可能满足供暖管网的热量需求。点击切换为手动模式。</LastAutumn_TowerHeatModeAutoDesc>
-  <LastAutumn_TowerHeatModeManualDesc>当前为手动模式：能量塔按手动设定的供热量（{0}／秒）固定输出并消耗对应煤矿。点击切换为自动模式。</LastAutumn_TowerHeatModeManualDesc>
+  <LastAutumn_TowerHeatModeAutoDesc>按管网需热自动调节供热量。</LastAutumn_TowerHeatModeAutoDesc>
+  <LastAutumn_TowerHeatModeManualDesc>按手动设定的 {0}／秒固定输出。</LastAutumn_TowerHeatModeManualDesc>
   <LastAutumn_TowerSetManualHeatButton>供热量：{0}／秒</LastAutumn_TowerSetManualHeatButton>
-  <LastAutumn_TowerSetManualHeatDesc>通过滑条或输入框手动指定能量塔的供热量。当前设定：{0}／秒，本阶段上限：{1}／秒。</LastAutumn_TowerSetManualHeatDesc>
+  <LastAutumn_TowerSetManualHeatDesc>设定能量塔的固定供热量。\n当前设定：{0}／秒 · 本阶段上限：{1}／秒。</LastAutumn_TowerSetManualHeatDesc>
   <LastAutumn_SetManualHeatTitle>设定手动供热量：{0}／秒</LastAutumn_SetManualHeatTitle>
   <LastAutumn_SetManualHeatNetworkInfo>管网当前需热：{0}／秒 · 本阶段上限：{1}／秒</LastAutumn_SetManualHeatNetworkInfo>
   <LastAutumn_SetManualHeatCoalEstimate>预计煤矿消耗：{0}／天（效率 {1}）</LastAutumn_SetManualHeatCoalEstimate>
@@ -157,16 +157,16 @@
   <LastAutumn_TargetCoalInputLabel>目标储煤量</LastAutumn_TargetCoalInputLabel>
   <LastAutumn_SwitchedOff>已关闭</LastAutumn_SwitchedOff>
   <LastAutumn_ToggleSwitchLabel>开关</LastAutumn_ToggleSwitchLabel>
-  <LastAutumn_ToggleSwitchDesc>指定切换此设备的开关状态。殖民者很快会前来扳动开关。</LastAutumn_ToggleSwitchDesc>
+  <LastAutumn_ToggleSwitchDesc>切换此设备的开关状态。</LastAutumn_ToggleSwitchDesc>
   <LastAutumn_CoalLabel>煤矿</LastAutumn_CoalLabel>
   <LastAutumn_CoalGizmoLabel>煤矿</LastAutumn_CoalGizmoLabel>
   <LastAutumn_OutOfCoal>缺少煤矿</LastAutumn_OutOfCoal>
   <LastAutumn_HeatingOverlay>供暖管网</LastAutumn_HeatingOverlay>
-  <LastAutumn_HeatingOverlayDesc>显示本地图的地面和地下供暖管道及实时供热状态。绿=正常供热，橙=供热不足，红=已断供，金=热源，灰=未用热或无热源。</LastAutumn_HeatingOverlayDesc>
-  <LastAutumn_HeatingOverlayToggleTooltip>切换供暖管网与实时供热状态视图。</LastAutumn_HeatingOverlayToggleTooltip>
+  <LastAutumn_HeatingOverlayDesc>显示供暖管道及实时供热状态（绿=正常，橙=不足，红=断供，金=热源，灰=闲置/无热源）。</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_HeatingOverlayToggleTooltip>切换供暖管网视图。</LastAutumn_HeatingOverlayToggleTooltip>
   <LastAutumn_HeatingOverview>管网总览</LastAutumn_HeatingOverview>
   <LastAutumn_HeatingOverviewShort>管网总览</LastAutumn_HeatingOverviewShort>
-  <LastAutumn_HeatingOverviewDesc>打开供暖管网总览面板，查看各管网的热量盈余／缺口、热源输出以及每台用热设备的实际供给状态。</LastAutumn_HeatingOverviewDesc>
+  <LastAutumn_HeatingOverviewDesc>打开供暖管网总览，查看各管网供需、热源与用热设备状态。</LastAutumn_HeatingOverviewDesc>
   <LastAutumn_MapBadgeCutOff>断供</LastAutumn_MapBadgeCutOff>
   <LastAutumn_MapBadgeInsufficient>供热 {0}</LastAutumn_MapBadgeInsufficient>
   <LastAutumn_MapBadgeSupplied>100%</LastAutumn_MapBadgeSupplied>
@@ -189,7 +189,7 @@
   <LastAutumn_OverviewTitle>供暖管网总览</LastAutumn_OverviewTitle>
   <LastAutumn_OverviewShowOverlay>开启管网视图</LastAutumn_OverviewShowOverlay>
   <LastAutumn_OverviewHideOverlay>关闭管网视图</LastAutumn_OverviewHideOverlay>
-  <LastAutumn_OverviewEmpty>当前地图上没有已建成的供暖热源或用热设备。</LastAutumn_OverviewEmpty>
+  <LastAutumn_OverviewEmpty>当前地图没有供暖热源或用热设备。</LastAutumn_OverviewEmpty>
   <LastAutumn_OverviewNetworkTab>管网 #{0}（{1}）</LastAutumn_OverviewNetworkTab>
   <LastAutumn_OverviewUnconnectedTab>未接管设备（{0}）</LastAutumn_OverviewUnconnectedTab>
   <LastAutumn_OverviewTagNoSource>无热源</LastAutumn_OverviewTagNoSource>
@@ -243,18 +243,18 @@
   <LastAutumn_RowStatusNeedsWall>未紧邻墙面</LastAutumn_RowStatusNeedsWall>
   <LastAutumn_RowStatusIdle>待机未运行</LastAutumn_RowStatusIdle>
   <LastAutumn_RemoveHeatingPipe>拆除供暖管道</LastAutumn_RemoveHeatingPipe>
-  <LastAutumn_RemoveHeatingPipeDesc>标记要拆除的地面和地下供暖管道。</LastAutumn_RemoveHeatingPipeDesc>
-  <LastAutumn_RadiatorNeedsWall>安装侧需要沿全长紧邻墙面。</LastAutumn_RadiatorNeedsWall>
-  <LastAutumn_PipeAlreadyPresent>此处已有供暖管道或管道工程。</LastAutumn_PipeAlreadyPresent>
+  <LastAutumn_RemoveHeatingPipeDesc>拆除地面与地下供暖管道。</LastAutumn_RemoveHeatingPipeDesc>
+  <LastAutumn_RadiatorNeedsWall>安装侧须紧邻墙面。</LastAutumn_RadiatorNeedsWall>
+  <LastAutumn_PipeAlreadyPresent>此处已有供暖管道。</LastAutumn_PipeAlreadyPresent>
   <LastAutumn_PipeIceStatus>管道结冰：{0}</LastAutumn_PipeIceStatus>
-  <LastAutumn_PipeRuptureStatus>管道破裂，将耗尽管网内的全部热量，直至耐久修满。</LastAutumn_PipeRuptureStatus>
-  <LastAutumn_PipeRuptureMessage>{0}因结冰而破裂！耐久修满前，所在供暖管网的热量将被全部耗尽。</LastAutumn_PipeRuptureMessage>
-  <LastAutumn_HeatingNodeAlreadyPresent>此格已有供暖建筑充当管道，无需再铺设管道。</LastAutumn_HeatingNodeAlreadyPresent>
+  <LastAutumn_PipeRuptureStatus>管道破裂，将耗尽管网热量，直至修满耐久。</LastAutumn_PipeRuptureStatus>
+  <LastAutumn_PipeRuptureMessage>{0}因结冰破裂，修满耐久前将耗尽所在管网热量。</LastAutumn_PipeRuptureMessage>
+  <LastAutumn_HeatingNodeAlreadyPresent>此格已有供暖建筑，无需铺设管道。</LastAutumn_HeatingNodeAlreadyPresent>
   <LastAutumn_CannotUseCommsTowerCollapse>无法使用（通信塔已倒塌）</LastAutumn_CannotUseCommsTowerCollapse>
   <LastAutumn_KingdomRadioOpen>联系鼠族王国</LastAutumn_KingdomRadioOpen>
-  <LastAutumn_KingdomRadioOpenDesc>打开与鼠族王国的通讯界面。</LastAutumn_KingdomRadioOpenDesc>
-  <LastAutumn_RequiresNonHostileKingdom>仅在鼠族王国非敌对时才启用</LastAutumn_RequiresNonHostileKingdom>
-  <LastAutumn_RequiresAllyKingdom>仅在与鼠族王国为盟友关系时才可用</LastAutumn_RequiresAllyKingdom>
+  <LastAutumn_KingdomRadioOpenDesc>打开鼠族王国通讯界面。</LastAutumn_KingdomRadioOpenDesc>
+  <LastAutumn_RequiresNonHostileKingdom>需与鼠族王国非敌对</LastAutumn_RequiresNonHostileKingdom>
+  <LastAutumn_RequiresAllyKingdom>需与鼠族王国为盟友</LastAutumn_RequiresAllyKingdom>
   <LastAutumn_KingdomRadioTitle>鼠族王国通讯</LastAutumn_KingdomRadioTitle>
   <LastAutumn_KingdomRadioStatus>当前降温：{0}\n当前亮度折损：{1}\n当前鼠族王国好感度：{2}\n当前王国贡献：{3}\n当前隐蔽值：{4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_RadioTelemetryTemp>降温 {0}</LastAutumn_RadioTelemetryTemp>
@@ -283,75 +283,75 @@
   <LastAutumn_KingdomRadioExchangeGoodwillOfferAdjusted>消耗 {0} 点王国贡献兑换 {1} 点鼠族王国好感（预计实际 +{2}）</LastAutumn_KingdomRadioExchangeGoodwillOfferAdjusted>
   <LastAutumn_KingdomRadioExchangeGoodwillAtMax>鼠族王国好感度已达上限</LastAutumn_KingdomRadioExchangeGoodwillAtMax>
   <LastAutumn_KingdomRadioExchangeGoodwillLocked>当前无法提升鼠族王国好感度</LastAutumn_KingdomRadioExchangeGoodwillLocked>
-  <LastAutumn_KingdomRadioExchangeGoodwillSucceeded>已消耗 {0} 点王国贡献，与鼠族王国的好感度提升了 {1}（当前：{2}）。</LastAutumn_KingdomRadioExchangeGoodwillSucceeded>
+  <LastAutumn_KingdomRadioExchangeGoodwillSucceeded>已消耗 {0} 点贡献，鼠族王国好感 +{1}（当前：{2}）。</LastAutumn_KingdomRadioExchangeGoodwillSucceeded>
   <LastAutumn_KingdomPenaltyTier1Title>【王国负好感惩罚生效：好感 ≤ -25】</LastAutumn_KingdomPenaltyTier1Title>
   <LastAutumn_KingdomPenaltyTier2Title>【王国负好感惩罚生效：好感 ≤ -50】</LastAutumn_KingdomPenaltyTier2Title>
   <LastAutumn_KingdomPenaltyHostileTitle>【王国负好感惩罚生效：敌对（好感 ≤ -75）】</LastAutumn_KingdomPenaltyHostileTitle>
   <LastAutumn_KingdomPenaltyTier1Badge>负好感惩罚（≤ -25）</LastAutumn_KingdomPenaltyTier1Badge>
   <LastAutumn_KingdomPenaltyTier2Badge>负好感惩罚（≤ -50）</LastAutumn_KingdomPenaltyTier2Badge>
   <LastAutumn_KingdomPenaltyHostileBadge>王国敌对（≤ -75）</LastAutumn_KingdomPenaltyHostileBadge>
-  <LastAutumn_KingdomPenaltyEffectContributionTier1>贡献度与服务：所有贡献度兑换及服务（含人才征募、呼叫商队）涨价 {0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
-  <LastAutumn_KingdomPenaltyEffectContributionTier2>贡献度与服务：所有贡献度兑换及服务（含人才征募、呼叫商队）涨价 {0}%，且禁用任何能量塔蓝图与能量塔核心兑换</LastAutumn_KingdomPenaltyEffectContributionTier2>
-  <LastAutumn_KingdomPenaltyEffectContributionHostile>贡献度与服务：王国已处于敌对状态，禁止所有贡献度兑换及王国通讯服务</LastAutumn_KingdomPenaltyEffectContributionHostile>
-  <LastAutumn_KingdomPenaltyBadgeTooltipHint>点击可在终端中重新显示当前生效的惩罚列表。</LastAutumn_KingdomPenaltyBadgeTooltipHint>
-  <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>王国好感 ≤ -50，已禁用能量塔蓝图与核心兑换</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
-  <LastAutumn_KingdomRadioExchangePenaltyTier1>受王国负好感惩罚（≤ -25）影响：当前所有贡献度兑换价格上涨 {0}%。</LastAutumn_KingdomRadioExchangePenaltyTier1>
-  <LastAutumn_KingdomRadioExchangePenaltyTier2>受王国负好感惩罚（≤ -50）影响：当前所有贡献度兑换价格上涨 {0}%，且已禁用任何能量塔蓝图与能量塔核心的兑换。</LastAutumn_KingdomRadioExchangePenaltyTier2>
-  <LastAutumn_KingdomRadioServiceSurchargeNotice>受王国负好感惩罚影响：贡献度费用上涨 {0}%（基础 {1} → 当前 {2} 点贡献）。</LastAutumn_KingdomRadioServiceSurchargeNotice>
+  <LastAutumn_KingdomPenaltyEffectContributionTier1>贡献度与服务：所有兑换及服务涨价 {0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
+  <LastAutumn_KingdomPenaltyEffectContributionTier2>贡献度与服务：所有兑换及服务涨价 {0}%，禁用能量塔蓝图与核心兑换</LastAutumn_KingdomPenaltyEffectContributionTier2>
+  <LastAutumn_KingdomPenaltyEffectContributionHostile>贡献度与服务：王国已敌对，禁用所有兑换与通讯服务</LastAutumn_KingdomPenaltyEffectContributionHostile>
+  <LastAutumn_KingdomPenaltyBadgeTooltipHint>点击在终端重新显示当前惩罚。</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>好感 ≤ -50，已禁用能量塔蓝图与核心兑换</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
+  <LastAutumn_KingdomRadioExchangePenaltyTier1>受负好感惩罚（≤ -25）影响，贡献度兑换涨价 {0}%。</LastAutumn_KingdomRadioExchangePenaltyTier1>
+  <LastAutumn_KingdomRadioExchangePenaltyTier2>受负好感惩罚（≤ -50）影响，贡献度兑换涨价 {0}%，并禁用能量塔蓝图与核心兑换。</LastAutumn_KingdomRadioExchangePenaltyTier2>
+  <LastAutumn_KingdomRadioServiceSurchargeNotice>受负好感惩罚影响，费用上涨 {0}%（{1} → {2} 点贡献）。</LastAutumn_KingdomRadioServiceSurchargeNotice>
   <LastAutumn_RecruitPenaltySurchargeBadge>惩罚：贡献费用 +{0}%</LastAutumn_RecruitPenaltySurchargeBadge>
   <LastAutumn_KingdomPenaltyCommissarOnlyTitle>【王国负好感惩罚生效：督军队驻留中】</LastAutumn_KingdomPenaltyCommissarOnlyTitle>
   <LastAutumn_KingdomPenaltyCommissarOnlyBadge>督军队监督中</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
-  <LastAutumn_KingdomPenaltyEffectCommissarsActive>督军队监督：当前有 {0} 名王国督军队成员驻留监督（剩余 {1}），期间无法使用起义军电台</LastAutumn_KingdomPenaltyEffectCommissarsActive>
-  <LastAutumn_RebelRadioBlockedByCommissars>王国督军队正在殖民地内监督，无法使用起义军电台。</LastAutumn_RebelRadioBlockedByCommissars>
-  <LastAutumn_CommissarCannotDraft>王国督军队成员不受殖民地征召指挥。</LastAutumn_CommissarCannotDraft>
+  <LastAutumn_KingdomPenaltyEffectCommissarsActive>督军队监督：{0} 名成员驻留中（剩余 {1}），期间禁用起义军电台</LastAutumn_KingdomPenaltyEffectCommissarsActive>
+  <LastAutumn_RebelRadioBlockedByCommissars>王国督军队监督期间无法使用起义军电台。</LastAutumn_RebelRadioBlockedByCommissars>
+  <LastAutumn_CommissarCannotDraft>督军队成员无法被征召。</LastAutumn_CommissarCannotDraft>
   <LastAutumn_CommissarQuestName>王国督军队进驻</LastAutumn_CommissarQuestName>
-  <LastAutumn_CommissarQuestDescription>由于你与鼠族王国的好感度跌破 {0}，王都派遣了 {1} 名王国督军队成员（{2}）空降进驻你的殖民地，进行为期 {3} 天的纪律监督。\n\n督军队成员将作为临时殖民者停留，但：\n· 衣物已锁定，无法更换或脱卸\n· 无法执行任何殖民地工作，也无法被征召\n· 驻留期间，他们会随机对殖民者发起“督军队盘查”，降低殖民者心情\n· 只要仍有督军队成员在殖民地内监督，你就无法使用起义军电台\n· 若有督军队成员死亡（约 -{4} 好感）或遭到逮捕（约 -{5} 好感），将引发鼠族王国的严厉惩罚；{3} 天期满后他们将自行撤离。</LastAutumn_CommissarQuestDescription>
+  <LastAutumn_CommissarQuestDescription>因与鼠族王国好感度跌破 {0}，王都派遣 {1} 名督军队成员（{2}）进驻殖民地，实施为期 {3} 天的纪律监督。\n\n驻留期间他们不参与工作、不受征召，并会随机盘查殖民者打击士气；在场期间起义军电台将被封锁。\n\n督军队成员死亡（约 -{4} 好感）或被逮捕（约 -{5} 好感）将引发严厉惩罚，期满后他们将自行撤离。</LastAutumn_CommissarQuestDescription>
   <LastAutumn_CommissarQuestStatusPart>当前在场监督的督军队成员：{0} 名 · 预计 {1} 后撤离。</LastAutumn_CommissarQuestStatusPart>
   <LastAutumn_CommissarArrivalLetterLabel>王国督军队空降进驻</LastAutumn_CommissarArrivalLetterLabel>
-  <LastAutumn_CommissarArrivalLetterText>因与鼠族王国的好感度跌破 {0}，{1} 名王国督军队成员（{2}）已空降进驻你的殖民地，将停留 {3} 天实施监督。\n\n他们在驻留期间不会工作、无法被征召、衣物锁定，并会随机对殖民者进行“督军队盘查”打击士气。督军队在场时，起义军电台将被封锁无法使用。\n\n注意：若有督军队成员死亡（约 -{4} 好感）或被逮捕（约 -{5} 好感），将大幅扣除鼠族王国好感度。</LastAutumn_CommissarArrivalLetterText>
+  <LastAutumn_CommissarArrivalLetterText>因与鼠族王国好感度跌破 {0}，{1} 名督军队成员（{2}）已空降进驻殖民地，将停留 {3} 天实施监督。\n\n监督期间他们会盘查殖民者并封锁起义军电台；若其死亡（约 -{4} 好感）或被逮捕（约 -{5} 好感），将大幅扣除王国好感。</LastAutumn_CommissarArrivalLetterText>
   <LastAutumn_CommissarDeathLetterLabel>督军队成员死亡：{0}</LastAutumn_CommissarDeathLetterLabel>
-  <LastAutumn_CommissarDeathLetterText>进驻殖民地的王国督军队成员 {0} 已经死亡。王都对此极为震怒，鼠族王国对你的好感度下降了 {1}。</LastAutumn_CommissarDeathLetterText>
+  <LastAutumn_CommissarDeathLetterText>驻留的督军队成员 {0} 已死亡，鼠族王国好感下降 {1}。</LastAutumn_CommissarDeathLetterText>
   <LastAutumn_CommissarArrestLetterLabel>督军队成员遭逮捕：{0}</LastAutumn_CommissarArrestLetterLabel>
-  <LastAutumn_CommissarArrestLetterText>你逮捕了进驻殖民地的王国督军队成员 {0}。王都将此视为公然抗命，鼠族王国对你的好感度下降了 {1}。</LastAutumn_CommissarArrestLetterText>
+  <LastAutumn_CommissarArrestLetterText>你逮捕了驻留的督军队成员 {0}，鼠族王国好感下降 {1}。</LastAutumn_CommissarArrestLetterText>
   <LastAutumn_CommissarDepartureLetterLabel>王国督军队撤离</LastAutumn_CommissarDepartureLetterLabel>
-  <LastAutumn_CommissarDepartureLetterText>为期 7 天的纪律监督已经结束，王国督军队成员（{0}）正在撤离你的殖民地。起义军电台的通讯封锁现已解除。</LastAutumn_CommissarDepartureLetterText>
+  <LastAutumn_CommissarDepartureLetterText>纪律监督已结束，督军队成员（{0}）正在撤离，起义军电台封锁解除。</LastAutumn_CommissarDepartureLetterText>
   <LastAutumn_CommissarTurnedHostileLetterLabel>驻留督军队转为敌对</LastAutumn_CommissarTurnedHostileLetterLabel>
-  <LastAutumn_CommissarTurnedHostileLetterText>由于你与鼠族王国的关系已转为敌对，正在殖民地驻留监督的王国督军队成员（{0}）立即结束了临时驻留状态，并转为敌对武装人员向殖民地发起进攻！起义军电台的通讯封锁现已解除。</LastAutumn_CommissarTurnedHostileLetterText>
-  <LastAutumn_TowerDecodeRequiresDecoder>解除能量塔远程遥控（需要持有能量塔解码器）</LastAutumn_TowerDecodeRequiresDecoder>
-  <LastAutumn_TowerDecodeAbortSelfDestruct>使用能量塔解码器中止自爆并解除远程遥控</LastAutumn_TowerDecodeAbortSelfDestruct>
-  <LastAutumn_TowerDecodeDisableRemoteControl>使用能量塔解码器解除能量塔远程遥控</LastAutumn_TowerDecodeDisableRemoteControl>
-  <LastAutumn_TowerRemoteControlDisabled>{0} 已使用能量塔解码器永久解除能量塔的工程院远程遥控。此后工程院远程锁机惩罚将不再生效。</LastAutumn_TowerRemoteControlDisabled>
-  <LastAutumn_TowerRemoteControlDisabledAborted>{0} 已使用能量塔解码器中止自爆倒计时，并永久解除能量塔的工程院远程遥控！</LastAutumn_TowerRemoteControlDisabledAborted>
-  <LastAutumn_TowerSelfDestructStartedLabel>紧急警报：能量塔远程自爆已启动</LastAutumn_TowerSelfDestructStartedLabel>
-  <LastAutumn_TowerSelfDestructStartedText>鼠族王国已转为敌对状态，皇家工程院通过远程遥控指令启动了能量塔的 {0} 小时自爆倒计时！\n\n若未能在倒计时结束前解除，能量塔将发生剧烈爆炸，摧毁并引燃周边建筑，且能量塔维护值将暴跌至 -300 并彻底停机。\n\n请尽快让持有“能量塔解码器”的殖民者右键点击能量塔，中止自爆并永久解除远程控制。</LastAutumn_TowerSelfDestructStartedText>
+  <LastAutumn_CommissarTurnedHostileLetterText>鼠族王国已转为敌对，驻留的督军队成员（{0}）立即向殖民地发起进攻，起义军电台封锁解除。</LastAutumn_CommissarTurnedHostileLetterText>
+  <LastAutumn_TowerDecodeRequiresDecoder>解除远程控制（需要能量塔解码器）</LastAutumn_TowerDecodeRequiresDecoder>
+  <LastAutumn_TowerDecodeAbortSelfDestruct>使用能量塔解码器中止自爆并解除远程控制</LastAutumn_TowerDecodeAbortSelfDestruct>
+  <LastAutumn_TowerDecodeDisableRemoteControl>使用能量塔解码器解除远程控制</LastAutumn_TowerDecodeDisableRemoteControl>
+  <LastAutumn_TowerRemoteControlDisabled>{0} 已永久解除能量塔的工程院远程控制。</LastAutumn_TowerRemoteControlDisabled>
+  <LastAutumn_TowerRemoteControlDisabledAborted>{0} 已中止自爆倒计时，并永久解除能量塔的工程院远程控制。</LastAutumn_TowerRemoteControlDisabledAborted>
+  <LastAutumn_TowerSelfDestructStartedLabel>能量塔远程自爆已启动</LastAutumn_TowerSelfDestructStartedLabel>
+  <LastAutumn_TowerSelfDestructStartedText>鼠族王国已转为敌对，皇家工程院远程启动了能量塔的 {0} 小时自爆程序。若未及时中止，能量塔将爆炸起火并彻底停机。\n\n需使用能量塔解码器中止自爆并解除远程控制。</LastAutumn_TowerSelfDestructStartedText>
   <LastAutumn_TowerSelfDestructDetonatedLabel>能量塔远程自爆已引爆</LastAutumn_TowerSelfDestructDetonatedLabel>
-  <LastAutumn_TowerSelfDestructDetonatedText>皇家工程院远程触发的能量塔自爆程序已经引爆！冲击波与烈焰波及了周边区域，能量塔维护值已跌至 {0} 并彻底停机。\n\n随着自爆引爆，工程院的远程锁机模块也随之损毁，工程院远程锁机效果此后将不再生效。殖民者必须将能量塔维护值重新修复至 100 才能恢复供热。</LastAutumn_TowerSelfDestructDetonatedText>
+  <LastAutumn_TowerSelfDestructDetonatedText>皇家工程院远程触发的自爆已引爆，周边区域受损起火，能量塔维护值跌至 {0} 并彻底停机。\n\n远程锁机模块已随爆炸损毁，此后不再受工程院远程控制影响。</LastAutumn_TowerSelfDestructDetonatedText>
   <LastAutumn_AlertTowerSelfDestructLabel>能量塔自爆倒计时：{0}</LastAutumn_AlertTowerSelfDestructLabel>
-  <LastAutumn_AlertTowerSelfDestructDesc>皇家工程院已远程启动能量塔的自爆程序！\n\n请尽快让持有“能量塔解码器”的殖民者右键点击能量塔以中止自爆并解除远程控制。若倒计时归零，能量塔将爆炸起火且维护值跌至 -300。</LastAutumn_AlertTowerSelfDestructDesc>
+  <LastAutumn_AlertTowerSelfDestructDesc>皇家工程院已远程启动能量塔自爆程序。倒计时归零后，能量塔将爆炸起火并停机。</LastAutumn_AlertTowerSelfDestructDesc>
   <LastAutumn_TowerHeatOutputAutoRemoteLimited>当前供热量：{0} / {1}（额定 {2}）／秒（自动模式 · 远程锁机限载）</LastAutumn_TowerHeatOutputAutoRemoteLimited>
   <LastAutumn_TowerHeatOutputManualRemoteLimited>当前供热量：{0} / {1}（额定 {2}）／秒（手动：目标 {3}／秒 · 远程锁机限载）</LastAutumn_TowerHeatOutputManualRemoteLimited>
-  <LastAutumn_TowerRemoteControlDisabledLine>工程院远程控制：已通过解码器永久解除</LastAutumn_TowerRemoteControlDisabledLine>
-  <LastAutumn_TowerRemoteControlDestroyedLine>工程院远程控制：已随自爆损毁失效</LastAutumn_TowerRemoteControlDestroyedLine>
-  <LastAutumn_TowerSelfDestructInspectLine>紧急警报：远程自爆倒计时剩余 {0}！（持有能量塔解码器可右键解除）</LastAutumn_TowerSelfDestructInspectLine>
-  <LastAutumn_TowerRemoteLockoutInspectLine>工程院远程锁机：热产出上限受限为 {0}（使用能量塔解码器解除）</LastAutumn_TowerRemoteLockoutInspectLine>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>工程院远程锁机：能量塔热产出上限降至 {0}（可用能量塔解码器永久解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>工程院远程锁机：能量塔热产出上限降至 {0}（可用能量塔解码器永久解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>工程院远程锁机：能量塔远程自爆倒计时进行中（剩余 {0}），热产出上限降至 50%；请尽快使用能量塔解码器解除</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>工程院远程锁机：已触发 {0} 小时远程自爆程序且热产出上限降至 50%（可用能量塔解码器解除）</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
-  <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>【紧急惩罚生效：能量塔自爆倒计时】</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
+  <LastAutumn_TowerRemoteControlDisabledLine>工程院远程控制：已解除</LastAutumn_TowerRemoteControlDisabledLine>
+  <LastAutumn_TowerRemoteControlDestroyedLine>工程院远程控制：已随爆炸损毁</LastAutumn_TowerRemoteControlDestroyedLine>
+  <LastAutumn_TowerSelfDestructInspectLine>远程自爆倒计时剩余 {0}</LastAutumn_TowerSelfDestructInspectLine>
+  <LastAutumn_TowerRemoteLockoutInspectLine>工程院远程锁机：热产出上限受限为 {0}</LastAutumn_TowerRemoteLockoutInspectLine>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>工程院远程锁机：能量塔热产出上限降至 {0}</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>工程院远程锁机：能量塔热产出上限降至 {0}</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>工程院远程锁机：远程自爆倒计时中（剩余 {0}），热产出上限降至 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>工程院远程锁机：已触发 {0} 小时自爆程序，热产出上限降至 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>【惩罚生效：能量塔自爆倒计时】</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
   <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>自爆倒计时中</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
-  <LastAutumn_KingdomPenaltyEffectConcealmentTier1>公开位置情报：王国不再严密遮掩站点行踪，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
-  <LastAutumn_KingdomPenaltyEffectConcealmentTier2>公开位置情报：王国任由你的位置情报在外界流通，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
-  <LastAutumn_KingdomPenaltyEffectConcealmentHostile>公开位置情报：王国已公开你的坐标并宣称你为敌对站点，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>
-  <LastAutumn_ConcealmentKingdomLeakLine>王国情报泄露：自然回升速度受限为 {0}</LastAutumn_ConcealmentKingdomLeakLine>
-  <LastAutumn_ConcealmentKingdomLeakHostileLine>王国公开敌对坐标：自然回升速度受限为 {0}</LastAutumn_ConcealmentKingdomLeakHostileLine>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier1>公开位置情报：隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier2>公开位置情报：隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
+  <LastAutumn_KingdomPenaltyEffectConcealmentHostile>公开位置情报：王国已公开你的敌对坐标，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>
+  <LastAutumn_ConcealmentKingdomLeakLine>王国情报泄露：自然回升速度降至 {0}</LastAutumn_ConcealmentKingdomLeakLine>
+  <LastAutumn_ConcealmentKingdomLeakHostileLine>王国公开敌对坐标：自然回升速度降至 {0}</LastAutumn_ConcealmentKingdomLeakHostileLine>
   <LastAutumn_KingdomRadioSubmitSupplies>上缴物资</LastAutumn_KingdomRadioSubmitSupplies>
   <LastAutumn_KingdomRadioChooseSupply>请选择上缴物资类型</LastAutumn_KingdomRadioChooseSupply>
   <LastAutumn_KingdomRadioSubmitSilver>上缴白银</LastAutumn_KingdomRadioSubmitSilver>
   <LastAutumn_KingdomRadioSubmitMeals>上缴包装生存食品</LastAutumn_KingdomRadioSubmitMeals>
   <LastAutumn_KingdomRadioSubmitHardtack>上缴硬饼干</LastAutumn_KingdomRadioSubmitHardtack>
   <LastAutumn_KingdomRadioBack>返回上级</LastAutumn_KingdomRadioBack>
-  <LastAutumn_KingdomRadioChooseAmount>请选择要上缴的{0}数量。\n\n本地图已通电的轨道交易信标范围内可上缴：{1}</LastAutumn_KingdomRadioChooseAmount>
+  <LastAutumn_KingdomRadioChooseAmount>选择要上缴的{0}数量。\n\n贸易信标范围内可用：{1}</LastAutumn_KingdomRadioChooseAmount>
   <LastAutumn_KingdomRadioSupplyOffer>上缴 {0}（王国贡献 +{1}）</LastAutumn_KingdomRadioSupplyOffer>
   <LastAutumn_KingdomRadioInsufficientSupply>信标范围内物资不足</LastAutumn_KingdomRadioInsufficientSupply>
   <LastAutumn_KingdomRadioSupplyReceived>已上缴{0} × {1}，获得 {2} 点王国贡献。</LastAutumn_KingdomRadioSupplyReceived>
@@ -361,28 +361,28 @@
   <LastAutumn_KingdomRadioQuestReceived>已接收鼠族王国任务：{0}</LastAutumn_KingdomRadioQuestReceived>
   <LastAutumn_KingdomRadioAuditorRefused>已向王都回复拒绝解释审计官 {0} 的死因。</LastAutumn_KingdomRadioAuditorRefused>
   <LastAutumn_KingdomRadioAuditorReported>已向王都上报审计官 {0} 的死因为“{1}”。</LastAutumn_KingdomRadioAuditorReported>
-  <LastAutumn_KingdomRadioOptionExpired>历史选项（已失效，仅可与最新打印的选项交互）</LastAutumn_KingdomRadioOptionExpired>
+  <LastAutumn_KingdomRadioOptionExpired>历史选项（已失效）</LastAutumn_KingdomRadioOptionExpired>
   <LastAutumn_KingdomRadioRecruitTalent>人才征募</LastAutumn_KingdomRadioRecruitTalent>
   <LastAutumn_KingdomRadioCallCaravan>呼叫王国商队</LastAutumn_KingdomRadioCallCaravan>
   <LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>第 3 章后已禁用。</LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>
   <LastAutumn_KingdomRadioCallCaravanPrompt>请选择要呼叫的鼠族王国商队类型：</LastAutumn_KingdomRadioCallCaravanPrompt>
-  <LastAutumn_KingdomRadioCallCaravanFreeReady>7 天免费呼叫已就绪（本次免费，平时消耗 {0} 点王国贡献）</LastAutumn_KingdomRadioCallCaravanFreeReady>
-  <LastAutumn_KingdomRadioCallCaravanFreeCooldown>免费冷却中：剩余 {0}（本次需消耗 {1} 点王国贡献）</LastAutumn_KingdomRadioCallCaravanFreeCooldown>
+  <LastAutumn_KingdomRadioCallCaravanFreeReady>7 天免费呼叫已就绪（平时消耗 {0} 点贡献）</LastAutumn_KingdomRadioCallCaravanFreeReady>
+  <LastAutumn_KingdomRadioCallCaravanFreeCooldown>免费冷却剩余 {0}（本次消耗 {1} 点贡献）</LastAutumn_KingdomRadioCallCaravanFreeCooldown>
   <LastAutumn_KingdomRadioCallCaravanOptionFree>呼叫{0}（免费）</LastAutumn_KingdomRadioCallCaravanOptionFree>
   <LastAutumn_KingdomRadioCallCaravanOptionPaid>呼叫{0}（消耗 {1} 点王国贡献）</LastAutumn_KingdomRadioCallCaravanOptionPaid>
-  <LastAutumn_KingdomRadioCallCaravanDispatchedFree>已免费呼叫鼠族王国{0}，商队预计将在约 {1} 后抵达。</LastAutumn_KingdomRadioCallCaravanDispatchedFree>
-  <LastAutumn_KingdomRadioCallCaravanDispatchedPaid>已消耗 {1} 点王国贡献呼叫鼠族王国{0}，商队预计将在约 {2} 后抵达。</LastAutumn_KingdomRadioCallCaravanDispatchedPaid>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedFree>已免费呼叫鼠族王国{0}，预计约 {1} 后抵达。</LastAutumn_KingdomRadioCallCaravanDispatchedFree>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedPaid>已消耗 {1} 点贡献呼叫鼠族王国{0}，预计约 {2} 后抵达。</LastAutumn_KingdomRadioCallCaravanDispatchedPaid>
   <LastAutumn_KingdomRadioNoCaravanKinds>鼠族王国目前没有可供呼叫的商队类型。</LastAutumn_KingdomRadioNoCaravanKinds>
   <LastAutumn_KingdomRadioNoMap>找不到可用的殖民地地图。</LastAutumn_KingdomRadioNoMap>
   <LastAutumn_RecruitGenerationFailed>未能生成符合条件的鼠族候选人。</LastAutumn_RecruitGenerationFailed>
   <LastAutumn_RecruitSelectSkillFirst>请先选择一项指定能力。</LastAutumn_RecruitSelectSkillFirst>
-  <LastAutumn_RecruitAbandoned>已放弃本次候选人，未招募任何鼠族。</LastAutumn_RecruitAbandoned>
-  <LastAutumn_RecruitDispatched>已确认招募 {0} 名鼠族（{1}），他们将在约 {2} 后抵达并加入殖民地。</LastAutumn_RecruitDispatched>
+  <LastAutumn_RecruitAbandoned>已放弃本次招募。</LastAutumn_RecruitAbandoned>
+  <LastAutumn_RecruitDispatched>已招募 {0} 名鼠族（{1}），预计约 {2} 后抵达。</LastAutumn_RecruitDispatched>
   <LastAutumn_RecruitArrivedSingleLabel>招募的鼠族抵达：{PAWN_labelShort}</LastAutumn_RecruitArrivedSingleLabel>
-  <LastAutumn_RecruitArrivedSingleText>通过鼠族王国通讯电台征募的 {PAWN_nameFull} 已经抵达并加入你的殖民地。</LastAutumn_RecruitArrivedSingleText>
-  <LastAutumn_RecruitArrivedAdvancedText>通过鼠族王国通讯电台特聘的【{1}】人才 {PAWN_nameFull} 已经抵达并加入你的殖民地。</LastAutumn_RecruitArrivedAdvancedText>
+  <LastAutumn_RecruitArrivedSingleText>征募的 {PAWN_nameFull} 已抵达并加入殖民地。</LastAutumn_RecruitArrivedSingleText>
+  <LastAutumn_RecruitArrivedAdvancedText>特聘的【{1}】人才 {PAWN_nameFull} 已抵达并加入殖民地。</LastAutumn_RecruitArrivedAdvancedText>
   <LastAutumn_RecruitArrivedMultiLabel>招募的鼠族抵达</LastAutumn_RecruitArrivedMultiLabel>
-  <LastAutumn_RecruitArrivedMultiText>通过鼠族王国通讯电台征募的 {0} 名鼠族（{1}）已经抵达并加入你的殖民地。</LastAutumn_RecruitArrivedMultiText>
+  <LastAutumn_RecruitArrivedMultiText>征募的 {0} 名鼠族（{1}）已抵达并加入殖民地。</LastAutumn_RecruitArrivedMultiText>
   <LastAutumn_RecruitWindowTitle>王国人才征募</LastAutumn_RecruitWindowTitle>
   <LastAutumn_RecruitBasicTabPending>基础征募 · 待确认</LastAutumn_RecruitBasicTabPending>
   <LastAutumn_RecruitBasicTabFree>基础征募（免费）</LastAutumn_RecruitBasicTabFree>
@@ -392,21 +392,21 @@
   <LastAutumn_RecruitInTransitBadge>在途：{0} 名（最快 {1} 后抵达）</LastAutumn_RecruitInTransitBadge>
   <LastAutumn_RecruitInTransitLine>{0}：预计 {1} 后抵达</LastAutumn_RecruitInTransitLine>
   <LastAutumn_RecruitBasicTitle>基础人才征募</LastAutumn_RecruitBasicTitle>
-  <LastAutumn_RecruitBasicDesc>· 消耗 {0} 点王国贡献（每 7 天免费一次）\n· 随机刷新 {1} 名与鼠族王国同文化的鼠族候选人\n· 你可从中选择 0–{2} 名，入选者将在 1–2 天内抵达并加入殖民地</LastAutumn_RecruitBasicDesc>
-  <LastAutumn_RecruitFreeReady>7 天免费征募已就绪（本次免费）</LastAutumn_RecruitFreeReady>
-  <LastAutumn_RecruitFreeCooldown>免费冷却中：剩余 {0}（本次需消耗 {1} 点王国贡献）</LastAutumn_RecruitFreeCooldown>
+  <LastAutumn_RecruitBasicDesc>消耗 {0} 点王国贡献（每 7 天免费一次），刷新 {1} 名候选人，可选 0–{2} 名，1–2 天内抵达。</LastAutumn_RecruitBasicDesc>
+  <LastAutumn_RecruitFreeReady>7 天免费征募已就绪</LastAutumn_RecruitFreeReady>
+  <LastAutumn_RecruitFreeCooldown>免费冷却剩余 {0}（本次消耗 {1} 点贡献）</LastAutumn_RecruitFreeCooldown>
   <LastAutumn_RecruitBasicStartFree>免费刷新 {0} 名候选人</LastAutumn_RecruitBasicStartFree>
   <LastAutumn_RecruitBasicStartPaid>消耗 {0} 点王国贡献刷新 {1} 名候选人</LastAutumn_RecruitBasicStartPaid>
   <LastAutumn_RecruitAdvancedTitle>进阶人才招募</LastAutumn_RecruitAdvancedTitle>
-  <LastAutumn_RecruitAdvancedDesc>消耗 {0} 点王国贡献并指定一项能力，随机刷新 {1} 名与你殖民地主文化相同的鼠族候选人。他们的指定能力必定在 {2}–{3} 级之间，且兴趣度至少为“好奇”。你至多可选择 1 名，入选者将在 1–2 天内抵达并加入殖民地。</LastAutumn_RecruitAdvancedDesc>
+  <LastAutumn_RecruitAdvancedDesc>消耗 {0} 点王国贡献并指定一项能力，刷新 {1} 名同文化候选人（指定能力 {2}–{3} 级，至少好奇），至多选 1 名，1–2 天内抵达。</LastAutumn_RecruitAdvancedDesc>
   <LastAutumn_RecruitPickSkillPrompt>请选择要指定的能力：</LastAutumn_RecruitPickSkillPrompt>
   <LastAutumn_RecruitNeedMoreContribution>王国贡献不足（需要 {0}，当前可用 {1}）</LastAutumn_RecruitNeedMoreContribution>
   <LastAutumn_RecruitAdvancedStart>消耗 {0} 贡献招募【{1}】人才（刷新 {2} 名）</LastAutumn_RecruitAdvancedStart>
   <LastAutumn_RecruitBasicSelectPrompt>请从以下 {0} 名候选人中选择 0–{2} 名（已选 {1}/{2}）：</LastAutumn_RecruitBasicSelectPrompt>
   <LastAutumn_RecruitAdvancedSelectPrompt>指定能力：【{0}】（{1}–{2} 级，至少好奇）— 至多选择 {4} 名（已选 {3}/{4}）：</LastAutumn_RecruitAdvancedSelectPrompt>
-  <LastAutumn_RecruitArrivalHint>点击卡片或下方按钮切换选中状态，点击右上角信息图标可查看完整属性与健康状态。</LastAutumn_RecruitArrivalHint>
+  <LastAutumn_RecruitArrivalHint>点击卡片选择，点右上角图标查看详情。</LastAutumn_RecruitArrivalHint>
   <LastAutumn_RecruitAbandonButton>放弃本次（0人）</LastAutumn_RecruitAbandonButton>
-  <LastAutumn_RecruitConfirmNeedSelection>请先选择至少 1 名候选人，或点击“放弃本次（0人）”。</LastAutumn_RecruitConfirmNeedSelection>
+  <LastAutumn_RecruitConfirmNeedSelection>请先选择候选人，或放弃本次招募。</LastAutumn_RecruitConfirmNeedSelection>
   <LastAutumn_RecruitConfirmButton>确认招募（{0}/{1}）</LastAutumn_RecruitConfirmButton>
   <LastAutumn_RecruitAgeGender>{0} 岁 · {1}</LastAutumn_RecruitAgeGender>
   <LastAutumn_RecruitCardSelected>✓ 已选择</LastAutumn_RecruitCardSelected>
@@ -422,7 +422,7 @@
   <LastAutumn_RecruitLimitExceeded>最多只能选择 {0} 名候选人。</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>结束通讯</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>矿物勘探</LastAutumn_MineralProspectingName>
-  <LastAutumn_MineralProspectingDescription>鼠族王国的皇家工程院发来了第一条指令，要求你上缴一批煤矿样本，以检验当地矿藏能否支撑能量塔长期运转。\n\n如果你接受任务，请将共计 {0} 单位煤矿放入已通电的轨道贸易信标范围内提交。完成检验后，工程院会为你送来升级能量塔所需的蓝图。</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingDescription>皇家工程院发来第一条指令，要求上缴一批煤矿样本，以检验当地矿藏能否支撑能量塔长期运转。\n\n通过贸易信标提交 {0} 单位煤矿后，工程院将送来能量塔升级蓝图。</LastAutumn_MineralProspectingDescription>
   <LastAutumn_KingdomContributionReward>王国贡献 +{0}</LastAutumn_KingdomContributionReward>
   <LastAutumn_MineralProspectingSubmit>提交煤矿样本（还需 {0} 单位）</LastAutumn_MineralProspectingSubmit>
   <LastAutumn_OrbitalCountDonationDefaultDest>鼠族王国</LastAutumn_OrbitalCountDonationDefaultDest>
@@ -432,17 +432,17 @@
   <LastAutumn_OrbitalCountDonationMultiLineZero>{0}：{1} / {2}（还需 {3}）</LastAutumn_OrbitalCountDonationMultiLineZero>
   <LastAutumn_OrbitalCountDonationAutoFill>自动填入所需</LastAutumn_OrbitalCountDonationAutoFill>
   <LastAutumn_OrbitalCountDonationConfirmWithCount>无偿提交（{0}）</LastAutumn_OrbitalCountDonationConfirmWithCount>
-  <LastAutumn_OrbitalCountDonationExceedsRemaining>选中的{0}数量（{1}）超过了任务剩余需求（{2}），请调低数量或使用“自动填入所需”。</LastAutumn_OrbitalCountDonationExceedsRemaining>
-  <LastAutumn_OrbitalCountDonationDefaultHint>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内的{0}。</LastAutumn_OrbitalCountDonationDefaultHint>
-  <LastAutumn_OrbitalCountDonationHintUntainted>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内、非死者穿过的{0}。</LastAutumn_OrbitalCountDonationHintUntainted>
-  <LastAutumn_OrbitalCountDonationHintFresh>无偿提交（不结算白银），支持分批提交。仅显示已通电轨道贸易信标范围内的新鲜{0}。</LastAutumn_OrbitalCountDonationHintFresh>
-  <LastAutumn_OrbitalCountDonationNoMatchingItems>当前已通电的轨道贸易信标范围内没有可用的{0}。</LastAutumn_OrbitalCountDonationNoMatchingItems>
-  <LastAutumn_OrbitalCountDonationNoMatchingUntainted>当前已通电的轨道贸易信标范围内没有可用的{0}（不含死人衣物）。</LastAutumn_OrbitalCountDonationNoMatchingUntainted>
-  <LastAutumn_OrbitalCountDonationNoMatchingFresh>当前已通电的轨道贸易信标范围内没有可用的新鲜{0}。</LastAutumn_OrbitalCountDonationNoMatchingFresh>
-  <LastAutumn_OrbitalCountDonationPartial>已向{0}无偿提交 {1} 份物资。当前进度：{2}。</LastAutumn_OrbitalCountDonationPartial>
-  <LastAutumn_OrbitalCountDonationCompleted>已向{0}无偿提交 {1} 份物资，任务需求已全部满足！</LastAutumn_OrbitalCountDonationCompleted>
-  <LastAutumn_MineralProspectingMapRequired>请切换到放置了轨道贸易信标和煤矿样本的地图。</LastAutumn_MineralProspectingMapRequired>
-  <LastAutumn_MineralProspectingInsufficientCoal>已通电的轨道贸易信标范围内煤矿不足（{0}/{1}）。</LastAutumn_MineralProspectingInsufficientCoal>
+  <LastAutumn_OrbitalCountDonationExceedsRemaining>选中的{0}（{1}）超出剩余需求（{2}）。</LastAutumn_OrbitalCountDonationExceedsRemaining>
+  <LastAutumn_OrbitalCountDonationDefaultHint>无偿提交，可分批交付。</LastAutumn_OrbitalCountDonationDefaultHint>
+  <LastAutumn_OrbitalCountDonationHintUntainted>无偿提交，可分批交付（不含死人衣物）。</LastAutumn_OrbitalCountDonationHintUntainted>
+  <LastAutumn_OrbitalCountDonationHintFresh>无偿提交，可分批交付（须保持新鲜）。</LastAutumn_OrbitalCountDonationHintFresh>
+  <LastAutumn_OrbitalCountDonationNoMatchingItems>贸易信标范围内没有可用的{0}。</LastAutumn_OrbitalCountDonationNoMatchingItems>
+  <LastAutumn_OrbitalCountDonationNoMatchingUntainted>贸易信标范围内没有可用的{0}（不含死人衣物）。</LastAutumn_OrbitalCountDonationNoMatchingUntainted>
+  <LastAutumn_OrbitalCountDonationNoMatchingFresh>贸易信标范围内没有可用的新鲜{0}。</LastAutumn_OrbitalCountDonationNoMatchingFresh>
+  <LastAutumn_OrbitalCountDonationPartial>已向{0}提交 {1} 份物资，当前进度：{2}。</LastAutumn_OrbitalCountDonationPartial>
+  <LastAutumn_OrbitalCountDonationCompleted>已向{0}提交 {1} 份物资，任务需求已满足。</LastAutumn_OrbitalCountDonationCompleted>
+  <LastAutumn_MineralProspectingMapRequired>请切换到放有贸易信标与煤矿的地图。</LastAutumn_MineralProspectingMapRequired>
+  <LastAutumn_MineralProspectingInsufficientCoal>贸易信标范围内煤矿不足（{0}/{1}）。</LastAutumn_MineralProspectingInsufficientCoal>
   <LastAutumn_MineralProspectingNoDeliverySpace>煤矿样本附近没有空位接收蓝图。</LastAutumn_MineralProspectingNoDeliverySpace>
   <LastAutumn_DevPlayChapter1Intro>播放第一章开场过场动画</LastAutumn_DevPlayChapter1Intro>
   <LastAutumn_Ch1Intro_FallbackColonist>那名工程师</LastAutumn_Ch1Intro_FallbackColonist>
@@ -475,7 +475,7 @@
   <LastAutumn_DeserterSearchersLetterLabel>王国的督军队</LastAutumn_DeserterSearchersLetterLabel>
   <LastAutumn_DeserterSearchersLetterText>王国的督军队来了，他们表示有证据怀疑他们的头号嫌犯{0}逃到了我们的殖民地，要求彻查殖民地。\n\n我们必须在督军队离开前藏好{0}。不过，只要我们能提供一点小小的“礼物”，或许督军队也愿意睁一只眼闭一只眼……</LastAutumn_DeserterSearchersLetterText>
   <LastAutumn_DeserterRaidLetterLabel>{0}的追击部队</LastAutumn_DeserterRaidLetterLabel>
-  <LastAutumn_DeserterRaidLetterText>{0}的督军队追寻着{1}来到了我们的殖民地，并立即发起了进攻！</LastAutumn_DeserterRaidLetterText>
+  <LastAutumn_DeserterRaidLetterText>{0}的督军队追寻着{1}抵达殖民地，并立即发起进攻。</LastAutumn_DeserterRaidLetterText>
   <LastAutumn_DeserterSearcherTalk>与{0}交谈</LastAutumn_DeserterSearcherTalk>
   <LastAutumn_DeserterSearcherCannotTalk>无法交谈</LastAutumn_DeserterSearcherCannotTalk>
   <LastAutumn_DeserterSearcherDialogue>{0}正带领王国的督军队搜查殖民地，寻找头号嫌犯{1}。</LastAutumn_DeserterSearcherDialogue>
@@ -484,8 +484,8 @@
   <LastAutumn_DeserterSearcherCancel>离开</LastAutumn_DeserterSearcherCancel>
   <LastAutumn_DeserterSearcherBribed>督军队收下了白银，立刻结束搜寻并开始离开殖民地。</LastAutumn_DeserterSearcherBribed>
   <LastAutumn_DeserterSearchersLeaving>督军队未能搜出{0}，已结束搜寻并开始离开殖民地。</LastAutumn_DeserterSearchersLeaving>
-  <LastAutumn_DeserterSpotted>{0}发现了{1}！督军队正试图将{1}击倒并带走！</LastAutumn_DeserterSpotted>
-  <LastAutumn_DeserterKidnapped>督军队已将{0}抓获并带离了殖民地。</LastAutumn_DeserterKidnapped>
+  <LastAutumn_DeserterSpotted>{0}发现了{1}，督军队正试图将{1}击倒带走。</LastAutumn_DeserterSpotted>
+  <LastAutumn_DeserterKidnapped>督军队已抓获{0}并将其带离殖民地。</LastAutumn_DeserterKidnapped>
   <LastAutumn_SpecialComms_SubjectMale>他</LastAutumn_SpecialComms_SubjectMale>
   <LastAutumn_SpecialComms_SubjectFemale>她</LastAutumn_SpecialComms_SubjectFemale>
   <LastAutumn_SpecialComms_SubjectMaleCap>他</LastAutumn_SpecialComms_SubjectMaleCap>
@@ -548,27 +548,27 @@
   <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>好啊，我就喜欢自信的</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>
   <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>我一直会看着你</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>
   <LastAutumn_SpecialComms_IntroMetaHints_Opt2>细说</LastAutumn_SpecialComms_IntroMetaHints_Opt2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail1>嗯哼，首先，你看到右下角的那个隐蔽值没？</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail2>没看到的话现在关闭电台去看也行，所有特殊文本都有断点保存功能</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>隐蔽值越低自然回升越快，而能量塔与蒸汽枢纽的产热越高，隐蔽值下降越快——尤其是在高隐蔽阶段</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail4>当然各种特殊事件之类的也会影响隐蔽值</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail5>隐蔽值越高，来的袭击越弱。在100%隐蔽值时，只会刷最低点数的袭击，50%隐蔽值时袭击强度为100%，0%隐蔽值时袭击强度为200%</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail6>和你设置里的袭击强度为乘算</LastAutumn_SpecialComms_IntroMetaHints_Detail6>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail7>顺便一提，最高袭击点数已经被解锁到20000点</LastAutumn_SpecialComms_IntroMetaHints_Detail7>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail8>聪明如你肯定想到，那我只要一直不升级能量塔，输出功率为0，隐蔽值不就一直100%了吗</LastAutumn_SpecialComms_IntroMetaHints_Detail8>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail1>先瞅一眼右下角的“隐蔽值”</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail2>没找着可以先关电台看看，对话进度我会替你记着</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>能量塔和蒸汽枢纽烧得越旺，热信号越明显，隐蔽值掉得越快</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail4>各种突发状况也会影响你的隐蔽程度</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail5>隐蔽值越高，摸过来的袭击越弱；一旦彻底暴露，来袭规模可就翻倍了</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail6>这和你的难度设置是叠在一起算的</LastAutumn_SpecialComms_IntroMetaHints_Detail6>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail7>对了，袭击上限也早就给你松绑了，后期场面会很热闹</LastAutumn_SpecialComms_IntroMetaHints_Detail7>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail8>聪明如你肯定在想：那我不升能量塔、不开机，不就一直满隐蔽了？</LastAutumn_SpecialComms_IntroMetaHints_Detail8>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail9>还真是</LastAutumn_SpecialComms_IntroMetaHints_Detail9>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail10>但天气可不等人。看到右下角那个“冰气时代”状态了吗？</LastAutumn_SpecialComms_IntroMetaHints_Detail10>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail11>每过2天，全球气温就会下降1度，最大光照会下降0.8%，所有发电机的电力产出下降0.8%</LastAutumn_SpecialComms_IntroMetaHints_Detail11>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail12>此效果会持续200天，之后不再变化</LastAutumn_SpecialComms_IntroMetaHints_Detail12>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail13>本模组添加的蒸汽发电机不受发电产出修正影响</LastAutumn_SpecialComms_IntroMetaHints_Detail13>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail14>另外，所有散热建筑，不管是篝火，加热器，还是你随便哪个模组里掏出来的东西</LastAutumn_SpecialComms_IntroMetaHints_Detail14>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail15>全部吃0.25倍热产出修正</LastAutumn_SpecialComms_IntroMetaHints_Detail15>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail16>如果你一直吊着不升级能量塔，早晚要冻死</LastAutumn_SpecialComms_IntroMetaHints_Detail16>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail17>你如果搞来不知道从哪来的超正义模组，顶着上述修正死活不修能量塔还没冻死人</LastAutumn_SpecialComms_IntroMetaHints_Detail17>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail18>那我还能说啥了，这把给了</LastAutumn_SpecialComms_IntroMetaHints_Detail18>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail19>顺便一提，你每次完成能量塔升级，都会进入一个新的chapter</LastAutumn_SpecialComms_IntroMetaHints_Detail19>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail20>事件，剧情和随机任务都会随着chapter解锁或移除</LastAutumn_SpecialComms_IntroMetaHints_Detail20>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail21>先这么多吧</LastAutumn_SpecialComms_IntroMetaHints_Detail21>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail10>可惜老天爷不等人，右下角那个“冰气时代”看到了吧？</LastAutumn_SpecialComms_IntroMetaHints_Detail10>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail11>气温、光照和常规发电都会一天天往下掉</LastAutumn_SpecialComms_IntroMetaHints_Detail11>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail12>这场降温会一直恶化下去，持续整整好几年</LastAutumn_SpecialComms_IntroMetaHints_Detail12>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail13>也就只有蒸汽发电机扛得住这鬼天气，不掉发电效率</LastAutumn_SpecialComms_IntroMetaHints_Detail13>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail14>至于篝火、电暖器，或者你从别的模组掏出来的各种取暖家伙……</LastAutumn_SpecialComms_IntroMetaHints_Detail14>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail15>在这片荒土上全都会大打折扣，根本顶不住严寒</LastAutumn_SpecialComms_IntroMetaHints_Detail15>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail16>死活不升能量塔，早晚得冻成冰棍</LastAutumn_SpecialComms_IntroMetaHints_Detail16>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail17>当然，你要是真掏出什么超正义模组硬扛着不修塔还活蹦乱跳的……</LastAutumn_SpecialComms_IntroMetaHints_Detail17>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail18>那我还能说啥，这把算你赢</LastAutumn_SpecialComms_IntroMetaHints_Detail18>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail19>顺带一提，每次给能量塔升完级，故事都会推进到下一章</LastAutumn_SpecialComms_IntroMetaHints_Detail19>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail20>新的剧情、事件和委托也会跟着轮换</LastAutumn_SpecialComms_IntroMetaHints_Detail20>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail21>先聊到这吧</LastAutumn_SpecialComms_IntroMetaHints_Detail21>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail22>玩得愉快</LastAutumn_SpecialComms_IntroMetaHints_Detail22>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail23>我会一直看着你</LastAutumn_SpecialComms_IntroMetaHints_Detail23>
   <LastAutumn_SpecialComms_RebelContact_Intro1>嗨</LastAutumn_SpecialComms_RebelContact_Intro1>
@@ -584,7 +584,7 @@
   <LastAutumn_SpecialComms_RebelContact_Intro11>我有一笔让你无法拒绝的交易</LastAutumn_SpecialComms_RebelContact_Intro11>
   <LastAutumn_SpecialComms_RebelContact_Intro12>想听听吗？</LastAutumn_SpecialComms_RebelContact_Intro12>
   <LastAutumn_SpecialComms_RebelContact_OptCut>切断通讯</LastAutumn_SpecialComms_RebelContact_OptCut>
-  <LastAutumn_RebelContactCutOffHostileMessage>你直接切断了起义军的首次联络，鼠族起义军现已对你永久敌对。</LastAutumn_RebelContactCutOffHostileMessage>
+  <LastAutumn_RebelContactCutOffHostileMessage>你切断了起义军的首次联络，鼠族起义军现已永久敌对。</LastAutumn_RebelContactCutOffHostileMessage>
   <LastAutumn_SpecialComms_RebelContact_OptListen>愿闻其详</LastAutumn_SpecialComms_RebelContact_OptListen>
   <LastAutumn_SpecialComms_RebelContact_Offer1>你现在各种关键资源还被王都卡着脖子对吧</LastAutumn_SpecialComms_RebelContact_Offer1>
   <LastAutumn_SpecialComms_RebelContact_Offer2>能量塔蓝图，核心，以及其他很多你压根不知道的资源</LastAutumn_SpecialComms_RebelContact_Offer2>
@@ -611,9 +611,9 @@
   <LastAutumn_SpecialComms_RebelContact_Decline4>替王国打工的没几个会有好下场</LastAutumn_SpecialComms_RebelContact_Decline4>
   <LastAutumn_SpecialComms_RebelContact_Decline5>你会看到的</LastAutumn_SpecialComms_RebelContact_Decline5>
   <LastAutumn_RebelRadioOpen>联系起义军</LastAutumn_RebelRadioOpen>
-  <LastAutumn_RebelRadioOpenDesc>打开与鼠族起义军的通讯界面。</LastAutumn_RebelRadioOpenDesc>
+  <LastAutumn_RebelRadioOpenDesc>打开鼠族起义军通讯界面。</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>起义军通讯</LastAutumn_RebelRadioTitle>
-  <LastAutumn_RebelRadioGreetingPlaceholder>……加密频道已接通。（占位符问候语）</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioGreetingPlaceholder>……加密频道已接通。</LastAutumn_RebelRadioGreetingPlaceholder>
   <LastAutumn_RebelRadioHostileDisconnected>通讯无法接通</LastAutumn_RebelRadioHostileDisconnected>
   <LastAutumn_RebelRadioAcceptQuest>领取任务</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>……稍等，查询中</LastAutumn_RebelRadioQueryingQuests>
@@ -627,23 +627,23 @@
   <LastAutumn_RebelSpecialComms_Intro_Line6>和督军队举报的话是什么都抓不到的</LastAutumn_RebelSpecialComms_Intro_Line6>
   <LastAutumn_RebelSpecialComms_Intro_Line7>那么，合作愉快~</LastAutumn_RebelSpecialComms_Intro_Line7>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line1>……顺便，看在咱们合作这么久的份上，私下给你透点那三个部门的底</LastAutumn_SpecialComms_RoyalHearingHints_Line1>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line2>内政部那帮老爷其实根本不懂艺术，他们只认账面上的“体面”。雕塑用什么石料都无所谓，只要品质别低于“一般”、卸载打包塞进信标范围凑够总价，他们就会乖乖盖章</LastAutumn_SpecialComms_RoyalHearingHints_Line2>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line3>督军队那边也差不多，只要不是生物编码锁死的，品质达到“一般”的武器他们统统照单全收——没必要专门造新枪，平时打退袭击捡回来囤着的也能拿去充数</LastAutumn_SpecialComms_RoyalHearingHints_Line3>
+  <LastAutumn_SpecialComms_RoyalHearingHints_Line2>内政部那帮老爷其实根本不懂艺术，只认账面上的“体面”。雕塑不管什么石料，只要品质过得去、打包送进信标凑够总价，他们就会乖乖盖章</LastAutumn_SpecialComms_RoyalHearingHints_Line2>
+  <LastAutumn_SpecialComms_RoyalHearingHints_Line3>督军队那边也差不多，除了生物编码锁死的，像样点的武器他们照单全收——没必要专门造新枪，打退袭击捡回来的库存也能拿去充数</LastAutumn_SpecialComms_RoyalHearingHints_Line3>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line4>唯一得当心的是工程院塞给你的那个“过载蒸汽枢纽”。那玩意儿三倍烧煤，一开起来就爱自己冒火——148 号工地试运行的时候直接把半个木头仓库烧穿了</LastAutumn_SpecialComms_RoyalHearingHints_Line4>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line5>你最好用石墙单独圈块空地再装煤测试，旁边别堆易燃物；不过也不用太紧张，真烧炸了工程院还会厚着脸皮补发蓝图让你重测</LastAutumn_SpecialComms_RoyalHearingHints_Line5>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line6>以上纯属第七通讯站的个人吐槽，可别写进正式回执里</LastAutumn_SpecialComms_RoyalHearingHints_Line6>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line1>穿梭机已经顺利把工程师接回王都了，工程院那边罕见地没挑刺，直接签了结案</LastAutumn_SpecialComms_SnowpiercerCompleted_Line1>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line2>不过……听回来的工程师说，你们在列车那边撞上了一场“白幕”？</LastAutumn_SpecialComms_SnowpiercerCompleted_Line2>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line3>说实话，这事现在把王都气象署急得团团转</LastAutumn_SpecialComms_SnowpiercerCompleted_Line3>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>按照他们近几周汇总上来的高空与边境监测数据，那种能把气温瞬间再往下砸几十度的极端暴雪，并不是偶然出现的孤例——而且看趋势，这种极端天气出现的频率和覆盖范围似乎还在不断增加</LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>
+  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>按他们近几周汇总的监测数据，那种能把气温瞬间砸低几十度的极端暴雪并非孤例，而且频率和范围还在不断扩大</LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line5>荒土那边本来就冷得要命，要是以后这种白幕直接卷过 143 工程……光靠棉衣可扛不住在室外走动</LastAutumn_SpecialComms_SnowpiercerCompleted_Line5>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>趁现在还能喘口气，多囤点煤、把室内供暖和应急保暖物资备齐吧。以后的日子恐怕只会更难熬</LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>紧急提醒一下，我刚拿到侦察组最新一轮的荒土热成像巡检简报</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>
+  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>趁现在还能喘口气，多囤点煤、把室内供暖备齐吧。以后的日子恐怕只会更难熬</LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>提醒一下，我刚拿到侦察组最新一轮的荒土热成像巡检简报</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>
   <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line2>143 号工程现在的热信号、烟羽和周边活动痕迹，已经藏不住了</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line2>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>之前你们还算隐蔽，荒土上路过的掠夺者和游荡帮派大多摸不清这儿有什么，顶多派些零星斥候或小股散兵过来试探</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>但从现在开始，这层掩护基本彻底失效了。在周边那些武装流寇眼里，143 号工程已经和荒土上任何一座彻底暴露在明面上的定居点没什么两样</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>接下来来的袭击不会再手软，对方会按对付一座正常规模殖民地的架势倾巢扑上来——如果你们继续把能量塔功率往上推，甚至会引来比寻常聚落更疯狂的围攻</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>别再指望靠藏在风雪里蒙混过关了，防线、武器和掩体该加固就赶紧加固吧</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>之前你们还算隐蔽，荒土上的掠夺者和游荡帮派摸不清这儿有什么，顶多派些零星斥候过来试探</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>但从现在起，这层掩护基本失效了。在周边流寇眼里，143 号工程已经是一座彻底暴露在明面上的定居点</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>接下来的袭击不会再手软——要是继续把能量塔功率往上推，只会引来更疯狂的围攻</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>别再指望藏在风雪里蒙混过关了，抓紧加固防线吧</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>
   <LastAutumn_SpecialComms_DoubleAgentProbe_Intro1>……对了，趁现在主频段清净，我想顺便核对一件小事</LastAutumn_SpecialComms_DoubleAgentProbe_Intro1>
   <LastAutumn_SpecialComms_DoubleAgentProbe_Intro2>昨晚我整理第七通讯站的中继日志时，发现 143 号工程坐标附近，这阵子隔三差五就会冒出一段陌生的短波加密噪点</LastAutumn_SpecialComms_DoubleAgentProbe_Intro2>
   <LastAutumn_SpecialComms_DoubleAgentProbe_Intro3>频率不在工程院的配表里，也不是常规商队的波段……而且每次持续时间都很短，像是在传什么见不得光的密信</LastAutumn_SpecialComms_DoubleAgentProbe_Intro3>
@@ -666,5 +666,5 @@
   <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>只要携带者一死，或者有人试图把那玩意儿从她身上剥下来，开关就会当场引爆，把整座能量塔炸成废铁</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>
   <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>宁可把能救几百条命的能量塔炸毁，也绝不留给外人……王都现在真是疯得越来越彻底了。幸好咱们 143 还算安分，对吧？</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>
   <LastAutumn_KingdomFallbackName>鼠族王国</LastAutumn_KingdomFallbackName>
-  <LastAutumn_RebelQuestKingdomSuspicionWarning>{0}发现了你和起义军联络的蛛丝马迹，好感-{1}</LastAutumn_RebelQuestKingdomSuspicionWarning>
+  <LastAutumn_RebelQuestKingdomSuspicionWarning>{0}察觉了你与起义军联络的痕迹，好感 -{1}。</LastAutumn_RebelQuestKingdomSuspicionWarning>
 </LanguageData>

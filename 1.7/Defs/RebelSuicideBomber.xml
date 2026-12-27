@@ -16,7 +16,7 @@
   <HediffDef>
     <defName>LastAutumn_RebelSuicideCharge</defName>
     <label>armed demolition vest</label>
-    <description>Wired demolition charges strapped across this fighter's torso, armed with dead-man and proximity triggers. Detonates automatically on close approach, incapacitation, death, or any attempt to strip the vest.</description>
+    <description>Bundled high explosives and sensitive fuses strapped across this fighter's chest and waist. They detonate immediately upon closing with a target, falling incapacitated, or being forcibly removed.</description>
     <hediffClass>LastAutumn.Hediff_RebelSuicideCharge</hediffClass>
     <defaultLabelColor>(0.95, 0.22, 0.18)</defaultLabelColor>
     <everCurableByItem>false</everCurableByItem>

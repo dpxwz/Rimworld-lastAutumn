@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Raid letters -->
-  <LastAutumn_SuicideAssaultLetterLabel>Rebel raid: Main force with suicide bombers</LastAutumn_SuicideAssaultLetterLabel>
-  <LastAutumn_SuicideAssaultLetterText>A Ratkin Rebel Army main force of {0} regular and elite fighters is advancing on Project 143, while {1} Pervitin-fueled suicide bombers are infiltrating independently from separate edges of the map ({2} raiders total)!\n\nEach suicide bomber operates as a solo breaching squad, refuses to flee, and advances along an independent breach route toward walls, turret clusters, and defensive gaps.\n\nTactical warning: Suicide bombers are guaranteed to detonate on close approach, critical injury near hostiles, incapacitation, death, or any attempt to remove their vests. Intercept and detonate them at range well outside your perimeter!</LastAutumn_SuicideAssaultLetterText>
-  <LastAutumn_SuicideAssaultNoBombersLetterLabel>Rebel raid: Regular infantry assault</LastAutumn_SuicideAssaultNoBombersLetterLabel>
-  <LastAutumn_SuicideAssaultNoBombersLetterText>A Ratkin Rebel Army assault force of {0} fighter(s) is advancing on Project 143. (Wave points or dispersed edge entries were insufficient to field suicide bombers.)</LastAutumn_SuicideAssaultNoBombersLetterText>
+  <LastAutumn_SuicideAssaultLetterLabel>Rebel raid: Main force and suicide bombers</LastAutumn_SuicideAssaultLetterLabel>
+  <LastAutumn_SuicideAssaultLetterText>A Rebel main force ({0}) is advancing on Project 143, with {1} suicide bomber(s) infiltrating from separate directions ({2} total).\n\nSuicide bombers never flee, advance along independent breach routes, and detonate their high-explosive breach charges on close approach, downing, death, or vest removal.</LastAutumn_SuicideAssaultLetterText>
+  <LastAutumn_SuicideAssaultNoBombersLetterLabel>Rebel raid: Infantry assault</LastAutumn_SuicideAssaultNoBombersLetterLabel>
+  <LastAutumn_SuicideAssaultNoBombersLetterText>A Ratkin Rebel Army force of {0} fighter(s) is advancing on Project 143.</LastAutumn_SuicideAssaultNoBombersLetterText>
 
   <!-- Map overlay, alert & inspect strings -->
   <LastAutumn_SuicideBomberOverlayTag>Suicide Bomber</LastAutumn_SuicideBomberOverlayTag>
-  <LastAutumn_SuicideBomberPrimingTag>DETONATING!</LastAutumn_SuicideBomberPrimingTag>
-  <LastAutumn_SuicideBomberFuseMote>BEEP!</LastAutumn_SuicideBomberFuseMote>
+  <LastAutumn_SuicideBomberPrimingTag>Detonating</LastAutumn_SuicideBomberPrimingTag>
+  <LastAutumn_SuicideBomberFuseMote>Primed</LastAutumn_SuicideBomberFuseMote>
   <LastAutumn_SuicideBomberAlertLabel>Suicide bombers: {0}</LastAutumn_SuicideBomberAlertLabel>
-  <LastAutumn_SuicideBomberAlertExplanation>{0} armed Ratkin Rebel suicide bomber(s) are advancing independently from dispersed directions (blast radius {1} cells, 2.5x wall breach damage).\n\nThey never flee and will always detonate once on close proximity, incapacitation, death, or vest removal. Click to cycle through active suicide bombers.</LastAutumn_SuicideBomberAlertExplanation>
-  <LastAutumn_SuicideBomberInspectPriming>Demolition vest: Fuse triggered—detonating momentarily!</LastAutumn_SuicideBomberInspectPriming>
-  <LastAutumn_SuicideBomberInspectBreaching>Breach target: {0} (detonates on contact, downing, or death)</LastAutumn_SuicideBomberInspectBreaching>
-  <LastAutumn_SuicideBomberInspectAdvancing>Assaulting: Sprinting through open approach (never flees)</LastAutumn_SuicideBomberInspectAdvancing>
-  <LastAutumn_SuicideVestArmedInspect>Demolition charge: Armed (radius {0}, 2.5x breach damage, detonates if removed)</LastAutumn_SuicideVestArmedInspect>
+  <LastAutumn_SuicideBomberAlertExplanation>{0} Rebel suicide bomber(s) are advancing from multiple directions to breach your defenses (blast radius {1} cells, heavy wall damage). They never flee and detonate on close approach, downing, death, or vest removal. Click to cycle targets.</LastAutumn_SuicideBomberAlertExplanation>
+  <LastAutumn_SuicideBomberInspectPriming>Demolition vest: Fuse triggered</LastAutumn_SuicideBomberInspectPriming>
+  <LastAutumn_SuicideBomberInspectBreaching>Breach target: {0}</LastAutumn_SuicideBomberInspectBreaching>
+  <LastAutumn_SuicideBomberInspectAdvancing>Assaulting (never flees)</LastAutumn_SuicideBomberInspectAdvancing>
+  <LastAutumn_SuicideVestArmedInspect>Demolition charge: Armed (radius {0}, heavy wall damage, unsafe to remove)</LastAutumn_SuicideVestArmedInspect>
   <LastAutumn_SuicideVestSpentInspect>Demolition charge: Detonated</LastAutumn_SuicideVestSpentInspect>
-  <LastAutumn_SuicideHediffArmedTip>Armed charge: {0}-cell blast radius; detonates on proximity, downing, death, or strip.</LastAutumn_SuicideHediffArmedTip>
-  <LastAutumn_SuicideHediffPrimingTip>Fuse triggered! Detonating in 0.4 seconds!</LastAutumn_SuicideHediffPrimingTip>
+  <LastAutumn_SuicideHediffArmedTip>Armed charge (radius {0}): detonates on close approach, downing, death, or vest removal.</LastAutumn_SuicideHediffArmedTip>
+  <LastAutumn_SuicideHediffPrimingTip>Fuse triggered; detonating momentarily.</LastAutumn_SuicideHediffPrimingTip>
   <LastAutumn_SuicideHediffDetonatedTip>Charge already detonated.</LastAutumn_SuicideHediffDetonatedTip>
 
   <!-- Failure messages -->

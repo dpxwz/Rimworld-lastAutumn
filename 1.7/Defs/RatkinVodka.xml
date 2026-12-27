@@ -3,7 +3,7 @@
   <ThingDef ParentName="DrugBase">
     <defName>LastAutumn_RatkinVodka</defName>
     <label>Ratkin rice shochu</label>
-    <description>A fiery traditional Ratkin rice spirit that burns all the way down. Stronger than beer, it warms the drinker from within to ward off the cold.</description>
+    <description>A fiery traditional Ratkin distilled rice spirit that burns like hot coals going down. Far stronger than beer, it spreads warmth through the body to help ward off bitter cold.</description>
     <descriptionHyperlinks>
       <HediffDef>AlcoholHigh</HediffDef>
       <HediffDef>AlcoholTolerance</HediffDef>

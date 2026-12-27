@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_Pervitin.label>柏飞丁</LastAutumn_Pervitin.label>
-  <LastAutumn_Pervitin.description>一种甲基苯丙胺类中枢神经兴奋剂，俗称冰毒，据说曾有人靠它在风雪中狂奔四百公里。服用后可御寒、止痛并提振心情，过量时能抵御极厚积雪引发的低温症，但会降低意识并带有精神叶成瘾与过量风险。</LastAutumn_Pervitin.description>
+  <LastAutumn_Pervitin.description>一种压制成片的中枢神经兴奋剂，据说曾有人靠它在风雪中狂奔四百公里。服用后可御寒、止痛并提振心情；大剂量服用还能抵御深雪严寒，但会削弱意识，并伴有精神叶成瘾与过量风险。</LastAutumn_Pervitin.description>
   <LastAutumn_Pervitin.ingestible.ingestCommandString>服用{0}</LastAutumn_Pervitin.ingestible.ingestCommandString>
   <LastAutumn_Pervitin.ingestible.ingestReportString>正在服用{0}。</LastAutumn_Pervitin.ingestible.ingestReportString>
 </LanguageData>

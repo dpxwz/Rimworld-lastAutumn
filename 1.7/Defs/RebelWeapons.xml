@@ -3,7 +3,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_RebelWeapons</defName>
     <label>rebel weapons</label>
-    <description>Decode underground Ratkin Rebel Army workshop blueprints to machine six unconventional, low-cost cold-weather firearms at a machining table.</description>
+    <description>Decode underground Ratkin Rebel Army workshop blueprints to manufacture their unconventional, low-cost cold-weather firearms.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites>
       <li>Gunsmithing</li>
@@ -33,7 +33,7 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>LastAutumn_RebelInvertedSMG</defName>
     <label>rebel inverted SMG</label>
-    <description>An eccentric underground rebel submachine gun built upside down: the barrel sits flush along the bottom edge to tame muzzle climb, the curved magazine feeds downward from the top so gravity still helps when springs stiffen in extreme cold, and a full-palm squeeze lever replaces the trigger for thick winter mittens. Cheaper to stamp than a standard heavy SMG, though the obstructed sightline and rough finish cost it range and punch.</description>
+    <description>An upside-down homemade submachine gun built in underground workshops, pairing a top-mounted gravity-fed magazine with a full-palm squeeze lever suited to thick winter mittens. Cheap to produce and handy for close-quarters suppression, though rough workmanship limits its range and stopping power.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/RebelInvertedSMG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -121,7 +121,7 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>LastAutumn_RebelClockworkCarbine</defName>
     <label>rebel clockwork carbine</label>
-    <description>A compact underground carbine fitted with an oversized brass mainspring drum and wind-up key bolted to the receiver. Because homemade propellant burns sluggishly in sub-zero air, the pre-wound clockwork drive mechanically rips spent casings out and rams the next round home. Cheap and easy to turn out in bulk, though its short barrel and low-pressure ammunition leave it noticeably weaker than a true assault rifle.</description>
+    <description>A guerrilla carbine with a large brass mainspring housing welded to its receiver, using clockwork force to cycle cartridges so poor propellant will not jam in the freeze. Cheap and easy to mass-produce, though lacking in range and per-shot punch.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/RebelClockworkCarbine</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -209,7 +209,7 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>LastAutumn_RebelPulleyRifle</defName>
     <label>rebel pulley rifle</label>
-    <description>A workshop-built delayed-recoil burst rifle whose exposed brass pulley and steel drive cable ride outside the receiver because the underground lathes lacked the tolerance to fit them inside. Its reciprocating barrel fires a snappy two-round burst before recoil hits the shoulder, making it a frugal substitute for a standard assault rifle with slightly lower sustained output and accuracy.</description>
+    <description>A makeshift assault rifle with an exposed brass pulley and steel cable along its receiver, using an external recoil-delay mechanism to fire tight two-round bursts before kick reaches the shoulder. Inexpensive and a practical stand-in for service rifles.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/RebelPulleyRifle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -298,7 +298,7 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>LastAutumn_RebelBlowForwardShotgun</defName>
     <label>rebel blow-forward shotgun</label>
-    <description>A brutally simplified magazine-fed combat shotgun with a solid cast-iron breech and no conventional bolt. Firing relies on barrel friction from heavy shot to yank the entire barrel forward along twin spring-wrapped rails, cycling two-round bursts without delicate gas ports. Much cheaper than a chain shotgun, but heavier cycling vibration and shorter bursts leave it less devastating.</description>
+    <description>A blow-forward magazine shotgun with no conventional bolt; firing uses projectile friction to yank the entire barrel forward and eject the spent shell. Rugged, cold-proof, and cheap to make, though violent cycling vibration makes close-range follow-up shots rough.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/RebelBlowForwardShotgun</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -386,7 +386,7 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>LastAutumn_RebelHopperLMG</defName>
     <label>rebel hopper LMG</label>
-    <description>A squad light machine gun adapted for partisan logistics. Its sealed brass feed tower accepts stacks of ordinary five-round rifle stripper clips instead of scarce machine-gun belts, while a bulky antifreeze-filled thermal sleeve keeps the frozen barrel from shattering under rapid fire. Cheaper to build than a standard LMG, though its five-round bursts, bulk, and rough accuracy limit its firepower.</description>
+    <description>A cold-weather light machine gun topped with an upright brass feed hopper that accepts standard five-round infantry stripper clips, its barrel wrapped in an antifreeze thermal jacket to prevent brittle ruptures under sustained fire. Heavy and imprecise, but cheap to build and easy to keep supplied.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/RebelHopperLMG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -475,7 +475,7 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>LastAutumn_RebelDavisRifle</defName>
     <label>rebel Davis rifle</label>
-    <description>A double-ended recoilless anti-fortification rifle inspired by the classic Davis gun. A heavy crimson rotating breech sits at the center: firing launches an armor-piercing slug forward while simultaneously blasting an equal weight of cheap coal-slag countermass out the flared rear cone to cancel recoil. Much cheaper to machine than a precision sniper rifle and hits hard, but iron sights, high weight, and slow twin-end reloading leave it noticeably clunkier and less accurate.</description>
+    <description>A recoilless anti-fortification rifle built on the double-ended Davis principle, venting coal-slag countermass from the rear tube to offset the kick of its heavy armor-piercing slug. Far cheaper than a precision sniper rifle and formidable against armor, though heavy, unwieldy, and slow to reload.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/RebelDavisRifle</texPath>
       <graphicClass>Graphic_Single</graphicClass>

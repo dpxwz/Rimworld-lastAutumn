@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RatkinGuerrillaVeteranUniform</defName>
     <label>Ratkin guerrilla veteran uniform</label>
-    <description>A heavy, battle-hardened winter greatcoat worn by Ratkin guerrilla veterans, fitted with a thick wolf-fur turn-down collar, oiled leather shoulder reinforcement, leather ammo pouches with a cross-strap, and stitched cloth repair patches along the hem.</description>
+    <description>A heavy winter field coat worn by Ratkin guerrilla veterans, fitted with a wolf-fur collar and oiled leather shoulder guards, its hem marked by neat field repairs.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>

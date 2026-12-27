@@ -54,7 +54,7 @@
   <ThingDef ParentName="LastAutumn_RailwayCore">
     <defName>LastAutumn_KingdomRailwayGun</defName>
     <label>Kingdom railway gun</label>
-    <description>A siege gun mounted on a reinforced railway chassis. Disable the gun or its command terminal to stop the bombardment.</description>
+    <description>A massive siege gun mounted on railway tracks, capable of flattening entire fortifications. Heavily damaging the gun or disabling its fire control terminal will halt the bombardment.</description>
     <thingClass>LastAutumn.Building_KingdomRailwayGun</thingClass>
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
@@ -71,7 +71,7 @@
   <ThingDef ParentName="LastAutumn_RailwayCore">
     <defName>LastAutumn_KingdomRailwayGunArmored</defName>
     <label>armoured Kingdom railway gun</label>
-    <description>A siege gun mounted on a reinforced railway chassis. Disable the gun or its command terminal to stop the bombardment.</description>
+    <description>A heavily armored siege gun mounted on railway tracks, capable of flattening entire fortifications. Heavily damaging the gun or disabling its fire control terminal will halt the bombardment.</description>
     <thingClass>LastAutumn.Building_KingdomRailwayGun</thingClass>
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
@@ -88,7 +88,7 @@
   <ThingDef ParentName="LastAutumn_RailwayCore">
     <defName>LastAutumn_RailwayGunCommandTerminal</defName>
     <label>railway gun fire control</label>
-    <description>Clear the train and order a colonist to take control. Both systems must be above 25% integrity.</description>
+    <description>The command terminal controlling the railway gun's targeting and firing. Once the guards are cleared, it can be seized as long as neither the gun nor the terminal is heavily damaged.</description>
     <thingClass>LastAutumn.Building_RailwayGunCommandTerminal</thingClass>
     <graphicData>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -105,7 +105,7 @@
   <ThingDef ParentName="LastAutumn_RailwayCore">
     <defName>LastAutumn_RailwayGunCommandTerminalArmored</defName>
     <label>armoured railway gun fire control</label>
-    <description>Clear the train and order a colonist to take control. Both systems must be above 25% integrity.</description>
+    <description>An armored command terminal controlling the railway gun's targeting and firing. Once the guards are cleared, it can be seized as long as neither the gun nor the terminal is heavily damaged.</description>
     <thingClass>LastAutumn.Building_RailwayGunCommandTerminal</thingClass>
     <graphicData>
       <graphicClass>Graphic_Multi</graphicClass>

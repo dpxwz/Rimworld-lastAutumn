@@ -2,12 +2,12 @@
 <LanguageData>
   <LastAutumn_RatkinArmsCrateOpen>Open wooden crate</LastAutumn_RatkinArmsCrateOpen>
   <LastAutumn_RatkinArmsCrateState_Closed>State: Sealed</LastAutumn_RatkinArmsCrateState_Closed>
-  <LastAutumn_RatkinArmsCrateState_Open>State: Opened (trap triggered)</LastAutumn_RatkinArmsCrateState_Open>
-  <LastAutumn_RatkinArmsCrateExploded>The moment the wooden crate was pried open, a booby-trapped explosive charge inside detonated!</LastAutumn_RatkinArmsCrateExploded>
+  <LastAutumn_RatkinArmsCrateState_Open>State: Opened</LastAutumn_RatkinArmsCrateState_Open>
+  <LastAutumn_RatkinArmsCrateExploded>A booby-trapped explosive inside the wooden crate detonated.</LastAutumn_RatkinArmsCrateExploded>
 
   <LastAutumn_GhostParcelName>Ghost Parcel</LastAutumn_GhostParcelName>
-  <LastAutumn_GhostParcelDescription>The Ratkin Rebel Army wants Project 143 to prove its trustworthiness by holding {0} wooden crates of "cargo that cannot move through regular logistics" until a rebel courier arrives in 3 days.\n\nThe rebels insisted that the crates must never be opened. Kingdom commissariat inspectors may also arrive to search the colony—any contraband crate they spot will be confiscated on sight.</LastAutumn_GhostParcelDescription>
-  <LastAutumn_GhostParcelCratesDropped>The {0} wooden crates dropped by the Ratkin Rebel Army have arrived. A courier will come to collect them in 3 days—remember, do not open them.</LastAutumn_GhostParcelCratesDropped>
+  <LastAutumn_GhostParcelDescription>The Ratkin Rebel Army has asked Project 143 to hold {0} wooden crates for 3 days until a rebel courier arrives to collect them.\n\nThe rebels strictly forbade opening the crates. Ratkin Kingdom commissariat patrols may arrive to search the colony and confiscate any crate they spot on sight.</LastAutumn_GhostParcelDescription>
+  <LastAutumn_GhostParcelCratesDropped>The {0} wooden crates dropped by the Ratkin Rebel Army have arrived. A courier will come to collect them in 3 days.</LastAutumn_GhostParcelCratesDropped>
 
   <LastAutumn_GhostParcel_Offer_Line1>...Eager to get to work already? Fair enough, I do have a small errand for you.</LastAutumn_GhostParcel_Offer_Line1>
   <LastAutumn_GhostParcel_Offer_Line2>Let's be clear upfront: before we hand over the real intel, you'll need to do a few unpaid jobs to prove Project 143 can be trusted.</LastAutumn_GhostParcel_Offer_Line2>
@@ -25,18 +25,18 @@
   <LastAutumn_GhostParcel_Decline_Line2>Reach out whenever you're ready. The job isn't going anywhere.</LastAutumn_GhostParcel_Decline_Line2>
 
   <LastAutumn_GhostParcelSearchersLetterLabel>Kingdom commissariat</LastAutumn_GhostParcelSearchersLetterLabel>
-  <LastAutumn_GhostParcelSearchersLetterText>A Kingdom commissariat squad has arrived, claiming they received a tip that Project 143 is hiding contraband goods and demanding a thorough search of the colony.\n\nIf they spot any of the contraband crates, they will immediately confiscate and carry them off the map. Hide the crates before they leave, or perhaps a small "gift" could persuade them to look the other way...</LastAutumn_GhostParcelSearchersLetterText>
+  <LastAutumn_GhostParcelSearchersLetterText>A Kingdom commissariat squad has arrived on a tip to search Project 143 for contraband crates.\n\nKeep the crates hidden until they leave, or try bribing the commanding officer.</LastAutumn_GhostParcelSearchersLetterText>
   <LastAutumn_GhostParcelRaidLetterLabel>{0} confiscation raid</LastAutumn_GhostParcelRaidLetterLabel>
-  <LastAutumn_GhostParcelRaidLetterText>A commissariat force from {0} arrived on a tip about contraband at Project 143. Because relations are hostile, they are attacking the colony immediately!</LastAutumn_GhostParcelRaidLetterText>
-  <LastAutumn_GhostParcelSearcherDialogue>{0} is leading a Kingdom commissariat squad searching the colony for the reported contraband crates.</LastAutumn_GhostParcelSearcherDialogue>
-  <LastAutumn_GhostParcelCrateSpotted>{0} spotted a contraband crate! The commissariat is moving to confiscate it and haul it off the map!</LastAutumn_GhostParcelCrateSpotted>
-  <LastAutumn_GhostParcelCrateConfiscated>The Kingdom commissariat has confiscated a contraband crate and carried it off the map.</LastAutumn_GhostParcelCrateConfiscated>
-  <LastAutumn_GhostParcelSearchersLeavingClean>The commissariat failed to find any contraband and is leaving the colony.</LastAutumn_GhostParcelSearchersLeavingClean>
-  <LastAutumn_GhostParcelSearchersLeavingAfterFind>The commissariat has concluded its search and is leaving the colony.</LastAutumn_GhostParcelSearchersLeavingAfterFind>
+  <LastAutumn_GhostParcelRaidLetterText>A commissariat force from {0} arrived on a contraband tip. Because relations are hostile, they are attacking immediately.</LastAutumn_GhostParcelRaidLetterText>
+  <LastAutumn_GhostParcelSearcherDialogue>{0} is leading a Kingdom commissariat squad searching for contraband crates.</LastAutumn_GhostParcelSearcherDialogue>
+  <LastAutumn_GhostParcelCrateSpotted>{0} spotted a contraband crate. The commissariat is moving to confiscate it.</LastAutumn_GhostParcelCrateSpotted>
+  <LastAutumn_GhostParcelCrateConfiscated>The commissariat confiscated a wooden crate and carried it off.</LastAutumn_GhostParcelCrateConfiscated>
+  <LastAutumn_GhostParcelSearchersLeavingClean>The commissariat found no contraband and is leaving.</LastAutumn_GhostParcelSearchersLeavingClean>
+  <LastAutumn_GhostParcelSearchersLeavingAfterFind>The commissariat has finished searching and is leaving.</LastAutumn_GhostParcelSearchersLeavingAfterFind>
 
   <LastAutumn_GhostParcelCourierLetterLabel>Rebel courier arrived</LastAutumn_GhostParcelCourierLetterLabel>
-  <LastAutumn_GhostParcelCourierLetterText>A Ratkin Rebel Army courier named {0} has arrived at the colony to collect the three wooden crates stored at Project 143.\n\nHave a colonist talk to {0} to hand over the crates before they leave.</LastAutumn_GhostParcelCourierLetterText>
-  <LastAutumn_GhostParcelCourierTalk>Talk to {0} (hand over crates)</LastAutumn_GhostParcelCourierTalk>
+  <LastAutumn_GhostParcelCourierLetterText>Rebel courier {0} has arrived to collect the three stored wooden crates.</LastAutumn_GhostParcelCourierLetterText>
+  <LastAutumn_GhostParcelCourierTalk>Hand over crates to {0}</LastAutumn_GhostParcelCourierTalk>
   <LastAutumn_GhostParcelCourierDialogueTitle>Rebel Pickup Courier</LastAutumn_GhostParcelCourierDialogueTitle>
   <LastAutumn_GhostParcelCourierDialogueIntact>{0} pulls their cap low and glances around: "Command sent me to pick up the Ghost Parcel. Looks like you've got {1}/{2} crates here, seals completely untouched. Ready to hand them over?"</LastAutumn_GhostParcelCourierDialogueIntact>
   <LastAutumn_GhostParcelCourierDialogueOpened>{0} frowns at the faint smell of scorched powder: "Command sent me to pick up the Ghost Parcel. You've got {1}/{2} crates, alright, but {3} of them have clearly been opened... Ready to hand them over anyway?"</LastAutumn_GhostParcelCourierDialogueOpened>
@@ -46,9 +46,9 @@
   <LastAutumn_GhostParcelCourierReportLost>Admit all crates were lost</LastAutumn_GhostParcelCourierReportLost>
   <LastAutumn_GhostParcelCourierWait>Hold on a moment</LastAutumn_GhostParcelCourierWait>
 
-  <LastAutumn_GhostParcelResolvedIntact>All three crates were returned intact to the rebel courier. They mention Command will contact you shortly on the rebel communications radio.</LastAutumn_GhostParcelResolvedIntact>
-  <LastAutumn_GhostParcelResolvedOpened>All three crates were returned to the rebel courier, though the signs of tampering did not go unnoticed. They mention Command will contact you shortly on the rebel communications radio.</LastAutumn_GhostParcelResolvedOpened>
-  <LastAutumn_GhostParcelResolvedIncomplete>You failed to return all three crates to the rebels. The courier departed coldly; Command will contact you shortly on the rebel communications radio.</LastAutumn_GhostParcelResolvedIncomplete>
+  <LastAutumn_GhostParcelResolvedIntact>All three crates were handed over intact. Rebel Command will contact you shortly by radio.</LastAutumn_GhostParcelResolvedIntact>
+  <LastAutumn_GhostParcelResolvedOpened>All three crates were handed over, though the signs of tampering were noticed. Rebel Command will contact you shortly by radio.</LastAutumn_GhostParcelResolvedOpened>
+  <LastAutumn_GhostParcelResolvedIncomplete>Failed to return all crates. The courier has left; Rebel Command will contact you shortly by radio.</LastAutumn_GhostParcelResolvedIncomplete>
 
   <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1>All three crates came back completely untouched. Nicely done.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1>
   <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2>Since you passed the test, I won't keep you in the dark anymore.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2>

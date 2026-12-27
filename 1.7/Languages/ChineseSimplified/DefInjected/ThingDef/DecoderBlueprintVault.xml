@@ -5,7 +5,7 @@
   <LastAutumn_VaultBulkhead.label>冷备库隔离门</LastAutumn_VaultBulkhead.label>
   <LastAutumn_VaultBulkhead.description>冷备库内部的装甲隔离门。手动开关仍能运作，门体无法摧毁或拆除。</LastAutumn_VaultBulkhead.description>
   <LastAutumn_VaultDoor.label>加密金库门</LastAutumn_VaultDoor.label>
-  <LastAutumn_VaultDoor.description>装有六通道脉冲锁的防爆门，门体无法摧毁。选中一名队员，右键点击大门进行脉冲认证。连续三次认证失败会触发警报，届时只能强行切割门锁。</LastAutumn_VaultDoor.description>
+  <LastAutumn_VaultDoor.description>装有脉冲门锁的重型防爆门，门体无法摧毁。需要通过脉冲认证才能开启，反复验证失败将触发警报，迫使人员强行破拆门锁。</LastAutumn_VaultDoor.description>
   <LastAutumn_VaultAuthTerminal.label>旧式脉冲认证模块</LastAutumn_VaultAuthTerminal.label>
   <LastAutumn_VaultAuthTerminal.description>已停用的脉冲门锁模块。</LastAutumn_VaultAuthTerminal.description>
 </LanguageData>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_KingdomRailwayGun.label>王国巨型列车炮</LastAutumn_KingdomRailwayGun.label>
-  <LastAutumn_KingdomRailwayGun.description>铁路机动攻城重炮。将其耐久降至 25% 或以下，或瘫痪火控台，即可阻止炮击。</LastAutumn_KingdomRailwayGun.description>
+  <LastAutumn_KingdomRailwayGun.description>架设在铁轨上的巨型攻城重炮，火力足以夷平整片工事。重创炮体或瘫痪其火控台即可阻止炮击。</LastAutumn_KingdomRailwayGun.description>
   <LastAutumn_KingdomRailwayGunArmored.label>重装巨型列车炮</LastAutumn_KingdomRailwayGunArmored.label>
-  <LastAutumn_KingdomRailwayGunArmored.description>铁路机动攻城重炮。将其耐久降至 25% 或以下，或瘫痪火控台，即可阻止炮击。</LastAutumn_KingdomRailwayGunArmored.description>
+  <LastAutumn_KingdomRailwayGunArmored.description>加装厚重装甲的巨型铁路攻城重炮，火力足以夷平整片工事。重创炮体或瘫痪其火控台即可阻止炮击。</LastAutumn_KingdomRailwayGunArmored.description>
   <LastAutumn_RailwayGunCommandTerminal.label>列车炮指挥火控台</LastAutumn_RailwayGunCommandTerminal.label>
-  <LastAutumn_RailwayGunCommandTerminal.description>清除守军后可派殖民者接管火控。主炮与火控台的耐久均须高于 25%。</LastAutumn_RailwayGunCommandTerminal.description>
+  <LastAutumn_RailwayGunCommandTerminal.description>控制列车炮瞄准与击发的指挥终端。肃清守军后，若主炮与火控台均未遭受重创，便可将其接管。</LastAutumn_RailwayGunCommandTerminal.description>
   <LastAutumn_RailwayGunCommandTerminalArmored.label>装甲列车炮指挥火控台</LastAutumn_RailwayGunCommandTerminalArmored.label>
-  <LastAutumn_RailwayGunCommandTerminalArmored.description>清除守军后可派殖民者接管火控。主炮与火控台的耐久均须高于 25%。</LastAutumn_RailwayGunCommandTerminalArmored.description>
+  <LastAutumn_RailwayGunCommandTerminalArmored.description>配有装甲防护的列车炮指挥终端。肃清守军后，若主炮与火控台均未遭受重创，便可将其接管。</LastAutumn_RailwayGunCommandTerminalArmored.description>
   <LastAutumn_RailwayIncoming.label>来袭列车炮弹</LastAutumn_RailwayIncoming.label>
 </LanguageData>

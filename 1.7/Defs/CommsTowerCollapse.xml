@@ -19,15 +19,15 @@
   <GameConditionDef>
     <defName>LastAutumn_CommsTowerCollapse</defName>
     <label>communications tower collapse</label>
-    <description>The communications tower has collapsed. Comms consoles and orbital trader arrivals on this map now depend on a powered high-power communications tower.</description>
-    <letterText>The communications tower has collapsed. To use comms consoles and receive orbital traders again, keep at least one high-power communications tower powered on this map. Research fabrication to unlock it.</letterText>
+    <description>The main communications tower has collapsed. A powered high-power communications tower is required to operate comms consoles and contact orbital traders.</description>
+    <letterText>The main communications tower has collapsed, cutting off the colony's long-range communications. Build and power a high-power communications tower to restore contact.</letterText>
     <canAffectAllPlanetLayers>true</canAffectAllPlanetLayers>
   </GameConditionDef>
 
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_HighPowerCommsTower</defName>
     <label>high-power communications tower</label>
-    <description>A steel lattice tower with two banks of long-range antennas. After a communications tower collapse, keeping at least one of these towers powered on this map restores comms console service and allows orbital traders to visit again.</description>
+    <description>A steel lattice tower fitted with twin banks of long-range antennas. When powered, it maintains interstellar communications and orbital trade links if primary relay infrastructure fails.</description>
     <thingClass>Building</thingClass>
     <designationCategory>Misc</designationCategory>
     <uiOrder>2110</uiOrder>

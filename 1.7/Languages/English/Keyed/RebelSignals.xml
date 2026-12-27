@@ -45,48 +45,48 @@
   <LastAutumn_Tier2>Routine</LastAutumn_Tier2>
   <LastAutumn_Tier5>Classified</LastAutumn_Tier5>
   <LastAutumn_Tier7>Top secret</LastAutumn_Tier7>
-  <LastAutumn_NewSignal>Rebel radio detected {0}. Finish recording within 24 hours.</LastAutumn_NewSignal>
+  <LastAutumn_NewSignal>New signal: {0} (expires in 24h).</LastAutumn_NewSignal>
   <LastAutumn_Overview>Overview</LastAutumn_Overview>
   <LastAutumn_Desk0>Live signals</LastAutumn_Desk0>
   <LastAutumn_Desk1>Recordings</LastAutumn_Desk1>
   <LastAutumn_Desk2>Archives</LastAutumn_Desk2>
   <LastAutumn_Desk3>Field notes</LastAutumn_Desk3>
-  <LastAutumn_Empty0>No traffic. The radio will notify you when a signal appears.</LastAutumn_Empty0>
-  <LastAutumn_Empty1>Record a live transmission to begin.</LastAutumn_Empty1>
-  <LastAutumn_Empty2>Restored dispatches stay here for future review.</LastAutumn_Empty2>
+  <LastAutumn_Empty0>No live signals.</LastAutumn_Empty0>
+  <LastAutumn_Empty1>No recordings.</LastAutumn_Empty1>
+  <LastAutumn_Empty2>No archived dispatches.</LastAutumn_Empty2>
   <LastAutumn_Open0>Tune in</LastAutumn_Open0>
   <LastAutumn_Open1>Resume</LastAutumn_Open1>
   <LastAutumn_Open2>Read</LastAutumn_Open2>
   <LastAutumn_Left>Remaining </LastAutumn_Left>
   <LastAutumn_Drop>Drop</LastAutumn_Drop>
   <LastAutumn_Full>Inbox full</LastAutumn_Full>
-  <LastAutumn_ConfirmDrop>Discard this recording and all its progress?</LastAutumn_ConfirmDrop>
+  <LastAutumn_ConfirmDrop>Permanently discard this recording?</LastAutumn_ConfirmDrop>
   <LastAutumn_ReportTitle>Confirmed intelligence</LastAutumn_ReportTitle>
-  <LastAutumn_BookHelp>Only confirmed terms appear here. Captured papers, the relay mission and copied appendices can fill gaps in past reports.</LastAutumn_BookHelp>
-  <LastAutumn_Brief5>Same-cycle provost dispatches share a rotor order and 4-digit base key. Select an anchor group, pick a term from your notes and test rotor orders. Green = known, amber = valid unknown, red = invalid.</LastAutumn_Brief5>
-  <LastAutumn_Brief7>Two top-secret bursts reused the same one-time pad. Select any slot and pick a term from your notes to derive that column's pad. Valid pairs on both rows uniquely lock the column.</LastAutumn_Brief7>
+  <LastAutumn_BookHelp>Captured papers, relay logs, and copied appendices expand your codebook and fill gaps in past archives.</LastAutumn_BookHelp>
+  <LastAutumn_Brief5>Same-cycle dispatches share a rotor order and 4-digit base key. Pick a group and term, then test rotor orders.</LastAutumn_Brief5>
+  <LastAutumn_Brief7>Bursts A and B reused one pad. Test a term in any column—valid pairs on both rows lock it.</LastAutumn_Brief7>
   <LastAutumn_Badge5>Stepping 3-rotor</LastAutumn_Badge5>
   <LastAutumn_Badge7>Venona two-time pad</LastAutumn_Badge7>
-  <LastAutumn_StepA>Step A · Rotor order &amp; crib</LastAutumn_StepA>
-  <LastAutumn_StepB>Step B · Lock cycle base key</LastAutumn_StepB>
+  <LastAutumn_StepA>Step A · Rotor Order</LastAutumn_StepA>
+  <LastAutumn_StepB>Step B · Base Key</LastAutumn_StepB>
   <LastAutumn_Sweep>Bombe sweep ({0} intel)</LastAutumn_Sweep>
-  <LastAutumn_Swept>Bombe sweep complete: 4 wrong rotor orders eliminated.</LastAutumn_Swept>
+  <LastAutumn_Swept>4 wrong rotor orders eliminated.</LastAutumn_Swept>
   <LastAutumn_Submit5>Lock cycle key &amp; file</LastAutumn_Submit5>
   <LastAutumn_Submit7>Verify &amp; file twin dispatch</LastAutumn_Submit7>
-  <LastAutumn_Hint7>Traffic analysis · Column {0} row {1} refers to either "{2}" or "{3}".</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>Cycle key check failed. Review the rotor order and 4-digit base key.</LastAutumn_Wrong5>
-  <LastAutumn_Wrong7>Check failed. Confirm all 5 columns show valid pairs on both rows.</LastAutumn_Wrong7>
+  <LastAutumn_Hint7>Clue · Col {0} row {1} is "{2}" or "{3}".</LastAutumn_Hint7>
+  <LastAutumn_Wrong5>Check failed: wrong rotor order or base key.</LastAutumn_Wrong5>
+  <LastAutumn_Wrong7>Check failed: unlocked columns remain.</LastAutumn_Wrong7>
   <LastAutumn_PickCode>Choose a known term</LastAutumn_PickCode>
   <LastAutumn_ReviewHint>Review clue</LastAutumn_ReviewHint>
-  <LastAutumn_Incomplete>Enter all four digits.</LastAutumn_Incomplete>
-  <LastAutumn_DispatchForm>Dispatch slip · Group {0} gives a schedule. Check departure, assembly, handover, standby or immediate action.</LastAutumn_DispatchForm>
-  <LastAutumn_NightShift>The duty log mentions either dawn assembly or midnight handover.</LastAutumn_NightShift>
-  <LastAutumn_DayShift>The duty log rules out dawn assembly and midnight handover.</LastAutumn_DayShift>
+  <LastAutumn_Incomplete>Enter 4 digits.</LastAutumn_Incomplete>
+  <LastAutumn_DispatchForm>Slip · Group {0} is a schedule (departure / muster / relief / stand by / act now).</LastAutumn_DispatchForm>
+  <LastAutumn_NightShift>Duty log: Dawn muster or Midnight relief.</LastAutumn_NightShift>
+  <LastAutumn_DayShift>Duty log: excludes Dawn muster and Midnight relief.</LastAutumn_DayShift>
   <LastAutumn_ReadFull>Fully read {0}/{1}</LastAutumn_ReadFull>
   <LastAutumn_ReadPart>Partly read {0}/{1}</LastAutumn_ReadPart>
   <LastAutumn_Unconfirmed>Subject unconfirmed</LastAutumn_Unconfirmed>
   <LastAutumn_Confirmed>{0}  ·  Site {1}  ·  Orders {2}</LastAutumn_Confirmed>
-  <LastAutumn_ReportNote>Dashes mark gaps in your notes. New evidence updates this file and awards any remaining intel.</LastAutumn_ReportNote>
+  <LastAutumn_ReportNote>Missing entries auto-fill and award remaining intel as new codes are learned.</LastAutumn_ReportNote>
   <LastAutumn_RewardCap>Up to {0} intel</LastAutumn_RewardCap>
   <LastAutumn_Manifest>Dispatch receipt #{0} · Route includes {1}.</LastAutumn_Manifest>
   <LastAutumn_SourceInitial>Initial rebel notes</LastAutumn_SourceInitial>
@@ -99,17 +99,17 @@
   <LastAutumn_SourceRelay>Relay station log</LastAutumn_SourceRelay>
   <LastAutumn_SourceStamp>{0} · {1} ago</LastAutumn_SourceStamp>
   <LastAutumn_NextAppendix>New papers in {0}</LastAutumn_NextAppendix>
-  <LastAutumn_NewEvidence>{0} confirmed these terms · {1}</LastAutumn_NewEvidence>
-  <LastAutumn_Reinterpreted>. Updated {0} files and awarded {1} intel.</LastAutumn_Reinterpreted>
+  <LastAutumn_NewEvidence>{0} · Confirmed codes: {1}</LastAutumn_NewEvidence>
+  <LastAutumn_Reinterpreted>. Updated {0} files, +{1} intel.</LastAutumn_Reinterpreted>
   <LastAutumn_ManifestSchedule>Dispatch receipt #{0} · Duty log reads {1}.</LastAutumn_ManifestSchedule>
-  <LastAutumn_SourceHelp>Hover for source and date.</LastAutumn_SourceHelp>
-  <LastAutumn_RouteForm>Route slip · Group {0} is a stop. Check stations, depots, docks, outposts and sectors.</LastAutumn_RouteForm>
-  <LastAutumn_RouteStation>The driver recalls a rail or weather station, the northern depot or the docks.</LastAutumn_RouteStation>
-  <LastAutumn_RouteField>The driver recalls the southern viaduct, northern blind spot, western pass or outpost.</LastAutumn_RouteField>
+  <LastAutumn_SourceHelp>Hover for source.</LastAutumn_SourceHelp>
+  <LastAutumn_RouteForm>Slip · Group {0} is a stop (station / depot / docks / outpost / sector).</LastAutumn_RouteForm>
+  <LastAutumn_RouteStation>Handover: Transfer Station, Weather Station, North Depot, or Army Docks.</LastAutumn_RouteStation>
+  <LastAutumn_RouteField>En route: South Viaduct, North Blindspot, West Pass, or Outpost.</LastAutumn_RouteField>
   <LastAutumn_Unidentified>unidentified signal #{0}</LastAutumn_Unidentified>
   <LastAutumn_RecordedBlocks>{0}/5 blocks saved</LastAutumn_RecordedBlocks>
   <LastAutumn_SearchPeaks>Find a peak and try a demodulator</LastAutumn_SearchPeaks>
-  <LastAutumn_ReceptionHelp>Click a peak, fine-tune and try different modes. Recording starts on lock. Completed blocks survive signal loss. Public broadcasts and noise do not count.</LastAutumn_ReceptionHelp>
+  <LastAutumn_ReceptionHelp>Completed blocks survive signal loss. Civilian broadcasts and noise do not count.</LastAutumn_ReceptionHelp>
   <LastAutumn_DemodStream>Live reception</LastAutumn_DemodStream>
   <LastAutumn_CivilStation0>Weather service</LastAutumn_CivilStation0>
   <LastAutumn_CivilStation1>Rail dispatch</LastAutumn_CivilStation1>
@@ -122,17 +122,17 @@
   <LastAutumn_CivilTraffic5>PORT // ICEBREAKER UNDER WAY</LastAutumn_CivilTraffic5>
   <LastAutumn_Interference0>Broadband noise</LastAutumn_Interference0>
   <LastAutumn_Interference1>Pulse interference</LastAutumn_Interference1>
-  <LastAutumn_WatchStatus>On watch. Incoming signals will trigger a notice.</LastAutumn_WatchStatus>
+  <LastAutumn_WatchStatus>Listening...</LastAutumn_WatchStatus>
   <LastAutumn_Newer>Newer</LastAutumn_Newer>
   <LastAutumn_Older>Older</LastAutumn_Older>
   <LastAutumn_FreeHint>First clue free</LastAutumn_FreeHint>
-  <LastAutumn_NoIntel>Not enough intel. No points spent.</LastAutumn_NoIntel>
-  <LastAutumn_Research>Confirm one term ({0} intel)</LastAutumn_Research>
-  <LastAutumn_ResearchHelp>Ask a rebel archivist to confirm one missing term, starting with the subject. All related reports will update.</LastAutumn_ResearchHelp>
+  <LastAutumn_NoIntel>Not enough intel.</LastAutumn_NoIntel>
+  <LastAutumn_Research>Verify missing code ({0} intel)</LastAutumn_Research>
+  <LastAutumn_ResearchHelp>Verify one missing code (subject first); updates all related archives.</LastAutumn_ResearchHelp>
   <LastAutumn_SourceResearch>Archivist’s reply</LastAutumn_SourceResearch>
-  <LastAutumn_FileUpdated>Reply filed. Related reports updated.</LastAutumn_FileUpdated>
+  <LastAutumn_FileUpdated>Verified. Related archives updated.</LastAutumn_FileUpdated>
   <LastAutumn_CodebookValidUnknown>Pending · {0}</LastAutumn_CodebookValidUnknown>
-  <LastAutumn_CodebookDesc7>Click a known term to try it in the highlighted slot and derive the opposite row.</LastAutumn_CodebookDesc7>
+  <LastAutumn_CodebookDesc7>Click a term to test the active slot and derive the opposite row.</LastAutumn_CodebookDesc7>
   <LastAutumn_CodeFilter0>All</LastAutumn_CodeFilter0>
   <LastAutumn_CodeFilter1>Callsign</LastAutumn_CodeFilter1>
   <LastAutumn_CodeFilter2>Location</LastAutumn_CodeFilter2>
@@ -149,36 +149,36 @@
   <LastAutumn_Ch05GroupBait>Grp #{0} ★Bait</LastAutumn_Ch05GroupBait>
   <LastAutumn_Ch05PeerHeader>Cycle peer (#{0})</LastAutumn_Ch05PeerHeader>
   <LastAutumn_Ch05PeerSwitch>Next {0}/{1}</LastAutumn_Ch05PeerSwitch>
-  <LastAutumn_Ch05NoPeerHint>Only 1 provost recording in Cycle #{0}. Wait for another same-cycle signal for depth comparison, or send bait via Kingdom Radio Logistics.</LastAutumn_Ch05NoPeerHint>
-  <LastAutumn_Ch05RotorEliminated>Eliminated by Bombe sweep</LastAutumn_Ch05RotorEliminated>
+  <LastAutumn_Ch05NoPeerHint>Only 1 recording in Cycle #{0}. Wait for a peer to cross-check, or send bait via Kingdom Radio → Logistics.</LastAutumn_Ch05NoPeerHint>
+  <LastAutumn_Ch05RotorEliminated>Eliminated</LastAutumn_Ch05RotorEliminated>
   <LastAutumn_Ch05DerivedBaseKey>Base key</LastAutumn_Ch05DerivedBaseKey>
-  <LastAutumn_Ch05SweepDone>Bombe complete: 4 wrong orders eliminated</LastAutumn_Ch05SweepDone>
-  <LastAutumn_Ch05StepBDesc>Switching rotor orders syncs the derived base key, or type 4 digits manually.</LastAutumn_Ch05StepBDesc>
-  <LastAutumn_Ch05TrialSummary>Trial: {0}/5 known · {1}/5 pending · {2}/5 invalid</LastAutumn_Ch05TrialSummary>
-  <LastAutumn_Ch05TrialAwaiting>Select an anchor group and a known term, or enter a 4-digit base key.</LastAutumn_Ch05TrialAwaiting>
-  <LastAutumn_Ch05CycleBonusTip>Breaking this dispatch locks Cycle #{0}'s key, letting other recordings in the same cycle file in one click.</LastAutumn_Ch05CycleBonusTip>
-  <LastAutumn_Ch05BaitClue>Gardening hit · This is the Kingdom's encrypted reply to your bait. Group {0} is guaranteed to be "{1} {2}".</LastAutumn_Ch05BaitClue>
-  <LastAutumn_Ch05ClueOrigin>Provost header · Group {0} is the sender callsign (Army HQ / Provost Corps / Artillery Battery).</LastAutumn_Ch05ClueOrigin>
-  <LastAutumn_Ch05ClueSite>Provost header · Group {0} is a site or sector.</LastAutumn_Ch05ClueSite>
-  <LastAutumn_Ch05ClueOrder>Provost header · Group {0} is a schedule or order.</LastAutumn_Ch05ClueOrder>
-  <LastAutumn_Hint5Bait>A repair log fragment shows this cycle begins with rotor {0}.</LastAutumn_Hint5Bait>
-  <LastAutumn_Hint5Origin>Duty logs show group {0} is either "{1}" or "{2}".</LastAutumn_Hint5Origin>
-  <LastAutumn_Hint5SiteStation>Duty logs place group {0} at a station (Transfer Station / Weather Station / North Depot / Army Docks).</LastAutumn_Hint5SiteStation>
-  <LastAutumn_Hint5SiteField>Duty logs place group {0} in a field sector (South Viaduct / North Blindspot / West Pass / Outpost).</LastAutumn_Hint5SiteField>
-  <LastAutumn_Hint5OrderNight>Duty logs mark group {0} as a night order (Dawn muster or Midnight relief).</LastAutumn_Hint5OrderNight>
-  <LastAutumn_Hint5OrderDay>Duty logs rule out night orders for group {0} (Stand by / Act now / 04:00 Departure).</LastAutumn_Hint5OrderDay>
-  <LastAutumn_BaitSignalArrived>Rebel radio caught a provost reply to your bait ({0}). Finish recording within 24 hours.</LastAutumn_BaitSignalArrived>
-  <LastAutumn_GardeningCycleSolved>Current provost cycle key is already broken</LastAutumn_GardeningCycleSolved>
-  <LastAutumn_GardeningAlreadyUsed>Bait already sent this cycle; wait for next key rotation</LastAutumn_GardeningAlreadyUsed>
-  <LastAutumn_GardeningQueueFull>Live signals and recording inbox are both full</LastAutumn_GardeningQueueFull>
-  <LastAutumn_Ch07ColumnGuide>Twin columns · 1.Callsign / 2.Subject / 3.Location / 4.Schedule / 5.Closing (use category filters on the right).</LastAutumn_Ch07ColumnGuide>
+  <LastAutumn_Ch05SweepDone>4 wrong orders eliminated</LastAutumn_Ch05SweepDone>
+  <LastAutumn_Ch05StepBDesc>Auto-syncs derived key, or enter 4 digits manually.</LastAutumn_Ch05StepBDesc>
+  <LastAutumn_Ch05TrialSummary>{0}/5 known · {1}/5 pending · {2}/5 invalid</LastAutumn_Ch05TrialSummary>
+  <LastAutumn_Ch05TrialAwaiting>Pick a group and term, or enter a 4-digit base key.</LastAutumn_Ch05TrialAwaiting>
+  <LastAutumn_Ch05CycleBonusTip>Locks Cycle #{0}'s key for one-click filing of other recordings in this cycle.</LastAutumn_Ch05CycleBonusTip>
+  <LastAutumn_Ch05BaitClue>Bait hit · Group {0} is "{1} {2}".</LastAutumn_Ch05BaitClue>
+  <LastAutumn_Ch05ClueOrigin>Header · Group {0} is the sender callsign (Army HQ / Provost Corps / Artillery Battery).</LastAutumn_Ch05ClueOrigin>
+  <LastAutumn_Ch05ClueSite>Header · Group {0} is a site or sector.</LastAutumn_Ch05ClueSite>
+  <LastAutumn_Ch05ClueOrder>Header · Group {0} is a schedule or order.</LastAutumn_Ch05ClueOrder>
+  <LastAutumn_Hint5Bait>Repair log · Cycle starts with rotor {0}.</LastAutumn_Hint5Bait>
+  <LastAutumn_Hint5Origin>Duty log · Group {0} is "{1}" or "{2}".</LastAutumn_Hint5Origin>
+  <LastAutumn_Hint5SiteStation>Duty log · Group {0} is at a station (Transfer Station / Weather Station / North Depot / Army Docks).</LastAutumn_Hint5SiteStation>
+  <LastAutumn_Hint5SiteField>Duty log · Group {0} is in the field (South Viaduct / North Blindspot / West Pass / Outpost).</LastAutumn_Hint5SiteField>
+  <LastAutumn_Hint5OrderNight>Duty log · Group {0} is a night order (Dawn muster / Midnight relief).</LastAutumn_Hint5OrderNight>
+  <LastAutumn_Hint5OrderDay>Duty log · Group {0} is a standard order (Stand by / Act now / 04:00 Departure).</LastAutumn_Hint5OrderDay>
+  <LastAutumn_BaitSignalArrived>Provost bait reply intercepted ({0}); expires in 24h.</LastAutumn_BaitSignalArrived>
+  <LastAutumn_GardeningCycleSolved>Cycle key already broken</LastAutumn_GardeningCycleSolved>
+  <LastAutumn_GardeningAlreadyUsed>Bait already sent this cycle</LastAutumn_GardeningAlreadyUsed>
+  <LastAutumn_GardeningQueueFull>Signal or recording queue full</LastAutumn_GardeningQueueFull>
+  <LastAutumn_Ch07ColumnGuide>Columns: 1 Callsign · 2 Subject · 3 Location · 4 Schedule · 5 Closing</LastAutumn_Ch07ColumnGuide>
   <LastAutumn_Ch07Col0>Col 1 · Callsign</LastAutumn_Ch07Col0>
   <LastAutumn_Ch07Col1>Col 2 · Subject</LastAutumn_Ch07Col1>
   <LastAutumn_Ch07Col2>Col 3 · Location</LastAutumn_Ch07Col2>
   <LastAutumn_Ch07Col3>Col 4 · Schedule</LastAutumn_Ch07Col3>
   <LastAutumn_Ch07Col4>Col 5 · Closing</LastAutumn_Ch07Col4>
   <LastAutumn_Ch07PadUnlocked>Unlocked</LastAutumn_Ch07PadUnlocked>
-  <LastAutumn_Ch07DualValidCount>Dual-valid columns locked: {0} / {1}</LastAutumn_Ch07DualValidCount>
+  <LastAutumn_Ch07DualValidCount>Locked: {0} / {1} columns</LastAutumn_Ch07DualValidCount>
   <LastAutumn_Ch07ClearCol>Clear column</LastAutumn_Ch07ClearCol>
   <LastAutumn_Ch07ClearAll>Clear all</LastAutumn_Ch07ClearAll>
   <LastAutumn_Ch07AwaitingTrial>Awaiting trial</LastAutumn_Ch07AwaitingTrial>
@@ -192,24 +192,24 @@
   <LastAutumn_Channel0>Academy Telemetry</LastAutumn_Channel0>
   <LastAutumn_Tier0>Academy</LastAutumn_Tier0>
   <LastAutumn_Badge0>Interleaved frame</LastAutumn_Badge0>
-  <LastAutumn_Brief0>Swap column order and shift slipped columns until all 5 rows decode to valid codebook terms and pass CHK.</LastAutumn_Brief0>
+  <LastAutumn_Brief0>Reorder columns and align slipped phases until all 5 rows decode validly and pass CHK.</LastAutumn_Brief0>
   <LastAutumn_Submit0>Verify &amp; resolve vault coords</LastAutumn_Submit0>
-  <LastAutumn_Wrong0>Frame check failed. Confirm all 5 rows decode to valid terms and pass CHK.</LastAutumn_Wrong0>
-  <LastAutumn_Hint0>Telemetry sample · Row {0} plaintext is "{1} {2}".</LastAutumn_Hint0>
+  <LastAutumn_Wrong0>Check failed: invalid code or CHK error.</LastAutumn_Wrong0>
+  <LastAutumn_Hint0>Sample clue · Row {0} is "{1} {2}".</LastAutumn_Hint0>
   <LastAutumn_Ch00RewardTag>Target: Vault Coords</LastAutumn_Ch00RewardTag>
-  <LastAutumn_Ch00ReportSummary>Royal Academy protocol vault coordinates resolved and marked on the world map.</LastAutumn_Ch00ReportSummary>
-  <LastAutumn_Ch00StructuralLead>Telemetry signature · 5 columns contain 4 code digits plus 1 row-sum CHK column; RX columns #{0} and #{1} suffer ionospheric phase slip.</LastAutumn_Ch00StructuralLead>
-  <LastAutumn_CodebookDesc0>Cross-check the 5 rows on the left against known terms. Green = known, amber = valid unknown, red = invalid.</LastAutumn_CodebookDesc0>
+  <LastAutumn_Ch00ReportSummary>Vault coordinates resolved and marked on the world map.</LastAutumn_Ch00ReportSummary>
+  <LastAutumn_Ch00StructuralLead>Frame · 4 code columns + 1 row-sum CHK; RX columns #{0} and #{1} have phase slip.</LastAutumn_Ch00StructuralLead>
+  <LastAutumn_CodebookDesc0>Verify decoded rows against notes (Green = known · Amber = pending · Red = invalid).</LastAutumn_CodebookDesc0>
   <LastAutumn_Ch00ColHeader>Col {0}</LastAutumn_Ch00ColHeader>
   <LastAutumn_Ch00ChkHeader>CHK</LastAutumn_Ch00ChkHeader>
   <LastAutumn_Ch00DecodeHeader>Live Decode</LastAutumn_Ch00DecodeHeader>
   <LastAutumn_Ch00RowLabel>Row {0}</LastAutumn_Ch00RowLabel>
-  <LastAutumn_Ch00SwapColTip>Click to select this column, then click another column header to swap.</LastAutumn_Ch00SwapColTip>
-  <LastAutumn_Ch00LockedColTip>Locked by Energy Tower frame sync calibration.</LastAutumn_Ch00LockedColTip>
+  <LastAutumn_Ch00SwapColTip>Click two column headers to swap.</LastAutumn_Ch00SwapColTip>
+  <LastAutumn_Ch00LockedColTip>Sync-locked.</LastAutumn_Ch00LockedColTip>
   <LastAutumn_Ch00ShiftLegend>(* = phase slip)</LastAutumn_Ch00ShiftLegend>
-  <LastAutumn_Ch00StatusSummary>Valid rows: {0} / {1}    CHK passed: {2} / {3}</LastAutumn_Ch00StatusSummary>
-  <LastAutumn_Ch00SyncButton>Tower Sync Calibration (1 left)</LastAutumn_Ch00SyncButton>
-  <LastAutumn_Ch00SyncUsed>Tower Sync Complete</LastAutumn_Ch00SyncUsed>
-  <LastAutumn_Ch00SyncSuccess>Tower sync complete: aligned and locked "{0}".</LastAutumn_Ch00SyncSuccess>
+  <LastAutumn_Ch00StatusSummary>Valid rows: {0}/{1}    CHK: {2}/{3}</LastAutumn_Ch00StatusSummary>
+  <LastAutumn_Ch00SyncButton>Tower Sync Calibration (1 use)</LastAutumn_Ch00SyncButton>
+  <LastAutumn_Ch00SyncUsed>Sync Calibration Used</LastAutumn_Ch00SyncUsed>
+  <LastAutumn_Ch00SyncSuccess>Sync calibration complete: locked "{0}".</LastAutumn_Ch00SyncSuccess>
   <LastAutumn_Ch00ResetButton>Reset</LastAutumn_Ch00ResetButton>
 </LanguageData>

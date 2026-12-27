@@ -16,7 +16,7 @@
     <description>A fortified Ratkin Kingdom outpost. The garrison guards a warehouse of military supplies.</description>
     <approachOrderString>Attack {0}</approachOrderString>
     <approachingReportString>Attacking {0}.</approachingReportString>
-    <arrivedLetter>The Kingdom garrison is defending the warehouse. Watch for traps and automatic turrets.</arrivedLetter>
+    <arrivedLetter>The Kingdom garrison is defending the supply depot, with traps and automatic turrets guarding the approaches.</arrivedLetter>
     <tags Inherit="False">
       <li>LastAutumn_KingdomOutpost</li>
     </tags>

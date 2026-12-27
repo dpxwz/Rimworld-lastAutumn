@@ -25,7 +25,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_WeatherProbe</defName>
     <label>weather probe</label>
-    <description>A meteorological and geomagnetic mast issued by the Royal Academy of Engineering. While powered, it periodically transmits climate telemetry to the Ratkin Kingdom for Kingdom Contribution; high-power mode increases output at the cost of lowering concealment.</description>
+    <description>A weather monitoring mast issued by the Royal Academy of Engineering, its spinning cups tracking the approaching freeze. While powered, it periodically transmits data to the Ratkin Kingdom for Kingdom Contribution; switching to high power earns more contribution, but makes the colony easier to detect.</description>
     <thingClass>Building</thingClass>
     <designationCategory>Misc</designationCategory>
     <uiOrder>3250</uiOrder>

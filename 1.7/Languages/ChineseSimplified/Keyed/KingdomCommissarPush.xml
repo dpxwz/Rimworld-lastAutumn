@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- 袭击信件 -->
-  <LastAutumn_CommissarPushLetterLabel>王国袭击：督军督战推进</LastAutumn_CommissarPushLetterLabel>
-  <LastAutumn_CommissarPushLetterText>一支由 {0} 名王国精英督军率领的正面突击部队（共 {1} 名士兵，总计 {2} 人）正顶着风雪向 143 号工程正面推进！\n\n只要敌阵中仍有任意一名王国精英督军保持站立并处于督战状态，该推进部队就会彻底拒绝溃逃。\n\n战术建议：优先集火击倒或击毙全部精英督军。一旦最后一名精英督军倒下，敌军士气将立即动摇；若此时敌军伤亡已达到溃逃阈值，残部会立刻全面溃散。</LastAutumn_CommissarPushLetterText>
+  <LastAutumn_CommissarPushLetterLabel>王国袭击：督军推进</LastAutumn_CommissarPushLetterLabel>
+  <LastAutumn_CommissarPushLetterText>{0} 名王国精英督军正率领 {1} 名士兵（共 {2} 人）向 143 号工程推进。精英督军在场期间，敌军不会溃逃；清除全部督军后敌军士气将动摇。</LastAutumn_CommissarPushLetterText>
   <LastAutumn_CommissarPushFallbackLetterLabel>王国袭击：正面强攻</LastAutumn_CommissarPushFallbackLetterLabel>
-  <LastAutumn_CommissarPushFallbackLetterText>一支包含 {0} 名士兵的鼠族王国正面步兵部队正在向 143 号工程发起进攻。（本波正面预算低于督战推进门槛，敌军未编入精英督军。）</LastAutumn_CommissarPushFallbackLetterText>
+  <LastAutumn_CommissarPushFallbackLetterText>一支 {0} 人的鼠族王国步兵部队正在向 143 号工程发起正面进攻。</LastAutumn_CommissarPushFallbackLetterText>
 
   <!-- 斩首反馈与士气溃散 -->
-  <LastAutumn_CommissarPushCommissarDown>一名王国精英督军已失去督战能力！敌阵中还剩 {0} 名精英督军。</LastAutumn_CommissarPushCommissarDown>
-  <LastAutumn_CommissarPushAllCommissarsDown>王国督军全灭，敌军士气动摇！</LastAutumn_CommissarPushAllCommissarsDown>
-  <LastAutumn_CommissarPushFleeing>失去督军约束后，{0}的推进部队士气崩溃，正在四散溃逃！</LastAutumn_CommissarPushFleeing>
-  <LastAutumn_CommissarPushGiveUp>{0}的进攻部队放弃了持续强攻，正在撤离地图。</LastAutumn_CommissarPushGiveUp>
+  <LastAutumn_CommissarPushCommissarDown>一名王国精英督军倒下，场上还剩 {0} 名。</LastAutumn_CommissarPushCommissarDown>
+  <LastAutumn_CommissarPushAllCommissarsDown>王国精英督军已全数清除，敌军士气动摇。</LastAutumn_CommissarPushAllCommissarsDown>
+  <LastAutumn_CommissarPushFleeing>失去督军后，{0}的推进部队正在溃逃。</LastAutumn_CommissarPushFleeing>
+  <LastAutumn_CommissarPushGiveUp>{0}的进攻部队已放弃进攻并开始撤离。</LastAutumn_CommissarPushGiveUp>
 
   <!-- 地图标注、警报与检查面板 -->
   <LastAutumn_CommissarOverlayTag>精英督军</LastAutumn_CommissarOverlayTag>
   <LastAutumn_CommissarAlertLabel>督军督战：{0} 名精英督军</LastAutumn_CommissarAlertLabel>
-  <LastAutumn_CommissarAlertWaveLine>· 督战波次 #{0}：剩余精英督军 {1}/{2} · 存活兵力 {3} · 当前伤亡 {4}（溃逃阈值 {5}）</LastAutumn_CommissarAlertWaveLine>
-  <LastAutumn_CommissarAlertHint>只要敌阵中仍有精英督军站立，该部王国士兵便不会溃逃。击倒、击毙或俘虏全部精英督军即可解除锁逃并触发士气动摇。点击警报可依次定位场上的精英督军。</LastAutumn_CommissarAlertHint>
-  <LastAutumn_CommissarInspectSelf>职责：王国精英督军（存活期间本队拒绝溃逃 · 剩余督军 {0} 名）</LastAutumn_CommissarInspectSelf>
-  <LastAutumn_CommissarInspectEnforced>督战状态：受精英督军督战，拒绝溃逃（剩余督军 {0} 名）</LastAutumn_CommissarInspectEnforced>
-  <LastAutumn_CommissarInspectMoraleBroken>督战状态：督军全灭，士气已动摇（当前伤亡 {0} / 溃逃阈值 {1}）</LastAutumn_CommissarInspectMoraleBroken>
+  <LastAutumn_CommissarAlertWaveLine>· 波次 #{0}：精英督军 {1}/{2} · 存活 {3} · 伤亡 {4}</LastAutumn_CommissarAlertWaveLine>
+  <LastAutumn_CommissarAlertHint>精英督军在场期间敌军不会溃逃。点击警报可定位场上的精英督军。</LastAutumn_CommissarAlertHint>
+  <LastAutumn_CommissarInspectSelf>王国精英督军（在场期间本队不会溃逃，剩余 {0} 名）</LastAutumn_CommissarInspectSelf>
+  <LastAutumn_CommissarInspectEnforced>督战中：不会溃逃（剩余督军 {0} 名）</LastAutumn_CommissarInspectEnforced>
+  <LastAutumn_CommissarInspectMoraleBroken>督军已清除，士气动摇</LastAutumn_CommissarInspectMoraleBroken>
 
   <!-- 触发失败提示 -->
   <LastAutumn_CommissarPushFailNoHomeMap>未找到主基地地图。</LastAutumn_CommissarPushFailNoHomeMap>

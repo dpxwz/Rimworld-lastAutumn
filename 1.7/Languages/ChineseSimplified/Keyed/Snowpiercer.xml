@@ -2,61 +2,61 @@
 <LanguageData>
   <!-- Quest titles & descriptions -->
   <LastAutumn_SnowpiercerName>雪国列车</LastAutumn_SnowpiercerName>
-  <LastAutumn_SnowpiercerDescription>皇家工程院发来紧急指令：一列载有关键工程物资与人员的工程院列车在 {0} 附近的白幕中被困。\n\n工程院命令你立刻派出救援队救出车上的鼠族工程师，并允许你带走列车上的「能量塔升级蓝图-完整」与两枚「能量塔核心」作为回报。车上另有 4 名随车鼠族工人等待救援；工程院只在乎工程师的安危，但若你信奉仁善戒律，未能救出并护送全部工人登机将被视作违背仁善。\n\n列车所在区域正处于持续白幕之下。该地点仅可进入一次且无法重组远行队，只能通过步行至地图边缘撤离，全员离开后列车将被大雪掩埋。带回工程师后，鼠族王国的穿梭机将降落在你的殖民地负责接应；若工程师在任何地点死亡或未能随穿梭机起飞，任务将立即失败。</LastAutumn_SnowpiercerDescription>
+  <LastAutumn_SnowpiercerDescription>皇家工程院发来紧急指令：一列工程院列车在 {0} 附近的白幕中被困。\n\n前往救出车上的鼠族工程师，并带回殖民地交由王国穿梭机接应；列车上的「能量塔升级蓝图-完整」与两枚「能量塔核心」归你所有。车上另有 4 名随车工人，虽非工程院硬性要求，但若弃之不顾将违背仁善戒律。\n\n该区域处于持续白幕下，仅可进入一次且无法重组远行队，需步行至地图边缘撤离。</LastAutumn_SnowpiercerDescription>
 
   <LastAutumn_SnowpiercerRebelName>雪国列车</LastAutumn_SnowpiercerRebelName>
-  <LastAutumn_SnowpiercerRebelDescription>鼠族起义军通过监听网截获了皇家工程院的求救通讯：一列工程院运输列车因白幕被困在 {0} 附近。起义军判断车上装有关键的能量塔建造物资，并已将准确坐标发送给你。\n\n这个任务不提供额外报酬，列车上的「能量塔升级蓝图-完整」与两枚「能量塔核心」归你所有。根据截获的情报，列车旁仍有鼠族王国士兵在风雪中驻守。\n\n列车所在区域正处于持续白幕之下，仅可进入一次且无法重组远行队，只能通过步行至地图边缘撤离。带走蓝图与全部能量塔核心并离开地图即可完成任务。</LastAutumn_SnowpiercerRebelDescription>
+  <LastAutumn_SnowpiercerRebelDescription>鼠族起义军截获求救通讯，定位了一列因白幕被困在 {0} 附近的皇家工程院列车。车旁仍有王国士兵驻守。\n\n无额外报酬，带走车上的「能量塔升级蓝图-完整」与两枚「能量塔核心」并撤离即可完成任务。\n\n该区域处于持续白幕下，仅可进入一次且无法重组远行队，需步行至地图边缘撤离。</LastAutumn_SnowpiercerRebelDescription>
 
   <LastAutumn_SnowpiercerInterceptName>雪国列车</LastAutumn_SnowpiercerInterceptName>
-  <LastAutumn_SnowpiercerInterceptDescription>{0} 自行截获了皇家工程院的断续求救通讯，研判一列装载有「能量塔升级蓝图-完整」与两枚「能量塔核心」的工程院列车正被困在附近的白幕中，车旁可能仍有王国武装人员驻守。\n\n由于缺乏完整的情报网，你只能在世界地图上标出 3 处疑似信号坐标——其中只有 1 处是真正的被困列车，其余为干扰信号。\n\n这些区域均处于持续白幕之下，无法重组远行队且仅可进入一次，只能通过步行至地图边缘撤离。找到真正的列车，带走蓝图与全部能量塔核心并离开地图即可完成任务。</LastAutumn_SnowpiercerInterceptDescription>
+  <LastAutumn_SnowpiercerInterceptDescription>{0} 截获了皇家工程院的断续求救通讯，在世界地图上标出了 3 处疑似坐标，其中仅 1 处为真正被困的列车，车旁可能有王国武装驻守。\n\n找到列车，带走「能量塔升级蓝图-完整」与两枚「能量塔核心」并撤离即可完成任务。这些区域均处于持续白幕下，仅可进入一次且需步行至地图边缘撤离。</LastAutumn_SnowpiercerInterceptDescription>
 
   <!-- World map labels for Variant B disguised real site -->
   <LastAutumn_SnowpiercerSuspectedSiteLabel>疑似受困列车信号</LastAutumn_SnowpiercerSuspectedSiteLabel>
-  <LastAutumn_SnowpiercerSuspectedSiteDesc>根据截获的断续工程院求救通讯三角定位出的疑似坐标，当地正被猛烈白幕暴雪覆盖。真正的被困列车可能位于此处，也可能是一处错误信号。</LastAutumn_SnowpiercerSuspectedSiteDesc>
+  <LastAutumn_SnowpiercerSuspectedSiteDesc>根据断续求救通讯定位的疑似坐标，当地正被白幕覆盖，可能是真正的被困列车或干扰信号。</LastAutumn_SnowpiercerSuspectedSiteDesc>
 
   <!-- Right-click rescue options & messages -->
   <LastAutumn_RescueEngineerOption>解救工程师：{0}</LastAutumn_RescueEngineerOption>
   <LastAutumn_RescueWorkerOption>解救工人：{0}</LastAutumn_RescueWorkerOption>
-  <LastAutumn_RescuedEngineerMsg>已解救工程院工程师 {0}！其已作为临时殖民者加入队伍，请尽快将其护送离开暴雪区域。</LastAutumn_RescuedEngineerMsg>
-  <LastAutumn_RescuedWorkerMsg>已解救列车工人 {0}！其已作为临时殖民者加入队伍。</LastAutumn_RescuedWorkerMsg>
+  <LastAutumn_RescuedEngineerMsg>已解救工程师 {0}，对方已暂时加入队伍。</LastAutumn_RescuedEngineerMsg>
+  <LastAutumn_RescuedWorkerMsg>已解救工人 {0}，对方已暂时加入队伍。</LastAutumn_RescuedWorkerMsg>
   <LastAutumn_EngineerTitle>工程院工程师</LastAutumn_EngineerTitle>
   <LastAutumn_WorkerTitle>列车工人</LastAutumn_WorkerTitle>
 
   <!-- Map arrival messages -->
   <LastAutumn_SnowpiercerDecoyArrivedLabel>错误信号坐标</LastAutumn_SnowpiercerDecoyArrivedLabel>
-  <LastAutumn_SnowpiercerDecoyArrivedText>你的小队顶着白幕暴雪抵达了此处坐标，但漫天风雪中只有几段被掩埋的废弃铁轨与残骸，并没有被困列车的踪影——这是一处错误的干扰信号。\n\n请尽快步行至地图边缘撤离并排查其他信号坐标。</LastAutumn_SnowpiercerDecoyArrivedText>
-  <LastAutumn_SnowpiercerRealFoundMsg>已在白幕中发现被困的工程院列车！</LastAutumn_SnowpiercerRealFoundMsg>
+  <LastAutumn_SnowpiercerDecoyArrivedText>风雪中只有几段被掩埋的废弃铁轨，并无列车踪影。请撤离并排查其他坐标。</LastAutumn_SnowpiercerDecoyArrivedText>
+  <LastAutumn_SnowpiercerRealFoundMsg>已发现被困的工程院列车。</LastAutumn_SnowpiercerRealFoundMsg>
 
   <!-- Shuttle countdown & arrival -->
   <LastAutumn_SnowpiercerShuttleScheduledLabel>王国穿梭机即将抵达</LastAutumn_SnowpiercerShuttleScheduledLabel>
-  <LastAutumn_SnowpiercerShuttleScheduledText>救援队已带着工程院工程师 {0} 撤离了列车雪原。一艘鼠族王国接应穿梭机即将降落在你的殖民地，抵达后会停留数日。\n\n工程师登机后即可提前起飞穿梭机；若想满足仁善戒律，请一并将全部随车工人送上穿梭机。</LastAutumn_SnowpiercerShuttleScheduledText>
-  <LastAutumn_SnowpiercerShuttleArrivedLabel>鼠族王国穿梭机已降落</LastAutumn_SnowpiercerShuttleArrivedLabel>
-  <LastAutumn_SnowpiercerShuttleArrivedText>鼠族王国的接应穿梭机已降落在殖民地，准备接回工程院工程师 {0} 与随车工人。\n\n穿梭机将在停留数日后自动起飞；工程师登机后你也可以随时令其提前起飞。请确保起飞时工程师已在机舱内。</LastAutumn_SnowpiercerShuttleArrivedText>
+  <LastAutumn_SnowpiercerShuttleScheduledText>救援队已带出工程师 {0}。鼠族王国接应穿梭机即将降落殖民地。</LastAutumn_SnowpiercerShuttleScheduledText>
+  <LastAutumn_SnowpiercerShuttleArrivedLabel>王国穿梭机已降落</LastAutumn_SnowpiercerShuttleArrivedLabel>
+  <LastAutumn_SnowpiercerShuttleArrivedText>鼠族王国穿梭机已降落，请安排工程师 {0} 登机起飞。若需满足仁善戒律，请一并护送随车工人登机。</LastAutumn_SnowpiercerShuttleArrivedText>
 
   <!-- Quest description dynamic status lines -->
-  <LastAutumn_SnowpiercerStatusShuttleCountdown>鼠族王国接应穿梭机抵达倒计时：{0}</LastAutumn_SnowpiercerStatusShuttleCountdown>
-  <LastAutumn_SnowpiercerStatusShuttleWaiting>鼠族王国接应穿梭机已降落（工程师 {0} 登机后可提前起飞，剩余工人需一并登机以满足仁善戒律）。</LastAutumn_SnowpiercerStatusShuttleWaiting>
+  <LastAutumn_SnowpiercerStatusShuttleCountdown>王国穿梭机抵达倒计时：{0}</LastAutumn_SnowpiercerStatusShuttleCountdown>
+  <LastAutumn_SnowpiercerStatusShuttleWaiting>王国穿梭机已降落，待工程师 {0} 登机起飞。</LastAutumn_SnowpiercerStatusShuttleWaiting>
 
   <!-- Outcomes -->
   <LastAutumn_SnowpiercerSuccessAllWorkersLabel>任务完成：雪国列车</LastAutumn_SnowpiercerSuccessAllWorkersLabel>
-  <LastAutumn_SnowpiercerSuccessAllWorkersText>鼠族王国穿梭机已顺利起飞，工程院工程师 {0} 与全部 {1} 名列车工人均已安全撤离。你保留了列车上的能量塔蓝图与能量塔核心。</LastAutumn_SnowpiercerSuccessAllWorkersText>
+  <LastAutumn_SnowpiercerSuccessAllWorkersText>王国穿梭机已起飞，工程师 {0} 与全部 {1} 名工人均已安全撤离。</LastAutumn_SnowpiercerSuccessAllWorkersText>
   <LastAutumn_SnowpiercerSuccessPartialWorkersLabel>任务完成：雪国列车</LastAutumn_SnowpiercerSuccessPartialWorkersLabel>
-  <LastAutumn_SnowpiercerSuccessPartialWorkersText>鼠族王国穿梭机已顺利起飞，工程院工程师 {0} 已安全返回鼠族王国。你保留了列车上的能量塔蓝图与能量塔核心。\n\n本次共有 {1}/{2} 名列车工人随穿梭机撤离。未能救出全部工人将被拥有仁善戒律的文化视作一次仁善退却。</LastAutumn_SnowpiercerSuccessPartialWorkersText>
+  <LastAutumn_SnowpiercerSuccessPartialWorkersText>王国穿梭机已起飞，工程师 {0} 与 {1}/{2} 名工人已撤离。未能救出全部工人将被视作违背仁善。</LastAutumn_SnowpiercerSuccessPartialWorkersText>
 
   <LastAutumn_SnowpiercerFailEngineerDeadLabel>任务失败：工程师遇难</LastAutumn_SnowpiercerFailEngineerDeadLabel>
-  <LastAutumn_SnowpiercerFailEngineerDeadText>工程院工程师 {0} 已经死亡。鼠族王国立即取消了接应行动，穿梭机已撤离，「雪国列车」任务失败。</LastAutumn_SnowpiercerFailEngineerDeadText>
+  <LastAutumn_SnowpiercerFailEngineerDeadText>工程师 {0} 已身亡，王国取消了接应行动。任务「雪国列车」失败。</LastAutumn_SnowpiercerFailEngineerDeadText>
   <LastAutumn_SnowpiercerFailEngineerAbandonedLabel>任务失败：未能救出工程师</LastAutumn_SnowpiercerFailEngineerAbandonedLabel>
-  <LastAutumn_SnowpiercerFailEngineerAbandonedText>你的小队在未能带出工程院工程师 {0} 的情况下离开了列车区域，暴雪迅速吞没了列车残骸。任务「雪国列车」失败。</LastAutumn_SnowpiercerFailEngineerAbandonedText>
+  <LastAutumn_SnowpiercerFailEngineerAbandonedText>小队未带出工程师 {0} 便撤离了雪原，列车已被暴雪掩埋。任务「雪国列车」失败。</LastAutumn_SnowpiercerFailEngineerAbandonedText>
   <LastAutumn_SnowpiercerFailShuttleMissedLabel>任务失败：工程师未登机</LastAutumn_SnowpiercerFailShuttleMissedLabel>
-  <LastAutumn_SnowpiercerFailShuttleMissedText>鼠族王国接应穿梭机起飞时，工程院工程师 {0} 并未在机舱内。接应任务「雪国列车」失败。</LastAutumn_SnowpiercerFailShuttleMissedText>
+  <LastAutumn_SnowpiercerFailShuttleMissedText>穿梭机起飞时工程师 {0} 未在机舱内，任务「雪国列车」失败。</LastAutumn_SnowpiercerFailShuttleMissedText>
   <LastAutumn_SnowpiercerFailShuttleDestroyedLabel>任务失败：穿梭机被毁</LastAutumn_SnowpiercerFailShuttleDestroyedLabel>
-  <LastAutumn_SnowpiercerFailShuttleDestroyedText>鼠族王国的接应穿梭机已被摧毁，任务「雪国列车」失败。</LastAutumn_SnowpiercerFailShuttleDestroyedText>
-  <LastAutumn_SnowpiercerFailHostileLabel>任务失败：与鼠族王国交恶</LastAutumn_SnowpiercerFailHostileLabel>
-  <LastAutumn_SnowpiercerFailHostileText>由于你与鼠族王国转为敌对状态，工程院中止了此次救援接应，穿梭机已撤离。任务「雪国列车」失败。</LastAutumn_SnowpiercerFailHostileText>
+  <LastAutumn_SnowpiercerFailShuttleDestroyedText>王国接应穿梭机已被摧毁，任务「雪国列车」失败。</LastAutumn_SnowpiercerFailShuttleDestroyedText>
+  <LastAutumn_SnowpiercerFailHostileLabel>任务失败：与王国敌对</LastAutumn_SnowpiercerFailHostileLabel>
+  <LastAutumn_SnowpiercerFailHostileText>与鼠族王国转为敌对，接应行动已中止。任务「雪国列车」失败。</LastAutumn_SnowpiercerFailHostileText>
 
   <!-- Variant A / B outcomes -->
   <LastAutumn_SnowpiercerLootSuccessLabel>任务完成：雪国列车</LastAutumn_SnowpiercerLootSuccessLabel>
-  <LastAutumn_SnowpiercerLootSuccessText>你的小队成功从暴雪中的工程院列车回收了「能量塔升级蓝图-完整」与两枚「能量塔核心」并安全撤离了雪原。</LastAutumn_SnowpiercerLootSuccessText>
+  <LastAutumn_SnowpiercerLootSuccessText>小队已从被困列车回收「能量塔升级蓝图-完整」与两枚「能量塔核心」并安全撤离。</LastAutumn_SnowpiercerLootSuccessText>
   <LastAutumn_SnowpiercerLootFailLabel>任务失败：遗落关键物资</LastAutumn_SnowpiercerLootFailLabel>
-  <LastAutumn_SnowpiercerLootFailText>你的小队在未能全部带走「能量塔升级蓝图-完整」与两枚「能量塔核心」的情况下离开了列车区域，暴雪迅速掩埋了列车残骸。任务「雪国列车」失败。</LastAutumn_SnowpiercerLootFailText>
+  <LastAutumn_SnowpiercerLootFailText>小队未带走全部蓝图与能量塔核心便撤离了雪原，列车已被暴雪掩埋。任务「雪国列车」失败。</LastAutumn_SnowpiercerLootFailText>
 </LanguageData>

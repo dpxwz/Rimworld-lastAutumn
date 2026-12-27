@@ -64,7 +64,7 @@
   <HediffDef ParentName="LastAutumn_RefugeeStatus">
     <defName>LastAutumn_KingdomCommissarStatus</defName>
     <label>kingdom commissar</label>
-    <description>A Ratkin Kingdom commissar stationed at the colony for disciplinary oversight. Cannot perform any colony work, cannot be drafted, cannot have apparel removed, and blocks access to the Rebel Radio while present. May randomly interrogate colonists.</description>
+    <description>A Ratkin Kingdom commissar stationed at the colony. While present, they monitor the colony and block access to the rebel radio, taking no part in labor or combat.</description>
     <modExtensions>
       <li Class="LastAutumn.RefugeeWorkRestriction">
         <allowedWorkTags>None</allowedWorkTags>

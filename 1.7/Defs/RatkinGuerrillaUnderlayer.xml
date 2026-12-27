@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RatkinGuerrillaUnderlayer</defName>
     <label>Ratkin guerrilla thermal underlayer</label>
-    <description>A thick ribbed wool knit tunic joined to a diamond-quilted padded thermal liner. Worn beneath heavy field coats by Ratkin guerrilla fighters to retain body heat in extreme freezes while leaving room for middle-layer armor.</description>
+    <description>A cold-weather underlayer combining a chunky knit sweater and a quilted liner, worn by Ratkin guerrillas for close-fitting warmth beneath armor.</description>
     <graphicData>
       <texPath>Things/Pawn/Apparel/RatkinInsurgency/GuerrillaUnderlayer/GuerrillaUnderlayer</texPath>
       <graphicClass>Graphic_Single</graphicClass>

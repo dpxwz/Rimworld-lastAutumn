@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CoverProjectName>Cover project</LastAutumn_CoverProjectName>
-  <LastAutumn_CoverProjectDescription>The Royal Academy of Engineering told the capital's council that Project 143 is merely a "Royal Cold-Climate Agricultural Research Station," and now orders you to ship a token batch of produce to keep up appearances.\n\nIf you accept, place a total of {0} rice within range of powered orbital trade beacons and deliver it to the Ratkin Kingdom within {1} days.\n\nNote: Failing to complete this quest will cost goodwill with the Ratkin Kingdom.</LastAutumn_CoverProjectDescription>
+  <LastAutumn_CoverProjectDescription>The Royal Academy of Engineering tells the public that Project 143 is a "Royal Cold-Climate Agricultural Research Station," and now requires periodic produce shipments to keep up appearances.\n\nDeliver {0} rice via trade beacons within {1} days. Letting this offer expire or missing the deadline will reduce Kingdom goodwill.</LastAutumn_CoverProjectDescription>
   <LastAutumn_CoverProjectSubmit>Submit rice ({0} left)</LastAutumn_CoverProjectSubmit>
-  <LastAutumn_CoverProjectMapRequired>Switch to the map with the orbital trade beacons and rice.</LastAutumn_CoverProjectMapRequired>
-  <LastAutumn_CoverProjectInsufficientRice>There is not enough rice within range of powered orbital trade beacons ({0}/{1}).</LastAutumn_CoverProjectInsufficientRice>
+  <LastAutumn_CoverProjectMapRequired>Switch to a map with trade beacons and rice.</LastAutumn_CoverProjectMapRequired>
+  <LastAutumn_CoverProjectInsufficientRice>Not enough rice within trade beacon range ({0}/{1}).</LastAutumn_CoverProjectInsufficientRice>
   <LastAutumn_RefugeeNoblesName>Refugee nobles</LastAutumn_RefugeeNoblesName>
-  <LastAutumn_RefugeeNoblesDescription>Project 143 is tightly classified, yet capital nobles always find ways to learn what the Crown is up to.\n\nA group of {1} nobles led by {0} uncovered your site's location and are asking to take shelter at your colony before outside order collapses. If you accept, they will join your colony and use their court connections to secure extra aid for you.\n\nNote: Refugee nobles will only do art and research.</LastAutumn_RefugeeNoblesDescription>
+  <LastAutumn_RefugeeNoblesDescription>Project 143 is tightly classified, yet capital nobles always find ways to learn what the Crown is up to.\n\nA group of {1} nobles led by {0} found your site and are asking for shelter. If accepted, they will join your colony and use their connections to secure aid. Refugee nobles only do art and research.</LastAutumn_RefugeeNoblesDescription>
   <LastAutumn_PaperworkName>Paperwork</LastAutumn_PaperworkName>
-  <LastAutumn_PaperworkDescription>The Royal Academy of Engineering has sent another paperwork assignment—the blizzard may still be a way off, but the director wants your report next week.\n\nIf you accept, the Ratkin Kingdom will deliver {0} report files by drop pod. Assign colonists to process and file all of them at a research bench within {1} days.\n\nNote: Letting this offer expire or missing the deadline will reduce goodwill with the Ratkin Kingdom.</LastAutumn_PaperworkDescription>
+  <LastAutumn_PaperworkDescription>The Royal Academy of Engineering has sent another paperwork assignment—the blizzard may still be a way off, but the director wants your report next week.\n\nAccepting will drop-pod {0} reports, which must all be filed at a research bench within {1} days. Letting this offer expire or missing the deadline will reduce Kingdom goodwill.</LastAutumn_PaperworkDescription>
   <LastAutumn_PaperworkProgress>Reports filed: {0}/{1}</LastAutumn_PaperworkProgress>
   <LastAutumn_ChapterStatus>Chapter {0} · {1}</LastAutumn_ChapterStatus>
   <LastAutumn_Upgrade>Upgrade to {0}</LastAutumn_Upgrade>
-  <LastAutumn_UpgradeDesc>Place an upgrade project over the energy tower. Builders need Construction 5 and cannot botch tower construction.</LastAutumn_UpgradeDesc>
+  <LastAutumn_UpgradeDesc>Place an upgrade project over the energy tower (requires Construction 5; cannot botch).</LastAutumn_UpgradeDesc>
   <LastAutumn_TowerSkillRequired>Requires Construction {0}</LastAutumn_TowerSkillRequired>
   <LastAutumn_TowerWorkProgress>Construction {0} complete · Current limit {1}</LastAutumn_TowerWorkProgress>
   <LastAutumn_TowerWaitingFor>Waiting for {0}</LastAutumn_TowerWaitingFor>
-  <LastAutumn_PartialTowerUpgradeDesc>Each delivery of prefabricated material unlocks a proportional share of the work. Deliver the matching blueprint to build past 50%.</LastAutumn_PartialTowerUpgradeDesc>
-  <LastAutumn_CoreTowerUpgradeDesc>The furnace core starts with 25% of the work unlocked. Delivering all advanced components, the energy tower core, or the boiler blueprint unlocks another 25% each. Work is also capped by the proportion of prefabricated material delivered.</LastAutumn_CoreTowerUpgradeDesc>
-  <LastAutumn_WaitingForCoreParts>Waiting for any missing delivery of advanced components, the energy tower core, or the boiler blueprint.</LastAutumn_WaitingForCoreParts>
+  <LastAutumn_PartialTowerUpgradeDesc>Work unlocks in proportion to delivered prefabricated materials; building past 50% requires the matching blueprint.</LastAutumn_PartialTowerUpgradeDesc>
+  <LastAutumn_CoreTowerUpgradeDesc>Starts with 25% work unlocked. Completing deliveries of advanced components, the energy tower core, and the boiler blueprint unlocks 25% each, capped by prefabricated material delivered.</LastAutumn_CoreTowerUpgradeDesc>
+  <LastAutumn_WaitingForCoreParts>Waiting for advanced components, the energy tower core, or the boiler blueprint.</LastAutumn_WaitingForCoreParts>
   <LastAutumn_DevAdvanceUpgrade>DEV: Advance to {0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>Skip materials and construction work to advance immediately. Any current upgrade project is canceled using the standard construction rules.</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevAdvanceIceAge>Advance Ice Age by 10%</LastAutumn_DevAdvanceIceAge>
@@ -37,11 +37,11 @@
   <LastAutumn_ConcealmentHudLabel>Concealment: {0}</LastAutumn_ConcealmentHudLabel>
   <LastAutumn_TowerConcealmentStatus>Concealment: {0} (equilibrium {1}, raid strength {2}, {3}/day)</LastAutumn_TowerConcealmentStatus>
   <LastAutumn_SteamHubChapterCount>Chapter steam hubs: {0}/{1}</LastAutumn_SteamHubChapterCount>
-  <LastAutumn_SteamHubChapterLimitReached>Steam hub limit reached for Chapter {2} ({0}/{1}). Upgrade the energy tower to build more.</LastAutumn_SteamHubChapterLimitReached>
+  <LastAutumn_SteamHubChapterLimitReached>Chapter {2} steam hub limit reached ({0}/{1}). Upgrade the energy tower to raise it.</LastAutumn_SteamHubChapterLimitReached>
   <LastAutumn_SelectUpgrade>Select upgrade project</LastAutumn_SelectUpgrade>
-  <LastAutumn_SelectUpgradeDesc>Select the current blueprint or frame to check progress or cancel construction.</LastAutumn_SelectUpgradeDesc>
+  <LastAutumn_SelectUpgradeDesc>Select the active upgrade project.</LastAutumn_SelectUpgradeDesc>
   <LastAutumn_UpgradeRequiresTower>This upgrade can only be placed at the energy tower's site.</LastAutumn_UpgradeRequiresTower>
-  <LastAutumn_NoTowerSite>The Last Autumn could not find a site for the energy tower on the starting map.</LastAutumn_NoTowerSite>
+  <LastAutumn_NoTowerSite>Could not find a site for the energy tower on the starting map.</LastAutumn_NoTowerSite>
   <LastAutumn_HeatOutput>Heat output: {0}/s</LastAutumn_HeatOutput>
   <LastAutumn_HeatDemand>Heat required at full output: {0}/s</LastAutumn_HeatDemand>
   <LastAutumn_StandbyHeatDemand>Heat required on standby: {0}/s</LastAutumn_StandbyHeatDemand>
@@ -50,8 +50,8 @@
   <LastAutumn_HeatDisconnected>No pipe connection to a heat source</LastAutumn_HeatDisconnected>
   <LastAutumn_HeatNoPipe>Not connected to a heating pipe</LastAutumn_HeatNoPipe>
   <LastAutumn_HeatNetworkSummary>Heating network: {0} pipe segments, {1} heat consumers, {2} / {3} heat/s</LastAutumn_HeatNetworkSummary>
-  <LastAutumn_HeatStatusSwitchedOff>Heat supply: Switched off (0/s)</LastAutumn_HeatStatusSwitchedOff>
-  <LastAutumn_HeatStatusBrokenDown>Heat supply: Broken down (0/s)</LastAutumn_HeatStatusBrokenDown>
+  <LastAutumn_HeatStatusSwitchedOff>Heat supply: Switched off</LastAutumn_HeatStatusSwitchedOff>
+  <LastAutumn_HeatStatusBrokenDown>Heat supply: Broken down</LastAutumn_HeatStatusBrokenDown>
   <LastAutumn_HeatStatusNoPipe>Heat supply: Not connected to heating pipes</LastAutumn_HeatStatusNoPipe>
   <LastAutumn_HeatStatusNoSource>Heat supply: Cut off (no heat source connected, needs {0}/s)</LastAutumn_HeatStatusNoSource>
   <LastAutumn_HeatStatusCutOff>Heat supply: Cut off (heat sources offline, needs {0}/s)</LastAutumn_HeatStatusCutOff>
@@ -81,7 +81,7 @@
   <LastAutumn_HeatNetCompositionRated>Network: {0} pipes, {1} heat sources, {2} consumers ({3}/s rated max)</LastAutumn_HeatNetCompositionRated>
   <LastAutumn_HeatNetStorageLine>Heat storage: {0} / {1} ({2} tank(s))</LastAutumn_HeatNetStorageLine>
   <LastAutumn_WaterTankAllowChargingLabel>Allow charging</LastAutumn_WaterTankAllowChargingLabel>
-  <LastAutumn_WaterTankAllowChargingDesc>When enabled, this water tank absorbs surplus heat from the network (and draws available capacity from auto-mode energy towers) to charge and offset natural heat loss. When disabled, it only discharges during deficits.</LastAutumn_WaterTankAllowChargingDesc>
+  <LastAutumn_WaterTankAllowChargingDesc>When enabled, stores heat whenever the network has a surplus. When disabled, only discharges during heat deficits.</LastAutumn_WaterTankAllowChargingDesc>
   <LastAutumn_WaterTankStoredLine>Stored heat: {0} / {1} ({2})</LastAutumn_WaterTankStoredLine>
   <LastAutumn_WaterTankLossActiveLine>Natural heat loss: {0}/s (room {1} · min {2}/s at {3})</LastAutumn_WaterTankLossActiveLine>
   <LastAutumn_WaterTankLossEmptyLine>Natural heat loss: 0/s (empty; {0}/s when filled at {1}, min {2}/s at {3})</LastAutumn_WaterTankLossEmptyLine>
@@ -90,11 +90,11 @@
   <LastAutumn_WaterTankStatusMaintaining>Status: Full · Maintaining (+{0}/s)</LastAutumn_WaterTankStatusMaintaining>
   <LastAutumn_WaterTankStatusCharging>Status: Charging +{0}/s (net {1}/s)</LastAutumn_WaterTankStatusCharging>
   <LastAutumn_WaterTankStatusDischarging>Status: Discharging -{0}/s to network</LastAutumn_WaterTankStatusDischarging>
-  <LastAutumn_WaterTankStatusDischargeOnly>Status: Discharge only (charging disabled)</LastAutumn_WaterTankStatusDischargeOnly>
-  <LastAutumn_WaterTankStatusEmpty>Status: Empty (waiting for surplus heat)</LastAutumn_WaterTankStatusEmpty>
-  <LastAutumn_WaterTankStatusIdle>Status: Idle (no surplus or deficit)</LastAutumn_WaterTankStatusIdle>
+  <LastAutumn_WaterTankStatusDischargeOnly>Status: Discharge only</LastAutumn_WaterTankStatusDischargeOnly>
+  <LastAutumn_WaterTankStatusEmpty>Status: Empty</LastAutumn_WaterTankStatusEmpty>
+  <LastAutumn_WaterTankStatusIdle>Status: Idle</LastAutumn_WaterTankStatusIdle>
   <LastAutumn_WaterTankGizmoLabel>Stored heat</LastAutumn_WaterTankGizmoLabel>
-  <LastAutumn_WaterTankGizmoTip>Stored heat: {0} / {1} ({2})\nMax charge rate: {3}/s · Max discharge rate: {4}/s\nCurrent natural heat loss: {5}/s (rate when filled: {6}/s at {7})\nMinimum natural loss: {8}/s when room reaches {9} or higher.\n\nAbsorbs heat during network surplus and outputs heat during deficits.</LastAutumn_WaterTankGizmoTip>
+  <LastAutumn_WaterTankGizmoTip>Stored heat: {0} / {1} ({2})\nMax charge: {3}/s · Max discharge: {4}/s\nNatural heat loss: {5}/s ({6}/s when filled at {7}; min {8}/s at {9}+)\n\nStores heat during surpluses and discharges during deficits.</LastAutumn_WaterTankGizmoTip>
   <LastAutumn_TowerHeatOutput>Heat output: {0} / {1}/s</LastAutumn_TowerHeatOutput>
   <LastAutumn_TowerHeatOutputAuto>Heat output: {0} / {1}/s (Auto)</LastAutumn_TowerHeatOutputAuto>
   <LastAutumn_TowerHeatOutputManual>Heat output: {0} / {1}/s (Manual: target {2}/s)</LastAutumn_TowerHeatOutputManual>
@@ -102,37 +102,37 @@
   <LastAutumn_TowerHeatOutputManualDegraded>Heat output: {0} / {1} (rated {2})/s (Manual: target {3}/s · Maintenance degraded)</LastAutumn_TowerHeatOutputManualDegraded>
   <LastAutumn_TowerHeatOutputMaintenanceShutdown>Heat output: 0 / 0 (rated {0})/s (Maintenance shutdown)</LastAutumn_TowerHeatOutputMaintenanceShutdown>
   <LastAutumn_TowerHeatOutputRoofed>Heat output: 0 / 0 (rated {0})/s (Blocked by roof)</LastAutumn_TowerHeatOutputRoofed>
-  <LastAutumn_TowerRoofedNotice>Cannot work under a roof ({0} roofed cell(s) above tower must be removed)</LastAutumn_TowerRoofedNotice>
+  <LastAutumn_TowerRoofedNotice>Blocked by {0} roofed cell(s) above; cannot operate</LastAutumn_TowerRoofedNotice>
   <LastAutumn_TowerMaintenanceStatus>Maintenance: {0} / 100 (target {1} · decay {2}/day)</LastAutumn_TowerMaintenanceStatus>
   <LastAutumn_TowerMaintenanceDegradedStatus>Maintenance: {0} / 100 (target {1} · max output {2} · decay {3}/day)</LastAutumn_TowerMaintenanceDegradedStatus>
-  <LastAutumn_TowerMaintenanceShutdownStatus>Maintenance: {0} / 100 (SHUT DOWN, restore to 100 to restart · decay {1}/day)</LastAutumn_TowerMaintenanceShutdownStatus>
-  <LastAutumn_TowerMaintenanceWhiteoutActiveLine>Whiteout effect: Maintenance decay is 3× normal speed</LastAutumn_TowerMaintenanceWhiteoutActiveLine>
+  <LastAutumn_TowerMaintenanceShutdownStatus>Maintenance: {0} / 100 (SHUT DOWN · decay {1}/day)</LastAutumn_TowerMaintenanceShutdownStatus>
+  <LastAutumn_TowerMaintenanceWhiteoutActiveLine>Whiteout effect: Maintenance decay ×3</LastAutumn_TowerMaintenanceWhiteoutActiveLine>
   <LastAutumn_TowerMaintenanceGizmoLabel>Maintenance</LastAutumn_TowerMaintenanceGizmoLabel>
   <LastAutumn_TowerMaintenanceGizmoShutdown>SHUT DOWN</LastAutumn_TowerMaintenanceGizmoShutdown>
   <LastAutumn_TowerMaintenanceGizmoTargetShort>Goal {0}</LastAutumn_TowerMaintenanceGizmoTargetShort>
-  <LastAutumn_TowerMaintenanceGizmoTip>Energy tower maintenance: {0} / 100\nTarget maintenance: {1}\nCurrent natural decay: {2}/day (decays faster at higher values, up to 40/day at 100 normally)\nCurrent max output: {4} / {5}/s ({3})\n\n· Below 75 maintenance, maximum heat output is reduced.\n· Below 25 maintenance, the tower shuts down completely and must be maintained back to 100 to restart.\n· During a Whiteout, maintenance decays at 3× normal speed.\n· Click to configure target maintenance.</LastAutumn_TowerMaintenanceGizmoTip>
-  <LastAutumn_TowerMaintenanceGizmoTipShutdown>Energy tower maintenance: {0} / 100 (SHUT DOWN)\nCurrent natural decay: {1}/day\n\nMaintenance fell below 25 and the tower has shut down completely. Builders must restore maintenance back to 100 before it can restart.\nDuring a Whiteout, maintenance decays at 3× normal speed.\nClick to configure target maintenance.</LastAutumn_TowerMaintenanceGizmoTipShutdown>
-  <LastAutumn_TowerMaintenanceWhiteoutActiveWarning>Whiteout active: Energy tower maintenance decay is 3× normal!</LastAutumn_TowerMaintenanceWhiteoutActiveWarning>
+  <LastAutumn_TowerMaintenanceGizmoTip>Energy tower maintenance: {0} / 100\nTarget maintenance: {1}\nCurrent natural decay: {2}/day\nCurrent max output: {4} / {5}/s ({3})\n\n· Below 75 maintenance, maximum heat output is reduced.\n· Below 25 maintenance, the tower shuts down completely and must be maintained back to 100 to restart.\n· During a Whiteout, maintenance decays at 3× normal speed.\n· Click to configure target maintenance.</LastAutumn_TowerMaintenanceGizmoTip>
+  <LastAutumn_TowerMaintenanceGizmoTipShutdown>Energy tower maintenance: {0} / 100 (Maintenance shutdown)\nCurrent natural decay: {1}/day\n\nClick to configure target maintenance.</LastAutumn_TowerMaintenanceGizmoTipShutdown>
+  <LastAutumn_TowerMaintenanceWhiteoutActiveWarning>Whiteout active: Energy tower maintenance decay ×3</LastAutumn_TowerMaintenanceWhiteoutActiveWarning>
   <LastAutumn_TowerSetTargetMaintenanceButton>Maint. target: {0}</LastAutumn_TowerSetTargetMaintenanceButton>
-  <LastAutumn_TowerSetTargetMaintenanceDesc>Set the energy tower's target maintenance level. When maintenance falls below the target, builders prioritize maintaining the tower above all other construction tasks.\nTarget: {0} · Current: {1} · Decay: {2}/day.</LastAutumn_TowerSetTargetMaintenanceDesc>
+  <LastAutumn_TowerSetTargetMaintenanceDesc>Set the energy tower's target maintenance level.\nTarget: {0} · Current: {1} · Decay: {2}/day.</LastAutumn_TowerSetTargetMaintenanceDesc>
   <LastAutumn_SetTargetMaintenanceTitle>Set target maintenance: {0}</LastAutumn_SetTargetMaintenanceTitle>
   <LastAutumn_SetTargetMaintenanceCurrent>Current maintenance: {0} / 100 · Decay {1}/day</LastAutumn_SetTargetMaintenanceCurrent>
   <LastAutumn_SetTargetMaintenanceCurrentWhiteout>Current maintenance: {0} / 100 · Decay {1}/day (Whiteout ×3)</LastAutumn_SetTargetMaintenanceCurrentWhiteout>
-  <LastAutumn_SetTargetMaintenanceCurrentShutdown>Current maintenance: {0} / 100 (SHUT DOWN, must reach 100 to restart)</LastAutumn_SetTargetMaintenanceCurrentShutdown>
+  <LastAutumn_SetTargetMaintenanceCurrentShutdown>Current maintenance: {0} / 100</LastAutumn_SetTargetMaintenanceCurrentShutdown>
   <LastAutumn_SetTargetMaintenancePreview>At {0}: ~{1}/day decay · {2} max output</LastAutumn_SetTargetMaintenancePreview>
-  <LastAutumn_SetTargetMaintenanceDisabledHint>Setting target to 0 disables automatic maintenance (manual right-click still works)</LastAutumn_SetTargetMaintenanceDisabledHint>
-  <LastAutumn_SetTargetMaintenanceShutdownWarning>Warning: falling below 25 shuts down the tower completely! (~{0}/day decay)</LastAutumn_SetTargetMaintenanceShutdownWarning>
+  <LastAutumn_SetTargetMaintenanceDisabledHint>Setting target to 0 disables automatic maintenance</LastAutumn_SetTargetMaintenanceDisabledHint>
+  <LastAutumn_SetTargetMaintenanceShutdownWarning>Warning: falling below 25 shuts down the tower completely.</LastAutumn_SetTargetMaintenanceShutdownWarning>
   <LastAutumn_TargetMaintenanceInputLabel>Target maintenance</LastAutumn_TargetMaintenanceInputLabel>
   <LastAutumn_TowerMaintenanceAlreadyFull>Maintenance already full</LastAutumn_TowerMaintenanceAlreadyFull>
   <LastAutumn_TowerMaintenanceShutdownLetterLabel>Energy tower shut down</LastAutumn_TowerMaintenanceShutdownLetterLabel>
-  <LastAutumn_TowerMaintenanceShutdownLetterText>The energy tower's maintenance dropped below 25, forcing a complete shutdown. It is no longer supplying heat.\n\nAssign builders to maintain the tower—it must be restored all the way to 100 before it can restart.</LastAutumn_TowerMaintenanceShutdownLetterText>
-  <LastAutumn_TowerMaintenanceRestartedMessage>Energy tower maintenance restored to 100. The tower has restarted.</LastAutumn_TowerMaintenanceRestartedMessage>
+  <LastAutumn_TowerMaintenanceShutdownLetterText>The energy tower's maintenance dropped below 25, forcing a shutdown and cutting off heat.\n\nMaintenance must be restored to 100 before it can restart.</LastAutumn_TowerMaintenanceShutdownLetterText>
+  <LastAutumn_TowerMaintenanceRestartedMessage>The energy tower has restarted and resumed heating.</LastAutumn_TowerMaintenanceRestartedMessage>
   <LastAutumn_AlertTowerMaintenanceShutdownLabel>Energy tower shut down</LastAutumn_AlertTowerMaintenanceShutdownLabel>
-  <LastAutumn_AlertTowerMaintenanceShutdownDesc>An energy tower's maintenance fell below 25 and it has completely shut down.\n\nBuilders must maintain it back to 100 before it can supply heat again.</LastAutumn_AlertTowerMaintenanceShutdownDesc>
+  <LastAutumn_AlertTowerMaintenanceShutdownDesc>An energy tower has shut down due to low maintenance and cannot supply heat.</LastAutumn_AlertTowerMaintenanceShutdownDesc>
   <LastAutumn_AlertTowerLowMaintenanceLabel>Energy tower low maintenance</LastAutumn_AlertTowerLowMaintenanceLabel>
-  <LastAutumn_AlertTowerLowMaintenanceDesc>An energy tower's maintenance is below 75, reducing its maximum heat output.\n\nIf it drops below 25, the tower will shut down completely until maintained back to 100.</LastAutumn_AlertTowerLowMaintenanceDesc>
+  <LastAutumn_AlertTowerLowMaintenanceDesc>An energy tower's maintenance is low, reducing its maximum heat output.</LastAutumn_AlertTowerLowMaintenanceDesc>
   <LastAutumn_AlertTowerRoofedLabel>Energy tower under roof</LastAutumn_AlertTowerRoofedLabel>
-  <LastAutumn_AlertTowerRoofedDesc>An energy tower cannot work under a roof and has stopped supplying heat.\n\nRemove all roofs over the energy tower's footprint to restore operation.</LastAutumn_AlertTowerRoofedDesc>
+  <LastAutumn_AlertTowerRoofedDesc>An energy tower is blocked by a roof above it and has stopped supplying heat.</LastAutumn_AlertTowerRoofedDesc>
   <LastAutumn_MapBadgeSourceRoofed>ROOFED</LastAutumn_MapBadgeSourceRoofed>
   <LastAutumn_OverviewSourceRoofed>Roofed</LastAutumn_OverviewSourceRoofed>
   <LastAutumn_MapBadgeSourceMaintenanceShutdown>MAINT OFF</LastAutumn_MapBadgeSourceMaintenanceShutdown>
@@ -143,10 +143,10 @@
   <LastAutumn_DevMaintenanceOption>Set to {0}</LastAutumn_DevMaintenanceOption>
   <LastAutumn_TowerHeatModeAutoButton>Heat mode: Auto</LastAutumn_TowerHeatModeAutoButton>
   <LastAutumn_TowerHeatModeManualButton>Heat mode: Manual</LastAutumn_TowerHeatModeManualButton>
-  <LastAutumn_TowerHeatModeAutoDesc>Currently in Auto mode: the energy tower automatically adjusts its heat output to meet heating network demand as much as possible. Click to switch to Manual mode.</LastAutumn_TowerHeatModeAutoDesc>
-  <LastAutumn_TowerHeatModeManualDesc>Currently in Manual mode: the energy tower outputs a fixed amount of heat ({0}/s) and consumes coal accordingly. Click to switch to Auto mode.</LastAutumn_TowerHeatModeManualDesc>
+  <LastAutumn_TowerHeatModeAutoDesc>Automatically adjusts heat output to match network demand.</LastAutumn_TowerHeatModeAutoDesc>
+  <LastAutumn_TowerHeatModeManualDesc>Outputs heat at a fixed manual rate of {0}/s.</LastAutumn_TowerHeatModeManualDesc>
   <LastAutumn_TowerSetManualHeatButton>Heat output: {0}/s</LastAutumn_TowerSetManualHeatButton>
-  <LastAutumn_TowerSetManualHeatDesc>Manually set the energy tower's heat output using a slider or text input. Current target: {0}/s, stage maximum: {1}/s.</LastAutumn_TowerSetManualHeatDesc>
+  <LastAutumn_TowerSetManualHeatDesc>Set the energy tower's fixed heat output.\nTarget: {0}/s · Stage max: {1}/s.</LastAutumn_TowerSetManualHeatDesc>
   <LastAutumn_SetManualHeatTitle>Set manual heat output: {0}/s</LastAutumn_SetManualHeatTitle>
   <LastAutumn_SetManualHeatNetworkInfo>Network demand: {0}/s · Stage max: {1}/s</LastAutumn_SetManualHeatNetworkInfo>
   <LastAutumn_SetManualHeatCoalEstimate>Est. coal use: {0}/day (efficiency {1})</LastAutumn_SetManualHeatCoalEstimate>
@@ -157,16 +157,16 @@
   <LastAutumn_TargetCoalInputLabel>Target amount</LastAutumn_TargetCoalInputLabel>
   <LastAutumn_SwitchedOff>Switched off</LastAutumn_SwitchedOff>
   <LastAutumn_ToggleSwitchLabel>Toggle switch</LastAutumn_ToggleSwitchLabel>
-  <LastAutumn_ToggleSwitchDesc>Designate this device to be switched on or off. A colonist will come soon to flick the switch.</LastAutumn_ToggleSwitchDesc>
+  <LastAutumn_ToggleSwitchDesc>Switch this device on or off.</LastAutumn_ToggleSwitchDesc>
   <LastAutumn_CoalLabel>coal</LastAutumn_CoalLabel>
   <LastAutumn_CoalGizmoLabel>Coal</LastAutumn_CoalGizmoLabel>
   <LastAutumn_OutOfCoal>Out of coal</LastAutumn_OutOfCoal>
   <LastAutumn_HeatingOverlay>Heating network</LastAutumn_HeatingOverlay>
-  <LastAutumn_HeatingOverlayDesc>Show surface and underground heating pipes with live supply status. Green = supplied, amber = insufficient, red = cut off, gold = heat source, gray = off/idle.</LastAutumn_HeatingOverlayDesc>
-  <LastAutumn_HeatingOverlayToggleTooltip>Toggle the heating pipe network and live supply status overlay.</LastAutumn_HeatingOverlayToggleTooltip>
+  <LastAutumn_HeatingOverlayDesc>Show heating pipes and live supply status (green = full, amber = low, red = cut off, gold = source, gray = off/idle).</LastAutumn_HeatingOverlayDesc>
+  <LastAutumn_HeatingOverlayToggleTooltip>Toggle the heating network overlay.</LastAutumn_HeatingOverlayToggleTooltip>
   <LastAutumn_HeatingOverview>Network overview</LastAutumn_HeatingOverview>
   <LastAutumn_HeatingOverviewShort>Overview</LastAutumn_HeatingOverviewShort>
-  <LastAutumn_HeatingOverviewDesc>Open the heating network overview to inspect heat surplus/deficit, heat source output, and the live supply status of every consumer.</LastAutumn_HeatingOverviewDesc>
+  <LastAutumn_HeatingOverviewDesc>Open the heating network overview to inspect supply, demand, heat sources, and consumers.</LastAutumn_HeatingOverviewDesc>
   <LastAutumn_MapBadgeCutOff>NO HEAT</LastAutumn_MapBadgeCutOff>
   <LastAutumn_MapBadgeInsufficient>{0}</LastAutumn_MapBadgeInsufficient>
   <LastAutumn_MapBadgeSupplied>100%</LastAutumn_MapBadgeSupplied>
@@ -189,7 +189,7 @@
   <LastAutumn_OverviewTitle>Heating Network Overview</LastAutumn_OverviewTitle>
   <LastAutumn_OverviewShowOverlay>Show overlay</LastAutumn_OverviewShowOverlay>
   <LastAutumn_OverviewHideOverlay>Hide overlay</LastAutumn_OverviewHideOverlay>
-  <LastAutumn_OverviewEmpty>No heat sources or heat consumers are built on this map.</LastAutumn_OverviewEmpty>
+  <LastAutumn_OverviewEmpty>No heat sources or consumers on this map.</LastAutumn_OverviewEmpty>
   <LastAutumn_OverviewNetworkTab>Net #{0} ({1})</LastAutumn_OverviewNetworkTab>
   <LastAutumn_OverviewUnconnectedTab>Unconnected ({0})</LastAutumn_OverviewUnconnectedTab>
   <LastAutumn_OverviewTagNoSource>No src</LastAutumn_OverviewTagNoSource>
@@ -243,18 +243,18 @@
   <LastAutumn_RowStatusNeedsWall>Needs wall support</LastAutumn_RowStatusNeedsWall>
   <LastAutumn_RowStatusIdle>Idle (not operating)</LastAutumn_RowStatusIdle>
   <LastAutumn_RemoveHeatingPipe>Deconstruct heating pipes</LastAutumn_RemoveHeatingPipe>
-  <LastAutumn_RemoveHeatingPipeDesc>Mark surface and underground heating pipes for deconstruction.</LastAutumn_RemoveHeatingPipeDesc>
-  <LastAutumn_RadiatorNeedsWall>The mounting side must be backed by a wall along its full length.</LastAutumn_RadiatorNeedsWall>
-  <LastAutumn_PipeAlreadyPresent>A heating pipe or heating pipe project already occupies this tile.</LastAutumn_PipeAlreadyPresent>
+  <LastAutumn_RemoveHeatingPipeDesc>Deconstruct surface and underground heating pipes.</LastAutumn_RemoveHeatingPipeDesc>
+  <LastAutumn_RadiatorNeedsWall>Mounting side must be against a wall.</LastAutumn_RadiatorNeedsWall>
+  <LastAutumn_PipeAlreadyPresent>A heating pipe is already here.</LastAutumn_PipeAlreadyPresent>
   <LastAutumn_PipeIceStatus>Pipe freezing: {0}</LastAutumn_PipeIceStatus>
-  <LastAutumn_PipeRuptureStatus>Pipe ruptured. Draining all heat from the network until fully repaired.</LastAutumn_PipeRuptureStatus>
-  <LastAutumn_PipeRuptureMessage>{0} has ruptured after freezing! The heating network will lose all its heat until the pipe is completely repaired.</LastAutumn_PipeRuptureMessage>
-  <LastAutumn_HeatingNodeAlreadyPresent>A heating building already provides piping on this tile.</LastAutumn_HeatingNodeAlreadyPresent>
+  <LastAutumn_PipeRuptureStatus>Pipe ruptured. Draining network heat until fully repaired.</LastAutumn_PipeRuptureStatus>
+  <LastAutumn_PipeRuptureMessage>{0} ruptured from freezing and will drain its heating network until fully repaired.</LastAutumn_PipeRuptureMessage>
+  <LastAutumn_HeatingNodeAlreadyPresent>A heating building already occupies this tile; no pipe needed.</LastAutumn_HeatingNodeAlreadyPresent>
   <LastAutumn_CannotUseCommsTowerCollapse>Cannot use (communications tower collapsed)</LastAutumn_CannotUseCommsTowerCollapse>
   <LastAutumn_KingdomRadioOpen>Contact the Ratkin Kingdom</LastAutumn_KingdomRadioOpen>
-  <LastAutumn_KingdomRadioOpenDesc>Open communications with the Ratkin Kingdom.</LastAutumn_KingdomRadioOpenDesc>
-  <LastAutumn_RequiresNonHostileKingdom>Available only when the Ratkin Kingdom is not hostile.</LastAutumn_RequiresNonHostileKingdom>
-  <LastAutumn_RequiresAllyKingdom>Available only when allied with the Ratkin Kingdom.</LastAutumn_RequiresAllyKingdom>
+  <LastAutumn_KingdomRadioOpenDesc>Open Ratkin Kingdom communications.</LastAutumn_KingdomRadioOpenDesc>
+  <LastAutumn_RequiresNonHostileKingdom>Requires non-hostile relations with the Ratkin Kingdom</LastAutumn_RequiresNonHostileKingdom>
+  <LastAutumn_RequiresAllyKingdom>Requires alliance with the Ratkin Kingdom</LastAutumn_RequiresAllyKingdom>
   <LastAutumn_KingdomRadioTitle>Ratkin Kingdom communications</LastAutumn_KingdomRadioTitle>
   <LastAutumn_KingdomRadioStatus>Current temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
   <LastAutumn_RadioTelemetryTemp>TEMP {0}</LastAutumn_RadioTelemetryTemp>
@@ -283,66 +283,66 @@
   <LastAutumn_KingdomRadioExchangeGoodwillOfferAdjusted>Spend {0} Kingdom contribution for +{1} Ratkin Kingdom goodwill (expected +{2})</LastAutumn_KingdomRadioExchangeGoodwillOfferAdjusted>
   <LastAutumn_KingdomRadioExchangeGoodwillAtMax>Ratkin Kingdom goodwill is already at maximum</LastAutumn_KingdomRadioExchangeGoodwillAtMax>
   <LastAutumn_KingdomRadioExchangeGoodwillLocked>Cannot increase Ratkin Kingdom goodwill right now</LastAutumn_KingdomRadioExchangeGoodwillLocked>
-  <LastAutumn_KingdomRadioExchangeGoodwillSucceeded>Spent {0} Kingdom contribution. Goodwill with the Ratkin Kingdom increased by {1} (now {2}).</LastAutumn_KingdomRadioExchangeGoodwillSucceeded>
+  <LastAutumn_KingdomRadioExchangeGoodwillSucceeded>Spent {0} contribution. Ratkin Kingdom goodwill +{1} (now {2}).</LastAutumn_KingdomRadioExchangeGoodwillSucceeded>
   <LastAutumn_KingdomPenaltyTier1Title>[Kingdom Negative Goodwill Penalties Active: Goodwill ≤ -25]</LastAutumn_KingdomPenaltyTier1Title>
   <LastAutumn_KingdomPenaltyTier2Title>[Kingdom Negative Goodwill Penalties Active: Goodwill ≤ -50]</LastAutumn_KingdomPenaltyTier2Title>
   <LastAutumn_KingdomPenaltyHostileTitle>[Kingdom Negative Goodwill Penalties Active: Hostile (Goodwill ≤ -75)]</LastAutumn_KingdomPenaltyHostileTitle>
   <LastAutumn_KingdomPenaltyTier1Badge>Penalties (≤ -25)</LastAutumn_KingdomPenaltyTier1Badge>
   <LastAutumn_KingdomPenaltyTier2Badge>Penalties (≤ -50)</LastAutumn_KingdomPenaltyTier2Badge>
   <LastAutumn_KingdomPenaltyHostileBadge>Hostile (≤ -75)</LastAutumn_KingdomPenaltyHostileBadge>
-  <LastAutumn_KingdomPenaltyEffectContributionTier1>Contribution &amp; Services: All contribution exchanges and services (including talent recruitment and caravan calls) cost +{0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
-  <LastAutumn_KingdomPenaltyEffectContributionTier2>Contribution &amp; Services: All contribution exchanges and services (including talent recruitment and caravan calls) cost +{0}%, and all energy tower blueprint and core exchanges are disabled</LastAutumn_KingdomPenaltyEffectContributionTier2>
-  <LastAutumn_KingdomPenaltyEffectContributionHostile>Contribution &amp; Services: The Kingdom is hostile; all contribution exchanges and Kingdom radio services are prohibited</LastAutumn_KingdomPenaltyEffectContributionHostile>
-  <LastAutumn_KingdomPenaltyBadgeTooltipHint>Click to print the active penalties in the terminal.</LastAutumn_KingdomPenaltyBadgeTooltipHint>
-  <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>Disabled while Kingdom goodwill ≤ -50</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
-  <LastAutumn_KingdomRadioExchangePenaltyTier1>Kingdom negative goodwill penalty (≤ -25): All contribution exchange prices are increased by {0}%.</LastAutumn_KingdomRadioExchangePenaltyTier1>
-  <LastAutumn_KingdomRadioExchangePenaltyTier2>Kingdom negative goodwill penalty (≤ -50): All contribution exchange prices are increased by {0}%, and all energy tower blueprint and core exchanges are disabled.</LastAutumn_KingdomRadioExchangePenaltyTier2>
-  <LastAutumn_KingdomRadioServiceSurchargeNotice>Kingdom negative goodwill penalty: contribution cost increased by {0}% (base {1} → current {2}).</LastAutumn_KingdomRadioServiceSurchargeNotice>
+  <LastAutumn_KingdomPenaltyEffectContributionTier1>Contribution &amp; Services: All exchanges and services cost +{0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
+  <LastAutumn_KingdomPenaltyEffectContributionTier2>Contribution &amp; Services: All exchanges and services cost +{0}%, and energy tower blueprint and core exchanges are disabled</LastAutumn_KingdomPenaltyEffectContributionTier2>
+  <LastAutumn_KingdomPenaltyEffectContributionHostile>Contribution &amp; Services: Kingdom hostile; all exchanges and radio services disabled</LastAutumn_KingdomPenaltyEffectContributionHostile>
+  <LastAutumn_KingdomPenaltyBadgeTooltipHint>Click to list active penalties in the terminal.</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>Goodwill ≤ -50; energy tower blueprint and core exchanges disabled</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
+  <LastAutumn_KingdomRadioExchangePenaltyTier1>Negative goodwill penalty (≤ -25): contribution exchanges cost +{0}%.</LastAutumn_KingdomRadioExchangePenaltyTier1>
+  <LastAutumn_KingdomRadioExchangePenaltyTier2>Negative goodwill penalty (≤ -50): contribution exchanges cost +{0}%, and energy tower blueprint and core exchanges are disabled.</LastAutumn_KingdomRadioExchangePenaltyTier2>
+  <LastAutumn_KingdomRadioServiceSurchargeNotice>Negative goodwill penalty: cost +{0}% ({1} → {2} contribution).</LastAutumn_KingdomRadioServiceSurchargeNotice>
   <LastAutumn_RecruitPenaltySurchargeBadge>Penalty: +{0}% cost</LastAutumn_RecruitPenaltySurchargeBadge>
   <LastAutumn_KingdomPenaltyCommissarOnlyTitle>[Kingdom Negative Goodwill Penalties Active: Commissars Stationed]</LastAutumn_KingdomPenaltyCommissarOnlyTitle>
   <LastAutumn_KingdomPenaltyCommissarOnlyBadge>Commissars Active</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
-  <LastAutumn_KingdomPenaltyEffectCommissarsActive>Commissar Oversight: {0} Kingdom commissar(s) stationed ({1} remaining); Rebel Radio is disabled while present</LastAutumn_KingdomPenaltyEffectCommissarsActive>
-  <LastAutumn_RebelRadioBlockedByCommissars>Cannot use the Rebel Radio while Kingdom commissars are overseeing the colony.</LastAutumn_RebelRadioBlockedByCommissars>
-  <LastAutumn_CommissarCannotDraft>Kingdom commissars cannot be drafted.</LastAutumn_CommissarCannotDraft>
+  <LastAutumn_KingdomPenaltyEffectCommissarsActive>Commissar Oversight: {0} stationed ({1} remaining); Rebel Radio disabled</LastAutumn_KingdomPenaltyEffectCommissarsActive>
+  <LastAutumn_RebelRadioBlockedByCommissars>Rebel Radio disabled during Kingdom commissar oversight.</LastAutumn_RebelRadioBlockedByCommissars>
+  <LastAutumn_CommissarCannotDraft>Commissars cannot be drafted.</LastAutumn_CommissarCannotDraft>
   <LastAutumn_CommissarQuestName>Kingdom commissar oversight</LastAutumn_CommissarQuestName>
-  <LastAutumn_CommissarQuestDescription>Because your goodwill with the Ratkin Kingdom dropped to {0} or below, the capital has dropped {1} Kingdom commissars ({2}) into your colony for a {3}-day disciplinary oversight.\n\nThey stay as temporary colonists, but:\n· Their apparel is locked and cannot be removed\n· They cannot perform any work and cannot be drafted\n· They will randomly trigger "Commissar interrogation" social interactions that lower colonists' mood\n· While any commissar is overseeing the colony, you cannot use the Rebel Radio\n· If a commissar dies (about -{4} goodwill) or is arrested (about -{5} goodwill), the Ratkin Kingdom will severely penalize your standing. They will depart on their own after {3} days.</LastAutumn_CommissarQuestDescription>
+  <LastAutumn_CommissarQuestDescription>Because your Ratkin Kingdom goodwill dropped to {0} or below, the capital dispatched {1} commissars ({2}) to oversee your colony for {3} days.\n\nWhile stationed, they will not work, cannot be drafted, and will randomly interrogate colonists, lowering morale. The Rebel Radio is blocked while they are present.\n\nIf a commissar dies (about -{4} goodwill) or is arrested (about -{5} goodwill), you will suffer a severe penalty. They will depart once their term ends.</LastAutumn_CommissarQuestDescription>
   <LastAutumn_CommissarQuestStatusPart>Active overseeing commissars: {0} · Departing in {1}.</LastAutumn_CommissarQuestStatusPart>
   <LastAutumn_CommissarArrivalLetterLabel>Kingdom commissars landed</LastAutumn_CommissarArrivalLetterLabel>
-  <LastAutumn_CommissarArrivalLetterText>With your Ratkin Kingdom goodwill falling to {0} or below, {1} Kingdom commissars ({2}) have drop-podded into your colony for a {3}-day oversight.\n\nThey refuse all work, cannot be drafted, wear locked uniforms, and will randomly interrogate colonists to sap morale. The Rebel Radio is unusable while they are present.\n\nWarning: If a commissar dies (about -{4} goodwill) or is arrested (about -{5} goodwill), you will suffer a severe Ratkin Kingdom goodwill penalty.</LastAutumn_CommissarArrivalLetterText>
+  <LastAutumn_CommissarArrivalLetterText>With Ratkin Kingdom goodwill at {0} or below, {1} commissars ({2}) have drop-podded in for a {3}-day oversight.\n\nWhile present, they will interrogate colonists and block the Rebel Radio. If any die (about -{4} goodwill) or are arrested (about -{5} goodwill), Kingdom goodwill will drop sharply.</LastAutumn_CommissarArrivalLetterText>
   <LastAutumn_CommissarDeathLetterLabel>Kingdom commissar died: {0}</LastAutumn_CommissarDeathLetterLabel>
-  <LastAutumn_CommissarDeathLetterText>Kingdom commissar {0} died while stationed at your colony. The capital is furious—your goodwill with the Ratkin Kingdom dropped by {1}.</LastAutumn_CommissarDeathLetterText>
+  <LastAutumn_CommissarDeathLetterText>Stationed commissar {0} has died. Ratkin Kingdom goodwill dropped by {1}.</LastAutumn_CommissarDeathLetterText>
   <LastAutumn_CommissarArrestLetterLabel>Kingdom commissar arrested: {0}</LastAutumn_CommissarArrestLetterLabel>
-  <LastAutumn_CommissarArrestLetterText>You arrested Kingdom commissar {0} during disciplinary oversight. The capital views this as open defiance—your goodwill with the Ratkin Kingdom dropped by {1}.</LastAutumn_CommissarArrestLetterText>
+  <LastAutumn_CommissarArrestLetterText>You arrested stationed commissar {0}. Ratkin Kingdom goodwill dropped by {1}.</LastAutumn_CommissarArrestLetterText>
   <LastAutumn_CommissarDepartureLetterLabel>Kingdom commissars departing</LastAutumn_CommissarDepartureLetterLabel>
-  <LastAutumn_CommissarDepartureLetterText>The 7-day disciplinary oversight has concluded. The Kingdom commissars ({0}) are departing your colony, and access to the Rebel Radio is no longer blocked.</LastAutumn_CommissarDepartureLetterText>
+  <LastAutumn_CommissarDepartureLetterText>Disciplinary oversight has ended. The commissars ({0}) are departing, and the Rebel Radio is unblocked.</LastAutumn_CommissarDepartureLetterText>
   <LastAutumn_CommissarTurnedHostileLetterLabel>Stationed commissars turned hostile</LastAutumn_CommissarTurnedHostileLetterLabel>
-  <LastAutumn_CommissarTurnedHostileLetterText>With the Ratkin Kingdom now hostile, the stationed Kingdom commissars ({0}) have immediately ended their temporary oversight and turned hostile against your colony! Access to the Rebel Radio is no longer blocked.</LastAutumn_CommissarTurnedHostileLetterText>
-  <LastAutumn_TowerDecodeRequiresDecoder>Disable remote lockout (requires carrying an energy tower decoder)</LastAutumn_TowerDecodeRequiresDecoder>
-  <LastAutumn_TowerDecodeAbortSelfDestruct>Use energy tower decoder to abort self-destruct and disable remote lockout</LastAutumn_TowerDecodeAbortSelfDestruct>
-  <LastAutumn_TowerDecodeDisableRemoteControl>Use energy tower decoder to disable remote lockout</LastAutumn_TowerDecodeDisableRemoteControl>
-  <LastAutumn_TowerRemoteControlDisabled>{0} used the energy tower decoder to permanently sever the Royal Academy's remote control. Remote lockout penalties no longer affect this tower.</LastAutumn_TowerRemoteControlDisabled>
-  <LastAutumn_TowerRemoteControlDisabledAborted>{0} used the energy tower decoder to abort the self-destruct countdown and permanently sever the Royal Academy's remote control!</LastAutumn_TowerRemoteControlDisabledAborted>
-  <LastAutumn_TowerSelfDestructStartedLabel>URGENT: Energy tower self-destruct initiated</LastAutumn_TowerSelfDestructStartedLabel>
-  <LastAutumn_TowerSelfDestructStartedText>With the Ratkin Kingdom now hostile, the Royal Academy has transmitted a remote override initiating a {0}-hour self-destruct countdown on your energy tower!\n\nIf it is not aborted before the timer expires, a violent explosion will damage and ignite surrounding structures and drop tower maintenance to -300, forcing a full shutdown.\n\nHave a colonist carrying an Energy Tower Decoder right-click the tower to abort the countdown and permanently sever remote control.</LastAutumn_TowerSelfDestructStartedText>
+  <LastAutumn_CommissarTurnedHostileLetterText>The Ratkin Kingdom has turned hostile. The stationed commissars ({0}) are attacking the colony, and the Rebel Radio is unblocked.</LastAutumn_CommissarTurnedHostileLetterText>
+  <LastAutumn_TowerDecodeRequiresDecoder>Disable remote control (requires energy tower decoder)</LastAutumn_TowerDecodeRequiresDecoder>
+  <LastAutumn_TowerDecodeAbortSelfDestruct>Use energy tower decoder to abort self-destruct and disable remote control</LastAutumn_TowerDecodeAbortSelfDestruct>
+  <LastAutumn_TowerDecodeDisableRemoteControl>Use energy tower decoder to disable remote control</LastAutumn_TowerDecodeDisableRemoteControl>
+  <LastAutumn_TowerRemoteControlDisabled>{0} permanently severed the Royal Academy's remote control over the energy tower.</LastAutumn_TowerRemoteControlDisabled>
+  <LastAutumn_TowerRemoteControlDisabledAborted>{0} aborted the self-destruct countdown and permanently severed the Royal Academy's remote control.</LastAutumn_TowerRemoteControlDisabledAborted>
+  <LastAutumn_TowerSelfDestructStartedLabel>Energy tower self-destruct initiated</LastAutumn_TowerSelfDestructStartedLabel>
+  <LastAutumn_TowerSelfDestructStartedText>The Ratkin Kingdom has turned hostile, and the Royal Academy has initiated a {0}-hour remote self-destruct sequence on your energy tower. If not aborted in time, it will explode, ignite nearby structures, and shut down completely.\n\nUse an Energy Tower Decoder to abort self-destruct and sever remote control.</LastAutumn_TowerSelfDestructStartedText>
   <LastAutumn_TowerSelfDestructDetonatedLabel>Energy tower self-destruct detonated</LastAutumn_TowerSelfDestructDetonatedLabel>
-  <LastAutumn_TowerSelfDestructDetonatedText>The Royal Academy's remote self-destruct sequence has detonated! The blast and fires tore through the surrounding area, and the energy tower's maintenance plummeted to {0}, shutting it down completely.\n\nThe blast also destroyed the Royal Academy's remote lockout module, so remote lockout penalties will no longer affect this tower. Builders must restore maintenance all the way back to 100 before the tower can restart.</LastAutumn_TowerSelfDestructDetonatedText>
+  <LastAutumn_TowerSelfDestructDetonatedText>The Royal Academy's remote self-destruct has detonated, damaging and igniting the surrounding area. Tower maintenance dropped to {0}, forcing a complete shutdown.\n\nThe remote lockout module was destroyed in the blast; this tower is no longer affected by Academy remote control.</LastAutumn_TowerSelfDestructDetonatedText>
   <LastAutumn_AlertTowerSelfDestructLabel>Tower self-destruct: {0}</LastAutumn_AlertTowerSelfDestructLabel>
-  <LastAutumn_AlertTowerSelfDestructDesc>The Royal Academy has triggered a remote self-destruct sequence on your energy tower!\n\nHave a colonist carrying an Energy Tower Decoder right-click the tower to abort it and sever remote control. When the timer expires, it will explode, ignite nearby buildings, and drop maintenance to -300.</LastAutumn_AlertTowerSelfDestructDesc>
+  <LastAutumn_AlertTowerSelfDestructDesc>The Royal Academy has initiated a remote self-destruct sequence on your energy tower. When the timer expires, it will explode, ignite nearby structures, and shut down.</LastAutumn_AlertTowerSelfDestructDesc>
   <LastAutumn_TowerHeatOutputAutoRemoteLimited>Heat output: {0} / {1} (rated {2})/s (Auto · Remote lockout)</LastAutumn_TowerHeatOutputAutoRemoteLimited>
   <LastAutumn_TowerHeatOutputManualRemoteLimited>Heat output: {0} / {1} (rated {2})/s (Manual: target {3}/s · Remote lockout)</LastAutumn_TowerHeatOutputManualRemoteLimited>
-  <LastAutumn_TowerRemoteControlDisabledLine>Academy remote control: Permanently severed</LastAutumn_TowerRemoteControlDisabledLine>
-  <LastAutumn_TowerRemoteControlDestroyedLine>Academy remote control: Destroyed in self-destruct</LastAutumn_TowerRemoteControlDestroyedLine>
-  <LastAutumn_TowerSelfDestructInspectLine>EMERGENCY: Remote self-destruct in {0}! (Right-click with an energy tower decoder to abort)</LastAutumn_TowerSelfDestructInspectLine>
-  <LastAutumn_TowerRemoteLockoutInspectLine>Academy remote lockout: Max heat output capped at {0} (use energy tower decoder to remove)</LastAutumn_TowerRemoteLockoutInspectLine>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>Academy Remote Lockout: Energy tower max heat output capped at {0} (use an energy tower decoder to disable permanently)</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>Academy Remote Lockout: Energy tower max heat output capped at {0} (use an energy tower decoder to disable permanently)</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>Academy Remote Lockout: Energy tower self-destruct countdown active ({0} left) and max heat output capped at 50%; use an energy tower decoder immediately</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>Academy Remote Lockout: {0}-hour remote self-destruct sequence triggered and max heat output capped at 50% (use an energy tower decoder to disable)</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
-  <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>[URGENT PENALTY ACTIVE: Tower Self-Destruct Countdown]</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
+  <LastAutumn_TowerRemoteControlDisabledLine>Academy remote control: Severed</LastAutumn_TowerRemoteControlDisabledLine>
+  <LastAutumn_TowerRemoteControlDestroyedLine>Academy remote control: Destroyed in blast</LastAutumn_TowerRemoteControlDestroyedLine>
+  <LastAutumn_TowerSelfDestructInspectLine>Remote self-destruct in {0}</LastAutumn_TowerSelfDestructInspectLine>
+  <LastAutumn_TowerRemoteLockoutInspectLine>Academy remote lockout: Max heat output capped at {0}</LastAutumn_TowerRemoteLockoutInspectLine>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>Academy Remote Lockout: Energy tower max heat output capped at {0}</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>Academy Remote Lockout: Energy tower max heat output capped at {0}</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>Academy Remote Lockout: Self-destruct countdown active ({0} left), max heat output capped at 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>Academy Remote Lockout: {0}-hour self-destruct triggered, max heat output capped at 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>[Penalty Active: Tower Self-Destruct Countdown]</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
   <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>Self-Destruct Active</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
-  <LastAutumn_KingdomPenaltyEffectConcealmentTier1>Location Intelligence Leak: The Kingdom has relaxed secrecy around your site; concealment natural recovery is reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
-  <LastAutumn_KingdomPenaltyEffectConcealmentTier2>Location Intelligence Leak: The Kingdom allows your site's whereabouts to circulate freely; concealment natural recovery is reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
-  <LastAutumn_KingdomPenaltyEffectConcealmentHostile>Location Intelligence Broadcast: The Kingdom has publicized your coordinates and branded you a hostile site; concealment natural recovery is reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier1>Location Intelligence Leak: Concealment natural recovery reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
+  <LastAutumn_KingdomPenaltyEffectConcealmentTier2>Location Intelligence Leak: Concealment natural recovery reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
+  <LastAutumn_KingdomPenaltyEffectConcealmentHostile>Location Intelligence Broadcast: The Kingdom broadcast your hostile coordinates; concealment natural recovery reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>
   <LastAutumn_ConcealmentKingdomLeakLine>Kingdom intelligence leak: natural recovery reduced to {0}</LastAutumn_ConcealmentKingdomLeakLine>
   <LastAutumn_ConcealmentKingdomLeakHostileLine>Kingdom hostile coordinate broadcast: natural recovery reduced to {0}</LastAutumn_ConcealmentKingdomLeakHostileLine>
   <LastAutumn_KingdomRadioSubmitSupplies>Send supplies</LastAutumn_KingdomRadioSubmitSupplies>
@@ -351,7 +351,7 @@
   <LastAutumn_KingdomRadioSubmitMeals>Send packaged survival meals</LastAutumn_KingdomRadioSubmitMeals>
   <LastAutumn_KingdomRadioSubmitHardtack>Send hardtack</LastAutumn_KingdomRadioSubmitHardtack>
   <LastAutumn_KingdomRadioBack>Go back</LastAutumn_KingdomRadioBack>
-  <LastAutumn_KingdomRadioChooseAmount>Choose how much to send ({0}).\n\nAvailable within range of powered orbital trade beacons on this map: {1}</LastAutumn_KingdomRadioChooseAmount>
+  <LastAutumn_KingdomRadioChooseAmount>Choose how much to send ({0}).\n\nAvailable within trade beacon range: {1}</LastAutumn_KingdomRadioChooseAmount>
   <LastAutumn_KingdomRadioSupplyOffer>Send {0} (Kingdom contribution +{1})</LastAutumn_KingdomRadioSupplyOffer>
   <LastAutumn_KingdomRadioInsufficientSupply>Insufficient supplies within beacon range</LastAutumn_KingdomRadioInsufficientSupply>
   <LastAutumn_KingdomRadioSupplyReceived>Sent {0} × {1} and earned {2} Kingdom contribution.</LastAutumn_KingdomRadioSupplyReceived>
@@ -361,28 +361,28 @@
   <LastAutumn_KingdomRadioQuestReceived>Quest received from the Ratkin Kingdom: {0}</LastAutumn_KingdomRadioQuestReceived>
   <LastAutumn_KingdomRadioAuditorRefused>Transmitted refusal to explain Auditor {0}'s fate.</LastAutumn_KingdomRadioAuditorRefused>
   <LastAutumn_KingdomRadioAuditorReported>Reported Auditor {0}'s cause of death as "{1}".</LastAutumn_KingdomRadioAuditorReported>
-  <LastAutumn_KingdomRadioOptionExpired>Previous option (inactive; only the latest printed options can be clicked)</LastAutumn_KingdomRadioOptionExpired>
+  <LastAutumn_KingdomRadioOptionExpired>Previous option (expired)</LastAutumn_KingdomRadioOptionExpired>
   <LastAutumn_KingdomRadioRecruitTalent>Talent recruitment</LastAutumn_KingdomRadioRecruitTalent>
   <LastAutumn_KingdomRadioCallCaravan>Call caravan</LastAutumn_KingdomRadioCallCaravan>
   <LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>Unavailable after Chapter 3.</LastAutumn_KingdomRadioCallCaravanDisabledAfterChapter3>
   <LastAutumn_KingdomRadioCallCaravanPrompt>Choose a Ratkin Kingdom trade caravan to request:</LastAutumn_KingdomRadioCallCaravanPrompt>
-  <LastAutumn_KingdomRadioCallCaravanFreeReady>7-day free caravan request is ready (free this time; normally costs {0} Kingdom contribution)</LastAutumn_KingdomRadioCallCaravanFreeReady>
-  <LastAutumn_KingdomRadioCallCaravanFreeCooldown>Free cooldown: {0} remaining (costs {1} Kingdom contribution now)</LastAutumn_KingdomRadioCallCaravanFreeCooldown>
+  <LastAutumn_KingdomRadioCallCaravanFreeReady>7-day free caravan request ready (normally {0} contribution)</LastAutumn_KingdomRadioCallCaravanFreeReady>
+  <LastAutumn_KingdomRadioCallCaravanFreeCooldown>Free cooldown: {0} left ({1} contribution now)</LastAutumn_KingdomRadioCallCaravanFreeCooldown>
   <LastAutumn_KingdomRadioCallCaravanOptionFree>Request {0} (Free)</LastAutumn_KingdomRadioCallCaravanOptionFree>
   <LastAutumn_KingdomRadioCallCaravanOptionPaid>Request {0} ({1} Kingdom contribution)</LastAutumn_KingdomRadioCallCaravanOptionPaid>
-  <LastAutumn_KingdomRadioCallCaravanDispatchedFree>Requested a Ratkin Kingdom {0} (free). The caravan will arrive in about {1}.</LastAutumn_KingdomRadioCallCaravanDispatchedFree>
-  <LastAutumn_KingdomRadioCallCaravanDispatchedPaid>Spent {1} Kingdom contribution to request a Ratkin Kingdom {0}. The caravan will arrive in about {2}.</LastAutumn_KingdomRadioCallCaravanDispatchedPaid>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedFree>Requested a Ratkin Kingdom {0} (free); arriving in about {1}.</LastAutumn_KingdomRadioCallCaravanDispatchedFree>
+  <LastAutumn_KingdomRadioCallCaravanDispatchedPaid>Spent {1} contribution to request a Ratkin Kingdom {0}; arriving in about {2}.</LastAutumn_KingdomRadioCallCaravanDispatchedPaid>
   <LastAutumn_KingdomRadioNoCaravanKinds>The Ratkin Kingdom has no trade caravans available to request.</LastAutumn_KingdomRadioNoCaravanKinds>
   <LastAutumn_KingdomRadioNoMap>No suitable colony map is available.</LastAutumn_KingdomRadioNoMap>
   <LastAutumn_RecruitGenerationFailed>Failed to generate eligible ratkin candidates.</LastAutumn_RecruitGenerationFailed>
   <LastAutumn_RecruitSelectSkillFirst>Select a target skill first.</LastAutumn_RecruitSelectSkillFirst>
-  <LastAutumn_RecruitAbandoned>Recruitment batch dismissed with no recruits selected.</LastAutumn_RecruitAbandoned>
-  <LastAutumn_RecruitDispatched>Confirmed recruitment of {0} ratkin ({1}). They will arrive and join the colony in about {2}.</LastAutumn_RecruitDispatched>
+  <LastAutumn_RecruitAbandoned>Recruitment dismissed.</LastAutumn_RecruitAbandoned>
+  <LastAutumn_RecruitDispatched>Recruited {0} ratkin ({1}); arriving in about {2}.</LastAutumn_RecruitDispatched>
   <LastAutumn_RecruitArrivedSingleLabel>Recruited ratkin arrived: {PAWN_labelShort}</LastAutumn_RecruitArrivedSingleLabel>
-  <LastAutumn_RecruitArrivedSingleText>{PAWN_nameFull}, recruited via the Ratkin Kingdom communications radio, has arrived and joined your colony.</LastAutumn_RecruitArrivedSingleText>
-  <LastAutumn_RecruitArrivedAdvancedText>{PAWN_nameFull}, a {1} specialist recruited via the Ratkin Kingdom communications radio, has arrived and joined your colony.</LastAutumn_RecruitArrivedAdvancedText>
+  <LastAutumn_RecruitArrivedSingleText>Recruit {PAWN_nameFull} has arrived and joined your colony.</LastAutumn_RecruitArrivedSingleText>
+  <LastAutumn_RecruitArrivedAdvancedText>Recruited {1} specialist {PAWN_nameFull} has arrived and joined your colony.</LastAutumn_RecruitArrivedAdvancedText>
   <LastAutumn_RecruitArrivedMultiLabel>Recruited ratkins arrived</LastAutumn_RecruitArrivedMultiLabel>
-  <LastAutumn_RecruitArrivedMultiText>{0} ratkins recruited via the Ratkin Kingdom communications radio ({1}) have arrived and joined your colony.</LastAutumn_RecruitArrivedMultiText>
+  <LastAutumn_RecruitArrivedMultiText>{0} recruited ratkin ({1}) have arrived and joined your colony.</LastAutumn_RecruitArrivedMultiText>
   <LastAutumn_RecruitWindowTitle>Kingdom Talent Recruitment</LastAutumn_RecruitWindowTitle>
   <LastAutumn_RecruitBasicTabPending>Basic · Pending</LastAutumn_RecruitBasicTabPending>
   <LastAutumn_RecruitBasicTabFree>Basic (Free)</LastAutumn_RecruitBasicTabFree>
@@ -392,21 +392,21 @@
   <LastAutumn_RecruitInTransitBadge>En route: {0} (earliest in {1})</LastAutumn_RecruitInTransitBadge>
   <LastAutumn_RecruitInTransitLine>{0}: arriving in {1}</LastAutumn_RecruitInTransitLine>
   <LastAutumn_RecruitBasicTitle>Basic Talent Recruitment</LastAutumn_RecruitBasicTitle>
-  <LastAutumn_RecruitBasicDesc>· Costs {0} Kingdom contribution (free once every 7 days)\n· Rolls {1} random ratkin candidates sharing the Ratkin Kingdom's culture\n· Choose 0–{2} candidates; selected recruits will arrive and join within 1–2 days</LastAutumn_RecruitBasicDesc>
-  <LastAutumn_RecruitFreeReady>7-day free recruitment is ready (free this time)</LastAutumn_RecruitFreeReady>
-  <LastAutumn_RecruitFreeCooldown>Free cooldown: {0} remaining (costs {1} Kingdom contribution now)</LastAutumn_RecruitFreeCooldown>
+  <LastAutumn_RecruitBasicDesc>Costs {0} Kingdom contribution (free every 7 days) to roll {1} candidates. Choose 0–{2}; selected recruits arrive in 1–2 days.</LastAutumn_RecruitBasicDesc>
+  <LastAutumn_RecruitFreeReady>7-day free recruitment ready</LastAutumn_RecruitFreeReady>
+  <LastAutumn_RecruitFreeCooldown>Free cooldown: {0} left ({1} contribution now)</LastAutumn_RecruitFreeCooldown>
   <LastAutumn_RecruitBasicStartFree>Roll {0} candidates (Free)</LastAutumn_RecruitBasicStartFree>
   <LastAutumn_RecruitBasicStartPaid>Spend {0} contribution to roll {1} candidates</LastAutumn_RecruitBasicStartPaid>
   <LastAutumn_RecruitAdvancedTitle>Advanced Talent Recruitment</LastAutumn_RecruitAdvancedTitle>
-  <LastAutumn_RecruitAdvancedDesc>Spend {0} Kingdom contribution and specify one skill to roll {1} ratkin candidates sharing your colony's primary ideoligion. Their target skill is guaranteed to be level {2}–{3} with at least Minor passion. Choose at most 1; the selected recruit will arrive and join within 1–2 days.</LastAutumn_RecruitAdvancedDesc>
+  <LastAutumn_RecruitAdvancedDesc>Costs {0} Kingdom contribution and a chosen skill to roll {1} candidates of your ideoligion (level {2}–{3}, at least Minor passion). Choose up to 1; arrives in 1–2 days.</LastAutumn_RecruitAdvancedDesc>
   <LastAutumn_RecruitPickSkillPrompt>Choose a target skill:</LastAutumn_RecruitPickSkillPrompt>
   <LastAutumn_RecruitNeedMoreContribution>Insufficient Kingdom contribution (requires {0}, available {1})</LastAutumn_RecruitNeedMoreContribution>
   <LastAutumn_RecruitAdvancedStart>Spend {0} contribution for {1} ({2} candidates)</LastAutumn_RecruitAdvancedStart>
   <LastAutumn_RecruitBasicSelectPrompt>Select 0–{2} of the {0} candidates below ({1}/{2} selected):</LastAutumn_RecruitBasicSelectPrompt>
   <LastAutumn_RecruitAdvancedSelectPrompt>Target skill: {0} (Lv {1}–{2}, at least Interested) — select up to {4} ({3}/{4} selected):</LastAutumn_RecruitAdvancedSelectPrompt>
-  <LastAutumn_RecruitArrivalHint>Click a card or its button to toggle selection. Use the (i) icon to inspect full details.</LastAutumn_RecruitArrivalHint>
+  <LastAutumn_RecruitArrivalHint>Click a card to select; click (i) for details.</LastAutumn_RecruitArrivalHint>
   <LastAutumn_RecruitAbandonButton>Dismiss all (0)</LastAutumn_RecruitAbandonButton>
-  <LastAutumn_RecruitConfirmNeedSelection>Select at least 1 candidate, or click "Dismiss all (0)".</LastAutumn_RecruitConfirmNeedSelection>
+  <LastAutumn_RecruitConfirmNeedSelection>Select a candidate or dismiss this batch.</LastAutumn_RecruitConfirmNeedSelection>
   <LastAutumn_RecruitConfirmButton>Confirm ({0}/{1})</LastAutumn_RecruitConfirmButton>
   <LastAutumn_RecruitAgeGender>Age {0} · {1}</LastAutumn_RecruitAgeGender>
   <LastAutumn_RecruitCardSelected>✓ Selected</LastAutumn_RecruitCardSelected>
@@ -422,7 +422,7 @@
   <LastAutumn_RecruitLimitExceeded>You can select at most {0} candidates.</LastAutumn_RecruitLimitExceeded>
   <LastAutumn_KingdomRadioEnd>End communications</LastAutumn_KingdomRadioEnd>
   <LastAutumn_MineralProspectingName>Mineral prospecting</LastAutumn_MineralProspectingName>
-  <LastAutumn_MineralProspectingDescription>The Ratkin Kingdom's Royal Academy of Engineering has sent its first directive, requesting a coal sample to verify whether local deposits can sustain the energy tower long-term.\n\nIf you accept, place a total of {0} coal within range of powered orbital trade beacons and deliver it to the Kingdom. Once the sample passes inspection, the Academy will send you the blueprint needed to upgrade the energy tower.</LastAutumn_MineralProspectingDescription>
+  <LastAutumn_MineralProspectingDescription>The Royal Academy of Engineering has sent its first directive, requesting a coal sample to verify whether local deposits can sustain the energy tower long-term.\n\nDeliver {0} coal via trade beacons to receive the energy tower upgrade blueprint.</LastAutumn_MineralProspectingDescription>
   <LastAutumn_KingdomContributionReward>Kingdom contribution +{0}</LastAutumn_KingdomContributionReward>
   <LastAutumn_MineralProspectingSubmit>Submit coal samples ({0} left)</LastAutumn_MineralProspectingSubmit>
   <LastAutumn_OrbitalCountDonationDefaultDest>Ratkin Kingdom</LastAutumn_OrbitalCountDonationDefaultDest>
@@ -432,17 +432,17 @@
   <LastAutumn_OrbitalCountDonationMultiLineZero>{0}: {1} / {2} ({3} left)</LastAutumn_OrbitalCountDonationMultiLineZero>
   <LastAutumn_OrbitalCountDonationAutoFill>Auto-fill required</LastAutumn_OrbitalCountDonationAutoFill>
   <LastAutumn_OrbitalCountDonationConfirmWithCount>Donate for free ({0})</LastAutumn_OrbitalCountDonationConfirmWithCount>
-  <LastAutumn_OrbitalCountDonationExceedsRemaining>Selected {0} ({1}) exceeds the remaining requirement ({2}). Reduce the selection or use "Auto-fill required".</LastAutumn_OrbitalCountDonationExceedsRemaining>
-  <LastAutumn_OrbitalCountDonationDefaultHint>Free donation (no silver paid). Partial batches allowed. Only {0} within range of powered orbital trade beacons are shown.</LastAutumn_OrbitalCountDonationDefaultHint>
-  <LastAutumn_OrbitalCountDonationHintUntainted>Free donation (no silver paid). Partial batches allowed. Only untainted {0} within range of powered orbital trade beacons are shown.</LastAutumn_OrbitalCountDonationHintUntainted>
-  <LastAutumn_OrbitalCountDonationHintFresh>Free donation (no silver paid). Partial batches allowed. Only fresh {0} within range of powered orbital trade beacons are shown.</LastAutumn_OrbitalCountDonationHintFresh>
-  <LastAutumn_OrbitalCountDonationNoMatchingItems>No available {0} were found within range of powered orbital trade beacons.</LastAutumn_OrbitalCountDonationNoMatchingItems>
-  <LastAutumn_OrbitalCountDonationNoMatchingUntainted>No untainted {0} were found within range of powered orbital trade beacons.</LastAutumn_OrbitalCountDonationNoMatchingUntainted>
-  <LastAutumn_OrbitalCountDonationNoMatchingFresh>No fresh {0} were found within range of powered orbital trade beacons.</LastAutumn_OrbitalCountDonationNoMatchingFresh>
+  <LastAutumn_OrbitalCountDonationExceedsRemaining>Selected {0} ({1}) exceeds remaining requirement ({2}).</LastAutumn_OrbitalCountDonationExceedsRemaining>
+  <LastAutumn_OrbitalCountDonationDefaultHint>Free donation; partial batches allowed.</LastAutumn_OrbitalCountDonationDefaultHint>
+  <LastAutumn_OrbitalCountDonationHintUntainted>Free donation; partial batches allowed (untainted only).</LastAutumn_OrbitalCountDonationHintUntainted>
+  <LastAutumn_OrbitalCountDonationHintFresh>Free donation; partial batches allowed (fresh only).</LastAutumn_OrbitalCountDonationHintFresh>
+  <LastAutumn_OrbitalCountDonationNoMatchingItems>No available {0} within trade beacon range.</LastAutumn_OrbitalCountDonationNoMatchingItems>
+  <LastAutumn_OrbitalCountDonationNoMatchingUntainted>No untainted {0} within trade beacon range.</LastAutumn_OrbitalCountDonationNoMatchingUntainted>
+  <LastAutumn_OrbitalCountDonationNoMatchingFresh>No fresh {0} within trade beacon range.</LastAutumn_OrbitalCountDonationNoMatchingFresh>
   <LastAutumn_OrbitalCountDonationPartial>Donated {1} item(s) to {0}. Progress: {2}.</LastAutumn_OrbitalCountDonationPartial>
-  <LastAutumn_OrbitalCountDonationCompleted>Donated {1} item(s) to {0}. Delivery requirement completed!</LastAutumn_OrbitalCountDonationCompleted>
-  <LastAutumn_MineralProspectingMapRequired>Switch to the map with the orbital trade beacons and coal samples.</LastAutumn_MineralProspectingMapRequired>
-  <LastAutumn_MineralProspectingInsufficientCoal>There is not enough coal within range of powered orbital trade beacons ({0}/{1}).</LastAutumn_MineralProspectingInsufficientCoal>
+  <LastAutumn_OrbitalCountDonationCompleted>Donated {1} item(s) to {0}. Delivery requirement met.</LastAutumn_OrbitalCountDonationCompleted>
+  <LastAutumn_MineralProspectingMapRequired>Switch to a map with trade beacons and coal.</LastAutumn_MineralProspectingMapRequired>
+  <LastAutumn_MineralProspectingInsufficientCoal>Not enough coal within trade beacon range ({0}/{1}).</LastAutumn_MineralProspectingInsufficientCoal>
   <LastAutumn_MineralProspectingNoDeliverySpace>There is no space to receive the blueprint near the coal samples.</LastAutumn_MineralProspectingNoDeliverySpace>
   <LastAutumn_DevPlayChapter1Intro>Play Chapter 1 intro cutscene</LastAutumn_DevPlayChapter1Intro>
   <LastAutumn_Ch1Intro_FallbackColonist>the engineer</LastAutumn_Ch1Intro_FallbackColonist>
@@ -475,7 +475,7 @@
   <LastAutumn_DeserterSearchersLetterLabel>Royal Provost Corps</LastAutumn_DeserterSearchersLetterLabel>
   <LastAutumn_DeserterSearchersLetterText>The Kingdom's Provost Corps has arrived. They claim to have evidence that their prime suspect, {0}, fled to our colony, and demand a thorough inspection of the premises.\n\nWe must keep {0} hidden until the Provost Corps leaves. Still, if we offer a small "gift," perhaps they would be willing to look the other way...</LastAutumn_DeserterSearchersLetterText>
   <LastAutumn_DeserterRaidLetterLabel>{0} pursuit force</LastAutumn_DeserterRaidLetterLabel>
-  <LastAutumn_DeserterRaidLetterText>A Provost Corps detachment from {0} has tracked {1} to our colony and is attacking immediately!</LastAutumn_DeserterRaidLetterText>
+  <LastAutumn_DeserterRaidLetterText>A Provost Corps detachment from {0} has tracked {1} to our colony and is attacking immediately.</LastAutumn_DeserterRaidLetterText>
   <LastAutumn_DeserterSearcherTalk>Talk to {0}</LastAutumn_DeserterSearcherTalk>
   <LastAutumn_DeserterSearcherCannotTalk>Cannot talk</LastAutumn_DeserterSearcherCannotTalk>
   <LastAutumn_DeserterSearcherDialogue>{0} is leading the Kingdom's Provost Corps in a search of the colony for their prime suspect, {1}.</LastAutumn_DeserterSearcherDialogue>
@@ -484,8 +484,8 @@
   <LastAutumn_DeserterSearcherCancel>Leave</LastAutumn_DeserterSearcherCancel>
   <LastAutumn_DeserterSearcherBribed>The Provost Corps took the silver, ended their search, and are leaving the colony.</LastAutumn_DeserterSearcherBribed>
   <LastAutumn_DeserterSearchersLeaving>Having failed to find {0}, the Provost Corps has ended its search and is leaving.</LastAutumn_DeserterSearchersLeaving>
-  <LastAutumn_DeserterSpotted>{0} spotted {1}! The Provost Corps is moving in to subdue and take {1} away!</LastAutumn_DeserterSpotted>
-  <LastAutumn_DeserterKidnapped>The Provost Corps has captured {0} and carried them away from the colony.</LastAutumn_DeserterKidnapped>
+  <LastAutumn_DeserterSpotted>{0} spotted {1}. The Provost Corps is moving in to subdue and take {1} away.</LastAutumn_DeserterSpotted>
+  <LastAutumn_DeserterKidnapped>The Provost Corps captured {0} and carried them away.</LastAutumn_DeserterKidnapped>
   <LastAutumn_SpecialComms_SubjectMale>he</LastAutumn_SpecialComms_SubjectMale>
   <LastAutumn_SpecialComms_SubjectFemale>she</LastAutumn_SpecialComms_SubjectFemale>
   <LastAutumn_SpecialComms_SubjectMaleCap>He</LastAutumn_SpecialComms_SubjectMaleCap>
@@ -548,27 +548,27 @@
   <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>Nice. I like someone with confidence.</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>
   <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>I'll be watching you.</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>
   <LastAutumn_SpecialComms_IntroMetaHints_Opt2>Tell me more</LastAutumn_SpecialComms_IntroMetaHints_Opt2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail1>Alright, first—see that Concealment value in the bottom-right corner?</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail2>If you didn't notice it, feel free to close the radio and look right now. Every special transmission saves its progress.</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>Concealment recovers faster when low, while heat from the Energy Tower and Steam Hubs drains it faster—especially when concealment is high.</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail4>Various special events can affect Concealment too, of course.</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail5>Higher Concealment means weaker raids. At 100% Concealment, raids only roll minimum points; at 50%, raid strength is 100%; at 0%, raid strength is 200%.</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail6>This multiplies with the threat scale in your storyteller settings.</LastAutumn_SpecialComms_IntroMetaHints_Detail6>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail7>By the way, the raid point cap has been unlocked to 20,000 points.</LastAutumn_SpecialComms_IntroMetaHints_Detail7>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail8>Clever as you are, you're probably thinking: if I never upgrade the Energy Tower and keep output at 0, won't Concealment stay at 100% forever?</LastAutumn_SpecialComms_IntroMetaHints_Detail8>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail1>First, take a look at "Concealment" in the bottom-right corner.</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail2>Can't spot it? Go ahead and close the radio to check—I'll hold your place in our chat.</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>The harder your Energy Tower and Steam Hubs burn, the louder your heat signature—and the faster Concealment drops.</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail4>Unexpected events can affect how well hidden you stay, too.</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail5>Higher Concealment means lighter raids. Blow your cover completely, though, and raids hit twice as hard.</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail6>And yes, that stacks on top of your difficulty settings.</LastAutumn_SpecialComms_IntroMetaHints_Detail6>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail7>Oh, and the raid cap's been uncorked too—things are going to get lively later on.</LastAutumn_SpecialComms_IntroMetaHints_Detail7>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail8>Clever as you are, you're probably thinking: what if I never upgrade or turn on the Energy Tower and stay fully hidden forever?</LastAutumn_SpecialComms_IntroMetaHints_Detail8>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail9>Actually, yes.</LastAutumn_SpecialComms_IntroMetaHints_Detail9>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail10>The weather won't wait for you, though. See the "Ice Age" condition in the bottom-right?</LastAutumn_SpecialComms_IntroMetaHints_Detail10>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail11>Every 2 days, global temperature drops by 1 degree, max sunlight drops by 0.8%, and all generators lose 0.8% power output.</LastAutumn_SpecialComms_IntroMetaHints_Detail11>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail12>This continues for 200 days before stabilizing.</LastAutumn_SpecialComms_IntroMetaHints_Detail12>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail13>The steam generators added by this mod are unaffected by that power output penalty.</LastAutumn_SpecialComms_IntroMetaHints_Detail13>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail14>Also, every heat-producing building—campfires, heaters, or whatever else you pulled from any other mod—</LastAutumn_SpecialComms_IntroMetaHints_Detail14>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail15>all take a 0.25× heat output multiplier.</LastAutumn_SpecialComms_IntroMetaHints_Detail15>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail16>If you stall forever without upgrading the Energy Tower, you'll freeze to death sooner or later.</LastAutumn_SpecialComms_IntroMetaHints_Detail16>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail17>And if you brought some wildly overpowered mod from who-knows-where and still survived without touching the Energy Tower...</LastAutumn_SpecialComms_IntroMetaHints_Detail17>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail10>Too bad the weather won't wait for you. See "Ice Age" in the bottom-right?</LastAutumn_SpecialComms_IntroMetaHints_Detail10>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail11>Temperature, sunlight, and ordinary power generation will keep dropping day by day.</LastAutumn_SpecialComms_IntroMetaHints_Detail11>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail12>And this deep freeze will keep getting worse for years.</LastAutumn_SpecialComms_IntroMetaHints_Detail12>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail13>Only steam generators can shrug off weather like this without losing output.</LastAutumn_SpecialComms_IntroMetaHints_Detail13>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail14>As for campfires, heaters, or whatever heating gadgets you brought from other mods...</LastAutumn_SpecialComms_IntroMetaHints_Detail14>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail15>they're all heavily weakened out here and won't come close to holding back the cold.</LastAutumn_SpecialComms_IntroMetaHints_Detail15>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail16>Refuse to upgrade the Energy Tower and you'll freeze solid sooner or later.</LastAutumn_SpecialComms_IntroMetaHints_Detail16>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail17>Of course, if you brought some wildly overpowered mod and still survive without touching the tower...</LastAutumn_SpecialComms_IntroMetaHints_Detail17>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail18>well, what can I say—you win this round.</LastAutumn_SpecialComms_IntroMetaHints_Detail18>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail19>By the way, each Energy Tower upgrade you finish advances you into a new Chapter.</LastAutumn_SpecialComms_IntroMetaHints_Detail19>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail20>Events, story beats, and random quests unlock or retire as Chapters progress.</LastAutumn_SpecialComms_IntroMetaHints_Detail20>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail21>That's enough for now.</LastAutumn_SpecialComms_IntroMetaHints_Detail21>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail19>By the way, every Energy Tower upgrade moves the story into the next Chapter.</LastAutumn_SpecialComms_IntroMetaHints_Detail19>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail20>New story beats, events, and quests rotate in as you go.</LastAutumn_SpecialComms_IntroMetaHints_Detail20>
+  <LastAutumn_SpecialComms_IntroMetaHints_Detail21>That's all for now.</LastAutumn_SpecialComms_IntroMetaHints_Detail21>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail22>Have fun.</LastAutumn_SpecialComms_IntroMetaHints_Detail22>
   <LastAutumn_SpecialComms_IntroMetaHints_Detail23>I'll always be watching you.</LastAutumn_SpecialComms_IntroMetaHints_Detail23>
   <LastAutumn_SpecialComms_RebelContact_Intro1>Hey.</LastAutumn_SpecialComms_RebelContact_Intro1>
@@ -584,7 +584,7 @@
   <LastAutumn_SpecialComms_RebelContact_Intro11>I have an offer you won't be able to refuse.</LastAutumn_SpecialComms_RebelContact_Intro11>
   <LastAutumn_SpecialComms_RebelContact_Intro12>Care to hear it?</LastAutumn_SpecialComms_RebelContact_Intro12>
   <LastAutumn_SpecialComms_RebelContact_OptCut>Cut transmission</LastAutumn_SpecialComms_RebelContact_OptCut>
-  <LastAutumn_RebelContactCutOffHostileMessage>You cut off the Ratkin Rebel Army's first transmission. They are now permanently hostile to you.</LastAutumn_RebelContactCutOffHostileMessage>
+  <LastAutumn_RebelContactCutOffHostileMessage>You cut off the Rebel Army's first transmission. The Ratkin Rebel Army is now permanently hostile.</LastAutumn_RebelContactCutOffHostileMessage>
   <LastAutumn_SpecialComms_RebelContact_OptListen>I'm listening</LastAutumn_SpecialComms_RebelContact_OptListen>
   <LastAutumn_SpecialComms_RebelContact_Offer1>The capital still has you by the throat on every critical resource, doesn't it?</LastAutumn_SpecialComms_RebelContact_Offer1>
   <LastAutumn_SpecialComms_RebelContact_Offer2>Energy Tower blueprints, cores, and plenty of other resources you don't even know exist.</LastAutumn_SpecialComms_RebelContact_Offer2>
@@ -611,9 +611,9 @@
   <LastAutumn_SpecialComms_RebelContact_Decline4>Very few who work for the Kingdom come to a good end.</LastAutumn_SpecialComms_RebelContact_Decline4>
   <LastAutumn_SpecialComms_RebelContact_Decline5>You'll see.</LastAutumn_SpecialComms_RebelContact_Decline5>
   <LastAutumn_RebelRadioOpen>Contact the Rebel Army</LastAutumn_RebelRadioOpen>
-  <LastAutumn_RebelRadioOpenDesc>Open communications with the Ratkin Rebel Army.</LastAutumn_RebelRadioOpenDesc>
+  <LastAutumn_RebelRadioOpenDesc>Open Ratkin Rebel Army communications.</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
-  <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established. (Placeholder greeting)</LastAutumn_RebelRadioGreetingPlaceholder>
+  <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established.</LastAutumn_RebelRadioGreetingPlaceholder>
   <LastAutumn_RebelRadioHostileDisconnected>Unable to establish communications.</LastAutumn_RebelRadioHostileDisconnected>
   <LastAutumn_RebelRadioAcceptQuest>Accept a quest</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>...Hold on, checking.</LastAutumn_RebelRadioQueryingQuests>
@@ -627,23 +627,23 @@
   <LastAutumn_RebelSpecialComms_Intro_Line6>Report it to the Provost Corps and they still won't catch a thing.</LastAutumn_RebelSpecialComms_Intro_Line6>
   <LastAutumn_RebelSpecialComms_Intro_Line7>Well then, pleasure doing business with you~</LastAutumn_RebelSpecialComms_Intro_Line7>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line1>...By the way, considering how long we've been working together, let me give you the off-the-record rundown on those three departments.</LastAutumn_SpecialComms_RoyalHearingHints_Line1>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line2>The lords at the Interior Ministry don't actually know art—they only care how impressive the ledger looks. Material doesn't matter; as long as the sculptures are at least Normal quality, minified, and placed under a powered trade beacon to hit the total value, they'll stamp the papers.</LastAutumn_SpecialComms_RoyalHearingHints_Line2>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line3>The Provost Corps is about the same. Any non-biocoded weapon of Normal quality or better counts—no need to forge brand-new guns when salvaged weapons from raids work just as well.</LastAutumn_SpecialComms_RoyalHearingHints_Line3>
+  <LastAutumn_SpecialComms_RoyalHearingHints_Line2>The lords at the Interior Ministry don't actually know art—they only care how impressive the ledger looks. Material doesn't matter; as long as the sculptures are decent quality, packed up under a trade beacon, and hit the total value, they'll stamp the papers.</LastAutumn_SpecialComms_RoyalHearingHints_Line2>
+  <LastAutumn_SpecialComms_RoyalHearingHints_Line3>The Provost Corps is about the same. Anything decent that isn't biocoded will pass—no need to forge brand-new guns when salvaged weapons from raids work just as well.</LastAutumn_SpecialComms_RoyalHearingHints_Line3>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line4>The only real hazard is that "Overloaded Steam Hub" the Academy slipped into the terms. It burns triple the coal and likes to catch fire on its own—Project 148 burned down half a wooden warehouse during their test run.</LastAutumn_SpecialComms_RoyalHearingHints_Line4>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line5>Build it inside a separate stone-walled enclosure away from anything flammable before you fuel it. Still, don't panic if it blows—the Academy will shamelessly drop-pod you a fresh blueprint to run it again.</LastAutumn_SpecialComms_RoyalHearingHints_Line5>
   <LastAutumn_SpecialComms_RoyalHearingHints_Line6>Everything I just said is strictly personal commentary from Relay Station 7. Don't put it on any official form.</LastAutumn_SpecialComms_RoyalHearingHints_Line6>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line1>The shuttle brought the engineer back to the capital safely. For once, the Academy of Engineering signed off on the report without nitpicking.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line1>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line2>Though... according to the engineer's debrief, your team ran straight into a "Whiteout" out by the train?</LastAutumn_SpecialComms_SnowpiercerCompleted_Line2>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line3>Honestly, that's got the Royal Meteorological Office scrambling right now.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line3>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>From the frontier telemetry they've been compiling over the past few weeks, those freak blizzards that slam temperatures down by another fifty degrees aren't one-off anomalies—and by the looks of the trend, this extreme weather seems to be growing more frequent and wider in reach.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>
+  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>From the monitoring data they've compiled over the past few weeks, those freak blizzards that slash temperatures by dozens of degrees aren't isolated anomalies—and they're growing more frequent and wider in reach.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>
   <LastAutumn_SpecialComms_SnowpiercerCompleted_Line5>The wasteland is already freezing as it is. If a whiteout like that rolls straight over Project 143, a winter coat alone won't keep anyone alive outdoors.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line5>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>Stockpile coal, check your indoor heating, and keep cold-weather supplies ready while you still have breathing room. It's only going to get uglier from here.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>Quick heads-up—I just got the latest frontier thermal-recon summary from the survey wing.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>
+  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>Stockpile coal and get your indoor heating ready while you still have breathing room. It's only going to get uglier from here.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>Heads-up—I just got the latest frontier thermal-recon summary from the survey wing.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>
   <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line2>Project 143's heat plume, smoke, and perimeter traffic aren't blending into the wasteland anymore.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line2>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>Up until now, your cover held well enough that passing raiders and roving gangs barely knew what was out there, so they only sent stray scouts and token probing parties.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>That veil is pretty much gone now. To every raider band in the region, Project 143 looks no different from any ordinary, wide-open frontier settlement.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>Don't expect half-hearted skirmishes anymore—they're going to hit you at full force from here on out. And if you push the Energy Tower even harder, you'll draw far worse crowds than an ordinary colony ever sees.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>Stop counting on the snow to hide you. Reinforce your walls, check your weapons, and get ready for real fights.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>Until now, your cover held well enough that wasteland raiders and roving gangs barely knew what was here, sending only stray scouts to probe.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>That cover is basically gone now. To nearby raiders, Project 143 is a completely exposed settlement.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>The next raids won't hold back—and pushing the Energy Tower any harder will only draw fiercer sieges.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>
+  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>Stop counting on the snow to hide you—reinforce your defenses.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>
   <LastAutumn_SpecialComms_DoubleAgentProbe_Intro1>...Oh, while the main band is quiet, there's one small thing I wanted to check with you.</LastAutumn_SpecialComms_DoubleAgentProbe_Intro1>
   <LastAutumn_SpecialComms_DoubleAgentProbe_Intro2>While sorting through Station 7's relay logs last night, I noticed strange short-burst encrypted static popping up every so often right around Project 143's coordinates.</LastAutumn_SpecialComms_DoubleAgentProbe_Intro2>
   <LastAutumn_SpecialComms_DoubleAgentProbe_Intro3>It's not on the Academy's frequency table, and it's definitely not a merchant caravan band... just brief, tight bursts, like someone exchanging messages they don't want overheard.</LastAutumn_SpecialComms_DoubleAgentProbe_Intro3>
@@ -666,5 +666,5 @@
   <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>If the carrier dies, or anyone even tries to strip the device off them, it detonates on the spot and blows the entire Energy Tower to scrap.</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>
   <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>They'd rather blow up a tower that could save hundreds of lives than let anyone else touch it... The capital really is losing its mind. Good thing Project 143 stays out of trouble, right?</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>
   <LastAutumn_KingdomFallbackName>Ratkin Kingdom</LastAutumn_KingdomFallbackName>
-  <LastAutumn_RebelQuestKingdomSuspicionWarning>{0} has uncovered traces of your contact with the Rebel Army, goodwill -{1}.</LastAutumn_RebelQuestKingdomSuspicionWarning>
+  <LastAutumn_RebelQuestKingdomSuspicionWarning>{0} noticed traces of your contact with the Rebel Army, goodwill -{1}.</LastAutumn_RebelQuestKingdomSuspicionWarning>
 </LanguageData>

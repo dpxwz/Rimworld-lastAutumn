@@ -11,7 +11,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_BasicHeatingFacilities</defName>
     <label>basic heating facilities</label>
-    <description>Build surface and underground heating pipes along with basic radiators to distribute heat from an energy tower or steam hub.</description>
+    <description>Construct steam heating pipes and basic radiators to distribute and radiate heat across the colony.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
@@ -22,7 +22,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_AdvancedHeatingFacilities</defName>
     <label>advanced heating facilities</label>
-    <description>Construct improved radiators with higher thermal efficiency to keep rooms warm during extreme freezes.</description>
+    <description>Improve fin and conduction designs to build higher-efficiency advanced radiators for extreme cold.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites>
       <li>LastAutumn_BasicHeatingFacilities</li>
@@ -47,7 +47,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_SteamGeneratorResearch</defName>
     <label>steam generator</label>
-    <description>Build steam-turbine generators that turn piped heat into reliable electricity unaffected by the Ice Age.</description>
+    <description>Harness steam from the heating pipe network to drive power turbines unaffected by extreme cold.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>

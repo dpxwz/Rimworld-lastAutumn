@@ -3,7 +3,7 @@
   <WorldObjectDef ParentName="StaticWorldObjectBase">
     <defName>LastAutumn_RefugeeCamp</defName>
     <label>refugee camp</label>
-    <description>An autonomous off-site camp sheltering Ratkin civilian and noble refugees. Consumes stored food and coal based on population and local temperature, and periodically delivers produced goods back to the main colony.</description>
+    <description>An independent off-site camp sheltering Ratkin refugees. It requires steady supplies of food and coal to operate and periodically sends produced goods back to the main colony.</description>
     <worldObjectClass>LastAutumn.WorldObject_RefugeeCamp</worldObjectClass>
     <texture>World/LastAutumn/RefugeeCamp</texture>
     <expandingIcon>true</expandingIcon>

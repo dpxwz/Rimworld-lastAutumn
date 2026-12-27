@@ -1,174 +1,174 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <!-- 通用文本框与入口 -->
-  <LastAutumn_Tut_SpeakerCallsign>[ RX · 起义军地下监听站 ]</LastAutumn_Tut_SpeakerCallsign>
-  <LastAutumn_Tut_StepProgress>{0} 旧磁带演练（{1} / {2}）· {3}</LastAutumn_Tut_StepProgress>
-  <LastAutumn_Tut_BtnReset>↺ 重放磁带</LastAutumn_Tut_BtnReset>
+  <LastAutumn_Tut_SpeakerCallsign>[ RX · 起义军监听站 ]</LastAutumn_Tut_SpeakerCallsign>
+  <LastAutumn_Tut_StepProgress>{0} 演练（{1}/{2}）· {3}</LastAutumn_Tut_StepProgress>
+  <LastAutumn_Tut_BtnReset>↺ 重放</LastAutumn_Tut_BtnReset>
   <LastAutumn_Tut_BtnExit>✕ 挂断</LastAutumn_Tut_BtnExit>
-  <LastAutumn_Tut_BtnPrev>← 重听上句</LastAutumn_Tut_BtnPrev>
+  <LastAutumn_Tut_BtnPrev>← 上一步</LastAutumn_Tut_BtnPrev>
   <LastAutumn_Tut_BtnNext>继续 →</LastAutumn_Tut_BtnNext>
-  <LastAutumn_Tut_StatusReadyNext>✓ 听明白了吧？点右侧「继续 →」咱们往下走。</LastAutumn_Tut_StatusReadyNext>
-  <LastAutumn_Tut_StatusWatching>◉ 联络员正盯着你的操作台——按上面的黄色指引试一下。</LastAutumn_Tut_StatusWatching>
+  <LastAutumn_Tut_StatusReadyNext>就绪，点击「继续 →」</LastAutumn_Tut_StatusReadyNext>
+  <LastAutumn_Tut_StatusWatching>等待操作…</LastAutumn_Tut_StatusWatching>
   <LastAutumn_Tut_PointHere>▼ 点这里</LastAutumn_Tut_PointHere>
-  <LastAutumn_Tut_AmberTag>▼ 琥珀=合法待查</LastAutumn_Tut_AmberTag>
+  <LastAutumn_Tut_AmberTag>▼ 合法待查</LastAutumn_Tut_AmberTag>
 
-  <LastAutumn_Tut_TapeChannelTitle>[旧磁带演练] {0}</LastAutumn_Tut_TapeChannelTitle>
+  <LastAutumn_Tut_TapeChannelTitle>[演练] {0}</LastAutumn_Tut_TapeChannelTitle>
   <LastAutumn_Tut_OfflineBadge>离线演练 · 不耗情报</LastAutumn_Tut_OfflineBadge>
-  <LastAutumn_Tut_QuickHelpButton>? 叫联络员带一遍</LastAutumn_Tut_QuickHelpButton>
-  <LastAutumn_Tut_BackToRealDispatch>← 回到刚才的真电报</LastAutumn_Tut_BackToRealDispatch>
+  <LastAutumn_Tut_QuickHelpButton>? 演练教学</LastAutumn_Tut_QuickHelpButton>
+  <LastAutumn_Tut_BackToRealDispatch>← 返回真电报</LastAutumn_Tut_BackToRealDispatch>
 
-  <LastAutumn_Tut_OverviewNewbieBanner>“指挥官，监听机刚架好吧？趁王国还没发真报，要不要我往里灌盘 CH-02 旧磁带带你先练练手？全程不花一点情报。”</LastAutumn_Tut_OverviewNewbieBanner>
+  <LastAutumn_Tut_OverviewNewbieBanner>“监听机刚架好，要不要先用 CH-02 旧磁带练手？离线运行，不消耗情报。”</LastAutumn_Tut_OverviewNewbieBanner>
   <LastAutumn_Tut_OverviewStartCh02>开始 CH-02 演练</LastAutumn_Tut_OverviewStartCh02>
-  <LastAutumn_Tut_OverviewButton>旧磁带演练 / 教程（{0}/3）</LastAutumn_Tut_OverviewButton>
-  <LastAutumn_Tut_MenuCh02>CH-02 物流短波演练（扫频 + 滑尺）</LastAutumn_Tut_MenuCh02>
-  <LastAutumn_Tut_MenuCh05>CH-05 督军转轮演练（轮序 + 炸弹机）</LastAutumn_Tut_MenuCh05>
-  <LastAutumn_Tut_MenuCh07>CH-07 内务黑频演练（维诺那双报）</LastAutumn_Tut_MenuCh07>
+  <LastAutumn_Tut_OverviewButton>演练教程（{0}/3）</LastAutumn_Tut_OverviewButton>
+  <LastAutumn_Tut_MenuCh02>CH-02 物流短波（扫频与滑尺）</LastAutumn_Tut_MenuCh02>
+  <LastAutumn_Tut_MenuCh05>CH-05 督军转轮（轮序与炸弹机）</LastAutumn_Tut_MenuCh05>
+  <LastAutumn_Tut_MenuCh07>CH-07 内务黑频（双报反推）</LastAutumn_Tut_MenuCh07>
 
-  <LastAutumn_Tut_FirstTimeBanner>“头一回撞上 {0} 吧指挥官？要不要我拿盘旧磁带带你跑一遍？放心，手上这份真电报我原样给你留着。”</LastAutumn_Tut_FirstTimeBanner>
-  <LastAutumn_Tut_AcceptFirstTime>带我跑一遍</LastAutumn_Tut_AcceptFirstTime>
+  <LastAutumn_Tut_FirstTimeBanner>“首次遇到 {0}，要用旧磁带演练一遍吗？当前真电报会保留。”</LastAutumn_Tut_FirstTimeBanner>
+  <LastAutumn_Tut_AcceptFirstTime>开始演练</LastAutumn_Tut_AcceptFirstTime>
   <LastAutumn_Tut_DismissPrompt>我自己来</LastAutumn_Tut_DismissPrompt>
 
-  <LastAutumn_Tut_Ch02_LeadReceipt>演练模拟回执 · 经停「0740 铁路转运站」（实战中可在王国电台「后勤与文书」免费查得）。</LastAutumn_Tut_Ch02_LeadReceipt>
+  <LastAutumn_Tut_Ch02_LeadReceipt>模拟回执 · 经停「0740 铁路转运站」（实战可在王国电台免费核对）。</LastAutumn_Tut_Ch02_LeadReceipt>
   <LastAutumn_Tut_Ch05CycleTag>演练周期 #00（离线）</LastAutumn_Tut_Ch05CycleTag>
   <LastAutumn_Tut_HintFree>查阅线索（演练免费）</LastAutumn_Tut_HintFree>
   <LastAutumn_Tut_BombeFree>炸弹机排除轮序（演练免费）</LastAutumn_Tut_BombeFree>
 
   <!-- 演练结算页 -->
-  <LastAutumn_Tut_CompleteTitle>[ {0} 旧磁带演练完成 ]</LastAutumn_Tut_CompleteTitle>
-  <LastAutumn_Tut_DecodedSampleLabel>旧磁带还原明文</LastAutumn_Tut_DecodedSampleLabel>
-  <LastAutumn_Tut_TakeawaysTitle>联络员备忘小抄</LastAutumn_Tut_TakeawaysTitle>
-  <LastAutumn_Tut_NextChannelButton>继续练 {0} →</LastAutumn_Tut_NextChannelButton>
+  <LastAutumn_Tut_CompleteTitle>[ {0} 演练完成 ]</LastAutumn_Tut_CompleteTitle>
+  <LastAutumn_Tut_DecodedSampleLabel>还原明文</LastAutumn_Tut_DecodedSampleLabel>
+  <LastAutumn_Tut_TakeawaysTitle>要点备忘</LastAutumn_Tut_TakeawaysTitle>
+  <LastAutumn_Tut_NextChannelButton>演练 {0} →</LastAutumn_Tut_NextChannelButton>
 
-  <LastAutumn_Tut_Ch02_WrapUpSpeech>“漂亮！从扫频锁波到滑尺出钥匙，一套下来比咱们站里的新兵利索多了。以后真信号一冒头，照这个路子直接吃干抹净就行。”</LastAutumn_Tut_Ch02_WrapUpSpeech>
-  <LastAutumn_Tut_Ch02_Takeaways>• 扫频三步：点频谱尖峰 → 切对解调模式（RTTY / CW / BURST）→ 等 5/5 段录满。白幕磁暴时记得开高增益或建盲区中继稳频。\n• 破译看三态：绿 = 已知词条，琥珀 = 合法但暂缺译文（归档后拿到新资料会自动补全并补发情报），红 = 无效乱码。\n• 卡壳找外援：CH-02 可去王国电台「后勤与文书」免费核对调度回执，直接套出准确明文词条！</LastAutumn_Tut_Ch02_Takeaways>
+  <LastAutumn_Tut_Ch02_WrapUpSpeech>“流程走通了。真信号出现时照此还原即可。”</LastAutumn_Tut_Ch02_WrapUpSpeech>
+  <LastAutumn_Tut_Ch02_Takeaways>• 扫频：对准目标峰、切对解调模式，录满 5 段；白幕磁暴开高增益或建盲区中继稳频。\n• 颜色：绿=已知，琥珀=合法待查（获新电码后自动补全并补发情报），红=乱码。\n• 线索：王国电台「后勤与文书」可免费核对 CH-02 调度回执。</LastAutumn_Tut_Ch02_Takeaways>
 
-  <LastAutumn_Tut_Ch05_WrapUpSpeech>“哈，督军队这帮老爷做梦都想不到，他们四天换一次的转轮机被你几下就拆穿了。下次抓到同周期的电报，直接点绿条一键收割就行！”</LastAutumn_Tut_Ch05_WrapUpSpeech>
-  <LastAutumn_Tut_Ch05_Takeaways>• 周期共享红利：同一周期（4 天）内所有 CH-05 共用一套转轮序 + 初始轮位；破译任意 1 份，当期其余电报可一键通读。\n• 锚点红字别慌：选对词条后若其余 4 组和参照报全红，说明转轮序装错了；挨个切 6 种轮序，或花 5 情报开炸弹机直接划掉 4 个错项。\n• 王国电台放饵：实在没头绪时，去王国电台「后勤与文书 → 向督军网放饵试探」，花一点隐蔽值就能逼对方发回带已知明文的回执！</LastAutumn_Tut_Ch05_Takeaways>
+  <LastAutumn_Tut_Ch05_WrapUpSpeech>“周期密钥已锁定。同周期其余督军电报均可直接套用。”</LastAutumn_Tut_Ch05_WrapUpSpeech>
+  <LastAutumn_Tut_Ch05_Takeaways>• 周期共享：每 4 天一个周期，破译任一份后同周期其余 CH-05 可一键归档。\n• 排错：仅锚点为绿、其余全红代表转轮序有误；切换轮序或花 5 情报用炸弹机排除 4 项。\n• 放饵：无从下手时，可在王国电台「后勤与文书」放饵诱发已知明文回执。</LastAutumn_Tut_Ch05_Takeaways>
 
-  <LastAutumn_Tut_Ch07_WrapUpSpeech>“五列全绿，滴水不漏！内务署那帮人要是知道自己偷懒重用密钥垫被 143 工程当场抓包，估计得连夜把报务员送去挖煤。三个频道你全都出师了，指挥官！”</LastAutumn_Tut_Ch07_WrapUpSpeech>
-  <LastAutumn_Tut_Ch07_Takeaways>• 维诺那相消法则：每列独立密钥垫，在 A 或 B 任一槽点选词条都会即时反推对侧；只要中间亮起绿色「PAD ✓」，该列在数学上 100% 唯一正确。\n• 拖已知破未知：遇到未解锁的绝密主题（常在第 2 列 A 报），改点同列已知的 B 槽填词，把琥珀色的 A 报撬出来！\n• 电码本越厚越爽：平时多截获密档或拓印王国文书附页，归档后的老 CH-07 会自动重译并补发丰厚情报差额。</LastAutumn_Tut_Ch07_Takeaways>
+  <LastAutumn_Tut_Ch07_WrapUpSpeech>“五列全部锁定，三个频道均已掌握。”</LastAutumn_Tut_Ch07_WrapUpSpeech>
+  <LastAutumn_Tut_Ch07_Takeaways>• 维诺那规则：每列独立密钥垫，填任一槽即反推对侧；中间亮绿「PAD ✓」即唯一正确。\n• 撬未知词：A 报第 2 列常含未解锁绝密词，改从同列已知 B 槽填词反推。\n• 自动补全：后续获取新电码时，已归档的琥珀词条会自动补译并补发情报。</LastAutumn_Tut_Ch07_Takeaways>
 
   <!-- ==================== CH-02 物流短波（9 步） ==================== -->
   <LastAutumn_Tut_Ch02_S1_Title>接通演练线</LastAutumn_Tut_Ch02_S1_Title>
-  <LastAutumn_Tut_Ch02_S1_Speech>“喂，指挥官，听得清吗？这台监听机刚到手可能有点生疏，我往里灌了盘咱们以前截下的后勤旧磁带。离线跑，不占频道也不花一点情报，我手把手带你走一遍完整流程。”</LastAutumn_Tut_Ch02_S1_Speech>
-  <LastAutumn_Tut_Ch02_S1_Action>点击文本框右下角绿色「继续 →」按钮，先把信号从噪音里捞出来。</LastAutumn_Tut_Ch02_S1_Action>
+  <LastAutumn_Tut_Ch02_S1_Speech>“先用一盘后勤旧磁带过一遍流程：扫频录波，再用已知明文反推密钥。”</LastAutumn_Tut_Ch02_S1_Speech>
+  <LastAutumn_Tut_Ch02_S1_Action>点击「继续 →」开始扫频。</LastAutumn_Tut_Ch02_S1_Action>
 
   <LastAutumn_Tut_Ch02_S2_Title>扫频寻峰</LastAutumn_Tut_Ch02_S2_Title>
-  <LastAutumn_Tut_Ch02_S2_Speech>“看下面黑色频谱图，冒尖的峰有三个——气象台和宽频干扰不用理，王国后勤短波爱藏在右半边高段。我帮你用虚线标出 14.40 MHz 的目标峰了，把红线挪过去。”</LastAutumn_Tut_Ch02_S2_Speech>
-  <LastAutumn_Tut_Ch02_S2_Action>直接点击频谱图上标着「▼ 14.40 MHz」的信号峰（或拖动滑条 / 点 ±0.05 微调），将频率对准 14.40 MHz。</LastAutumn_Tut_Ch02_S2_Action>
+  <LastAutumn_Tut_Ch02_S2_Speech>“频谱里有民用广播和干扰。后勤短波在高段，先对准标记的 14.40 MHz 载波峰。”</LastAutumn_Tut_Ch02_S2_Speech>
+  <LastAutumn_Tut_Ch02_S2_Action>将频率调至 14.40 MHz。</LastAutumn_Tut_Ch02_S2_Action>
 
   <LastAutumn_Tut_Ch02_S3_Title>切换解调模式</LastAutumn_Tut_Ch02_S3_Title>
-  <LastAutumn_Tut_Ch02_S3_Speech>“频率准了，可右边「实时接收」刷的是 SYNC_ERR——因为机子现在挂在 CW 档上，王国后勤车队走的是 RTTY 电传。以后碰上未知信号，三个模式轮着点一遍就能试出来。”</LastAutumn_Tut_Ch02_S3_Speech>
-  <LastAutumn_Tut_Ch02_S3_Action>点击频谱图下方右侧「解调模式」里的「RTTY」按钮。</LastAutumn_Tut_Ch02_S3_Action>
+  <LastAutumn_Tut_Ch02_S3_Speech>“当前在 CW 档，收报栏报 SYNC_ERR。后勤频道使用 RTTY；实战遇到未知信号可轮流试切。”</LastAutumn_Tut_Ch02_S3_Speech>
+  <LastAutumn_Tut_Ch02_S3_Action>将解调模式切换为「RTTY」。</LastAutumn_Tut_Ch02_S3_Action>
 
-  <LastAutumn_Tut_Ch02_S4_Title>等待 5 段录波</LastAutumn_Tut_Ch02_S4_Title>
-  <LastAutumn_Tut_Ch02_S4_Speech>“漂亮，频谱变绿显示「载波锁定」了！左下角正在一段段录波，一共 5 段。顺嘴提一句：真碰上白幕磁暴信号乱飘，记得开「高增益」或者帮咱们建起盲区中继稳频。”</LastAutumn_Tut_Ch02_S4_Speech>
-  <LastAutumn_Tut_Ch02_S4_Action>稳住当前频点别动，等待左下角 5/5 段录波跑满自动切入破译工作台。</LastAutumn_Tut_Ch02_S4_Action>
+  <LastAutumn_Tut_Ch02_S4_Title>等待录波</LastAutumn_Tut_Ch02_S4_Title>
+  <LastAutumn_Tut_Ch02_S4_Speech>“载波已锁定，自动录制 5 段信号。实战遇白幕磁暴频偏时，可开「高增益」或建盲区中继稳频。”</LastAutumn_Tut_Ch02_S4_Speech>
+  <LastAutumn_Tut_Ch02_S4_Action>保持当前频点，等待 5/5 段录满。</LastAutumn_Tut_Ch02_S4_Action>
 
-  <LastAutumn_Tut_Ch02_S5_Title>看线索钉锚点</LastAutumn_Tut_Ch02_S5_Title>
-  <LastAutumn_Tut_Ch02_S5_Speech>“录得够利索！CH-02 没那么玄乎，整份报 5 组密文加的都是同一个 4 位密钥。看右边「外围线索档案」：咱们套出来的模拟回执写明第 3 组就是『0740 铁路转运站』，先选中它！”</LastAutumn_Tut_Ch02_S5_Speech>
-  <LastAutumn_Tut_Ch02_S5_Action>点击左侧 5 张密文卡片里的第 3 张「组 #3（密文 2254）」，将其设为滑尺锚点。</LastAutumn_Tut_Ch02_S5_Action>
+  <LastAutumn_Tut_Ch02_S5_Title>选定锚点组</LastAutumn_Tut_Ch02_S5_Title>
+  <LastAutumn_Tut_Ch02_S5_Speech>“CH-02 全报 5 组共用同一 4 位密钥。右侧回执指明第 3 组为「0740 铁路转运站」，先选中它。”</LastAutumn_Tut_Ch02_S5_Speech>
+  <LastAutumn_Tut_Ch02_S5_Action>选中「组 #3（密文 2254）」。</LastAutumn_Tut_Ch02_S5_Action>
 
-  <LastAutumn_Tut_Ch02_S6_Title>电码本选词</LastAutumn_Tut_Ch02_S6_Title>
-  <LastAutumn_Tut_Ch02_S6_Speech>“对头，组 #3 已经亮蓝框了。现在去右下角翻咱们给你的「己方电码对照表」——嫌词多就先点上面的「地点/方位」筛一下，然后直接点中那个词条。”</LastAutumn_Tut_Ch02_S6_Speech>
-  <LastAutumn_Tut_Ch02_S6_Action>在右下角「己方电码对照表」点击「0740 铁路转运站」（可先点「地点/方位」筛选缩小范围）。</LastAutumn_Tut_Ch02_S6_Action>
+  <LastAutumn_Tut_Ch02_S6_Title>填入推测词条</LastAutumn_Tut_Ch02_S6_Title>
+  <LastAutumn_Tut_Ch02_S6_Speech>“在右侧电码对照表点选该词条（可用「地点/方位」筛选），系统会自动反推密钥。”</LastAutumn_Tut_Ch02_S6_Speech>
+  <LastAutumn_Tut_Ch02_S6_Action>在电码对照表中点选「0740 铁路转运站」。</LastAutumn_Tut_Ch02_S6_Action>
 
   <LastAutumn_Tut_Ch02_S7_Title>填入滑尺读数</LastAutumn_Tut_Ch02_S7_Title>
-  <LastAutumn_Tut_Ch02_S7_Speech>“瞧见左下角「步骤 A · 已知明文滑尺」了吗？机子已经自动拿密文减去明文，帮你算出 4 位密钥 2514 了，根本不用自己拿草稿纸掰指头算。把它塞进右边试译看看！”</LastAutumn_Tut_Ch02_S7_Speech>
-  <LastAutumn_Tut_Ch02_S7_Action>点击左下角滑尺读数「2514」右侧的「填入校验」按钮。</LastAutumn_Tut_Ch02_S7_Action>
+  <LastAutumn_Tut_Ch02_S7_Speech>“滑尺已由密文与明文算出 4 位密钥 2514，填入试译整份报文。”</LastAutumn_Tut_Ch02_S7_Speech>
+  <LastAutumn_Tut_Ch02_S7_Action>点击「2514」旁的「填入校验」。</LastAutumn_Tut_Ch02_S7_Action>
 
-  <LastAutumn_Tut_Ch02_S8_Title>认清三态颜色</LastAutumn_Tut_Ch02_S8_Title>
-  <LastAutumn_Tut_Ch02_S8_Speech>“看上面 5 张卡：4 张亮绿，第 2 张亮琥珀色「待查·物流」——别被琥珀色吓住了！那说明它是王国真电码，只是咱们暂缺译文，以后缴获密档会自动补全还补发情报。只要 0 红字，密钥就稳了！”</LastAutumn_Tut_Ch02_S8_Speech>
-  <LastAutumn_Tut_Ch02_S8_Action>记牢「绿=已知、琥珀=合法待查、红=乱码」，确认无红字后点击文本框右下角「继续 →」。</LastAutumn_Tut_Ch02_S8_Action>
+  <LastAutumn_Tut_Ch02_S8_Title>判读三态颜色</LastAutumn_Tut_Ch02_S8_Title>
+  <LastAutumn_Tut_Ch02_S8_Speech>“第 2 组呈琥珀色「待查·物流」——这是暂缺译文的合法王国电码，归档后获新资料会自动补全。只要无红字乱码，密钥即成立。”</LastAutumn_Tut_Ch02_S8_Speech>
+  <LastAutumn_Tut_Ch02_S8_Action>确认无红字后，点击「继续 →」。</LastAutumn_Tut_Ch02_S8_Action>
 
-  <LastAutumn_Tut_Ch02_S9_Title>提交译码校验</LastAutumn_Tut_Ch02_S9_Title>
-  <LastAutumn_Tut_Ch02_S9_Speech>“实战里光靠残页猜不准的话，记得用王国电台去「后勤与文书」免费核对调度回执——那帮文书老爷懒得很，一问一个准。好了，把这份演练电报交卷吧！”</LastAutumn_Tut_Ch02_S9_Speech>
-  <LastAutumn_Tut_Ch02_S9_Action>点击右侧「步骤 B」中的「提交译码校验」按钮，完成 CH-02 演练！</LastAutumn_Tut_Ch02_S9_Action>
+  <LastAutumn_Tut_Ch02_S9_Title>提交译码</LastAutumn_Tut_Ch02_S9_Title>
+  <LastAutumn_Tut_Ch02_S9_Speech>“实战线索不足时，可在王国电台「后勤与文书」免费核对调度回执。现在提交校验。”</LastAutumn_Tut_Ch02_S9_Speech>
+  <LastAutumn_Tut_Ch02_S9_Action>点击「提交译码校验」。</LastAutumn_Tut_Ch02_S9_Action>
 
-  <LastAutumn_Tut_Ch02_NudgeDriftAway>“喂喂，频点挪偏啦指挥官！转回 14.40 MHz 稳住，等 5/5 段录满。”</LastAutumn_Tut_Ch02_NudgeDriftAway>
-  <LastAutumn_Tut_Ch02_NudgeWrongMode>“不是这个模式——王国后勤短波走的是 RTTY 电传，点中间那个「RTTY」。”</LastAutumn_Tut_Ch02_NudgeWrongMode>
-  <LastAutumn_Tut_Ch02_NudgeWrongCard>“点偏啦指挥官！你点的是组 #{0}，右边回执写的是第 3 组，改点「组 #3（密文 2254）」。”</LastAutumn_Tut_Ch02_NudgeWrongCard>
-  <LastAutumn_Tut_Ch02_NudgeSelectCardFirst>“先别急着选词——先点左侧第 3 张卡片「组 #3」，告诉机子你要把词往哪组套！”</LastAutumn_Tut_Ch02_NudgeSelectCardFirst>
-  <LastAutumn_Tut_Ch02_NudgeWrongTerm>“{0} {1} 不是回执里写的站点——在右下角改点「0740 铁路转运站」试试。”</LastAutumn_Tut_Ch02_NudgeWrongTerm>
+  <LastAutumn_Tut_Ch02_NudgeDriftAway>“频点偏了，调回 14.40 MHz 等 5/5 段录满。”</LastAutumn_Tut_Ch02_NudgeDriftAway>
+  <LastAutumn_Tut_Ch02_NudgeWrongMode>“模式不对，后勤短波请切到「RTTY」。”</LastAutumn_Tut_Ch02_NudgeWrongMode>
+  <LastAutumn_Tut_Ch02_NudgeWrongCard>“选错组了（组 #{0}），线索对应的是「组 #3（密文 2254）」。”</LastAutumn_Tut_Ch02_NudgeWrongCard>
+  <LastAutumn_Tut_Ch02_NudgeSelectCardFirst>“请先选中左侧「组 #3」，再点选词条。”</LastAutumn_Tut_Ch02_NudgeSelectCardFirst>
+  <LastAutumn_Tut_Ch02_NudgeWrongTerm>“「{0} {1}」与回执不符，请改选「0740 铁路转运站」。”</LastAutumn_Tut_Ch02_NudgeWrongTerm>
 
   <!-- ==================== CH-05 督军转轮（8 步） ==================== -->
   <LastAutumn_Tut_Ch05_S1_Title>认识督军转轮</LastAutumn_Tut_Ch05_S1_Title>
-  <LastAutumn_Tut_Ch05_S1_Speech>“指挥官，这回啃督军队的硬骨头 CH-05。他们用步进三转轮机，密钥分两部分：6 选 1 的转轮序 + 4 位初始轮位。好消息是这帮懒虫 4 天才换一次钥——破了同周期 1 份，这一期全归咱们白看！”</LastAutumn_Tut_Ch05_S1_Speech>
-  <LastAutumn_Tut_Ch05_S1_Action>点击文本框右下角「继续 →」，我拿一盘旧放饵录音带你过一遍（录波已替你录好）。</LastAutumn_Tut_Ch05_S1_Action>
+  <LastAutumn_Tut_Ch05_S1_Speech>“CH-05 使用步进三转轮机，密钥为 6 选 1 转轮序 + 4 位初始轮位。每 4 天换钥，破译同周期 1 份即可通读当期全部报文。”</LastAutumn_Tut_Ch05_S1_Speech>
+  <LastAutumn_Tut_Ch05_S1_Action>点击「继续 →」进入演练（已预录放饵回执）。</LastAutumn_Tut_Ch05_S1_Action>
 
   <LastAutumn_Tut_Ch05_S2_Title>选中放饵锚点</LastAutumn_Tut_Ch05_S2_Title>
-  <LastAutumn_Tut_Ch05_S2_Speech>“实战里啃不动 CH-05，可以去王国电台「后勤与文书」放个饵，逼督军网用暗号回信。看右边线索：这盘录音就是咬钩的回执，第 2 组铁定是『8119 北部仓库』。先选中它！”</LastAutumn_Tut_Ch05_S2_Speech>
-  <LastAutumn_Tut_Ch05_S2_Action>点击左侧第 2 张密文卡片「组 #2 ★放饵」。</LastAutumn_Tut_Ch05_S2_Action>
+  <LastAutumn_Tut_Ch05_S2_Speech>“实战可在王国电台「后勤与文书」放饵逼对方发回已知明文。本条回执已锁定第 2 组为「8119 北部仓库」。”</LastAutumn_Tut_Ch05_S2_Speech>
+  <LastAutumn_Tut_Ch05_S2_Action>选中左侧「组 #2 ★放饵」。</LastAutumn_Tut_Ch05_S2_Action>
 
   <LastAutumn_Tut_Ch05_S3_Title>选词自动试译</LastAutumn_Tut_Ch05_S3_Title>
-  <LastAutumn_Tut_Ch05_S3_Speech>“好，现在去右下角电码本点「8119 北部仓库」。CH-05 的台子很省心——选完词它会自动按当前转轮序反推初始轮位，顺带把下面的「同周期参照电报」一块儿试译出来。”</LastAutumn_Tut_Ch05_S3_Speech>
-  <LastAutumn_Tut_Ch05_S3_Action>在右下角「己方电码对照表」点击「8119 北部仓库」（可先点「地点/方位」筛选）。</LastAutumn_Tut_Ch05_S3_Action>
+  <LastAutumn_Tut_Ch05_S3_Speech>“点选对应词条后，工作台会按当前转轮序反推初始轮位，并同步试译下方「同周期参照」。”</LastAutumn_Tut_Ch05_S3_Speech>
+  <LastAutumn_Tut_Ch05_S3_Action>在电码对照表中点选「8119 北部仓库」。</LastAutumn_Tut_Ch05_S3_Action>
 
-  <LastAutumn_Tut_Ch05_S4_Title>识破错误轮序</LastAutumn_Tut_Ch05_S4_Title>
-  <LastAutumn_Tut_Ch05_S4_Speech>“哈，瞧见没？除了组 #2 自己亮绿，其余 4 组和下面那排「同周期参照」全是一片红字乱码！别慌，不是词条错——是左下角现在的转轮序 I - II - III 装反了，步进对不上，算出的轮位 5942 也是歪的。”</LastAutumn_Tut_Ch05_S4_Speech>
-  <LastAutumn_Tut_Ch05_S4_Action>认准「锚点绿、其余和参照报全红 = 转轮序不对」的特征，点击文本框右下角「继续 →」。</LastAutumn_Tut_Ch05_S4_Action>
+  <LastAutumn_Tut_Ch05_S4_Title>识别错误轮序</LastAutumn_Tut_Ch05_S4_Title>
+  <LastAutumn_Tut_Ch05_S4_Speech>“除锚点外，主报与参照报全为红字乱码——说明当前转轮序 I - II - III 有误，由此推算的轮位 5942 也随之失效。”</LastAutumn_Tut_Ch05_S4_Speech>
+  <LastAutumn_Tut_Ch05_S4_Action>确认现象后，点击「继续 →」。</LastAutumn_Tut_Ch05_S4_Action>
 
-  <LastAutumn_Tut_Ch05_S5_Title>启动炸弹机排错</LastAutumn_Tut_Ch05_S5_Title>
-  <LastAutumn_Tut_Ch05_S5_Speech>“6 种转轮序可以挨个硬点去试，嫌慢就开咱们拼出来的简易炸弹机——实战花 5 点情报就能一口气灰掉 4 个错轮序，直接变成二选一。今天演练免费，按一下感受感受！”</LastAutumn_Tut_Ch05_S5_Speech>
-  <LastAutumn_Tut_Ch05_S5_Action>点击左下角「步骤 A」底部的「炸弹机排除轮序（演练免费）」按钮。</LastAutumn_Tut_Ch05_S5_Action>
+  <LastAutumn_Tut_Ch05_S5_Title>炸弹机排错</LastAutumn_Tut_Ch05_S5_Title>
+  <LastAutumn_Tut_Ch05_S5_Speech>“除逐个试切 6 种轮序外，实战可花 5 情报启动炸弹机，直接排除 4 个错项。演练免费，先试一次。”</LastAutumn_Tut_Ch05_S5_Speech>
+  <LastAutumn_Tut_Ch05_S5_Action>点击「炸弹机排除轮序（演练免费）」。</LastAutumn_Tut_Ch05_S5_Action>
 
-  <LastAutumn_Tut_Ch05_S6_Title>切到正确转轮序</LastAutumn_Tut_Ch05_S6_Title>
-  <LastAutumn_Tut_Ch05_S6_Speech>“唰一下灰掉 4 个，清爽多了吧？I - II - III 刚才试过满屏红字，现在就剩最后一个候选。点它的时候顺便盯紧右边那 4 位数字和下面那排参照电报！”</LastAutumn_Tut_Ch05_S6_Speech>
-  <LastAutumn_Tut_Ch05_S6_Action>点击左下角唯一剩下的候选转轮序「II - I - III」。</LastAutumn_Tut_Ch05_S6_Action>
+  <LastAutumn_Tut_Ch05_S6_Title>切换正确轮序</LastAutumn_Tut_Ch05_S6_Title>
+  <LastAutumn_Tut_Ch05_S6_Speech>“已排除 4 个错项，I - II - III 也已证伪，只剩最后一个候选轮序。”</LastAutumn_Tut_Ch05_S6_Speech>
+  <LastAutumn_Tut_Ch05_S6_Action>点选转轮序「II - I - III」。</LastAutumn_Tut_Ch05_S6_Action>
 
   <LastAutumn_Tut_Ch05_S7_Title>多报联审验证</LastAutumn_Tut_Ch05_S7_Title>
-  <LastAutumn_Tut_Ch05_S7_Speech>“看！切过去的一瞬间，初始轮位自动跳成 3142，主报文（4 绿 1 琥珀）和下面「同周期参照」一块儿全亮、一个红字都没了！以后哪怕不放饵，手里攒两份同周期 CH-05 互相印证也照样稳破。”</LastAutumn_Tut_Ch05_S7_Speech>
-  <LastAutumn_Tut_Ch05_S7_Action>确认主报和同周期参照报均无红字后，点击文本框右下角「继续 →」。</LastAutumn_Tut_Ch05_S7_Action>
+  <LastAutumn_Tut_Ch05_S7_Speech>“切换后初始轮位自动更新为 3142，主报与同周期参照均无红字。实战即使不放饵，攒两份同周期报文联审同样可破。”</LastAutumn_Tut_Ch05_S7_Speech>
+  <LastAutumn_Tut_Ch05_S7_Action>确认无红字后，点击「继续 →」。</LastAutumn_Tut_Ch05_S7_Action>
 
   <LastAutumn_Tut_Ch05_S8_Title>锁定周期密钥</LastAutumn_Tut_Ch05_S8_Title>
-  <LastAutumn_Tut_Ch05_S8_Speech>“搞定收工！记住，实战里交完这份，同周期剩下的 CH-05 顶上就会直接蹦出绿色一键按钮，点一下就能秒译归档。现在交卷吧！”</LastAutumn_Tut_Ch05_S8_Speech>
-  <LastAutumn_Tut_Ch05_S8_Action>点击右侧「步骤 B」里的「提交周期密钥并归档」按钮，完成 CH-05 演练！</LastAutumn_Tut_Ch05_S8_Action>
+  <LastAutumn_Tut_Ch05_S8_Speech>“提交后将锁定本周期密钥，实战中同周期其余 CH-05 均可一键套用归档。”</LastAutumn_Tut_Ch05_S8_Speech>
+  <LastAutumn_Tut_Ch05_S8_Action>点击「提交周期密钥并归档」。</LastAutumn_Tut_Ch05_S8_Action>
 
-  <LastAutumn_Tut_Ch05_NudgeWrongCard>“放饵咬钩的是第 2 组——点标着「组 #2 ★放饵」那张卡片！”</LastAutumn_Tut_Ch05_NudgeWrongCard>
-  <LastAutumn_Tut_Ch05_NudgeSelectCardFirst>“先别急着挑词——先点左侧第 2 张卡片「组 #2 ★放饵」把锚点钉上！”</LastAutumn_Tut_Ch05_NudgeSelectCardFirst>
-  <LastAutumn_Tut_Ch05_NudgeWrongTerm>“{0} {1} 不是放饵词——右边线索锁死是「8119 北部仓库」，在右下角点它试试。”</LastAutumn_Tut_Ch05_NudgeWrongTerm>
-  <LastAutumn_Tut_Ch05_NudgeWaitForBombe>“先别急着自己硬试转轮序——按步骤来，一会儿教你用炸弹机一口气划掉四个错的！”</LastAutumn_Tut_Ch05_NudgeWaitForBombe>
-  <LastAutumn_Tut_Ch05_NudgeWrongRotor>“{0} 刚才已经证伪全红了——改点旁边那个「II - I - III」！”</LastAutumn_Tut_Ch05_NudgeWrongRotor>
+  <LastAutumn_Tut_Ch05_NudgeWrongCard>“放饵命中第 2 组，请选中「组 #2 ★放饵」。”</LastAutumn_Tut_Ch05_NudgeWrongCard>
+  <LastAutumn_Tut_Ch05_NudgeSelectCardFirst>“请先选中左侧「组 #2 ★放饵」，再点选词条。”</LastAutumn_Tut_Ch05_NudgeSelectCardFirst>
+  <LastAutumn_Tut_Ch05_NudgeWrongTerm>“「{0} {1}」与放饵词不符，请改选「8119 北部仓库」。”</LastAutumn_Tut_Ch05_NudgeWrongTerm>
+  <LastAutumn_Tut_Ch05_NudgeWaitForBombe>“先按步骤操作，下一步用炸弹机排除错误轮序。”</LastAutumn_Tut_Ch05_NudgeWaitForBombe>
+  <LastAutumn_Tut_Ch05_NudgeWrongRotor>“{0} 已证伪，请改选「II - I - III」。”</LastAutumn_Tut_Ch05_NudgeWrongRotor>
 
   <!-- ==================== CH-07 内务黑频（8 步） ==================== -->
-  <LastAutumn_Tut_Ch07_S1_Title>抓住内务署漏洞</LastAutumn_Tut_Ch07_S1_Title>
-  <LastAutumn_Tut_Ch07_S1_Speech>“指挥官，这是最值钱的 CH-07 内务黑频。内务署补给乱了套，居然拿同一页随机密钥垫连发了 A、B 两份密电！每列单独算：往 A 或 B 任一格试填词条，机子会自动剥掉密钥垫并反推出另一行。”</LastAutumn_Tut_Ch07_S1_Speech>
-  <LastAutumn_Tut_Ch07_S1_Action>点击文本框右下角「继续 →」，咱先拿第 1 列开刀。</LastAutumn_Tut_Ch07_S1_Action>
+  <LastAutumn_Tut_Ch07_S1_Title>维诺那密钥重用</LastAutumn_Tut_Ch07_S1_Title>
+  <LastAutumn_Tut_Ch07_S1_Speech>“CH-07 的 A、B 两报违规复用了同一页随机密钥垫。每列独立：往任一槽填入词条，系统会自动消去密钥垫并反推对侧。”</LastAutumn_Tut_Ch07_S1_Speech>
+  <LastAutumn_Tut_Ch07_S1_Action>点击「继续 →」从第 1 列开始。</LastAutumn_Tut_Ch07_S1_Action>
 
-  <LastAutumn_Tut_Ch07_S2_Title>列 1 双向拖尺</LastAutumn_Tut_Ch07_S2_Title>
-  <LastAutumn_Tut_Ch07_S2_Speech>“这 5 列的栏位是固定的——看列头：1 呼号、2 主题、3 地点、4 调度、5 结语。现在「列 1 · A 槽」已经亮蓝框等着你了，去右边筛「呼号/密级」挑个词试填进去。”</LastAutumn_Tut_Ch07_S2_Speech>
-  <LastAutumn_Tut_Ch07_S2_Action>在右下角电码本点「呼号/密级」筛选，再点击「5502 内务密令」试填到列 1 A 槽。</LastAutumn_Tut_Ch07_S2_Action>
+  <LastAutumn_Tut_Ch07_S2_Title>列 1 双向反推</LastAutumn_Tut_Ch07_S2_Title>
+  <LastAutumn_Tut_Ch07_S2_Speech>“5 列栏位固定为呼号、主题、地点、调度、结语。列 1 A 槽已选中，从「呼号/密级」挑词试填。”</LastAutumn_Tut_Ch07_S2_Speech>
+  <LastAutumn_Tut_Ch07_S2_Action>筛选「呼号/密级」，点选「5502 内务密令」。</LastAutumn_Tut_Ch07_S2_Action>
 
-  <LastAutumn_Tut_Ch07_S3_Title>认准绿色 PAD ✓</LastAutumn_Tut_Ch07_S3_Title>
-  <LastAutumn_Tut_Ch07_S3_Speech>“干得利索！A 槽填完，B 槽自己就吐出了『8136 内务署』，中间那条也亮绿变成 PAD 3914 ✓！我们核对过整本电码，每列差分都是独一份——也就是说，只要中间亮绿 PAD ✓，这列就铁板钉钉锁死了！”</LastAutumn_Tut_Ch07_S3_Speech>
-  <LastAutumn_Tut_Ch07_S3_Action>记牢「中间亮绿 PAD ✓ = 该列 100% 唯一正确」，点击文本框右下角「继续 →」。</LastAutumn_Tut_Ch07_S3_Action>
+  <LastAutumn_Tut_Ch07_S3_Title>确认绿色 PAD ✓</LastAutumn_Tut_Ch07_S3_Title>
+  <LastAutumn_Tut_Ch07_S3_Speech>“B 槽反推出「8136 内务署」，中间亮绿显示 PAD 3914 ✓。每列合法差分唯一，亮绿即锁定该列。”</LastAutumn_Tut_Ch07_S3_Speech>
+  <LastAutumn_Tut_Ch07_S3_Action>点击「继续 →」。</LastAutumn_Tut_Ch07_S3_Action>
 
-  <LastAutumn_Tut_Ch07_S4_Title>换槽位破绝密列</LastAutumn_Tut_Ch07_S4_Title>
-  <LastAutumn_Tut_Ch07_S4_Speech>“第 2 列有点门道，听好了：A 报第 2 列往往是咱们底本里还没解锁的「绝密主题」，死盯着 A 槽翻遍底本也找不着。但同列 B 报一定是已知词条——咱反过来，点 B 槽，用已知的 B 把未知的 A 撬出来！”</LastAutumn_Tut_Ch07_S4_Speech>
-  <LastAutumn_Tut_Ch07_S4_Action>点击左侧第 2 列下方的「B 槽」卡片（就在中间 Δ 8695 正下方）。</LastAutumn_Tut_Ch07_S4_Action>
+  <LastAutumn_Tut_Ch07_S4_Title>换槽撬绝密列</LastAutumn_Tut_Ch07_S4_Title>
+  <LastAutumn_Tut_Ch07_S4_Speech>“A 报第 2 列常为尚未解锁的绝密词，对照表里查不到；但同列 B 报必为已知词条，改从 B 槽反推 A。”</LastAutumn_Tut_Ch07_S4_Speech>
+  <LastAutumn_Tut_Ch07_S4_Action>选中第 2 列下方的「B 槽」（Δ 8695 下方）。</LastAutumn_Tut_Ch07_S4_Action>
 
-  <LastAutumn_Tut_Ch07_S5_Title>拖 B 反推 A</LastAutumn_Tut_Ch07_S5_Title>
-  <LastAutumn_Tut_Ch07_S5_Speech>“就是这样，列 2 的 B 槽蓝框亮起来了。第 2 列的 B 报多半是王国部队或目标代号，去右边切到「战术/行动」分类找找看。”</LastAutumn_Tut_Ch07_S5_Speech>
-  <LastAutumn_Tut_Ch07_S5_Action>在右下角电码本点「战术/行动」筛选，再点击「0520 王国督军队」试填到列 2 B 槽。</LastAutumn_Tut_Ch07_S5_Action>
+  <LastAutumn_Tut_Ch07_S5_Title>以 B 反推 A</LastAutumn_Tut_Ch07_S5_Title>
+  <LastAutumn_Tut_Ch07_S5_Speech>“列 2 B 报多为部队或目标代号，去「战术/行动」查找。”</LastAutumn_Tut_Ch07_S5_Speech>
+  <LastAutumn_Tut_Ch07_S5_Action>筛选「战术/行动」，点选「0520 王国督军队」。</LastAutumn_Tut_Ch07_S5_Action>
 
-  <LastAutumn_Tut_Ch07_S6_Title>琥珀加绿同样算数</LastAutumn_Tut_Ch07_S6_Title>
-  <LastAutumn_Tut_Ch07_S6_Speech>“漂亮！看 A 槽吐出琥珀色「8115 待查·绝密」，中间照样亮着绿色 PAD 6281 ✓！琥珀色代表咱们撬出了一条合法但暂缺译文的绝密词条，照样 100% 算数！以后抢到内务密档会自动补全并补发一大笔情报。”</LastAutumn_Tut_Ch07_S6_Speech>
-  <LastAutumn_Tut_Ch07_S6_Action>点击文本框右下角「继续 →」，剩下 3 列交给你自己练手！</LastAutumn_Tut_Ch07_S6_Action>
+  <LastAutumn_Tut_Ch07_S6_Title>琥珀词同样有效</LastAutumn_Tut_Ch07_S6_Title>
+  <LastAutumn_Tut_Ch07_S6_Speech>“A 槽反推出琥珀色「8115 待查·绝密」，中间亮绿 PAD 6281 ✓——合法待查同样锁定该列，日后获密档会自动补译。”</LastAutumn_Tut_Ch07_S6_Speech>
+  <LastAutumn_Tut_Ch07_S6_Action>点击「继续 →」自行完成剩余 3 列。</LastAutumn_Tut_Ch07_S6_Action>
 
-  <LastAutumn_Tut_Ch07_S7_Title>自主锁定剩余 3 列</LastAutumn_Tut_Ch07_S7_Title>
-  <LastAutumn_Tut_Ch07_S7_Speech>“列 3 是地点、列 4 是调度、列 5 是结语，套路一模一样：先点未锁列里的任意一槽，再去右边按分类点词试填，直到 5 列全亮绿 PAD ✓。拿不准就点左下角「查阅线索（演练免费）」偷看列 3 的范围。”</LastAutumn_Tut_Ch07_S7_Speech>
-  <LastAutumn_Tut_Ch07_S7_Action>自行锁定列 3、列 4、列 5（已锁 {0}/{1} 列 · 下一步推荐：选中第 {2} 列并筛选右侧「{3}」试填）。</LastAutumn_Tut_Ch07_S7_Action>
+  <LastAutumn_Tut_Ch07_S7_Title>锁定剩余 3 列</LastAutumn_Tut_Ch07_S7_Title>
+  <LastAutumn_Tut_Ch07_S7_Speech>“按各列栏位（地点、调度、结语）逐一选槽填词，直至 5 列全亮绿 PAD ✓。需要范围提示可点左下角免费查线索。”</LastAutumn_Tut_Ch07_S7_Speech>
+  <LastAutumn_Tut_Ch07_S7_Action>锁定列 3–5（已锁 {0}/{1} · 建议选第 {2} 列，筛选「{3}」）。</LastAutumn_Tut_Ch07_S7_Action>
 
-  <LastAutumn_Tut_Ch07_S8_Title>校验归档双密电</LastAutumn_Tut_Ch07_S8_Title>
-  <LastAutumn_Tut_Ch07_S8_Speech>“五列全绿，滴水不漏！指挥官这手艺比咱们站里好几个老报务员都利索了。把这份双密电校验归档吧！”</LastAutumn_Tut_Ch07_S8_Speech>
-  <LastAutumn_Tut_Ch07_S8_Action>点击右下角「校验并归档双密电」按钮，完成 CH-07 演练！</LastAutumn_Tut_Ch07_S8_Action>
+  <LastAutumn_Tut_Ch07_S8_Title>归档双密电</LastAutumn_Tut_Ch07_S8_Title>
+  <LastAutumn_Tut_Ch07_S8_Speech>“5 列全部锁定，可以提交归档。”</LastAutumn_Tut_Ch07_S8_Speech>
+  <LastAutumn_Tut_Ch07_S8_Action>点击「校验并归档双密电」。</LastAutumn_Tut_Ch07_S8_Action>
 
-  <LastAutumn_Tut_Ch07_NudgeCol1Wrong>“瞧中间变红 ✗ 了吧？{0} 套进去对不上——点「呼号/密级」筛选里的「5502 内务密令」试试。”</LastAutumn_Tut_Ch07_NudgeCol1Wrong>
-  <LastAutumn_Tut_Ch07_NudgePickCol2BFirst>“先去左侧点一下第 2 列下方的「B 槽」卡片，再选词！”</LastAutumn_Tut_Ch07_NudgePickCol2BFirst>
-  <LastAutumn_Tut_Ch07_NudgeCol2A>“点上面 A 槽没用——A 报第 2 列是咱们还没解锁的绝密词，底本里翻不到！点正下方那张「列 2 · B 槽」。”</LastAutumn_Tut_Ch07_NudgeCol2A>
-  <LastAutumn_Tut_Ch07_NudgeCol2Wrong>“中间还是红 ✗——第 2 列 B 报是部队呼号，点「战术/行动」里的「0520 王国督军队」。”</LastAutumn_Tut_Ch07_NudgeCol2Wrong>
-  <LastAutumn_Tut_Ch07_Step7ColLockedGood>“漂亮！第 {0} 列亮绿锁死了，接着去撬下一列！”</LastAutumn_Tut_Ch07_Step7ColLockedGood>
-  <LastAutumn_Tut_Ch07_Step7WrongTry>“第 {0} 列中间还是红 ✗——按列头主题换个词条点点看，或者先点左下角免费查线索。”</LastAutumn_Tut_Ch07_Step7WrongTry>
-  <LastAutumn_Tut_Ch07_Step7DirectTip>“卡住了？我偷偷给你递个小纸条：选中第 {0} 列 A 槽，试试填「{1} {2}」！”</LastAutumn_Tut_Ch07_Step7DirectTip>
-  <LastAutumn_Tut_Ch07_HintNoted>“线索已经贴在右边和下方提示条里了——照着那两个候选试填第 3 列 A 槽就行！”</LastAutumn_Tut_Ch07_HintNoted>
+  <LastAutumn_Tut_Ch07_NudgeCol1Wrong>“中间为红 ✗，「{0}」不匹配——试试「呼号/密级」里的「5502 内务密令」。”</LastAutumn_Tut_Ch07_NudgeCol1Wrong>
+  <LastAutumn_Tut_Ch07_NudgePickCol2BFirst>“请先选中第 2 列下方的「B 槽」，再点选词条。”</LastAutumn_Tut_Ch07_NudgePickCol2BFirst>
+  <LastAutumn_Tut_Ch07_NudgeCol2A>“第 2 列 A 报为未解锁绝密词，请改点正下方的「列 2 · B 槽」。”</LastAutumn_Tut_Ch07_NudgeCol2A>
+  <LastAutumn_Tut_Ch07_NudgeCol2Wrong>“不匹配，请选「战术/行动」里的「0520 王国督军队」。”</LastAutumn_Tut_Ch07_NudgeCol2Wrong>
+  <LastAutumn_Tut_Ch07_Step7ColLockedGood>“第 {0} 列已锁定，继续下一列。”</LastAutumn_Tut_Ch07_Step7ColLockedGood>
+  <LastAutumn_Tut_Ch07_Step7WrongTry>“第 {0} 列不匹配，按栏位换词或点左下角查线索。”</LastAutumn_Tut_Ch07_Step7WrongTry>
+  <LastAutumn_Tut_Ch07_Step7DirectTip>“提示：选中第 {0} 列 A 槽，试填「{1} {2}」。”</LastAutumn_Tut_Ch07_Step7DirectTip>
+  <LastAutumn_Tut_Ch07_HintNoted>“线索已显示，照候选词试填第 3 列 A 槽即可。”</LastAutumn_Tut_Ch07_HintNoted>
 </LanguageData>

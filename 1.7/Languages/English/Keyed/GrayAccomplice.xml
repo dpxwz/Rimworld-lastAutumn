@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_GrayAccompliceName>Gray Accomplice</LastAutumn_GrayAccompliceName>
-  <LastAutumn_GrayAccompliceDescription>An underground Ratkin Rebel Army intelligence agent named {0} had their cover blown and suffered severe bleeding wounds and infection while escaping pursuit. The rebels urgently ask Project 143 to shelter and treat {0} for {1} days until the heat dies down.\n\nIf you accept, {0} will join your colony as a temporary lodger needing immediate medical care. Over the next {1} days, Kingdom commissariat squads will arrive to search the colony; if they spot {0}, they will attempt to down and abduct them.\n\nIf {0} survives the full {1} days, they will depart and the rebels will drop-pod valuable technical blueprints or advanced industrial supplies in return.</LastAutumn_GrayAccompliceDescription>
+  <LastAutumn_GrayAccompliceDescription>Underground Ratkin Rebel Army agent {0} has been compromised and severely wounded. The rebels ask Project 143 to treat and shelter {0} for {1} days.\n\nKingdom commissariat squads will search the colony during this time and attempt to capture {0} on sight. If {0} survives until the deadline, they will depart on their own and the rebels will airdrop your reward.</LastAutumn_GrayAccompliceDescription>
 
   <LastAutumn_GrayAccompliceArrivalLabel>Underground agent arrived</LastAutumn_GrayAccompliceArrivalLabel>
-  <LastAutumn_GrayAccompliceArrivalText>The wounded rebel intelligence agent {0} has staggered into the colony as a temporary lodger. {0} has multiple bleeding wounds, significant blood loss, and an active infection that requires immediate medical care.\n\nKeep {0} alive for the next {1} days and watch out for Kingdom commissariat patrols searching the site.</LastAutumn_GrayAccompliceArrivalText>
+  <LastAutumn_GrayAccompliceArrivalText>Wounded rebel agent {0} has arrived and temporarily joined the colony. Keep {0} safe for the next {1} days and watch out for Kingdom commissariat searches.</LastAutumn_GrayAccompliceArrivalText>
 
-  <LastAutumn_GrayAccompliceExpiryInfo>Underground agent leaves in {0}</LastAutumn_GrayAccompliceExpiryInfo>
-  <LastAutumn_GrayAccompliceExpiryInfoTip>The rebel intelligence agent is scheduled to depart on {0}.</LastAutumn_GrayAccompliceExpiryInfoTip>
+  <LastAutumn_GrayAccompliceExpiryInfo>Agent leaves in {0}</LastAutumn_GrayAccompliceExpiryInfo>
+  <LastAutumn_GrayAccompliceExpiryInfoTip>The rebel agent is scheduled to depart on {0}.</LastAutumn_GrayAccompliceExpiryInfoTip>
 
   <LastAutumn_GrayAccompliceSearchersLetterLabel>Kingdom commissariat</LastAutumn_GrayAccompliceSearchersLetterLabel>
-  <LastAutumn_GrayAccompliceSearchersLetterText>A Kingdom commissariat squad has arrived, claiming they are hunting a missing rebel intelligence agent named {0} and demanding to search the colony.\n\nIf they spot {0}, they will immediately attempt to knock them down and carry them off the map. Keep {0} out of sight until they leave—or try persuading the officer in charge with a little silver.</LastAutumn_GrayAccompliceSearchersLetterText>
+  <LastAutumn_GrayAccompliceSearchersLetterText>A Kingdom commissariat squad has arrived to search for fugitive rebel agent {0}.\n\nKeep {0} hidden until they leave, or bribe the commanding officer with silver.</LastAutumn_GrayAccompliceSearchersLetterText>
   <LastAutumn_GrayAccompliceSearchersSecondLetterLabel>Commissariat sweep returns</LastAutumn_GrayAccompliceSearchersSecondLetterLabel>
-  <LastAutumn_GrayAccompliceSearchersSecondLetterText>Another Kingdom commissariat squad has arrived! Having failed to locate the rebel intelligence agent {0} elsewhere inside the cordon, they have returned to sweep Project 143 again.\n\nKeep {0} hidden until they leave, or bribe the commanding officer to send them away.</LastAutumn_GrayAccompliceSearchersSecondLetterText>
+  <LastAutumn_GrayAccompliceSearchersSecondLetterText>Another Kingdom commissariat squad has arrived to sweep Project 143 again for {0}.</LastAutumn_GrayAccompliceSearchersSecondLetterText>
 
   <LastAutumn_GrayAccompliceRaidLetterLabel>{0} pursuit raid</LastAutumn_GrayAccompliceRaidLetterLabel>
-  <LastAutumn_GrayAccompliceRaidLetterText>A commissariat pursuit squad from {0} tracked the underground agent {1} to your colony. Because relations are hostile, they are attacking immediately!</LastAutumn_GrayAccompliceRaidLetterText>
+  <LastAutumn_GrayAccompliceRaidLetterText>A commissariat squad from {0} tracked agent {1} here. Because relations are hostile, they are attacking immediately.</LastAutumn_GrayAccompliceRaidLetterText>
 
-  <LastAutumn_GrayAccompliceSearcherDialogue>{0} is leading a Kingdom commissariat squad searching the colony for the fugitive rebel intelligence agent {1}.</LastAutumn_GrayAccompliceSearcherDialogue>
-  <LastAutumn_GrayAccompliceSpotted>{0} spotted {1}! The commissariat is moving to knock {1} down and carry them away!</LastAutumn_GrayAccompliceSpotted>
-  <LastAutumn_GrayAccompliceKidnapped>The Kingdom commissariat has captured the rebel intelligence agent {0} and carried them off the map.</LastAutumn_GrayAccompliceKidnapped>
-  <LastAutumn_GrayAccompliceSearchersLeaving>The commissariat failed to find {0} and is ending this sweep to leave the colony.</LastAutumn_GrayAccompliceSearchersLeaving>
+  <LastAutumn_GrayAccompliceSearcherDialogue>{0} is leading a Kingdom commissariat squad searching for fugitive agent {1}.</LastAutumn_GrayAccompliceSearcherDialogue>
+  <LastAutumn_GrayAccompliceSpotted>{0} spotted {1}. The commissariat is moving in to capture them.</LastAutumn_GrayAccompliceSpotted>
+  <LastAutumn_GrayAccompliceKidnapped>The commissariat captured {0} and carried them away.</LastAutumn_GrayAccompliceKidnapped>
+  <LastAutumn_GrayAccompliceSearchersLeaving>The commissariat did not find {0} and is leaving.</LastAutumn_GrayAccompliceSearchersLeaving>
 
   <LastAutumn_GrayAccompliceSuccessLabel>Underground agent departed</LastAutumn_GrayAccompliceSuccessLabel>
-  <LastAutumn_GrayAccompliceSuccessText>With the heat finally dying down, the rebel intelligence agent {0} thanks you for sheltering them and has set out to rejoin the underground network.\n\nTrue to their word, the Ratkin Rebel Army has drop-podded your reward: {1}.</LastAutumn_GrayAccompliceSuccessText>
+  <LastAutumn_GrayAccompliceSuccessText>Rebel agent {0} has safely left the colony. The rebels airdropped your reward: {1}.</LastAutumn_GrayAccompliceSuccessText>
 
   <LastAutumn_GrayAccompliceFailDiedLabel>Underground agent died</LastAutumn_GrayAccompliceFailDiedLabel>
-  <LastAutumn_GrayAccompliceFailDiedText>The rebel intelligence agent {0} did not survive and has died during shelter. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailDiedText>
+  <LastAutumn_GrayAccompliceFailDiedText>Rebel agent {0} died while under shelter. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailDiedText>
   <LastAutumn_GrayAccompliceFailKidnappedLabel>Underground agent captured</LastAutumn_GrayAccompliceFailKidnappedLabel>
-  <LastAutumn_GrayAccompliceFailKidnappedText>The rebel intelligence agent {0} was captured by the Kingdom commissariat and carried off the map. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailKidnappedText>
+  <LastAutumn_GrayAccompliceFailKidnappedText>Rebel agent {0} was captured by the Kingdom commissariat. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailKidnappedText>
   <LastAutumn_GrayAccompliceFailLostLabel>Shelter compromised</LastAutumn_GrayAccompliceFailLostLabel>
-  <LastAutumn_GrayAccompliceFailArrestedText>You arrested the rebel intelligence agent {0} who came to you for shelter. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailArrestedText>
-  <LastAutumn_GrayAccompliceFailViolatedText>You violated the rebel intelligence agent {0} with surgery, prompting them to leave immediately. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailViolatedText>
-  <LastAutumn_GrayAccompliceFailLeftText>The rebel intelligence agent {0} is no longer under your colony's shelter. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailLeftText>
+  <LastAutumn_GrayAccompliceFailArrestedText>You arrested rebel agent {0}. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailArrestedText>
+  <LastAutumn_GrayAccompliceFailViolatedText>You violated rebel agent {0} with surgery, and they left. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailViolatedText>
+  <LastAutumn_GrayAccompliceFailLeftText>Rebel agent {0} has left shelter. The quest "Gray Accomplice" has failed.</LastAutumn_GrayAccompliceFailLeftText>
 
   <LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line1>Our agent made it back to the underground network safely, and their wounds are stabilized. Pulling them through two Provost Corps sweeps proves Project 143 can be trusted.</LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line1>
   <LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line2>We just finished decrypting part of the classified files they risked their neck to smuggle out of the capital—and there's one bizarre lead I think you ought to hear.</LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line2>

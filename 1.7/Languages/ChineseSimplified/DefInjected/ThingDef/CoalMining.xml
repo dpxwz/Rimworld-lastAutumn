@@ -3,9 +3,9 @@
   <LastAutumn_Coal.label>煤矿</LastAutumn_Coal.label>
   <LastAutumn_Coal.description>从冻土深处采出的黑亮块煤，是维持能量塔与蒸汽设施运转的主要燃料。</LastAutumn_Coal.description>
   <LastAutumn_ManualCoalDrill.label>人力煤矿钻井</LastAutumn_ManualCoalDrill.label>
-  <LastAutumn_ManualCoalDrill.description>依靠人力摇动钻杆采煤的简易钻井。无需探明地下矿脉，在任何稳固地面都能直接开采煤矿。</LastAutumn_ManualCoalDrill.description>
+  <LastAutumn_ManualCoalDrill.description>依靠人力摇动钻杆的简易采煤钻井，只要地面稳固就能直接向下采煤，无需事先探矿。</LastAutumn_ManualCoalDrill.description>
   <LastAutumn_GearedCoalDrill.label>高效煤矿钻井</LastAutumn_GearedCoalDrill.label>
-  <LastAutumn_GearedCoalDrill.description>加装了蒸汽辅助齿轮箱的煤矿钻井。接入供暖管道后可大幅提升矿工的采煤速度，且仅在作业时消耗热量。</LastAutumn_GearedCoalDrill.description>
+  <LastAutumn_GearedCoalDrill.description>加装蒸汽辅助齿轮箱的煤矿钻井。接入供暖管道后可大幅加快采煤速度，作业时才消耗热量。</LastAutumn_GearedCoalDrill.description>
   <LastAutumn_SteamCoalDrill.label>自动化蒸汽煤矿钻井</LastAutumn_SteamCoalDrill.label>
-  <LastAutumn_SteamCoalDrill.description>完全由高压蒸汽驱动的自动钻井，机器轰鸣着将煤块源源不断地送上地表。接入供暖管道即可无人值守采煤，断热时停机。</LastAutumn_SteamCoalDrill.description>
+  <LastAutumn_SteamCoalDrill.description>由高压蒸汽驱动的全自动采煤钻井。接入供暖管道后无需人工操作，即可持续将煤矿送出地表。</LastAutumn_SteamCoalDrill.description>
 </LanguageData>

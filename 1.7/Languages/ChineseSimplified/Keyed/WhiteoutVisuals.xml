@@ -3,21 +3,21 @@
   <LastAutumn_SettingsTitle>最后的秋天</LastAutumn_SettingsTitle>
   <LastAutumn_SettingsWhiteoutHeader>白幕天气画面特效</LastAutumn_SettingsWhiteoutHeader>
   <LastAutumn_SettingsWhiteoutIntensity>白幕视觉强度：{0}</LastAutumn_SettingsWhiteoutIntensity>
-  <LastAutumn_SettingsWhiteoutIntensityDesc>调节室外白幕浓雾、横向暴风雪丝与屏幕边缘霜雾的整体不透明度。</LastAutumn_SettingsWhiteoutIntensityDesc>
+  <LastAutumn_SettingsWhiteoutIntensityDesc>调节白幕风雪与霜雾的整体浓度。</LastAutumn_SettingsWhiteoutIntensityDesc>
   <LastAutumn_SettingsScreenFrost>屏幕边缘结霜与融霜</LastAutumn_SettingsScreenFrost>
-  <LastAutumn_SettingsScreenFrostDesc>屏幕边缘逐渐结霜。拉近镜头时淡出，靠近热源时融化。</LastAutumn_SettingsScreenFrostDesc>
+  <LastAutumn_SettingsScreenFrostDesc>屏幕边缘结霜效果，拉近镜头或靠近热源时淡出。</LastAutumn_SettingsScreenFrostDesc>
   <LastAutumn_SettingsGustShake>强阵风镜头微颤</LastAutumn_SettingsGustShake>
-  <LastAutumn_SettingsGustShakeDesc>在狂风阵风峰值期间触发极轻微的镜头微颤（同时遵循原版屏幕震动强度设置）。</LastAutumn_SettingsGustShakeDesc>
-  <LastAutumn_SettingsSnowWall>白幕“雪墙横扫”入场与退散演出</LastAutumn_SettingsSnowWall>
-  <LastAutumn_SettingsSnowWallDesc>白幕初临与即将散去时，一道翻涌的雪墙将横向横扫整个地图。</LastAutumn_SettingsSnowWallDesc>
+  <LastAutumn_SettingsGustShakeDesc>强阵风时触发轻微镜头晃动（受原版屏幕震动设置影响）。</LastAutumn_SettingsGustShakeDesc>
+  <LastAutumn_SettingsSnowWall>白幕雪墙转场</LastAutumn_SettingsSnowWall>
+  <LastAutumn_SettingsSnowWallDesc>白幕来临与散去时，雪墙将横扫地图。</LastAutumn_SettingsSnowWallDesc>
   <LastAutumn_SettingsThermalClearing>能量塔与蒸汽枢纽热浪破雾</LastAutumn_SettingsThermalClearing>
-  <LastAutumn_SettingsThermalClearingDesc>热源周围的暖色穹顶会随阵风形变，热源停止后逐渐收缩。</LastAutumn_SettingsThermalClearingDesc>
-  <LastAutumn_SettingsWhiteoutParticles>地吹雪、开门倒灌与呼气白雾</LastAutumn_SettingsWhiteoutParticles>
-  <LastAutumn_SettingsWhiteoutParticlesDesc>室外生成随风飘动的贴地吹雪与呼气白雾，通往室外的门开启时雪雾会涌入室内。</LastAutumn_SettingsWhiteoutParticlesDesc>
-  <LastAutumn_SettingsIndoorSteam>室内蒸汽与寒雾氛围</LastAutumn_SettingsIndoorSteam>
-  <LastAutumn_SettingsIndoorSteamDesc>白幕期间在封闭室内缓缓弥漫柔和薄雾：供暖房间与暖气片周围泛起微暖蒸汽，失温严寒房间则转为冷青寒雾，且严格裁剪在室内墙体之内。</LastAutumn_SettingsIndoorSteamDesc>
-  <LastAutumn_SettingsWhiteoutSiren>白幕触发防空警报音效</LastAutumn_SettingsWhiteoutSiren>
-  <LastAutumn_SettingsWhiteoutSirenDesc>白幕在殖民地触发时，播放两轮衔接叠加的气动防空警报，并在第二轮末尾逐渐淡出。</LastAutumn_SettingsWhiteoutSirenDesc>
+  <LastAutumn_SettingsThermalClearingDesc>能量塔与蒸汽枢纽周围的热浪会驱散风雪浓雾。</LastAutumn_SettingsThermalClearingDesc>
+  <LastAutumn_SettingsWhiteoutParticles>地吹雪、门缝雪雾与呼气白雾</LastAutumn_SettingsWhiteoutParticles>
+  <LastAutumn_SettingsWhiteoutParticlesDesc>显示室外吹雪、呼气白雾，以及外门开启时涌入室内的雪雾。</LastAutumn_SettingsWhiteoutParticlesDesc>
+  <LastAutumn_SettingsIndoorSteam>室内蒸汽与寒雾</LastAutumn_SettingsIndoorSteam>
+  <LastAutumn_SettingsIndoorSteamDesc>白幕期间，供暖室内浮现暖色蒸汽，低温室内浮现寒雾。</LastAutumn_SettingsIndoorSteamDesc>
+  <LastAutumn_SettingsWhiteoutSiren>白幕防空警报音效</LastAutumn_SettingsWhiteoutSiren>
+  <LastAutumn_SettingsWhiteoutSirenDesc>白幕来临时播放防空警报音效。</LastAutumn_SettingsWhiteoutSirenDesc>
   <LastAutumn_SettingsResetDefaults>恢复默认设置</LastAutumn_SettingsResetDefaults>
   <LastAutumn_DevReplayWhiteoutArrival>重播白幕雪墙入场</LastAutumn_DevReplayWhiteoutArrival>
   <LastAutumn_DevTriggerWhiteoutGust>触发白幕强阵风峰值</LastAutumn_DevTriggerWhiteoutGust>

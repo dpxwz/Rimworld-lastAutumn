@@ -3,33 +3,33 @@
   <!-- 起义军电台 · 情报分析子菜单 -->
   <LastAutumn_RebelRadioIntelAnalysis>情报分析</LastAutumn_RebelRadioIntelAnalysis>
   <LastAutumn_RebelRadio_IntelAnalysisBalance>当前可用起义军情报：{0} 点</LastAutumn_RebelRadio_IntelAnalysisBalance>
-  <LastAutumn_RebelRadio_IntelAnalysisPrompt>已接入起义军情报分析组。请选择要投入情报换取的高级目标解析项目：</LastAutumn_RebelRadio_IntelAnalysisPrompt>
+  <LastAutumn_RebelRadio_IntelAnalysisPrompt>已接入起义军情报分析组，请选择要解析的项目：</LastAutumn_RebelRadio_IntelAnalysisPrompt>
   <LastAutumn_RebelRadio_OptUnlockCh00>定位皇家工程院加密频道（消耗 {0} 情报）</LastAutumn_RebelRadio_OptUnlockCh00>
-  <LastAutumn_RebelRadio_Ch00DisabledObtained>已掌握能量塔解码器技术，无需定位该频道</LastAutumn_RebelRadio_Ch00DisabledObtained>
-  <LastAutumn_RebelRadio_Ch00DisabledVaultActive>已定位协议冷备库坐标，请前往世界地图站点</LastAutumn_RebelRadio_Ch00DisabledVaultActive>
-  <LastAutumn_RebelRadio_Ch00DisabledAlreadyUnlocked>工程院加密频道已解锁，请前往监听台处理信号</LastAutumn_RebelRadio_Ch00DisabledAlreadyUnlocked>
+  <LastAutumn_RebelRadio_Ch00DisabledObtained>已掌握能量塔解码器技术</LastAutumn_RebelRadio_Ch00DisabledObtained>
+  <LastAutumn_RebelRadio_Ch00DisabledVaultActive>已定位协议冷备库坐标</LastAutumn_RebelRadio_Ch00DisabledVaultActive>
+  <LastAutumn_RebelRadio_Ch00DisabledAlreadyUnlocked>加密频道已解锁，请前往监听台处理</LastAutumn_RebelRadio_Ch00DisabledAlreadyUnlocked>
   <LastAutumn_RebelRadio_Ch00DisabledNoIntel>起义军情报不足（需要 {0} 点）</LastAutumn_RebelRadio_Ch00DisabledNoIntel>
-  <LastAutumn_RebelRadio_UnlockCh00Success1>频率追踪组已锁定皇家工程院低频遥测暗频（3.2–3.9 MHz，CH-00）。</LastAutumn_RebelRadio_UnlockCh00Success1>
-  <LastAutumn_RebelRadio_UnlockCh00Success2>已消耗 {0} 点起义军情报。监听台已捕获活跃信号（{1}），请转入「监听王国频道」完成录波与交织帧破译。</LastAutumn_RebelRadio_UnlockCh00Success2>
+  <LastAutumn_RebelRadio_UnlockCh00Success1>已锁定皇家工程院低频遥测暗频（CH-00，3.2–3.9 MHz）。</LastAutumn_RebelRadio_UnlockCh00Success1>
+  <LastAutumn_RebelRadio_UnlockCh00Success2>已消耗 {0} 点情报，监听台已捕获活跃信号（{1}），可转入「监听王国频道」处理。</LastAutumn_RebelRadio_UnlockCh00Success2>
 
   <!-- 世界地图蓝图冷备库站点 -->
-  <LastAutumn_Ch00SignalArrived>起义军电台重新截获皇家工程院遥测暗频信号（{0}）。请在 3 天内完成录波。</LastAutumn_Ch00SignalArrived>
+  <LastAutumn_Ch00SignalArrived>已重新截获皇家工程院暗频信号（{0}），有效期 3 天。</LastAutumn_Ch00SignalArrived>
   <LastAutumn_DecoderVaultLocatedLetterLabel>坐标解算：皇家工程院协议冷备库</LastAutumn_DecoderVaultLocatedLetterLabel>
-  <LastAutumn_DecoderVaultLocatedLetterText>CH-00 交织遥测帧已成功破译，情报组反推出了皇家工程院协议冷备库的精确世界坐标。
+  <LastAutumn_DecoderVaultLocatedLetterText>CH-00 交织遥测帧已破译，情报组定位了皇家工程院协议冷备库的世界坐标。
 
-该封存库预计将在 {0} 天内保持可访问状态。请派遣远征队前往站点。选中一名队员，右键点击南侧的加密金库门，进行脉冲认证。库内仍有自动炮塔和陷阱，能量塔解码器蓝图保存在北侧档案室。</LastAutumn_DecoderVaultLocatedLetterText>
-  <LastAutumn_DecoderVaultSiteExpiredMsg>皇家工程院协议冷备库已转移封存点。起义军监听网将在 {0} 天冷却后重新截获 CH-00 坐标信号。</LastAutumn_DecoderVaultSiteExpiredMsg>
+该站点将在 {0} 天内保持可访问状态。能量塔解码器蓝图保存在库内，注意应对加密门禁与库内防卫设施。</LastAutumn_DecoderVaultLocatedLetterText>
+  <LastAutumn_DecoderVaultSiteExpiredMsg>皇家工程院协议冷备库已转移。监听网将在 {0} 天后重新截获 CH-00 信号。</LastAutumn_DecoderVaultSiteExpiredMsg>
 
   <!-- 加密金库门 -->
-  <LastAutumn_VaultDoorUnlockedMsg>认证脉冲匹配成功，加密金库门已自动解锁开启！</LastAutumn_VaultDoorUnlockedMsg>
-  <LastAutumn_VaultDoorBreachedMsg>金库门锁机构已被强行切割破拆！</LastAutumn_VaultDoorBreachedMsg>
-  <LastAutumn_VaultDoorInspectLocked>门禁已锁定。选中一名队员，右键点击此门进行脉冲认证。剩余尝试次数：{0}/{1}</LastAutumn_VaultDoorInspectLocked>
-  <LastAutumn_VaultDoorInspectBreachReady>门禁已锁死。右键点击此门，切割门锁。</LastAutumn_VaultDoorInspectBreachReady>
+  <LastAutumn_VaultDoorUnlockedMsg>脉冲认证通过，金库门已解锁。</LastAutumn_VaultDoorUnlockedMsg>
+  <LastAutumn_VaultDoorBreachedMsg>金库门锁已被强行切割开启。</LastAutumn_VaultDoorBreachedMsg>
+  <LastAutumn_VaultDoorInspectLocked>门禁已锁定，剩余认证次数：{0}/{1}</LastAutumn_VaultDoorInspectLocked>
+  <LastAutumn_VaultDoorInspectBreachReady>门禁已锁死，可强行切割门锁。</LastAutumn_VaultDoorInspectBreachReady>
   <LastAutumn_VaultDoorInspectBreachProgress>切割进度：{0}</LastAutumn_VaultDoorInspectBreachProgress>
   <LastAutumn_VaultDoorInspectUnlocked>门禁已解锁</LastAutumn_VaultDoorInspectUnlocked>
-  <LastAutumn_VaultDoorOptAuthenticate>破解金库门（脉冲认证）</LastAutumn_VaultDoorOptAuthenticate>
-  <LastAutumn_VaultDoorOptForceBreach>强行切割金库门锁</LastAutumn_VaultDoorOptForceBreach>
-  <LastAutumn_VaultDoorLockoutAlertMsg>三次脉冲认证失败，金库门已锁死！隐蔽值下降，王国安保增援正在接近。右键点击金库门，强行切割门锁。</LastAutumn_VaultDoorLockoutAlertMsg>
+  <LastAutumn_VaultDoorOptAuthenticate>脉冲认证解锁金库门</LastAutumn_VaultDoorOptAuthenticate>
+  <LastAutumn_VaultDoorOptForceBreach>强行切割门锁</LastAutumn_VaultDoorOptForceBreach>
+  <LastAutumn_VaultDoorLockoutAlertMsg>认证失败，金库门已锁死，王国安保增援正在接近。现可强行切割门锁。</LastAutumn_VaultDoorLockoutAlertMsg>
 
   <!-- 脉冲示波器认证窗口 -->
   <LastAutumn_PulseAuthTitle>皇家工程院金库门禁 · 脉冲示波认证</LastAutumn_PulseAuthTitle>
@@ -53,11 +53,11 @@
   <LastAutumn_PulseBandHigh>高频细节段（CH-C / CH-F）</LastAutumn_PulseBandHigh>
   <LastAutumn_PulseAuthDiagBtn>基波诊断 (剩余 {0} 次)</LastAutumn_PulseAuthDiagBtn>
   <LastAutumn_PulseAuthDiagNone>基波诊断 (无可用次数)</LastAutumn_PulseAuthDiagNone>
-  <LastAutumn_PulseAuthDiagTip>根据操作员智识等级提供免费通道锁定：智识 ≥ 8 解锁 1 次，≥ 14 解锁 2 次（每扇门累计上限）。</LastAutumn_PulseAuthDiagTip>
-  <LastAutumn_PulseAuthDiagDone>频谱诊断完成：已自动校准并锁定 {0}（{1}）。</LastAutumn_PulseAuthDiagDone>
+  <LastAutumn_PulseAuthDiagTip>智识 ≥ 8 提供 1 次免费通道锁定，≥ 14 提供 2 次（每门上限）。</LastAutumn_PulseAuthDiagTip>
+  <LastAutumn_PulseAuthDiagDone>诊断完成：已锁定 {0}（{1}）。</LastAutumn_PulseAuthDiagDone>
   <LastAutumn_PulseAuthResetBtn>全部归零</LastAutumn_PulseAuthResetBtn>
-  <LastAutumn_PulseAuthInjectBtn>注入认证脉冲 (解锁金库)</LastAutumn_PulseAuthInjectBtn>
-  <LastAutumn_PulseAuthMismatchFeedback>认证脉冲失配！主要偏差位于{0}，剩余鉴权次数 {1}/{2}。</LastAutumn_PulseAuthMismatchFeedback>
+  <LastAutumn_PulseAuthInjectBtn>注入认证脉冲</LastAutumn_PulseAuthInjectBtn>
+  <LastAutumn_PulseAuthMismatchFeedback>脉冲失配，主要偏差位于{0}，剩余鉴权次数 {1}/{2}。</LastAutumn_PulseAuthMismatchFeedback>
 
   <!-- 调试菜单 -->
   <LastAutumn_DevDecoderVaultMenu>蓝图冷备库调试...</LastAutumn_DevDecoderVaultMenu>

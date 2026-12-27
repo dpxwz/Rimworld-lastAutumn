@@ -3,7 +3,7 @@
   <LastAutumn_WhiteoutCannotLaunch>Cannot take off during whiteout.</LastAutumn_WhiteoutCannotLaunch>
   <LastAutumn_WhiteoutCannotLand>Cannot land during whiteout.</LastAutumn_WhiteoutCannotLand>
   <LastAutumn_WhiteoutCannotLandShort>cannot land during whiteout</LastAutumn_WhiteoutCannotLandShort>
-  <LastAutumn_WhiteoutHoldingInFlight>Unable to land during whiteout. Waiting for the storm to pass.</LastAutumn_WhiteoutHoldingInFlight>
-  <LastAutumn_WhiteoutHoldingMessage>{0} cannot land at {1} due to whiteout and is holding until the storm clears.</LastAutumn_WhiteoutHoldingMessage>
-  <LastAutumn_WhiteoutPodsDiverted>The whiteout has blown the transport pods one tile off course. The original arrival orders have been canceled.</LastAutumn_WhiteoutPodsDiverted>
+  <LastAutumn_WhiteoutHoldingInFlight>Waiting for the whiteout to clear before landing.</LastAutumn_WhiteoutHoldingInFlight>
+  <LastAutumn_WhiteoutHoldingMessage>{0} is blocked by the whiteout and will land at {1} once it clears.</LastAutumn_WhiteoutHoldingMessage>
+  <LastAutumn_WhiteoutPodsDiverted>The whiteout blew the transport pods onto an adjacent tile. Original arrival orders were canceled.</LastAutumn_WhiteoutPodsDiverted>
 </LanguageData>

@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_HandWarmerBelt</defName>
     <label>hand warmer belt</label>
-    <description>A utility belt fitted with insulated pouches for carrying hand warmers. The wearer can trigger a loaded warmer at any time against the cold, though the belt itself offers virtually no armor or insulation.</description>
+    <description>A utility belt fitted with insulated pouches that hold pre-loaded hand warmers, allowing the wearer to activate them whenever needed in the cold.</description>
     <descriptionHyperlinks>
       <ThingDef>LastAutumn_HandWarmer</ThingDef>
       <HediffDef>LastAutumn_HandWarmerWarmth</HediffDef>

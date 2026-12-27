@@ -3,7 +3,7 @@
   <ThingDef ParentName="BaseGun">
     <defName>LastAutumn_RebelEliteSniperRifle</defName>
     <label>rebel elite sniper rifle</label>
-    <description>A heavy bolt-action rifle issued to the Ratkin Rebel Army's blizzard snipers. Its reinforced barrel and high-power scope allow precise shots at extreme range, but each shot takes time to line up and reload.\n\nThe rifle can target enemies through walls. Walls and closed doors always absorb part of the shot. Other buildings have a chance to absorb it equal to their cover effectiveness. Each building struck takes 1 damage per 40 maximum hit points, rounded up, up to the damage left in the round. The round loses that much damage and a proportional amount of armor penetration. It stops when spent or when it hits a pawn.</description>
+    <description>A heavy bolt-action rifle issued to the Ratkin Rebel Army's blizzard snipers. Its reinforced barrel and high-power scope deliver exceptional range and accuracy, though aiming and reloading are slow. Its heavy penetrator rounds can target enemies behind walls and punch straight through cover and structures, losing damage and armor penetration with each barrier pierced.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/RebelEliteSniperRifle</texPath>
       <graphicClass>Graphic_Single</graphicClass>

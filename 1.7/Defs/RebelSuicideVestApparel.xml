@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelBase">
     <defName>Apparel_RebelSuicideVest</defName>
     <label>rebel suicide vest</label>
-    <description>A heavy charcoal-olive winter field coat worn by Ratkin Rebel Army suicide bombers, rigged across the chest, waist, and back with strapped demolition charges, wired blasting bundles, and bright red armed indicator beacons.</description>
+    <description>A winter demolition coat worn by Ratkin Rebel Army suicide bombers, strapped all over with bundled explosives and detonator wiring, with a bright red warning light blinking on the chest.</description>
     <tradeability>None</tradeability>
     <tradeTags Inherit="False" />
     <thingCategories>

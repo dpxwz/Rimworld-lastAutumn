@@ -141,7 +141,7 @@
   <SitePartDef>
     <defName>LastAutumn_SnowpiercerPart</defName>
     <label>stranded Academy train</label>
-    <description>A Royal Academy of Engineering transport train immobilized in a fierce whiteout. An energy tower upgrade blueprint and two energy tower cores are aboard.</description>
+    <description>A Royal Academy of Engineering transport train immobilized in a fierce whiteout, carrying energy tower core components and complete blueprints.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <considerEnteringAsAttack>false</considerEnteringAsAttack>
@@ -191,7 +191,7 @@
   <SitePartDef>
     <defName>LastAutumn_SnowpiercerDecoyPart</defName>
     <label>suspected stranded train signal</label>
-    <description>An approximate coordinate triangulated from intercepted Academy distress transmissions inside a raging whiteout. The train may or may not be at this location.</description>
+    <description>A suspected coordinate triangulated from fragmented distress signals beneath a fierce whiteout. It remains uncertain whether the stranded train is actually here.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <considerEnteringAsAttack>false</considerEnteringAsAttack>

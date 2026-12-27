@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SupplyCratePickLock>撬锁</LastAutumn_SupplyCratePickLock>
-  <LastAutumn_SupplyCrateMissingLockpick>撬锁：殖民者未持有撬锁工具</LastAutumn_SupplyCrateMissingLockpick>
+  <LastAutumn_SupplyCrateMissingLockpick>撬锁（需要撬锁工具）</LastAutumn_SupplyCrateMissingLockpick>
   <LastAutumn_SupplyCrateOpen>打开物资箱</LastAutumn_SupplyCrateOpen>
   <LastAutumn_SupplyCrateClose>关闭物资箱</LastAutumn_SupplyCrateClose>
   <LastAutumn_SupplyCrateState_ClosedLocked>状态：关闭（锁定）</LastAutumn_SupplyCrateState_ClosedLocked>

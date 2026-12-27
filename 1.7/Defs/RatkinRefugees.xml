@@ -72,7 +72,7 @@
   <HediffDef ParentName="LastAutumn_RefugeeStatus">
     <defName>LastAutumn_RefugeeNoble</defName>
     <label>refugee noble</label>
-    <description>Aside from firefighting, medical care, and bed rest, this refugee noble will only undertake art and research.</description>
+    <description>A displaced Ratkin noble who refuses all work except art, research, and emergency self-preservation.</description>
     <modExtensions>
       <li Class="LastAutumn.RefugeeWorkRestriction">
         <allowedWorkTypes>
@@ -111,7 +111,7 @@
   <HediffDef ParentName="LastAutumn_RefugeeStatus">
     <defName>LastAutumn_RefugeeCivilian</defName>
     <label>refugee civilian</label>
-    <description>Aside from firefighting, medical care, and bed rest, this refugee civilian will only mine, grow and cut plants, perform basic tasks, haul, and clean.</description>
+    <description>A displaced Ratkin civilian who can only perform basic manual labor such as mining, farming, hauling, and cleaning.</description>
     <modExtensions>
       <li Class="LastAutumn.RefugeeWorkRestriction">
         <allowedWorkTypes>

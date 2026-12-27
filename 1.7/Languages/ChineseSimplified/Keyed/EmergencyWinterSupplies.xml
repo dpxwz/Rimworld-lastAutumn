@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_EmergencyWinterSuppliesName>应急过冬补给</LastAutumn_EmergencyWinterSuppliesName>
-  <LastAutumn_EmergencyWinterSuppliesDescription>受严寒导致的物流瘫痪影响，附近一座资源采集站早已断煤缺衣，工人们只得在公共无线电频道上高价求购御寒衣物。\n\n如果你接受任务，世界地图上将标出「{0}」的位置，持续开放 {1} 天。你可以通过空投舱、穿梭机或远行队前往交货；站点将以每件 {3} 白银的价格收购隔寒至少为 {2}°C 的衣物，货款会空投至你的殖民地。</LastAutumn_EmergencyWinterSuppliesDescription>
-  <LastAutumn_WinterClothingStationCaravanOption>向「{0}」出售携带的所有合格衣物</LastAutumn_WinterClothingStationCaravanOption>
+  <LastAutumn_EmergencyWinterSuppliesDescription>物流因严寒瘫痪，附近一座资源采集站断煤缺衣，工人们正在公共频道高价求购御寒衣物。\n\n「{0}」将在地图上开放 {1} 天，以每件 {3} 白银收购隔寒至少 {2}°C 的衣物，货款将空投送达。</LastAutumn_EmergencyWinterSuppliesDescription>
+  <LastAutumn_WinterClothingStationCaravanOption>向「{0}」出售合格衣物</LastAutumn_WinterClothingStationCaravanOption>
   <LastAutumn_WinterClothingStationCaravanReport>正前往「{0}」出售衣物。</LastAutumn_WinterClothingStationCaravanReport>
   <LastAutumn_WinterClothingStationTransportOption>运往「{0}」出售衣物</LastAutumn_WinterClothingStationTransportOption>
-  <LastAutumn_WinterClothingStationNoClothes>货物中没有隔寒至少为 {0}°C 的衣物。</LastAutumn_WinterClothingStationNoClothes>
-  <LastAutumn_WinterClothingStationNoTile>附近没有可用的资源采集站地点，交易已取消。</LastAutumn_WinterClothingStationNoTile>
-  <LastAutumn_WinterClothingStationNoColony>目前没有可接收货款空投的殖民地。</LastAutumn_WinterClothingStationNoColony>
-  <LastAutumn_WinterClothingStationNoDropSpot>殖民地没有合适的空投落点，本次交易已取消。</LastAutumn_WinterClothingStationNoDropSpot>
-  <LastAutumn_WinterClothingStationPaid>资源采集站收购了 {0} 件衣物，并空投了 {1} 白银。</LastAutumn_WinterClothingStationPaid>
+  <LastAutumn_WinterClothingStationNoClothes>没有隔寒至少 {0}°C 的衣物。</LastAutumn_WinterClothingStationNoClothes>
+  <LastAutumn_WinterClothingStationNoTile>附近没有可用的采集站地点。</LastAutumn_WinterClothingStationNoTile>
+  <LastAutumn_WinterClothingStationNoColony>没有可接收货款的殖民地。</LastAutumn_WinterClothingStationNoColony>
+  <LastAutumn_WinterClothingStationNoDropSpot>殖民地没有可用的空投落点，交易取消。</LastAutumn_WinterClothingStationNoDropSpot>
+  <LastAutumn_WinterClothingStationPaid>采集站收购了 {0} 件衣物，空投了 {1} 白银。</LastAutumn_WinterClothingStationPaid>
 </LanguageData>

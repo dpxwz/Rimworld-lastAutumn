@@ -4,7 +4,7 @@
     <defName>LastAutumn_ColdStress</defName>
     <label>cold stress syndrome</label>
     <labelNoun>cold stress syndrome</labelNoun>
-    <description>Chronic physiological strain from prolonged living and breathing in sub-zero air. Even heavy winter coats cannot protect the airways, extremities, and metabolism from relentless cold; only spending time in heated rooms (12°C or warmer) allows recovery. Severe cases can trigger the flu and impair the body's ability to retain warmth.</description>
+    <description>Chronic physiological exhaustion from prolonged living in frigid air. Even heavy winter coats cannot stop the cold from wearing down the body; recovery requires resting in a warm room. Severe cases can trigger the flu.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.65, 0.85, 1.0)</defaultLabelColor>
     <isBad>true</isBad>
@@ -98,7 +98,7 @@
         <minSeverity>0.85</minSeverity>
         <label>extreme</label>
         <lifeThreatening>true</lifeThreatening>
-        <extraTooltip>High risk of contracting the flu. Move to a heated room to recover immediately.</extraTooltip>
+        <extraTooltip>High risk of contracting the flu.</extraTooltip>
         <painOffset>0.25</painOffset>
         <hungerRateFactor>1.60</hungerRateFactor>
         <statFactors>

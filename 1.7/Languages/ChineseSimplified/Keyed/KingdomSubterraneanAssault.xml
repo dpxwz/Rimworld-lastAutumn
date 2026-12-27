@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Warning letter, emergence notification, and map overlays -->
-  <LastAutumn_SubterraneanWarningLabel>王国钻地突袭：检测到 {0} 处地下掘进点</LastAutumn_SubterraneanWarningLabel>
-  <LastAutumn_SubterraneanWarningText>地底传来剧烈震动！声呐监测到鼠族王国正在向基地同步钻进 {0} 处突击出口。\n\n预计全部钻机将在约 {1} 秒后同时破土而出，突击队破土后会立刻就近发动强攻！\n\n已探测到的破土点：\n{2}\n\n请立即调动预备队前往各破土点周边建立防线，准备迎战近距离突击兵。</LastAutumn_SubterraneanWarningText>
-  <LastAutumn_SubterraneanWarningExitLine>· 出口 #{0}：预计突击兵 {1} 名</LastAutumn_SubterraneanWarningExitLine>
-  <LastAutumn_SubterraneanEmergedMessage>王国钻地突击队已从 {0} 处出口同时破土而出（共 {1} 名突击兵）！</LastAutumn_SubterraneanEmergedMessage>
-  <LastAutumn_SubterraneanExitOverlayLabel>钻地破土点 #{0}（{1}秒）</LastAutumn_SubterraneanExitOverlayLabel>
-  <LastAutumn_SubterraneanSpawnerInspect>钻地破土点 #{0} · 预计破土倒计时：{1} 秒</LastAutumn_SubterraneanSpawnerInspect>
+  <LastAutumn_SubterraneanWarningLabel>王国钻地突袭（{0} 处）</LastAutumn_SubterraneanWarningLabel>
+  <LastAutumn_SubterraneanWarningText>声呐监测到鼠族王国正在基地内钻进 {0} 处突击出口，预计约 {1} 秒后同时破土。\n\n已探测到的破土点：\n{2}</LastAutumn_SubterraneanWarningText>
+  <LastAutumn_SubterraneanWarningExitLine>· 出口 #{0}：预计 {1} 名突击兵</LastAutumn_SubterraneanWarningExitLine>
+  <LastAutumn_SubterraneanEmergedMessage>王国钻地突击队已从 {0} 处出口破土（共 {1} 名）。</LastAutumn_SubterraneanEmergedMessage>
+  <LastAutumn_SubterraneanExitOverlayLabel>破土点 #{0}（{1}秒）</LastAutumn_SubterraneanExitOverlayLabel>
+  <LastAutumn_SubterraneanSpawnerInspect>破土点 #{0} · 预计 {1} 秒后破土</LastAutumn_SubterraneanSpawnerInspect>
 
   <!-- Failure messages -->
   <LastAutumn_SubterraneanFailNoHomeMap>未找到主基地地图。</LastAutumn_SubterraneanFailNoHomeMap>

@@ -273,7 +273,7 @@
   <ThingDef ParentName="LastAutumn_HeatingPipeBase">
     <defName>LastAutumn_SnowMeltHeatingPipe</defName>
     <label>snow-melt heating pipe</label>
-    <description>A vented heating pipe that carries heat through a pipe network while radiating warmth to melt snow within a 3×3 area. Can be switched off when not needed.</description>
+    <description>A vented heating pipe that carries heat through a pipe network while radiating warmth to melt surrounding snow.</description>
     <thingClass>LastAutumn.Building_SnowMeltHeatingPipe</thingClass>
     <uiOrder>3165</uiOrder>
     <uiIconPath>Things/Building/LastAutumn/Pipes/SnowMeltHeatingPipe_Horizontal</uiIconPath>
@@ -473,7 +473,7 @@
 
   <!-- Water tanks: balanced against vanilla batteries (~8 W/heat equivalence: 150k heat = 2x vanilla battery for 2x2; 360k = 2.4x for 2x4). Natural heat loss scales linearly below 100°C and reaches its minimum at 100°C+. -->
   <ThingDef Name="LastAutumn_WaterTankBase" ParentName="BuildingBase" Abstract="True">
-    <description>A pressurized brass-clad hot water tank that stores surplus heat from a heating pipe network and releases it during heat deficits. Stored heat steadily dissipates into the surrounding air, with heat loss reaching its minimum when the room is heated to 100°C.</description>
+    <description>A pressurized brass-clad hot water tank that stores surplus heat from a heating pipe network and releases it during heat deficits. Stored heat steadily dissipates into the surrounding air, with less heat lost in warmer rooms.</description>
     <thingClass>LastAutumn.Building_WaterTank</thingClass>
     <designationCategory>Temperature</designationCategory>
     <researchPrerequisites>
@@ -571,7 +571,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_SteamHub</defName>
     <label>steam hub</label>
-    <description>A compact coal-fired boiler built to warm outposts far from the main tower. Connect it to heating pipes to supply nearby devices with heat. Each chapter caps how many steam hubs can be built, and their heat output exposes concealment more severely per unit than the energy tower.</description>
+    <description>A compact coal-fired boiler that connects to heating pipes to warm areas far from the energy tower. Only a limited number can be built, and its thermal signature gives away the colony more easily than the tower.</description>
     <thingClass>LastAutumn.Building_SteamHub</thingClass>
     <designationCategory>Temperature</designationCategory>
     <researchPrerequisites>
@@ -641,7 +641,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_OverloadedSteamHub</defName>
     <label>overloaded steam hub</label>
-    <description>An experimental high-pressure steam hub from the Royal Academy of Engineering with most safety valves removed. It burns far more coal to produce far more heat than a standard steam hub, and may spontaneously catch fire while running.</description>
+    <description>An experimental high-pressure steam hub from the Royal Academy of Engineering, stripped of most safety valves to maximize output. It burns far more coal and produces far more heat than a standard steam hub, but is prone to starting fires while running.</description>
     <thingClass>LastAutumn.Building_OverloadedSteamHub</thingClass>
     <designationCategory>Temperature</designationCategory>
     <placeWorkers>
@@ -707,7 +707,7 @@
 
   <!-- Steam generator construction costs and durability are placeholders; heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
   <ThingDef Name="LastAutumn_SteamGeneratorBase" ParentName="BuildingBase" Abstract="True">
-    <description>A steam-turbine generator that converts piped heat into electricity. Unlike conventional generators, its power output is unaffected by the Ice Age.</description>
+    <description>An industrial steam-turbine generator driven by high-pressure steam from heating pipes. As long as heat flows, extreme cold will not diminish its power output.</description>
     <thingClass>LastAutumn.Building_SteamGenerator</thingClass>
     <designationCategory>Power</designationCategory>
     <researchPrerequisites>

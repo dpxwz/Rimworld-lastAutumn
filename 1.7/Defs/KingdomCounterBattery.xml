@@ -4,7 +4,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_KingdomHeavyMortar</defName>
     <label>Kingdom heavy mortar</label>
-    <description>A long-range Ratkin Kingdom siege mortar emplaced to bombard Project 143 from afar. Destroying it, capturing it, or reducing its durability to 25% or below permanently disables it for this operation.</description>
+    <description>A heavy Ratkin Kingdom siege mortar emplaced in the surrounding snowfields to bombard Project 143. Destroying, heavily damaging, or capturing it permanently puts it out of action.</description>
     <thingClass>LastAutumn.Building_KingdomHeavyMortar</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <drawHighlight>true</drawHighlight>
@@ -112,7 +112,7 @@
   <SitePartDef>
     <defName>LastAutumn_KingdomArtilleryPart</defName>
     <label>Kingdom artillery battery</label>
-    <description>A forward Ratkin Kingdom artillery position shelling Project 143. Disable its heavy mortars or neutralize its dedicated gunners to silence the battery.</description>
+    <description>A Ratkin Kingdom artillery position shelling Project 143 from afar. Disable its heavy mortars or eliminate the gunners to silence the threat.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Turrets</expandingIconTexture>
     <considerEnteringAsAttack>true</considerEnteringAsAttack>

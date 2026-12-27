@@ -10,7 +10,7 @@
   <SitePartDef>
     <defName>LastAutumn_DecoderBlueprintVault</defName>
     <label>Royal Academy protocol vault</label>
-    <description>An underground Royal Academy warehouse. Access the pulse lock on the south door, then search the northern archive for the energy tower decoder techprint. Automated turrets and traps still guard the aisles.</description>
+    <description>A heavily secured underground Royal Academy archive holding the blueprints for the energy tower decoder.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <considerEnteringAsAttack>false</considerEnteringAsAttack>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="LastAutumn_VaultBulkhead">
     <defName>LastAutumn_VaultDoor</defName>
     <label>encrypted vault door</label>
-    <description>An indestructible blast door with a built-in six-channel pulse lock. Select a colonist and right-click the door to authenticate. Three failed attempts trigger the alarm and expose the lock for cutting.</description>
+    <description>An indestructible heavy blast door secured by a pulse lock. Opening it requires pulse authentication; repeated failures trigger an alarm, forcing the lock to be cut open.</description>
     <thingClass>LastAutumn.Building_VaultDoor</thingClass>
     <graphicData>
       <texPath>Things/Building/Door/Autodoor_Mover</texPath>

@@ -55,7 +55,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_HandWarmerResearch</defName>
     <label>hand warmer</label>
-    <description>Craft single-use hand warmers at a crafting spot or machining table to help colonists endure bitter cold.</description>
+    <description>Formulate iron-powder oxidation packs to craft portable single-use hand warmers against bitter cold.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>

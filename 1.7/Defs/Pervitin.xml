@@ -3,7 +3,7 @@
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>LastAutumn_Pervitin</defName>
     <label>pervitin</label>
-    <description>A methamphetamine stimulant pressed into tablets—rumor says one man downed them and skied four hundred kilometers through a blizzard. It wards off cold, dulls pain, and lifts mood, and at heavy doses prevents deep-snow hypothermia, at the cost of clouded consciousness and psychite addiction risk.</description>
+    <description>A central nervous system stimulant pressed into tablets—rumor says one man took them and trekked four hundred kilometers through a blizzard. It wards off cold, dulls pain, and lifts mood; heavy doses even stave off deep-snow chill, though they cloud consciousness and carry risks of psychite addiction and overdose.</description>
     <descriptionHyperlinks>
       <HediffDef>LastAutumn_PervitinHigh</HediffDef>
       <HediffDef>PsychiteTolerance</HediffDef>
@@ -73,7 +73,7 @@
     <defName>LastAutumn_PervitinHigh</defName>
     <label>pervitin high</label>
     <labelNoun>a pervitin high</labelNoun>
-    <description>Active pervitin in the bloodstream, lifting mood, dulling pain, and warding off cold. Heavy doses prevent deep-snow hypothermia but impair consciousness.</description>
+    <description>Active pervitin in the bloodstream, sharpening energy, dulling pain, and warding off cold. Heavy doses protect against deep-snow hypothermia.</description>
     <hediffClass>Hediff_High</hediffClass>
     <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
     <scenarioCanAdd>true</scenarioCanAdd>

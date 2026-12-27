@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CasualtyTransferName>伤员转移</LastAutumn_CasualtyTransferName>
-  <LastAutumn_CasualtyTransferDescription>附近的 155 号工程发生了大规模工地事故，当地医疗设施已不堪重负。鼠族王国的皇家工程院正将部分伤员转运至周边殖民地，以分担救治压力。\n\n如果你接受任务，工程院会将 {0} 名鼠族伤员空投至你的殖民地。你需要照料他们 {1} 天，随后王国会派穿梭机接走全员。\n\n注意：任何一名伤员死亡都会导致任务失败。</LastAutumn_CasualtyTransferDescription>
-  <LastAutumn_CasualtyTransferArrivalLabel>155号工程伤员抵达</LastAutumn_CasualtyTransferArrivalLabel>
-  <LastAutumn_CasualtyTransferArrivalText>载有伤员的空投舱已抵达。请将伤员送往病床救治。</LastAutumn_CasualtyTransferArrivalText>
+  <LastAutumn_CasualtyTransferDescription>155 号工程发生工地事故，当地医疗设施不堪重负，皇家工程院正将部分伤员转运至周边站点。\n\n请接收并照料 {0} 名伤员 {1} 天，期满后将由穿梭机接走。</LastAutumn_CasualtyTransferDescription>
+  <LastAutumn_CasualtyTransferArrivalLabel>155 号工程伤员抵达</LastAutumn_CasualtyTransferArrivalLabel>
+  <LastAutumn_CasualtyTransferArrivalText>155 号工程的伤员已空投抵达。</LastAutumn_CasualtyTransferArrivalText>
   <LastAutumn_CasualtyTransferPickupLabel>接送伤员的穿梭机抵达</LastAutumn_CasualtyTransferPickupLabel>
-  <LastAutumn_CasualtyTransferPickupText>王国的穿梭机已抵达。请在三天内安排所有伤员登机，仍无法行走的人需要由殖民者抬上穿梭机。全员登机后，穿梭机就会起飞。</LastAutumn_CasualtyTransferPickupText>
+  <LastAutumn_CasualtyTransferPickupText>接送伤员的穿梭机已抵达，请在 3 天内安排全员登机。</LastAutumn_CasualtyTransferPickupText>
 </LanguageData>

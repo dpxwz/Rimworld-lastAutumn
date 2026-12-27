@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- 袭击信件 -->
-  <LastAutumn_SuicideAssaultLetterLabel>起义军袭击：主力推进与自爆步兵</LastAutumn_SuicideAssaultLetterLabel>
-  <LastAutumn_SuicideAssaultLetterText>一支包含 {0} 名常规与精锐战士的鼠族起义军主力部队正在逼近 143 号工程，同时有 {1} 名配发了柏飞丁与重型爆破背心的起义军自爆步兵从地图四周分散切入（本波共 {2} 人）！\n\n每名自爆步兵均为独立单人破墙小队，绝不溃逃，并会按各自独立的破墙路线逼近外墙、炮塔集群与防线缺口。\n\n战术警告：自爆步兵贴近目标、生命危急、倒地、阵亡或被强行剥离背心时均会 100% 引爆高爆破墙装药！请务必在远程将其拦截引爆在防线外围，切勿让其接近城墙、炮塔或殖民者。</LastAutumn_SuicideAssaultLetterText>
-  <LastAutumn_SuicideAssaultNoBombersLetterLabel>起义军袭击：常规步兵推进</LastAutumn_SuicideAssaultNoBombersLetterLabel>
-  <LastAutumn_SuicideAssaultNoBombersLetterText>一支包含 {0} 名战士的鼠族起义军部队正在向 143 号工程发起进攻。（本波点数不足或无合适分散入场点，未编入自爆步兵。）</LastAutumn_SuicideAssaultNoBombersLetterText>
+  <LastAutumn_SuicideAssaultLetterLabel>起义军袭击：主力与自爆步兵</LastAutumn_SuicideAssaultLetterLabel>
+  <LastAutumn_SuicideAssaultLetterText>起义军主力（{0} 人）正在逼近 143 号工程，另有 {1} 名自爆步兵从四周分散切入（共 {2} 人）。\n\n自爆步兵不会溃逃，会各自沿破墙路线逼近防线，且在贴近目标、倒地、阵亡或被卸除背心时均会引爆高爆破墙装药。</LastAutumn_SuicideAssaultLetterText>
+  <LastAutumn_SuicideAssaultNoBombersLetterLabel>起义军袭击：步兵推进</LastAutumn_SuicideAssaultNoBombersLetterLabel>
+  <LastAutumn_SuicideAssaultNoBombersLetterText>一支 {0} 人的鼠族起义军部队正在向 143 号工程发起进攻。</LastAutumn_SuicideAssaultNoBombersLetterText>
 
   <!-- 地图标注、警报与检查面板 -->
   <LastAutumn_SuicideBomberOverlayTag>自爆步兵</LastAutumn_SuicideBomberOverlayTag>
-  <LastAutumn_SuicideBomberPrimingTag>引爆倒计时！</LastAutumn_SuicideBomberPrimingTag>
-  <LastAutumn_SuicideBomberFuseMote>引爆！</LastAutumn_SuicideBomberFuseMote>
+  <LastAutumn_SuicideBomberPrimingTag>引爆中</LastAutumn_SuicideBomberPrimingTag>
+  <LastAutumn_SuicideBomberFuseMote>引爆</LastAutumn_SuicideBomberFuseMote>
   <LastAutumn_SuicideBomberAlertLabel>自爆步兵：{0} 名</LastAutumn_SuicideBomberAlertLabel>
-  <LastAutumn_SuicideBomberAlertExplanation>当前场上共有 {0} 名携带待爆装药的起义军自爆步兵正在从不同方向独立破墙逼近（爆炸半径 {1} 格，对墙体 2.5 倍破墙伤害）。\n\n自爆步兵永不溃逃，且在贴近目标、倒地、死亡或被卸除背心时均必定引爆一次。点击警报可依次定位场上的自爆步兵。</LastAutumn_SuicideBomberAlertExplanation>
-  <LastAutumn_SuicideBomberInspectPriming>自爆装药：引信已触发，即将引爆！</LastAutumn_SuicideBomberInspectPriming>
-  <LastAutumn_SuicideBomberInspectBreaching>破墙目标：{0}（接近目标或倒地/阵亡即引爆）</LastAutumn_SuicideBomberInspectBreaching>
-  <LastAutumn_SuicideBomberInspectAdvancing>突击状态：沿通道高速逼近敌方目标（永不溃逃）</LastAutumn_SuicideBomberInspectAdvancing>
-  <LastAutumn_SuicideVestArmedInspect>引爆装药：已武装（爆炸半径 {0} 格，破墙倍率 2.5×，不可安全卸载）</LastAutumn_SuicideVestArmedInspect>
+  <LastAutumn_SuicideBomberAlertExplanation>场上共有 {0} 名起义军自爆步兵正在多方向破墙逼近（爆炸半径 {1} 格，对墙体破坏力极强）。永不溃逃，贴近目标、倒地、死亡或被卸除背心时均会引爆。点击可定位。</LastAutumn_SuicideBomberAlertExplanation>
+  <LastAutumn_SuicideBomberInspectPriming>自爆装药：引信已触发</LastAutumn_SuicideBomberInspectPriming>
+  <LastAutumn_SuicideBomberInspectBreaching>破墙目标：{0}</LastAutumn_SuicideBomberInspectBreaching>
+  <LastAutumn_SuicideBomberInspectAdvancing>突击中（永不溃逃）</LastAutumn_SuicideBomberInspectAdvancing>
+  <LastAutumn_SuicideVestArmedInspect>引爆装药：已武装（半径 {0} 格，对墙体高伤，不可安全卸除）</LastAutumn_SuicideVestArmedInspect>
   <LastAutumn_SuicideVestSpentInspect>引爆装药：已引爆</LastAutumn_SuicideVestSpentInspect>
-  <LastAutumn_SuicideHediffArmedTip>待爆装药：爆炸半径 {0} 格，贴近目标/倒地/死亡/卸载必爆。</LastAutumn_SuicideHediffArmedTip>
-  <LastAutumn_SuicideHediffPrimingTip>引信已触发！0.4 秒后剧烈爆炸！</LastAutumn_SuicideHediffPrimingTip>
+  <LastAutumn_SuicideHediffArmedTip>待爆装药（半径 {0} 格）：贴近目标、倒地、死亡或卸除背心时引爆。</LastAutumn_SuicideHediffArmedTip>
+  <LastAutumn_SuicideHediffPrimingTip>引信已触发，即将引爆。</LastAutumn_SuicideHediffPrimingTip>
   <LastAutumn_SuicideHediffDetonatedTip>装药已引爆。</LastAutumn_SuicideHediffDetonatedTip>
 
   <!-- 触发失败提示 -->

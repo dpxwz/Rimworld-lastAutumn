@@ -1,68 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_BeaconDeliveryMapRequired>请切换到放置了轨道贸易信标与待提交物资的地图。</LastAutumn_BeaconDeliveryMapRequired>
+  <LastAutumn_BeaconDeliveryMapRequired>请切换到设有轨道贸易信标的地图。</LastAutumn_BeaconDeliveryMapRequired>
 
   <!-- 1. 邻近工地劳保征调（防寒衣物） -->
   <LastAutumn_WinterGearRequisitionName>邻近工地劳保征调</LastAutumn_WinterGearRequisitionName>
-  <LastAutumn_WinterGearRequisitionDescription>隔壁 142 号工地的气温骤降导致工人过冬衣物严重短缺，皇家工程院后勤处正向周边站点紧急摊派防寒衣物配额。\n\n如果你接受任务，请在 {2} 天内将共计 {1} 件{0}放入已通电的轨道贸易信标范围内提交给鼠族王国，材质与品质不限。\n\n注意：沾染死人气息的衣物无法通过验收。</LastAutumn_WinterGearRequisitionDescription>
+  <LastAutumn_WinterGearRequisitionDescription>隔壁 142 号工地气温骤降，工人急缺御寒衣物，皇家工程院后勤处正向周边站点紧急摊派配额。\n\n请在 {2} 天内通过轨道贸易信标提交 {1} 件{0}（不收死人衣物）。</LastAutumn_WinterGearRequisitionDescription>
   <LastAutumn_WinterGearRequisitionSubmit>提交{0}（还需 {1} 件）</LastAutumn_WinterGearRequisitionSubmit>
-  <LastAutumn_WinterGearRequisitionInsufficient>已通电的轨道贸易信标范围内可用的{0}不足（{1}/{2}，不含死人衣物）。</LastAutumn_WinterGearRequisitionInsufficient>
+  <LastAutumn_WinterGearRequisitionInsufficient>信标范围内可用{0}不足（{1}/{2}）。</LastAutumn_WinterGearRequisitionInsufficient>
 
   <!-- 2. 燃料热值抽样 -->
   <LastAutumn_FuelCalorificSamplingName>燃料热值抽样</LastAutumn_FuelCalorificSamplingName>
-  <LastAutumn_FuelCalorificSamplingDescription>鼠族王国工部发来紧急公函，声称要化验荒土木材的燃烧热值——尽管从交货地址来看，大概率只是王都某位老爷的官邸缺壁炉柴了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 单位原木放入已通电的轨道贸易信标范围内提交给鼠族王国。</LastAutumn_FuelCalorificSamplingDescription>
+  <LastAutumn_FuelCalorificSamplingDescription>鼠族王国工部发来紧急公函，声称要化验荒土木材的燃烧热值——尽管从交货地址来看，大概率只是王都某位老爷的官邸缺壁炉柴了。\n\n请在 {1} 天内通过轨道贸易信标提交 {0} 单位原木。</LastAutumn_FuelCalorificSamplingDescription>
   <LastAutumn_FuelCalorificSamplingSubmit>提交原木（还需 {1} 单位）</LastAutumn_FuelCalorificSamplingSubmit>
-  <LastAutumn_FuelCalorificSamplingInsufficient>已通电的轨道贸易信标范围内原木不足（{1}/{2}）。</LastAutumn_FuelCalorificSamplingInsufficient>
+  <LastAutumn_FuelCalorificSamplingInsufficient>信标范围内原木不足（{1}/{2}）。</LastAutumn_FuelCalorificSamplingInsufficient>
 
   <!-- 3. 后勤口粮留样 -->
   <LastAutumn_RationSamplingName>后勤口粮留样</LastAutumn_RationSamplingName>
-  <LastAutumn_RationSamplingDescription>皇家工程院后勤审计组正在核查荒土各工程点的伙食标准，要求你上缴一批“工地日常口粮样本”——至于它们最终进了化验室还是审计员的午饭盘，就不必深究了。\n\n如果你接受任务，请在 {1} 天内将共计 {0} 份简单食物放入已通电的轨道贸易信标范围内提交给鼠族王国。\n\n注意：已变质腐烂的食物无法通过验收。</LastAutumn_RationSamplingDescription>
+  <LastAutumn_RationSamplingDescription>皇家工程院后勤审计组正在核查荒土各工程点的伙食标准，要求你上缴一批“工地日常口粮样本”——至于它们最终进了化验室还是审计员的午饭盘，就不必深究了。\n\n请在 {1} 天内通过轨道贸易信标提交 {0} 份简单食物。</LastAutumn_RationSamplingDescription>
   <LastAutumn_RationSamplingSubmit>提交简单食物（还需 {1} 份）</LastAutumn_RationSamplingSubmit>
-  <LastAutumn_RationSamplingInsufficient>已通电的轨道贸易信标范围内新鲜的简单食物不足（{1}/{2}）。</LastAutumn_RationSamplingInsufficient>
+  <LastAutumn_RationSamplingInsufficient>信标范围内简单食物不足（{1}/{2}）。</LastAutumn_RationSamplingInsufficient>
 
   <!-- 4. 隔壁工地借调人手 -->
   <LastAutumn_SiteLaborSupportName>隔壁工地借调人手</LastAutumn_SiteLaborSupportName>
   <LastAutumn_SiteLaborSupportIncidentCrane>蒸汽吊机在寒风中彻底卡死，施工进度被迫停摆</LastAutumn_SiteLaborSupportIncidentCrane>
   <LastAutumn_SiteLaborSupportIncidentLedger>工程支架返工且施工账本始终算不平，现场乱作一团</LastAutumn_SiteLaborSupportIncidentLedger>
-  <LastAutumn_SiteLaborSupportDescription>附近的 {0} 号工地突发状况：{1}。皇家工程院决定从周边站点临时抽调人手，前往协助抢修与善后。\n\n如果你接受任务，鼠族王国很快会派来一艘穿梭机。你可以自行决定送出多少名健康成年殖民者（至少 1 名），他们将在 {2} 天后返回你的殖民地。\n\n殖民者顺利返回后，除常规报酬外，鼠族王国还将根据外派人员的建造技能发放额外王国贡献。</LastAutumn_SiteLaborSupportDescription>
-  <LastAutumn_SiteLaborSupportShuttleLabel>借调人手的穿梭机抵达</LastAutumn_SiteLaborSupportShuttleLabel>
-  <LastAutumn_SiteLaborSupportShuttleText>鼠族王国派来接送支援人员的穿梭机已着陆。请安排前往 {0} 号工地的健康成年殖民者登机（至少 1 名），他们将在 {1} 天后返回。</LastAutumn_SiteLaborSupportShuttleText>
-  <LastAutumn_SiteLaborSupportReturnLabel>外派支援人员返回</LastAutumn_SiteLaborSupportReturnLabel>
-  <LastAutumn_SiteLaborSupportReturnText>{PAWNS} 已顺利完成在 {0} 号工地的支援任务，并由鼠族王国送回你的殖民地。</LastAutumn_SiteLaborSupportReturnText>
-  <LastAutumn_SiteLaborSupportPendingContribution>已外派人员建造等级总和：{0}（返回后将获得王国贡献 +{1}）</LastAutumn_SiteLaborSupportPendingContribution>
+  <LastAutumn_SiteLaborSupportDescription>附近的 {0} 号工地突发状况：{1}。皇家工程院决定从周边站点临时抽调人手协助抢修。\n\n接受任务后王国会派来穿梭机。请派出至少 1 名健康成年殖民者，他们将在 {2} 天后返回；届时将根据外派人员的建造技能发放额外王国贡献。</LastAutumn_SiteLaborSupportDescription>
+  <LastAutumn_SiteLaborSupportShuttleLabel>借调穿梭机抵达</LastAutumn_SiteLaborSupportShuttleLabel>
+  <LastAutumn_SiteLaborSupportShuttleText>前往 {0} 号工地的借调穿梭机已着陆，请安排至少 1 名健康成年殖民者登机，他们将在 {1} 天后返回。</LastAutumn_SiteLaborSupportShuttleText>
+  <LastAutumn_SiteLaborSupportReturnLabel>外派人员返回</LastAutumn_SiteLaborSupportReturnLabel>
+  <LastAutumn_SiteLaborSupportReturnText>{PAWNS} 已完成 {0} 号工地的支援任务并返回。</LastAutumn_SiteLaborSupportReturnText>
+  <LastAutumn_SiteLaborSupportPendingContribution>外派建造等级总计：{0}（返回后王国贡献 +{1}）</LastAutumn_SiteLaborSupportPendingContribution>
   <LastAutumn_SiteLaborContributionRewardFormula>额外王国贡献（随外派人员建造技能提高）</LastAutumn_SiteLaborContributionRewardFormula>
 
   <!-- 5. 形式主义安全巡视员 -->
   <LastAutumn_SafetyInspectorName>形式主义安全巡视员</LastAutumn_SafetyInspectorName>
-  <LastAutumn_SafetyInspectorDescription>皇家工程院决定向 143 号工程派驻一名安全巡视员——{0}，进行为期 {1} 天的“施工安全督导”，实则只是来你营地里吃喝睡觉、盖章交差。\n\n如果你接受任务，{0} 将乘坐空投舱抵达殖民地。你需要照料好这名巡视员的起居，{1} 天后鼠族王国会派穿梭机接走。\n\n注意：{0} 不会从事任何工作；若其在停留期间死亡、失踪，或心情长时间过于低落，任务将会失败。</LastAutumn_SafetyInspectorDescription>
+  <LastAutumn_SafetyInspectorDescription>皇家工程院决定向 143 号工程派驻安全巡视员 {0}，进行为期 {1} 天的“施工安全督导”——实则只是来营地吃喝睡觉、盖章交差。\n\n{0} 不从事任何工作，需在其停留的 {1} 天内保障安全并维持心情稳定，期满后由穿梭机接走。</LastAutumn_SafetyInspectorDescription>
   <LastAutumn_SafetyInspectorArrivalLabel>安全巡视员抵达</LastAutumn_SafetyInspectorArrivalLabel>
-  <LastAutumn_SafetyInspectorArrivalText>皇家工程院的安全巡视员 {0} 已抵达你的殖民地。请在接下来 {1} 天内保障其安全与基本舒适，并维持其心情稳定，直至接送穿梭机抵达。</LastAutumn_SafetyInspectorArrivalText>
+  <LastAutumn_SafetyInspectorArrivalText>安全巡视员 {0} 已抵达殖民地，将在 {1} 天后由穿梭机接走。</LastAutumn_SafetyInspectorArrivalText>
   <LastAutumn_SafetyInspectorPickupLabel>接送巡视员的穿梭机抵达</LastAutumn_SafetyInspectorPickupLabel>
-  <LastAutumn_SafetyInspectorPickupText>鼠族王国的穿梭机已抵达。请在三天内安排巡视员 {0} 登机，登机后穿梭机将立即起飞。</LastAutumn_SafetyInspectorPickupText>
+  <LastAutumn_SafetyInspectorPickupText>接送巡视员 {0} 的穿梭机已抵达，请在 3 天内安排登机。</LastAutumn_SafetyInspectorPickupText>
   <LastAutumn_SafetyInspectorMoodFailLabel>巡视员心情过低：{0}</LastAutumn_SafetyInspectorMoodFailLabel>
-  <LastAutumn_SafetyInspectorMoodFailText>巡视员 {0} 因心情长时间过于低落而愤怒地中止了视察，并准备自行离开。任务已经失败。</LastAutumn_SafetyInspectorMoodFailText>
+  <LastAutumn_SafetyInspectorMoodFailText>巡视员 {0} 因心情持续低落中止视察并决定离开，任务失败。</LastAutumn_SafetyInspectorMoodFailText>
 
   <!-- 6. 工程院实习生“镀金” -->
   <LastAutumn_AcademyInternsName>工程院实习生“镀金”</LastAutumn_AcademyInternsName>
-  <LastAutumn_AcademyInternsDescription>一批刚从王都工程院毕业的实习生需要一份“荒土一线挂职履历”才能转正，皇家工程院顺水推舟把这 {0} 名年轻人塞到你的工地待上 {1} 天。\n\n如果你接受任务，{0} 名鼠族实习生将乘坐空投舱抵达你的殖民地。他们缺乏一线技能，但可以帮忙搬运、清扫或做些基础杂务，{1} 天后鼠族王国会派穿梭机接走全员。\n\n注意：任何一名实习生死亡、被捕或失踪都会导致任务失败。</LastAutumn_AcademyInternsDescription>
+  <LastAutumn_AcademyInternsDescription>一批刚毕业的王都实习生需要“荒土一线挂职履历”才能转正，皇家工程院顺水推舟把这 {0} 名年轻人塞到了你的工地。\n\n他们可协助处理基础杂务，请照料全员 {1} 天，等待穿梭机接走。</LastAutumn_AcademyInternsDescription>
   <LastAutumn_AcademyInternsArrivalLabel>工程院实习生抵达</LastAutumn_AcademyInternsArrivalLabel>
-  <LastAutumn_AcademyInternsArrivalText>{0} 名工程院实习生已抵达你的殖民地。你可以安排他们从事基础杂活，但务必保证他们在接下来 {1} 天内平安无事。</LastAutumn_AcademyInternsArrivalText>
+  <LastAutumn_AcademyInternsArrivalText>{0} 名工程院实习生已抵达殖民地，将在 {1} 天后由穿梭机接走。</LastAutumn_AcademyInternsArrivalText>
   <LastAutumn_AcademyInternsPickupLabel>接送实习生的穿梭机抵达</LastAutumn_AcademyInternsPickupLabel>
-  <LastAutumn_AcademyInternsPickupText>鼠族王国的穿梭机已抵达。请在三天内安排所有实习生登机，全员登机后穿梭机将立即起飞。</LastAutumn_AcademyInternsPickupText>
+  <LastAutumn_AcademyInternsPickupText>接送实习生的穿梭机已抵达，请在 3 天内安排全员登机。</LastAutumn_AcademyInternsPickupText>
 
   <!-- 7. 暴雪滞留驮兽寄养 -->
   <LastAutumn_StrandedPackAnimalsName>暴雪滞留驮兽寄养</LastAutumn_StrandedPackAnimalsName>
-  <LastAutumn_StrandedPackAnimalsDescription>鼠族王室物流队的一支补给车队因暴雪改道，随行的 {0} 只{1}在风雪中突发麻痹症，无法继续行军。工程院后勤处请求你暂时照料它们 {2} 天，随后会派穿梭机接走。\n\n如果你接受任务，{0} 只{1}将被空投送至你的殖民地。它们正患有麻痹症、无法自行行动，必须被安置在床位上由殖民者照料喂食，期限后送上接应穿梭机。\n\n注意：任何一只驮兽死亡、逃跑或失踪都会导致任务失败。</LastAutumn_StrandedPackAnimalsDescription>
+  <LastAutumn_StrandedPackAnimalsDescription>王室物流队的一支补给车队因暴雪改道，随行的 {0} 只{1}突发麻痹症，无法继续行军。\n\n工程院后勤处委托你照料它们 {2} 天，期满后将派穿梭机接走。</LastAutumn_StrandedPackAnimalsDescription>
   <LastAutumn_StrandedPackAnimalsArrivalLabel>滞留驮兽抵达</LastAutumn_StrandedPackAnimalsArrivalLabel>
-  <LastAutumn_StrandedPackAnimalsArrivalText>王室物流队托付照料的 {0} 只{1}已抵达你的殖民地。它们正患有麻痹症、无法自行行动，请尽快将其安置到床位上，并在接下来 {2} 天内妥善喂养看管，等待穿梭机前来接走。</LastAutumn_StrandedPackAnimalsArrivalText>
+  <LastAutumn_StrandedPackAnimalsArrivalText>王室物流队托付的 {0} 只{1}已抵达殖民地，请在接下来 {2} 天内妥善照料，等待穿梭机接走。</LastAutumn_StrandedPackAnimalsArrivalText>
   <LastAutumn_StrandedPackAnimalsPickupLabel>接送驮兽的穿梭机抵达</LastAutumn_StrandedPackAnimalsPickupLabel>
-  <LastAutumn_StrandedPackAnimalsPickupText>鼠族王国的穿梭机已抵达。请在三天内安排殖民者将所有{0}搬运或装载上穿梭机，全员登机后穿梭机将立即起飞。</LastAutumn_StrandedPackAnimalsPickupText>
+  <LastAutumn_StrandedPackAnimalsPickupText>接送{0}的穿梭机已抵达，请在 3 天内将全部{0}送上穿梭机。</LastAutumn_StrandedPackAnimalsPickupText>
 
   <!-- 8. 面子工程纪念碑 -->
   <LastAutumn_PropagandaMonumentName>面子工程纪念碑</LastAutumn_PropagandaMonumentName>
-  <LastAutumn_PropagandaMonumentDescription>鼠族王国宣传部突然下达指令，要求在所谓的“皇家寒地农业试验场”竖立一座歌颂王国伟大开拓精神的纪念碑，以便派摄影师前来拍摄宣传照、安抚王都民心。\n\n如果你接受任务，王国会空投送来纪念碑标记以及无法自行制造的装饰构件。该小型纪念碑尺寸为 {0}，预计需要以下材料（总价值约 {1}）：\n\n{2}\n\n你必须在接受任务后的 {3} 天内按蓝图完工，建成后即可领取奖励。</LastAutumn_PropagandaMonumentDescription>
+  <LastAutumn_PropagandaMonumentDescription>鼠族王国宣传部突然下达指令，要求在“皇家寒地农业试验场”竖立一座歌颂王国开拓精神的纪念碑，方便摄影师拍宣传照安抚王都民心。\n\n纪念碑尺寸为 {0}，预计需以下材料（总价值约 {1}）：\n\n{2}\n\n请在 {3} 天内按空投的蓝图标记完工。</LastAutumn_PropagandaMonumentDescription>
   <LastAutumn_PropagandaMonumentMarkerCopyLabel>新的纪念碑标记已送达</LastAutumn_PropagandaMonumentMarkerCopyLabel>
-  <LastAutumn_PropagandaMonumentMarkerCopyText>由于之前的纪念碑标记被毁，鼠族王国已重新空投了一份备份蓝图标记。</LastAutumn_PropagandaMonumentMarkerCopyText>
+  <LastAutumn_PropagandaMonumentMarkerCopyText>原纪念碑标记已毁，鼠族王国重新空投了一份备份标记。</LastAutumn_PropagandaMonumentMarkerCopyText>
   <LastAutumn_PropagandaMonumentTimeoutLabel>纪念碑工期已过</LastAutumn_PropagandaMonumentTimeoutLabel>
-  <LastAutumn_PropagandaMonumentTimeoutText>你未能在规定期限内建成宣传部要求的纪念碑，任务已经失败。</LastAutumn_PropagandaMonumentTimeoutText>
+  <LastAutumn_PropagandaMonumentTimeoutText>未能在期限内建成纪念碑，任务失败。</LastAutumn_PropagandaMonumentTimeoutText>
 </LanguageData>

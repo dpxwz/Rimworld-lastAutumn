@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_ResearchManualNoActiveProject>No active research project.</LastAutumn_ResearchManualNoActiveProject>
-  <LastAutumn_ResearchManualAddedProgress>Used research manual: added {1} research progress to {0}.</LastAutumn_ResearchManualAddedProgress>
-  <LastAutumn_ResearchManualFinishedProject>Used research manual: {0} research is now complete.</LastAutumn_ResearchManualFinishedProject>
+  <LastAutumn_ResearchManualAddedProgress>Research manual added {1} progress to {0}.</LastAutumn_ResearchManualAddedProgress>
+  <LastAutumn_ResearchManualFinishedProject>Research manual completed {0}.</LastAutumn_ResearchManualFinishedProject>
 </LanguageData>

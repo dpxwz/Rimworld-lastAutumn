@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_SupplyCratePickLock>Pick lock</LastAutumn_SupplyCratePickLock>
-  <LastAutumn_SupplyCrateMissingLockpick>Pick lock: colonist is not carrying a lockpick</LastAutumn_SupplyCrateMissingLockpick>
+  <LastAutumn_SupplyCrateMissingLockpick>Pick lock (needs lockpick)</LastAutumn_SupplyCrateMissingLockpick>
   <LastAutumn_SupplyCrateOpen>Open supply crate</LastAutumn_SupplyCrateOpen>
   <LastAutumn_SupplyCrateClose>Close supply crate</LastAutumn_SupplyCrateClose>
   <LastAutumn_SupplyCrateState_ClosedLocked>State: Closed (locked)</LastAutumn_SupplyCrateState_ClosedLocked>

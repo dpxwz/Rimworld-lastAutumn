@@ -45,48 +45,48 @@
   <LastAutumn_Tier2>普通</LastAutumn_Tier2>
   <LastAutumn_Tier5>加密</LastAutumn_Tier5>
   <LastAutumn_Tier7>绝密</LastAutumn_Tier7>
-  <LastAutumn_NewSignal>起义军电台发现{0}。请在 24 小时内完成录波。</LastAutumn_NewSignal>
+  <LastAutumn_NewSignal>截获新信号：{0}（24 小时内有效）。</LastAutumn_NewSignal>
   <LastAutumn_Overview>监听总览</LastAutumn_Overview>
   <LastAutumn_Desk0>活跃信号</LastAutumn_Desk0>
   <LastAutumn_Desk1>待破译</LastAutumn_Desk1>
   <LastAutumn_Desk2>情报档案</LastAutumn_Desk2>
   <LastAutumn_Desk3>电码对照表</LastAutumn_Desk3>
-  <LastAutumn_Empty0>频段安静。发现通信时电台会发出提示。</LastAutumn_Empty0>
-  <LastAutumn_Empty1>暂无录波。请先监听活跃信号。</LastAutumn_Empty1>
-  <LastAutumn_Empty2>还原的报文将在此长期保存。</LastAutumn_Empty2>
+  <LastAutumn_Empty0>暂无活跃信号。</LastAutumn_Empty0>
+  <LastAutumn_Empty1>暂无待破译录波。</LastAutumn_Empty1>
+  <LastAutumn_Empty2>暂无已归档报文。</LastAutumn_Empty2>
   <LastAutumn_Open0>开始监听</LastAutumn_Open0>
   <LastAutumn_Open1>继续破译</LastAutumn_Open1>
   <LastAutumn_Open2>查看档案</LastAutumn_Open2>
   <LastAutumn_Left>剩余 </LastAutumn_Left>
   <LastAutumn_Drop>丢弃</LastAutumn_Drop>
   <LastAutumn_Full>录波已满</LastAutumn_Full>
-  <LastAutumn_ConfirmDrop>永久丢弃这份录波及其破译进度？</LastAutumn_ConfirmDrop>
+  <LastAutumn_ConfirmDrop>确定永久丢弃此录波？</LastAutumn_ConfirmDrop>
   <LastAutumn_ReportTitle>已确认情报</LastAutumn_ReportTitle>
-  <LastAutumn_BookHelp>仅列出已确认的对应关系。阅读缴获文件、完成中继任务或拓印王国文书可补全旧档案。</LastAutumn_BookHelp>
-  <LastAutumn_Brief5>同周期督军报文共用转轮序与 4 位初始轮位。先选定锚点组，从右侧电码本选词并切换 6 种转轮序试译；绿色为已确认词条，琥珀色为合法待查词条，红色为乱码。</LastAutumn_Brief5>
-  <LastAutumn_Brief7>两份绝密突发报违规复用同一页随机密钥垫。选中任意槽位并点选右侧词条拖尺反推，同列 A/B 均为合法码（绿或琥珀）即唯一锁定该列密钥垫。</LastAutumn_Brief7>
+  <LastAutumn_BookHelp>缴获文件、中继记录与拓印附页可扩充电码本并补全旧档案。</LastAutumn_BookHelp>
+  <LastAutumn_Brief5>同周期报文共用转轮序与 4 位初始轮位。选组填词并切换转轮序试译。</LastAutumn_Brief5>
+  <LastAutumn_Brief7>A、B 两报复用同一密钥垫。每列独立填词反推，双侧皆合法即锁定该列。</LastAutumn_Brief7>
   <LastAutumn_Badge5>步进三转轮机</LastAutumn_Badge5>
   <LastAutumn_Badge7>维诺那同钥相消</LastAutumn_Badge7>
-  <LastAutumn_StepA>步骤 A · 转轮序与 Crib 反推</LastAutumn_StepA>
-  <LastAutumn_StepB>步骤 B · 锁定本周期初始轮位</LastAutumn_StepB>
+  <LastAutumn_StepA>步骤 A · 转轮序反推</LastAutumn_StepA>
+  <LastAutumn_StepB>步骤 B · 初始轮位</LastAutumn_StepB>
   <LastAutumn_Sweep>炸弹机排除轮序（{0} 情报）</LastAutumn_Sweep>
-  <LastAutumn_Swept>炸弹机已完成：已排除 4 个错误转轮序。</LastAutumn_Swept>
+  <LastAutumn_Swept>已排除 4 个错误轮序。</LastAutumn_Swept>
   <LastAutumn_Submit5>提交周期密钥并归档</LastAutumn_Submit5>
   <LastAutumn_Submit7>校验并归档双密电</LastAutumn_Submit7>
-  <LastAutumn_Hint7>内务通讯分析 · 第 {0} 列 {1} 报提及「{2}」或「{3}」之一。</LastAutumn_Hint7>
-  <LastAutumn_Wrong5>周期密钥校验失败，请复核转轮序与 4 位初始轮位。</LastAutumn_Wrong5>
-  <LastAutumn_Wrong7>双密电校验失败，请确认全部 5 列均已双合法锁定。</LastAutumn_Wrong7>
+  <LastAutumn_Hint7>分析线索 · 第 {0} 列 {1} 报为「{2}」或「{3}」。</LastAutumn_Hint7>
+  <LastAutumn_Wrong5>校验失败：转轮序或初始轮位有误。</LastAutumn_Wrong5>
+  <LastAutumn_Wrong7>校验失败：尚有未锁定列。</LastAutumn_Wrong7>
   <LastAutumn_PickCode>选择已知词条</LastAutumn_PickCode>
   <LastAutumn_ReviewHint>重看线索</LastAutumn_ReviewHint>
-  <LastAutumn_Incomplete>请先输入完整的四位数字。</LastAutumn_Incomplete>
-  <LastAutumn_DispatchForm>调度单残页 · 第 {0} 组为调度栏。可能记录发车、集结、交接、待命或立即执行。</LastAutumn_DispatchForm>
-  <LastAutumn_NightShift>值班簿上只剩两种安排，黎明集结或午夜交接。</LastAutumn_NightShift>
-  <LastAutumn_DayShift>值班簿排除了黎明集结和午夜交接。</LastAutumn_DayShift>
+  <LastAutumn_Incomplete>请输入 4 位数字。</LastAutumn_Incomplete>
+  <LastAutumn_DispatchForm>残页 · 第 {0} 组为调度指令（发车/集结/交接/待命/立即执行）。</LastAutumn_DispatchForm>
+  <LastAutumn_NightShift>值班簿：仅限黎明集结或午夜交接。</LastAutumn_NightShift>
+  <LastAutumn_DayShift>值班簿：排除黎明集结与午夜交接。</LastAutumn_DayShift>
   <LastAutumn_ReadFull>全部可读 {0}/{1}</LastAutumn_ReadFull>
   <LastAutumn_ReadPart>部分可读 {0}/{1}</LastAutumn_ReadPart>
   <LastAutumn_Unconfirmed>主题待查</LastAutumn_Unconfirmed>
   <LastAutumn_Confirmed>{0}  ·  地点 {1}  ·  调度 {2}</LastAutumn_Confirmed>
-  <LastAutumn_ReportNote>横线表示暂无对应记录。取得新资料后，档案将自动更新并补发情报差额。</LastAutumn_ReportNote>
+  <LastAutumn_ReportNote>缺项将在获取新电码后自动补全并补发情报。</LastAutumn_ReportNote>
   <LastAutumn_RewardCap>至多 {0} 情报</LastAutumn_RewardCap>
   <LastAutumn_Manifest>调度回执 #{0} · 线路经停 {1}。</LastAutumn_Manifest>
   <LastAutumn_SourceInitial>起义军初始资料</LastAutumn_SourceInitial>
@@ -99,17 +99,17 @@
   <LastAutumn_SourceRelay>盲区中继站记录</LastAutumn_SourceRelay>
   <LastAutumn_SourceStamp>{0} · {1}前</LastAutumn_SourceStamp>
   <LastAutumn_NextAppendix>下批文书将在 {0} 后送达</LastAutumn_NextAppendix>
-  <LastAutumn_NewEvidence>{0}确认了以下电码 · {1}</LastAutumn_NewEvidence>
-  <LastAutumn_Reinterpreted>。已更新 {0} 份旧档案，补发 {1} 点情报。</LastAutumn_Reinterpreted>
+  <LastAutumn_NewEvidence>{0} · 确认电码：{1}</LastAutumn_NewEvidence>
+  <LastAutumn_Reinterpreted>。已更新 {0} 份档案，补发 {1} 情报。</LastAutumn_Reinterpreted>
   <LastAutumn_ManifestSchedule>调度回执 #{0} · 值班记录为 {1}。</LastAutumn_ManifestSchedule>
-  <LastAutumn_SourceHelp>悬停查看来源和取得时间。</LastAutumn_SourceHelp>
-  <LastAutumn_RouteForm>线路单残页 · 第 {0} 组为经停地点。候选包括车站、仓库、码头、哨所和野外地段。</LastAutumn_RouteForm>
-  <LastAutumn_RouteStation>运输员记得交接点在转运站、气象站、北部仓库或军用码头。</LastAutumn_RouteStation>
-  <LastAutumn_RouteField>运输员记得途经南线高架、北坡盲区、西部山口或前沿哨所。</LastAutumn_RouteField>
+  <LastAutumn_SourceHelp>悬停查看来源。</LastAutumn_SourceHelp>
+  <LastAutumn_RouteForm>残页 · 第 {0} 组为经停地点（车站/仓库/码头/哨所/野外）。</LastAutumn_RouteForm>
+  <LastAutumn_RouteStation>交接点：转运站、气象站、北部仓库或军用码头。</LastAutumn_RouteStation>
+  <LastAutumn_RouteField>途经点：南线高架、北坡盲区、西部山口或前沿哨所。</LastAutumn_RouteField>
   <LastAutumn_Unidentified>未识别信号 #{0}</LastAutumn_Unidentified>
   <LastAutumn_RecordedBlocks>已保存 {0}/5 段</LastAutumn_RecordedBlocks>
   <LastAutumn_SearchPeaks>寻找载波峰，试切解调模式</LastAutumn_SearchPeaks>
-  <LastAutumn_ReceptionHelp>点选频谱峰值，微调频率并切换模式。锁定后自动录波。失锁只影响未录完的一段。公开广播和干扰不会计入进度。</LastAutumn_ReceptionHelp>
+  <LastAutumn_ReceptionHelp>失锁仅中断当前未录完分段；公开广播与干扰不计进度。</LastAutumn_ReceptionHelp>
   <LastAutumn_DemodStream>实时接收</LastAutumn_DemodStream>
   <LastAutumn_CivilStation0>公开气象广播</LastAutumn_CivilStation0>
   <LastAutumn_CivilStation1>铁路调度广播</LastAutumn_CivilStation1>
@@ -122,17 +122,17 @@
   <LastAutumn_CivilTraffic5>港务处 · 破冰船已出港</LastAutumn_CivilTraffic5>
   <LastAutumn_Interference0>宽频噪声</LastAutumn_Interference0>
   <LastAutumn_Interference1>脉冲干扰</LastAutumn_Interference1>
-  <LastAutumn_WatchStatus>电台持续守听，发现新信号时会通知你。</LastAutumn_WatchStatus>
+  <LastAutumn_WatchStatus>持续守听中</LastAutumn_WatchStatus>
   <LastAutumn_Newer>较新</LastAutumn_Newer>
   <LastAutumn_Older>较早</LastAutumn_Older>
   <LastAutumn_FreeHint>首次查阅免费</LastAutumn_FreeHint>
-  <LastAutumn_NoIntel>情报点不足，未扣费。</LastAutumn_NoIntel>
-  <LastAutumn_Research>委托查证一条电码（{0} 情报）</LastAutumn_Research>
-  <LastAutumn_ResearchHelp>请起义军档案员查证本报文中的一条缺失记录，优先核实主题。确认结果会同步到所有相关档案。</LastAutumn_ResearchHelp>
-  <LastAutumn_SourceResearch>起义军档案员回函</LastAutumn_SourceResearch>
-  <LastAutumn_FileUpdated>回函已收录，相关档案已更新。</LastAutumn_FileUpdated>
+  <LastAutumn_NoIntel>情报不足。</LastAutumn_NoIntel>
+  <LastAutumn_Research>查证缺失电码（{0} 情报）</LastAutumn_Research>
+  <LastAutumn_ResearchHelp>查证本报一条缺失电码（优先主题），结果同步至所有档案。</LastAutumn_ResearchHelp>
+  <LastAutumn_SourceResearch>档案员回函</LastAutumn_SourceResearch>
+  <LastAutumn_FileUpdated>查证完成，相关档案已更新。</LastAutumn_FileUpdated>
   <LastAutumn_CodebookValidUnknown>待查 · {0}</LastAutumn_CodebookValidUnknown>
-  <LastAutumn_CodebookDesc7>点选已确认词条，立即试填到左侧高亮槽位并自动反推对侧。</LastAutumn_CodebookDesc7>
+  <LastAutumn_CodebookDesc7>点选词条试填当前槽位，自动反推对侧。</LastAutumn_CodebookDesc7>
   <LastAutumn_CodeFilter0>全部</LastAutumn_CodeFilter0>
   <LastAutumn_CodeFilter1>呼号/密级</LastAutumn_CodeFilter1>
   <LastAutumn_CodeFilter2>地点/方位</LastAutumn_CodeFilter2>
@@ -149,36 +149,36 @@
   <LastAutumn_Ch05GroupBait>组 #{0} ★放饵</LastAutumn_Ch05GroupBait>
   <LastAutumn_Ch05PeerHeader>同周期参照 (#{0})</LastAutumn_Ch05PeerHeader>
   <LastAutumn_Ch05PeerSwitch>切换 {0}/{1}</LastAutumn_Ch05PeerSwitch>
-  <LastAutumn_Ch05NoPeerHint>当前周期 #{0} 仅有 1 份督军录波。等待下条同周期信号可自动联审，或经王国电台「后勤与文书」放饵试探。</LastAutumn_Ch05NoPeerHint>
-  <LastAutumn_Ch05RotorEliminated>已由炸弹机排除</LastAutumn_Ch05RotorEliminated>
-  <LastAutumn_Ch05DerivedBaseKey>派生轮位</LastAutumn_Ch05DerivedBaseKey>
-  <LastAutumn_Ch05SweepDone>炸弹机已完成：已排除 4 个错误轮序</LastAutumn_Ch05SweepDone>
-  <LastAutumn_Ch05StepBDesc>切换转轮序会自动同步派生轮位，也可手动输入 4 位初始轮位。</LastAutumn_Ch05StepBDesc>
-  <LastAutumn_Ch05TrialSummary>当前试译：已确认 {0}/5 · 待查 {1}/5 · 乱码 {2}/5</LastAutumn_Ch05TrialSummary>
-  <LastAutumn_Ch05TrialAwaiting>请选定锚点组并从右侧点选词条，或直接输入 4 位初始轮位。</LastAutumn_Ch05TrialAwaiting>
-  <LastAutumn_Ch05CycleBonusTip>破译后将锁定周期 #{0} 日密钥，同周期其余 CH-05 报文可直接一键译码归档。</LastAutumn_Ch05CycleBonusTip>
-  <LastAutumn_Ch05BaitClue>放饵命中 · 本电报系王国对试探电文的加密回执，第 {0} 组必为「{1} {2}」。</LastAutumn_Ch05BaitClue>
-  <LastAutumn_Ch05ClueOrigin>督军电头特征 · 第 {0} 组为发报单位呼号（督军司令部 / 王国督军队 / 炮兵阵地）。</LastAutumn_Ch05ClueOrigin>
-  <LastAutumn_Ch05ClueSite>督军电头特征 · 第 {0} 组为任务地点或防区。</LastAutumn_Ch05ClueSite>
-  <LastAutumn_Ch05ClueOrder>督军电头特征 · 第 {0} 组为行动调度指令。</LastAutumn_Ch05ClueOrder>
-  <LastAutumn_Hint5Bait>维修日志残页显示，本周期起步转轮为转轮 {0}。</LastAutumn_Hint5Bait>
-  <LastAutumn_Hint5Origin>值班记录显示，第 {0} 组必为「{1}」或「{2}」之一。</LastAutumn_Hint5Origin>
-  <LastAutumn_Hint5SiteStation>值班记录显示，第 {0} 组位于站区（转运站 / 气象站 / 北部仓库 / 军用码头）。</LastAutumn_Hint5SiteStation>
-  <LastAutumn_Hint5SiteField>值班记录显示，第 {0} 组位于野外防区（南线高架 / 北坡盲区 / 西部山口 / 前沿哨所）。</LastAutumn_Hint5SiteField>
-  <LastAutumn_Hint5OrderNight>值班记录显示，第 {0} 组为夜间指令（黎明集结或午夜交接）。</LastAutumn_Hint5OrderNight>
-  <LastAutumn_Hint5OrderDay>值班记录显示，第 {0} 组非夜间指令（待命 / 立即执行 / 04:00 发车）。</LastAutumn_Hint5OrderDay>
-  <LastAutumn_BaitSignalArrived>起义军电台截获督军频道回应信号（放饵命中：{0}）。请在 24 小时内完成录波。</LastAutumn_BaitSignalArrived>
-  <LastAutumn_GardeningCycleSolved>本周期督军密钥已破译，无需放饵</LastAutumn_GardeningCycleSolved>
-  <LastAutumn_GardeningAlreadyUsed>本周期已发起放饵试探，请等待下个密钥周期</LastAutumn_GardeningAlreadyUsed>
-  <LastAutumn_GardeningQueueFull>监听频道与待破译队列已满，请先处理现有信号</LastAutumn_GardeningQueueFull>
-  <LastAutumn_Ch07ColumnGuide>内务双报栏位 · 1.呼号密级 / 2.主题目标 / 3.地点方位 / 4.调度处置 / 5.指令结语（可按右侧分类筛选试填）。</LastAutumn_Ch07ColumnGuide>
+  <LastAutumn_Ch05NoPeerHint>本周期（#{0}）仅有 1 份录波。待收到同周期新报可联审，或在王国电台「后勤与文书」放饵。</LastAutumn_Ch05NoPeerHint>
+  <LastAutumn_Ch05RotorEliminated>已排除</LastAutumn_Ch05RotorEliminated>
+  <LastAutumn_Ch05DerivedBaseKey>推算轮位</LastAutumn_Ch05DerivedBaseKey>
+  <LastAutumn_Ch05SweepDone>已排除 4 个错误轮序</LastAutumn_Ch05SweepDone>
+  <LastAutumn_Ch05StepBDesc>自动同步推算轮位，或手动输入 4 位数字。</LastAutumn_Ch05StepBDesc>
+  <LastAutumn_Ch05TrialSummary>已知 {0}/5 · 待查 {1}/5 · 乱码 {2}/5</LastAutumn_Ch05TrialSummary>
+  <LastAutumn_Ch05TrialAwaiting>选组填词，或直接输入 4 位初始轮位。</LastAutumn_Ch05TrialAwaiting>
+  <LastAutumn_Ch05CycleBonusTip>破译后锁定周期 #{0} 密钥，同周期其余报文可直接套用。</LastAutumn_Ch05CycleBonusTip>
+  <LastAutumn_Ch05BaitClue>放饵命中 · 第 {0} 组必为「{1} {2}」。</LastAutumn_Ch05BaitClue>
+  <LastAutumn_Ch05ClueOrigin>电头特征 · 第 {0} 组为发报呼号（督军司令部 / 王国督军队 / 炮兵阵地）。</LastAutumn_Ch05ClueOrigin>
+  <LastAutumn_Ch05ClueSite>电头特征 · 第 {0} 组为地点或防区。</LastAutumn_Ch05ClueSite>
+  <LastAutumn_Ch05ClueOrder>电头特征 · 第 {0} 组为调度指令。</LastAutumn_Ch05ClueOrder>
+  <LastAutumn_Hint5Bait>维修日志 · 本周期首轮为转轮 {0}。</LastAutumn_Hint5Bait>
+  <LastAutumn_Hint5Origin>值班记录 · 第 {0} 组为「{1}」或「{2}」。</LastAutumn_Hint5Origin>
+  <LastAutumn_Hint5SiteStation>值班记录 · 第 {0} 组在站区（转运站 / 气象站 / 北部仓库 / 军用码头）。</LastAutumn_Hint5SiteStation>
+  <LastAutumn_Hint5SiteField>值班记录 · 第 {0} 组在野外（南线高架 / 北坡盲区 / 西部山口 / 前沿哨所）。</LastAutumn_Hint5SiteField>
+  <LastAutumn_Hint5OrderNight>值班记录 · 第 {0} 组为夜间指令（黎明集结 / 午夜交接）。</LastAutumn_Hint5OrderNight>
+  <LastAutumn_Hint5OrderDay>值班记录 · 第 {0} 组为常规指令（待命 / 立即执行 / 04:00 发车）。</LastAutumn_Hint5OrderDay>
+  <LastAutumn_BaitSignalArrived>截获督军放饵回应（{0}），24 小时内有效。</LastAutumn_BaitSignalArrived>
+  <LastAutumn_GardeningCycleSolved>本周期密钥已破，无需放饵</LastAutumn_GardeningCycleSolved>
+  <LastAutumn_GardeningAlreadyUsed>本周期已放饵</LastAutumn_GardeningAlreadyUsed>
+  <LastAutumn_GardeningQueueFull>监听或待破译队列已满</LastAutumn_GardeningQueueFull>
+  <LastAutumn_Ch07ColumnGuide>栏位：1 呼号 · 2 主题 · 3 地点 · 4 调度 · 5 结语</LastAutumn_Ch07ColumnGuide>
   <LastAutumn_Ch07Col0>列 1 · 呼号</LastAutumn_Ch07Col0>
   <LastAutumn_Ch07Col1>列 2 · 主题</LastAutumn_Ch07Col1>
   <LastAutumn_Ch07Col2>列 3 · 地点</LastAutumn_Ch07Col2>
   <LastAutumn_Ch07Col3>列 4 · 调度</LastAutumn_Ch07Col3>
   <LastAutumn_Ch07Col4>列 5 · 结语</LastAutumn_Ch07Col4>
   <LastAutumn_Ch07PadUnlocked>未锁定</LastAutumn_Ch07PadUnlocked>
-  <LastAutumn_Ch07DualValidCount>已双合法锁定：{0} / {1} 列</LastAutumn_Ch07DualValidCount>
+  <LastAutumn_Ch07DualValidCount>已锁定：{0} / {1} 列</LastAutumn_Ch07DualValidCount>
   <LastAutumn_Ch07ClearCol>清除选中列</LastAutumn_Ch07ClearCol>
   <LastAutumn_Ch07ClearAll>清空全部试译</LastAutumn_Ch07ClearAll>
   <LastAutumn_Ch07AwaitingTrial>等待试译</LastAutumn_Ch07AwaitingTrial>
@@ -192,24 +192,24 @@
   <LastAutumn_Channel0>工程院遥测暗频</LastAutumn_Channel0>
   <LastAutumn_Tier0>工程院</LastAutumn_Tier0>
   <LastAutumn_Badge0>交织帧还原</LastAutumn_Badge0>
-  <LastAutumn_Brief0>拖动/互换列序并微调失步列相位，使 5 行全部还原为合法电码且通过 CHK 校验。</LastAutumn_Brief0>
+  <LastAutumn_Brief0>重排列序并校准失步列相位，使 5 行均为合法电码且通过 CHK 校验。</LastAutumn_Brief0>
   <LastAutumn_Submit0>校验并解算冷备库坐标</LastAutumn_Submit0>
-  <LastAutumn_Wrong0>交织帧校验失败，请确认 5 行全部还原为合法电码且 CHK 校验全部通过。</LastAutumn_Wrong0>
-  <LastAutumn_Hint0>遥测帧样本 · 第 {0} 行明文应为「{1} {2}」。</LastAutumn_Hint0>
+  <LastAutumn_Wrong0>校验失败：仍有非法电码或 CHK 未通过。</LastAutumn_Wrong0>
+  <LastAutumn_Hint0>样本线索 · 第 {0} 行应为「{1} {2}」。</LastAutumn_Hint0>
   <LastAutumn_Ch00RewardTag>目标：冷备库坐标</LastAutumn_Ch00RewardTag>
-  <LastAutumn_Ch00ReportSummary>已还原皇家工程院协议冷备库坐标，世界地图目标站点已标记。</LastAutumn_Ch00ReportSummary>
-  <LastAutumn_Ch00StructuralLead>遥测帧特征 · 5 列中包含 4 位电码列与 1 列行和校验列（CHK）；其中接收列 #{0} 与 #{1} 存在电离层帧滑移。</LastAutumn_Ch00StructuralLead>
-  <LastAutumn_CodebookDesc0>参考右侧已确认电码核对左侧 5 行译码；绿=已知，琥珀=合法待查，红=乱码。</LastAutumn_CodebookDesc0>
+  <LastAutumn_Ch00ReportSummary>冷备库坐标已解算，目标已在世界地图标记。</LastAutumn_Ch00ReportSummary>
+  <LastAutumn_Ch00StructuralLead>帧特征 · 4 位电码列 + 1 列行和校验（CHK）；接收列 #{0}、#{1} 存在相位滑移。</LastAutumn_Ch00StructuralLead>
+  <LastAutumn_CodebookDesc0>对照电码核验译码（绿=已知 · 琥珀=待查 · 红=乱码）。</LastAutumn_CodebookDesc0>
   <LastAutumn_Ch00ColHeader>列 {0}</LastAutumn_Ch00ColHeader>
   <LastAutumn_Ch00ChkHeader>CHK校验</LastAutumn_Ch00ChkHeader>
   <LastAutumn_Ch00DecodeHeader>实时译码结果</LastAutumn_Ch00DecodeHeader>
   <LastAutumn_Ch00RowLabel>行 {0}</LastAutumn_Ch00RowLabel>
-  <LastAutumn_Ch00SwapColTip>点击选中此列，再点击另一列标题直接互换位置。</LastAutumn_Ch00SwapColTip>
-  <LastAutumn_Ch00LockedColTip>已由能量塔帧同步校准锁定。</LastAutumn_Ch00LockedColTip>
-  <LastAutumn_Ch00ShiftLegend>(*=存在帧滑移)</LastAutumn_Ch00ShiftLegend>
-  <LastAutumn_Ch00StatusSummary>已还原合法行：{0} / {1}    校验通过：{2} / {3}</LastAutumn_Ch00StatusSummary>
-  <LastAutumn_Ch00SyncButton>能量塔同步校准 (剩余1次)</LastAutumn_Ch00SyncButton>
-  <LastAutumn_Ch00SyncUsed>能量塔同步校准已完成</LastAutumn_Ch00SyncUsed>
-  <LastAutumn_Ch00SyncSuccess>能量塔同步校准完成：已自动归位并锁定「{0}」。</LastAutumn_Ch00SyncSuccess>
+  <LastAutumn_Ch00SwapColTip>点击两列标题互换位置。</LastAutumn_Ch00SwapColTip>
+  <LastAutumn_Ch00LockedColTip>已同步锁定。</LastAutumn_Ch00LockedColTip>
+  <LastAutumn_Ch00ShiftLegend>(* = 相位滑移)</LastAutumn_Ch00ShiftLegend>
+  <LastAutumn_Ch00StatusSummary>合法行：{0}/{1}    CHK 通过：{2}/{3}</LastAutumn_Ch00StatusSummary>
+  <LastAutumn_Ch00SyncButton>能量塔同步校准（限 1 次）</LastAutumn_Ch00SyncButton>
+  <LastAutumn_Ch00SyncUsed>已使用同步校准</LastAutumn_Ch00SyncUsed>
+  <LastAutumn_Ch00SyncSuccess>同步校准完成：已锁定「{0}」。</LastAutumn_Ch00SyncSuccess>
   <LastAutumn_Ch00ResetButton>重置排列</LastAutumn_Ch00ResetButton>
 </LanguageData>

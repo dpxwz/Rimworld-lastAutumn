@@ -20,7 +20,7 @@
       <li>LastAutumn_XueFlashbang</li>
     </abilities>
     <label>enhanced physique</label>
-    <description>Strengthened muscles and a heightened immune response allow this person to move faster, strike harder and fight off infections more quickly. Deep or extreme snow conceals her. She carries EMP grenades, frag grenades and flashbangs.\n\nWhile awake, standing and unstunned, she has a 90% chance to deflect incoming bullets back at the shooter. Explosives cannot be deflected.\n\nUnder the same conditions, each incoming melee swing has a 1 in 3 chance to trigger a riposte, even if it would have missed. She blocks the attack and knocks the attacker back a short distance. Riposte then goes on cooldown for 10 seconds.</description>
+    <description>An enhanced body grants extraordinary strength, immunity, and combat reflexes. She can vanish into deep snow, frequently deflects incoming bullets back at the shooter while conscious, and counters melee strikes with a knockback riposte.</description>
     <stages>
       <li>
         <statOffsets>
@@ -36,7 +36,7 @@
 
   <HediffDef Name="LastAutumn_XueSnowVeilBase" Abstract="True">
     <label>snow veil</label>
-    <description>Deep snow conceals her from enemy sight. Clearing the snow or leaving it reveals her. Explosions can still hit her.</description>
+    <description>Deep snow conceals her form, preventing enemies from targeting her directly; she is revealed as soon as she leaves it.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <everCurableByItem>false</everCurableByItem>
@@ -66,7 +66,7 @@
   <HediffDef ParentName="LastAutumn_XueEnhancement">
     <defName>LastAutumn_RapidClotting</defName>
     <label>rapid clotting</label>
-    <description>Blood clots almost immediately after an injury, limiting blood loss to a tenth of the normal rate.</description>
+    <description>Blood clots almost instantly at the site of a wound, drastically slowing blood loss.</description>
     <stages>
       <li><totalBleedFactor>0.1</totalBleedFactor></li>
     </stages>
@@ -75,7 +75,7 @@
   <HediffDef ParentName="LastAutumn_XueEnhancement">
     <defName>LastAutumn_EnhancedHealing</defName>
     <label>enhanced healing</label>
-    <description>Damaged tissue regenerates at a rate of 10 hit points per day. Once wounds have healed, missing body parts can regrow.</description>
+    <description>Damaged tissue heals continuously at an extraordinary pace, eventually regenerating even missing body parts.</description>
     <hediffClass>LastAutumn.Hediff_EnhancedHealing</hediffClass>
     <stages>
       <li><regeneration>10</regeneration></li>

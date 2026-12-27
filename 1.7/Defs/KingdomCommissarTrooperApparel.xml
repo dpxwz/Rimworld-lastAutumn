@@ -3,7 +3,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_KingdomCommissarUnderlayer</defName>
     <label>Kingdom commissar thermal tunic</label>
-    <description>A standardized cold-weather inner tunic issued to Ratkin Kingdom disciplinary forces, pairing a thick steel-blue wool service shirt with a midnight-navy quilted thermal lower liner. Retains warmth in extreme freezes while leaving room for middle-layer armor.</description>
+    <description>A standard cold-weather thermal tunic issued to Kingdom commissars, pairing a thick wool shirt with a quilted liner that traps warmth comfortably beneath armor.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>
@@ -70,7 +70,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_KingdomCommissarTrooperCoat</defName>
     <label>Kingdom commissar trooper greatcoat</label>
-    <description>A standardized slate-navy double-breasted winter greatcoat worn by rank-and-file Ratkin Kingdom disciplinary troops. Fitted with a thick charcoal sheepskin turn-down collar, a crimson-piped storm capelet, reinforced wool lining, and a black leather service belt with a cartridge pouch.</description>
+    <description>A slate-blue double-breasted winter greatcoat issued to Kingdom commissar troopers, featuring a sheepskin collar, a crimson-piped capelet, and heavy wool lining.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>
@@ -140,7 +140,7 @@
   <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_KingdomCommissarTrooperHelmet</defName>
     <label>Kingdom commissar winter helmet</label>
-    <description>A matte slate-navy winter steel combat helmet issued to regular Ratkin Kingdom disciplinary troops, marked with a muted crimson band, fitted with storm goggles on a leather strap, and lined underneath with thick charcoal sheepskin ear and nape flaps.</description>
+    <description>A steel winter combat helmet worn by Kingdom commissar troopers, fitted with storm goggles and a thick sheepskin ear liner.</description>
     <tradeTags>
       <li>RK_TradeTag_Armor</li>
     </tradeTags>

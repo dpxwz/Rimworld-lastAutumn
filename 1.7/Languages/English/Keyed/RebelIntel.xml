@@ -6,82 +6,82 @@
 
   <!-- Kingdom radio logistics & documents linkage -->
   <LastAutumn_KingdomRadioLogisticsDocs>Logistics</LastAutumn_KingdomRadioLogisticsDocs>
-  <LastAutumn_KingdomRadioLogisticsPrompt>Select a logistics inquiry or dispatch paperwork operation:</LastAutumn_KingdomRadioLogisticsPrompt>
-  <LastAutumn_KingdomRadioQueryCoalManifest>Check dispatch receipt for a recording</LastAutumn_KingdomRadioQueryCoalManifest>
-  <LastAutumn_KingdomRadioCoalManifestSettled>No new recordings to check. See each recording for its filed receipt.</LastAutumn_KingdomRadioCoalManifestSettled>
-  <LastAutumn_KingdomRadioCopyCodebookDocs>Covertly copy codebook appendix during filing (costs {0} concealment)</LastAutumn_KingdomRadioCopyCodebookDocs>
+  <LastAutumn_KingdomRadioLogisticsPrompt>Select operation:</LastAutumn_KingdomRadioLogisticsPrompt>
+  <LastAutumn_KingdomRadioQueryCoalManifest>Check dispatch receipt</LastAutumn_KingdomRadioQueryCoalManifest>
+  <LastAutumn_KingdomRadioCoalManifestSettled>No new recordings to check.</LastAutumn_KingdomRadioCoalManifestSettled>
+  <LastAutumn_KingdomRadioCopyCodebookDocs>Copy codebook appendix (costs {0} concealment)</LastAutumn_KingdomRadioCopyCodebookDocs>
   <LastAutumn_KingdomRadioCopyCodebookDone>No new material available</LastAutumn_KingdomRadioCopyCodebookDone>
-  <LastAutumn_KingdomRadioCopyCodebookSuccess>Copied dispatch papers. Confirmed {0} codes. Concealment -{1}.</LastAutumn_KingdomRadioCopyCodebookSuccess>
-  <LastAutumn_KingdomRadioGardeningOption>Send bait inquiry to provost net (costs {0} concealment)</LastAutumn_KingdomRadioGardeningOption>
-  <LastAutumn_KingdomRadioGardeningPrompt>Choose a pretext inquiry to plant a known term in the provost reply (once per key cycle):</LastAutumn_KingdomRadioGardeningPrompt>
-  <LastAutumn_KingdomRadioGardeningBait8119>Audit coal seals at North Depot (plants: 8119 North depot)</LastAutumn_KingdomRadioGardeningBait8119>
-  <LastAutumn_KingdomRadioGardeningBait0881>Report line static at Artillery Battery (plants: 0881 Artillery Battery)</LastAutumn_KingdomRadioGardeningBait0881>
-  <LastAutumn_KingdomRadioGardeningBait8123>Confirm Dawn Muster boundary (plants: 8123 Dawn muster)</LastAutumn_KingdomRadioGardeningBait8123>
+  <LastAutumn_KingdomRadioCopyCodebookSuccess>Confirmed {0} codes. Concealment -{1}.</LastAutumn_KingdomRadioCopyCodebookSuccess>
+  <LastAutumn_KingdomRadioGardeningOption>Bait provost net (costs {0} concealment)</LastAutumn_KingdomRadioGardeningOption>
+  <LastAutumn_KingdomRadioGardeningPrompt>Choose a bait term (once per cycle):</LastAutumn_KingdomRadioGardeningPrompt>
+  <LastAutumn_KingdomRadioGardeningBait8119>Audit coal seals at North Depot (8119 North depot)</LastAutumn_KingdomRadioGardeningBait8119>
+  <LastAutumn_KingdomRadioGardeningBait0881>Report line static at Artillery Battery (0881 Artillery Battery)</LastAutumn_KingdomRadioGardeningBait0881>
+  <LastAutumn_KingdomRadioGardeningBait8123>Confirm Dawn Muster boundary (8123 Dawn muster)</LastAutumn_KingdomRadioGardeningBait8123>
   <LastAutumn_KingdomRadioGardeningReply>Forwarded to Army HQ for review. Do not call again.</LastAutumn_KingdomRadioGardeningReply>
-  <LastAutumn_KingdomRadioGardeningSuccess>Bait inquiry transmitted (known crib: {0} {1}). Concealment -{2}. Expect a provost reply on CH-05 within 1–3 hours.</LastAutumn_KingdomRadioGardeningSuccess>
+  <LastAutumn_KingdomRadioGardeningSuccess>Bait sent: {0} {1} (Concealment -{2}). Expect a provost reply within 1–3 hours.</LastAutumn_KingdomRadioGardeningSuccess>
 
   <!-- Rebel intercept & decryption dialog -->
-  <LastAutumn_RebelIntercept_WindowTitle>Rebel SIGINT // Intercept Kingdom Channels (EXT CIPHER UNIT)</LastAutumn_RebelIntercept_WindowTitle>
+  <LastAutumn_RebelIntercept_WindowTitle>Rebel SIGINT · Intercept Kingdom Channels</LastAutumn_RebelIntercept_WindowTitle>
   <LastAutumn_RebelIntercept_TelemetryUnit>CIPHER UNIT: ONLINE</LastAutumn_RebelIntercept_TelemetryUnit>
-  <LastAutumn_RebelIntercept_TelemetryWhiteout>RF WEATHER: WHITEOUT STORM (DRIFT+NOISE)</LastAutumn_RebelIntercept_TelemetryWhiteout>
+  <LastAutumn_RebelIntercept_TelemetryWhiteout>RF WEATHER: WHITEOUT STORM</LastAutumn_RebelIntercept_TelemetryWhiteout>
   <LastAutumn_RebelIntercept_TelemetryNormalWeather>RF WEATHER: NOMINAL FREEZE</LastAutumn_RebelIntercept_TelemetryNormalWeather>
-  <LastAutumn_RebelIntercept_TelemetryAfcOnline>BLINDSPOT AFC: ONLINE</LastAutumn_RebelIntercept_TelemetryAfcOnline>
-  <LastAutumn_RebelIntercept_TelemetryAfcOffline>BLINDSPOT AFC: OFFLINE</LastAutumn_RebelIntercept_TelemetryAfcOffline>
+  <LastAutumn_RebelIntercept_TelemetryAfcOnline>BLINDSPOT RELAY: ONLINE</LastAutumn_RebelIntercept_TelemetryAfcOnline>
+  <LastAutumn_RebelIntercept_TelemetryAfcOffline>BLINDSPOT RELAY: OFFLINE</LastAutumn_RebelIntercept_TelemetryAfcOffline>
 
-  <LastAutumn_RebelIntercept_Ch02Title>[CH-02 / Kingdom Logistics HF] Intercept #{0}</LastAutumn_RebelIntercept_Ch02Title>
+  <LastAutumn_RebelIntercept_Ch02Title>[CH-02 · Logistics HF] Dispatch #{0}</LastAutumn_RebelIntercept_Ch02Title>
   <LastAutumn_RebelIntercept_DecryptedCount>Restored {0}</LastAutumn_RebelIntercept_DecryptedCount>
-  <LastAutumn_RebelIntercept_Step1>1. HF Sweep &amp; Capture</LastAutumn_RebelIntercept_Step1>
+  <LastAutumn_RebelIntercept_Step1>1. Tune &amp; Record</LastAutumn_RebelIntercept_Step1>
   <LastAutumn_RebelIntercept_Step2>2. Restore</LastAutumn_RebelIntercept_Step2>
   <LastAutumn_RebelIntercept_Step3>3. Archive Intel</LastAutumn_RebelIntercept_Step3>
   <LastAutumn_RebelIntercept_SkipSpectrum>Open workbench</LastAutumn_RebelIntercept_SkipSpectrum>
 
   <!-- Step 1: HF Spectrum -->
   <LastAutumn_RebelIntercept_CarrierLocked>Carrier locked</LastAutumn_RebelIntercept_CarrierLocked>
-  <LastAutumn_RebelIntercept_TunerTip>Drag slider, click the spectrum, or fine-tune onto the carrier peak (3.00 – 20.00 MHz)</LastAutumn_RebelIntercept_TunerTip>
+  <LastAutumn_RebelIntercept_TunerTip>Align with carrier peak (3.00–20.00 MHz)</LastAutumn_RebelIntercept_TunerTip>
   <LastAutumn_RebelIntercept_DemodLabel>DEMODULATOR</LastAutumn_RebelIntercept_DemodLabel>
-  <LastAutumn_RebelIntercept_CaptureProgress>Signal Capture</LastAutumn_RebelIntercept_CaptureProgress>
-  <LastAutumn_RebelIntercept_HighGainOn>High gain on (+6 dB)</LastAutumn_RebelIntercept_HighGainOn>
-  <LastAutumn_RebelIntercept_HighGainOff>Enable high gain (+6 dB)</LastAutumn_RebelIntercept_HighGainOff>
+  <LastAutumn_RebelIntercept_CaptureProgress>Recording</LastAutumn_RebelIntercept_CaptureProgress>
+  <LastAutumn_RebelIntercept_HighGainOn>High gain: ON</LastAutumn_RebelIntercept_HighGainOn>
+  <LastAutumn_RebelIntercept_HighGainOff>Enable high gain</LastAutumn_RebelIntercept_HighGainOff>
   <LastAutumn_RebelIntercept_CurrentStation>Frequency: {0}</LastAutumn_RebelIntercept_CurrentStation>
-  <LastAutumn_RebelIntercept_StationTargetAligned>Frame sync detected. Fine-tune to lock.</LastAutumn_RebelIntercept_StationTargetAligned>
-  <LastAutumn_RebelIntercept_StationWrongMode>Carrier present. Try another mode.</LastAutumn_RebelIntercept_StationWrongMode>
+  <LastAutumn_RebelIntercept_StationTargetAligned>Synced. Fine-tune to lock.</LastAutumn_RebelIntercept_StationTargetAligned>
+  <LastAutumn_RebelIntercept_StationWrongMode>Carrier present; wrong mode.</LastAutumn_RebelIntercept_StationWrongMode>
   <LastAutumn_RebelIntercept_StationNone>No carrier</LastAutumn_RebelIntercept_StationNone>
 
   <!-- Step 2: CH-02 Crib Drag & Periodic Key -->
-  <LastAutumn_RebelIntercept_CipherBadgeCh02>Mod-10 Periodic + Crib Drag</LastAutumn_RebelIntercept_CipherBadgeCh02>
-  <LastAutumn_RebelIntercept_Ch02Brief>Check the dispatch slip in Leads. Select a group and try a known term.</LastAutumn_RebelIntercept_Ch02Brief>
+  <LastAutumn_RebelIntercept_CipherBadgeCh02>4-digit periodic key</LastAutumn_RebelIntercept_CipherBadgeCh02>
+  <LastAutumn_RebelIntercept_Ch02Brief>All groups share one 4-digit key. Use leads to select a group and try a term.</LastAutumn_RebelIntercept_Ch02Brief>
   <LastAutumn_RebelIntercept_AwaitingKey>Awaiting key</LastAutumn_RebelIntercept_AwaitingKey>
   <LastAutumn_RebelIntercept_InvalidCode>Invalid</LastAutumn_RebelIntercept_InvalidCode>
-  <LastAutumn_RebelIntercept_GroupAnchorSelected>Grp #{0} ▼Crib</LastAutumn_RebelIntercept_GroupAnchorSelected>
+  <LastAutumn_RebelIntercept_GroupAnchorSelected>Grp #{0} ▼</LastAutumn_RebelIntercept_GroupAnchorSelected>
   <LastAutumn_RebelIntercept_GroupLabel>Grp #{0}</LastAutumn_RebelIntercept_GroupLabel>
   <LastAutumn_RebelIntercept_CipherDigits>Cipher: {0}</LastAutumn_RebelIntercept_CipherDigits>
 
-  <LastAutumn_RebelIntercept_CribToolTitle>Step A · Known-Plaintext Crib Drag</LastAutumn_RebelIntercept_CribToolTitle>
-  <LastAutumn_RebelIntercept_CribToolDesc>Select a group above, then a term from your notes.</LastAutumn_RebelIntercept_CribToolDesc>
+  <LastAutumn_RebelIntercept_CribToolTitle>Step A · Crib Drag</LastAutumn_RebelIntercept_CribToolTitle>
+  <LastAutumn_RebelIntercept_CribToolDesc>Pick a group and term to derive the key.</LastAutumn_RebelIntercept_CribToolDesc>
   <LastAutumn_RebelIntercept_DerivedKeyLabel>Trial</LastAutumn_RebelIntercept_DerivedKeyLabel>
   <LastAutumn_RebelIntercept_ApplyKeyButton>Apply Key</LastAutumn_RebelIntercept_ApplyKeyButton>
 
-  <LastAutumn_RebelIntercept_KeyToolTitle>Step B · Lock 4-Digit Periodic Key</LastAutumn_RebelIntercept_KeyToolTitle>
-  <LastAutumn_RebelIntercept_KeyToolDesc>Apply a trial or enter four digits. Review the whole dispatch before filing.</LastAutumn_RebelIntercept_KeyToolDesc>
+  <LastAutumn_RebelIntercept_KeyToolTitle>Step B · Verify Key</LastAutumn_RebelIntercept_KeyToolTitle>
+  <LastAutumn_RebelIntercept_KeyToolDesc>Apply the derived key or enter 4 digits manually.</LastAutumn_RebelIntercept_KeyToolDesc>
   <LastAutumn_RebelIntercept_SubmitKeyButton>Verify &amp; Decrypt</LastAutumn_RebelIntercept_SubmitKeyButton>
-  <LastAutumn_RebelIntercept_KeyToolTip>Green = known term, amber = valid unknown (auto-fills later), red = invalid gibberish.</LastAutumn_RebelIntercept_KeyToolTip>
+  <LastAutumn_RebelIntercept_KeyToolTip>Green: known · Amber: valid unknown · Red: invalid</LastAutumn_RebelIntercept_KeyToolTip>
 
   <LastAutumn_RebelIntercept_BackToSpectrum>← Back to Spectrum</LastAutumn_RebelIntercept_BackToSpectrum>
   <LastAutumn_RebelIntercept_HintButton>Get clue ({0} intel)</LastAutumn_RebelIntercept_HintButton>
-  <LastAutumn_RebelIntercept_WrongKeyFeedback>Check failed. Your trial is saved.</LastAutumn_RebelIntercept_WrongKeyFeedback>
+  <LastAutumn_RebelIntercept_WrongKeyFeedback>Check failed: wrong key.</LastAutumn_RebelIntercept_WrongKeyFeedback>
 
   <!-- Step 3: Result -->
   <LastAutumn_RebelIntercept_ResultTitle>[ RECORDING RESTORED ]</LastAutumn_RebelIntercept_ResultTitle>
   <LastAutumn_RebelIntercept_ResultBadgeManual>+{0} intel to date</LastAutumn_RebelIntercept_ResultBadgeManual>
 
   <!-- Right sidebar: Leads & Codebook -->
-  <LastAutumn_RebelIntercept_LeadsTitle>Field Leads (LEADS)</LastAutumn_RebelIntercept_LeadsTitle>
-  <LastAutumn_RebelIntercept_LeadDocsCopied>Appendix copied. Check for fresh papers in two days.</LastAutumn_RebelIntercept_LeadDocsCopied>
-  <LastAutumn_RebelIntercept_LeadKingdomTip>Kingdom Radio logistics can verify CH-02 receipts, plant bait for CH-05 provost replies, or risk copying new codebook appendices.</LastAutumn_RebelIntercept_LeadKingdomTip>
+  <LastAutumn_RebelIntercept_LeadsTitle>Field Leads</LastAutumn_RebelIntercept_LeadsTitle>
+  <LastAutumn_RebelIntercept_LeadDocsCopied>Appendix copied (refreshes every 2 days).</LastAutumn_RebelIntercept_LeadDocsCopied>
+  <LastAutumn_RebelIntercept_LeadKingdomTip>Kingdom Radio → Logistics can check CH-02 receipts, bait CH-05, or copy codebook appendices.</LastAutumn_RebelIntercept_LeadKingdomTip>
 
   <LastAutumn_RebelIntercept_CodebookTitle>Field notes</LastAutumn_RebelIntercept_CodebookTitle>
   <LastAutumn_RebelIntercept_CodebookProgress>{0} known</LastAutumn_RebelIntercept_CodebookProgress>
-  <LastAutumn_RebelIntercept_CodebookDesc>Select a term to try it. Hover for its source.</LastAutumn_RebelIntercept_CodebookDesc>
+  <LastAutumn_RebelIntercept_CodebookDesc>Click a term to test.</LastAutumn_RebelIntercept_CodebookDesc>
   <LastAutumn_RebelIntercept_BackToRebelRadio>← Return to Rebel Radio</LastAutumn_RebelIntercept_BackToRebelRadio>
 
   <!-- Kingdom Military Codebook entries -->

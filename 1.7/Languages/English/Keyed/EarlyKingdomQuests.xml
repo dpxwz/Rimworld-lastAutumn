@@ -1,68 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_BeaconDeliveryMapRequired>Switch to the map containing your orbital trade beacons and the requested supplies.</LastAutumn_BeaconDeliveryMapRequired>
+  <LastAutumn_BeaconDeliveryMapRequired>Switch to a map with an orbital trade beacon.</LastAutumn_BeaconDeliveryMapRequired>
 
   <!-- 1. Winter gear requisition -->
   <LastAutumn_WinterGearRequisitionName>Neighboring site winter gear requisition</LastAutumn_WinterGearRequisitionName>
-  <LastAutumn_WinterGearRequisitionDescription>A sharp cold snap at nearby Site 142 has left its crew short on winter gear, and Academy logistics is apportioning an emergency cold-weather apparel quota across neighboring outposts.\n\nIf you accept, place a total of {1} {0} within range of powered orbital trade beacons and deliver them to the Ratkin Kingdom within {2} days. Any material and quality are acceptable.\n\nNote: Tainted apparel worn by corpses will not be accepted.</LastAutumn_WinterGearRequisitionDescription>
+  <LastAutumn_WinterGearRequisitionDescription>A sharp cold snap at nearby Site 142 has left its crew short on winter gear, and Academy logistics is apportioning an emergency quota across neighboring sites.\n\nDeliver {1} {0} via orbital trade beacon within {2} days (no tainted apparel).</LastAutumn_WinterGearRequisitionDescription>
   <LastAutumn_WinterGearRequisitionSubmit>Submit {0} ({1} left)</LastAutumn_WinterGearRequisitionSubmit>
-  <LastAutumn_WinterGearRequisitionInsufficient>There are not enough untainted {0} within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_WinterGearRequisitionInsufficient>
+  <LastAutumn_WinterGearRequisitionInsufficient>Not enough usable {0} in beacon range ({1}/{2}).</LastAutumn_WinterGearRequisitionInsufficient>
 
   <!-- 2. Fuel calorific sampling -->
   <LastAutumn_FuelCalorificSamplingName>Fuel calorific sampling</LastAutumn_FuelCalorificSamplingName>
-  <LastAutumn_FuelCalorificSamplingDescription>The Ratkin Kingdom's Ministry of Works has issued an urgent directive to assay wasteland timber—though judging by the delivery address, some nobleman's estate in the capital is simply running short on firewood.\n\nIf you accept, place a total of {0} wood within range of powered orbital trade beacons and deliver it to the Ratkin Kingdom within {1} days.</LastAutumn_FuelCalorificSamplingDescription>
+  <LastAutumn_FuelCalorificSamplingDescription>The Ratkin Kingdom's Ministry of Works has issued an urgent directive to assay wasteland timber—though judging by the delivery address, some nobleman's estate in the capital is simply running short on firewood.\n\nDeliver {0} wood via orbital trade beacon within {1} days.</LastAutumn_FuelCalorificSamplingDescription>
   <LastAutumn_FuelCalorificSamplingSubmit>Submit wood ({1} left)</LastAutumn_FuelCalorificSamplingSubmit>
-  <LastAutumn_FuelCalorificSamplingInsufficient>There is not enough wood within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_FuelCalorificSamplingInsufficient>
+  <LastAutumn_FuelCalorificSamplingInsufficient>Not enough wood in beacon range ({1}/{2}).</LastAutumn_FuelCalorificSamplingInsufficient>
 
   <!-- 3. Field ration sampling -->
   <LastAutumn_RationSamplingName>Field ration sampling</LastAutumn_RationSamplingName>
-  <LastAutumn_RationSamplingDescription>Royal Academy of Engineering auditors are reviewing field meal standards and demand a batch of "daily site ration samples"—whether they end up in a laboratory or on an auditor's lunch tray is best left unasked.\n\nIf you accept, place a total of {0} simple meals within range of powered orbital trade beacons and deliver them to the Ratkin Kingdom within {1} days.\n\nNote: Rotting meals will not be accepted.</LastAutumn_RationSamplingDescription>
+  <LastAutumn_RationSamplingDescription>Royal Academy of Engineering auditors are reviewing field meal standards and demand a batch of "daily site ration samples"—whether they end up in a laboratory or on an auditor's lunch tray is best left unasked.\n\nDeliver {0} simple meals via orbital trade beacon within {1} days.</LastAutumn_RationSamplingDescription>
   <LastAutumn_RationSamplingSubmit>Submit simple meals ({1} left)</LastAutumn_RationSamplingSubmit>
-  <LastAutumn_RationSamplingInsufficient>There are not enough fresh simple meals within range of powered orbital trade beacons ({1}/{2}).</LastAutumn_RationSamplingInsufficient>
+  <LastAutumn_RationSamplingInsufficient>Not enough simple meals in beacon range ({1}/{2}).</LastAutumn_RationSamplingInsufficient>
 
   <!-- 4. Site labor support -->
   <LastAutumn_SiteLaborSupportName>Neighboring site labor support</LastAutumn_SiteLaborSupportName>
   <LastAutumn_SiteLaborSupportIncidentCrane>its steam crane has seized solid in the freezing wind, halting construction</LastAutumn_SiteLaborSupportIncidentCrane>
   <LastAutumn_SiteLaborSupportIncidentLedger>scaffolding rework and hopelessly tangled site ledgers have thrown the crew into chaos</LastAutumn_SiteLaborSupportIncidentLedger>
-  <LastAutumn_SiteLaborSupportDescription>Trouble has broken out at nearby Site {0}: {1}. The Royal Academy of Engineering is borrowing extra hands from neighboring colonies for temporary relief work.\n\nIf you accept, the Ratkin Kingdom will send a shuttle shortly. You may send as many healthy adult colonists as you wish (at least 1), and they will return to your colony after {2} days.\n\nOnce your colonists return, you will receive your chosen reward plus additional Kingdom contribution scaled to the lent colonists' Construction skill.</LastAutumn_SiteLaborSupportDescription>
+  <LastAutumn_SiteLaborSupportDescription>Trouble has broken out at nearby Site {0}: {1}. The Royal Academy of Engineering is borrowing extra hands from neighboring sites for relief work.\n\nThe Kingdom will send a shuttle once you accept. Send at least 1 healthy adult colonist; they will return in {2} days, awarding bonus Kingdom contribution scaled to their Construction skill.</LastAutumn_SiteLaborSupportDescription>
   <LastAutumn_SiteLaborSupportShuttleLabel>Support shuttle arrived</LastAutumn_SiteLaborSupportShuttleLabel>
-  <LastAutumn_SiteLaborSupportShuttleText>A Ratkin Kingdom shuttle has landed to pick up your support crew for Site {0}. Board at least 1 healthy adult colonist and launch the shuttle when ready; they will return in {1} days.</LastAutumn_SiteLaborSupportShuttleText>
+  <LastAutumn_SiteLaborSupportShuttleText>The support shuttle for Site {0} has landed. Board at least 1 healthy adult colonist; they will return in {1} days.</LastAutumn_SiteLaborSupportShuttleText>
   <LastAutumn_SiteLaborSupportReturnLabel>Lent colonists returned</LastAutumn_SiteLaborSupportReturnLabel>
-  <LastAutumn_SiteLaborSupportReturnText>{PAWNS} have returned after finishing their temporary support assignment at Site {0}.</LastAutumn_SiteLaborSupportReturnText>
-  <LastAutumn_SiteLaborSupportPendingContribution>Total Construction level of lent colonists: {0} (will grant Kingdom contribution +{1} upon return)</LastAutumn_SiteLaborSupportPendingContribution>
+  <LastAutumn_SiteLaborSupportReturnText>{PAWNS} have returned from their support assignment at Site {0}.</LastAutumn_SiteLaborSupportReturnText>
+  <LastAutumn_SiteLaborSupportPendingContribution>Lent Construction total: {0} (Kingdom contribution +{1} on return)</LastAutumn_SiteLaborSupportPendingContribution>
   <LastAutumn_SiteLaborContributionRewardFormula>Additional Kingdom contribution (scales with lent colonists' Construction skill)</LastAutumn_SiteLaborContributionRewardFormula>
 
   <!-- 5. Formalistic safety inspector -->
   <LastAutumn_SafetyInspectorName>Formalistic safety inspector</LastAutumn_SafetyInspectorName>
-  <LastAutumn_SafetyInspectorDescription>The Royal Academy of Engineering is dispatching safety inspector {0} to Project 143 for a {1}-day "workplace safety inspection"—in practice, a bureaucrat expecting food, warmth, and a quiet bed before stamping the clipboard.\n\nIf you accept, {0} will arrive by drop pod. Keep {0} fed, warm, and comfortable for {1} days until a Ratkin Kingdom shuttle arrives for pickup.\n\nBeware: {0} will not do any work. If {0} dies, goes missing, or remains in poor mood for too long, the quest will fail.</LastAutumn_SafetyInspectorDescription>
+  <LastAutumn_SafetyInspectorDescription>The Royal Academy of Engineering is dispatching safety inspector {0} to Project 143 for a {1}-day "workplace safety inspection"—in practice, a bureaucrat expecting food, warmth, and a quiet bed before stamping the clipboard.\n\n{0} will not do any work. Keep {0} safe and in good spirits for {1} days until a shuttle arrives for pickup.</LastAutumn_SafetyInspectorDescription>
   <LastAutumn_SafetyInspectorArrivalLabel>Safety inspector arrived</LastAutumn_SafetyInspectorArrivalLabel>
-  <LastAutumn_SafetyInspectorArrivalText>Academy safety inspector {0} has arrived at your colony. Keep {0} safe and in good spirits for the next {1} days until the pickup shuttle arrives.</LastAutumn_SafetyInspectorArrivalText>
+  <LastAutumn_SafetyInspectorArrivalText>Safety inspector {0} has arrived and will be picked up by shuttle in {1} days.</LastAutumn_SafetyInspectorArrivalText>
   <LastAutumn_SafetyInspectorPickupLabel>Inspector pickup shuttle arrived</LastAutumn_SafetyInspectorPickupLabel>
-  <LastAutumn_SafetyInspectorPickupText>The Ratkin Kingdom's shuttle has arrived. Board inspector {0} within three days; the shuttle will depart as soon as the inspector is aboard.</LastAutumn_SafetyInspectorPickupText>
+  <LastAutumn_SafetyInspectorPickupText>The pickup shuttle for inspector {0} has arrived. Board them within 3 days.</LastAutumn_SafetyInspectorPickupText>
   <LastAutumn_SafetyInspectorMoodFailLabel>Inspector unhappy: {0}</LastAutumn_SafetyInspectorMoodFailLabel>
-  <LastAutumn_SafetyInspectorMoodFailText>Safety inspector {0} remained unhappy for too long and angrily cut short the inspection. The quest has failed.</LastAutumn_SafetyInspectorMoodFailText>
+  <LastAutumn_SafetyInspectorMoodFailText>Inspector {0} ended the inspection and decided to leave due to poor mood. Quest failed.</LastAutumn_SafetyInspectorMoodFailText>
 
   <!-- 6. Academy interns -->
   <LastAutumn_AcademyInternsName>Academy intern placement</LastAutumn_AcademyInternsName>
-  <LastAutumn_AcademyInternsDescription>A cohort of well-connected graduates from the Royal Academy of Engineering needs "wasteland field experience" on their resumes, so the Academy is parking {0} interns at your site for {1} days.\n\nIf you accept, {0} ratkin interns will arrive by drop pod. They lack practical trade skills, though they can handle basic hauling and chores until a Ratkin Kingdom shuttle arrives after {1} days.\n\nBeware: If any intern dies, is arrested, or goes missing, the quest will fail.</LastAutumn_AcademyInternsDescription>
+  <LastAutumn_AcademyInternsDescription>A cohort of well-connected graduates from the Royal Academy of Engineering needs "wasteland field experience" on their resumes, so the Academy is parking {0} interns at your site.\n\nThey can help with basic chores. Host them for {1} days until a shuttle arrives for pickup.</LastAutumn_AcademyInternsDescription>
   <LastAutumn_AcademyInternsArrivalLabel>Academy interns arrived</LastAutumn_AcademyInternsArrivalLabel>
-  <LastAutumn_AcademyInternsArrivalText>{0} Academy interns have arrived at your colony. You may assign them to basic chores, but keep every one of them safe for the next {1} days.</LastAutumn_AcademyInternsArrivalText>
+  <LastAutumn_AcademyInternsArrivalText>{0} Academy interns have arrived and will be picked up by shuttle in {1} days.</LastAutumn_AcademyInternsArrivalText>
   <LastAutumn_AcademyInternsPickupLabel>Intern pickup shuttle arrived</LastAutumn_AcademyInternsPickupLabel>
-  <LastAutumn_AcademyInternsPickupText>The Ratkin Kingdom's shuttle has arrived. Board all interns within three days; the shuttle will depart as soon as everyone is aboard.</LastAutumn_AcademyInternsPickupText>
+  <LastAutumn_AcademyInternsPickupText>The pickup shuttle for the interns has arrived. Board everyone within 3 days.</LastAutumn_AcademyInternsPickupText>
 
   <!-- 7. Stranded pack animals -->
   <LastAutumn_StrandedPackAnimalsName>Stranded pack animals</LastAutumn_StrandedPackAnimalsName>
-  <LastAutumn_StrandedPackAnimalsDescription>A Royal logistics convoy had to reroute around a sudden blizzard, leaving {0} {1} stricken with paralytic abasia and unable to continue. Academy logistics asks you to care for the animals for {2} days until a shuttle can extract them.\n\nIf you accept, {0} {1} will arrive by drop pod. They are suffering from paralytic abasia and must be kept in bed and fed by your colonists for {2} days, then loaded onto the pickup shuttle.\n\nBeware: If any animal dies, runs wild, or goes missing, the quest will fail.</LastAutumn_StrandedPackAnimalsDescription>
+  <LastAutumn_StrandedPackAnimalsDescription>A Royal logistics convoy had to reroute around a sudden blizzard, leaving {0} {1} stricken with paralytic abasia and unable to continue.\n\nAcademy logistics asks you to care for them for {2} days until a shuttle arrives for pickup.</LastAutumn_StrandedPackAnimalsDescription>
   <LastAutumn_StrandedPackAnimalsArrivalLabel>Stranded pack animals arrived</LastAutumn_StrandedPackAnimalsArrivalLabel>
-  <LastAutumn_StrandedPackAnimalsArrivalText>The {0} {1} entrusted to your care by the Royal logistics convoy have arrived. They are suffering from paralytic abasia and cannot move on their own—rescue them to animal beds and keep them fed and safe for the next {2} days until the pickup shuttle arrives.</LastAutumn_StrandedPackAnimalsArrivalText>
+  <LastAutumn_StrandedPackAnimalsArrivalText>The {0} {1} from the Royal logistics convoy have arrived. Care for them for {2} days until the pickup shuttle arrives.</LastAutumn_StrandedPackAnimalsArrivalText>
   <LastAutumn_StrandedPackAnimalsPickupLabel>Animal pickup shuttle arrived</LastAutumn_StrandedPackAnimalsPickupLabel>
-  <LastAutumn_StrandedPackAnimalsPickupText>The Ratkin Kingdom's shuttle has arrived. Have your colonists load all {0} aboard within three days; the shuttle will depart once all animals are aboard.</LastAutumn_StrandedPackAnimalsPickupText>
+  <LastAutumn_StrandedPackAnimalsPickupText>The pickup shuttle for the {0} has arrived. Load them all aboard within 3 days.</LastAutumn_StrandedPackAnimalsPickupText>
 
   <!-- 8. Propaganda monument -->
   <LastAutumn_PropagandaMonumentName>Vanity propaganda monument</LastAutumn_PropagandaMonumentName>
-  <LastAutumn_PropagandaMonumentDescription>The Ratkin Kingdom's Ministry of Propaganda has ordered a commemorative monument erected at the "Royal Cold-Climate Agricultural Research Station" so photographers can shoot inspiring frontier portraits to calm nerves back in the capital.\n\nIf you accept, the Kingdom will drop a monument marker along with any non-buildable decorative pieces. The small monument measures {0} and requires roughly these resources (total value {1}):\n\n{2}\n\nComplete construction within {3} days of accepting the quest to claim your rewards.</LastAutumn_PropagandaMonumentDescription>
+  <LastAutumn_PropagandaMonumentDescription>The Ratkin Kingdom's Ministry of Propaganda has ordered a monument erected at the "Royal Cold-Climate Agricultural Research Station" so photographers can shoot inspiring frontier portraits to calm nerves back in the capital.\n\nThe monument measures {0} and requires roughly these resources (total value {1}):\n\n{2}\n\nComplete it from the drop-podded marker within {3} days.</LastAutumn_PropagandaMonumentDescription>
   <LastAutumn_PropagandaMonumentMarkerCopyLabel>New monument marker arrived</LastAutumn_PropagandaMonumentMarkerCopyLabel>
-  <LastAutumn_PropagandaMonumentMarkerCopyText>Because the previous monument marker was destroyed, the Ratkin Kingdom has dropped a replacement copy.</LastAutumn_PropagandaMonumentMarkerCopyText>
+  <LastAutumn_PropagandaMonumentMarkerCopyText>The previous monument marker was destroyed. The Ratkin Kingdom has drop-podded a replacement.</LastAutumn_PropagandaMonumentMarkerCopyText>
   <LastAutumn_PropagandaMonumentTimeoutLabel>Monument deadline expired</LastAutumn_PropagandaMonumentTimeoutLabel>
-  <LastAutumn_PropagandaMonumentTimeoutText>You failed to finish the Ministry of Propaganda's monument before the deadline expired. The quest has failed.</LastAutumn_PropagandaMonumentTimeoutText>
+  <LastAutumn_PropagandaMonumentTimeoutText>Failed to finish the monument before the deadline. Quest failed.</LastAutumn_PropagandaMonumentTimeoutText>
 </LanguageData>

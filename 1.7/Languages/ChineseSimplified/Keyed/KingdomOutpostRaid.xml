@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_OutpostOption>王国据点袭击（消耗 {0} 情报，坐标有效期 {1} 天）</LastAutumn_OutpostOption>
-  <LastAutumn_OutpostLocated>已扣除 {0} 情报。我们已在世界地图上标出王国据点，请在 {1} 天内抵达。进入据点将被视为对王国发动攻击。</LastAutumn_OutpostLocated>
+  <LastAutumn_OutpostLocated>已扣除 {0} 情报。王国据点已在世界地图标出，坐标有效期 {1} 天。进入据点将视为攻击王国。</LastAutumn_OutpostLocated>
   <LastAutumn_OutpostUnavailable>暂时无法确认附近可抵达的王国据点，未扣除情报。</LastAutumn_OutpostUnavailable>
   <LastAutumn_OutpostRaidName>王国据点袭击</LastAutumn_OutpostRaidName>
-  <LastAutumn_OutpostRaidDescription>起义军从王国的补给记录中查到了一处驻军据点。守军将在 {0} 天后转移物资，请在此之前抵达。\n\n进入据点将被视为对王国发动攻击。守军在外围布设了陷阱和自动炮塔，摧毁发电机或切断电缆可以让炮塔停火。\n\n消灭据点内的威胁即可完成任务。仓库中存放着各类工业、能源、军需、医疗或科研物资，还可能存有王国情报或技术蓝图。撤离前记得带走战利品。</LastAutumn_OutpostRaidDescription>
+  <LastAutumn_OutpostRaidDescription>起义军查到一处王国补给据点，守军将在 {0} 天后转移物资。\n\n进入据点将视为攻击王国。外围布有陷阱与自动炮塔；消灭守军即可完成任务，据点仓库存有各类物资，并可能藏有王国情报或技术蓝图。</LastAutumn_OutpostRaidDescription>
 </LanguageData>

@@ -4,7 +4,7 @@
   <HediffDef ParentName="LastAutumn_RefugeeStatus">
     <defName>LastAutumn_RoyalGuest</defName>
     <label>royal guest</label>
-    <description>Under the protection of Project 143 until the end of the whiteout. Cannot work or be drafted.</description>
+    <description>A royal guest sheltered by Project 143 until the whiteout ends, taking no part in labor or combat.</description>
     <modExtensions>
       <li Class="LastAutumn.RefugeeWorkRestriction">
         <allowedWorkTags>None</allowedWorkTags>

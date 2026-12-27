@@ -26,7 +26,7 @@
   <AbilityDef ParentName="LastAutumn_XueStrikeBase">
     <defName>LastAutumn_XueKnockback</defName>
     <label>driving strike</label>
-    <description>Stun an adjacent enemy and knock them straight back. Lighter targets fly farther. Impacts can throw a second pawn or smash through walls. Shares a 6-second cooldown with pivot throw.</description>
+    <description>Stun an adjacent enemy and launch them backward, hurling bystanders aside or smashing through walls along the way. Smaller targets fly farther, and hitting a wall early inflicts heavier damage and a longer stun.</description>
     <iconPath>UI/Abilities/Stun</iconPath>
     <verbProperties><label>driving strike</label></verbProperties>
   </AbilityDef>
@@ -34,7 +34,7 @@
   <AbilityDef ParentName="LastAutumn_XueStrikeBase">
     <defName>LastAutumn_XueThrow</defName>
     <label>pivot throw</label>
-    <description>Grab an adjacent enemy and turn 90 degrees before throwing them. Select a target, then choose the left or right trajectory. Shares a 6-second cooldown with driving strike.</description>
+    <description>Grab an adjacent enemy and hurl them to the side, knocking bystanders aside or smashing through walls along the way.</description>
     <iconPath>UI/Abilities/SkipChaos</iconPath>
     <stunTargetWhileCasting>true</stunTargetWhileCasting>
     <verbProperties>
@@ -53,7 +53,7 @@
   <AbilityDef>
     <defName>LastAutumn_XueWallJump</defName>
     <label>wall jump</label>
-    <description>Jump up to 5 cells, then kick off walls or rock faces up to twice for up to 15 cells per kick. Landing zones show the fewest kicks needed: green for none, cyan for one, orange for two. Ties favor the fastest route. Landing on a closed door or kicking off a wall directly beside its frame deals 1 damage to the door and forces it to stay open. On landing, strike an adjacent enemy with the Ratkin dagger for up to 50% extra damage based on the final leap.</description>
+    <description>Kick off walls or rock faces up to twice for rapid traversal, bursting open doors along the route. If wielding a Ratkin dagger upon landing, follow through with a powerful slash against an adjacent enemy.</description>
     <iconPath>UI/Abilities/Skip</iconPath>
     <cooldownTicksRange>180</cooldownTicksRange>
     <jobDef>CastJump</jobDef>
@@ -76,7 +76,7 @@
   <AbilityDef>
     <defName>LastAutumn_XueHumanShield</defName>
     <label>human shield</label>
-    <description>Grab an adjacent enemy, then pursue a second enemy within 16 cells. The captive takes all incoming hits for up to 6 seconds. Within 4 cells of the second enemy, throw the captive at them, knocking both back on impact. A stun or a lost target ends the hold.</description>
+    <description>Seize an adjacent enemy as a human shield and charge another target while the captive absorbs incoming hits. Once close, hurl the captive into the target to knock both back.</description>
     <iconPath>UI/Abilities/Beckon</iconPath>
     <jobDef>LastAutumn_XueShieldRush</jobDef>
     <cooldownTicksRange>900</cooldownTicksRange>
@@ -124,7 +124,7 @@
   <AbilityDef ParentName="LastAutumn_XueGrenadeBase">
     <defName>LastAutumn_XueEMPGrenade</defName>
     <label>EMP grenade</label>
-    <description>Throw an EMP grenade without changing weapons. The delayed blast stuns mechanical targets and disrupts shields. Also affects allies.</description>
+    <description>Throw an EMP grenade whose blast stuns mechanical targets and disrupts shields.</description>
     <iconPath>Things/Item/Equipment/WeaponRanged/EMPGrenades</iconPath>
     <cooldownTicksRange>720</cooldownTicksRange>
     <verbProperties><label>throw EMP grenade</label></verbProperties>
@@ -138,7 +138,7 @@
   <AbilityDef ParentName="LastAutumn_XueGrenadeBase">
     <defName>LastAutumn_XueFragGrenade</defName>
     <label>frag grenade</label>
-    <description>Throw a fragmentation grenade without changing weapons. The delayed blast damages nearby pawns and buildings, including allies.</description>
+    <description>Throw a fragmentation grenade whose blast damages nearby pawns and structures.</description>
     <iconPath>Things/Item/Equipment/WeaponRanged/Grenades</iconPath>
     <cooldownTicksRange>600</cooldownTicksRange>
     <verbProperties><label>throw frag grenade</label></verbProperties>
@@ -152,7 +152,7 @@
   <AbilityDef ParentName="LastAutumn_XueGrenadeBase">
     <defName>LastAutumn_XueFlashbang</defName>
     <label>flashbang</label>
-    <description>Throw a flashbang without changing weapons. After a short delay, the flash stuns non-mechanical pawns within 4.5 cells for 3 seconds, including allies. Walls block the flash. The thrower is immune.</description>
+    <description>Throw a flashbang that briefly stuns unobstructed biological targets within its blast.</description>
     <iconPath>UI/Abilities/BlindingPulse</iconPath>
     <cooldownTicksRange>840</cooldownTicksRange>
     <verbProperties>

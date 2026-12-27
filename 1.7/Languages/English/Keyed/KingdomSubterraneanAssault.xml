@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Warning letter, emergence notification, and map overlays -->
-  <LastAutumn_SubterraneanWarningLabel>Subterranean assault: {0} Kingdom breach point(s) detected</LastAutumn_SubterraneanWarningLabel>
-  <LastAutumn_SubterraneanWarningText>The ground shudders underfoot! Seismic sensors have detected {0} synchronized Ratkin Kingdom drill breach point(s) tunneling toward the colony.\n\nAll drills will break through simultaneously in roughly {1} seconds, and the shock squads will immediately assault nearby targets!\n\nDetected breach points:\n{2}\n\nMove reserves into position around each breach point and brace for close-quarters combat.</LastAutumn_SubterraneanWarningText>
-  <LastAutumn_SubterraneanWarningExitLine>- Breach #{0}: {1} assault trooper(s) estimated</LastAutumn_SubterraneanWarningExitLine>
-  <LastAutumn_SubterraneanEmergedMessage>Kingdom subterranean assault teams have breached through {0} exit(s) ({1} trooper(s) total)!</LastAutumn_SubterraneanEmergedMessage>
-  <LastAutumn_SubterraneanExitOverlayLabel>Drill breach #{0} ({1}s)</LastAutumn_SubterraneanExitOverlayLabel>
-  <LastAutumn_SubterraneanSpawnerInspect>Drill breach #{0} · Emerging in {1}s</LastAutumn_SubterraneanSpawnerInspect>
+  <LastAutumn_SubterraneanWarningLabel>Kingdom subterranean assault ({0})</LastAutumn_SubterraneanWarningLabel>
+  <LastAutumn_SubterraneanWarningText>Seismic sensors have detected {0} Ratkin Kingdom drill breach point(s) tunneling into the colony, expected to emerge simultaneously in roughly {1} seconds.\n\nDetected breach points:\n{2}</LastAutumn_SubterraneanWarningText>
+  <LastAutumn_SubterraneanWarningExitLine>- Breach #{0}: ~{1} assault trooper(s)</LastAutumn_SubterraneanWarningExitLine>
+  <LastAutumn_SubterraneanEmergedMessage>Kingdom subterranean assault teams have breached from {0} exit(s) ({1} total).</LastAutumn_SubterraneanEmergedMessage>
+  <LastAutumn_SubterraneanExitOverlayLabel>Breach #{0} ({1}s)</LastAutumn_SubterraneanExitOverlayLabel>
+  <LastAutumn_SubterraneanSpawnerInspect>Breach #{0} · Emerging in ~{1}s</LastAutumn_SubterraneanSpawnerInspect>
 
   <!-- Failure messages -->
   <LastAutumn_SubterraneanFailNoHomeMap>No player home map found.</LastAutumn_SubterraneanFailNoHomeMap>

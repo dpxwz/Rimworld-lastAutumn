@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_CasualtyTransferName>Casualty transfer</LastAutumn_CasualtyTransferName>
-  <LastAutumn_CasualtyTransferDescription>A major construction accident at nearby Project 155 has overwhelmed its infirmary. The Ratkin Kingdom's Royal Academy of Engineering is transferring the injured to neighboring colonies to ease the strain.\n\nIf you accept, the Academy will send {0} injured ratkin to your colony by drop pod. Care for them for {1} days until the Kingdom sends a shuttle to collect everyone.\n\nBeware: If any patient dies, the quest will fail.</LastAutumn_CasualtyTransferDescription>
-  <LastAutumn_CasualtyTransferArrivalLabel>Casualties from Project 155 have arrived</LastAutumn_CasualtyTransferArrivalLabel>
-  <LastAutumn_CasualtyTransferArrivalText>The drop pods carrying the injured have arrived. Bring the patients to bed for treatment.</LastAutumn_CasualtyTransferArrivalText>
+  <LastAutumn_CasualtyTransferDescription>A construction accident at Project 155 has overwhelmed its infirmary, and the Royal Academy of Engineering is transferring casualties to neighboring sites.\n\nTake in and care for {0} patients for {1} days until a shuttle arrives for pickup.</LastAutumn_CasualtyTransferDescription>
+  <LastAutumn_CasualtyTransferArrivalLabel>Project 155 casualties arrived</LastAutumn_CasualtyTransferArrivalLabel>
+  <LastAutumn_CasualtyTransferArrivalText>The casualties from Project 155 have arrived by drop pod.</LastAutumn_CasualtyTransferArrivalText>
   <LastAutumn_CasualtyTransferPickupLabel>Medical shuttle arrived</LastAutumn_CasualtyTransferPickupLabel>
-  <LastAutumn_CasualtyTransferPickupText>The kingdom's shuttle has arrived. You have three days to board every patient. Have a colonist carry anyone who still cannot walk. The shuttle will depart as soon as everyone is aboard.</LastAutumn_CasualtyTransferPickupText>
+  <LastAutumn_CasualtyTransferPickupText>The medical shuttle has arrived. Board all patients within 3 days.</LastAutumn_CasualtyTransferPickupText>
 </LanguageData>

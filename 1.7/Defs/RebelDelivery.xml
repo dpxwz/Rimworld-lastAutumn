@@ -11,7 +11,7 @@
     <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
     <letterDef>PositiveEvent</letterDef>
     <letterLabel>Rebel delivery</letterLabel>
-    <letterText>A drop pod from the Ratkin Rebel Army has landed at your colony, carrying a rebel communications radio. Install it to establish direct contact with the rebels.</letterText>
+    <letterText>A drop pod from the Ratkin Rebel Army has landed at the colony, carrying a rebel communications radio.</letterText>
     <baseChance>0</baseChance>
   </IncidentDef>
 </Defs>

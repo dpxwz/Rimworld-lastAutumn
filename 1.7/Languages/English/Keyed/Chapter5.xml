@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LA_C5_Brief>Project 143 in the whiteout</LA_C5_Brief>
-  <LA_C5_KingdomAlly>The Kingdom has chosen Project 143 as its last refuge. Hold off the rebels for 28 days and protect the incoming monarch and both heirs. All three must survive the fighting.</LA_C5_KingdomAlly>
-  <LA_C5_KingdomNonAlly>Rebel troops are advancing on Project 143. The Crown has yet to recognize our autonomy. Watch for a royal transmission.</LA_C5_KingdomNonAlly>
-  <LA_C5_RebelAligned>Project 143 stands with the rebellion. Survive the 28-day whiteout, repel the Kingdom’s assaults and neutralize the twin railway guns to win.</LA_C5_RebelAligned>
-  <LA_C5_BothHostile>Both the Kingdom and the rebels are marching on Project 143. Survive the 28-day whiteout and repel both armies.</LA_C5_BothHostile>
+  <LA_C5_KingdomAlly>The Kingdom has designated Project 143 as its last refuge. Repel the rebels for 28 days and keep the incoming monarch and both heirs alive.</LA_C5_KingdomAlly>
+  <LA_C5_KingdomNonAlly>Rebel troops are advancing on Project 143, and the Crown has yet to recognize our autonomy.</LA_C5_KingdomNonAlly>
+  <LA_C5_RebelAligned>The rebels will help defend Project 143. Survive the 28-day whiteout, repel the Kingdom’s assaults, and neutralize the twin railway guns.</LA_C5_RebelAligned>
+  <LA_C5_BothHostile>Both the Kingdom and the rebels have targeted Project 143. Survive the 28-day whiteout and repel both armies.</LA_C5_BothHostile>
   <LA_C5_Balance>Strength after Project 144\nKingdom  {0}\nRebels  {1}</LA_C5_Balance>
   <LA_C5_Weakened>Weakened (×0.85)</LA_C5_Weakened>
   <LA_C5_Normal>Normal (×1.00)</LA_C5_Normal>
   <LA_C5_Empowered>Empowered (×1.15)</LA_C5_Empowered>
   <LA_C5_Notice>The court evacuates</LA_C5_Notice>
-  <LA_C5_NoticeText>The capital’s heating network has failed. The monarch, two heirs and four guards will arrive by underground passage in three days. Prepare three beds in heated rooms.</LA_C5_NoticeText>
+  <LA_C5_NoticeText>The capital’s heating network has failed. Escorted by four guards, the monarch and two heirs will arrive via the underground passage in three days.</LA_C5_NoticeText>
   <LA_C5_Arrived>The royal party arrives</LA_C5_Arrived>
-  <LA_C5_ArrivedText>The monarch {0} and heirs {1} and {2} have arrived near the tower. They will stay as guests and cannot work or be drafted. All three must survive. Guard casualties do not affect the outcome.</LA_C5_ArrivedText>
+  <LA_C5_ArrivedText>The monarch {0} and heirs {1} and {2} have arrived near the tower. All three must survive until the end of the campaign; guard casualties do not count.</LA_C5_ArrivedText>
   <LA_C5_NoDraft>Royal guests cannot be drafted.</LA_C5_NoDraft>
   <LA_C5_Alive>Royal survivors {0}/3</LA_C5_Alive>
-  <LA_C5_Protect>The monarch and both heirs must survive until the end. Surviving members of the court are listed below.</LA_C5_Protect>
+  <LA_C5_Protect>The monarch and both heirs must survive until the end. Currently alive:</LA_C5_Protect>
   <LA_C5_Xue>Final rebel assault</LA_C5_Xue>
-  <LA_C5_XueText>Xue is leading the rebels into Project 143. Hold the tower and repel their final assault.</LA_C5_XueText>
+  <LA_C5_XueText>Xue is personally leading the rebels into Project 143.</LA_C5_XueText>
   <LA_C5_Hold>The last battle</LA_C5_Hold>
-  <LA_C5_HoldText>The whiteout has lasted 28 days. Repel the remaining attackers and neutralize any hostile railway guns to finish the campaign.</LA_C5_HoldText>
+  <LA_C5_HoldText>The whiteout has reached 28 days. Clear the remaining attackers and neutralize hostile railway guns to end the campaign.</LA_C5_HoldText>
   <LA_C5_NewCapital>Victory · New capital</LA_C5_NewCapital>
   <LA_C5_NewCapitalText>The monarch and both heirs survived. As the snow clears, the court gathers beneath the tower to proclaim Project 143 the new capital.</LA_C5_NewCapitalText>
   <LA_C5_RoyalLoss>Defeat · The royal loss</LA_C5_RoyalLoss>

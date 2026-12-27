@@ -1,74 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_WinterTaxName>Emergency winter tax</LastAutumn_WinterTaxName>
-  <LastAutumn_WinterTaxDescription>With coal reserves running dangerously low in the royal capital, the Ratkin Kingdom is levying an emergency coal tax scaled to each colony's wealth.\n\nBased on the Kingdom's assessment of your colony ({0}), your expected quota is {1} coal. Declare your contribution within 24 hours; missing the deadline ends the levy and reduces goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxDescription>
-  <LastAutumn_WinterTaxDescription_Auditing>We declared {1} coal against an expected quota of {2}. Suspecting underreporting, the Ratkin Kingdom has sent Auditor {0} to inspect the colony.\n\nYou may try bribing {0} to sign off on the report; if the auditor is imprisoned or dies, you must explain what happened via the Kingdom communications radio within 24 hours.\n\nBeware: If the auditor leaves alive unbribed, your underreporting will be exposed—and the penalty is even heavier if they escape after being threatened.</LastAutumn_WinterTaxDescription_Auditing>
-  <LastAutumn_WinterTaxDescription_Imprisoned>Auditor {0} is currently in custody (declared: {1} coal, expected: {2} coal).\n\nExplain what happened via the Ratkin Kingdom communications radio within 24 hours; you may report a cause of death while the auditor is still alive and deliver the corpse by the follow-up deadline.\n\nBeware: Refusing, missing the deadline, or losing custody of the auditor will severely reduce goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxDescription_Imprisoned>
-  <LastAutumn_WinterTaxDescription_AuditorDead>Auditor {0} is dead (declared: {1} coal, expected: {2} coal).\n\nExplain the auditor's cause of death via the Ratkin Kingdom communications radio before the deadline. Refusing or missing the deadline will severely reduce goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxDescription_AuditorDead>
+  <LastAutumn_WinterTaxDescription>With coal reserves running low in the capital, the Ratkin Kingdom is levying an emergency coal tax scaled to each site's wealth.\n\nBased on your colony's wealth ({0}), your expected quota is {1} coal. Declare your contribution within 24 hours.</LastAutumn_WinterTaxDescription>
+  <LastAutumn_WinterTaxDescription_Auditing>We declared {1} coal (expected: {2}). Suspecting underreporting, the Kingdom has sent Auditor {0} to inspect the colony.\n\nYou may try bribing {0}; if the auditor is imprisoned or dies, you must explain via the Kingdom radio within 24 hours.</LastAutumn_WinterTaxDescription_Auditing>
+  <LastAutumn_WinterTaxDescription_Imprisoned>Auditor {0} is in custody (declared: {1}, expected: {2}).\n\nAccount for the auditor via the Kingdom radio within 24 hours.</LastAutumn_WinterTaxDescription_Imprisoned>
+  <LastAutumn_WinterTaxDescription_AuditorDead>Auditor {0} is dead (declared: {1}, expected: {2}).\n\nExplain the cause of death via the Kingdom radio before the deadline.</LastAutumn_WinterTaxDescription_AuditorDead>
 
-  <LastAutumn_WinterTaxOpenDialogButton>Declare coal tax amount</LastAutumn_WinterTaxOpenDialogButton>
-  <LastAutumn_WinterTaxDialogBody>The Ratkin Kingdom is levying coal for the royal capital based on colony wealth.\n\nCurrent colony wealth: {0}\nExpected coal tax: {1}\nCurrent coal in colony storage: {2}\nTime left to declare: {3}</LastAutumn_WinterTaxDialogBody>
+  <LastAutumn_WinterTaxOpenDialogButton>Declare coal amount</LastAutumn_WinterTaxOpenDialogButton>
+  <LastAutumn_WinterTaxDialogBody>The Ratkin Kingdom is levying heating coal based on colony wealth.\n\nColony wealth: {0}\nExpected quota: {1}\nCurrent stock: {2}\nTime remaining: {3}</LastAutumn_WinterTaxDialogBody>
   <LastAutumn_WinterTaxDeclarationTimeLeft>Time left to declare the winter tax: {0}</LastAutumn_WinterTaxDeclarationTimeLeft>
-  <LastAutumn_WinterTaxExplanationTimeLeft>Time left to explain the auditor's death: {0}</LastAutumn_WinterTaxExplanationTimeLeft>
+  <LastAutumn_WinterTaxExplanationTimeLeft>Time left to explain: {0}</LastAutumn_WinterTaxExplanationTimeLeft>
   <LastAutumn_WinterTaxInputLabel>Self-reported coal amount ({0} of expected):</LastAutumn_WinterTaxInputLabel>
   <LastAutumn_WinterTaxConfirmButton>Confirm declaration</LastAutumn_WinterTaxConfirmButton>
-  <LastAutumn_WinterTaxLowballReply>"Who the hell do you think you're fooling?!"\n\nSeeing that you declared only {0} coal against an expected baseline of {1}, upper management erupted over the radio. You lost {2} goodwill with the Ratkin Kingdom and were ordered to fill out the declaration again immediately!</LastAutumn_WinterTaxLowballReply>
+  <LastAutumn_WinterTaxLowballReply>"Who the hell do you think you're fooling?!"\n\nYou declared only {0} coal against an expected {1}. The voice on the radio cursed you out and ordered a new declaration. Ratkin Kingdom goodwill −{2}.</LastAutumn_WinterTaxLowballReply>
   <LastAutumn_WinterTaxDeclarationOverdueLetterLabel>Winter tax declaration overdue</LastAutumn_WinterTaxDeclarationOverdueLetterLabel>
-  <LastAutumn_WinterTaxDeclarationOverdueLetterText>We failed to declare the winter tax within 24 hours. The levy has ended, costing −{0} goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxDeclarationOverdueLetterText>
+  <LastAutumn_WinterTaxDeclarationOverdueLetterText>Failed to declare the winter tax in time. The levy has ended. Ratkin Kingdom goodwill −{0}.</LastAutumn_WinterTaxDeclarationOverdueLetterText>
 
   <LastAutumn_WinterTaxAuditorLetterLabel>Royal auditor arrived</LastAutumn_WinterTaxAuditorLetterLabel>
-  <LastAutumn_WinterTaxAuditorLetterText>Our declared winter tax ({1} coal) fell well short of the expected assessment ({2} coal). The Ratkin Kingdom has sent Auditor {0} to inspect the colony.\n\n{0} will investigate for a time before leaving. A colonist can speak with {0} to try bribing them; if the auditor is imprisoned or dies, you have 24 hours to respond via the Kingdom communications radio.\n\nThe auditor will expose the underreporting if they leave alive, and escaping after being threatened carries a harsher penalty.</LastAutumn_WinterTaxAuditorLetterText>
-  <LastAutumn_WinterTaxAuditorDialogue>Auditor {0} is cross-checking the colony's assets against your declaration ({1} coal declared out of {2} expected).\n\nSlipping {0} a bribe of {3} silver might be enough to make the discrepancy disappear from the report...</LastAutumn_WinterTaxAuditorDialogue>
+  <LastAutumn_WinterTaxAuditorLetterText>Because your declared amount ({1} coal) fell well short of the expected {2}, the Kingdom has sent Auditor {0} to inspect the colony.</LastAutumn_WinterTaxAuditorLetterText>
+  <LastAutumn_WinterTaxAuditorDialogue>Auditor {0} is auditing the colony's assets (declared: {1}, expected: {2}).\n\nPerhaps {3} silver could smooth out the discrepancy on the report...</LastAutumn_WinterTaxAuditorDialogue>
   <LastAutumn_WinterTaxAuditorBribe>Bribe the auditor ({0} silver)</LastAutumn_WinterTaxAuditorBribe>
-  <LastAutumn_WinterTaxAuditorBribed>Auditor {0} quietly pocketed the silver, signed off on your declared figure, and is now leaving the colony.</LastAutumn_WinterTaxAuditorBribed>
-  <LastAutumn_WinterTaxAuditorFinishedLeaving>Auditor {0} has finished inspecting the colony and is now leaving!</LastAutumn_WinterTaxAuditorFinishedLeaving>
-  <LastAutumn_WinterTaxAuditorFleeing>Auditor {0} is trying to flee the colony!</LastAutumn_WinterTaxAuditorFleeing>
-  <LastAutumn_WinterTaxAuditorImprisonedMsg>Auditor {0} is in custody. Use the Ratkin Kingdom radio to explain the auditor's cause of death within 24 hours.</LastAutumn_WinterTaxAuditorImprisonedMsg>
-  <LastAutumn_WinterTaxAuditorDeadRadioHint>Auditor {0} is dead. Use the Ratkin Kingdom radio to explain the cause of death before the deadline.</LastAutumn_WinterTaxAuditorDeadRadioHint>
+  <LastAutumn_WinterTaxAuditorBribed>Auditor {0} took the silver, signed off on the report, and is leaving.</LastAutumn_WinterTaxAuditorBribed>
+  <LastAutumn_WinterTaxAuditorFinishedLeaving>Auditor {0} has finished the inspection and is leaving.</LastAutumn_WinterTaxAuditorFinishedLeaving>
+  <LastAutumn_WinterTaxAuditorFleeing>Auditor {0} was threatened and is fleeing.</LastAutumn_WinterTaxAuditorFleeing>
+  <LastAutumn_WinterTaxAuditorImprisonedMsg>Auditor {0} is in custody. Explain via the Kingdom radio within 24 hours.</LastAutumn_WinterTaxAuditorImprisonedMsg>
+  <LastAutumn_WinterTaxAuditorDeadRadioHint>Auditor {0} is dead. Explain the cause of death via the Kingdom radio before the deadline.</LastAutumn_WinterTaxAuditorDeadRadioHint>
 
   <LastAutumn_WinterTaxExposedLetterLabel>Tax underreporting exposed</LastAutumn_WinterTaxExposedLetterLabel>
-  <LastAutumn_WinterTaxExposedLetterText>Auditor {0} left our colony and reported the inspection findings back to the capital. The Kingdom discovered that we underreported our winter tax (declaring {1} coal instead of {2}), costing −{3} goodwill with the Ratkin Kingdom.\n\nThe Kingdom has issued a mandatory levy requiring us to deliver 100% of the expected coal ({2} units)!</LastAutumn_WinterTaxExposedLetterText>
-  <LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText>Auditor {0} escaped after being threatened and reported the incident to the capital, exposing our underreporting ({1} coal declared out of {2} expected). Ratkin Kingdom goodwill fell by {3}.\n\nThe Kingdom has issued a mandatory levy for 100% of the expected coal ({2} units).</LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText>
+  <LastAutumn_WinterTaxExposedLetterText>Auditor {0} reported the inspection results after leaving, exposing your underreporting ({1} declared, {2} expected). Ratkin Kingdom goodwill −{3}.\n\nThe Kingdom has issued a mandatory levy for the full {2} coal.</LastAutumn_WinterTaxExposedLetterText>
+  <LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText>Auditor {0} escaped after being threatened and reported what happened, exposing your underreporting ({1} declared, {2} expected). Ratkin Kingdom goodwill −{3}.\n\nThe Kingdom has issued a mandatory levy for the full {2} coal.</LastAutumn_WinterTaxThreatenedAuditorEscapedLetterText>
 
   <LastAutumn_KingdomRadioExplainAuditorDeath>Explain auditor's cause of death</LastAutumn_KingdomRadioExplainAuditorDeath>
-  <LastAutumn_WinterTaxRadioExplainPrompt>The Royal Audit Bureau wants to know why Auditor {0} has not reported back. How will you explain the auditor's death?\n\nTime remaining: {1}</LastAutumn_WinterTaxRadioExplainPrompt>
-  <LastAutumn_WinterTaxRadioRefuseExplain>Refuse to explain the auditor's cause of death</LastAutumn_WinterTaxRadioRefuseExplain>
-  <LastAutumn_WinterTaxRadioFakeDeath>Fabricate the cause of death</LastAutumn_WinterTaxRadioFakeDeath>
+  <LastAutumn_WinterTaxRadioExplainPrompt>The Royal Audit Bureau is asking about Auditor {0}'s whereabouts. How will you explain?\n\nTime remaining: {1}</LastAutumn_WinterTaxRadioExplainPrompt>
+  <LastAutumn_WinterTaxRadioRefuseExplain>Refuse to explain</LastAutumn_WinterTaxRadioRefuseExplain>
+  <LastAutumn_WinterTaxRadioFakeDeath>Fabricate cause of death</LastAutumn_WinterTaxRadioFakeDeath>
   <LastAutumn_WinterTaxRadioFakePrompt>Choose the cause of death to report for Auditor {0}.\n\nTime remaining: {1}</LastAutumn_WinterTaxRadioFakePrompt>
-  <LastAutumn_WinterTaxRadioClaimRoofCollapse>Claim the auditor died in a worksite accident (roof collapse damage)</LastAutumn_WinterTaxRadioClaimRoofCollapse>
-  <LastAutumn_WinterTaxRadioClaimHypothermia>Claim the auditor froze to death on the road (hypothermia)</LastAutumn_WinterTaxRadioClaimHypothermia>
+  <LastAutumn_WinterTaxRadioClaimRoofCollapse>Claim they died in a roof collapse</LastAutumn_WinterTaxRadioClaimRoofCollapse>
+  <LastAutumn_WinterTaxRadioClaimHypothermia>Claim they died of hypothermia on the road</LastAutumn_WinterTaxRadioClaimHypothermia>
 
   <LastAutumn_WinterTaxRefusedExplainLetterLabel>The auditor is unaccounted for</LastAutumn_WinterTaxRefusedExplainLetterLabel>
-  <LastAutumn_WinterTaxRefusedExplainLetterText>We refused to account for Auditor {0}. The Royal Audit Bureau is furious, costing −{1} goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxRefusedExplainLetterText>
-  <LastAutumn_WinterTaxExplanationOverdueLetterText>We failed to account for Auditor {0} within 24 hours. The Kingdom treated our silence as a refusal, costing −{1} goodwill.</LastAutumn_WinterTaxExplanationOverdueLetterText>
-  <LastAutumn_WinterTaxAuditorLostLetterText>Auditor {0} is no longer in our custody. The Kingdom treats this as a refusal to explain, costing −{1} goodwill.</LastAutumn_WinterTaxAuditorLostLetterText>
-  <LastAutumn_WinterTaxRefusedExplainCoalFollowUp>The Kingdom is levying the {0} coal we originally declared.</LastAutumn_WinterTaxRefusedExplainCoalFollowUp>
+  <LastAutumn_WinterTaxRefusedExplainLetterText>Refused to account for Auditor {0}. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxRefusedExplainLetterText>
+  <LastAutumn_WinterTaxExplanationOverdueLetterText>Failed to account for Auditor {0} before the deadline. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxExplanationOverdueLetterText>
+  <LastAutumn_WinterTaxAuditorLostLetterText>Lost custody of Auditor {0}. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxAuditorLostLetterText>
+  <LastAutumn_WinterTaxRefusedExplainCoalFollowUp>The Kingdom is still levying the {0} coal you originally declared.</LastAutumn_WinterTaxRefusedExplainCoalFollowUp>
 
   <LastAutumn_WinterTaxCoalDeliveryName>Coal tax delivery</LastAutumn_WinterTaxCoalDeliveryName>
-  <LastAutumn_WinterTaxCoalDeliveryDesc>The Ratkin Kingdom's emergency winter tax levy is now in effect. Deliver {0} coal to support heating in the royal capital to earn {2} Kingdom contribution.\n\nPlace a total of {0} coal within range of powered orbital trade beacons and deliver it within {1} days. Missing the deadline will reduce goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxCoalDeliveryDesc>
-  <LastAutumn_WinterTaxCoalDeliveryDescOver>The Ratkin Kingdom's emergency winter tax levy is now in effect. Pleased with your over-quota pledge of {0} coal, the capital is awarding {2} Kingdom contribution upon delivery.\n\nPlace a total of {0} coal within range of powered orbital trade beacons and deliver it within {1} days. Missing the deadline will reduce goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxCoalDeliveryDescOver>
+  <LastAutumn_WinterTaxCoalDeliveryDesc>The winter tax levy is in effect. Deliver {0} coal via orbital trade beacon within {1} days to earn {2} Kingdom contribution.</LastAutumn_WinterTaxCoalDeliveryDesc>
+  <LastAutumn_WinterTaxCoalDeliveryDescOver>The capital appreciates your over-quota pledge. Deliver {0} coal via orbital trade beacon within {1} days to earn {2} Kingdom contribution.</LastAutumn_WinterTaxCoalDeliveryDescOver>
   <LastAutumn_WinterTaxCoalSubmit>Submit winter tax coal ({0} left)</LastAutumn_WinterTaxCoalSubmit>
   <LastAutumn_WinterTaxCoalSubmittedMsg>Submitted {0} winter tax coal and earned {1} Kingdom contribution.</LastAutumn_WinterTaxCoalSubmittedMsg>
 
-  <LastAutumn_WinterTaxDeathCauseRoofCollapse>worksite accident (roof collapse)</LastAutumn_WinterTaxDeathCauseRoofCollapse>
-  <LastAutumn_WinterTaxDeathCauseHypothermia>freezing on the road (hypothermia)</LastAutumn_WinterTaxDeathCauseHypothermia>
+  <LastAutumn_WinterTaxDeathCauseRoofCollapse>roof collapse</LastAutumn_WinterTaxDeathCauseRoofCollapse>
+  <LastAutumn_WinterTaxDeathCauseHypothermia>hypothermia</LastAutumn_WinterTaxDeathCauseHypothermia>
   <LastAutumn_WinterTaxCorpseDeliveryName>Deliver auditor's corpse</LastAutumn_WinterTaxCorpseDeliveryName>
-  <LastAutumn_WinterTaxCorpseDeliveryDesc>We reported to the Ratkin Kingdom that Auditor {0} died of "{1}." The Royal Audit Bureau and its forensic division have established a temporary "Kingdom rendezvous point" on the world map.\n\nWithin {2} days, deliver the corpse of Auditor {0} to the Kingdom rendezvous point via caravan or transport pod for autopsy.\n\nBeware: Missing the deadline or failing the forensic inspection will carry severe consequences.</LastAutumn_WinterTaxCorpseDeliveryDesc>
+  <LastAutumn_WinterTaxCorpseDeliveryDesc>You reported that Auditor {0} died of "{1}." Skeptical, royal forensic examiners demand the corpse be delivered to the "Kingdom rendezvous point" on the world map within {2} days for autopsy.</LastAutumn_WinterTaxCorpseDeliveryDesc>
   <LastAutumn_WinterTaxDeliverCorpseOption>Deliver auditor's corpse to {0}</LastAutumn_WinterTaxDeliverCorpseOption>
   <LastAutumn_WinterTaxDeliverCorpseReport>Delivering auditor's corpse to {0}.</LastAutumn_WinterTaxDeliverCorpseReport>
   <LastAutumn_WinterTaxCaravanMissingCorpse>Caravan is not carrying the auditor's corpse</LastAutumn_WinterTaxCaravanMissingCorpse>
   <LastAutumn_WinterTaxPodMissingCorpse>Transport pods do not contain the auditor's corpse</LastAutumn_WinterTaxPodMissingCorpse>
 
   <LastAutumn_WinterTaxForensicOrganMissingLabel>Autopsy: Absurd anomaly</LastAutumn_WinterTaxForensicOrganMissingLabel>
-  <LastAutumn_WinterTaxForensicOrganMissingRoofText>The medical examiner immediately spotted an anomaly: "So a collapsing ceiling knocked their damn organs right out of their body, did it?!"\n\nWhile examining the remains of Auditor {0}, royal forensic examiners discovered that vital internal organs (heart, liver, lungs, or kidneys) were missing! Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicOrganMissingRoofText>
-  <LastAutumn_WinterTaxForensicOrganMissingColdText>The medical examiner immediately spotted an anomaly: "So a cold snap froze their damn organs right out of their body, did it?!"\n\nWhile examining the remains of Auditor {0}, royal forensic examiners discovered that vital internal organs (heart, liver, lungs, or kidneys) were missing! Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicOrganMissingColdText>
+  <LastAutumn_WinterTaxForensicOrganMissingRoofText>The medical examiner immediately spotted an anomaly: "So a collapsing ceiling knocked their damn organs right out of their body, did it?!"\n\nThe autopsy on Auditor {0} revealed missing vital organs, exposing the lie on the spot. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicOrganMissingRoofText>
+  <LastAutumn_WinterTaxForensicOrganMissingColdText>The medical examiner immediately spotted an anomaly: "So a cold snap froze their damn organs right out of their body, did it?!"\n\nThe autopsy on Auditor {0} revealed missing vital organs, exposing the lie on the spot. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicOrganMissingColdText>
 
   <LastAutumn_WinterTaxForensicSuspiciousLabel>Autopsy: Suspected foul play</LastAutumn_WinterTaxForensicSuspiciousLabel>
-  <LastAutumn_WinterTaxForensicSuspiciousText>After examining the remains of Auditor {0} at the rendezvous point, the medical examiner reported that the actual cause of death did not match your account, or that the body bore excessive sharp and blunt weapon wounds.\n\nThe Ratkin Kingdom strongly suspects you faked the auditor's accidental death. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicSuspiciousText>
+  <LastAutumn_WinterTaxForensicSuspiciousText>After examining Auditor {0}'s remains, the medical examiner concluded the injuries did not match the reported cause of death and suspects you staged an accident. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicSuspiciousText>
 
   <LastAutumn_WinterTaxForensicAcceptedLabel>Autopsy: Case closed</LastAutumn_WinterTaxForensicAcceptedLabel>
-  <LastAutumn_WinterTaxForensicAcceptedText>The medical examiner at the rendezvous point completed the autopsy on Auditor {0}. Because the cause of death matched your report and there were few other suspicious wounds, no further anomalies were found.\n\nAlthough the Kingdom is somewhat displeased by the auditor's untimely death in your jurisdiction (Ratkin Kingdom goodwill −{1}), the case was closed as an accident and your self-reported coal quota was accepted.</LastAutumn_WinterTaxForensicAcceptedText>
+  <LastAutumn_WinterTaxForensicAcceptedText>The autopsy on Auditor {0} turned up no obvious inconsistencies. The case was closed as an accident and your declared coal quota was accepted.\n\nThe Kingdom remains displeased by the auditor's death in your territory. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicAcceptedText>
 
   <LastAutumn_WinterTaxForensicOverdueLabel>Failed to deliver auditor's corpse</LastAutumn_WinterTaxForensicOverdueLabel>
-  <LastAutumn_WinterTaxForensicOverdueText>We failed to deliver the remains of Auditor {0} to the Kingdom rendezvous point before the deadline. The capital concluded that we destroyed the evidence, costing −{1} goodwill with the Ratkin Kingdom.</LastAutumn_WinterTaxForensicOverdueText>
+  <LastAutumn_WinterTaxForensicOverdueText>Failed to deliver Auditor {0}'s remains before the deadline. The capital concluded you destroyed the evidence. Ratkin Kingdom goodwill −{1}.</LastAutumn_WinterTaxForensicOverdueText>
 </LanguageData>

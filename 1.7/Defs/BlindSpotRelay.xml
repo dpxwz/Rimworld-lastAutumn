@@ -27,7 +27,7 @@
   <SitePartDef>
     <defName>LastAutumn_BorderWeatherStation</defName>
     <label>Kingdom border weather station</label>
-    <description>A frontier weather station operated by the Ratkin Kingdom. Two Commissariat guards patrol the site around a large weather monitoring device.</description>
+    <description>A frontier weather station operated by the Ratkin Kingdom, equipped with a large weather monitoring device and patrolled by Kingdom commissars.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ConditionCauser</expandingIconTexture>
     <considerEnteringAsAttack>false</considerEnteringAsAttack>

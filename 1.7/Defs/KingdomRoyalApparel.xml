@@ -5,7 +5,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RoyalMonarchGreatcoat</defName>
     <label>imperial ermine greatcoat</label>
-    <description>A floor-length midnight-navy winter greatcoat worn by the Ratkin Kingdom monarch, draped in a snowy-white ermine fur mantle with a crimson royal cape, ceremonial sash, and gilded regalia. Tailored with thick insulated lining for extreme polar freezes.</description>
+    <description>A double-breasted winter greatcoat worn by the Ratkin Kingdom monarch, draped in an ermine mantle and crimson royal cape with a royal sash and gilded insignia.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ApparelNoble</li>
@@ -77,7 +77,7 @@
   <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_RoyalMonarchCrown</defName>
     <label>imperial winter crown</label>
-    <description>The sovereign winter crown of the Ratkin Kingdom, rimmed in thick snowy ermine fur and wrought in gilded gold with crimson velvet, faceted rubies, and a gear-and-orb royal finial.</description>
+    <description>The winter crown of the Ratkin Kingdom monarch, rimmed in ermine fur and lined with crimson velvet beneath gilded arches set with rubies and a geared orb.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_HeadgearNoble</li>
@@ -155,7 +155,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RoyalCourtMantle</defName>
     <label>royal court winter mantle</label>
-    <description>An aristocratic crimson-burgundy winter dress-coat and fur-trimmed shoulder capelet embroidered in fine gold thread, complete with braided clasp cords and a cream fur hand-muff designed for bitter cold.</description>
+    <description>A heavy crimson wool winter robe and fur-trimmed capelet worn by royalty, embroidered with gold thread and paired with a fur hand-muff.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ApparelNoble</li>
@@ -225,7 +225,7 @@
   <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_RoyalCourtPillboxHat</defName>
     <label>royal court pillbox hat</label>
-    <description>A crimson velvet court winter pillbox hat bordered in plush cream fur and braided gold cord, accented with a gilded rose brooch and twin white plumes.</description>
+    <description>A crimson velvet court winter hat trimmed with white fur and gold thread, pinned on the side with a gilded rose brooch and white plumes.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_HeadgearNoble</li>
@@ -293,7 +293,7 @@
   <ThingDef ParentName="RK_ApparelMakeableBase">
     <defName>LastAutumn_RoyalFrostguardCoat</defName>
     <label>frostguard cuirass greatcoat</label>
-    <description>An ivory-white heavy winter greatcoat reinforced with a dark-steel and plasteel-backed cuirass, gilded brass trim, contoured steel pauldrons, and a crimson palace guard shoulder capelet. Built to withstand fierce gunfire and whiteout blizzards alike.</description>
+    <description>An ivory-white winter greatcoat worn by royal frostguards, armored with a gilded dark-steel cuirass and a crimson shoulder capelet.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ApparelArmor</li>
@@ -365,7 +365,7 @@
   <ThingDef ParentName="RK_HatMakeableBase">
     <defName>LastAutumn_RoyalFrostguardHelmet</defName>
     <label>crested frostguard helmet</label>
-    <description>An open-face dark-steel and plasteel-lined winter combat helmet worn by Ratkin royal palace guards, fitted with an ornate gilded brow plate, crimson horsehair crest, and thick sheepskin-lined ear and nape flaps.</description>
+    <description>A dark-steel winter combat helmet worn by royal frostguards, adorned with a gilded brow plate, a crimson crest, and thick sheepskin ear lining.</description>
     <tradeTags Inherit="False" />
     <thingCategories>
       <li>RK_ArmorHeadgear</li>

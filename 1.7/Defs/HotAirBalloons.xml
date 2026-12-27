@@ -13,7 +13,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_AutomatedBallooning</defName>
     <label>automated hot air balloons</label>
-    <description>Fit balloons with automatic controls that allow takeoff in any weather except a whiteout.</description>
+    <description>Equip hot air balloons with automatic controls so they can launch in harsh weather, short of a whiteout.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites><li>LastAutumn_Ballooning</li></prerequisites>
     <baseCost>600</baseCost>
@@ -105,7 +105,7 @@
   <ThingDef ParentName="LastAutumn_BalloonBase">
     <defName>LastAutumn_HotAirBalloon</defName>
     <label>hot air balloon</label>
-    <description>A reusable coal-fired balloon for carrying passengers and goods. At least one free colonist must be aboard to launch.</description>
+    <description>A reusable coal-fired hot air balloon for long-range transport of people and cargo. A colonist must be aboard to pilot it.</description>
     <thingClass>LastAutumn.Building_HotAirBalloon</thingClass>
     <uiIconPath>Things/Building/LastAutumn/HotAirBalloon_MenuIcon</uiIconPath>
     <graphicData>
@@ -168,7 +168,7 @@
   <ThingDef ParentName="LastAutumn_BalloonBase">
     <defName>LastAutumn_AutomatedBalloon</defName>
     <label>automated hot air balloon</label>
-    <description>A reusable coal-fired balloon for carrying passengers and goods. At least one free colonist must be aboard to launch. Automatic controls allow takeoff in any weather except a whiteout.</description>
+    <description>A coal-fired hot air balloon fitted with an automated control system for long-range transport of people and cargo. A colonist must still be aboard to launch, and it can lift off in any weather except a whiteout.</description>
     <thingClass>LastAutumn.Building_AutomatedBalloon</thingClass>
     <graphicData><texPath>Things/Building/LastAutumn/AutomatedBalloon</texPath></graphicData>
     <researchPrerequisites><li>LastAutumn_AutomatedBallooning</li></researchPrerequisites>

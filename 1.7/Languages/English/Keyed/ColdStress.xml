@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_ColdStressFluMessage>{0} has contracted the flu due to prolonged exposure to severe cold.</LastAutumn_ColdStressFluMessage>
-  <LastAutumn_ColdStressTipAccumulating>Accumulating in cold air ({0}): +{1}/h</LastAutumn_ColdStressTipAccumulating>
-  <LastAutumn_ColdStressTipColdSleep>Sleeping in cold air accelerates buildup (x1.5)</LastAutumn_ColdStressTipColdSleep>
-  <LastAutumn_ColdStressTipVacuumImmune>Sealed by vacuum-resistant apparel (100% immune to buildup)</LastAutumn_ColdStressTipVacuumImmune>
+  <LastAutumn_ColdStressFluMessage>{0} contracted the flu from prolonged cold exposure.</LastAutumn_ColdStressFluMessage>
+  <LastAutumn_ColdStressTipAccumulating>Accumulating ({0}): +{1}/h</LastAutumn_ColdStressTipAccumulating>
+  <LastAutumn_ColdStressTipColdSleep>Sleeping in cold air accelerates buildup</LastAutumn_ColdStressTipColdSleep>
+  <LastAutumn_ColdStressTipVacuumImmune>Blocked by vacuum-resistant apparel</LastAutumn_ColdStressTipVacuumImmune>
   <LastAutumn_ColdStressTipVacuumMitigated>Vacuum-resistant apparel reduces buildup by {0}</LastAutumn_ColdStressTipVacuumMitigated>
-  <LastAutumn_ColdStressTipHandWarmer>Hand warmer warmth reduces buildup by {0}</LastAutumn_ColdStressTipHandWarmer>
-  <LastAutumn_ColdStressTipStagnant>Not recovering at {0} (requires {1} or warmer to recover)</LastAutumn_ColdStressTipStagnant>
-  <LastAutumn_ColdStressTipRecovering>Recovering in warm air ({0}): -{1}/h</LastAutumn_ColdStressTipRecovering>
-  <LastAutumn_ColdStressTipWarmBed>Resting in a warm bed accelerates recovery (x1.5)</LastAutumn_ColdStressTipWarmBed>
+  <LastAutumn_ColdStressTipHandWarmer>Hand warmer reduces buildup by {0}</LastAutumn_ColdStressTipHandWarmer>
+  <LastAutumn_ColdStressTipStagnant>Not recovering at {0} (needs indoors at {1} or warmer)</LastAutumn_ColdStressTipStagnant>
+  <LastAutumn_ColdStressTipRecovering>Recovering ({0}): -{1}/h</LastAutumn_ColdStressTipRecovering>
+  <LastAutumn_ColdStressTipWarmBed>Resting in a warm indoor bed accelerates recovery</LastAutumn_ColdStressTipWarmBed>
   <LastAutumn_ColdStressAlertLabel>Cold stress (moderate)</LastAutumn_ColdStressAlertLabel>
-  <LastAutumn_ColdStressAlertDesc>These colonists have reached moderate cold stress syndrome due to prolonged living in freezing air:\n\n{0}\n\nStandard winter clothing cannot prevent chronic cold stress. Heat your living and working rooms to at least {1} so they can recover.</LastAutumn_ColdStressAlertDesc>
+  <LastAutumn_ColdStressAlertDesc>These colonists have moderate cold stress:\n\n{0}\n\nRecovery requires an indoor temperature of at least {1}.</LastAutumn_ColdStressAlertDesc>
   <LastAutumn_ColdStressSevereAlertLabel>Severe cold stress</LastAutumn_ColdStressSevereAlertLabel>
-  <LastAutumn_ColdStressSevereAlertDesc>These colonists are suffering from severe cold stress syndrome:\n\n{0}\n\nTheir ability to retain warmth and resist disease is severely compromised, and they risk contracting the flu. Move them into rooms heated to at least {1} immediately.</LastAutumn_ColdStressSevereAlertDesc>
+  <LastAutumn_ColdStressSevereAlertDesc>These colonists have severe or critical cold stress and risk contracting the flu:\n\n{0}\n\nRecovery requires resting indoors at {1} or warmer.</LastAutumn_ColdStressSevereAlertDesc>
 </LanguageData>

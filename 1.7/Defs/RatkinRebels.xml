@@ -4,7 +4,7 @@
     <defName>LastAutumn_RatkinRebelArmy</defName>
     <label>ratkin rebel army</label>
     <fixedName>Ratkin Rebel Army</fixedName>
-    <description>An underground revolutionary army of ratkin dissidents, deserters, and workers who took up arms against the Ratkin Kingdom's noble rule. Operating from hidden cells rather than open settlements, they avoid formal diplomacy unless provoked.</description>
+    <description>An underground revolutionary army of deserters, workers, and dissidents rebelling against the Ratkin Kingdom's noble rule. Operating in the shadows from hidden cells, they maintain no open settlements.</description>
     <pawnSingular>ratkin rebel</pawnSingular>
     <pawnsPlural>ratkin rebels</pawnsPlural>
     <categoryTag>RatkinRebel</categoryTag>

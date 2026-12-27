@@ -27,7 +27,7 @@
   <SitePartDef>
     <defName>LastAutumn_TransferStation</defName>
     <label>Kingdom supply transfer station</label>
-    <description>A fortified logistics transfer station operated by the Ratkin Kingdom. Intelligence indicates an energy tower boiler blueprint and a Kingdom personnel roster are stored inside.</description>
+    <description>A supply transfer station garrisoned by the Ratkin Kingdom. Rebel intelligence indicates it holds a boiler blueprint and a Kingdom personnel roster.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <considerEnteringAsAttack>false</considerEnteringAsAttack>
@@ -70,7 +70,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_OutpostKingdomRadio</defName>
     <label>kingdom communications radio</label>
-    <description>A Kingdom relay radio installed at a logistics outpost. Colonists can hack it to hijack its transmissions, or destroy it outright.</description>
+    <description>A military relay radio installed inside a Kingdom supply transfer station. It can be hacked to hijack transmissions, or destroyed outright.</description>
     <thingClass>LastAutumn.Building_OutpostKingdomRadio</thingClass>
     <graphicData>
       <texPath>Things/Building/LastAutumn/FieldRadio/FieldRadio</texPath>
