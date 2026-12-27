@@ -66,6 +66,46 @@
     </preventsGenSteps>
   </GenStepDef>
 
+  <ThingDef ParentName="LastAutumn_VaultWall">
+    <defName>LastAutumn_StationWall</defName>
+    <label>reinforced station wall</label>
+    <description>An armored wall at a Kingdom border station. It cannot be destroyed or dismantled.</description>
+  </ThingDef>
+
+  <ThingDef ParentName="LastAutumn_VaultBulkhead">
+    <defName>LastAutumn_StationSecurityDoor</defName>
+    <label>station security door</label>
+    <description>A reinforced door controlled by a separate access terminal. Select the locked door to locate its terminal.</description>
+    <thingClass>LastAutumn.Building_StationSecurityDoor</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Door/Autodoor_Mover</texPath>
+    </graphicData>
+    <uiIconPath>Things/Building/Door/Autodoor_MenuIcon</uiIconPath>
+  </ThingDef>
+
+  <ThingDef ParentName="AncientTerminalBase">
+    <defName>LastAutumn_StationAccessTerminal</defName>
+    <label>station access terminal</label>
+    <description>A Kingdom security terminal. Hack it to unlock the connected security door.</description>
+    <thingClass>LastAutumn.Building_StationAccessTerminal</thingClass>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <building>
+      <deconstructible>false</deconstructible>
+      <neverBuildable>true</neverBuildable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Hackable">
+        <!-- Placeholder work, matching the Kingdom radio. -->
+        <defence>450</defence>
+        <effectHacking>HackingTerminal</effectHacking>
+        <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+        <hackedInspectString>Security door unlocked.</hackedInspectString>
+        <hackedMessage>{HACKER_labelShort} has unlocked the connected security door.</hackedMessage>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- Placeholder stats, size, and texture copied from vanilla Royalty WeatherController. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_WeatherMonitoringDevice</defName>

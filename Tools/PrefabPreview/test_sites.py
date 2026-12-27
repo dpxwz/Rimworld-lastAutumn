@@ -7,7 +7,7 @@ from preview import GAME, ROOT, definitions, layout, numbers, positions
 from test_train import flood
 
 SITES = {
-    "BorderWeatherStation": ("BlindSpotRelay", 2, 2),
+    "BorderWeatherStation": ("BlindSpotRelay", 7, 18),
     "TransferStation": ("SwitchThePrince", 10, 11),
     "Project144": ("Project144Raid", 15, 7),
 }
@@ -56,15 +56,18 @@ class Sites(unittest.TestCase):
                     continue
                 _, guards, rooms = SITES[name]
                 field = {(x,z) for x in range(-1,w+1) for z in range(-1,h+1)}
-                outside = flood((-1,-1), field - cells(prefab,"Wall") - cells(prefab,"Door"))
-                inside = field - outside - cells(prefab,"Wall") - cells(prefab,"Door")
+                walls = cells(prefab, "Wall") | cells(prefab, "LastAutumn_StationWall")
+                doors = cells(prefab, "Door") | cells(prefab, "LastAutumn_StationSecurityDoor")
+                outside = flood((-1,-1), field - walls - doors)
+                inside = field - outside - walls - doors
                 remaining = inside.copy()
                 count = 0
                 while remaining:
                     remaining -= flood(next(iter(remaining)), remaining)
                     count += 1
                 self.assertEqual(count, rooms)
-                reachable = flood((w//2,-1), (field - buildings.keys()) | cells(prefab,"Door"))
+                reachable = flood((w//2,-1), (field - buildings.keys()) | doors)
+                self.assertTrue(doors <= reachable)
                 for tag in ("guards", "patrol"):
                     markers = [numbers(n.text)[::2] for n in prefab.findall(f"modExtensions/li/{tag}/li")]
                     if tag == "guards":
@@ -76,14 +79,13 @@ class Sites(unittest.TestCase):
                     for p in cells(prefab, tag):
                         self.assertIn(p, inside)
                         self.assertTrue(neighbors(p) & reachable, (tag,p))
-                for tag in ("LastAutumn_WeatherMonitoringDevice", "LastAutumn_Project144EnergyTower"):
-                    footprint = {p for p, building in buildings.items() if building == tag}
+                if name == "Project144":
+                    footprint = {p for p, building in buildings.items() if building == "LastAutumn_Project144EnergyTower"}
                     self.assertTrue(footprint <= outside)
-                    if footprint:
-                        self.assertTrue(any(neighbors(p) & reachable for p in footprint))
+                    self.assertTrue(any(neighbors(p) & reachable for p in footprint))
 
     def test_stations(self):
-        for name, radiator_count in (("TransferStation",12), ("BorderWeatherStation",2)):
+        for name, radiator_count in (("TransferStation",12), ("BorderWeatherStation",14)):
             prefab = self.prefabs[name]
             pipes = cells(prefab,"LastAutumn_HeatingPipe")
             radiators = cells(prefab,"LastAutumn_CastRadiatorSmall")
@@ -96,6 +98,44 @@ class Sites(unittest.TestCase):
         self.assertEqual(len(cells(transfer,"LastAutumn_SupplyCrate")), 4)
         self.assertEqual(len(cells(transfer,"LastAutumn_OutpostKingdomRadio")), 1)
         self.assertEqual(len(cells(self.prefabs["BorderWeatherStation"],"LastAutumn_WeatherMonitoringDevice")), 1)
+
+    def test_weather_station_security(self):
+        prefab = self.prefabs["BorderWeatherStation"]
+        w, h = numbers(prefab.findtext("size"))
+        self.assertTrue(40 <= w <= 50 and 40 <= h <= 50)
+        floor, buildings, _, _ = layout(prefab, self.defs)
+        ext = prefab.find("modExtensions/li[@Class='LastAutumn.WeatherStationLayout']")
+        x, z, right, top = numbers(ext.findtext("courtyard"))
+        court = {(i,j) for i in range(x,right+1) for j in range(z,top+1)}
+        device = {p for p, name in buildings.items() if name == "LastAutumn_WeatherMonitoringDevice"}
+        self.assertEqual(device, {(i,j) for i in range(w//2-3,w//2+3) for j in range(h//2-3,h//2+3)})
+        self.assertTrue(device < court <= floor.keys())
+        walls = cells(prefab, "LastAutumn_StationWall")
+        gates = cells(prefab, "LastAutumn_StationSecurityDoor")
+        terminals = cells(prefab, "LastAutumn_StationAccessTerminal")
+        self.assertEqual(flood((x,z), floor.keys() - walls - gates), court)
+        pairs = [(numbers(n.findtext("door"))[::2], numbers(n.findtext("terminal"))[::2])
+                 for n in ext.findall("locks/li")]
+        self.assertEqual(len(pairs), 3)
+        self.assertEqual({d for d, _ in pairs}, gates)
+        self.assertEqual({t for _, t in pairs}, terminals)
+        self.assertEqual(len(gates), 3)
+        self.assertEqual(len(terminals), 3)
+        for node in prefab.findall("things/LastAutumn_StationAccessTerminal"):
+            self.assertEqual(node.findtext("relativeRotation"), "Opposite")
+        # Each south-facing terminal has to be operable before its door opens.
+        field = {(i,j) for i in range(-1,w+1) for j in range(-1,h+1)}
+        path = (field - buildings.keys()) | cells(prefab, "Door")
+        start = (w//2,-1)
+        for gate, (tx,tz) in pairs:
+            reachable = flood(start, path)
+            self.assertIn((tx,tz-1), reachable)
+            self.assertTrue(neighbors(gate) & reachable)
+            # Even with every other gate open and all furnishings removed, no bypass exists.
+            self.assertFalse(flood(start, field - walls - {gate}) & court)
+            path.add(gate)
+        reachable = flood(start, path)
+        self.assertTrue(any(neighbors(p) & reachable for p in device))
 
     def test_artillery_batteries(self):
         battery = ET.parse(DEFS / "KingdomCounterBattery.xml")

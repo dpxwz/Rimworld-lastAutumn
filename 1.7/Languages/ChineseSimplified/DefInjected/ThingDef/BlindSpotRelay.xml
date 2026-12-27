@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <LastAutumn_StationWall.label>气象站加固墙</LastAutumn_StationWall.label>
+  <LastAutumn_StationWall.description>王国边境气象站的装甲墙，无法摧毁或拆除。</LastAutumn_StationWall.description>
+  <LastAutumn_StationSecurityDoor.label>气象站门禁</LastAutumn_StationSecurityDoor.label>
+  <LastAutumn_StationSecurityDoor.description>由独立门禁终端控制的加固门。选中上锁的门即可查看对应终端的位置。</LastAutumn_StationSecurityDoor.description>
+  <LastAutumn_StationAccessTerminal.label>门禁终端</LastAutumn_StationAccessTerminal.label>
+  <LastAutumn_StationAccessTerminal.description>王国督军队使用的门禁终端。破解后可解锁与之相连的加固门。</LastAutumn_StationAccessTerminal.description>
+  <LastAutumn_StationAccessTerminal.comps.2.hackedInspectString>对应的门禁已解锁。</LastAutumn_StationAccessTerminal.comps.2.hackedInspectString>
+  <LastAutumn_StationAccessTerminal.comps.2.hackedMessage>{HACKER_labelShort}已破解终端，解锁了对应的门禁。</LastAutumn_StationAccessTerminal.comps.2.hackedMessage>
   <LastAutumn_WeatherMonitoringDevice.label>气象检测装置</LastAutumn_WeatherMonitoringDevice.label>
   <LastAutumn_WeatherMonitoringDevice.description>鼠族王国部署在边境气象站的大型气象监测设备。其高耸的天线支架可加装信号转发器。</LastAutumn_WeatherMonitoringDevice.description>
 </LanguageData>

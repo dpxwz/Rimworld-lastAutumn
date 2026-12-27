@@ -5,6 +5,7 @@
 ```powershell
 python Tools/PrefabPreview/preview.py --out train.png
 python Tools/PrefabPreview/preview.py --mode guards --out guards.png
+python Tools/PrefabPreview/preview.py 1.7/Defs/MapPrefabs/BorderWeatherStationPrefab.xml --mode guards --out station.png
 python Tools/PrefabPreview/preview.py 1.7/Defs/MapPrefabs/Project141RuinsPrefab.xml --mode empty --grid --scale 32 --out ruins.png
 python Tools/PrefabPreview/test_train.py
 ```
@@ -19,7 +20,7 @@ python Tools/PrefabPreview/test_train.py
 
 | XML 文件名 | 任务内容 |
 | --- | --- |
-| BorderWeatherStationPrefab.xml | 气象检测装置、值班室和独立锅炉间 |
+| BorderWeatherStationPrefab.xml | 盲区中继。南门进入，穿过三道门禁抵达中央露天院。`--mode guards` 下绿色终端和红色门按编号配对 |
 | TransferStationPrefab.xml | 中转站四处物资箱，实际内容在生成时随机分配 |
 | Project144Prefab.xml | 预览显示北仓完整库存，游戏按任务分支决定是否生成两枚核心 |
 | LostConvoyPrefab.xml | 只显示残骸，游戏避开已有建筑，动态散放货物和人员遗体 |

@@ -13,6 +13,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 GAME = Path(r"C:\SteamLibrary\steamapps\common\RimWorld")
 ROT = ["None", "Clockwise", "Opposite", "Counterclockwise"]
+WALLS = {"Wall", "LastAutumn_StationWall"}
+DOORS = {"Door", "LastAutumn_StationSecurityDoor"}
 
 
 def numbers(s):
@@ -82,7 +84,7 @@ def sprites(game, defs, keys):
         for key in sorted(keys):
             name, r = key
             path = defs.get(name, {}).get("texPath", "").lower()
-            if not path or name in ("Wall", "Door"):
+            if not path or name in WALLS or name in DOORS:
                 continue
             directional = path + "_" + ("north", "east", "south", "west")[r]
             candidates = [directional]
@@ -200,15 +202,15 @@ def render(prefab, defs, game, scale, mode, grid):
             continue
         name = node.tag
         center = point(x+w/2,z+h/2)
-        if name in ("Wall", "Door"):
+        if name in WALLS or name in DOORS:
             color = {"Structure_Orange":"#b67332", "Structure_Blue":"#254d79",
                      "Structure_Red":"#ac4941", "Structure_Black":"#353c40"}.get(
-                node.findtext("colorDef"), "#667780" if name == "Wall" else "#a6b3b7")
+                node.findtext("colorDef"), "#667780" if name in WALLS else "#a6b3b7")
             draw.rectangle(box(x,z), "#23343f")
             draw.rectangle(box(x,z,inset=2), color)
             draw.line([point(x+.1,z+.9), point(x+.9,z+.9)], "#a1afb3", 2)
-            if name == "Door":
-                vertical = occupied.get((x+1,z)) in ("Wall", "Door")
+            if name in DOORS:
+                vertical = occupied.get((x+1,z)) in WALLS | DOORS
                 for t in (.2,.5,.8):
                     line = [(t,.08),(t,.92)] if vertical else [(.08,t),(.92,t)]
                     draw.line([point(x+a,z+b) for a,b in line], "#283238", 2)
@@ -258,6 +260,12 @@ def render(prefab, defs, game, scale, mode, grid):
                 errors.append(f"Blocked {label}: {(x,z)}")
             draw.ellipse(box(x,z,inset=1), color, "white", 2)
             draw.text(point(x+.5,z+.5), label, "white", font, anchor="mm")
+    if mode == "guards":
+        for i, pair in enumerate(prefab.findall("modExtensions/li/locks/li"), 1):
+            for kind, color in (("door", "#a4271f"), ("terminal", "#007365")):
+                x, _, z = numbers(pair.findtext(kind))
+                draw.rectangle(box(x,z), color, "white", 1)
+                draw.text(point(x+.5,z+.5), str(i), "white", font, anchor="mm")
     if missing:
         print("Symbol fallback:", ", ".join(sorted(missing)))
     return image, errors

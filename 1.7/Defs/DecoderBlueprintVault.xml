@@ -49,7 +49,7 @@
     </preventsGenSteps>
   </GenStepDef>
 
-  <ThingDef ParentName="Wall">
+  <ThingDef ParentName="Wall" Name="LastAutumn_VaultWall">
     <defName>LastAutumn_VaultWall</defName>
     <label>reinforced vault wall</label>
     <description>An armored wall embedded in the bedrock of the Royal Academy vault. It cannot be destroyed or dismantled.</description>
