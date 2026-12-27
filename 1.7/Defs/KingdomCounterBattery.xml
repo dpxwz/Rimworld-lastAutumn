@@ -1,35 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Placeholder Kingdom heavy mortar building using vanilla mortar base & barrel textures. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_KingdomHeavyMortar</defName>
-    <label>Kingdom heavy mortar</label>
-    <description>A heavy Ratkin Kingdom siege mortar emplaced in the surrounding snowfields to bombard Project 143. Destroying, heavily damaging, or capturing it permanently puts it out of action.</description>
+    <label>Kingdom towed howitzer</label>
+    <description>A towed Ratkin Kingdom howitzer emplaced in the surrounding snowfields to bombard Project 143. Destroying, heavily damaging, or capturing it permanently puts it out of action.</description>
     <thingClass>LastAutumn.Building_KingdomHeavyMortar</thingClass>
-    <drawerType>MapMeshAndRealTime</drawerType>
+    <drawerType>MapMeshOnly</drawerType>
     <drawHighlight>true</drawHighlight>
     <drawHighlightOnlyForHostile>true</drawHighlightOnlyForHostile>
     <graphicData>
-      <graphicClass>Graphic_Single</graphicClass>
-      <texPath>Things/Building/Security/TurretMortar_Base</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/LastAutumn/KingdomHowitzer/KingdomHowitzer</texPath>
       <drawSize>(4,4)</drawSize>
       <damageData>
         <rect>(0.38,0.2,0.56375,0.8)</rect>
         <cornerTL>Damage/Corner</cornerTL>
       </damageData>
       <shadowData>
-        <offset>(-0.13,-0.87,-0.1)</offset>
-        <volume>(0.5,0.4,1.05)</volume>
+        <offset>(0,0,0.06)</offset>
+        <volume>(1.55,0.65,0.8)</volume>
       </shadowData>
     </graphicData>
-    <uiIconPath>Things/Building/Security/TurretMortar_MenuIcon</uiIconPath>
+    <uiIconPath>Things/Building/LastAutumn/KingdomHowitzer/KingdomHowitzer_east</uiIconPath>
     <uiIconScale>0.9</uiIconScale>
     <altitudeLayer>Building</altitudeLayer>
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <stealable>false</stealable>
     <size>(2,2)</size>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <fillPercent>0.45</fillPercent>
@@ -38,7 +37,6 @@
     <useHitPoints>true</useHitPoints>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <statBases>
-      <!-- Placeholder durability stats for acceptance testing. -->
       <MaxHitPoints>320</MaxHitPoints>
       <Flammability>0.5</Flammability>
       <Beauty>-20</Beauty>
@@ -58,7 +56,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_ArtilleryAmmoCrate</defName>
     <label>artillery ammo crate</label>
-    <description>A volatile stack of heavy artillery shells stored beside the mortar pits. Damaging it can trigger a violent sympathetic detonation against nearby guns and crews.</description>
+    <description>A volatile stack of heavy artillery shells stored beside the gun pits. Damaging it can trigger a violent sympathetic detonation against nearby guns and crews.</description>
     <graphicData>
       <texPath>Things/Building/LastAutumn/RatkinArmsCrate/RatkinArmsCrate</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -112,7 +110,7 @@
   <SitePartDef>
     <defName>LastAutumn_KingdomArtilleryPart</defName>
     <label>Kingdom artillery battery</label>
-    <description>A Ratkin Kingdom artillery position shelling Project 143 from afar. Disable its heavy mortars or eliminate the gunners to silence the threat.</description>
+    <description>A Ratkin Kingdom artillery position shelling Project 143 from afar. Disable its towed howitzers or eliminate the gunners to silence the threat.</description>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Turrets</expandingIconTexture>
     <considerEnteringAsAttack>true</considerEnteringAsAttack>
@@ -131,7 +129,13 @@
   <GenStepDef>
     <defName>LastAutumn_KingdomArtilleryBatteryLayout</defName>
     <order>400</order>
-    <genStep Class="LastAutumn.GenStep_KingdomArtilleryBattery" />
+    <genStep Class="LastAutumn.GenStep_KingdomArtilleryBattery">
+      <layouts>
+        <li>LastAutumn_KingdomArtilleryBatteryPrefab</li>
+        <li>LastAutumn_KingdomArtilleryLinePrefab</li>
+        <li>LastAutumn_KingdomArtilleryEchelonPrefab</li>
+      </layouts>
+    </genStep>
     <preventsGenSteps MayRequire="Ludeon.RimWorld.Odyssey">
       <li>AncientDrillPlatform</li>
       <li>AncientExcavator</li>

@@ -116,13 +116,27 @@ def sprites(game, defs, keys):
     return images
 
 
+def battery_objects(prefab):
+    # Preview the maximum allocation. In game, only the first 2-4 pits are occupied.
+    for pit in prefab.findall("modExtensions/li/gunPits/li"):
+        gun = ET.Element("LastAutumn_KingdomHeavyMortar")
+        ET.SubElement(gun, "position").text = pit.findtext("position")
+        r = ("North", "East", "South", "West").index(pit.findtext("facing"))
+        ET.SubElement(gun, "relativeRotation").text = ROT[r]
+        yield gun
+    for marker in prefab.findall("modExtensions/li/ammoCratePositions/li"):
+        crate = ET.Element("LastAutumn_ArtilleryAmmoCrate")
+        ET.SubElement(crate, "position").text = marker.text
+        yield crate
+
+
 def layout(prefab, defs):
     width, height = numbers(prefab.findtext("size"))
     floor, occupied, objects, errors = {}, {}, [], []
     for node in prefab.findall("terrain/*"):
         for pos in positions(node):
             floor[pos] = node.tag
-    for node in prefab.findall("things/*"):
+    for node in [*prefab.findall("things/*"), *battery_objects(prefab)]:
         name = node.tag
         info = defs.get(name, {})
         if not info:
@@ -200,6 +214,17 @@ def render(prefab, defs, game, scale, mode, grid):
                     draw.line([point(x+a,z+b) for a,b in line], "#283238", 2)
         elif (name,r) in textures:
             sprite = textures[name,r]
+            if name in ("Sandbags", "Barricade"):
+                # Linked cover uses a 4x4 atlas indexed by N/E/S/W neighbour bits.
+                mask = sum(1 << i for i, (dx,dz) in enumerate(((0,1),(1,0),(0,-1),(-1,0)))
+                           if occupied.get((x+dx,z+dz)) == name)
+                tile = sprite.width // 4
+                u, v = mask % 4 * tile, (3 - mask // 4) * tile
+                sprite = sprite.crop((u, v, u+tile, v+tile))
+                tint = ImageOps.colorize(sprite.convert("L"), "#1a2122",
+                                         "#bdad8e" if name == "Sandbags" else "#9babb0")
+                tint.putalpha(sprite.getchannel("A"))
+                sprite = tint
             if defs[name].get("drawOffset"):
                 dx, _, dz = map(float, defs[name]["drawOffset"].strip("()").split(","))
                 center = point(x+w/2+dx, z+h/2+dz)
@@ -223,7 +248,8 @@ def render(prefab, defs, game, scale, mode, grid):
         for x in range(width):
             for z in range(height):
                 draw.rectangle(box(x,z), outline="#485764")
-    for key, label, color in [("engineer","E","#19768e"), ("workers/li","W","#246d4b"), ("guards/li","G","#932e36")]:
+    for key, label, color in [("engineer","E","#19768e"), ("workers/li","W","#246d4b"),
+                              ("guards/li","G","#932e36"), ("guardSpawns/li","G","#932e36")]:
         if mode != ("guards" if label == "G" else "rescue"):
             continue
         for marker in prefab.findall("modExtensions/li/" + key):

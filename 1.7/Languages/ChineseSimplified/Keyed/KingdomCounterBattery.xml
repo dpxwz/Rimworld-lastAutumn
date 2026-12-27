@@ -6,7 +6,7 @@
   <LastAutumn_CounterBatterySiteName>王国炮兵据点（{0}）</LastAutumn_CounterBatterySiteName>
   <LastAutumn_CounterBatteryDiscoveryLabel>发现王国炮兵阵地</LastAutumn_CounterBatteryDiscoveryLabel>
   <LastAutumn_CounterBatteryDiscoveryText>周边雪原发现 {0} 处鼠族王国重型炮兵阵地，预计 {1} 后开始首轮炮击，目标指向供暖、采煤与发电设施。\n\n已定位阵地：\n{2}\n\n重创敌方主炮或清除全部专职炮手可永久瘫痪阵地；也可坚守至敌军弹药耗尽撤离。</LastAutumn_CounterBatteryDiscoveryText>
-  <LastAutumn_CounterBatteryDiscoverySiteLine>· {0}：重型迫击炮 {1} 门，储备炮弹 {2} 发</LastAutumn_CounterBatteryDiscoverySiteLine>
+  <LastAutumn_CounterBatteryDiscoverySiteLine>· {0}：牵引式榴弹炮 {1} 门，储备炮弹 {2} 发</LastAutumn_CounterBatteryDiscoverySiteLine>
 
   <!-- 警报与状态提示 -->
   <LastAutumn_CounterBatteryAlertLabel>反炮兵倒计时：{0}</LastAutumn_CounterBatteryAlertLabel>
@@ -32,7 +32,7 @@
   <LastAutumn_CounterBatterySiteInspectNeutralized>炮兵状态：已瘫痪（永久停火）</LastAutumn_CounterBatterySiteInspectNeutralized>
   <LastAutumn_CounterBatterySiteInspectDepleted>炮兵状态：弹药耗尽（已停火撤离）</LastAutumn_CounterBatterySiteInspectDepleted>
   <LastAutumn_ArtilleryGunDisabledMote>火炮瘫痪</LastAutumn_ArtilleryGunDisabledMote>
-  <LastAutumn_ArtilleryGunDisabledMessage>一门王国重型迫击炮已瘫痪。</LastAutumn_ArtilleryGunDisabledMessage>
+  <LastAutumn_ArtilleryGunDisabledMessage>一门王国牵引式榴弹炮已瘫痪。</LastAutumn_ArtilleryGunDisabledMessage>
   <LastAutumn_ArtilleryGunInspectDisabled>火炮状态：已瘫痪</LastAutumn_ArtilleryGunInspectDisabled>
   <LastAutumn_ArtilleryGunInspectOperational>火炮状态：运行中 · 耐久 {0}/{1}（重创即瘫痪）</LastAutumn_ArtilleryGunInspectOperational>
   <LastAutumn_ArtilleryGunOverlayActive>主炮</LastAutumn_ArtilleryGunOverlayActive>

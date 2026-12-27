@@ -5,8 +5,8 @@
   <LastAutumn_CounterBatterySiteCodeB>Beta</LastAutumn_CounterBatterySiteCodeB>
   <LastAutumn_CounterBatterySiteName>Kingdom artillery battery ({0})</LastAutumn_CounterBatterySiteName>
   <LastAutumn_CounterBatteryDiscoveryLabel>Kingdom artillery spotted</LastAutumn_CounterBatteryDiscoveryLabel>
-  <LastAutumn_CounterBatteryDiscoveryText>{0} Ratkin Kingdom heavy artillery position(s) have been spotted on the surrounding snowfield. The first barrage is expected in {1}, targeting heating, coal mining, and power facilities.\n\nDetected positions:\n{2}\n\nSeverely damaging each heavy mortar or neutralizing all dedicated gunners permanently disables a battery; alternatively, hold out until the enemy runs out of shells and withdraws.</LastAutumn_CounterBatteryDiscoveryText>
-  <LastAutumn_CounterBatteryDiscoverySiteLine>- {0}: {1} heavy mortar(s), {2} shell(s) stockpiled</LastAutumn_CounterBatteryDiscoverySiteLine>
+  <LastAutumn_CounterBatteryDiscoveryText>{0} Ratkin Kingdom heavy artillery position(s) have been spotted on the surrounding snowfield. The first barrage is expected in {1}, targeting heating, coal mining, and power facilities.\n\nDetected positions:\n{2}\n\nSeverely damaging each towed howitzer or neutralizing all dedicated gunners permanently disables a battery; alternatively, hold out until the enemy runs out of shells and withdraws.</LastAutumn_CounterBatteryDiscoveryText>
+  <LastAutumn_CounterBatteryDiscoverySiteLine>- {0}: {1} towed howitzer(s), {2} shell(s) stockpiled</LastAutumn_CounterBatteryDiscoverySiteLine>
 
   <!-- Alert & status messages -->
   <LastAutumn_CounterBatteryAlertLabel>Artillery barrage in: {0}</LastAutumn_CounterBatteryAlertLabel>
@@ -27,12 +27,12 @@
   <LastAutumn_CounterBatterySiteOutOfAmmo>{0} is out of ammo; artillery has ceased fire and is withdrawing.</LastAutumn_CounterBatterySiteOutOfAmmo>
   <LastAutumn_CounterBatteryAllCleared>All Kingdom artillery threats cleared.</LastAutumn_CounterBatteryAllCleared>
 
-  <!-- Site, mortar, and dedicated gunner inspect & overlays -->
+  <!-- Site, howitzer, and dedicated gunner inspect & overlays -->
   <LastAutumn_CounterBatterySiteInspectActive>Battery status: Guns {0}/{1} · Gunners {2}/{3} · Shells {4} · Active firepower {5}\nNext salvo in: {6}</LastAutumn_CounterBatterySiteInspectActive>
   <LastAutumn_CounterBatterySiteInspectNeutralized>Battery status: Neutralized (permanently silenced)</LastAutumn_CounterBatterySiteInspectNeutralized>
   <LastAutumn_CounterBatterySiteInspectDepleted>Battery status: Out of ammo (withdrawing)</LastAutumn_CounterBatterySiteInspectDepleted>
   <LastAutumn_ArtilleryGunDisabledMote>Gun disabled</LastAutumn_ArtilleryGunDisabledMote>
-  <LastAutumn_ArtilleryGunDisabledMessage>A Kingdom heavy mortar has been disabled.</LastAutumn_ArtilleryGunDisabledMessage>
+  <LastAutumn_ArtilleryGunDisabledMessage>A Kingdom towed howitzer has been disabled.</LastAutumn_ArtilleryGunDisabledMessage>
   <LastAutumn_ArtilleryGunInspectDisabled>Gun status: Disabled</LastAutumn_ArtilleryGunInspectDisabled>
   <LastAutumn_ArtilleryGunInspectOperational>Gun status: Operational · HP {0}/{1} (disabled when heavily damaged)</LastAutumn_ArtilleryGunInspectOperational>
   <LastAutumn_ArtilleryGunOverlayActive>Heavy Mortar</LastAutumn_ArtilleryGunOverlayActive>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LastAutumn_KingdomHeavyMortar.label>王国重型迫击炮</LastAutumn_KingdomHeavyMortar.label>
-  <LastAutumn_KingdomHeavyMortar.description>鼠族王国部署在周边雪原的重型攻城迫击炮，持续向 143 号工程倾泻炮火。只要将其摧毁、重创或夺取，就能令其彻底失去作战能力。</LastAutumn_KingdomHeavyMortar.description>
+  <LastAutumn_KingdomHeavyMortar.label>王国牵引式榴弹炮</LastAutumn_KingdomHeavyMortar.label>
+  <LastAutumn_KingdomHeavyMortar.description>鼠族王国部署在周边雪原的牵引式榴弹炮，持续向 143 号工程倾泻炮火。只要将其摧毁、重创或夺取，就能令其彻底失去作战能力。</LastAutumn_KingdomHeavyMortar.description>
 
   <LastAutumn_ArtilleryAmmoCrate.label>炮兵弹药箱</LastAutumn_ArtilleryAmmoCrate.label>
   <LastAutumn_ArtilleryAmmoCrate.description>堆放在炮位旁的重型炮弹补给箱。遭到攻击后可能引发剧烈殉爆，对周围的火炮与炮手造成重创。</LastAutumn_ArtilleryAmmoCrate.description>

@@ -97,6 +97,52 @@ class Sites(unittest.TestCase):
         self.assertEqual(len(cells(transfer,"LastAutumn_OutpostKingdomRadio")), 1)
         self.assertEqual(len(cells(self.prefabs["BorderWeatherStation"],"LastAutumn_WeatherMonitoringDevice")), 1)
 
+    def test_artillery_batteries(self):
+        battery = ET.parse(DEFS / "KingdomCounterBattery.xml")
+        layouts = [n.text for n in battery.findall("GenStepDef/genStep/layouts/li")]
+        self.assertEqual(len(layouts), 3)
+        self.assertEqual(len(set(layouts)), 3)
+        self.assertIn("LastAutumn_KingdomArtilleryBatteryPrefab", layouts)
+        gun = "LastAutumn_KingdomHeavyMortar"
+        self.assertEqual(self.defs[gun]["rotatable"], "true")
+        directions = {"North":(0,1), "East":(1,0), "South":(0,-1), "West":(-1,0)}
+        used = set()
+        for name in layouts:
+            with self.subTest(name=name):
+                path = DEFS / "MapPrefabs" / (name.removeprefix("LastAutumn_") + ".xml")
+                prefab = ET.parse(path).find("PrefabDef")
+                self.assertEqual(prefab.findtext("defName"), name)
+                floor, buildings, _, errors = layout(prefab, self.defs)
+                self.assertFalse(errors, errors)
+                self.assertTrue(buildings.keys() <= floor.keys())
+                self.assertEqual(list(buildings.values()).count(gun), 16)
+                self.assertEqual(list(buildings.values()).count("LastAutumn_ArtilleryAmmoCrate"), 4)
+                ext = prefab.find("modExtensions/li[@Class='LastAutumn.ArtilleryBatteryPrefabExtension']")
+                guards = [numbers(n.text)[::2] for n in ext.findall("guardSpawns/li")]
+                crew = []
+                for pit in ext.findall("gunPits/li"):
+                    x,z = numbers(pit.findtext("position"))[::2]
+                    facing = pit.findtext("facing")
+                    used.add(facing)
+                    dx,dz = directions[facing]
+                    crew.append((x-dx,z-dz))
+                self.assertEqual(len(crew), 4)
+                self.assertTrue(guards)
+                self.assertEqual(len(set(crew+guards)), len(crew+guards))
+                w,h = numbers(prefab.findtext("size"))
+                field = {(x,z) for x in range(-1,w+1) for z in range(-1,h+1)}
+                reachable = flood((w//2,-1), (field - buildings.keys()) | cells(prefab,"Door"))
+                self.assertTrue(set(crew+guards) <= reachable & floor.keys())
+                pipes = cells(prefab, "LastAutumn_HeatingPipe")
+                hub, = cells(prefab, "LastAutumn_SteamHub")
+                self.assertIn(hub, pipes)
+                self.assertEqual(flood(hub,pipes), pipes)
+                self.assertTrue(cells(prefab,"LastAutumn_CastRadiatorSmall") <= pipes)
+        self.assertEqual(used, directions.keys())
+        for direction in used:
+            texture = self.defs[gun]["texPath"] + "_" + direction.lower() + ".png"
+            self.assertTrue((ROOT / "Textures" / texture).is_file(), texture)
+
     def test_kingdom_outposts(self):
         raid = ET.parse(DEFS / "KingdomOutpostRaid.xml")
         layouts = [n.text for n in raid.findall("GenStepDef/genStep/layouts/li")]

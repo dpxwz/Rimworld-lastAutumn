@@ -12,11 +12,17 @@ using Verse.Sound;
 
 namespace LastAutumn;
 
-// Prefab extension defining ordered gun pits, dedicated gunner spawns, volatile ammo crate slots, and guard positions.
+public sealed class ArtilleryGunPit
+{
+    public IntVec3 position;
+    public Rot4 facing = Rot4.North;
+    public IntVec3 GunnerCell => position - facing.AsIntVec3;
+}
+
+// Slot order is shared by initial placement and re-entry.
 public sealed class ArtilleryBatteryPrefabExtension : DefModExtension
 {
-    public List<IntVec3> gunPositions = new();
-    public List<IntVec3> gunnerSpawns = new();
+    public List<ArtilleryGunPit> gunPits = new();
     public List<IntVec3> ammoCratePositions = new();
     public List<IntVec3> guardSpawns = new();
 }
@@ -219,6 +225,7 @@ public sealed class CounterBatterySiteRecord : IExposable
     public int siteIndex;
     public string siteCode;
     public Site_KingdomArtilleryBattery worldSite;
+    public PrefabDef batteryLayout;
     public int initialGuns;
     public int initialGunners;
     public int initialGuards;
@@ -324,6 +331,7 @@ public sealed class CounterBatterySiteRecord : IExposable
         Scribe_Values.Look(ref siteIndex, "siteIndex", 0);
         Scribe_Values.Look(ref siteCode, "siteCode");
         Scribe_References.Look(ref worldSite, "worldSite");
+        Scribe_Defs.Look(ref batteryLayout, "batteryLayout");
         Scribe_Values.Look(ref initialGuns, "initialGuns", 0);
         Scribe_Values.Look(ref initialGunners, "initialGunners", 0);
         Scribe_Values.Look(ref initialGuards, "initialGuards", 0);
@@ -1807,24 +1815,10 @@ public sealed class GameComponent_KingdomCounterBattery : GameComponent
     }
 }
 
-// --- Placeholder Kingdom Heavy Mortar Building (uses vanilla TurretMortar_Base + TurretMortar_Top textures) ---
-
-[StaticConstructorOnStartup]
+// Keep the existing class and ThingDef names for saved batteries.
 public sealed class Building_KingdomHeavyMortar : Building
 {
-    private static readonly Graphic MortarBarrelGraphic =
-        GraphicDatabase.Get<Graphic_Single>(
-            "Things/Building/Security/TurretMortar_Top",
-            ShaderDatabase.Cutout,
-            new Vector2(2.4f, 2.4f),
-            Color.white);
-
-    private static readonly Graphic MortarBarrelDisabledGraphic =
-        GraphicDatabase.Get<Graphic_Single>(
-            "Things/Building/Security/TurretMortar_Top",
-            ShaderDatabase.Cutout,
-            new Vector2(2.4f, 2.4f),
-            new Color(0.45f, 0.45f, 0.45f, 1f));
+    public override Color DrawColor => permanentlyDisabled ? new Color(0.48f, 0.48f, 0.48f) : base.DrawColor;
 
     internal int waveId = -1;
     internal int siteIndex = -1;
@@ -1833,7 +1827,6 @@ public sealed class Building_KingdomHeavyMortar : Building
 
     private bool permanentlyDisabled;
     private bool disableNotified;
-    private float barrelAngle = 35f;
 
     public bool PermanentlyDisabled => permanentlyDisabled;
 
@@ -1844,7 +1837,6 @@ public sealed class Building_KingdomHeavyMortar : Building
         slotIndex = linkedSlotIndex;
         permanentlyDisabled = disabledOnSpawn;
         disableNotified = disabledOnSpawn;
-        barrelAngle = 20f + (linkedSlotIndex % 4) * 18f;
     }
 
     public override void ExposeData()
@@ -1855,17 +1847,6 @@ public sealed class Building_KingdomHeavyMortar : Building
         Scribe_Values.Look(ref slotIndex, "slotIndex", -1);
         Scribe_Values.Look(ref permanentlyDisabled, "permanentlyDisabled", false);
         Scribe_Values.Look(ref disableNotified, "disableNotified", false);
-        Scribe_Values.Look(ref barrelAngle, "barrelAngle", 35f);
-    }
-
-    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
-    {
-        base.DrawAt(drawLoc, flip);
-        Vector3 topPos = drawLoc;
-        topPos.y += 0.04f;
-        float angle = permanentlyDisabled ? barrelAngle + 55f : barrelAngle;
-        Graphic barrel = permanentlyDisabled ? MortarBarrelDisabledGraphic : MortarBarrelGraphic;
-        barrel?.Draw(topPos, Rot4.North, this, angle);
     }
 
     protected override void Tick()
@@ -1921,6 +1902,7 @@ public sealed class Building_KingdomHeavyMortar : Building
             return;
 
         permanentlyDisabled = true;
+        Notify_ColorChanged();
         if (!disableNotified && Spawned && Map != null)
         {
             disableNotified = true;
@@ -2040,21 +2022,26 @@ public sealed class Site_KingdomArtilleryBattery : Site
     }
 }
 
-// --- Map Generator Step for Placeholder Artillery Battery ---
+// --- Kingdom artillery battery ---
 
 public sealed class GenStep_KingdomArtilleryBattery : GenStep
 {
+    public List<PrefabDef> layouts;
     public override int SeedPart => 14351;
+
+    private PrefabDef SelectLayout(CounterBatterySiteRecord record)
+    {
+        if (record == null)
+            return layouts.RandomElement();
+
+        // Previously visited sites in older saves used the original square battery.
+        return record.batteryLayout ??= record.mapGeneratedOnce
+            ? LastAutumnDefs.LastAutumn_KingdomArtilleryBatteryPrefab
+            : layouts.RandomElement();
+    }
 
     public override void Generate(Map map, GenStepParams parms)
     {
-        PrefabDef prefab = LastAutumnDefs.LastAutumn_KingdomArtilleryBatteryPrefab;
-        if (prefab == null)
-        {
-            Log.Error("[Last Autumn] Missing LastAutumn_KingdomArtilleryBatteryPrefab.");
-            return;
-        }
-
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
         var site = map.Parent as Site_KingdomArtilleryBattery;
         GameComponent_KingdomCounterBattery manager = Current.Game?.GetComponent<GameComponent_KingdomCounterBattery>();
@@ -2062,9 +2049,15 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
             ? manager.FindRecordForSite(site)
             : (null, null);
 
+        PrefabDef prefab = SelectLayout(record);
+        ArtilleryBatteryPrefabExtension layout = prefab?.GetModExtension<ArtilleryBatteryPrefabExtension>();
+        if (layout == null || layout.gunPits.Count < (record?.initialGuns ?? 0))
+        {
+            Log.Error($"[Last Autumn] Invalid artillery layout or insufficient gun pits in {prefab}.");
+            return;
+        }
         IntVec3 center = map.Center;
         IntVec3 root = PrefabUtility.GetRoot(prefab, center, Rot4.North);
-        ArtilleryBatteryPrefabExtension layout = prefab.GetModExtension<ArtilleryBatteryPrefabExtension>();
 
         CellRect footprint = FixedPrefabUtility.SpawnFixedPrefab(
             map,
@@ -2072,7 +2065,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
             center,
             Rot4.North,
             faction: kingdom,
-            autoRoofEnclosedRooms: false,
+            autoRoofEnclosedRooms: true,
             clearMargin: 3,
             usedRectMargin: 4,
             onSpawned: thing =>
@@ -2118,17 +2111,16 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
         record.registeredGunners.Clear();
         record.registeredGuards.Clear();
 
-        List<IntVec3> gunLocals = layout?.gunPositions ?? new List<IntVec3>();
-        List<IntVec3> gunnerLocals = layout?.gunnerSpawns ?? new List<IntVec3>();
-        List<IntVec3> crateLocals = layout?.ammoCratePositions ?? new List<IntVec3>();
-        List<IntVec3> guardLocals = layout?.guardSpawns ?? new List<IntVec3>();
+        List<IntVec3> crateLocals = layout.ammoCratePositions;
+        List<IntVec3> guardLocals = layout.guardSpawns;
 
-        // 1. Spawn only the allocated initialGuns heavy mortars.
+        // 1. Spawn only the allocated initialGuns howitzers.
         var gunWorldCells = new List<IntVec3>(record.initialGuns);
         for (int i = 0; i < record.initialGuns; i++)
         {
-            IntVec3 cell = i < gunLocals.Count ? root + gunLocals[i] : FindFallbackCell(center, map, 8);
-            Building_KingdomHeavyMortar gun = SpawnHeavyMortar(map, cell, kingdom, wave.waveId, record.siteIndex, i, disabled: false, hitPoints: -1);
+            ArtilleryGunPit pit = layout.gunPits[i];
+            IntVec3 cell = root + pit.position;
+            Building_KingdomHeavyMortar gun = SpawnHeavyMortar(map, cell, pit.facing, kingdom, wave.waveId, record.siteIndex, i, disabled: false, hitPoints: -1);
             gunWorldCells.Add(cell);
             record.gunSlots.Add(new ArtilleryGunSlotState
             {
@@ -2140,7 +2132,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
             });
         }
 
-        // 2. Spawn volatile ammo crates (2 stacks).
+        // 2. Spawn volatile ammo crates.
         for (int i = 0; i < crateLocals.Count; i++)
         {
             IntVec3 cell = root + crateLocals[i];
@@ -2161,7 +2153,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
 
         for (int i = 0; i < record.initialGunners; i++)
         {
-            IntVec3 desired = i < gunnerLocals.Count ? root + gunnerLocals[i] : FindFallbackCell(center, map, 10);
+            IntVec3 desired = root + layout.gunPits[i].GunnerCell;
             IntVec3 spawnCell = EnsureStandableCell(desired, center, map, 6);
             Pawn gunner = GenerateArtilleryPawn(gunnerKind, kingdom, map.Tile);
             if (gunner == null)
@@ -2205,17 +2197,16 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
         CounterBatteryWave wave,
         CounterBatterySiteRecord record)
     {
-        List<IntVec3> gunLocals = layout?.gunPositions ?? new List<IntVec3>();
-        List<IntVec3> gunnerLocals = layout?.gunnerSpawns ?? new List<IntVec3>();
-        List<IntVec3> crateLocals = layout?.ammoCratePositions ?? new List<IntVec3>();
-        List<IntVec3> guardLocals = layout?.guardSpawns ?? new List<IntVec3>();
+        List<IntVec3> crateLocals = layout.ammoCratePositions;
+        List<IntVec3> guardLocals = layout.guardSpawns;
 
         // 1. Restore ONLY non-destroyed guns with exact saved HP and permanentlyDisabled flags.
         var gunWorldCells = new List<IntVec3>(record.gunSlots.Count);
         for (int i = 0; i < record.gunSlots.Count; i++)
         {
             ArtilleryGunSlotState slot = record.gunSlots[i];
-            IntVec3 cell = slot.slotIndex < gunLocals.Count ? root + gunLocals[slot.slotIndex] : FindFallbackCell(center, map, 8);
+            ArtilleryGunPit pit = layout.gunPits[slot.slotIndex];
+            IntVec3 cell = root + pit.position;
             gunWorldCells.Add(cell);
             if (slot.destroyedOrLost)
             {
@@ -2224,7 +2215,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
             }
 
             Building_KingdomHeavyMortar gun = SpawnHeavyMortar(
-                map, cell, kingdom, wave.waveId, record.siteIndex, slot.slotIndex,
+                map, cell, pit.facing, kingdom, wave.waveId, record.siteIndex, slot.slotIndex,
                 disabled: slot.permanentlyDisabled, hitPoints: slot.savedHitPoints);
             slot.gunRef = gun;
         }
@@ -2253,7 +2244,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
             if (!CanRespawnPreservedPawn(gunner, kingdom))
                 continue;
 
-            IntVec3 desired = i < gunnerLocals.Count ? root + gunnerLocals[i] : FindFallbackCell(center, map, 10);
+            IntVec3 desired = root + layout.gunPits[i].GunnerCell;
             IntVec3 spawnCell = EnsureStandableCell(desired, center, map, 6);
             RespawnPreservedPawn(gunner, spawnCell, map);
             allPawns.Add(gunner);
@@ -2301,6 +2292,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
     private static Building_KingdomHeavyMortar SpawnHeavyMortar(
         Map map,
         IntVec3 cell,
+        Rot4 facing,
         Faction kingdom,
         int waveId,
         int siteIndex,
@@ -2322,7 +2314,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
         if (hitPoints > 0)
             gun.HitPoints = Mathf.Clamp(hitPoints, 1, gun.MaxHitPoints);
 
-        GenSpawn.Spawn(gun, cell, map, Rot4.North);
+        GenSpawn.Spawn(gun, cell, map, facing);
         return gun;
     }
 
