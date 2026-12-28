@@ -21,4 +21,10 @@
   <LastAutumn_XueFlashbang.label>闪光弹</LastAutumn_XueFlashbang.label>
   <LastAutumn_XueFlashbang.verbProperties.label>投掷闪光弹</LastAutumn_XueFlashbang.verbProperties.label>
   <LastAutumn_XueFlashbang.description>投出一枚闪光弹，引爆后使范围内未受遮挡的生物目标短暂眩晕。</LastAutumn_XueFlashbang.description>
+  <LastAutumn_XueSmokeBomb.label>烟雾弹</LastAutumn_XueSmokeBomb.label>
+  <LastAutumn_XueSmokeBomb.verbProperties.label>释放烟雾</LastAutumn_XueSmokeBomb.verbProperties.label>
+  <LastAutumn_XueSmokeBomb.description>瞬间在脚下释放烟雾，不打断当前动作。烟雾会降低射击精度，阻止炮塔锁定目标。</LastAutumn_XueSmokeBomb.description>
+  <LastAutumn_XueCombo.label>连击</LastAutumn_XueCombo.label>
+  <LastAutumn_XueCombo.verbProperties.label>连击</LastAutumn_XueCombo.verbProperties.label>
+  <LastAutumn_XueCombo.description>立即对选定的相邻敌人连续发动五次近战攻击，随后将其向正前方掷出，击退力度与重击相同。</LastAutumn_XueCombo.description>
 </LanguageData>

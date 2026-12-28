@@ -167,6 +167,67 @@
     </comps>
   </AbilityDef>
 
+  <AbilityDef>
+    <defName>LastAutumn_XueSmokeBomb</defName>
+    <label>smoke bomb</label>
+    <description>Instantly release a cloud of smoke at your feet without interrupting your current action. Smoke obscures incoming shots and blocks turret targeting.</description>
+    <iconPath>Things/Pawn/Humanlike/Apparel/SmokepopPack/SmokepopPack</iconPath>
+    <cooldownTicksRange>720</cooldownTicksRange>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>LastAutumn.Verb_XueSmokeBomb</verbClass>
+      <label>release smoke</label>
+      <range>0</range>
+      <warmupTime>0</warmupTime>
+      <defaultCooldownTime>0</defaultCooldownTime>
+      <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>LastAutumn_XueCombo</defName>
+    <label>flurry</label>
+    <description>Immediately launch five rapid melee attacks against one adjacent enemy, then hurl them straight back with the force of a driving strike.</description>
+    <jobDef>LastAutumn_XueComboCast</jobDef>
+    <iconPath>Things/Item/Equipment/WeaponMelee/Knife</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <showPsycastEffects>false</showPsycastEffects>
+    <verbProperties>
+      <verbClass>LastAutumn.Verb_XueCombo</verbClass>
+      <label>flurry</label>
+      <range>1.42</range>
+      <warmupTime>0</warmupTime>
+      <burstShotCount>5</burstShotCount>
+      <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+      <defaultCooldownTime>0.45</defaultCooldownTime>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <neverTargetIncapacitated>true</neverTargetIncapacitated>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>LastAutumn_XueSlash</defName>
+    <thingClass>LastAutumn.Mote_XueSlash</thingClass>
+    <graphicData>
+      <texPath>Things/Mote/SparkThrown</texPath>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <solidTime>0.05</solidTime>
+      <fadeOutTime>0.1</fadeOutTime>
+    </mote>
+  </ThingDef>
+
   <JobDef>
     <defName>LastAutumn_XueShieldRush</defName>
     <driverClass>LastAutumn.JobDriver_XueShieldRush</driverClass>
@@ -174,6 +235,15 @@
     <suspendable>false</suspendable>
     <casualInterruptible>false</casualInterruptible>
     <neverShowWeapon>true</neverShowWeapon>
+    <collideWithPawns>true</collideWithPawns>
+  </JobDef>
+
+  <!-- Keep the cast active between swings even though the first swing starts the cooldown. -->
+  <JobDef>
+    <defName>LastAutumn_XueComboCast</defName>
+    <driverClass>JobDriver_CastAbility</driverClass>
+    <abilityCasting>true</abilityCasting>
+    <casualInterruptible>false</casualInterruptible>
     <collideWithPawns>true</collideWithPawns>
   </JobDef>
 

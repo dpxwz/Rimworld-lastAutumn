@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_XueCounter>Riposte</LastAutumn_XueCounter>
+  <LastAutumn_XueWeakPoint>Weak point lock</LastAutumn_XueWeakPoint>
   <LastAutumn_DevXueAssault>Trigger boss raid (Xue)</LastAutumn_DevXueAssault>
   <LastAutumn_DevXueAssaultStarted>Xue ({0}) has launched a solo raid from the edge of the map.</LastAutumn_DevXueAssaultStarted>
   <LastAutumn_DevXueNoEntry>No entry point with a route to the colony was found at the map edge.</LastAutumn_DevXueNoEntry>

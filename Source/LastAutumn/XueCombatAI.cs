@@ -42,6 +42,8 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
         if (pawn.stances.stunner.Stunned || !pawn.Awake())
             return;
 
+        if (pawn.IsHashIntervalTick(15))
+            Verb_XueSmokeBomb.TakeCover(pawn);
         bool changed = UpdateHunt();
         JobDef job = pawn.CurJobDef;
         if (job != null && job != JobDefOf.AttackMelee && job != JobDefOf.AttackStatic && job != JobDefOf.Goto && job != JobDefOf.Wait &&
@@ -95,6 +97,9 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
 
         if (engaged)
         {
+            Ability combo = pawn.abilities.GetAbility(LastAutumnDefs.LastAutumn_XueCombo, true);
+            if (inReach && combo != null && combo.CanCast)
+                return combo.GetJob(quarry, LocalTargetInfo.Invalid);
             Pawn victim = null;
             int turn = 0;
             float best = -1f;
@@ -106,6 +111,8 @@ public sealed partial class Hediff_EnhancedPhysique : Hediff
                 Pawn target = cell.GetFirstPawn(pawn.Map);
                 if (!XueStrike.InReach(pawn, from, target))
                     continue;
+                if (!chase && threats <= 1 && combo != null && combo.CanCast)
+                    return combo.GetJob(target, LocalTargetInfo.Invalid);
                 if (canGrab && target != quarry && shield.verb.CanHitTargetFrom(from, target) &&
                     ShieldTarget(shield.CompOfType<XueShieldTarget>(), target) is Pawn second)
                     return shield.GetJob(target, second);

@@ -8,11 +8,34 @@ namespace LastAutumn;
 public sealed partial class Hediff_EnhancedPhysique
 {
     private int counterReadyTick;
+    private int weakPointReadyTick;
     private Pawn counterTarget;
 
-    public override string LabelInBrackets => counterReadyTick > 0 && counterReadyTick > GenTicks.TicksGame
-        ? "LastAutumn_XueCounter".Translate() + " " + (counterReadyTick - GenTicks.TicksGame).ToStringSecondsFromTicks()
-        : base.LabelInBrackets;
+    public override string LabelInBrackets
+    {
+        get
+        {
+            int now = GenTicks.TicksGame;
+            string text = counterReadyTick > now
+                ? "LastAutumn_XueCounter".Translate() + " " + (counterReadyTick - now).ToStringSecondsFromTicks()
+                : base.LabelInBrackets;
+            if (weakPointReadyTick <= now)
+                return text;
+            return (text.NullOrEmpty() ? "" : text + ", ") + "LastAutumn_XueWeakPoint".Translate() + " " +
+                (weakPointReadyTick - now).ToStringSecondsFromTicks();
+        }
+    }
+
+    internal void TryWeakPoint(Pawn victim)
+    {
+        if (GenTicks.TicksGame < weakPointReadyTick || !pawn.IsPsychologicallyInvisible() ||
+            !victim.health.hediffSet.TryGetBodyPartRecord(BodyPartDefOf.Neck, out BodyPartRecord neck))
+            return;
+        weakPointReadyTick = GenTicks.TicksGame + 30 * GenTicks.TicksPerRealSecond;
+        MoteMaker.ThrowText(victim.DrawPos, victim.Map, "LastAutumn_XueWeakPoint".Translate(), 1.2f);
+        victim.TakeDamage(new DamageInfo(DamageDefOf.Cut, 20f, instigator: pawn, hitPart: neck,
+            weapon: pawn.equipment?.Primary?.def));
+    }
 
     internal bool TryBlock(Pawn attacker)
     {
@@ -41,6 +64,9 @@ public sealed partial class Hediff_EnhancedPhysique
         if (direction == IntVec3.Zero)
             direction = attacker.Rotation.Opposite.FacingCell;
         pawn.Drawer.Notify_MeleeAttackOn(attacker);
+        TryWeakPoint(attacker);
+        if (!attacker.Spawned || attacker.Dead)
+            return;
         float distance = Mathf.Clamp(XueStrike.Distance(attacker.BodySize) * 0.4f, 1.42f, 5f);
         XueKnockbackFlyer.Start(pawn, attacker, direction, 0, distance, transfer: false);
     }
@@ -55,6 +81,22 @@ internal static class XueMeleeCounter
     static XueMeleeCounter()
     {
         new Harmony("alan.lastautumn").CreateClassProcessor(typeof(XueMeleeCounter)).Patch();
+    }
+
+    // Resolve once per swing, even on a miss or dodge. A melee verb may deal several damage packets.
+    private static void Postfix(Verb_MeleeAttack __instance)
+    {
+        if (__instance.CurrentTarget.Pawn is Pawn victim &&
+            __instance.CasterPawn is { Spawned: true } attacker && !attacker.stances.FullBodyBusy)
+            WeakPoint(attacker, victim);
+    }
+
+    internal static void WeakPoint(Pawn attacker, Pawn victim)
+    {
+        if (victim != attacker && victim.Spawned && !victim.Dead && victim.Map == attacker.Map &&
+            attacker.health.hediffSet.GetFirstHediffOfDef(LastAutumnDefs.LastAutumn_EnhancedPhysique)
+                is Hediff_EnhancedPhysique physique)
+            physique.TryWeakPoint(victim);
     }
 
     private static bool Prefix(Verb_MeleeAttack __instance, ref bool __result)

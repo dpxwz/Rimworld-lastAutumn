@@ -19,6 +19,7 @@ public sealed partial class Hediff_EnhancedPhysique
     {
         base.ExposeData();
         Scribe_Values.Look(ref counterReadyTick, "counterReadyTick");
+        Scribe_Values.Look(ref weakPointReadyTick, "weakPointReadyTick");
         Scribe_References.Look(ref counterTarget, "counterTarget");
         Scribe_Values.Look(ref dangerOrigin, "dangerOrigin");
         Scribe_Values.Look(ref regroupUntil, "regroupUntil");
@@ -28,6 +29,20 @@ public sealed partial class Hediff_EnhancedPhysique
         Scribe_Values.Look(ref progressTick, "progressTick");
         Scribe_Values.Look(ref closestDistance, "closestDistance");
         Scribe_Values.Look(ref stalledUntil, "stalledUntil");
+
+        // Vanilla saves the hediff's instantiated abilities, including their cooldowns.
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && pawn != null)
+        {
+            List<Ability> powers = AllAbilitiesForReading;
+            int oldCount = powers.Count;
+            foreach (AbilityDef power in def.abilities)
+            {
+                if (!powers.Any(a => a.def == power))
+                    powers.Add(AbilityUtility.MakeAbility(power, pawn));
+            }
+            if (powers.Count != oldCount)
+                pawn.abilities?.Notify_TemporaryAbilitiesChanged();
+        }
     }
 
     // The hunt is independent of mindState.enemyTarget, which vanilla can replace

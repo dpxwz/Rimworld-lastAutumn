@@ -5,7 +5,7 @@ using Verse;
 
 namespace LastAutumn;
 
-public sealed class Verb_XueStrike : Verb_CastAbility
+public class Verb_XueStrike : Verb_CastAbility
 {
     private bool Pivot => ability.def == LastAutumnDefs.LastAutumn_XueThrow;
     public override bool MultiSelect => false;
@@ -47,9 +47,14 @@ public sealed class Verb_XueStrike : Verb_CastAbility
         if (!base.TryCastShot())
             return false;
         pawn.Drawer.Notify_MeleeAttackOn(victim);
-        XueKnockbackFlyer.Start(pawn, victim, XueStrike.Direction(d, turn), turn, XueStrike.Distance(victim.BodySize), true);
+        XueMeleeCounter.WeakPoint(pawn, victim);
+        if (victim.Spawned && !victim.Dead)
+            Throw(pawn, victim, d, turn);
         return true;
     }
+
+    protected static void Throw(Pawn pawn, Pawn victim, IntVec3 d, int turn) =>
+        XueKnockbackFlyer.Start(pawn, victim, XueStrike.Direction(d, turn), turn, XueStrike.Distance(victim.BodySize), true);
 }
 
 public sealed class CompProperties_XueThrow : CompProperties_EffectWithDest

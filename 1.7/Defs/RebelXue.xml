@@ -18,9 +18,11 @@
       <li>LastAutumn_XueEMPGrenade</li>
       <li>LastAutumn_XueFragGrenade</li>
       <li>LastAutumn_XueFlashbang</li>
+      <li>LastAutumn_XueSmokeBomb</li>
+      <li>LastAutumn_XueCombo</li>
     </abilities>
     <label>enhanced physique</label>
-    <description>An enhanced body grants extraordinary strength, immunity, and combat reflexes. She can vanish into deep snow, frequently deflects incoming bullets back at the shooter while conscious, and counters melee strikes with a knockback riposte.</description>
+    <description>An enhanced body grants extraordinary strength, immunity, and combat reflexes. She can vanish into deep snow, frequently deflects incoming bullets back at the shooter while conscious, and counters melee strikes with a knockback riposte.\n\nWeak point lock — While invisible, her next melee attack against a pawn with a neck deals an additional 20 cutting damage to the neck. This effect has a 30-second cooldown.</description>
     <stages>
       <li>
         <statOffsets>

@@ -425,6 +425,7 @@ public sealed class XueJumpFlyer : XueFlight
             return;
         if (completed && pawn.Position == end)
         {
+            XueSnowVeil.Update(pawn);
             IntVec3 from = second.Active ? second.foot : first.Active ? first.foot : origin;
             XueLandingStrike.TryAttack(pawn, from.DistanceTo(end));
         }
