@@ -27,7 +27,6 @@
               <li Class="QuestNode_SubScript">
                 <def>Util_TransportShip_Pickup</def>
                 <parms>
-                  <owningFaction>$kingdom</owningFaction>
                   <leaveDelayTicks>120000</leaveDelayTicks>
                   <leaveImmediatelyWhenSatisfied>false</leaveImmediatelyWhenSatisfied>
                   <acceptColonists>true</acceptColonists>

@@ -21,6 +21,9 @@
   <LastAutumn_RationSamplingInsufficient>信标范围内简单食物不足（{1}/{2}）。</LastAutumn_RationSamplingInsufficient>
 
   <!-- 4. 隔壁工地借调人手 -->
+  <LastAutumn_AutoloadSupportDesc>选择一名健康的成年殖民者。穿梭机会在其可以登机时自动安排登机，不会改派其他人。</LastAutumn_AutoloadSupportDesc>
+  <LastAutumn_AutoloadNoPassenger>当前没有符合借调条件的殖民者可以登机。</LastAutumn_AutoloadNoPassenger>
+  <LastAutumn_AutoloadRescueDesc>自动安排工程师和已救出的随车工人登机。只有工程师必须登机，起飞前请确认工人是否到齐。</LastAutumn_AutoloadRescueDesc>
   <LastAutumn_SiteLaborSupportName>隔壁工地借调人手</LastAutumn_SiteLaborSupportName>
   <LastAutumn_SiteLaborSupportIncidentCrane>蒸汽吊机在寒风中彻底卡死，施工进度被迫停摆</LastAutumn_SiteLaborSupportIncidentCrane>
   <LastAutumn_SiteLaborSupportIncidentLedger>工程支架返工且施工账本始终算不平，现场乱作一团</LastAutumn_SiteLaborSupportIncidentLedger>

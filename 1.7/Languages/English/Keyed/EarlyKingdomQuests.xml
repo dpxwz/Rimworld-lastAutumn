@@ -65,4 +65,7 @@
   <LastAutumn_PropagandaMonumentMarkerCopyText>The previous monument marker was destroyed. The Ratkin Kingdom has drop-podded a replacement.</LastAutumn_PropagandaMonumentMarkerCopyText>
   <LastAutumn_PropagandaMonumentTimeoutLabel>Monument deadline expired</LastAutumn_PropagandaMonumentTimeoutLabel>
   <LastAutumn_PropagandaMonumentTimeoutText>Failed to finish the monument before the deadline. Quest failed.</LastAutumn_PropagandaMonumentTimeoutText>
+  <LastAutumn_AutoloadSupportDesc>Choose a healthy adult colonist to board automatically when available. No other colonist will be sent in their place.</LastAutumn_AutoloadSupportDesc>
+  <LastAutumn_AutoloadNoPassenger>No eligible colonists are available to board this shuttle.</LastAutumn_AutoloadNoPassenger>
+  <LastAutumn_AutoloadRescueDesc>Automatically board the engineer and rescued train workers. Only the engineer is required. Check that the workers are aboard before launch.</LastAutumn_AutoloadRescueDesc>
 </LanguageData>

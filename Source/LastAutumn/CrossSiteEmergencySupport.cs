@@ -143,10 +143,9 @@ public sealed class QuestNode_CrossSiteEmergencySupportLink : QuestNode
     }
 }
 
-public sealed class QuestPart_CrossSiteEmergencySupportReward : QuestPart
+public sealed class QuestPart_CrossSiteEmergencySupportReward : QuestPart_SupportShuttle
 {
     internal Faction kingdom;
-    internal Thing shuttle;
     internal SkillDef targetSkill;
     internal string inSignalShuttleSent;
     internal string inSignalComplete;
@@ -228,7 +227,6 @@ public sealed class QuestPart_CrossSiteEmergencySupportReward : QuestPart
     {
         base.ExposeData();
         Scribe_References.Look(ref kingdom, "kingdom");
-        Scribe_References.Look(ref shuttle, "shuttle");
         Scribe_Defs.Look(ref targetSkill, "targetSkill");
         Scribe_Values.Look(ref inSignalShuttleSent, "inSignalShuttleSent");
         Scribe_Values.Look(ref inSignalComplete, "inSignalComplete");
