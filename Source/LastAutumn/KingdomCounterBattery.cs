@@ -3231,6 +3231,9 @@ internal static class CounterBatteryPawnPatches
         if (pawn == null)
             return;
 
+        if (Scribe.mode == LoadSaveMode.Inactive && pawn.Map?.Parent is Site_KingdomRailwayGun
+            { projectTrain: { Hostile: true } train } && train.gunners.Contains(pawn))
+            GameComponent_KingdomRailwayGunBoss.Instance.CheckDamage(train);
         if (Scribe.mode == LoadSaveMode.Inactive && GameComponent_KingdomRailwayGunBoss.Instance is { Active: true } boss)
         {
             if (boss.alpha.gunners.Contains(pawn)) boss.CheckDamage(boss.alpha);

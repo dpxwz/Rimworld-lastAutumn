@@ -42,13 +42,16 @@ public sealed class Site_KingdomRailwayGun : Site
 {
     internal bool beta, saving;
     internal int keepMapAliveUntilTick;
-    internal RailwayGunUnit Unit => GameComponent_KingdomRailwayGunBoss.Instance.Unit(beta);
+    // The site owns a deployed Project 144 train even after the quest map is gone.
+    internal RailwayGunUnit projectTrain;
+    internal RailwayGunUnit Unit => projectTrain ?? GameComponent_KingdomRailwayGunBoss.Instance.Unit(beta);
     public override AcceptanceReport CanBeSettled => false;
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref beta, "beta");
+        Scribe_Deep.Look(ref projectTrain, "projectTrain");
         Scribe_Values.Look(ref keepMapAliveUntilTick, "keepMapAliveUntilTick");
     }
 
@@ -71,6 +74,11 @@ public sealed class Site_KingdomRailwayGun : Site
     protected override void TickInterval(int delta)
     {
         base.TickInterval(delta);
+        if (projectTrain is { Hostile: false } && !HasMap && Spawned)
+        {
+            Destroy();
+            return;
+        }
         if (!HasMap || !Unit.generated || Unit.terminal == null || Unit.captured) return;
         bool clear = Unit.terminal.Clear;
         if (doorsAlwaysOpenForPlayerPawns == clear) return;
@@ -84,7 +92,7 @@ public sealed class Site_KingdomRailwayGun : Site
         alsoRemoveWorldObject = false;
         if (!HasMap || Map.mapPawns.AnyPawnBlockingMapRemoval || Map.AnyBuildingBlockingMapRemoval ||
             TransporterUtility.IncomingTransporterPreventingMapRemoval(Map) ||
-            GameComponent_KingdomRailwayGunBoss.Instance.Incoming(beta) ||
+            (projectTrain == null && GameComponent_KingdomRailwayGunBoss.Instance.Incoming(beta)) ||
             Find.TickManager.TicksGame < keepMapAliveUntilTick || Find.CurrentMap == Map)
             return false;
         return true;
@@ -94,6 +102,7 @@ public sealed class Site_KingdomRailwayGun : Site
     public override void Notify_MyMapAboutToBeRemoved()
     {
         base.Notify_MyMapAboutToBeRemoved();
+        if (projectTrain is { Hostile: false }) return;
         saving = true;
         RailwayGunUnit u = Unit;
         u.buildings.Clear();
@@ -140,7 +149,7 @@ public sealed class GenStep_KingdomRailwayGun : GenStep
             if (dz > 3 && u.ambushed && !u.beta) return false;
             if (data.def.defName == "Turret_MiniTurret")
             {
-                if (!u.beta) return boss.shift == FactionPowerShift.Empowered;
+                if (!u.beta) return !u.Nuclear && boss.shift == FactionPowerShift.Empowered;
                 if (cell.x < map.Center.x && cell.z < map.Center.z && boss.shift == FactionPowerShift.Weakened)
                     return false;
             }
@@ -178,7 +187,7 @@ public sealed class GenStep_KingdomRailwayGun : GenStep
         foreach (var c in rect)
             if (c.Roofed(map)) map.snowGrid.SetDepth(c, 0);
 
-        SnowpiercerUtility.EnsurePermanentWhiteout(map);
+        if (!u.Nuclear) SnowpiercerUtility.EnsurePermanentWhiteout(map);
         Crew(map, u, site.Faction, boss);
         MapGenerator.PlayerStartSpot = map.Center + new IntVec3(0, 0, -12);
         u.generated = true;
@@ -222,7 +231,7 @@ public sealed class GenStep_KingdomRailwayGun : GenStep
         }
         else
         {
-            int budget = (int)(boss.points * (u.beta ? 1 - AlphaShare : AlphaShare));
+            int budget = u.Nuclear ? 0 : (int)(boss.points * (u.beta ? 1 - AlphaShare : AlphaShare));
             void Recruit(PawnKindDef kind, bool gunner = false)
             {
                 budget -= Math.Max(1, KingdomCommissarPushTuning.GetUnitPointCost(kind));
@@ -240,7 +249,8 @@ public sealed class GenStep_KingdomRailwayGun : GenStep
             else
             {
                 int count = Mathf.Clamp(budget / Math.Max(1, KingdomCommissarPushTuning.GetUnitPointCost(soldier)), 3, 16);
-                for (int i = 0; i < count + 2 * (int)boss.shift; i++) Recruit(soldier);
+                int total = u.Nuclear ? u.projectGuards : count + 2 * (int)boss.shift;
+                for (int i = 0; i < total; i++) Recruit(soldier);
             }
         }
 

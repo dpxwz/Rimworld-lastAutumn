@@ -1175,7 +1175,7 @@ public sealed class Project144TunnelSpawner : LastAutumnTunnelSpawner
     }
 }
 
-public sealed class MapComponent_Project144Raid : MapComponent
+public sealed partial class MapComponent_Project144Raid : MapComponent
 {
     // Placeholder timing, penalty, threshold, and troop-sizing constants (Spec §§ 5.1, 5.2, 6).
     internal const float SpotRadius = 12f;
@@ -1185,12 +1185,8 @@ public sealed class MapComponent_Project144Raid : MapComponent
     internal const int PrepDelayTicks_RouteB = 12 * GenDate.TicksPerHour;
     internal const int PrepDelayTicks_Short = 4 * GenDate.TicksPerHour;
     internal const int SignalDelayTicks = GenDate.TicksPerHour / 2; // ~1250 ticks (~21s at 1x)
-    internal const int C1SecondWaveDelayTicks = 420; // ~7 real seconds after ambush emerges
+    internal const int C1SecondWaveDelayTicks = 420; // After the signal, or tunnel emergence in legacy saves
     internal const int RebelVodkaDurationTicks = 12 * GenDate.TicksPerHour;
-
-    internal const int RouteBBaseReinforcementDelayTicks = GenDate.TicksPerHour;
-    internal const int RadioDisableDelayBonusTicks = GenDate.TicksPerHour / 2;
-    internal const float RadioDisablePointsReductionPerRadio = 0.10f;
 
     internal const int HoldFirePenaltyCooldownTicks = 75;
     internal const int HoldFireKingdomGoodwillPenalty = 15;
@@ -1364,6 +1360,7 @@ public sealed class MapComponent_Project144Raid : MapComponent
     internal void MarkMapClosing()
     {
         mapClosing = true;
+        StandDownTrain();
     }
 
     internal int CountFunctionalRadios()
@@ -1796,12 +1793,16 @@ public sealed class MapComponent_Project144Raid : MapComponent
 
         int ticks = Find.TickManager.TicksGame;
 
+        if (WaveActive && ticks > impactTick && (ticks - impactTick) % 3 == 0)
+            AdvanceShockFront(ticks - impactTick);
+
         if (!entryBriefingShown && map.mapPawns?.FreeColonistsSpawnedCount > 0)
             HandlePlayerEnteredMap(ticks);
 
         if (ticks % 5 == 0)
             CheckDeadMansSwitchIntegrity();
 
+        if (outcomeSettled) StandDownTrain();
         if (!entryBriefingShown || ticks % 15 != 0)
             return;
 
@@ -1838,20 +1839,22 @@ public sealed class MapComponent_Project144Raid : MapComponent
             CheckSignalTrigger(ticks);
         }
 
-        // 3. Check Kingdom drill-tunnel reinforcement spawn (Route B delayed ambush, or A/C1/C2 triggered ambush).
+        // A/C2, plus any older B/C1 save already committed to a tunnel.
         if (kingdomReinforcementsTriggered && !tunnelSpawnerActive && !kingdomReinforcementsSpawned &&
             kingdomReinforcementsTick >= 0 && ticks >= kingdomReinforcementsTick)
         {
             SpawnKingdomTunnelSpawner();
         }
 
-        // 4. Route C1: Check Wave 2 rebel encirclement arrival after Kingdom ambush emerges.
+        // Legacy C1 schedules the same wave on tunnel emergence.
         if (routeMode == Project144RouteMode.BetrayKingdom &&
-            kingdomReinforcementsSpawned && !secondRebelWaveSpawned &&
+            !secondRebelWaveSpawned &&
             secondRebelWaveTick >= 0 && ticks >= secondRebelWaveTick)
         {
             SpawnC1SecondRebelWave();
         }
+
+        TickProjectTrain(ticks);
 
         // 5. Route-specific failure & victory checks.
         if (EvaluateRouteOutcomes())
@@ -1954,6 +1957,12 @@ public sealed class MapComponent_Project144Raid : MapComponent
             return;
 
         signalTriggered = true;
+        if (routeMode == Project144RouteMode.BetrayKingdom)
+        {
+            secondRebelWaveTick = ticks + C1SecondWaveDelayTicks;
+            SoundDefOf.RadioComms_Ambience?.PlayOneShotOnCamera();
+            return;
+        }
         kingdomReinforcementsTriggered = true;
         kingdomReinforcementsTick = ticks; // Spawn tunnel immediately on next check / right now.
         kingdomAmbushPointsMultiplier = 1f;
@@ -1975,10 +1984,6 @@ public sealed class MapComponent_Project144Raid : MapComponent
             case Project144RouteMode.KingdomAmbush:
                 labelKey = "LastAutumn_Project144SignalALabel";
                 textKey = "LastAutumn_Project144SignalAText";
-                break;
-            case Project144RouteMode.BetrayKingdom:
-                labelKey = "LastAutumn_Project144SignalC1Label";
-                textKey = "LastAutumn_Project144SignalC1Text";
                 break;
             case Project144RouteMode.BetrayRebels:
                 labelKey = "LastAutumn_Project144SignalC2Label";
@@ -2049,12 +2054,11 @@ public sealed class MapComponent_Project144Raid : MapComponent
                     return true;
                 }
 
-                // EC-06: Victory strictly requires rebel assault spawned AND guaranteed Kingdom ambush neutralized.
+                // Both the original garrison and the external threat must be neutralized.
                 if (rebelAssaultSpawned &&
-                    kingdomReinforcementsSpawned &&
                     !towerDestroyed &&
                     AreAllOriginalDefendersNeutralized() &&
-                    AreAllKingdomReinforcementsNeutralized() &&
+                    KingdomThreatCleared &&
                     !AreAllRebelsIncapacitated() &&
                     !LastAutumnCampaign.RebelsAreHostile)
                 {
@@ -2088,9 +2092,8 @@ public sealed class MapComponent_Project144Raid : MapComponent
                 }
 
                 if (secondRebelWaveSpawned &&
-                    kingdomReinforcementsSpawned &&
                     AreAllOriginalDefendersNeutralized() &&
-                    AreAllKingdomReinforcementsNeutralized() &&
+                    KingdomThreatCleared &&
                     !AreAllRebelsIncapacitated() &&
                     !LastAutumnCampaign.RebelsAreHostile)
                 {
@@ -2279,37 +2282,10 @@ public sealed class MapComponent_Project144Raid : MapComponent
                 SpawnRebelWaveGroup(rebelKind, RouteBRebelNormalCount, eliteKind, RouteBRebelEliteCount, rebels, entry);
                 TransitionDefendersToCombat();
 
-                // Spec § 5.2 Route B: Fixed Kingdom ambush ALWAYS triggers regardless of radios; disabled radios add delay & reduce points.
-                int activeRadios = CountFunctionalRadios();
-                int disabledRadios = Math.Min(4, CountDisabledRadios());
-                int ambushDelay = RouteBBaseReinforcementDelayTicks + disabledRadios * RadioDisableDelayBonusTicks;
-                kingdomAmbushPointsMultiplier = Math.Max(0.60f, 1f - disabledRadios * RadioDisablePointsReductionPerRadio);
-
-                kingdomReinforcementsTriggered = true;
-                kingdomReinforcementsTick = ticks + ambushDelay;
                 defendersHostileToPlayer = true;
                 ForceKingdomGoodwillDropOnExposure();
                 RefreshAllAttackTargets();
-
-                int reductionPercent = Mathf.RoundToInt((1f - kingdomAmbushPointsMultiplier) * 100f);
-                string labelKey = disabledRadios > 0
-                    ? "LastAutumn_Project144AssaultStartedWeakenedAmbushLabel"
-                    : "LastAutumn_Project144AssaultExposedLabel";
-                string textKey = disabledRadios > 0
-                    ? "LastAutumn_Project144AssaultStartedWeakenedAmbushText"
-                    : "LastAutumn_Project144AssaultExposedText";
-
-                string body = disabledRadios > 0
-                    ? textKey.Translate(disabledRadios, ambushDelay.ToStringTicksToPeriod(), reductionPercent).RawText
-                    : textKey.Translate(activeRadios).RawText;
-
-                Find.LetterStack?.ReceiveLetter(
-                    labelKey.Translate(),
-                    body,
-                    LetterDefOf.ThreatBig,
-                    rebelPawns.Count > 0 ? new LookTargets(rebelPawns[0]) : LookTargets.Invalid,
-                    relatedFaction: Kingdom,
-                    quest: GetQuestPart()?.quest);
+                DeployProjectTrain(Math.Min(4, CountDisabledRadios()));
                 break;
             }
         }
@@ -2350,6 +2326,7 @@ public sealed class MapComponent_Project144Raid : MapComponent
         TransitionDefendersToCombat();
 
         GetQuestPart()?.UpdateQuestObjectiveForC1CounterAttack();
+        if (!kingdomReinforcementsTriggered) DeployProjectTrain(0);
 
         LookTargets look = spawnedWave2.Count > 0 ? new LookTargets(spawnedWave2[0]) : LookTargets.Invalid;
         Find.LetterStack?.ReceiveLetter(
@@ -2631,6 +2608,10 @@ public sealed class MapComponent_Project144Raid : MapComponent
         return true;
     }
 
+    private bool KingdomThreatCleared => kingdomReinforcementsTriggered
+        ? kingdomReinforcementsSpawned && AreAllKingdomReinforcementsNeutralized()
+        : projectTrainCleared && !WaveActive;
+
     private bool AreAllKingdomReinforcementsNeutralized()
     {
         if (!kingdomReinforcementsTriggered)
@@ -2880,6 +2861,9 @@ public sealed class MapComponent_Project144Raid : MapComponent
         if (outcomeSettled)
             return "LastAutumn_Project144StatusFailed".Translate();
 
+        if (projectTrain is { Hostile: true })
+            return projectTrain.Name + " · " + projectTrain.Countdown;
+
         if (routeMode == Project144RouteMode.RebelAssault)
         {
             if (IsKingdomReinforcementWarningActive)
@@ -2927,6 +2911,7 @@ public sealed class MapComponent_Project144Raid : MapComponent
     public override void ExposeData()
     {
         base.ExposeData();
+        ExposeProjectTrain();
         Scribe_Values.Look(ref isProject144Map, "isProject144Map", false);
         Scribe_Values.Look(ref mapClosing, "mapClosing", false);
         Scribe_Values.Look(ref routeMode, "routeMode", Project144RouteMode.RebelAssault);

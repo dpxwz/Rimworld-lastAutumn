@@ -21,6 +21,9 @@ internal static class ConvoyAmbushCommand
         if (__instance.IsPlayerControlled && Find.WorldSelector.SingleSelectedObject == __instance &&
             GameComponent_KingdomRailwayGunBoss.Instance?.AmbushCommand(__instance) is { } rail)
             yield return rail;
+        if (__instance.IsPlayerControlled && Find.WorldSelector.SingleSelectedObject == __instance &&
+            MapComponent_Project144Raid.ActiveBattery?.AmbushProjectTrain(__instance) is { } intercept)
+            yield return intercept;
         if (!__instance.IsPlayerControlled || Find.WorldSelector.SingleSelectedObject != __instance ||
             QuestPart_KingdomConvoy.Active is not { } convoy || __instance.Tile.Layer != convoy.Position.Layer)
             yield break;
@@ -133,28 +136,32 @@ public sealed class KingdomConvoyOverlay : WorldComponent
                 Vector3 trail = flight.WorldPoint(Mathf.Max(0, flight.Progress - .12f));
                 flight.DrawMarker(GenWorldUI.WorldToUIPosition(head), GenWorldUI.WorldToUIPosition(trail), false);
             }
+        if (MapComponent_Project144Raid.ActiveBattery?.ProjectTrain is { } nuclear)
+            DrawTrain(nuclear, labels);
         if (boss?.Active != true) return;
-        foreach (var train in boss.Trains)
+        foreach (var train in boss.Trains) DrawTrain(train, labels);
+    }
+
+    private void DrawTrain(RailwayGunUnit train, bool labels)
+    {
+        if (!train.Hostile || !train.Tile.Layer.IsSelected)
+            return;
+        Color color = train.beta || train.Nuclear ? Red : Cyan;
+        if (labels)
         {
-            if (!train.Hostile || !train.Tile.Layer.IsSelected)
-                continue;
-            Color color = train.beta ? Red : Cyan;
-            if (labels)
-            {
-                string status = train.Moving ? "LA_RG_Moving".Translate() : train.Countdown;
-                Label(train.Fix, train.Name + " · " + status, color, -26);
-                continue;
-            }
-            Material line = train.beta ? betaLine ??= Line(Red) : alphaLine ??= Line(Cyan);
-            for (int i = 1; i < train.route.Count; i++)
-                GenDraw.DrawWorldLineBetween(Point(train.route[i - 1]), Point(train.route[i]), line, 2);
-            foreach (int i in train.sidings)
-                Outline(train.route[i], line);
-            if (train.radius == 0)
-                Outline(train.Tile, sighting ??= Line(Amber));
-            else
-                GenDraw.DrawWorldRadiusRing(train.Fix, train.radius, line);
+            string status = train.Moving ? "LA_RG_Moving".Translate() : train.Countdown;
+            Label(train.Fix, train.Name + " · " + status, color, -26);
+            return;
         }
+        Material line = train.beta || train.Nuclear ? betaLine ??= Line(Red) : alphaLine ??= Line(Cyan);
+        for (int i = 1; i < train.route.Count; i++)
+            GenDraw.DrawWorldLineBetween(Point(train.route[i - 1]), Point(train.route[i]), line, 2);
+        foreach (int i in train.sidings)
+            Outline(train.route[i], line);
+        if (train.radius == 0)
+            Outline(train.Tile, sighting ??= Line(Amber));
+        else
+            GenDraw.DrawWorldRadiusRing(train.Fix, train.radius, line);
     }
 
     private static void Label(PlanetTile tile, string text, Color color, float offset)

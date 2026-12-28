@@ -29,6 +29,8 @@ internal static class IceAgeSkyGlow
 
     private static void Postfix(Map ___map, ref SkyTarget __result)
     {
+        if (___map?.Parent is Site_Project144)
+            ___map.GetComponent<MapComponent_Project144Raid>()?.TintSky(ref __result);
         if (!GameCondition_IceAge.IsActiveOn(___map))
             return;
 

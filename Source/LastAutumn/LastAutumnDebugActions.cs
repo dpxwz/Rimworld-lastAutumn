@@ -138,6 +138,13 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = PrintProject144PersistentFlags
         });
+        foreach (int lead in new[] { 3 * GenDate.TicksPerHour / 2, 0 })
+        {
+            project144Menu.AddChild(new DebugActionNode(lead == 0 ? "144 / Nuclear impact" : "144 / Lock target")
+            {
+                action = () => MapComponent_Project144Raid.ActiveBattery?.DebugTrain(lead)
+            });
+        }
         yield return project144Menu;
 
         var schedule = new DebugActionNode("Chapter 5 Whiteout...")

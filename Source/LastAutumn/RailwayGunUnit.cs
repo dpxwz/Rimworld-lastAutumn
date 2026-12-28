@@ -75,6 +75,9 @@ internal sealed class RailwayShotReport : IExposable
 internal sealed class RailwayGunUnit : IExposable
 {
     internal bool beta;
+    // Only the Project 144 train has an independent guard complement.
+    internal int projectGuards;
+    internal bool Nuclear => projectGuards > 0;
     internal bool ambushed;
     internal bool captured;
     internal bool generated;
@@ -124,6 +127,7 @@ internal sealed class RailwayGunUnit : IExposable
     public void ExposeData()
     {
         Scribe_Values.Look(ref beta, "beta");
+        Scribe_Values.Look(ref projectGuards, "projectGuards");
         Scribe_Values.Look(ref ambushed, "ambushed");
         Scribe_Values.Look(ref captured, "captured");
         Scribe_Values.Look(ref generated, "generated");
@@ -170,7 +174,9 @@ internal sealed class RailwayGunUnit : IExposable
         Scribe_Values.Look(ref lastElevation, "lastElevation");
         Scribe_Values.Look(ref lastCharge, "lastCharge");
     }
-    internal string Name => (beta ? "LA_RG_Beta" : "LA_RG_Alpha").Translate();
+    internal string Name => Nuclear
+        ? "☢ " + DefDatabase<ThingDef>.GetNamed("LastAutumn_KingdomRailwayGun").LabelCap + " · 144"
+        : (beta ? "LA_RG_Beta" : "LA_RG_Alpha").Translate();
     internal PlanetTile Tile => route[index];
     internal PlanetTile Fix => radius == 0 || !fix.Valid ? Tile : fix;
     internal bool Hostile => control == TrainControl.KingdomHostile;
@@ -231,16 +237,20 @@ internal sealed class RailwayGunUnit : IExposable
             LastAutumnCampaign.GetOrCreateKingdom(), ifHostileThenMustRemainHostile: false, threatPoints: 0,
             worldObjectDef: DefDatabase<WorldObjectDef>.GetNamed("LastAutumn_RailwayGunSite"));
         site.beta = beta;
+        if (Nuclear) site.projectTrain = this;
         site.customLabel = Name;
         Find.WorldObjects.Add(site);
     }
 
-    internal void Move(int now)
+    internal void Move(int now) => Advance(now, 1);
+
+    internal void Advance(int now, int delta)
     {
         if (!Moving)
             return;
         nextFire = Math.Max(nextFire, now + CounterBatteryTuning.TelegraphLeadTicks);
-        if (++travel < TravelTicks)
+        travel += delta;
+        if (travel < TravelTicks)
             return;
         travel = 0;
         index += direction;
@@ -310,6 +320,45 @@ internal static class RailwayGunRoutePlanner
             }
         }
         return false;
+    }
+
+    // A short shuttle route. The raiding party cannot reform at 144, so check access
+    // and estimate the first intercept from the colony, not from the battlefield.
+    internal static RailwayGunUnit PlanProject144(PlanetTile target, PlanetTile home, out int march)
+    {
+        march = 0;
+        if (!target.Valid || target.Layer is not SurfaceLayer || !home.Valid || home.Layer != target.Layer)
+            return null;
+
+        var near = new List<PlanetTile>();
+        var fallback = new List<PlanetTile>();
+        target.Layer.Filler.FloodFill(target, _ => true, (tile, depth) =>
+        {
+            if (depth > 8) return true;
+            if (depth > 0 && KingdomConvoyRoute.CanUseTile(tile))
+                (depth >= 2 && depth <= 4 ? near : fallback).Add(tile);
+            return false;
+        });
+        float Distance(PlanetTile t) => home.Layer.ApproxDistanceInTiles(home, t);
+        near.Sort((a, b) => Distance(a).CompareTo(Distance(b)));
+        fallback.Sort((a, b) => Distance(a).CompareTo(Distance(b)));
+        foreach (var tiles in new[] { near, fallback })
+        {
+            foreach (var start in tiles)
+            {
+                if (!Find.WorldReachability.CanReach(home, start)) continue;
+                int cost = GameComponent_KingdomCounterBattery.EstimateOverlandMarchTicks(home, start, Find.TickManager.TicksAbs);
+                if (cost < 0) continue;
+                march = cost;
+                var path = Grow(start, tiles, 3) ?? Grow(start, tiles, 2) ?? new List<PlanetTile> { start };
+                return new RailwayGunUnit
+                {
+                    route = path, fix = start, radius = 0,
+                    fixTick = Find.TickManager.TicksGame
+                };
+            }
+        }
+        return null;
     }
 
     private static List<PlanetTile> Grow(PlanetTile start, List<PlanetTile> choices, int length)

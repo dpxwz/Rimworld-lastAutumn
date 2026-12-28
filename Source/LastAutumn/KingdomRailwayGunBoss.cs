@@ -118,7 +118,7 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         {
             if (!u.Locked)
             {
-                if (u.EnsureFreeTile()) Contact(u);
+                if (u.EnsureFreeTile()) Contact(u, ambushers);
             }
             else if (u.site.HasMap)
             {
@@ -150,6 +150,11 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
     {
         if (!Active || !((alpha.Hostile && !alpha.Locked && alpha.route.Contains(caravan.Tile)) ||
             (beta.Hostile && !beta.Locked && beta.route.Contains(caravan.Tile)))) return null;
+        return AmbushCommand(caravan, ambushers, Trains);
+    }
+
+    internal static Command_Toggle AmbushCommand(Caravan caravan, List<int> ambushers, IEnumerable<RailwayGunUnit> trains)
+    {
         return new Command_Toggle
         {
             defaultLabel = "LA_RG_Ambush".Translate(), defaultDesc = "LA_RG_AmbushDesc".Translate(),
@@ -159,12 +164,12 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
                 if (ambushers.Remove(caravan.ID)) return;
                 caravan.pather.StopDead();
                 ambushers.Add(caravan.ID);
-                foreach (var u in Trains) if (u.Tile == caravan.Tile) u.declined = -1;
+                foreach (var u in trains) if (u.Tile == caravan.Tile) u.declined = -1;
             }
         };
     }
 
-    private void Contact(RailwayGunUnit u)
+    internal static void Contact(RailwayGunUnit u, List<int> ambushers)
     {
         float distance = float.MaxValue;
         Caravan contact = null;
@@ -176,7 +181,7 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
             if (c.Tile == u.Tile && !c.AllOwnersDowned && (!u.Moving || ambushers.Contains(c.ID)))
                 contact = c;
         }
-        u.radius = Now < u.flashUntil || distance < 1.6f ? 0 : distance < 4 ? 1 : 2;
+        u.radius = u.Nuclear || Now < u.flashUntil || distance < 1.6f ? 0 : distance < 4 ? 1 : 2;
         if (u.radius == 0 || Now - u.fixTick >= FixInterval || !u.fix.Valid ||
             u.Tile.Layer.ApproxDistanceInTiles(u.Tile, u.fix) > u.radius + .2f)
         {
@@ -189,7 +194,7 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         Find.WindowStack.Add(new Dialog_MessageBox("LA_RG_Contact".Translate(contact.Label, u.Name),
             (ambush ? "LA_RG_Ambush" : "LA_RG_Assault").Translate(), () =>
             {
-                if (!contact.Spawned || !contact.IsPlayerControlled || u.Locked || !u.EnsureFreeTile() || contact.Tile != u.Tile) return;
+                if (!u.Hostile || !contact.Spawned || !contact.IsPlayerControlled || u.Locked || !u.EnsureFreeTile() || contact.Tile != u.Tile) return;
                 ambushers.Remove(contact.ID);
                 contact.pather.StopDead();
                 u.Lock(ambush);
@@ -272,6 +277,11 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         u.aim = IntVec3.Invalid;
         u.loadRemaining = 0;
         FleckMaker.ThrowDustPuffThick(u.site.Map.Center.ToVector3Shifted(), u.site.Map, 8, Color.white);
+        if (u.Nuclear)
+        {
+            Messages.Message(u.Name + " · " + u.Countdown, u.site, MessageTypeDefOf.PositiveEvent);
+            return;
+        }
         Find.LetterStack.ReceiveLetter(u.Name, "LA_RG_Kill".Translate(u.Name),
             u.captured ? LetterDefOf.NegativeEvent : LetterDefOf.PositiveEvent, u.site);
         CheckVictory();

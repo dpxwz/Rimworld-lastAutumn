@@ -50,6 +50,7 @@ public abstract class Building_RailwayCore : Building
     {
         var u = Unit;
         if (u == null) return base.GetInspectString();
+        if (u.Nuclear) return (base.GetInspectString() + "\n" + u.Name + " · " + u.Countdown).Trim();
         return (base.GetInspectString() + "\n" + u.Name + " · " + u.Countdown + "\n" +
             (!Usable ? "LA_RG_Repair".Translate() : u.captured ? "LA_RG_Controlled".Translate() :
                 Clear ? "LA_RG_Capture".Translate() : "LA_RG_Clear".Translate())).Trim();
@@ -82,7 +83,7 @@ public abstract class Building_RailwayCore : Building
 
     internal void Repair(Pawn pawn)
     {
-        if (Usable || !Clear || !Supplies(pawn, true)) return;
+        if (Unit?.Nuclear == true || Usable || !Clear || !Supplies(pawn, true)) return;
         HitPoints = MaxHitPoints / 2;
         if (Unit.captured && Unit.Ready) Unit.control = TrainControl.HijackedByPlayer;
     }
@@ -117,7 +118,7 @@ public sealed class Building_RailwayGunCommandTerminal : Building_RailwayCore
     internal void Capture()
     {
         var u = Unit;
-        if (!Clear || !u.Ready || u.captured) return;
+        if (u.Nuclear || !Clear || !u.Ready || u.captured) return;
         u.captured = true;
         u.control = TrainControl.HijackedByPlayer;
         u.aim = IntVec3.Invalid;
@@ -175,7 +176,7 @@ public sealed class FloatMenuOptionProvider_RailwayGun : FloatMenuOptionProvider
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         Pawn p = context.FirstSelectedPawn;
-        if (clickedThing is not Building_RailwayCore core || core.Unit is not { } u || !RailwayGunUnit.CanOperate(p))
+        if (clickedThing is not Building_RailwayCore core || core.Unit is not { Nuclear: false } u || !RailwayGunUnit.CanOperate(p))
             return null;
         if (!core.Clear) return new FloatMenuOption("LA_RG_Clear".Translate(), null);
         if (core.Usable && core is not Building_RailwayGunCommandTerminal) return null;
