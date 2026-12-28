@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_ConvoyName>王国车队袭击</LastAutumn_ConvoyName>
-  <LastAutumn_ConvoyDescription>起义军截获了王国运输车队信号。车队昼夜行进，途经殖民地周围 {0} 格内，驶出 {1} 格范围则任务失败。\n\n黄圈为搜索范围；可通过起义军电台购买测向、一次性定位（蓝标）或行军路线（绿带为大致路线，细线箭头为精确路线）。\n\n远行队进入车队 2 格范围内，世界地图上就会出现随车队移动的据点。选中远行队，右键点击该据点即可下令袭击。袭击将视为攻击王国，消灭护卫即可完成任务。</LastAutumn_ConvoyDescription>
+  <LastAutumn_ConvoyDescription>起义军截获了王国运输车队信号。车队昼夜行进，途经殖民地周围 {0} 格内，驶出 {1} 格范围则任务失败。\n\n黄圈为搜索范围；可通过起义军电台购买测向、一次性定位（蓝标）或行军路线（带虚线的绿带为大致路线，绿色实线为精确路线）。\n\n远行队进入车队 2 格范围内，世界地图上就会出现随车队移动的据点。选中远行队，右键点击该据点即可下令袭击。袭击将视为攻击王国，消灭护卫即可完成任务。</LastAutumn_ConvoyDescription>
   <LastAutumn_ConvoyOptionStart>王国车队袭击（{0} 情报）</LastAutumn_ConvoyOptionStart>
   <LastAutumn_ConvoyOptionBearing>车队测向：搜索半径缩至 2 格（{0} 情报）</LastAutumn_ConvoyOptionBearing>
   <LastAutumn_ConvoyOptionFix>车队定位：一次性当前位置（{0} 情报）</LastAutumn_ConvoyOptionFix>
@@ -10,7 +10,7 @@
   <LastAutumn_ConvoyReceivedStart>已扣除 {0} 情报。黄圈内有一支昼夜行进的王国运输车队。</LastAutumn_ConvoyReceivedStart>
   <LastAutumn_ConvoyReceivedBearing>已扣除 {0} 情报。已开启持续测向，搜索半径缩至 2 格。</LastAutumn_ConvoyReceivedBearing>
   <LastAutumn_ConvoyReceivedFix>已扣除 {0} 情报。蓝标为本次定位结果，不会随车队移动更新。</LastAutumn_ConvoyReceivedFix>
-  <LastAutumn_ConvoyReceivedCorridor>已扣除 {0} 情报。绿带标出了大致路线，后续破译精确路线可抵扣本次费用。</LastAutumn_ConvoyReceivedCorridor>
+  <LastAutumn_ConvoyReceivedCorridor>已扣除 {0} 情报。带有亮绿虚线的区域标出了大致路线，后续破译精确路线可抵扣本次费用。</LastAutumn_ConvoyReceivedCorridor>
   <LastAutumn_ConvoyReceivedItinerary>已扣除 {0} 情报。绿线与箭头标出了车队完整路线及方向。</LastAutumn_ConvoyReceivedItinerary>
   <LastAutumn_ConvoyView>在世界地图上查看车队情报</LastAutumn_ConvoyView>
   <LastAutumn_ConvoyUnavailable>暂时无法确认可拦截的车队或更新情报，未扣除情报。</LastAutumn_ConvoyUnavailable>

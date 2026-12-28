@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_ConvoyName>Kingdom convoy raid</LastAutumn_ConvoyName>
-  <LastAutumn_ConvoyDescription>The rebels intercepted a Kingdom supply convoy signal. It travels day and night, passing within {0} tiles of the colony; the mission fails if it leaves the {1}-tile radius.\n\nThe yellow ring marks the search area. Use the Rebel radio to purchase bearings, a one-time fix (blue marker), or route intel (green band for the likely corridor, thin line with arrows for the exact route).\n\nWhen a caravan comes within 2 tiles, a site appears on the world map and moves with the convoy. Select your caravan and right-click the site to order an attack. This counts as an attack on the Kingdom. Defeat the escort to complete the mission.</LastAutumn_ConvoyDescription>
+  <LastAutumn_ConvoyDescription>The rebels intercepted a Kingdom supply convoy signal. It travels day and night, passing within {0} tiles of the colony; the mission fails if it leaves the {1}-tile radius.\n\nThe yellow ring marks the search area. Use the Rebel radio to purchase bearings, a one-time fix (blue marker), or route intel (dashed green band for the likely route, solid green line for the exact route).\n\nWhen a caravan comes within 2 tiles, a site appears on the world map and moves with the convoy. Select your caravan and right-click the site to order an attack. This counts as an attack on the Kingdom. Defeat the escort to complete the mission.</LastAutumn_ConvoyDescription>
   <LastAutumn_ConvoyOptionStart>Locate a Kingdom convoy ({0} intel)</LastAutumn_ConvoyOptionStart>
   <LastAutumn_ConvoyOptionBearing>Convoy bearing: narrow search radius to 2 tiles ({0} intel)</LastAutumn_ConvoyOptionBearing>
   <LastAutumn_ConvoyOptionFix>Convoy fix: one-time current position ({0} intel)</LastAutumn_ConvoyOptionFix>
@@ -10,7 +10,7 @@
   <LastAutumn_ConvoyReceivedStart>Spent {0} intel. A Kingdom supply convoy is moving day and night inside the yellow ring.</LastAutumn_ConvoyReceivedStart>
   <LastAutumn_ConvoyReceivedBearing>Spent {0} intel. Continuous bearings active; search radius narrowed to 2 tiles.</LastAutumn_ConvoyReceivedBearing>
   <LastAutumn_ConvoyReceivedFix>Spent {0} intel. The blue marker shows this fix and does not update as the convoy moves.</LastAutumn_ConvoyReceivedFix>
-  <LastAutumn_ConvoyReceivedCorridor>Spent {0} intel. The green band marks the likely route; this cost applies toward decoding the exact route.</LastAutumn_ConvoyReceivedCorridor>
+  <LastAutumn_ConvoyReceivedCorridor>Spent {0} intel. The dashed green band marks the likely route. This cost applies toward decoding the exact route.</LastAutumn_ConvoyReceivedCorridor>
   <LastAutumn_ConvoyReceivedItinerary>Spent {0} intel. The green line and arrows mark the convoy's full route and direction.</LastAutumn_ConvoyReceivedItinerary>
   <LastAutumn_ConvoyView>View convoy intel on the world map</LastAutumn_ConvoyView>
   <LastAutumn_ConvoyUnavailable>Unable to confirm a route or update this report. No intel was spent.</LastAutumn_ConvoyUnavailable>

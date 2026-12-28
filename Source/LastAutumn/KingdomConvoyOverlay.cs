@@ -12,6 +12,9 @@ public sealed class KingdomConvoyOverlay : WorldComponent
     private static readonly Color Amber = new(1f, 0.78f, 0.23f);
     private static readonly Color Red = new(1f, 0.32f, 0.22f);
     private static readonly Color Cyan = new(0.3f, 0.93f, 1f);
+    private const int CorridorStride = 4;
+    private static readonly Color CorridorInk = new(0.02f, 0.1f, 0.05f, 0.95f);
+    private static readonly Color CorridorHighlight = new(0.65f, 1f, 0.35f);
     private Material search, report, road, corridor;
 
     public KingdomConvoyOverlay(World world) : base(world) { }
@@ -53,16 +56,16 @@ public sealed class KingdomConvoyOverlay : WorldComponent
         // Keep the plan static. A disappearing tail would give away the current tile.
         List<PlanetTile> path = convoy.route;
         bool precise = convoy.itinerary;
-        int stride = precise ? 1 : 4;
+        int stride = precise ? 1 : CorridorStride;
         Material mat = precise ? road ??= Line(new Color(0.67f, 1f, 0.45f))
-            : corridor ??= Line(new Color(0.67f, 1f, 0.45f, 0.23f));
+            : corridor ??= Line(new Color(0.23f, 1f, 0.38f, 0.58f));
         int last = path.Count - 2;
         for (int i = 0; i < last; i += stride)
         {
             Vector3 a = Point(path[i]);
             Vector3 b = Point(path[Mathf.Min(i + stride, last)]);
-            GenDraw.DrawWorldLineBetween(a, b, mat, precise ? 1.25f : 24f);
-            if (i % 6 != 0)
+            GenDraw.DrawWorldLineBetween(a, b, mat, precise ? 1.25f : 18f);
+            if (!precise || i % 6 != 0)
                 continue;
             Vector3 back = (a - b).normalized * (Find.WorldGrid.AverageTileSize * 0.55f);
             Vector3 wing = Vector3.Cross(b.normalized, back) * 0.7f;
@@ -71,20 +74,98 @@ public sealed class KingdomConvoyOverlay : WorldComponent
         }
     }
 
+    // Keep the band on the globe, but size its markings in UI pixels so they
+    // remain legible at different zoom levels. Use only the coarse waypoints.
+    private static void DrawCorridorMarks(List<PlanetTile> path)
+    {
+        int last = path.Count - 2;
+        Vector2? previous = ScreenPoint(path[0]);
+        for (int i = 0; i < last; i += CorridorStride)
+        {
+            Vector2? next = ScreenPoint(path[Mathf.Min(i + CorridorStride, last)]);
+            if (previous is { } a && next is { } b)
+                DrawCorridorSegment(a, b);
+            previous = next;
+        }
+    }
+
+    private static void DrawCorridorSegment(Vector2 a, Vector2 b)
+    {
+        if (Mathf.Max(a.x, b.x) < -12 || Mathf.Min(a.x, b.x) > UI.screenWidth + 12 ||
+            Mathf.Max(a.y, b.y) < -12 || Mathf.Min(a.y, b.y) > UI.screenHeight + 12)
+            return;
+
+        float length = (b - a).magnitude;
+        if (length < 1f) return;
+        Vector2 along = (b - a) / length;
+        Vector2 wing = new Vector2(-along.y, along.x) * 7f;
+        int count = Mathf.Max(1, Mathf.RoundToInt(length / 26f));
+        float spacing = length / count;
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 center = a + along * ((i + 0.5f) * spacing);
+            if (length >= 54f && i == count / 2)
+            {
+                Vector2 tip = center + along * 5f;
+                Vector2 back = center - along * 4f;
+                Widgets.DrawLine(back + wing, tip, CorridorInk, 7f);
+                Widgets.DrawLine(back - wing, tip, CorridorInk, 7f);
+                Widgets.DrawLine(back + wing, tip, CorridorHighlight, 3.5f);
+                Widgets.DrawLine(back - wing, tip, CorridorHighlight, 3.5f);
+            }
+            else
+            {
+                Vector2 half = along * (spacing * 0.29f);
+                Widgets.DrawLine(center - half - along, center + half + along, CorridorInk, 6f);
+                Widgets.DrawLine(center - half, center + half, CorridorHighlight, 3f);
+            }
+        }
+    }
+
     public override void WorldComponentOnGUI()
     {
-        if (Event.current.type == EventType.Repaint && Current.ProgramState == ProgramState.Playing &&
-            WorldRendererUtility.WorldSelected)
+        if (Event.current.type != EventType.Repaint) return;
+        var convoy = Visible;
+        if (convoy is { corridor: true, itinerary: false })
+            DrawCorridorMarks(convoy.route);
+        if (Current.ProgramState == ProgramState.Playing && WorldRendererUtility.WorldSelected)
             DrawRailways(true);
-        if (Event.current.type != EventType.Repaint || Visible is not { } convoy)
-            return;
-        if (convoy.Radius > 0)
-            Label(convoy.SearchCenter, "LastAutumn_ConvoySearch".Translate(), Amber, -28f);
-        if (convoy.fix.Valid)
+        if (convoy == null) return;
+
+        Vector2? searchPos = convoy.Radius > 0 ? ScreenPoint(convoy.SearchCenter) : null;
+        Vector2? fixPos = convoy.fix.Valid ? ScreenPoint(convoy.fix) : null;
+        // Put the captions on the outside even when both markers project to the same spot.
+        bool fixAbove = fixPos?.y < searchPos?.y;
+        if (searchPos is { } center)
+            IntelLabel(center, "LastAutumn_ConvoySearch".Translate(), Amber, !fixAbove);
+        if (fixPos is { } fix)
         {
             string age = (Find.TickManager.TicksGame - convoy.fixTick).ToStringTicksToPeriod();
-            Label(convoy.fix, "LastAutumn_ConvoyFix".Translate(age), Cyan, 12f);
+            IntelLabel(fix, "LastAutumn_ConvoyFix".Translate(age), Cyan, fixAbove);
         }
+    }
+
+    private static Vector2? ScreenPoint(PlanetTile tile)
+    {
+        Vector3 point = Point(tile);
+        return WorldRendererUtility.HiddenBehindTerrainNow(point) ? null : GenWorldUI.WorldToUIPosition(point);
+    }
+
+    private static void IntelLabel(Vector2 point, string text, Color color, bool above)
+    {
+        GameFont font = Text.Font;
+        TextAnchor anchor = Text.Anchor;
+        Color tint = GUI.color;
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Vector2 size = Text.CalcSize(text) + new Vector2(14f, 3f);
+        Rect rect = new(point.x - size.x / 2f, point.y + (above ? -16f - size.y : 16f), size.x, size.y);
+        Widgets.DrawBoxSolid(rect, new Color(0.04f, 0.06f, 0.07f, 0.88f));
+        GUI.color = color;
+        Widgets.Label(rect, text);
+        GUI.color = tint;
+        Text.Anchor = anchor;
+        Text.Font = font;
     }
 
     private Material alphaLine, betaLine;
@@ -129,10 +210,7 @@ public sealed class KingdomConvoyOverlay : WorldComponent
 
     private static void Label(PlanetTile tile, string text, Color color, float offset)
     {
-        Vector3 point = Point(tile);
-        if (WorldRendererUtility.HiddenBehindTerrainNow(point))
-            return;
-        Vector2 pos = GenWorldUI.WorldToUIPosition(point);
+        if (ScreenPoint(tile) is not { } pos) return;
         pos.y += offset;
         GenMapUI.DrawThingLabel(pos, text, color);
     }
