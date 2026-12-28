@@ -15,7 +15,6 @@ public sealed partial class MapComponent_Project144Raid
 
     private RailwayGunUnit projectTrain;
     private Site_KingdomRailwayGun deployedSite;
-    private List<int> railAmbushers;
     private bool projectTrainCleared;
 
     internal RailwayGunUnit ProjectTrain => projectTrain;
@@ -33,8 +32,8 @@ public sealed partial class MapComponent_Project144Raid
 
     private void ExposeProjectTrain()
     {
-        // Before contact the raid owns the unit. After contact the train site owns it,
-        // so an occupied train map survives removal of the quest map.
+        // The visible site owns the unit, including while moving. An occupied
+        // train map can therefore survive removal of the quest map.
         if (Scribe.mode == LoadSaveMode.Saving)
         {
             // Damage callbacks may disable the gun between raid ticks, just before
@@ -51,7 +50,6 @@ public sealed partial class MapComponent_Project144Raid
             Scribe_Deep.Look(ref projectTrain, "projectTrain");
         if (Scribe.mode == LoadSaveMode.PostLoadInit && deployedSite != null)
             projectTrain = deployedSite.projectTrain;
-        Scribe_Collections.Look(ref railAmbushers, "railAmbushers", LookMode.Value);
         Scribe_Values.Look(ref projectTrainCleared, "projectTrainCleared");
         Scribe_Values.Look(ref impactTick, "nuclearImpactTick", -1);
         Scribe_Values.Look(ref impactCenter, "nuclearImpactCenter", IntVec3.Invalid);
@@ -76,28 +74,23 @@ public sealed partial class MapComponent_Project144Raid
             return;
         }
         projectTrain = train;
-        railAmbushers = new List<int>();
         train.nextFire = Find.TickManager.TicksGame + FirstDelay(disabled, march);
         int guards = Mathf.Clamp(Mathf.RoundToInt(CalculateKingdomReinforcementPoints() / 300f), 8, 12);
         train.projectGuards = Mathf.RoundToInt(guards * (1f - disabled * .1f));
         for (int i = 0; i < train.route.Count; i++) train.sidings.Add(i);
-        Find.LetterStack.ReceiveLetter(train.Name, train.Countdown + "\n\n" + "LA_RG_AmbushDesc".Translate(),
+        train.UpdateSighting(Find.TickManager.TicksGame);
+        Find.LetterStack.ReceiveLetter(train.Name, train.Countdown + "\n\n" + "LA_RG_InterceptDesc".Translate(),
             LetterDefOf.ThreatBig, new GlobalTargetInfo(train.Tile), relatedFaction: Kingdom, quest: GetQuestPart()?.quest);
     }
-
-    internal Command_Toggle AmbushProjectTrain(Caravan caravan) =>
-        projectTrain is { Hostile: true, Locked: false } train && train.route.Contains(caravan.Tile)
-            ? GameComponent_KingdomRailwayGunBoss.AmbushCommand(caravan, railAmbushers, new[] { train })
-            : null;
 
     private void StandDownTrain()
     {
         if (projectTrain == null) return;
+        projectTrain.RemoveMovingSite();
         projectTrain.control = TrainControl.Neutralized;
         projectTrain.aim = IntVec3.Invalid;
         projectTrain = null;
         deployedSite = null;
-        railAmbushers = null;
     }
 
     public override void MapRemoved() => StandDownTrain();
@@ -114,9 +107,8 @@ public sealed partial class MapComponent_Project144Raid
         else if (train.Hostile)
         {
             // TickProjectTrain runs every 15 ticks. Move one siding after each strike.
-            train.Advance(now, 15);
-            if (!train.EnsureFreeTile()) train.control = TrainControl.Neutralized;
-            else if (now % 30 == 0) GameComponent_KingdomRailwayGunBoss.Contact(train, railAmbushers);
+            if ((train.Advance(now, 15) || now % 30 == 0) && !train.UpdateSighting(now))
+                train.control = TrainControl.Neutralized;
         }
         if (!train.Hostile)
         {
@@ -190,7 +182,7 @@ public sealed class Alert_Project144RailwayGun : Alert_Critical
 
     public override TaggedString GetExplanation() => Raid?.ProjectTrain is { } u
         ? (u.aim.IsValid ? "LA_RG_Warning".Translate(u.Name, u.Countdown)
-            : "LA_RG_AmbushDesc".Translate()) : TaggedString.Empty;
+            : "LA_RG_InterceptDesc".Translate()) : TaggedString.Empty;
 
     public override AlertReport GetReport()
     {

@@ -88,8 +88,6 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
     internal int fixTick = -1;
     private bool bearing;
     private Site site;
-    private int declinedAt = -1;
-    private List<int> ambushers = new();
     private int proximity = int.MaxValue;
     private int cachedIndex = -1, cachedRadius;
     private PlanetTile center;
@@ -195,18 +193,6 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
         }
     }
 
-    internal bool Waiting(Caravan c) => ambushers.Contains(c.ID);
-
-    internal void ToggleAmbush(Caravan c)
-    {
-        if (!ambushers.Remove(c.ID))
-        {
-            c.pather.StopDead();
-            ambushers.Add(c.ID);
-        }
-        UpdateProximity();
-    }
-
     internal void UpdateProximity()
     {
         proximity = int.MaxValue;
@@ -214,83 +200,65 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
         {
             if (!c.IsPlayerControlled || c.Tile.Layer != Position.Layer)
                 continue;
-            if (c.pather.Moving)
-                ambushers.Remove(c.ID);
             if (Position.Layer.ApproxDistanceInTiles(Position, c.Tile) > 12f)
                 continue;
             int distance = Find.WorldGrid.TraversalDistanceBetween(Position, c.Tile, maxDist: 9);
             if (distance <= 8)
-                proximity = Math.Min(proximity, distance - (Waiting(c) ? 1 : 0));
+                proximity = Math.Min(proximity, distance);
         }
+        if (site?.Spawned == true && (Radius != 0 || site.Tile != Position))
+            RemoveMovingSite();
+        if (Radius != 0 || site?.Spawned == true || Find.WorldObjects.AnyMapParentAt(Position))
+            return;
+
+        category ??= KingdomRaidLoot.RollCategory(isConvoy: true);
+        float threatPoints = StorytellerUtility.DefaultSiteThreatPointsNow() * (category?.threatPointsFactor ?? 1f);
+        site = SiteMaker.MakeSite(LastAutumnDefs.LastAutumn_KingdomConvoy, Position,
+            LastAutumnCampaign.GetOrCreateKingdom(), threatPoints: threatPoints);
+        KingdomRaidCategoryRegistry.Register(site, category);
+        QuestUtility.AddQuestTag(ref site.questTags, siteTag);
+        Find.WorldObjects.Add(site);
+    }
+
+    private void RemoveMovingSite()
+    {
+        if (site is not { Spawned: true, HasMap: false }) return;
+        // Relocation must not send the quest's site.Destroyed failure signal.
+        site.questTags.Remove(siteTag);
+        site.Destroy();
+        site = null;
+    }
+
+    protected override void ProcessQuestSignal(Signal signal)
+    {
+        if (signal.tag != siteTag + ".MapGenerated") return;
+        quest.GetFirstPartOfType<QuestPart_Notify_PlayerRaidedSomeone>().getRaidersFromMapParent = site;
+        Disable();
     }
 
     public override void QuestPartTick()
     {
         int now = Find.TickManager.TicksGame;
-        // Check before and after a step, including arrivals on the very tick the convoy leaves.
-        if (OfferAmbush())
-            return;
         if (now - EnableTick >= arrivals[index + 1])
         {
             if (++index == route.Count - 1)
             {
+                RemoveMovingSite();
                 Disable();
                 quest.End(QuestEndOutcome.Fail, sendLetter: true);
                 return;
             }
             UpdateProximity();
-            OfferAmbush();
         }
         else if (now % 30 == 0)
             UpdateProximity();
     }
 
-    private bool OfferAmbush()
+    public override void Cleanup()
     {
-        if (declinedAt == index)
-            return false;
-        Caravan interceptors = null;
-        foreach (Caravan c in Find.WorldObjects.Caravans)
-        {
-            if (!c.IsPlayerControlled || c.Tile != Position || c.AllOwnersDowned)
-                continue;
-            interceptors = c;
-            if (Waiting(c))
-                break;
-        }
-        if (interceptors == null || Find.WorldObjects.AnyMapParentAt(Position))
-            return false;
-        ShowContact(interceptors);
-        return true;
-    }
-
-    private void ShowContact(Caravan interceptors)
-    {
-        proximity = 0;
-        declinedAt = index;
-        Find.WindowStack.Add(new Dialog_MessageBox("LastAutumn_ConvoyContact".Translate(interceptors.Label),
-            "LastAutumn_ConvoyAttack".Translate(), () => Intercept(interceptors),
-            "LastAutumn_ConvoyPass".Translate(), title: "LastAutumn_ConvoySighted".Translate()));
-    }
-
-    internal void Intercept(Caravan c)
-    {
-        if (State != QuestPartState.Enabled || !c.Spawned || !c.IsPlayerControlled || c.Tile != Position ||
-            Find.WorldObjects.MapParentAt(Position) != null)
-            return;
-
-        c.pather.StopDead();
-        category ??= KingdomRaidLoot.RollCategory(isConvoy: true);
-        float threatPoints = StorytellerUtility.DefaultSiteThreatPointsNow() * (category?.threatPointsFactor ?? 1f);
-        // QuestPart_SpawnWorldObject would relocate the site away from the waiting caravan.
-        site = SiteMaker.MakeSite(LastAutumnDefs.LastAutumn_KingdomConvoy, Position,
-            LastAutumnCampaign.GetOrCreateKingdom(), threatPoints: threatPoints);
-        KingdomRaidCategoryRegistry.Register(site, category);
-        QuestUtility.AddQuestTag(ref site.questTags, siteTag);
-        quest.GetFirstPartOfType<QuestPart_Notify_PlayerRaidedSomeone>().getRaidersFromMapParent = site;
-        Find.WorldObjects.Add(site);
-        Disable();
-        new CaravanArrivalAction_VisitSite(site).Arrived(c);
+        if (State == QuestPartState.Enabled)
+            RemoveMovingSite();
+        base.Cleanup();
     }
 
     public override void ExposeData()
@@ -298,7 +266,6 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
         base.ExposeData();
         Scribe_Collections.Look(ref route, "route", LookMode.Value);
         Scribe_Collections.Look(ref arrivals, "arrivals", LookMode.Value);
-        Scribe_Collections.Look(ref ambushers, "ambushers", LookMode.Value);
         Scribe_Values.Look(ref index, "index");
         Scribe_Values.Look(ref siteTag, "siteTag");
         Scribe_Values.Look(ref bearing, "bearing");
@@ -307,7 +274,6 @@ public sealed class QuestPart_KingdomConvoy : QuestPartActivable
         Scribe_Values.Look(ref itinerary, "itinerary");
         Scribe_Values.Look(ref fix, "fix", PlanetTile.Invalid);
         Scribe_Values.Look(ref fixTick, "fixTick", -1);
-        Scribe_Values.Look(ref declinedAt, "declinedAt", -1);
         Scribe_Defs.Look(ref category, "category");
         Scribe_References.Look(ref site, "site");
     }

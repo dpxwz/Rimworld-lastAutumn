@@ -3,17 +3,13 @@
   <LA_RG_Alpha>α 霜锤号</LA_RG_Alpha>
   <LA_RG_Beta>β 冬日审判号</LA_RG_Beta>
   <LA_RG_Title>王国决战兵器 · 双列车炮</LA_RG_Title>
-  <LA_RG_Start>两条铁道同时出现重炮信号，预计 6 小时后首轮齐射。青线为轻护卫的 α 号，红线为重装的 β 号；方框为岔道，搜索圈随远行队接近或敌炮开火收窄。\n\n可在轨道格开启「铁道埋伏」截停，或在停站时突袭。清场后可接管火控台（抢修需钢铁与零部件）轰击另一列车，命中后敌方将转火。\n\n重创任一核心、清除全部炮手或接管列车即可解除该车威胁。</LA_RG_Start>
+  <LA_RG_Start>两条铁道同时出现重炮信号，预计 6 小时后首轮齐射。青线为轻护卫的 α 号，红线为重装的 β 号；方框为岔道，搜索圈随远行队接近或敌炮开火收窄。\n\n确定列车位置后，选中远行队，右键点击世界地图上的列车炮据点即可下令袭击。列车换格后，请对新位置重新下令。清场后可接管火控台（抢修需钢铁与零部件）轰击另一列车，命中后敌方将转火。\n\n重创任一核心、清除全部炮手或接管列车即可解除该车威胁。</LA_RG_Start>
   <LA_RG_Failed>无法部署双炮。请检查是否已有战斗、主基地是否存在及周边陆路是否足够。</LA_RG_Failed>
   <LA_RG_Moving>行进中</LA_RG_Moving>
   <LA_RG_Stop>已停驻</LA_RG_Stop>
   <LA_RG_Controlled>已接管</LA_RG_Controlled>
   <LA_RG_Disabled>已瘫痪</LA_RG_Disabled>
-  <LA_RG_Ambush>铁道埋伏</LA_RG_Ambush>
-  <LA_RG_AmbushDesc>在此停驻等待列车驶入，恢复行军即取消埋伏。</LA_RG_AmbushDesc>
-  <LA_RG_Contact>{0}遭遇{1}，是否登车作战？</LA_RG_Contact>
-  <LA_RG_Assault>突袭阵地</LA_RG_Assault>
-  <LA_RG_Pass>放行</LA_RG_Pass>
+  <LA_RG_InterceptDesc>确定列车位置后，选中远行队，右键点击世界地图上的列车炮据点即可下令袭击。列车换格后，请对新位置重新下令。</LA_RG_InterceptDesc>
   <LA_RG_Retaliate>{0}已锁定炮口特征，火力转向我方列车。</LA_RG_Retaliate>
   <LA_RG_Back>{0}失去列车目标，重新瞄准 143 工程。</LA_RG_Back>
   <LA_RG_Warning>{0}已标定落弹区，距开火还有 {1}。</LA_RG_Warning>

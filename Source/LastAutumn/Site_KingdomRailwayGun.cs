@@ -55,6 +55,13 @@ public sealed class Site_KingdomRailwayGun : Site
         Scribe_Values.Look(ref keepMapAliveUntilTick, "keepMapAliveUntilTick");
     }
 
+    public override void PostMapGenerate()
+    {
+        // Vanilla site entry and counter-battery hits share the same battlefield.
+        Unit.Lock();
+        base.PostMapGenerate();
+    }
+
     internal Map Load()
     {
         keepMapAliveUntilTick = Find.TickManager.TicksGame + ImpactObservationTicks;
@@ -145,8 +152,6 @@ public sealed class GenStep_KingdomRailwayGun : GenStep
         bool Spawn(PrefabThingData data, IntVec3 cell, Rot4 rot)
         {
             if (restore) return Saved(data.def, cell) != null;
-            int dz = Math.Abs(cell.z - map.Center.z);
-            if (dz > 3 && u.ambushed && !u.beta) return false;
             if (data.def.defName == "Turret_MiniTurret")
             {
                 if (!u.beta) return !u.Nuclear && boss.shift == FactionPowerShift.Empowered;
@@ -204,10 +209,9 @@ public sealed class GenStep_KingdomRailwayGun : GenStep
         {
             if (pawn == null) return;
             var near = map.Center + new IntVec3(gunner ? 8 : Rand.Chance(.5f) ? 15 : -15, 0,
-                gunner ? (crew.Count % 2 == 0 ? 3 : -3) : u.ambushed ? 0 : Rand.Chance(.5f) ? 6 : -6);
+                gunner ? (crew.Count % 2 == 0 ? 3 : -3) : Rand.Chance(.5f) ? 6 : -6);
             if (!CellFinder.TryFindRandomCellNear(near, map, gunner ? 3 : 7,
-                c => c.Standable(map) && c.GetFirstPawn(map) == null &&
-                    (!u.ambushed || gunner || c.Roofed(map)), out var cell))
+                c => c.Standable(map) && c.GetFirstPawn(map) == null, out var cell))
                 cell = CellFinder.RandomClosewalkCellNear(map.Center, map, 18);
             GenStep_KingdomArtilleryBattery.RespawnPreservedPawn(pawn, cell, map);
             if (gunner)

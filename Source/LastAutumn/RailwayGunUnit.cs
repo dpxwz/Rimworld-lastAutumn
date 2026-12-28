@@ -78,7 +78,6 @@ internal sealed class RailwayGunUnit : IExposable
     // Only the Project 144 train has an independent guard complement.
     internal int projectGuards;
     internal bool Nuclear => projectGuards > 0;
-    internal bool ambushed;
     internal bool captured;
     internal bool generated;
     internal bool reinforced;
@@ -97,7 +96,6 @@ internal sealed class RailwayGunUnit : IExposable
     internal int fixTick;
     internal int radius = 2;
     internal int flashUntil;
-    internal int declined = -1;
     internal int shots;
     internal PlanetTile fix = PlanetTile.Invalid;
     internal IntVec3 aim = IntVec3.Invalid;
@@ -128,7 +126,6 @@ internal sealed class RailwayGunUnit : IExposable
     {
         Scribe_Values.Look(ref beta, "beta");
         Scribe_Values.Look(ref projectGuards, "projectGuards");
-        Scribe_Values.Look(ref ambushed, "ambushed");
         Scribe_Values.Look(ref captured, "captured");
         Scribe_Values.Look(ref generated, "generated");
         Scribe_Values.Look(ref reinforced, "reinforced");
@@ -147,7 +144,6 @@ internal sealed class RailwayGunUnit : IExposable
         Scribe_Values.Look(ref fixTick, "fixTick");
         Scribe_Values.Look(ref radius, "radius", 2);
         Scribe_Values.Look(ref flashUntil, "flashUntil");
-        Scribe_Values.Look(ref declined, "declined", -1);
         Scribe_Values.Look(ref shots, "shots");
         Scribe_Values.Look(ref fix, "fix", PlanetTile.Invalid);
         Scribe_Values.Look(ref aim, "aim", IntVec3.Invalid);
@@ -205,7 +201,8 @@ internal sealed class RailwayGunUnit : IExposable
     internal bool EnsureFreeTile()
     {
         if (Locked) return site?.Spawned == true;
-        if (!Find.WorldObjects.AnyMapParentAt(Tile)) return true;
+        var occupant = Find.WorldObjects.MapParentAt(Tile);
+        if (occupant == null || occupant == site) return true;
         for (int distance = 1; distance < route.Count; distance++)
         {
             for (int side = -1; side <= 1; side += 2)
@@ -215,7 +212,6 @@ internal sealed class RailwayGunUnit : IExposable
                 index = next;
                 if (index == 0 || index == route.Count - 1) direction = index == 0 ? 1 : -1;
                 travel = 0;
-                declined = -1;
                 fix = PlanetTile.Invalid;
                 return true;
             }
@@ -223,15 +219,54 @@ internal sealed class RailwayGunUnit : IExposable
         return false;
     }
 
-    internal void Lock(bool ambush = false)
+    internal bool UpdateSighting(int now)
     {
-        if (Locked)
-            return;
+        if (Locked) return site?.Spawned == true;
+        if (site != null && site.Tile != Tile)
+            RemoveMovingSite();
+        if (!EnsureFreeTile()) return false;
+
+        float distance = float.MaxValue;
+        if (!Nuclear && now >= flashUntil)
+            foreach (var c in Find.WorldObjects.Caravans)
+                if (c.IsPlayerControlled && c.Tile.Layer == Tile.Layer)
+                    distance = Mathf.Min(distance, Tile.Layer.ApproxDistanceInTiles(Tile, c.Tile));
+
+        radius = Nuclear || now < flashUntil || distance < 1.6f ? 0 : distance < 4 ? 1 : 2;
+        if (radius == 0)
+        {
+            RevealSite(now);
+            return true;
+        }
+        RemoveMovingSite();
+        if (now - fixTick >= FixInterval || !fix.Valid || Tile.Layer.ApproxDistanceInTiles(Tile, fix) > radius + .2f)
+        {
+            fix = route[Mathf.Clamp(index + Rand.RangeInclusive(-1, 1), 0, route.Count - 1)];
+            fixTick = now;
+        }
+        return true;
+    }
+
+    internal void RemoveMovingSite()
+    {
+        if (Locked || site == null || site.HasMap) return;
+        if (site.Spawned) site.Destroy();
+        site = null;
+    }
+
+    internal void Lock()
+    {
+        if (Locked) return;
+        RevealSite(Find.TickManager.TicksGame);
         movement = TrainMovement.LockedInPlace;
-        ambushed = ambush;
+    }
+
+    private void RevealSite(int now)
+    {
         radius = 0;
         fix = Tile;
-        fixTick = Find.TickManager.TicksGame;
+        fixTick = now;
+        if (site?.Spawned == true) return;
         site = (Site_KingdomRailwayGun)SiteMaker.MakeSite(
             DefDatabase<SitePartDef>.GetNamed("LastAutumn_RailwayGunPart"), Tile,
             LastAutumnCampaign.GetOrCreateKingdom(), ifHostileThenMustRemainHostile: false, threatPoints: 0,
@@ -242,23 +277,22 @@ internal sealed class RailwayGunUnit : IExposable
         Find.WorldObjects.Add(site);
     }
 
-    internal void Move(int now) => Advance(now, 1);
-
-    internal void Advance(int now, int delta)
+    // Refresh the world site on the exact tick the train crosses a tile boundary.
+    internal bool Advance(int now, int delta)
     {
         if (!Moving)
-            return;
+            return false;
         nextFire = Math.Max(nextFire, now + CounterBatteryTuning.TelegraphLeadTicks);
         travel += delta;
         if (travel < TravelTicks)
-            return;
+            return false;
         travel = 0;
         index += direction;
-        declined = -1;
         if (index == 0 || index == route.Count - 1)
             direction *= -1;
         if (sidings.Contains(index))
             movement = TrainMovement.Anchored;
+        return true;
     }
 }
 

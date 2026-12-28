@@ -30,7 +30,6 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
     internal int nextWind;
     internal FactionPowerShift shift;
     internal List<PendingRailwayShell> shells = new();
-    internal List<int> ambushers = new();
 
     public override void ExposeData()
     {
@@ -46,7 +45,6 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         Scribe_Values.Look(ref nextWind, "nextWind");
         Scribe_Values.Look(ref shift, "shift");
         Scribe_Collections.Look(ref shells, "shells", LookMode.Deep);
-        Scribe_Collections.Look(ref ambushers, "ambushers", LookMode.Value);
     }
 
     internal bool Start(Map map, bool forDebug)
@@ -67,6 +65,8 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         windSpeed = Rand.Range(12f, 24f);
         windDir = Rand.Range(0f, 360f);
         ShiftWind();
+        alpha.UpdateSighting(Now);
+        beta.UpdateSighting(Now);
         GameComponent_KingdomCounterBattery.SpawnKingdomWaveFlares(map);
         Find.LetterStack.ReceiveLetter("LA_RG_Title".Translate(), "LA_RG_Start".Translate(),
             LetterDefOf.ThreatBig, new GlobalTargetInfo(alpha.Fix));
@@ -113,25 +113,20 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         u.heat = Mathf.Max(0, u.heat - CoolingPerTick);
         if (u.heat < Unlock) u.overheated = false;
         if (!u.Hostile) return;
-        u.Move(Now);
-        if (Now % 30 == 0)
+        bool moved = u.Advance(Now, 1);
+        if (!u.Locked && (moved || Now % 30 == 0))
+            u.UpdateSighting(Now);
+        if (Now % 30 == 0 && u.Locked && u.site.HasMap)
         {
-            if (!u.Locked)
+            CheckDamage(u);
+            if (!u.Hostile) return;
+            if (u.beta && shift == FactionPowerShift.Empowered && !u.reinforced &&
+                u.site.Map.mapPawns.FreeColonistsSpawned.Count > 0)
             {
-                if (u.EnsureFreeTile()) Contact(u, ambushers);
-            }
-            else if (u.site.HasMap)
-            {
-                CheckDamage(u);
-                if (!u.Hostile) return;
-                if (u.beta && shift == FactionPowerShift.Empowered && !u.reinforced &&
-                    u.site.Map.mapPawns.FreeColonistsSpawned.Count > 0)
-                {
-                    u.reinforced = true;
-                    int budget = Math.Max(SubterraneanAssaultTuning.MinDrillBudget, (int)(points * .1f));
-                    MapComponent_KingdomSubterraneanAssault.GetOrCreate(u.site.Map).TryTriggerWithBudget(
-                        points, 1, 1, budget, budget, 1, false, out _, out _);
-                }
+                u.reinforced = true;
+                int budget = Math.Max(SubterraneanAssaultTuning.MinDrillBudget, (int)(points * .1f));
+                MapComponent_KingdomSubterraneanAssault.GetOrCreate(u.site.Map).TryTriggerWithBudget(
+                    points, 1, 1, budget, budget, 1, false, out _, out _);
             }
         }
         if (u.Moving) return;
@@ -144,62 +139,6 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
             Telegraph(u, other);
         if (Now >= u.nextFire && u.aim.IsValid)
             Barrage(u);
-    }
-
-    internal Command_Toggle AmbushCommand(Caravan caravan)
-    {
-        if (!Active || !((alpha.Hostile && !alpha.Locked && alpha.route.Contains(caravan.Tile)) ||
-            (beta.Hostile && !beta.Locked && beta.route.Contains(caravan.Tile)))) return null;
-        return AmbushCommand(caravan, ambushers, Trains);
-    }
-
-    internal static Command_Toggle AmbushCommand(Caravan caravan, List<int> ambushers, IEnumerable<RailwayGunUnit> trains)
-    {
-        return new Command_Toggle
-        {
-            defaultLabel = "LA_RG_Ambush".Translate(), defaultDesc = "LA_RG_AmbushDesc".Translate(),
-            icon = Settlement.AttackCommand, isActive = () => ambushers.Contains(caravan.ID),
-            toggleAction = () =>
-            {
-                if (ambushers.Remove(caravan.ID)) return;
-                caravan.pather.StopDead();
-                ambushers.Add(caravan.ID);
-                foreach (var u in trains) if (u.Tile == caravan.Tile) u.declined = -1;
-            }
-        };
-    }
-
-    internal static void Contact(RailwayGunUnit u, List<int> ambushers)
-    {
-        float distance = float.MaxValue;
-        Caravan contact = null;
-        foreach (var c in Find.WorldObjects.Caravans)
-        {
-            if (!c.IsPlayerControlled || c.Tile.Layer != u.Tile.Layer) continue;
-            if (c.pather.Moving) ambushers.Remove(c.ID);
-            distance = Mathf.Min(distance, u.Tile.Layer.ApproxDistanceInTiles(u.Tile, c.Tile));
-            if (c.Tile == u.Tile && !c.AllOwnersDowned && (!u.Moving || ambushers.Contains(c.ID)))
-                contact = c;
-        }
-        u.radius = u.Nuclear || Now < u.flashUntil || distance < 1.6f ? 0 : distance < 4 ? 1 : 2;
-        if (u.radius == 0 || Now - u.fixTick >= FixInterval || !u.fix.Valid ||
-            u.Tile.Layer.ApproxDistanceInTiles(u.Tile, u.fix) > u.radius + .2f)
-        {
-            u.fix = u.radius == 0 ? u.Tile : u.route[Mathf.Clamp(u.index + Rand.RangeInclusive(-1, 1), 0, u.route.Count - 1)];
-            u.fixTick = Now;
-        }
-        if (contact == null || u.declined == contact.ID || Find.WorldObjects.AnyMapParentAt(u.Tile)) return;
-        u.declined = contact.ID;
-        bool ambush = ambushers.Contains(contact.ID);
-        Find.WindowStack.Add(new Dialog_MessageBox("LA_RG_Contact".Translate(contact.Label, u.Name),
-            (ambush ? "LA_RG_Ambush" : "LA_RG_Assault").Translate(), () =>
-            {
-                if (!u.Hostile || !contact.Spawned || !contact.IsPlayerControlled || u.Locked || !u.EnsureFreeTile() || contact.Tile != u.Tile) return;
-                ambushers.Remove(contact.ID);
-                contact.pather.StopDead();
-                u.Lock(ambush);
-                new CaravanArrivalAction_VisitSite(u.site).Arrived(contact);
-            }, "LA_RG_Pass".Translate(), title: u.Name));
     }
 
     internal Map Target(RailwayGunUnit u) => u.retaliating ? Unit(!u.beta).site?.Map : home;
@@ -259,9 +198,7 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
         else RailwayGunRendering.Fire(null, u.azimuth, false);
         u.aim = IntVec3.Invalid;
         u.flashUntil = Now + FixInterval / 2;
-        u.fix = u.Tile;
-        u.fixTick = Now;
-        u.radius = 0;
+        u.UpdateSighting(Now);
         u.nextFire = Now + Math.Max(CounterBatteryTuning.GetNextRoundIntervalTicks(++u.round),
             u.beta ? CounterBatteryTuning.MinRoundIntervalTicks : CounterBatteryTuning.ThirdRoundIntervalTicks);
         if (!u.Locked && u.round % 2 == 1) u.movement = TrainMovement.Moving;
@@ -291,7 +228,6 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
     {
         if (!Active || alpha.Hostile || beta.Hostile) return;
         resolved = true;
-        ambushers.Clear();
         Find.LetterStack.ReceiveLetter("LA_RG_Title".Translate(), "LA_RG_Won".Translate(), LetterDefOf.PositiveEvent, home?.Parent);
     }
 
@@ -381,7 +317,7 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
                     Messages.Message("LA_RG_Failed".Translate(), MessageTypeDefOf.RejectInput);
                     return;
                 }
-                alpha.Lock(true);
+                alpha.Lock();
                 var map = alpha.site.Load();
                 if (!alpha.Ready)
                 {
@@ -447,6 +383,7 @@ public sealed class GameComponent_KingdomRailwayGunBoss : GameComponent
                         u.direction *= -1;
                         u.travel = 0;
                         u.movement = TrainMovement.Anchored;
+                        u.UpdateSighting(Now);
                     }
                     u.aim = IntVec3.Invalid;
                     u.nextFire = Now + (test == "Warn" ? CounterBatteryTuning.TelegraphLeadTicks : 1);

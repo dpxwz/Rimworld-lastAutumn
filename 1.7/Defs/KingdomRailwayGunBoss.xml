@@ -149,7 +149,9 @@
   <SitePartDef>
     <defName>LastAutumn_RailwayGunPart</defName>
     <label>Kingdom railway gun</label>
-    <description>A stationary railway battery. Silence its gun or take over its fire control terminal.</description>
+    <description>A Kingdom railway gun. Silence its gun or take over its fire control terminal.</description>
+    <approachOrderString>Attack {0}</approachOrderString>
+    <approachingReportString>Attacking {0}.</approachingReportString>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Turrets</expandingIconTexture>
     <considerEnteringAsAttack>true</considerEnteringAsAttack>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_RailwayGunPart.label>王国列车炮</LastAutumn_RailwayGunPart.label>
-  <LastAutumn_RailwayGunPart.description>已停驻的王国列车炮。摧毁主炮或接管火控台可解除威胁。</LastAutumn_RailwayGunPart.description>
+  <LastAutumn_RailwayGunPart.description>王国列车炮。摧毁主炮或接管火控台可解除威胁。</LastAutumn_RailwayGunPart.description>
+  <LastAutumn_RailwayGunPart.approachOrderString>袭击{0}</LastAutumn_RailwayGunPart.approachOrderString>
+  <LastAutumn_RailwayGunPart.approachingReportString>正在袭击{0}。</LastAutumn_RailwayGunPart.approachingReportString>
 </LanguageData>

@@ -27,7 +27,7 @@ public sealed class Alert_RailwayGuns : Alert_Critical
             status += u.Name + "   " + (u.Moving ? "LA_RG_Moving".Translate() : u.Countdown) + "\n";
             if (u.Hostile) status += (u.retaliating ? "LA_RG_Under" : "LA_RG_Home").Translate() + "\n";
         }
-        return status + "\n" + "LA_RG_AmbushDesc".Translate();
+        return status + "\n" + "LA_RG_InterceptDesc".Translate();
     }
 
     public override AlertReport GetReport()

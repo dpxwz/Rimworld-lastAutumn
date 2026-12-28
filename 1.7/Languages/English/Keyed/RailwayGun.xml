@@ -3,17 +3,13 @@
   <LA_RG_Alpha>α Frosthammer</LA_RG_Alpha>
   <LA_RG_Beta>β Winter Judgment</LA_RG_Beta>
   <LA_RG_Title>Kingdom siege • Twin railway guns</LA_RG_Title>
-  <LA_RG_Start>Two railway guns have been detected, with the first salvo expected in 6 hours. Cyan tracks mark the lightly guarded α, red tracks the armored β; squares mark sidings, and search rings narrow as caravans approach or enemy guns fire.\n\nUse "Railway ambush" on a track tile to intercept a train, or raid it while stopped. Once cleared, seize its fire control terminal (repairs require steel and components) to shell the other train; a hit draws return fire.\n\nDisable either core, neutralize all gunners, or capture the train to silence it.</LA_RG_Start>
+  <LA_RG_Start>Two railway guns have been detected, with the first salvo expected in 6 hours. Cyan tracks mark the lightly guarded α, red tracks the armored β; squares mark sidings, and search rings narrow as caravans approach or enemy guns fire.\n\nOnce the train is located, select your caravan and right-click the railway gun site on the world map to attack. If the train moves to another tile, issue the order again at its new position. Once cleared, seize its fire control terminal (repairs require steel and components) to shell the other train; a hit draws return fire.\n\nDisable either core, neutralize all gunners, or capture the train to silence it.</LA_RG_Start>
   <LA_RG_Failed>Cannot deploy the guns. Check for an existing battle, a home base and sufficient accessible land.</LA_RG_Failed>
   <LA_RG_Moving>Moving</LA_RG_Moving>
   <LA_RG_Stop>Stationary</LA_RG_Stop>
   <LA_RG_Controlled>Captured</LA_RG_Controlled>
   <LA_RG_Disabled>Disabled</LA_RG_Disabled>
-  <LA_RG_Ambush>Railway ambush</LA_RG_Ambush>
-  <LA_RG_AmbushDesc>Stop here and wait for a train to enter this tile. Moving cancels the ambush.</LA_RG_AmbushDesc>
-  <LA_RG_Contact>{0} has encountered {1}. Board the train now?</LA_RG_Contact>
-  <LA_RG_Assault>Storm the position</LA_RG_Assault>
-  <LA_RG_Pass>Let it pass</LA_RG_Pass>
+  <LA_RG_InterceptDesc>Once the train is located, select your caravan and right-click the railway gun site on the world map to attack. If the train moves to another tile, issue the order again at its new position.</LA_RG_InterceptDesc>
   <LA_RG_Retaliate>{0} has locked onto our muzzle signature and shifted fire to our train.</LA_RG_Retaliate>
   <LA_RG_Back>{0} has lost its target and is aiming at Project 143 again.</LA_RG_Back>
   <LA_RG_Warning>{0} has ranged the marked area. Firing in {1}.</LA_RG_Warning>

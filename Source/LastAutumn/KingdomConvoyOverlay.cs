@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -7,44 +6,13 @@ using Verse;
 
 namespace LastAutumn;
 
-[StaticConstructorOnStartup]
-[HarmonyPatch(typeof(Caravan), nameof(Caravan.GetGizmos))]
-internal static class ConvoyAmbushCommand
-{
-    static ConvoyAmbushCommand() =>
-        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(ConvoyAmbushCommand)).Patch();
-
-    private static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> gizmos, Caravan __instance)
-    {
-        foreach (Gizmo gizmo in gizmos)
-            yield return gizmo;
-        if (__instance.IsPlayerControlled && Find.WorldSelector.SingleSelectedObject == __instance &&
-            GameComponent_KingdomRailwayGunBoss.Instance?.AmbushCommand(__instance) is { } rail)
-            yield return rail;
-        if (__instance.IsPlayerControlled && Find.WorldSelector.SingleSelectedObject == __instance &&
-            MapComponent_Project144Raid.ActiveBattery?.AmbushProjectTrain(__instance) is { } intercept)
-            yield return intercept;
-        if (!__instance.IsPlayerControlled || Find.WorldSelector.SingleSelectedObject != __instance ||
-            QuestPart_KingdomConvoy.Active is not { } convoy || __instance.Tile.Layer != convoy.Position.Layer)
-            yield break;
-        yield return new Command_Toggle
-        {
-            defaultLabel = "LastAutumn_ConvoyWait".Translate(),
-            defaultDesc = "LastAutumn_ConvoyWaitDesc".Translate(),
-            icon = Settlement.AttackCommand,
-            isActive = () => convoy.Waiting(__instance),
-            toggleAction = () => convoy.ToggleAmbush(__instance)
-        };
-    }
-}
-
 public sealed class KingdomConvoyOverlay : WorldComponent
 {
     private readonly List<Vector3> vertices = new(6);
     private static readonly Color Amber = new(1f, 0.78f, 0.23f);
     private static readonly Color Red = new(1f, 0.32f, 0.22f);
     private static readonly Color Cyan = new(0.3f, 0.93f, 1f);
-    private Material search, sighting, report, road, corridor;
+    private Material search, report, road, corridor;
 
     public KingdomConvoyOverlay(World world) : base(world) { }
 
@@ -69,9 +37,7 @@ public sealed class KingdomConvoyOverlay : WorldComponent
             DrawRoute(convoy);
         if (convoy.fix.Valid)
             Outline(convoy.fix, report ??= Line(Cyan));
-        if (convoy.Radius == 0)
-            Outline(convoy.Position, sighting ??= Line(Red));
-        else
+        if (convoy.Radius > 0)
             GenDraw.DrawWorldRadiusRing(convoy.SearchCenter, convoy.Radius, search ??= Line(Amber));
     }
 
@@ -112,9 +78,8 @@ public sealed class KingdomConvoyOverlay : WorldComponent
             DrawRailways(true);
         if (Event.current.type != EventType.Repaint || Visible is not { } convoy)
             return;
-        bool seen = convoy.Radius == 0;
-        Label(convoy.SearchCenter, seen ? "LastAutumn_ConvoySighted".Translate() :
-            "LastAutumn_ConvoySearch".Translate(), seen ? Red : Amber, -28f);
+        if (convoy.Radius > 0)
+            Label(convoy.SearchCenter, "LastAutumn_ConvoySearch".Translate(), Amber, -28f);
         if (convoy.fix.Valid)
         {
             string age = (Find.TickManager.TicksGame - convoy.fixTick).ToStringTicksToPeriod();
@@ -158,9 +123,7 @@ public sealed class KingdomConvoyOverlay : WorldComponent
             GenDraw.DrawWorldLineBetween(Point(train.route[i - 1]), Point(train.route[i]), line, 2);
         foreach (int i in train.sidings)
             Outline(train.route[i], line);
-        if (train.radius == 0)
-            Outline(train.Tile, sighting ??= Line(Amber));
-        else
+        if (train.radius > 0)
             GenDraw.DrawWorldRadiusRing(train.Fix, train.radius, line);
     }
 
