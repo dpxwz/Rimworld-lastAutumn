@@ -7,6 +7,8 @@ namespace LastAutumn;
 [DefOf]
 public static class LastAutumnDefs
 {
+    public static ThingDef LastAutumn_CampLauncher;
+    public static JobDef LastAutumn_LoadCampLauncher;
     public static ThingDef LastAutumn_IlluminationFlare;
     public static FleckDef LastAutumn_FlareSmoke;
     public static ThingDef LastAutumn_EnergyTower;

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_CampPod_Set>Refugee camp supply schedule</LA_CampPod_Set>
+  <LA_CampPod_SetDesc>Set the camp, shipment interval, cargo and deadline for this station.</LA_CampPod_SetDesc>
+  <LA_CampPod_Send>Launch now</LA_CampPod_Send>
+  <LA_CampPod_SendDesc>Send the current pod to a camp of your choice, even if empty. The scheduled destination stays the same.</LA_CampPod_SendDesc>
+  <LA_CampPod_NoDestination>Select an available refugee camp</LA_CampPod_NoDestination>
+  <LA_CampPod_NoPod>Pod assembly incomplete</LA_CampPod_NoPod>
+  <LA_CampPod_Assembly>Pod materials: {0}</LA_CampPod_Assembly>
+  <LA_CampPod_Load>Pod ready • {0} / {1} kg loaded</LA_CampPod_Load>
+  <LA_CampPod_Idle>No scheduled shipment</LA_CampPod_Idle>
+  <LA_CampPod_Next>Loading starts in {0}</LA_CampPod_Next>
+  <LA_CampPod_Limit>Launch deadline in {0}</LA_CampPod_Limit>
+  <LA_CampPod_Wait>Waiting for all cargo</LA_CampPod_Wait>
+  <LA_CampPod_Ready>Ready to launch</LA_CampPod_Ready>
+  <LA_CampPod_Select>Select a refugee camp</LA_CampPod_Select>
+  <LA_CampPod_Interval>Interval in days</LA_CampPod_Interval>
+  <LA_CampPod_Fuel>Chemfuel × {0}</LA_CampPod_Fuel>
+  <LA_CampPod_Full>Wait for all cargo</LA_CampPod_Full>
+  <LA_CampPod_Late>Launch when full or 24 h overdue, even if empty</LA_CampPod_Late>
+  <LA_CampPod_Hint>Loading starts when you first save. Deadlines run from each scheduled loading time. Editing the list unloads excess cargo. Clearing the schedule unloads everything.</LA_CampPod_Hint>
+  <LA_CampPod_Search>Search (stock)</LA_CampPod_Search>
+  <LA_CampPod_Manifest>Shipment   •   Loaded / requested</LA_CampPod_Manifest>
+  <LA_CampPod_Mass>Estimated mass: {0} / {1} kg</LA_CampPod_Mass>
+  <LA_CampPod_Clear>Clear and unload</LA_CampPod_Clear>
+  <LA_CampPod_Save>Save schedule</LA_CampPod_Save>
+  <LA_CampPod_Empty>Add at least one item to the shipment.</LA_CampPod_Empty>
+</LanguageData>

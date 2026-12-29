@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_CampLauncher</defName>
+    <label>automated refugee camp logistics station</label>
+    <description>Assembles a transport pod on its own launch pad when haulers deliver the materials. Set a recurring shipment for one refugee camp, or dispatch the current pod to any camp in range. Cannot launch passengers or ordinary missions.</description>
+    <thingClass>LastAutumn.Building_CampLauncher</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/CampLauncher</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <size>(1,2)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>1</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2201</uiOrder>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <!-- Provisional building stats and costs match the vanilla launcher. -->
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>150</fuelCapacity>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>150</initialConfigurableTargetFuelLevel>
+        <fuelFilter><thingDefs><li>Chemfuel</li></thingDefs></fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_NotUnderRoof</li></placeWorkers>
+    <researchPrerequisites><li>TransportPod</li></researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <WorkGiverDef>
+    <defName>LastAutumn_LoadCampLauncher</defName>
+    <label>load refugee camp logistics stations</label>
+    <giverClass>LastAutumn.WorkGiver_LoadCampLauncher</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>110</priorityInType>
+    <verb>load</verb>
+    <gerund>loading</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>LastAutumn_LoadCampLauncher</defName>
+    <driverClass>LastAutumn.JobDriver_LoadCampLauncher</driverClass>
+    <reportString>delivering TargetB to TargetA.</reportString>
+  </JobDef>
+</Defs>

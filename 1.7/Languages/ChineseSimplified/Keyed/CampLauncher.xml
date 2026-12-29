@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_CampPod_Set>难民营补给日程</LA_CampPod_Set>
+  <LA_CampPod_SetDesc>设置一个目标难民营、补给间隔、每次装载的货物和逾期发射规则。</LA_CampPod_SetDesc>
+  <LA_CampPod_Send>立即发射</LA_CampPod_Send>
+  <LA_CampPod_SendDesc>选择一个难民营，将当前运输舱立即发射，即使舱内没有货物。本次发射不改变日程的目标。</LA_CampPod_SendDesc>
+  <LA_CampPod_NoDestination>请选择有效的难民营</LA_CampPod_NoDestination>
+  <LA_CampPod_NoPod>运输舱尚未组装完成</LA_CampPod_NoPod>
+  <LA_CampPod_Assembly>组装运输舱所需材料：{0}</LA_CampPod_Assembly>
+  <LA_CampPod_Load>运输舱已就绪，载重 {0} / {1} 千克</LA_CampPod_Load>
+  <LA_CampPod_Idle>尚未设置补给日程</LA_CampPod_Idle>
+  <LA_CampPod_Next>距下次装货还有 {0}</LA_CampPod_Next>
+  <LA_CampPod_Limit>最迟于 {0} 后发射</LA_CampPod_Limit>
+  <LA_CampPod_Wait>等待装齐货物</LA_CampPod_Wait>
+  <LA_CampPod_Ready>等待发射</LA_CampPod_Ready>
+  <LA_CampPod_Select>选择目标难民营</LA_CampPod_Select>
+  <LA_CampPod_Interval>间隔天数</LA_CampPod_Interval>
+  <LA_CampPod_Fuel>化合燃料 × {0}</LA_CampPod_Fuel>
+  <LA_CampPod_Full>装齐全部货物后才发射</LA_CampPod_Full>
+  <LA_CampPod_Late>装齐即发，逾期 24 小时即使空舱也发射</LA_CampPod_Late>
+  <LA_CampPod_Hint>首次保存后立即开始装货，之后按设定间隔重复。逾期从计划装货时间算起。更改清单会卸下多余货物，取消日程会卸下全部货物。</LA_CampPod_Hint>
+  <LA_CampPod_Search>搜索货物（库存）</LA_CampPod_Search>
+  <LA_CampPod_Manifest>每次补给　·　已装数量 / 计划数量</LA_CampPod_Manifest>
+  <LA_CampPod_Mass>预计载重：{0} / {1} 千克</LA_CampPod_Mass>
+  <LA_CampPod_Clear>取消日程并卸货</LA_CampPod_Clear>
+  <LA_CampPod_Save>保存日程</LA_CampPod_Save>
+  <LA_CampPod_Empty>请添加至少一种货物。</LA_CampPod_Empty>
+</LanguageData>

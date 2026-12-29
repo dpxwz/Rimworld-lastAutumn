@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_CampLauncher.label>自动化难民营物流装置</LastAutumn_CampLauncher.label>
+  <LastAutumn_CampLauncher.description>搬运员送齐材料后，装置会在底座上自动组装运输舱。可为一个难民营设置定期补给，也可随时将现有运输舱发往射程内的任意难民营。仅用于运送物资，无法载人或执行普通发射任务。</LastAutumn_CampLauncher.description>
+</LanguageData>
