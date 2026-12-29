@@ -537,7 +537,7 @@ public sealed class LastAutumnRefugeeSystem : GameComponent
         Pawn pawn = PawnGenerator.GeneratePawn(request);
         if (pawn != null && pawn.kindDef != kind)
             pawn.ChangeKind(kind);
-        return pawn;
+        return RefugeeApparel.FinishGeneration(pawn);
     }
 
     public override void ExposeData()

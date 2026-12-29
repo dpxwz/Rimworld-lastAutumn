@@ -52,7 +52,7 @@ public sealed class QuestNode_Refugees : QuestNode
                 fixedBiologicalAge: child ? Rand.RangeInclusive(7, 12) : null,
                 validatorPostGear: p => (p.ageTracker.AgeBiologicalYears < 13) == child,
                 developmentalStages: child ? DevelopmentalStage.Child | DevelopmentalStage.Adult : DevelopmentalStage.Adult);
-            arrival.pawns.Add(QuestGen.quest.GeneratePawn(request));
+            arrival.pawns.Add(RefugeeApparel.FinishGeneration(QuestGen.quest.GeneratePawn(request)));
         }
         string name = "LastAutumn_RefugeesName".Translate();
         string description = "LastAutumn_RefugeesDescription".Translate(

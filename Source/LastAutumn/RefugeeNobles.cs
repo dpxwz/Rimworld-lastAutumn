@@ -29,8 +29,9 @@ public sealed class QuestNode_RefugeeNobles : QuestNode
         arrival.joinPlayer = true;
         for (int i = 0; i < count; i++)
         {
-            arrival.pawns.Add(quest.GeneratePawn_NewTemp(LastAutumnDefs.RatkinRefugeeNoble, kingdom, map.Tile,
-                mustBeCapableOfViolence: false, forceGenerateNewPawn: true));
+            Pawn pawn = quest.GeneratePawn_NewTemp(LastAutumnDefs.RatkinRefugeeNoble, kingdom, map.Tile,
+                mustBeCapableOfViolence: false, forceGenerateNewPawn: true);
+            arrival.pawns.Add(RefugeeApparel.FinishGeneration(pawn));
         }
 
         slate.Set("resolvedQuestName", "LastAutumn_RefugeeNoblesName".Translate().RawText);
