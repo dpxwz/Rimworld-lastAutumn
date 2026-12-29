@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_DevCampaignRaids>Campaign raids (Chapter 5)...</LA_DevCampaignRaids>
+  <LA_DevDebugRaids>Debug raids...</LA_DevDebugRaids>
+  <LA_DevRoyalHearing>Royal hearing...</LA_DevRoyalHearing>
+  <LA_DevRandomCategory>Random category</LA_DevRandomCategory>
+  <LA_DevProject141A1>Snake in the Nest (A1, Kingdom arrest, hostile rebels)</LA_DevProject141A1>
+  <LA_DevSnowpiercerKingdom>Kingdom rescue</LA_DevSnowpiercerKingdom>
+  <LA_DevSnowpiercerRebel>A · Rebel intelligence</LA_DevSnowpiercerRebel>
+  <LA_DevSnowpiercerIntercept>B · Self-intercept (two decoys)</LA_DevSnowpiercerIntercept>
+  <LA_DevFirstInfantry>Rebel infantry (no bombers)</LA_DevFirstInfantry>
+  <LA_DevWaveInfantry>Rebel infantry (bombers allowed)</LA_DevWaveInfantry>
+  <LA_DevWaveAssassins>Rebel silent assassination</LA_DevWaveAssassins>
+  <LA_DevWaveSnipers>Rebel blizzard snipers</LA_DevWaveSnipers>
+  <LA_DevWaveFront>Kingdom combined raid · Front lead</LA_DevWaveFront>
+  <LA_DevWaveArtillery>Kingdom combined raid · Artillery lead</LA_DevWaveArtillery>
+  <LA_DevWaveDrill>Kingdom combined raid · Drill lead</LA_DevWaveDrill>
+  <LA_DevWaveRailway>Kingdom finale · Twin railway guns</LA_DevWaveRailway>
+  <LA_DevWaveXue>Rebel finale · Xue and infantry</LA_DevWaveXue>
+  <LA_DevArmsF>Kingdom · Infantry</LA_DevArmsF>
+  <LA_DevArmsD>Kingdom · Drills</LA_DevArmsD>
+  <LA_DevArmsA>Kingdom · Artillery</LA_DevArmsA>
+  <LA_DevArmsFD>Kingdom · Front + drills</LA_DevArmsFD>
+  <LA_DevArmsFA>Kingdom · Front + artillery</LA_DevArmsFA>
+  <LA_DevArmsAD>Kingdom · Artillery + drills</LA_DevArmsAD>
+  <LA_DevArmsAll>Kingdom · Front + artillery + drills</LA_DevArmsAll>
+  <LA_DevRailwayFallback>W{0} · Kingdom finale · Ground assault if routes fail</LA_DevRailwayFallback>
+  <LA_DevRaidRequirements>Requires a player home map and a positive threat scale.</LA_DevRaidRequirements>
+  <LA_DevRaidStarted>Forces deployed — {0}</LA_DevRaidStarted>
+  <LA_DevRaidHostile>This raid will make {0} hostile to you and may affect the story. Proceed?</LA_DevRaidHostile>
+  <LA_DevTestAssassins>Assassin test (any wave, fallback faction)</LA_DevTestAssassins>
+  <LA_DevTestSnipers>Sniper test (allow repeats, makes rebels hostile)</LA_DevTestSnipers>
+  <LA_DevTestBombers>Bomber test (boost low points to 3000)</LA_DevTestBombers>
+  <LA_DevTestXue>Solo boss test · Xue</LA_DevTestXue>
+  <LA_DevTrainImpact>Project 144 · Nuclear impact</LA_DevTrainImpact>
+  <LA_DevTrainLock>Project 144 · Lock target</LA_DevTrainLock>
+</LanguageData>

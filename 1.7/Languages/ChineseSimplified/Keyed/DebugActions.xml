@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_DevCampaignRaids>真实袭击（第 5 章）...</LA_DevCampaignRaids>
+  <LA_DevDebugRaids>调试袭击...</LA_DevDebugRaids>
+  <LA_DevRoyalHearing>王都听证会...</LA_DevRoyalHearing>
+  <LA_DevRandomCategory>随机类别</LA_DevRandomCategory>
+  <LA_DevProject141A1>巢中之蛇（A1：王国逮捕，起义军敌对）</LA_DevProject141A1>
+  <LA_DevSnowpiercerKingdom>王国救援</LA_DevSnowpiercerKingdom>
+  <LA_DevSnowpiercerRebel>A · 起义军截获通讯</LA_DevSnowpiercerRebel>
+  <LA_DevSnowpiercerIntercept>B · 自行截获通讯（含两处假目标）</LA_DevSnowpiercerIntercept>
+  <LA_DevFirstInfantry>起义军首轮步兵（无自爆兵）</LA_DevFirstInfantry>
+  <LA_DevWaveInfantry>起义军步兵（可含自爆兵）</LA_DevWaveInfantry>
+  <LA_DevWaveAssassins>起义军无报警刺杀</LA_DevWaveAssassins>
+  <LA_DevWaveSnipers>起义军雪雾狙击</LA_DevWaveSnipers>
+  <LA_DevWaveFront>王国组合袭击 · 正面主攻</LA_DevWaveFront>
+  <LA_DevWaveArtillery>王国组合袭击 · 炮兵主攻</LA_DevWaveArtillery>
+  <LA_DevWaveDrill>王国组合袭击 · 钻地主攻</LA_DevWaveDrill>
+  <LA_DevWaveRailway>王国决战 · 双列车炮</LA_DevWaveRailway>
+  <LA_DevWaveXue>起义军总攻 · 雪与主力</LA_DevWaveXue>
+  <LA_DevArmsF>王国 · 常规步兵</LA_DevArmsF>
+  <LA_DevArmsD>王国 · 钻地</LA_DevArmsD>
+  <LA_DevArmsA>王国 · 炮兵</LA_DevArmsA>
+  <LA_DevArmsFD>王国 · 正面 + 钻地</LA_DevArmsFD>
+  <LA_DevArmsFA>王国 · 正面 + 炮兵</LA_DevArmsFA>
+  <LA_DevArmsAD>王国 · 炮兵 + 钻地</LA_DevArmsAD>
+  <LA_DevArmsAll>王国 · 正面 + 炮兵 + 钻地</LA_DevArmsAll>
+  <LA_DevRailwayFallback>W{0} · 王国决战 · 双列车炮路线不可用时的地面强攻</LA_DevRailwayFallback>
+  <LA_DevRaidRequirements>需要玩家基地地图，且难度设置中的威胁倍率须大于零。</LA_DevRaidRequirements>
+  <LA_DevRaidStarted>本次实际出兵为 {0}。</LA_DevRaidStarted>
+  <LA_DevRaidHostile>本次袭击会使{0}与玩家敌对，可能影响后续剧情。仍要触发吗？</LA_DevRaidHostile>
+  <LA_DevTestAssassins>无报警刺杀测试（不限制波次，允许替代派系）</LA_DevTestAssassins>
+  <LA_DevTestSnipers>雪雾狙击测试（允许重复，起义军转敌对）</LA_DevTestSnipers>
+  <LA_DevTestBombers>自爆步兵测试（低点数时补足至 3000）</LA_DevTestBombers>
+  <LA_DevTestXue>单人 Boss 测试 · 瑞莱茵 雪</LA_DevTestXue>
+  <LA_DevTrainImpact>144 工程 · 核弹落地</LA_DevTrainImpact>
+  <LA_DevTrainLock>144 工程 · 锁定目标</LA_DevTrainLock>
+</LanguageData>

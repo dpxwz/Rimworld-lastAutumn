@@ -71,7 +71,9 @@ internal sealed class KingdomWavePlan : IExposable
         yield return F;
     }
 
-    internal bool Launch(Map map, Chapter5Wave wave, Chapter5Director director)
+    internal KingdomArms Started => started;
+
+    internal bool Launch(Map map, Chapter5Wave wave, Chapter5Director director, KingdomArms debugArms = None)
     {
         var battery = Current.Game.GetComponent<GameComponent_KingdomCounterBattery>();
         var underground = MapComponent_KingdomSubterraneanAssault.GetOrCreate(map);
@@ -81,8 +83,8 @@ internal sealed class KingdomWavePlan : IExposable
         float mult = wave.multiplier;
         points = Mathf.FloorToInt(LastAutumnThreatPoints.EvaluateChapter5WavePoints(map, mult, shift, out float raw));
         var main = wave.attack switch { Chapter5Attack.Artillery => A, Chapter5Attack.Drill => D, _ => F };
-        roll = Rand.Range(0, 100);
-        drawn = Draw(main, roll);
+        roll = debugArms == None ? Rand.Range(0, 100) : -1;
+        drawn = debugArms == None ? Draw(main, roll) : debugArms;
         int limit = wave.Day == 4 ? 2 : SubterraneanAssaultTuning.DefaultMaxExits;
         IntVec3 entry = IntVec3.Invalid;
         List<PlanetTile> sites = null;

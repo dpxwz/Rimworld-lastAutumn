@@ -28,29 +28,13 @@ internal static class LastAutumnDebugActions
             .FindAll(def => BelongsToMod(def, modPack));
         quests.Sort((a, b) => string.Compare(a.defName, b.defName, StringComparison.Ordinal));
         if (quests.Count > 0)
-        {
-            var questMenu = new DebugActionNode("Trigger quest...")
-            {
-                category = Category,
-                displayPriority = QuestDisplayPriority,
-                labelGetter = () => "LastAutumn_DevTriggerQuestMenu".Translate(),
-                visibilityGetter = CanTriggerInCurrentGameState
-            };
-            foreach (QuestScriptDef questDef in quests)
-            {
-                QuestScriptDef localDef = questDef;
-                questMenu.AddChild(new DebugActionNode(localDef.defName)
-                {
-                    labelGetter = () => ResolveQuestLabel(localDef),
-                    visibilityGetter = CanTriggerInCurrentGameState,
-                    action = () => TriggerQuestBypassingPreconditions(localDef)
-                });
-            }
-            yield return questMenu;
-        }
+            yield return BuildQuestMenu(quests);
+
+        yield return BuildCampaignRaidMenu();
+        yield return BuildDebugRaidMenu();
 
         List<IncidentDef> incidents = DefDatabase<IncidentDef>.AllDefsListForReading
-            .FindAll(def => BelongsToMod(def, modPack));
+            .FindAll(def => BelongsToMod(def, modPack) && def != LastAutumnDefs.LastAutumn_RebelSilentAssassination);
         incidents.Sort((a, b) => string.Compare(a.defName, b.defName, StringComparison.Ordinal));
         if (incidents.Count > 0)
         {
@@ -101,52 +85,6 @@ internal static class LastAutumnDebugActions
             action = PlayWhiteoutAirRaidSiren
         };
 
-        var project144Menu = new DebugActionNode("Project 144...")
-        {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 10,
-            labelGetter = () => "LastAutumn_DevProject144Menu".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState
-        };
-        project144Menu.AddChild(new DebugActionNode("Trigger Entry A")
-        {
-            labelGetter = () => "LastAutumn_DevProject144TriggerA".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryA)
-        });
-        project144Menu.AddChild(new DebugActionNode("Trigger Entry B")
-        {
-            labelGetter = () => "LastAutumn_DevProject144TriggerB".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryB)
-        });
-        project144Menu.AddChild(new DebugActionNode("Trigger Entry C")
-        {
-            labelGetter = () => "LastAutumn_DevProject144TriggerC".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryC)
-        });
-        project144Menu.AddChild(new DebugActionNode("Trigger Entry D")
-        {
-            labelGetter = () => "LastAutumn_DevProject144TriggerD".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerProject144EntryForDebug(Project144EntryVariant.EntryD)
-        });
-        project144Menu.AddChild(new DebugActionNode("Print Persistent Flags")
-        {
-            labelGetter = () => "LastAutumn_DevProject144PrintFlags".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = PrintProject144PersistentFlags
-        });
-        foreach (int lead in new[] { 3 * GenDate.TicksPerHour / 2, 0 })
-        {
-            project144Menu.AddChild(new DebugActionNode(lead == 0 ? "144 / Nuclear impact" : "144 / Lock target")
-            {
-                action = () => MapComponent_Project144Raid.ActiveBattery?.DebugTrain(lead)
-            });
-        }
-        yield return project144Menu;
-
         var schedule = new DebugActionNode("Chapter 5 Whiteout...")
         {
             category = Category, displayPriority = IncidentDisplayPriority - 8,
@@ -175,105 +113,6 @@ internal static class LastAutumnDebugActions
             }
         });
         yield return schedule;
-
-        yield return new DebugActionNode("LastAutumn_RailwayBoss")
-        {
-            category = Category, displayPriority = IncidentDisplayPriority - 9,
-            labelGetter = () => "LA_RG_DebugStart".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => GameComponent_KingdomRailwayGunBoss.Instance.Start(
-                GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap()), true)
-        };
-        var railway = new DebugActionNode("Chapter 5 Railway Guns...")
-        {
-            category = Category, displayPriority = IncidentDisplayPriority - 10,
-            labelGetter = () => "LA_RG_DebugMenu".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState
-        };
-        foreach (string test in new[] { "Take", "Wind", "Hit", "Warn", "Fire" })
-            railway.AddChild(new DebugActionNode("Railway " + test)
-            {
-                labelGetter = () => ("LA_RG_Debug" + test).Translate(),
-                action = () => GameComponent_KingdomRailwayGunBoss.Instance.DebugTest(test)
-            });
-        yield return railway;
-
-        // Direct one-click button to trigger Kingdom Counter-Battery Ops (K-E1).
-        yield return new DebugActionNode("LastAutumn_TriggerCounterBatteryOps")
-        {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 11,
-            labelGetter = () => "LastAutumn_DevTriggerCounterBattery".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = TriggerCounterBatteryForDebug
-        };
-
-        var counterBatteryMenu = new DebugActionNode("Counter-Battery Ops Debug...")
-        {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 12,
-            labelGetter = () => "LastAutumn_DevCounterBatteryMenu".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState
-        };
-        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 805 (Min / 1 Site / 2 Guns)")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryBudget805".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerCounterBatteryPresetForDebug(805, forceFirst: true)
-        });
-        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 2200 (1 Site / 2 Guns / 4 Guards / 16 Shells)")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryBudget2200".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerCounterBatteryPresetForDebug(2200, forceFirst: true)
-        });
-        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 4400 (1 Site / 3 Guns / 8 Guards / 33 Shells)")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryBudget4400".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerCounterBatteryPresetForDebug(4400, forceFirst: false)
-        });
-        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 8800 (2 Sites / 4 Guns / 18 Guards / 67 Shells)")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryBudget8800".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = () => TriggerCounterBatteryPresetForDebug(8800, forceFirst: false)
-        });
-        counterBatteryMenu.AddChild(new DebugActionNode("Fast-Forward to 0.5h Telegraph")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryFastForwardTelegraph".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = FastForwardCounterBatteryTelegraphForDebug
-        });
-        counterBatteryMenu.AddChild(new DebugActionNode("Fast-Forward to Barrage (3s)")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryFastForwardFire".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = FastForwardCounterBatteryFireForDebug
-        });
-        counterBatteryMenu.AddChild(new DebugActionNode("Test High-Altitude Salvo at Camera (4 Shells)")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryTestSalvo".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = TestHighAltitudeSalvoAtCameraForDebug
-        });
-        counterBatteryMenu.AddChild(new DebugActionNode("Print Counter-Battery Status")
-        {
-            labelGetter = () => "LastAutumn_DevCounterBatteryPrintStatus".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = PrintCounterBatteryStatusForDebug
-        });
-        yield return counterBatteryMenu;
-
-        // Direct one-click button to trigger Kingdom Commissar-Driven Push (K-E2).
-        yield return new DebugActionNode("LastAutumn_TriggerCommissarPush")
-        {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 13,
-            labelGetter = () => "LastAutumn_DevTriggerCommissarPush".Translate(),
-            visibilityGetter = CanTriggerInCurrentGameState,
-            action = TriggerCommissarPushForDebug
-        };
 
         var rebelIntelMenu = new DebugActionNode("Rebel Intel Debug...")
         {
@@ -526,11 +365,305 @@ internal static class LastAutumnDebugActions
             }
         });
         yield return decoderVaultMenu;
+    }
+
+    private static DebugActionNode BuildQuestMenu(List<QuestScriptDef> quests)
+    {
+        var menu = new DebugActionNode("Trigger quest...")
+        {
+            category = Category,
+            displayPriority = QuestDisplayPriority,
+            labelGetter = () => "LastAutumn_DevTriggerQuestMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        var groups = new Dictionary<string, DebugActionNode>();
+        foreach (var def in quests)
+        {
+            string group = def.defName switch
+            {
+                "LastAutumn_Project141Recovery" or "LastAutumn_Project141RecoveryA2" or
+                    "LastAutumn_Project141RecoveryB" or "LastAutumn_Project141RecoveryC" => "Project141Recovery",
+                "LastAutumn_Project144Kingdom" or "LastAutumn_Project144Raid" => "Project144",
+                "LastAutumn_RoyalHearingThreeSeals" or "LastAutumn_RoyalHearingInterior" or
+                    "LastAutumn_RoyalHearingInspectorate" or "LastAutumn_RoyalHearingEngineering" => "RoyalHearing",
+                "LastAutumn_Snowpiercer" or "LastAutumn_SnowpiercerRebel" or
+                    "LastAutumn_SnowpiercerIntercept" => "Snowpiercer",
+                "LastAutumn_WinterTax" or "LastAutumn_WinterTaxCoalDelivery" or
+                    "LastAutumn_WinterTaxCorpseDelivery" => "WinterTax",
+                "LastAutumn_KingdomOutpostRaid" => "OutpostRaid",
+                "LastAutumn_KingdomConvoyRaid" => "Convoy",
+                _ => null
+            };
+            var parent = menu;
+            if (group != null && !groups.TryGetValue(group, out parent))
+            {
+                parent = new DebugActionNode(group + "...")
+                {
+                    labelGetter = () => group switch
+                    {
+                        "Project144" => "LastAutumn_DevProject144Menu".Translate(),
+                        "RoyalHearing" => "LA_DevRoyalHearing".Translate(),
+                        _ => ("LastAutumn_" + group + "Name").Translate() + "..."
+                    }
+                };
+                groups.Add(group, parent);
+                menu.AddChild(parent);
+                if (group == "Project144") AddProject144Actions(parent);
+            }
+
+            bool convoy = group == "Convoy";
+            bool expedition = convoy || group == "OutpostRaid";
+            parent.AddChild(new DebugActionNode(def.defName)
+            {
+                visibilityGetter = CanTriggerInCurrentGameState,
+                labelGetter = () => expedition ? "LA_DevRandomCategory".Translate() : ResolveQuestLabel(def),
+                action = () => TriggerQuestBypassingPreconditions(def)
+            });
+            if (!expedition) continue;
+
+            foreach (var category in DefDatabase<KingdomRaidCategoryDef>.AllDefsListForReading)
+            {
+                if ((convoy ? category.convoyWeight : category.outpostWeight) <= 0f) continue;
+                parent.AddChild(new DebugActionNode(category.defName)
+                {
+                    visibilityGetter = CanTriggerInCurrentGameState,
+                    labelGetter = () => category.GetBackendLabel(convoy),
+                    action = () => TriggerQuestBypassingPreconditions(def, category)
+                });
+            }
+        }
+        return menu;
+    }
+
+    private static void AddProject144Actions(DebugActionNode project144Menu)
+    {
+        foreach (var variant in Enum.GetValues<Project144EntryVariant>())
+        {
+            if (variant == Project144EntryVariant.None) continue;
+            string suffix = variant.ToString().Substring("Entry".Length);
+            project144Menu.AddChild(new DebugActionNode("Trigger Entry " + suffix)
+            {
+                labelGetter = () => ("LastAutumn_DevProject144Trigger" + suffix).Translate(),
+                visibilityGetter = CanTriggerInCurrentGameState,
+                action = () => TriggerProject144EntryForDebug(variant)
+            });
+        }
+        project144Menu.AddChild(new DebugActionNode("Print Persistent Flags")
+        {
+            labelGetter = () => "LastAutumn_DevProject144PrintFlags".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PrintProject144PersistentFlags
+        });
+        foreach (int lead in new[] { 3 * GenDate.TicksPerHour / 2, 0 })
+        {
+            project144Menu.AddChild(new DebugActionNode(lead == 0 ? "144 / Nuclear impact" : "144 / Lock target")
+            {
+                labelGetter = () => (lead == 0 ? "LA_DevTrainImpact" : "LA_DevTrainLock").Translate(),
+                action = () => MapComponent_Project144Raid.ActiveBattery?.DebugTrain(lead)
+            });
+        }
+    }
+
+    private static DebugActionNode BuildCampaignRaidMenu()
+    {
+        var menu = new DebugActionNode("Campaign raids...")
+        {
+            category = Category, displayPriority = QuestDisplayPriority - 1,
+            labelGetter = () => "LA_DevCampaignRaids".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+
+        // Several routes share the same wave. Only the day, attack and multiplier affect its launch.
+        var waves = new List<Chapter5Wave>();
+        foreach (var branch in Enum.GetValues<Chapter5Branch>())
+        {
+            if (branch == Chapter5Branch.None) continue;
+            foreach (var wave in Chapter5Schedule.Build(branch))
+                if (!waves.Exists(w => w.Day == wave.Day && w.attack == wave.attack && w.multiplier == wave.multiplier))
+                    waves.Add(wave);
+        }
+        waves.Sort((a, b) => a.attack != b.attack ? a.attack.CompareTo(b.attack) : a.Day.CompareTo(b.Day));
+        foreach (var wave in waves)
+        {
+            menu.AddChild(new DebugActionNode($"Chapter 5 {wave.attack} W{wave.Day}")
+            {
+                visibilityGetter = CanTriggerInCurrentGameState,
+                labelGetter = () => WaveLabel(wave),
+                action = () => TriggerCampaignRaid(wave)
+            });
+        }
+
+        // Reproduce each possible draw using a late wave with that main arm.
+        foreach (var arms in new[] { KingdomArms.FD, KingdomArms.FA, KingdomArms.AD, KingdomArms.All })
+        {
+            var main = arms == KingdomArms.AD ? Chapter5Attack.Artillery : Chapter5Attack.Front;
+            var wave = waves.FindLast(w => w.attack == main);
+            if (wave == null) continue;
+            menu.AddChild(new DebugActionNode("Chapter 5 Kingdom " + arms)
+            {
+                visibilityGetter = CanTriggerInCurrentGameState,
+                labelGetter = () => WaveLabel(wave, arms),
+                action = () => TriggerCampaignRaid(wave, arms)
+            });
+        }
+        var railway = waves.Find(w => w.attack == Chapter5Attack.Railway);
+        if (railway != null)
+            menu.AddChild(new DebugActionNode("Chapter 5 Railway fallback")
+            {
+                visibilityGetter = CanTriggerInCurrentGameState,
+                labelGetter = () => "LA_DevRailwayFallback".Translate(RailwayTuning.EndDay),
+                action = () => TriggerCampaignRaid(railway, railwayFallback: true)
+            });
+        return menu;
+    }
+
+    private static string WaveLabel(Chapter5Wave wave, KingdomArms arms = KingdomArms.None)
+    {
+        string key = arms != KingdomArms.None ? "LA_DevArms" + arms :
+            wave.attack == Chapter5Attack.Infantry && wave.Day == 2 ? "LA_DevFirstInfantry" :
+            "LA_DevWave" + wave.attack;
+        return $"W{wave.Day:00} · {key.Translate()} ×{wave.multiplier:0.00}";
+    }
+
+    private static void TriggerCampaignRaid(Chapter5Wave template, KingdomArms arms = KingdomArms.None,
+        bool railwayFallback = false)
+    {
+        Map home = GameComponent_KingdomCounterBattery.ResolveHomeTargetMap(ResolveTargetMap());
+        if (home?.IsPlayerHome != true || Find.Storyteller.difficulty.threatScale <= 0f)
+        {
+            Messages.Message("LA_DevRaidRequirements".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        void Launch()
+        {
+            var wave = new Chapter5Wave(template.Day, template.attack, template.multiplier);
+            if (!Chapter5Director.DebugLaunch(home, wave, arms, railwayFallback))
+            {
+                if (wave.attack != Chapter5Attack.Railway || railwayFallback)
+                    Messages.Message("LastAutumn_DevTriggerFailed".Translate(railwayFallback
+                        ? "LA_DevRailwayFallback".Translate(RailwayTuning.EndDay) : WaveLabel(wave, arms)),
+                        MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+            if (wave.plan != null)
+                Messages.Message("LA_DevRaidStarted".Translate(("LA_DevArms" + wave.plan.Started).Translate()),
+                    MessageTypeDefOf.NeutralEvent, historical: false);
+        }
+
+        bool kingdom = template.attack is Chapter5Attack.Front or Chapter5Attack.Artillery
+            or Chapter5Attack.Drill or Chapter5Attack.Railway;
+        var faction = kingdom ? LastAutumnCampaign.GetOrCreateKingdom() : LastAutumnCampaign.GetOrCreateRebelFaction();
+        if (faction == null)
+        {
+            Messages.Message("LastAutumn_DevTriggerFailed".Translate(WaveLabel(template, arms)),
+                MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        if (faction.HostileTo(Faction.OfPlayer))
+            Launch();
+        else
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("LA_DevRaidHostile".Translate(faction.Name), () =>
+            {
+                // The train encounter handles hostility only after a route has been found.
+                if (template.attack != Chapter5Attack.Railway || railwayFallback)
+                    faction.SetRelationDirect(Faction.OfPlayer, FactionRelationKind.Hostile, canSendHostilityLetter: false);
+                Launch();
+            }, destructive: true));
+    }
+
+    private static DebugActionNode BuildDebugRaidMenu()
+    {
+        var menu = new DebugActionNode("Debug raids...")
+        {
+            category = Category, displayPriority = QuestDisplayPriority - 2,
+            labelGetter = () => "LA_DevDebugRaids".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        var railway = new DebugActionNode("Chapter 5 Railway Guns...")
+        {
+            labelGetter = () => "LA_RG_DebugMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        foreach (string test in new[] { "Take", "Wind", "Hit", "Warn", "Fire" })
+            railway.AddChild(new DebugActionNode("Railway " + test)
+            {
+                labelGetter = () => ("LA_RG_Debug" + test).Translate(),
+                action = () => GameComponent_KingdomRailwayGunBoss.Instance.DebugTest(test)
+            });
+        menu.AddChild(railway);
+
+        menu.AddChild(new DebugActionNode("LastAutumn_TriggerCounterBatteryOps")
+        {
+            labelGetter = () => "LastAutumn_DevTriggerCounterBattery".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerCounterBatteryForDebug
+        });
+
+        var counterBatteryMenu = new DebugActionNode("Counter-Battery Ops Debug...")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryMenu".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState
+        };
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 805 (Min / 1 Site / 2 Guns)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget805".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(805, forceFirst: true)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 2200 (1 Site / 2 Guns / 4 Guards / 16 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget2200".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(2200, forceFirst: true)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 4400 (1 Site / 3 Guns / 8 Guards / 33 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget4400".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(4400, forceFirst: false)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Trigger Budget 8800 (2 Sites / 4 Guns / 18 Guards / 67 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryBudget8800".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = () => TriggerCounterBatteryPresetForDebug(8800, forceFirst: false)
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Fast-Forward to 0.5h Telegraph")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryFastForwardTelegraph".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = FastForwardCounterBatteryTelegraphForDebug
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Fast-Forward to Barrage (3s)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryFastForwardFire".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = FastForwardCounterBatteryFireForDebug
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Test High-Altitude Salvo at Camera (4 Shells)")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryTestSalvo".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TestHighAltitudeSalvoAtCameraForDebug
+        });
+        counterBatteryMenu.AddChild(new DebugActionNode("Print Counter-Battery Status")
+        {
+            labelGetter = () => "LastAutumn_DevCounterBatteryPrintStatus".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = PrintCounterBatteryStatusForDebug
+        });
+        menu.AddChild(counterBatteryMenu);
+
+        menu.AddChild(new DebugActionNode("LastAutumn_TriggerCommissarPush")
+        {
+            labelGetter = () => "LastAutumn_DevTriggerCommissarPush".Translate(),
+            visibilityGetter = CanTriggerInCurrentGameState,
+            action = TriggerCommissarPushForDebug
+        });
 
         var commissarPushMenu = new DebugActionNode("Commissar Push Debug...")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 14,
             labelGetter = () => "LastAutumn_DevCommissarPushMenu".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState
         };
@@ -576,22 +709,17 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = PrintCommissarPushStatusForDebug
         });
-        yield return commissarPushMenu;
+        menu.AddChild(commissarPushMenu);
 
-        // Direct one-click button to trigger Kingdom Multi-Point Subterranean Assault (K-E3).
-        yield return new DebugActionNode("LastAutumn_TriggerSubterraneanAssault")
+        menu.AddChild(new DebugActionNode("LastAutumn_TriggerSubterraneanAssault")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 15,
             labelGetter = () => "LastAutumn_DevTriggerSubterraneanAssault".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState,
             action = TriggerSubterraneanAssaultForDebug
-        };
+        });
 
         var subterraneanMenu = new DebugActionNode("Subterranean Assault Debug...")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 16,
             labelGetter = () => "LastAutumn_DevSubterraneanMenu".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState
         };
@@ -643,22 +771,17 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = PrintSubterraneanStatusForDebug
         });
-        yield return subterraneanMenu;
+        menu.AddChild(subterraneanMenu);
 
-        // Direct one-click button to trigger Rebel Suicide Bomber Assault (R-E2).
-        yield return new DebugActionNode("LastAutumn_TriggerRebelSuicideAssault")
+        menu.AddChild(new DebugActionNode("LastAutumn_TriggerRebelSuicideAssault")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 17,
-            labelGetter = () => "LastAutumn_DevTriggerRebelSuicideAssault".Translate(),
+            labelGetter = () => "LA_DevTestBombers".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState,
             action = TriggerRebelSuicideAssaultForDebug
-        };
+        });
 
         var suicideBomberMenu = new DebugActionNode("Rebel Suicide Bomber Debug...")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 18,
             labelGetter = () => "LastAutumn_DevSuicideAssaultMenu".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState
         };
@@ -722,29 +845,23 @@ internal static class LastAutumnDebugActions
             visibilityGetter = CanTriggerInCurrentGameState,
             action = PrintRebelSuicideAssaultStatusForDebug
         });
-        yield return suicideBomberMenu;
+        menu.AddChild(suicideBomberMenu);
 
-        yield return new DebugActionNode("LastAutumn_TriggerRebelAssassination")
+        menu.AddChild(new DebugActionNode("LastAutumn_TriggerRebelAssassination")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 19,
-            labelGetter = () => "LastAutumn_DevAssassination".Translate(),
+            labelGetter = () => "LA_DevTestAssassins".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState,
             action = () => TriggerIncidentBypassingPreconditions(LastAutumnDefs.LastAutumn_RebelSilentAssassination)
-        };
+        });
 
-        yield return new DebugActionNode("LastAutumn_TriggerBlizzardSniperAssault")
+        menu.AddChild(new DebugActionNode("LastAutumn_TriggerBlizzardSniperAssault")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 19,
-            labelGetter = () => "LastAutumn_DevSnipersTrigger".Translate(),
+            labelGetter = () => "LA_DevTestSnipers".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState,
             action = () => TriggerSnipersForDebug(0)
-        };
+        });
         var snipers = new DebugActionNode("Blizzard Sniper Debug...")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 20,
             labelGetter = () => "LastAutumn_DevSnipersMenu".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState
         };
@@ -760,24 +877,21 @@ internal static class LastAutumnDebugActions
                 labelGetter = () => ("LastAutumn_DevSnipers" + command).Translate(),
                 action = () => ManageSnipersForDebug(command)
             });
-        yield return snipers;
+        menu.AddChild(snipers);
 
-        yield return new DebugActionNode("LastAutumn_TriggerXueAssault")
+        menu.AddChild(new DebugActionNode("LastAutumn_TriggerXueAssault")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 21,
-            labelGetter = () => "LastAutumn_DevXueAssault".Translate(),
+            labelGetter = () => "LA_DevTestXue".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState,
             action = TriggerXueAssaultForDebug
-        };
-        yield return new DebugActionNode("LastAutumn_XueHuntScores")
+        });
+        menu.AddChild(new DebugActionNode("LastAutumn_XueHuntScores")
         {
-            category = Category,
-            displayPriority = IncidentDisplayPriority - 22,
             labelGetter = () => "LastAutumn_HuntScores".Translate(),
             visibilityGetter = CanTriggerInCurrentGameState,
             action = () => MapComponent_XueHunt.ShowScores(ResolveTargetMap())
-        };
+        });
+        return menu;
     }
 
     private static void TriggerXueAssaultForDebug()
@@ -1398,18 +1512,25 @@ internal static class LastAutumnDebugActions
         Find.WindowStack?.Add(new Dialog_MessageBox(summary, "OK".Translate(), title: "Rebel Suicide Assault Status"));
     }
 
-    internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef)
+    internal static Quest TriggerQuestBypassingPreconditions(QuestScriptDef questDef, KingdomRaidCategoryDef category = null)
     {
         Map map = ResolveTargetMap();
         if (questDef == null || map == null)
             return null;
 
-        var slate = new RimWorld.QuestGen.Slate();
-        slate.Set("map", map);
-        slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
-        slate.Set("discoveryMethod", "QuestDiscoveredFromDebug".Translate());
-
-        Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(questDef, slate);
+        Quest quest;
+        if (questDef == LastAutumnDefs.LastAutumn_KingdomOutpostRaid)
+            quest = LastAutumnRebelIntel.CreateKingdomOutpostRaid(map, category);
+        else if (questDef == LastAutumnDefs.LastAutumn_KingdomConvoyRaid)
+            quest = LastAutumnRebelIntel.CreateKingdomConvoyRaid(map, category);
+        else
+        {
+            var slate = new RimWorld.QuestGen.Slate();
+            slate.Set("map", map);
+            slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(map));
+            slate.Set("discoveryMethod", "QuestDiscoveredFromDebug".Translate());
+            quest = QuestUtility.GenerateQuestAndMakeAvailable(questDef, slate);
+        }
         if (quest == null)
         {
             Messages.Message("LastAutumn_DevTriggerFailed".Translate(ResolveQuestLabel(questDef)),
@@ -1471,7 +1592,17 @@ internal static class LastAutumnDebugActions
         if (questDef == null)
             return string.Empty;
 
-        string nameKey = questDef.defName + "Name";
+        string nameKey = questDef.defName switch
+        {
+            "LastAutumn_Project141Recovery" => "LA_DevProject141A1",
+            "LastAutumn_Snowpiercer" => "LA_DevSnowpiercerKingdom",
+            "LastAutumn_SnowpiercerRebel" => "LA_DevSnowpiercerRebel",
+            "LastAutumn_SnowpiercerIntercept" => "LA_DevSnowpiercerIntercept",
+            "LastAutumn_KingdomOutpostRaid" => "LastAutumn_OutpostRaidName",
+            "LastAutumn_KingdomConvoyRaid" => "LastAutumn_ConvoyName",
+            "LastAutumn_RefugeeInflux" => "LastAutumn_RefugeeInfluxQuestName",
+            _ => questDef.defName + "Name"
+        };
         if (nameKey.TryTranslate(out TaggedString translated) ||
             LanguageDatabase.defaultLanguage?.TryGetTextFromKey(nameKey, out translated) == true)
         {

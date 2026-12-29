@@ -12,25 +12,38 @@ public sealed partial class LastAutumnRebelIntel
 
     internal bool TryLocateKingdomOutpost(Map home)
     {
-        if (home == null || rebelIntel < OutpostIntelCost || LastAutumnCampaign.RebelsAreHostile ||
+        if (rebelIntel < OutpostIntelCost || LastAutumnCampaign.RebelsAreHostile)
+            return false;
+        Quest quest = CreateKingdomOutpostRaid(home);
+        if (quest == null)
+            return false;
+        TrySpend(OutpostIntelCost);
+        QuestUtility.SendLetterQuestAvailable(quest);
+        return true;
+    }
+
+    internal static Quest CreateKingdomOutpostRaid(Map home, KingdomRaidCategoryDef debugCategory = null)
+    {
+        if (home == null ||
             LastAutumnDefs.LastAutumn_KingdomOutpostRaid == null || LastAutumnDefs.LastAutumn_KingdomOutpost == null ||
             LastAutumnDefs.Rakinia == null)
-            return false;
+            return null;
 
         bool Reachable(PlanetTile t) =>
             !Find.WorldObjects.AnyWorldObjectAt(t) && Find.WorldReachability.CanReach(home.Tile, t);
         int distance = IsWhiteoutActiveOn(home) ? 3 : 9;
         if (!TileFinder.TryFindNewSiteTile(out PlanetTile tile, home.Tile, 1, distance,
                 selectLandmarkChance: 0f, validator: Reachable))
-            return false;
+            return null;
 
         var slate = new Slate();
         slate.Set("map", home);
+        if (debugCategory != null) slate.Set("debugRaidCategory", debugCategory);
         slate.Set("siteTile", tile);
         slate.Set("points", StorytellerUtility.DefaultSiteThreatPointsNow());
         Quest quest = QuestGen.Generate(LastAutumnDefs.LastAutumn_KingdomOutpostRaid, slate);
         if (quest?.GetFirstPartOfType<QuestPart_SpawnWorldObject>()?.worldObject is not Site site)
-            return false;
+            return null;
 
         if (!quest.initiallyAccepted)
             quest.SetInitiallyAccepted();
@@ -38,12 +51,10 @@ public sealed partial class LastAutumnRebelIntel
         if (!site.Spawned)
         {
             quest.End(QuestEndOutcome.Fail, sendLetter: false);
-            return false;
+            return null;
         }
 
-        TrySpend(OutpostIntelCost);
-        QuestUtility.SendLetterQuestAvailable(quest);
-        return true;
+        return quest;
     }
 }
 
@@ -56,7 +67,8 @@ public sealed class QuestNode_KingdomOutpostRaid : QuestNode
     {
         Quest quest = QuestGen.quest;
         Slate slate = QuestGen.slate;
-        KingdomRaidCategoryDef category = KingdomRaidLoot.RollCategory(isConvoy: false);
+        KingdomRaidCategoryDef category = slate.Get<KingdomRaidCategoryDef>("debugRaidCategory")
+            ?? KingdomRaidLoot.RollCategory(isConvoy: false);
         float threatPoints = slate.Get<float>("points") * (category?.threatPointsFactor ?? 1f);
         Site site = SiteMaker.MakeSite(LastAutumnDefs.LastAutumn_KingdomOutpost,
             slate.Get<PlanetTile>("siteTile"), LastAutumnCampaign.GetOrCreateKingdom(),

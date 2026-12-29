@@ -137,12 +137,8 @@ internal sealed class Chapter5Director : IExposable
             else if (wave.attack == Chapter5Attack.Railway)
             {
                 // An island with no legal pair of routes still receives a final ground assault.
-                if (Current.Game.GetComponent<GameComponent_KingdomCommissarPush>()
-                    .TryTriggerCommissarPush(home, wave.multiplier, true, out var assault, out _))
-                {
-                    Track(assault.spawnedPawns);
+                if (LaunchRailwayFallback(wave.multiplier))
                     wave.status = Chapter5Status.Launched;
-                }
             }
         }
         if (elapsed < End) return;
@@ -184,7 +180,27 @@ internal sealed class Chapter5Director : IExposable
         return false;
     }
 
-    private bool Launch(Chapter5Wave wave)
+    private bool LaunchRailwayFallback(float multiplier)
+    {
+        if (!Current.Game.GetComponent<GameComponent_KingdomCommissarPush>()
+            .TryTriggerCommissarPush(home, multiplier, true, out var assault, out _)) return false;
+        Track(assault.spawnedPawns);
+        return true;
+    }
+
+    // Share the launch code without advancing the live schedule or replacing its tracked boss.
+    internal static bool DebugLaunch(Map map, Chapter5Wave wave, KingdomArms arms, bool railwayFallback)
+    {
+        var live = Current.Game.GetComponent<LastAutumnCampaign>()?.Director;
+        var director = new Chapter5Director { home = map, court = live?.home == map ? live.court : null };
+        if (railwayFallback)
+            return director.LaunchRailwayFallback(wave.multiplier);
+        if (wave.attack == Chapter5Attack.Railway)
+            return GameComponent_KingdomRailwayGunBoss.Instance.Start(map, true);
+        return director.Launch(wave, arms);
+    }
+
+    private bool Launch(Chapter5Wave wave, KingdomArms debugArms = KingdomArms.None)
     {
         switch (wave.attack)
         {
@@ -208,7 +224,7 @@ internal sealed class Chapter5Director : IExposable
                 return LaunchInfantry(wave);
             default:
                 wave.plan = new();
-                return wave.plan.Launch(home, wave, this);
+                return wave.plan.Launch(home, wave, this, debugArms);
         }
     }
 

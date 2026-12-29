@@ -15,30 +15,41 @@ public sealed partial class LastAutumnRebelIntel
 
     internal bool TryLocateConvoy(Map home)
     {
-        if (home == null || rebelIntel < ConvoyCost || LastAutumnCampaign.RebelsAreHostile ||
+        if (rebelIntel < ConvoyCost || LastAutumnCampaign.RebelsAreHostile)
+            return false;
+        Quest quest = CreateKingdomConvoyRaid(home);
+        if (quest == null)
+            return false;
+        TrySpend(ConvoyCost);
+        QuestUtility.SendLetterQuestAvailable(quest);
+        return true;
+    }
+
+    internal static Quest CreateKingdomConvoyRaid(Map home, KingdomRaidCategoryDef debugCategory = null)
+    {
+        if (home == null ||
             LastAutumnDefs.Rakinia == null || QuestPart_KingdomConvoy.Active != null ||
             !KingdomConvoyRoute.TryPlan(home.Tile, out var route, out var arrivals))
-            return false;
+            return null;
 
         var slate = new Slate();
         slate.Set("map", home);
+        if (debugCategory != null) slate.Set("debugRaidCategory", debugCategory);
         slate.Set("route", route);
         slate.Set("arrivals", arrivals);
         Quest quest = QuestGen.Generate(LastAutumnDefs.LastAutumn_KingdomConvoyRaid, slate);
         var convoy = quest?.GetFirstPartOfType<QuestPart_KingdomConvoy>();
         if (convoy == null)
-            return false;
+            return null;
         if (!quest.initiallyAccepted)
             quest.SetInitiallyAccepted();
         Find.QuestManager.Add(quest);
         if (convoy.State != QuestPartState.Enabled)
         {
             quest.End(QuestEndOutcome.Fail, sendLetter: false);
-            return false;
+            return null;
         }
-        TrySpend(ConvoyCost);
-        QuestUtility.SendLetterQuestAvailable(quest);
-        return true;
+        return quest;
     }
 
     internal bool BuyConvoyReport(QuestPart_KingdomConvoy convoy, ConvoyReport report)
@@ -66,7 +77,8 @@ public sealed class QuestNode_KingdomConvoyRaid : QuestNode
         convoy.siteTag = QuestGenUtility.HardcodedTargetQuestTagWithQuestID("site");
         convoy.route = slate.Get<List<PlanetTile>>("route");
         convoy.arrivals = slate.Get<List<int>>("arrivals");
-        convoy.category = KingdomRaidLoot.RollCategory(isConvoy: true);
+        convoy.category = slate.Get<KingdomRaidCategoryDef>("debugRaidCategory")
+            ?? KingdomRaidLoot.RollCategory(isConvoy: true);
         slate.Set("resolvedQuestName", "LastAutumn_ConvoyName".Translate().RawText);
         slate.Set("resolvedQuestDescription", "LastAutumn_ConvoyDescription".Translate(
             KingdomConvoyRoute.PassRadius, KingdomConvoyRoute.OuterRadius).RawText);
