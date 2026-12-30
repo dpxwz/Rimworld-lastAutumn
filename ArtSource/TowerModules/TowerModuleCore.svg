@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Energy tower — Core module</title>
+  <g transform="translate(3 2) rotate(-12 64 64)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Board, keyed connector and dark laminate edge. -->
+    <path d="M17 19L23 13H105L111 19V37H106V89L99 96H94V113H76V106H69V113H34V96H28L22 90V37H17Z"
+          fill="#303835" stroke="#151718" stroke-width="5"/>
+    <path d="M22 33H106V85L99 92H28L22 86Z" fill="#60776e"/>
+    <path d="M22 37H106V43H25V86L22 83Z" fill="#495d57"/>
+    <path d="M22 43H25V86L22 83Z" fill="#8a9a8b"/>
+    <path d="M102 43H106V85L99 92H28L25 89H97L102 84Z" fill="#42504e"/>
+    <path d="M34 95H69V112H34ZM76 95H94V112H76Z" fill="#474844"/>
+    <path d="M36 96H42V111H36ZM44.5 96H50.5V111H44.5ZM53 96H59V111H53ZM61.5 96H67.5V111H61.5ZM78 96H84V111H78ZM86.5 96H92.5V111H86.5Z" fill="#c6a462"/>
+    <path d="M36 97H42M44.5 97H50.5M53 97H59M61.5 97H67.5M78 97H84M86.5 97H92.5" stroke="#ecd08a" stroke-width="2"/>
+    <!-- Broad traces and two ceramic blocks on the right. -->
+    <path d="M39 92V86L48 77M56 92V79M65 92V87L76 76H86V70M78 92V88L87 79H95M31 50V61H42M68 51H78L84 45H95"
+          fill="none" stroke="#a0aa86" stroke-width="2.6"/>
+    <path d="M82 50H98V60H82ZM82 64H98V74H82Z" fill="#514f47" stroke="#3e4843" stroke-width="2"/>
+    <path d="M82 49H98V57H82ZM82 63H98V71H82Z" fill="#c5bf9c"/>
+    <path d="M86 49H94V57H86ZM86 63H94V71H86Z" fill="#968064"/>
+    <circle cx="95" cy="79" r="2.6" fill="#d5c38e"/>
+    <!-- Processor with tinned leads and a worn brass heat spreader. -->
+    <path d="M46 44V84M56 44V84M66 44V84M36 54H76M36 64H76M36 74H76" stroke="#b7b7a2" stroke-width="4.5" stroke-linecap="butt"/>
+    <rect x="39" y="47" width="34" height="34" rx="3" fill="#292c2f" stroke="#202223" stroke-width="2.4"/>
+    <path d="M41 77V49H71L68 52H44V74Z" fill="#595a59"/>
+    <rect x="46" y="54" width="20" height="20" rx="2" fill="#93744e"/>
+    <path d="M46 56L48 54H66V70H46Z" fill="#c6aa75"/>
+    <path d="M46 56L48 54H66L63 57H49V67L46 70Z" fill="#e3c795"/>
+    <!-- Painted pull tab. Only its enamel colours vary across the four slots. -->
+    <path d="M17 19L23 13H105L111 19V37H17Z" fill="#c8503d" stroke="#191b1b" stroke-width="3.6"/>
+    <path d="M19 20L24 15H104L107 18H26L22 22V32H19Z" fill="#ee9471"/>
+    <path d="M19 31H106V19L109 22V35H19Z" fill="#8e352b"/>
+    <g fill="#454544" stroke="#282928" stroke-width="1.6">
+      <circle cx="29" cy="25" r="4.1"/>
+      <circle cx="99" cy="25" r="4.1"/>
+    </g>
+    <path d="M27 26L31 24M97 26L101 24" stroke="#a8a69b" stroke-width="1.8"/>
+  </g>
+</svg>

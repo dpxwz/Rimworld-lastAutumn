@@ -33,6 +33,8 @@ internal sealed class Dialog_TowerBlueprint : Window
     private Summary summary;
 
     private static Texture2D Art(string name) => ContentFinder<Texture2D>.Get("UI/TowerBlueprint/" + name);
+    private static Texture2D ModuleIcon(Slot slot) =>
+        ContentFinder<Texture2D>.Get("Things/Item/LastAutumn/TowerModule" + slot.Key);
 
     public Dialog_TowerBlueprint(Building_EnergyTower tower)
     {
@@ -143,7 +145,7 @@ internal sealed class Dialog_TowerBlueprint : Window
         if (!locked && module != null)
         {
             Outline(tile.ContractedBy(4), Muted);
-            GUI.DrawTexture(tile.ContractedBy(size * .12f), Art("Part" + index));
+            GUI.DrawTexture(tile.ContractedBy(size * .08f), ModuleIcon(slot));
             TooltipHandler.TipRegion(rect, module.Description());
         }
         else if (locked)
@@ -255,7 +257,8 @@ internal sealed class Dialog_TowerBlueprint : Window
         {
             Slot slot = Slots[index];
             Widgets.DrawBoxSolidWithOutline(r, Panel, Muted);
-            Write(new Rect(16, 8, r.width - 48, 36), Label(slot.Key) + "   /   " + Label("Fit"), Ink, GameFont.Medium);
+            GUI.DrawTexture(new Rect(14, 6, 38, 38), ModuleIcon(slot));
+            Write(new Rect(60, 8, r.width - 92, 36), Label(slot.Key) + "   /   " + Label("Fit"), Ink, GameFont.Medium);
             float step = (r.height - 110f) / slot.Options.Length;
             for (int i = 0; i < slot.Options.Length; i++)
             {
