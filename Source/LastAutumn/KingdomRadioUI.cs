@@ -194,7 +194,17 @@ public sealed class Dialog_KingdomRadio : Window
         Text.Font = GameFont.Small;
         float rightX = rect.xMax;
 
+        KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
+        string activeLabel = KingdomGoodwillPenalties.GetTierBadgeLabel(penaltyTier);
+        string penaltyLabel = activeLabel.NullOrEmpty()
+            ? "LastAutumn_KingdomPenaltyNoneBadge".Translate().ToString()
+            : activeLabel;
+        float penaltyWidth = Text.CalcSize(penaltyLabel).x + 22f;
+
+        string title = "LastAutumn_KingdomRadioTitle".Translate();
         string balanceText = "LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution);
+        if (Text.CalcSize(title).x + penaltyWidth + Text.CalcSize(balanceText).x + 36f > rect.width)
+            balanceText = "LastAutumn_RadioTelemetryContribution".Translate(campaign.KingdomContribution);
         float badgeWidth = Text.CalcSize(balanceText).x + 18f;
         Rect badgeRect = new Rect(rightX - badgeWidth, rect.y + 3f, badgeWidth, rect.height - 6f);
         Widgets.DrawBoxSolidWithOutline(
@@ -206,48 +216,31 @@ public sealed class Dialog_KingdomRadio : Window
         Widgets.Label(badgeRect, balanceText);
         rightX = badgeRect.x - 8f;
 
-        KingdomGoodwillPenaltyTier penaltyTier = KingdomGoodwillPenalties.GetCurrentTier();
-        if (KingdomGoodwillPenalties.HasActivePenalty)
+        bool severe = penaltyTier >= KingdomGoodwillPenaltyTier.Tier2 ||
+            KingdomGoodwillPenalties.IsCampaignTowerSelfDestructActive;
+        Color accent = severe ? TextErrorColor :
+            activeLabel.NullOrEmpty() ? ActiveOptionColor : TextWarningColor;
+        Rect penaltyRect = new Rect(rightX - penaltyWidth, rect.y + 3f, penaltyWidth, rect.height - 6f);
+        GUI.color = Color.white;
+        Widgets.DrawBoxSolidWithOutline(penaltyRect, Color.Lerp(TerminalBgColor, accent, 0.16f), accent);
+        if (Mouse.IsOver(penaltyRect))
         {
-            bool severe = penaltyTier >= KingdomGoodwillPenaltyTier.Tier2 ||
-                KingdomGoodwillPenalties.IsCampaignTowerSelfDestructActive;
-            string penaltyLabel = KingdomGoodwillPenalties.GetTierBadgeLabel(penaltyTier);
-            float penaltyWidth = Text.CalcSize(penaltyLabel).x + 18f;
-            Rect penaltyRect = new Rect(rightX - penaltyWidth, rect.y + 3f, penaltyWidth, rect.height - 6f);
-            Color bgColor = severe
-                ? new Color(0.32f, 0.10f, 0.10f, 0.92f)
-                : new Color(0.30f, 0.22f, 0.08f, 0.90f);
-            Color borderColor = severe
-                ? new Color(0.96f, 0.40f, 0.38f, 0.92f)
-                : new Color(0.95f, 0.72f, 0.28f, 0.90f);
-            Widgets.DrawBoxSolidWithOutline(penaltyRect, bgColor, borderColor);
-            if (Mouse.IsOver(penaltyRect))
-                Widgets.DrawHighlight(penaltyRect);
-            Text.Anchor = TextAnchor.MiddleCenter;
-            GUI.color = severe ? TextErrorColor : TextWarningColor;
-            Widgets.Label(penaltyRect, penaltyLabel);
+            Widgets.DrawHighlight(penaltyRect);
             TooltipHandler.TipRegion(penaltyRect, KingdomGoodwillPenalties.BuildRadioBadgeTooltip(penaltyTier));
-            if (Widgets.ButtonInvisible(penaltyRect) && deferredAction == null)
-            {
-                SoundDefOf.Click.PlayOneShotOnCamera();
-                string clickedLabel = penaltyLabel;
-                deferredAction = () =>
-                {
-                    CompletePendingReveal();
-                    InvalidateActiveOptions();
-                    AddSeparatorIfNeeded();
-                    AddTx(clickedLabel);
-                    AppendActivePenalties(addSeparatorBefore: false);
-                };
-            }
-            rightX = penaltyRect.x - 10f;
         }
+        GUI.color = accent;
+        Widgets.Label(penaltyRect, penaltyLabel);
+        if (Widgets.ButtonInvisible(penaltyRect))
+            deferredAction = () => Find.WindowStack.Add(new Dialog_KingdomPenalties());
+        rightX = penaltyRect.x - 10f;
 
         Text.Font = GameFont.Medium;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = Color.white;
-        Widgets.Label(new Rect(rect.x, rect.y, Mathf.Max(80f, rightX - rect.x), rect.height),
-            "LastAutumn_KingdomRadioTitle".Translate());
+        Rect titleRect = new Rect(rect.x, rect.y, Mathf.Max(0f, rightX - rect.x), rect.height);
+        if (Text.CalcSize(title).x > titleRect.width)
+            Text.Font = GameFont.Small;
+        Widgets.Label(titleRect, title.Truncate(titleRect.width));
 
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
@@ -272,9 +265,9 @@ public sealed class Dialog_KingdomRadio : Window
         Color goodwillColor = TextNormalColor;
         if (telemetry.Goodwill.HasValue)
         {
-            if (telemetry.Goodwill.Value <= -50)
+            if (telemetry.Goodwill.Value <= KingdomGoodwillPenalties.Tier2GoodwillThreshold)
                 goodwillColor = TextErrorColor;
-            else if (telemetry.Goodwill.Value <= -25)
+            else if (telemetry.Goodwill.Value <= KingdomGoodwillPenalties.Tier1GoodwillThreshold)
                 goodwillColor = TextWarningColor;
             else if (telemetry.Goodwill.Value > 0)
                 goodwillColor = TextSuccessColor;
@@ -626,7 +619,7 @@ public sealed class Dialog_KingdomRadio : Window
 
     private void PrintInitialStatus()
     {
-        AppendActivePenalties(addSeparatorBefore: false);
+        AppendActivePenalties();
 
         if (entries.Count > 0)
             AddSeparator();
@@ -643,15 +636,12 @@ public sealed class Dialog_KingdomRadio : Window
         AppendRoyalHearingOptions(campaign);
     }
 
-    private void AppendActivePenalties(bool addSeparatorBefore)
+    private void AppendActivePenalties()
     {
         KingdomGoodwillPenaltyTier tier = KingdomGoodwillPenalties.GetCurrentTier();
         List<string> penaltyLines = KingdomGoodwillPenalties.GetActivePenaltyLines(tier);
         if (penaltyLines.Count == 0)
             return;
-
-        if (addSeparatorBefore)
-            AddSeparatorIfNeeded();
 
         TextTone tone = tier >= KingdomGoodwillPenaltyTier.Tier2 ||
             KingdomGoodwillPenalties.IsCampaignTowerSelfDestructActive

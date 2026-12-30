@@ -287,20 +287,28 @@
   <LastAutumn_KingdomPenaltyTier1Title>【王国负好感惩罚生效：好感 ≤ -25】</LastAutumn_KingdomPenaltyTier1Title>
   <LastAutumn_KingdomPenaltyTier2Title>【王国负好感惩罚生效：好感 ≤ -50】</LastAutumn_KingdomPenaltyTier2Title>
   <LastAutumn_KingdomPenaltyHostileTitle>【王国负好感惩罚生效：敌对（好感 ≤ -75）】</LastAutumn_KingdomPenaltyHostileTitle>
-  <LastAutumn_KingdomPenaltyTier1Badge>负好感惩罚（≤ -25）</LastAutumn_KingdomPenaltyTier1Badge>
-  <LastAutumn_KingdomPenaltyTier2Badge>负好感惩罚（≤ -50）</LastAutumn_KingdomPenaltyTier2Badge>
-  <LastAutumn_KingdomPenaltyHostileBadge>王国敌对（≤ -75）</LastAutumn_KingdomPenaltyHostileBadge>
+  <LastAutumn_KingdomPenaltyNoneBadge>当前生效惩罚：无</LastAutumn_KingdomPenaltyNoneBadge>
+  <LastAutumn_KingdomPenaltyTier1Badge>当前生效惩罚：好感 ≤ {0}</LastAutumn_KingdomPenaltyTier1Badge>
+  <LastAutumn_KingdomPenaltyTier2Badge>当前生效惩罚：好感 ≤ {0}</LastAutumn_KingdomPenaltyTier2Badge>
+  <LastAutumn_KingdomPenaltyHostileBadge>当前生效惩罚：敌对（≤ {0}）</LastAutumn_KingdomPenaltyHostileBadge>
   <LastAutumn_KingdomPenaltyEffectContributionTier1>贡献度与服务：所有兑换及服务涨价 {0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
   <LastAutumn_KingdomPenaltyEffectContributionTier2>贡献度与服务：所有兑换及服务涨价 {0}%，禁用能量塔蓝图与核心兑换</LastAutumn_KingdomPenaltyEffectContributionTier2>
   <LastAutumn_KingdomPenaltyEffectContributionHostile>贡献度与服务：王国已敌对，禁用所有兑换与通讯服务</LastAutumn_KingdomPenaltyEffectContributionHostile>
-  <LastAutumn_KingdomPenaltyBadgeTooltipHint>点击在终端重新显示当前惩罚。</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyBadgeTooltipHint>点击查看各好感区间的惩罚。</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyOverview>王国好感与惩罚</LastAutumn_KingdomPenaltyOverview>
+  <LastAutumn_KingdomPenaltyCurrentGoodwill>当前好感 {0}</LastAutumn_KingdomPenaltyCurrentGoodwill>
+  <LastAutumn_KingdomPenaltyNoTier>此区间不触发好感惩罚。</LastAutumn_KingdomPenaltyNoTier>
+  <LastAutumn_KingdomPenaltyCommissarsPreview>督军队监督：首次降至此档时派驻 {0} 人，驻留 {1} 天，期间禁用起义军电台</LastAutumn_KingdomPenaltyCommissarsPreview>
+  <LastAutumn_KingdomPenaltyCommissarsHostile>督军队监督：驻留的督军队转为敌对</LastAutumn_KingdomPenaltyCommissarsHostile>
+  <LastAutumn_KingdomPenaltyCommissarsNote>每档最多派遣一次督军队。一次跨过两档时只派一队。</LastAutumn_KingdomPenaltyCommissarsNote>
+  <LastAutumn_KingdomPenaltyLockoutDisabled>能量塔远程控制已解除，以下远程锁机惩罚不再生效。</LastAutumn_KingdomPenaltyLockoutDisabled>
   <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>好感 ≤ -50，已禁用能量塔蓝图与核心兑换</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
   <LastAutumn_KingdomRadioExchangePenaltyTier1>受负好感惩罚（≤ -25）影响，贡献度兑换涨价 {0}%。</LastAutumn_KingdomRadioExchangePenaltyTier1>
   <LastAutumn_KingdomRadioExchangePenaltyTier2>受负好感惩罚（≤ -50）影响，贡献度兑换涨价 {0}%，并禁用能量塔蓝图与核心兑换。</LastAutumn_KingdomRadioExchangePenaltyTier2>
   <LastAutumn_KingdomRadioServiceSurchargeNotice>受负好感惩罚影响，费用上涨 {0}%（{1} → {2} 点贡献）。</LastAutumn_KingdomRadioServiceSurchargeNotice>
   <LastAutumn_RecruitPenaltySurchargeBadge>惩罚：贡献费用 +{0}%</LastAutumn_RecruitPenaltySurchargeBadge>
   <LastAutumn_KingdomPenaltyCommissarOnlyTitle>【王国负好感惩罚生效：督军队驻留中】</LastAutumn_KingdomPenaltyCommissarOnlyTitle>
-  <LastAutumn_KingdomPenaltyCommissarOnlyBadge>督军队监督中</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
+  <LastAutumn_KingdomPenaltyCommissarOnlyBadge>当前生效惩罚：督军队监督中</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
   <LastAutumn_KingdomPenaltyEffectCommissarsActive>督军队监督：{0} 名成员驻留中（剩余 {1}），期间禁用起义军电台</LastAutumn_KingdomPenaltyEffectCommissarsActive>
   <LastAutumn_RebelRadioBlockedByCommissars>王国督军队监督期间无法使用起义军电台。</LastAutumn_RebelRadioBlockedByCommissars>
   <LastAutumn_CommissarCannotDraft>督军队成员无法被征召。</LastAutumn_CommissarCannotDraft>
@@ -337,9 +345,9 @@
   <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>工程院远程锁机：能量塔热产出上限降至 {0}</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier1>
   <LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>工程院远程锁机：能量塔热产出上限降至 {0}</LastAutumn_KingdomPenaltyEffectRemoteLockoutTier2>
   <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>工程院远程锁机：远程自爆倒计时中（剩余 {0}），热产出上限降至 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
-  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>工程院远程锁机：已触发 {0} 小时自爆程序，热产出上限降至 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
+  <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>工程院远程锁机：触发 {0} 小时自爆程序，热产出上限降至 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
   <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>【惩罚生效：能量塔自爆倒计时】</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
-  <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>自爆倒计时中</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>当前生效惩罚：自爆倒计时中</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
   <LastAutumn_KingdomPenaltyEffectConcealmentTier1>公开位置情报：隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
   <LastAutumn_KingdomPenaltyEffectConcealmentTier2>公开位置情报：隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
   <LastAutumn_KingdomPenaltyEffectConcealmentHostile>公开位置情报：王国已公开你的敌对坐标，隐蔽值自然回升速度降至 {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>

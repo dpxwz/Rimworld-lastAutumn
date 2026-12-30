@@ -287,20 +287,28 @@
   <LastAutumn_KingdomPenaltyTier1Title>[Kingdom Negative Goodwill Penalties Active: Goodwill ≤ -25]</LastAutumn_KingdomPenaltyTier1Title>
   <LastAutumn_KingdomPenaltyTier2Title>[Kingdom Negative Goodwill Penalties Active: Goodwill ≤ -50]</LastAutumn_KingdomPenaltyTier2Title>
   <LastAutumn_KingdomPenaltyHostileTitle>[Kingdom Negative Goodwill Penalties Active: Hostile (Goodwill ≤ -75)]</LastAutumn_KingdomPenaltyHostileTitle>
-  <LastAutumn_KingdomPenaltyTier1Badge>Penalties (≤ -25)</LastAutumn_KingdomPenaltyTier1Badge>
-  <LastAutumn_KingdomPenaltyTier2Badge>Penalties (≤ -50)</LastAutumn_KingdomPenaltyTier2Badge>
-  <LastAutumn_KingdomPenaltyHostileBadge>Hostile (≤ -75)</LastAutumn_KingdomPenaltyHostileBadge>
+  <LastAutumn_KingdomPenaltyNoneBadge>Active penalties: None</LastAutumn_KingdomPenaltyNoneBadge>
+  <LastAutumn_KingdomPenaltyTier1Badge>Active penalties: Goodwill ≤ {0}</LastAutumn_KingdomPenaltyTier1Badge>
+  <LastAutumn_KingdomPenaltyTier2Badge>Active penalties: Goodwill ≤ {0}</LastAutumn_KingdomPenaltyTier2Badge>
+  <LastAutumn_KingdomPenaltyHostileBadge>Active penalties: Hostile (≤ {0})</LastAutumn_KingdomPenaltyHostileBadge>
   <LastAutumn_KingdomPenaltyEffectContributionTier1>Contribution &amp; Services: All exchanges and services cost +{0}%</LastAutumn_KingdomPenaltyEffectContributionTier1>
   <LastAutumn_KingdomPenaltyEffectContributionTier2>Contribution &amp; Services: All exchanges and services cost +{0}%, and energy tower blueprint and core exchanges are disabled</LastAutumn_KingdomPenaltyEffectContributionTier2>
   <LastAutumn_KingdomPenaltyEffectContributionHostile>Contribution &amp; Services: Kingdom hostile; all exchanges and radio services disabled</LastAutumn_KingdomPenaltyEffectContributionHostile>
-  <LastAutumn_KingdomPenaltyBadgeTooltipHint>Click to list active penalties in the terminal.</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyBadgeTooltipHint>Click to see penalties by goodwill range.</LastAutumn_KingdomPenaltyBadgeTooltipHint>
+  <LastAutumn_KingdomPenaltyOverview>Kingdom goodwill and penalties</LastAutumn_KingdomPenaltyOverview>
+  <LastAutumn_KingdomPenaltyCurrentGoodwill>Current goodwill {0}</LastAutumn_KingdomPenaltyCurrentGoodwill>
+  <LastAutumn_KingdomPenaltyNoTier>This range triggers no goodwill penalties.</LastAutumn_KingdomPenaltyNoTier>
+  <LastAutumn_KingdomPenaltyCommissarsPreview>Commissars: On first reaching this tier, {0} arrive for {1} days and disable the Rebel radio</LastAutumn_KingdomPenaltyCommissarsPreview>
+  <LastAutumn_KingdomPenaltyCommissarsHostile>Commissars: Any stationed commissars turn hostile</LastAutumn_KingdomPenaltyCommissarsHostile>
+  <LastAutumn_KingdomPenaltyCommissarsNote>Each tier can dispatch one squad. Crossing both thresholds at once sends only one squad.</LastAutumn_KingdomPenaltyCommissarsNote>
+  <LastAutumn_KingdomPenaltyLockoutDisabled>Tower remote control is disabled. The remote lockouts below no longer apply.</LastAutumn_KingdomPenaltyLockoutDisabled>
   <LastAutumn_KingdomPenaltyTowerPartsBlockedShort>Goodwill ≤ -50; energy tower blueprint and core exchanges disabled</LastAutumn_KingdomPenaltyTowerPartsBlockedShort>
   <LastAutumn_KingdomRadioExchangePenaltyTier1>Negative goodwill penalty (≤ -25): contribution exchanges cost +{0}%.</LastAutumn_KingdomRadioExchangePenaltyTier1>
   <LastAutumn_KingdomRadioExchangePenaltyTier2>Negative goodwill penalty (≤ -50): contribution exchanges cost +{0}%, and energy tower blueprint and core exchanges are disabled.</LastAutumn_KingdomRadioExchangePenaltyTier2>
   <LastAutumn_KingdomRadioServiceSurchargeNotice>Negative goodwill penalty: cost +{0}% ({1} → {2} contribution).</LastAutumn_KingdomRadioServiceSurchargeNotice>
   <LastAutumn_RecruitPenaltySurchargeBadge>Penalty: +{0}% cost</LastAutumn_RecruitPenaltySurchargeBadge>
   <LastAutumn_KingdomPenaltyCommissarOnlyTitle>[Kingdom Negative Goodwill Penalties Active: Commissars Stationed]</LastAutumn_KingdomPenaltyCommissarOnlyTitle>
-  <LastAutumn_KingdomPenaltyCommissarOnlyBadge>Commissars Active</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
+  <LastAutumn_KingdomPenaltyCommissarOnlyBadge>Active penalties: Commissars</LastAutumn_KingdomPenaltyCommissarOnlyBadge>
   <LastAutumn_KingdomPenaltyEffectCommissarsActive>Commissar Oversight: {0} stationed ({1} remaining); Rebel Radio disabled</LastAutumn_KingdomPenaltyEffectCommissarsActive>
   <LastAutumn_RebelRadioBlockedByCommissars>Rebel Radio disabled during Kingdom commissar oversight.</LastAutumn_RebelRadioBlockedByCommissars>
   <LastAutumn_CommissarCannotDraft>Commissars cannot be drafted.</LastAutumn_CommissarCannotDraft>
@@ -339,7 +347,7 @@
   <LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>Academy Remote Lockout: Self-destruct countdown active ({0} left), max heat output capped at 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct>
   <LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>Academy Remote Lockout: {0}-hour self-destruct triggered, max heat output capped at 50%</LastAutumn_KingdomPenaltyEffectRemoteLockoutHostile>
   <LastAutumn_KingdomPenaltySelfDestructOnlyTitle>[Penalty Active: Tower Self-Destruct Countdown]</LastAutumn_KingdomPenaltySelfDestructOnlyTitle>
-  <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>Self-Destruct Active</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
+  <LastAutumn_KingdomPenaltySelfDestructOnlyBadge>Active penalties: Self-destruct</LastAutumn_KingdomPenaltySelfDestructOnlyBadge>
   <LastAutumn_KingdomPenaltyEffectConcealmentTier1>Location Intelligence Leak: Concealment natural recovery reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier1>
   <LastAutumn_KingdomPenaltyEffectConcealmentTier2>Location Intelligence Leak: Concealment natural recovery reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentTier2>
   <LastAutumn_KingdomPenaltyEffectConcealmentHostile>Location Intelligence Broadcast: The Kingdom broadcast your hostile coordinates; concealment natural recovery reduced to {0}</LastAutumn_KingdomPenaltyEffectConcealmentHostile>

@@ -165,9 +165,9 @@ public static class KingdomGoodwillPenalties
 
     public static string GetTierBadgeLabel(KingdomGoodwillPenaltyTier tier) => tier switch
     {
-        KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Badge".Translate(),
-        KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Badge".Translate(),
-        KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileBadge".Translate(),
+        KingdomGoodwillPenaltyTier.Tier1 => "LastAutumn_KingdomPenaltyTier1Badge".Translate(Tier1GoodwillThreshold),
+        KingdomGoodwillPenaltyTier.Tier2 => "LastAutumn_KingdomPenaltyTier2Badge".Translate(Tier2GoodwillThreshold),
+        KingdomGoodwillPenaltyTier.Hostile => "LastAutumn_KingdomPenaltyHostileBadge".Translate(HostileGoodwillThreshold),
         _ => IsCampaignTowerSelfDestructActive
             ? (string)"LastAutumn_KingdomPenaltySelfDestructOnlyBadge".Translate()
             : (KingdomCommissarUtility.TryGetActiveInspectionSummary(out _, out _)
@@ -177,7 +177,15 @@ public static class KingdomGoodwillPenalties
 
     public static List<string> GetActivePenaltyLines() => GetActivePenaltyLines(GetCurrentTier());
 
-    public static List<string> GetActivePenaltyLines(KingdomGoodwillPenaltyTier tier)
+    public static List<string> GetActivePenaltyLines(KingdomGoodwillPenaltyTier tier) =>
+        GetPenaltyLines(tier, preview: false);
+
+    internal static string GetTierPreview(KingdomGoodwillPenaltyTier tier) =>
+        tier == KingdomGoodwillPenaltyTier.None
+            ? "LastAutumn_KingdomPenaltyNoTier".Translate().ToString()
+            : string.Join("\n", GetPenaltyLines(tier, preview: true));
+
+    private static List<string> GetPenaltyLines(KingdomGoodwillPenaltyTier tier, bool preview)
     {
         var lines = new List<string>();
 
@@ -198,7 +206,15 @@ public static class KingdomGoodwillPenalties
         }
 
         // Category 2: Kingdom Commissar Squad Oversight
-        if (KingdomCommissarUtility.TryGetActiveInspectionSummary(out int activeCount, out int remainingTicks))
+        if (preview)
+        {
+            if (tier == KingdomGoodwillPenaltyTier.Hostile)
+                lines.Add("LastAutumn_KingdomPenaltyCommissarsHostile".Translate());
+            else if (tier == KingdomGoodwillPenaltyTier.Tier1 || tier == KingdomGoodwillPenaltyTier.Tier2)
+                lines.Add("LastAutumn_KingdomPenaltyCommissarsPreview".Translate(
+                    KingdomCommissarUtility.SquadSize, KingdomCommissarUtility.StayDurationDays));
+        }
+        else if (KingdomCommissarUtility.TryGetActiveInspectionSummary(out int activeCount, out int remainingTicks))
         {
             lines.Add("LastAutumn_KingdomPenaltyEffectCommissarsActive".Translate(
                 activeCount,
@@ -207,9 +223,9 @@ public static class KingdomGoodwillPenalties
 
         // Category 3: Royal Academy Remote Lockout
         Building_EnergyTower tower = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower;
-        if (tower == null || !tower.IsRemoteLockoutDisabled)
+        if (preview || tower == null || !tower.IsRemoteLockoutDisabled)
         {
-            if (tower?.IsSelfDestructActive == true)
+            if (!preview && tower?.IsSelfDestructActive == true)
             {
                 lines.Add("LastAutumn_KingdomPenaltyEffectRemoteLockoutSelfDestruct".Translate(
                     tower.SelfDestructTicksRemaining.ToStringTicksToPeriod()));
@@ -274,9 +290,7 @@ public static class KingdomGoodwillPenalties
     public static string BuildRadioBadgeTooltip(KingdomGoodwillPenaltyTier tier)
     {
         string summary = BuildInspectSummary(tier);
-        if (summary.NullOrEmpty())
-            return string.Empty;
-
-        return summary + "\n\n" + "LastAutumn_KingdomPenaltyBadgeTooltipHint".Translate();
+        string hint = "LastAutumn_KingdomPenaltyBadgeTooltipHint".Translate();
+        return summary.NullOrEmpty() ? hint : summary + "\n\n" + hint;
     }
 }
