@@ -202,8 +202,10 @@ public sealed class Dialog_KingdomRadio : Window
         float penaltyWidth = Text.CalcSize(penaltyLabel).x + 22f;
 
         string title = "LastAutumn_KingdomRadioTitle".Translate();
+        string glossaryLabel = "LastAutumn_KingdomRadioGlossary".Translate();
+        float glossaryWidth = Text.CalcSize(glossaryLabel).x + 26f;
         string balanceText = "LastAutumn_KingdomRadioExchangeBalance".Translate(campaign.KingdomContribution);
-        if (Text.CalcSize(title).x + penaltyWidth + Text.CalcSize(balanceText).x + 36f > rect.width)
+        if (Text.CalcSize(title).x + glossaryWidth + penaltyWidth + Text.CalcSize(balanceText).x + 44f > rect.width)
             balanceText = "LastAutumn_RadioTelemetryContribution".Translate(campaign.KingdomContribution);
         float badgeWidth = Text.CalcSize(balanceText).x + 18f;
         Rect badgeRect = new Rect(rightX - badgeWidth, rect.y + 3f, badgeWidth, rect.height - 6f);
@@ -232,11 +234,15 @@ public sealed class Dialog_KingdomRadio : Window
         Widgets.Label(penaltyRect, penaltyLabel);
         if (Widgets.ButtonInvisible(penaltyRect))
             deferredAction = () => Find.WindowStack.Add(new Dialog_KingdomPenalties());
-        rightX = penaltyRect.x - 10f;
+
+        GUI.color = Color.white;
+        Rect glossaryRect = new Rect(penaltyRect.x - 8f - glossaryWidth, penaltyRect.y, glossaryWidth, penaltyRect.height);
+        if (Widgets.ButtonText(glossaryRect, glossaryLabel))
+            deferredAction = Dialog_KingdomGlossary.Open;
+        rightX = glossaryRect.x - 10f;
 
         Text.Font = GameFont.Medium;
         Text.Anchor = TextAnchor.MiddleLeft;
-        GUI.color = Color.white;
         Rect titleRect = new Rect(rect.x, rect.y, Mathf.Max(0f, rightX - rect.x), rect.height);
         if (Text.CalcSize(title).x > titleRect.width)
             Text.Font = GameFont.Small;

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_KingdomRadioGlossary>词条</LastAutumn_KingdomRadioGlossary>
+  <LastAutumn_KingdomRadioGlossaryDesc>查阅143工程的背景资料和严寒生存须知。</LastAutumn_KingdomRadioGlossaryDesc>
+
+  <LastAutumn_Glossary_IceAge>冰气时代</LastAutumn_Glossary_IceAge>
+  <LastAutumn_Glossary_IceAgeText>一个在民间广为流传的谣言——至少王国官方的说法如此，其出处已不可溯源，流传版本也多种多样，各种细节互相冲突，但总体而言，所有谣言都指向一个未来：在不久的将来，一场前所未有的大降温将降临，气温将降到完全不宜居水平，这颗星球上的文明将就此终结</LastAutumn_Glossary_IceAgeText>
+
+  <LastAutumn_Glossary_Concealment>隐蔽值</LastAutumn_Glossary_Concealment>
+  <LastAutumn_Glossary_ConcealmentText>隐蔽值代表了袭击者对143工程的知情程度，隐蔽值越低，袭击将会越猛烈。工程院对外隐瞒了143工程的存在，所有有关文件都被列为高度机密，外加其本就偏僻的选址，短时间内应该不会有大量海盗找上门。但是，能量塔和蒸汽枢纽燃烧释放的烟雾会暴露143工程的位置。寒冬中的黑烟将更加显眼。</LastAutumn_Glossary_ConcealmentText>
+
+  <LastAutumn_Glossary_RoyalAcademy>皇家工程院</LastAutumn_Glossary_RoyalAcademy>
+  <LastAutumn_Glossary_RoyalAcademyText>实际上并非单一组织的单一组织。名义上，皇家工程院负责全国范围内公共基础设施的投资和建设。但实际上，真正负责基建的只是工程院下的一个部门，其实际业务范围涵盖军工，科研设施建设，甚至是皇室预算管理的相当大一部分。可以说，工程院是王都技术官僚的实际权力核心，也是王都腐败的核心</LastAutumn_Glossary_RoyalAcademyText>
+
+  <LastAutumn_Glossary_ColdStress>低温综合征</LastAutumn_Glossary_ColdStress>
+  <LastAutumn_Glossary_ColdStressText>长期在人体不适宜的低温环境下生活带来的一系列症状，其唯二的应对方法为：\n1.让人处于5度以上的环境中会自然缓解。\n2.穿着符合太空生存标准的制服能减缓甚至防止该症状\n就算衣物能保证人体躯干部位不失温，长期于低温环境中生活依旧会极大的损害人体的呼吸系统，高产热代谢透支也使人更容易劳累，而就算有手套的加持，寒冷环境下也难以进行精密工作。严重时，将进一步导致哮喘等症状。可致死</LastAutumn_Glossary_ColdStressText>
+
+  <LastAutumn_Glossary_IndoorFrost>室内霜冻</LastAutumn_Glossary_IndoorFrost>
+  <LastAutumn_Glossary_IndoorFrostText>电子元件和机械元件在极低温下的表现会大打折扣，不仅会影响工作效率，故障率也会直线上升。低温下的床也会令人难以入眠，休息效率降低。\n另外，虽然比在地上吃饭稍微好一点，大概也没人想在结冰的餐厅里吃饭</LastAutumn_Glossary_IndoorFrostText>
+</LanguageData>

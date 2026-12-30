@@ -41,6 +41,15 @@ public sealed class CompKingdomRadio : ThingComp
             action = OpenComms
         };
         yield return command;
+
+        yield return new Command_Action
+        {
+            defaultLabel = "LastAutumn_KingdomRadioGlossary".Translate(),
+            defaultDesc = "LastAutumn_KingdomRadioGlossaryDesc".Translate(),
+            icon = LastAutumnDefs.LastAutumn_ResearchManual?.uiIcon ?? TexButton.Info,
+            alsoClickIfOtherInGroupClicked = false,
+            action = Dialog_KingdomGlossary.Open
+        };
     }
 
     public override string CompInspectStringExtra()

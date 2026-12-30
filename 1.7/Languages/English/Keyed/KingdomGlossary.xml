@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_KingdomRadioGlossary>Glossary</LastAutumn_KingdomRadioGlossary>
+  <LastAutumn_KingdomRadioGlossaryDesc>Read about Project 143 and survival in extreme cold.</LastAutumn_KingdomRadioGlossaryDesc>
+
+  <LastAutumn_Glossary_IceAge>Ice Age</LastAutumn_Glossary_IceAge>
+  <LastAutumn_Glossary_IceAgeText>A rumor that has spread far and wide, at least according to the Kingdom's official account. Nobody can trace it back to its source. The many versions contradict one another on countless details, yet they all foretell the same future. Sometime soon, temperatures will plummet on a scale never seen before. The planet will grow too cold to inhabit, and civilization here will come to an end.</LastAutumn_Glossary_IceAgeText>
+
+  <LastAutumn_Glossary_Concealment>Concealment</LastAutumn_Glossary_Concealment>
+  <LastAutumn_Glossary_ConcealmentText>Concealment measures how much raiders know about Project 143. The lower your concealment, the fiercer the raids. The Academy has kept the project's very existence a secret and classified every document concerning it as top secret. Given how remote the site is, we should have some time before pirates show up in force. But the smoke from the energy tower and steam hubs will give away our position. Black smoke stands out even more in the depths of winter.</LastAutumn_Glossary_ConcealmentText>
+
+  <LastAutumn_Glossary_RoyalAcademy>Royal Academy of Engineering</LastAutumn_Glossary_RoyalAcademy>
+  <LastAutumn_Glossary_RoyalAcademyText>A single organization on paper. Officially, the Royal Academy of Engineering funds and builds public infrastructure throughout the Kingdom. In practice, a single department handles that work. The Academy also oversees arms production, builds research facilities and even manages a substantial share of the royal household's budget. It is the seat of the technocrats' power in the capital, and the heart of the capital's corruption.</LastAutumn_Glossary_RoyalAcademyText>
+
+  <LastAutumn_Glossary_ColdStress>Cold Stress Syndrome</LastAutumn_Glossary_ColdStress>
+  <LastAutumn_Glossary_ColdStressText>Living for extended periods in temperatures too low for the human body causes a range of symptoms. There are only two ways to deal with them.\n1. Keep the affected person somewhere warmer than 5°C. Symptoms will ease on their own.\n2. A suit rated for survival in space can slow or even prevent the onset of symptoms.\nEven when clothing keeps the torso warm, prolonged exposure to cold can severely damage the respiratory system. The effort of generating so much body heat leaves people quick to tire. Even with gloves, precision work is difficult in the cold. Severe cases can lead to asthma and other complications. The syndrome can be fatal.</LastAutumn_Glossary_ColdStressText>
+
+  <LastAutumn_Glossary_IndoorFrost>Indoor Frost</LastAutumn_Glossary_IndoorFrost>
+  <LastAutumn_Glossary_IndoorFrostText>Electronic and mechanical components perform poorly in extreme cold. Work slows down and breakdowns become far more frequent. Cold beds make it harder to fall asleep and leave people less rested.\nAnd while it might be a slight improvement over eating on the ground, who wants to eat in a dining room covered in ice?</LastAutumn_Glossary_IndoorFrostText>
+</LanguageData>
