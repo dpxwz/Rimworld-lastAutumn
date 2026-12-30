@@ -31,6 +31,8 @@
   <CutsceneFramework.CutsceneDef>
     <defName>LastAutumn_Chapter2Intro</defName>
     <label>chapter 2 intro</label>
+    <playbackMode>AceCombatOverlay</playbackMode>
+    <font>CF_SourceHanSans</font>
   </CutsceneFramework.CutsceneDef>
   <CutsceneFramework.CutsceneDef ParentName="LastAutumn_ChapterIntro">
     <defName>LastAutumn_Chapter3Intro</defName>
