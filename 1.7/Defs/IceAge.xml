@@ -3,7 +3,7 @@
   <GameConditionDef>
     <defName>LastAutumn_IceAge</defName>
     <label>ice age</label>
-    <description>An unending chill is overtaking the planet. Global surface temperatures, daylight, and conventional power output will steadily decline as biomes freeze over.\n\nCurrent temperature change: {0}\nSky light is currently multiplied by {1}.\nPower output is currently multiplied by {2}.</description>
+    <description>An unending chill is overtaking the planet. Global surface temperatures, daylight, and conventional power output will steadily decline as biomes freeze over.\n\n{0}</description>
     <conditionClass>LastAutumn.GameCondition_IceAge</conditionClass>
     <natural>false</natural>
   </GameConditionDef>

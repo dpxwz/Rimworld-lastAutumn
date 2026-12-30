@@ -1641,6 +1641,9 @@ public sealed partial class LastAutumnRebelIntel
         packets.RemoveAll(p => !p.Captured && p.Remaining <= 0);
         TickDecoderVaultQuest(now);
 
+        // Keep expiry and quest bookkeeping running while reception is offline.
+        if (LastAutumnCampaign.RebelsAreHostile) return;
+
         // Deliver pending CH-05 gardening bait signal (allowed to queue up to 3 live signals).
         if (pendingBaitTick > 0 && now >= pendingBaitTick)
         {

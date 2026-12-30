@@ -12,10 +12,33 @@ public sealed class GameCondition_IceAge : GameCondition
     internal static bool IsActiveOn(Map map) =>
         map?.gameConditionManager?.GetActiveCondition<GameCondition_IceAge>()?.CanApplyOnMap(map) == true;
 
-    public override string Description => base.Description.Formatted(
-        ((float)Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset).ToStringTemperatureOffset("F0"),
-        IceAgeClimate.SkyGlowMultiplier.ToStringPercent("F1"),
-        IceAgeClimate.PowerOutputMultiplier.ToStringPercent("F1"));
+    // The condition is global, but only a local probe can supply readings.
+    public override string Description => base.Description.Formatted(new WeatherReadings(Find.CurrentMap).Summary);
+}
+
+internal readonly struct WeatherReadings
+{
+    internal readonly bool Available;
+    internal readonly string TemperatureOffset;
+    internal readonly string SkyLightLoss;
+    internal readonly string PowerLoss;
+
+    internal WeatherReadings(Map map)
+    {
+        Available = CompWeatherProbe.HasPoweredProbe(map);
+        if (!Available)
+            return;
+
+        bool active = GameCondition_IceAge.IsActiveOn(map);
+        TemperatureOffset = (active ? Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset : 0f)
+            .ToStringTemperatureOffset("F0");
+        SkyLightLoss = (active ? 1f - IceAgeClimate.SkyGlowMultiplier : 0f).ToStringPercent("F1");
+        PowerLoss = (active ? 1f - IceAgeClimate.PowerOutputMultiplier : 0f).ToStringPercent("F1");
+    }
+
+    internal string Summary => Available
+        ? "LastAutumn_WeatherReadings".Translate(TemperatureOffset, SkyLightLoss, PowerLoss)
+        : "LastAutumn_WeatherProbeRequired".Translate();
 }
 
 [StaticConstructorOnStartup]

@@ -256,9 +256,14 @@
   <LastAutumn_RequiresNonHostileKingdom>Requires non-hostile relations with the Ratkin Kingdom</LastAutumn_RequiresNonHostileKingdom>
   <LastAutumn_RequiresAllyKingdom>Requires alliance with the Ratkin Kingdom</LastAutumn_RequiresAllyKingdom>
   <LastAutumn_KingdomRadioTitle>Ratkin Kingdom communications</LastAutumn_KingdomRadioTitle>
-  <LastAutumn_KingdomRadioStatus>Current temperature change: {0}\nCurrent sky light loss: {1}\nCurrent Ratkin Kingdom goodwill: {2}\nCurrent Kingdom contribution: {3}\nCurrent concealment: {4}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_KingdomRadioHostileDisconnected>The Ratkin Kingdom refuses contact. Press Esc or click the X to close this window.</LastAutumn_KingdomRadioHostileDisconnected>
+  <LastAutumn_KingdomRadioStatus>{0}\nCurrent Ratkin Kingdom goodwill: {1}\nCurrent Kingdom contribution: {2}\nCurrent concealment: {3}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_WeatherReadings>Current temperature change: {0}\nDaylight loss: {1}\nPower output loss: {2}</LastAutumn_WeatherReadings>
+  <LastAutumn_WeatherProbeRequired>A powered weather probe on this map is required to measure cooling, daylight loss and power output loss.</LastAutumn_WeatherProbeRequired>
+  <LastAutumn_RadioTelemetryNoProbe>WEATHER DATA UNAVAILABLE</LastAutumn_RadioTelemetryNoProbe>
   <LastAutumn_RadioTelemetryTemp>TEMP {0}</LastAutumn_RadioTelemetryTemp>
   <LastAutumn_RadioTelemetryLight>LIGHT -{0}</LastAutumn_RadioTelemetryLight>
+  <LastAutumn_RadioTelemetryPower>POWER -{0}</LastAutumn_RadioTelemetryPower>
   <LastAutumn_RadioTelemetryGoodwill>GOODWILL {0}</LastAutumn_RadioTelemetryGoodwill>
   <LastAutumn_RadioTelemetryContribution>CONTRIB {0}</LastAutumn_RadioTelemetryContribution>
   <LastAutumn_RadioTelemetryConcealment>CONCEAL {0}</LastAutumn_RadioTelemetryConcealment>
@@ -531,7 +536,7 @@
   <LastAutumn_RebelRadioOpen>Contact the Rebel Army</LastAutumn_RebelRadioOpen>
   <LastAutumn_RebelRadioOpenDesc>Open Ratkin Rebel Army communications.</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
-  <LastAutumn_RebelRadioHostileDisconnected>Unable to establish communications.</LastAutumn_RebelRadioHostileDisconnected>
+  <LastAutumn_RebelRadioHostileDisconnected>The rebels refuse contact. Signal monitoring is suspended. Press Esc or click the X to close this window.</LastAutumn_RebelRadioHostileDisconnected>
   <LastAutumn_RebelRadioAcceptQuest>Accept a quest</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>...Hold on, checking.</LastAutumn_RebelRadioQueryingQuests>
   <LastAutumn_RebelRadioNoQuest>...Nothing worthwhile on the board right now.</LastAutumn_RebelRadioNoQuest>

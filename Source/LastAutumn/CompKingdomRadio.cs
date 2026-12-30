@@ -40,8 +40,6 @@ public sealed class CompKingdomRadio : ThingComp
             alsoClickIfOtherInGroupClicked = false,
             action = OpenComms
         };
-        if (LastAutumnCampaign.KingdomIsHostile || KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
-            command.Disable("LastAutumn_RequiresNonHostileKingdom".Translate());
         yield return command;
     }
 
@@ -52,7 +50,7 @@ public sealed class CompKingdomRadio : ThingComp
 
     internal void OpenComms()
     {
-        if (!parent.Spawned || !CheckCanContactKingdom())
+        if (!parent.Spawned)
             return;
 
         Find.WindowStack.Add(new Dialog_KingdomRadio(this));
@@ -60,23 +58,20 @@ public sealed class CompKingdomRadio : ThingComp
 
     internal readonly struct KingdomRadioTelemetry
     {
-        public readonly float TemperatureOffset;
-        public readonly float SkyLightLoss;
+        public readonly WeatherReadings Weather;
         public readonly int? Goodwill;
         public readonly int Contribution;
         public readonly bool ConcealmentEnabled;
         public readonly float Concealment;
 
         public KingdomRadioTelemetry(
-            float temperatureOffset,
-            float skyLightLoss,
+            WeatherReadings weather,
             int? goodwill,
             int contribution,
             bool concealmentEnabled,
             float concealment)
         {
-            TemperatureOffset = temperatureOffset;
-            SkyLightLoss = skyLightLoss;
+            Weather = weather;
             Goodwill = goodwill;
             Contribution = contribution;
             ConcealmentEnabled = concealmentEnabled;
@@ -86,25 +81,20 @@ public sealed class CompKingdomRadio : ThingComp
 
     internal static KingdomRadioTelemetry CollectTelemetry(Map map)
     {
-        bool iceAgeActive = GameCondition_IceAge.IsActiveOn(map);
-        float temperatureOffset = iceAgeActive ? Current.Game.GetComponent<IceAgeClimate>().TemperatureOffset : 0f;
-        float skyLightLoss = iceAgeActive ? 1f - IceAgeClimate.SkyGlowMultiplier : 0f;
         Faction kingdom = LastAutumnCampaign.FindKingdom();
         LastAutumnCampaign campaign = Current.Game.GetComponent<LastAutumnCampaign>();
         LastAutumnConcealment concealment = Current.Game.GetComponent<LastAutumnConcealment>();
 
         return new KingdomRadioTelemetry(
-            temperatureOffset,
-            skyLightLoss,
+            new WeatherReadings(map),
             kingdom?.PlayerGoodwill,
             campaign?.KingdomContribution ?? 0,
             concealment?.Enabled == true,
             concealment?.Concealment ?? 0f);
     }
 
-    internal static string BuildStatusText(Map map)
+    internal static string BuildStatusText(KingdomRadioTelemetry telemetry)
     {
-        KingdomRadioTelemetry telemetry = CollectTelemetry(map);
         string goodwill = telemetry.Goodwill.HasValue
             ? telemetry.Goodwill.Value.ToString()
             : (string)"LastAutumn_KingdomRadioGoodwillUnavailable".Translate();
@@ -113,8 +103,7 @@ public sealed class CompKingdomRadio : ThingComp
             : "-";
 
         return "LastAutumn_KingdomRadioStatus".Translate(
-            telemetry.TemperatureOffset.ToStringTemperatureOffset("F0"),
-            telemetry.SkyLightLoss.ToStringPercent("F1"),
+            telemetry.Weather.Summary,
             goodwill,
             telemetry.Contribution,
             concealmentText);
@@ -386,9 +375,12 @@ public sealed class CompKingdomRadio : ThingComp
         return true;
     }
 
+    internal static bool CanContactKingdom =>
+        !LastAutumnCampaign.KingdomIsHostile && !KingdomGoodwillPenalties.AreAllContributionExchangesBlocked;
+
     internal static bool CheckCanContactKingdom()
     {
-        if (!LastAutumnCampaign.KingdomIsHostile && !KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
+        if (CanContactKingdom)
             return true;
 
         Messages.Message("LastAutumn_RequiresNonHostileKingdom".Translate(),

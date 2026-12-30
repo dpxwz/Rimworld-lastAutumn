@@ -178,7 +178,8 @@ public sealed class Dialog_RebelRadio : Window
         soundAppear = SoundDefOf.CommsWindow_Open;
         soundClose = SoundDefOf.CommsWindow_Close;
 
-        boot = RadioBoot.Begin(rebel: true);
+        if (!LastAutumnCampaign.RebelsAreHostile)
+            boot = RadioBoot.Begin(rebel: true);
         lastRevealUpdateTime = Time.realtimeSinceStartup;
         PrintInitialContent();
     }
@@ -668,10 +669,10 @@ public sealed class Dialog_RebelRadio : Window
         const float gap = 10f;
         float buttonWidth = (rect.width - gap * (totalButtons - 1)) / totalButtons;
         Text.Font = GameFont.Small;
+        bool connected = !LastAutumnCampaign.RebelsAreHostile;
 
         Rect acceptQuestRect = new Rect(rect.x, rect.y, buttonWidth, rect.height);
-        if (Widgets.ButtonText(acceptQuestRect, "LastAutumn_RebelRadioAcceptQuest".Translate()) &&
-            !LastAutumnCampaign.RebelsAreHostile)
+        if (RadioTerminalHelper.BottomButton(acceptQuestRect, "LastAutumn_RebelRadioAcceptQuest".Translate(), connected))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
             if (deferredAction == null)
@@ -679,8 +680,10 @@ public sealed class Dialog_RebelRadio : Window
         }
 
         Rect interceptRect = new Rect(rect.x + (buttonWidth + gap), rect.y, buttonWidth, rect.height);
-        if (Widgets.ButtonText(interceptRect, "LastAutumn_RebelRadioInterceptKingdom".Translate().ToString() + $" ({Current.Game.GetComponent<LastAutumnRebelIntel>().Count(0)})") &&
-            !LastAutumnCampaign.RebelsAreHostile)
+        string interceptLabel = "LastAutumn_RebelRadioInterceptKingdom".Translate();
+        if (connected)
+            interceptLabel += $" ({Current.Game.GetComponent<LastAutumnRebelIntel>().Count(0)})";
+        if (RadioTerminalHelper.BottomButton(interceptRect, interceptLabel, connected))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
             if (deferredAction == null)
@@ -688,8 +691,7 @@ public sealed class Dialog_RebelRadio : Window
         }
 
         Rect intelAnalysisRect = new Rect(rect.x + 2 * (buttonWidth + gap), rect.y, buttonWidth, rect.height);
-        if (Widgets.ButtonText(intelAnalysisRect, "LastAutumn_RebelRadioIntelAnalysis".Translate()) &&
-            !LastAutumnCampaign.RebelsAreHostile)
+        if (RadioTerminalHelper.BottomButton(intelAnalysisRect, "LastAutumn_RebelRadioIntelAnalysis".Translate(), connected))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
             if (deferredAction == null)
@@ -701,7 +703,7 @@ public sealed class Dialog_RebelRadio : Window
             rect.y,
             buttonWidth,
             rect.height);
-        if (Widgets.ButtonText(closeRect, "LastAutumn_KingdomRadioEnd".Translate()))
+        if (RadioTerminalHelper.BottomButton(closeRect, "LastAutumn_KingdomRadioEnd".Translate(), connected))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
             Close();

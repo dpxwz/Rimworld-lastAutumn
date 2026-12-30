@@ -106,7 +106,7 @@ public sealed class Dialog_KingdomRadio : Window
     private readonly CompKingdomRadio radioComp;
     private readonly Map map;
     private readonly List<TerminalEntry> entries = new List<TerminalEntry>();
-    private readonly List<RadioTelemetryItem> telemetryScratch = new List<RadioTelemetryItem>(5);
+    private readonly List<RadioTelemetryItem> telemetryScratch = new List<RadioTelemetryItem>(6);
 
     private Vector2 scrollPosition;
     private bool scrollToBottomPending;
@@ -134,7 +134,8 @@ public sealed class Dialog_KingdomRadio : Window
         soundAppear = SoundDefOf.CommsWindow_Open;
         soundClose = SoundDefOf.CommsWindow_Close;
 
-        boot = RadioBoot.Begin(rebel: false);
+        if (CompKingdomRadio.CanContactKingdom)
+            boot = RadioBoot.Begin(rebel: false);
         lastRevealUpdateTime = Time.realtimeSinceStartup;
         PrintInitialStatus();
     }
@@ -146,8 +147,7 @@ public sealed class Dialog_KingdomRadio : Window
     public override void DoWindowContents(Rect inRect)
     {
         LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
-        if (campaign == null || radioComp?.parent == null || !radioComp.parent.Spawned ||
-            LastAutumnCampaign.KingdomIsHostile || KingdomGoodwillPenalties.AreAllContributionExchangesBlocked)
+        if (campaign == null || radioComp?.parent == null || !radioComp.parent.Spawned)
         {
             Close();
             return;
@@ -251,13 +251,21 @@ public sealed class Dialog_KingdomRadio : Window
         CompKingdomRadio.KingdomRadioTelemetry telemetry = CompKingdomRadio.CollectTelemetry(map);
         telemetryScratch.Clear();
 
-        telemetryScratch.Add(new RadioTelemetryItem(
-            "LastAutumn_RadioTelemetryTemp".Translate(telemetry.TemperatureOffset.ToStringTemperatureOffset("F0")),
-            TextNormalColor));
-
-        telemetryScratch.Add(new RadioTelemetryItem(
-            "LastAutumn_RadioTelemetryLight".Translate(telemetry.SkyLightLoss.ToStringPercent("F1")),
-            TextNormalColor));
+        WeatherReadings weather = telemetry.Weather;
+        if (weather.Available)
+        {
+            telemetryScratch.Add(new RadioTelemetryItem(
+                "LastAutumn_RadioTelemetryTemp".Translate(weather.TemperatureOffset), TextNormalColor));
+            telemetryScratch.Add(new RadioTelemetryItem(
+                "LastAutumn_RadioTelemetryLight".Translate(weather.SkyLightLoss), TextNormalColor));
+            telemetryScratch.Add(new RadioTelemetryItem(
+                "LastAutumn_RadioTelemetryPower".Translate(weather.PowerLoss), TextNormalColor));
+        }
+        else
+        {
+            telemetryScratch.Add(new RadioTelemetryItem(
+                "LastAutumn_RadioTelemetryNoProbe".Translate(), TextWarningColor));
+        }
 
         string goodwillValue = telemetry.Goodwill.HasValue
             ? (telemetry.Goodwill.Value > 0 ? "+" + telemetry.Goodwill.Value : telemetry.Goodwill.Value.ToString())
@@ -290,7 +298,7 @@ public sealed class Dialog_KingdomRadio : Window
             "LastAutumn_RadioTelemetryConcealment".Translate(concealValue),
             concealColor));
 
-        RadioTerminalHelper.DrawTelemetryStrip(stripRect, telemetryScratch, CompKingdomRadio.BuildStatusText(map));
+        RadioTerminalHelper.DrawTelemetryStrip(stripRect, telemetryScratch, CompKingdomRadio.BuildStatusText(telemetry));
     }
 
     private Action DrawTerminal(Rect outerRect)
@@ -482,7 +490,8 @@ public sealed class Dialog_KingdomRadio : Window
     private void ExecuteOption(TerminalEntry clickedEntry, int expectedGroup)
     {
         // Strict guard: only the latest active printed option group can ever fire, and at most once.
-        if (clickedEntry == null || expectedGroup == 0 || activeOptionGroupId != expectedGroup ||
+        if (!CompKingdomRadio.CanContactKingdom || clickedEntry == null ||
+            expectedGroup == 0 || activeOptionGroupId != expectedGroup ||
             clickedEntry.GroupId != expectedGroup || !clickedEntry.DisabledReason.NullOrEmpty())
         {
             return;
@@ -492,12 +501,6 @@ public sealed class Dialog_KingdomRadio : Window
         clickedEntry.WasChosen = true;
         activeOptionGroupId = 0;
         SoundDefOf.Click.PlayOneShotOnCamera();
-
-        if (!CompKingdomRadio.CheckCanContactKingdom())
-        {
-            Close();
-            return;
-        }
 
         AddTx(clickedEntry.Text);
         clickedEntry.OnClick?.Invoke();
@@ -564,6 +567,7 @@ public sealed class Dialog_KingdomRadio : Window
         const float gap = 10f;
         float buttonWidth = (rect.width - gap * (buttons.Count - 1)) / buttons.Count;
         Text.Font = GameFont.Small;
+        bool connected = CompKingdomRadio.CanContactKingdom;
 
         for (int i = 0; i < buttons.Count; i++)
         {
@@ -574,8 +578,10 @@ public sealed class Dialog_KingdomRadio : Window
             if (disabled)
                 GUI.color = ButtonDisabledColor;
 
-            bool clicked = Widgets.ButtonText(btnRect, spec.Label);
+            bool clicked = RadioTerminalHelper.BottomButton(btnRect, spec.Label, connected);
             GUI.color = Color.white;
+            if (!connected)
+                continue;
 
             if (spec.IsUrgent && !disabled)
             {
@@ -623,6 +629,12 @@ public sealed class Dialog_KingdomRadio : Window
 
         if (entries.Count > 0)
             AddSeparator();
+
+        if (!CompKingdomRadio.CanContactKingdom)
+        {
+            AddSystem("LastAutumn_KingdomRadioHostileDisconnected".Translate(), TextTone.Error);
+            return;
+        }
 
         LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
         PendingKingdomSpecialComms specialComms = campaign?.GetOrScheduleActiveSpecialComms();

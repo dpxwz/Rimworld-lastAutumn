@@ -95,6 +95,23 @@ internal static class RadioTerminalHelper
         return indexPrefix + text;
     }
 
+    public static bool BottomButton(Rect rect, string label, bool connected)
+    {
+        if (connected)
+            return Widgets.ButtonText(rect, label);
+
+        // ButtonText still plays hover sounds and draws pressed states when inactive.
+        Color color = GUI.color;
+        TextAnchor anchor = Text.Anchor;
+        GUI.color = new Color(0.62f, 0.62f, 0.62f);
+        Widgets.DrawAtlas(rect, Widgets.ButtonBGAtlas);
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Widgets.Label(rect, label);
+        Text.Anchor = anchor;
+        GUI.color = color;
+        return false;
+    }
+
     public static void DrawTelemetryStrip(Rect stripRect, IReadOnlyList<RadioTelemetryItem> items, string tooltip = null)
     {
         Widgets.DrawBoxSolid(stripRect, TelemetryBgColor);

@@ -40,6 +40,18 @@ public sealed class CompWeatherProbe : ThingComp
     public bool IsOperating => IsPowered && !LastAutumnCampaign.KingdomIsHostile;
     public bool IsDrainingConcealment => IsOperating && mode == WeatherProbeMode.High;
 
+    internal static bool HasPoweredProbe(Map map)
+    {
+        ThingDef def = LastAutumnDefs.LastAutumn_WeatherProbe;
+        if (map == null || def == null)
+            return false;
+
+        foreach (Building building in map.listerBuildings.allBuildingsColonist)
+            if (building.def == def && building.TryGetComp<CompWeatherProbe>()?.IsPowered == true)
+                return true;
+        return false;
+    }
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
@@ -309,19 +321,15 @@ public sealed class QuestPart_WeatherDetection : QuestPartActivable
 
     private void TryComplete()
     {
-        if (quest.State != QuestState.Ongoing || LastAutumnDefs.LastAutumn_WeatherProbe == null)
+        if (quest.State != QuestState.Ongoing)
             return;
 
         foreach (Map map in Find.Maps)
         {
-            foreach (Building building in map.listerBuildings.AllBuildingsColonistOfDef(LastAutumnDefs.LastAutumn_WeatherProbe))
-            {
-                if (building.TryGetComp<CompWeatherProbe>()?.IsPowered == true)
-                {
-                    quest.End(QuestEndOutcome.Success, sendLetter: true, playSound: true);
-                    return;
-                }
-            }
+            if (!CompWeatherProbe.HasPoweredProbe(map))
+                continue;
+            quest.End(QuestEndOutcome.Success, sendLetter: true, playSound: true);
+            return;
         }
     }
 

@@ -256,9 +256,14 @@
   <LastAutumn_RequiresNonHostileKingdom>需与鼠族王国非敌对</LastAutumn_RequiresNonHostileKingdom>
   <LastAutumn_RequiresAllyKingdom>需与鼠族王国为盟友</LastAutumn_RequiresAllyKingdom>
   <LastAutumn_KingdomRadioTitle>鼠族王国通讯</LastAutumn_KingdomRadioTitle>
-  <LastAutumn_KingdomRadioStatus>当前降温：{0}\n当前亮度折损：{1}\n当前鼠族王国好感度：{2}\n当前王国贡献：{3}\n当前隐蔽值：{4}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_KingdomRadioHostileDisconnected>鼠族王国拒绝通讯。可按 Esc 或点击右上角关闭窗口。</LastAutumn_KingdomRadioHostileDisconnected>
+  <LastAutumn_KingdomRadioStatus>{0}\n当前鼠族王国好感度：{1}\n当前王国贡献：{2}\n当前隐蔽值：{3}</LastAutumn_KingdomRadioStatus>
+  <LastAutumn_WeatherReadings>当前气温变化：{0}\n天光折损：{1}\n发电量折损：{2}</LastAutumn_WeatherReadings>
+  <LastAutumn_WeatherProbeRequired>当前地图上没有通电的气象探测仪，无法查询降温、天光折损和发电量折损。</LastAutumn_WeatherProbeRequired>
+  <LastAutumn_RadioTelemetryNoProbe>气象数据不可用</LastAutumn_RadioTelemetryNoProbe>
   <LastAutumn_RadioTelemetryTemp>降温 {0}</LastAutumn_RadioTelemetryTemp>
-  <LastAutumn_RadioTelemetryLight>光照 -{0}</LastAutumn_RadioTelemetryLight>
+  <LastAutumn_RadioTelemetryLight>天光 -{0}</LastAutumn_RadioTelemetryLight>
+  <LastAutumn_RadioTelemetryPower>发电 -{0}</LastAutumn_RadioTelemetryPower>
   <LastAutumn_RadioTelemetryGoodwill>好感 {0}</LastAutumn_RadioTelemetryGoodwill>
   <LastAutumn_RadioTelemetryContribution>贡献 {0}</LastAutumn_RadioTelemetryContribution>
   <LastAutumn_RadioTelemetryConcealment>隐蔽 {0}</LastAutumn_RadioTelemetryConcealment>
@@ -531,7 +536,7 @@
   <LastAutumn_RebelRadioOpen>联系起义军</LastAutumn_RebelRadioOpen>
   <LastAutumn_RebelRadioOpenDesc>打开鼠族起义军通讯界面。</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>起义军通讯</LastAutumn_RebelRadioTitle>
-  <LastAutumn_RebelRadioHostileDisconnected>通讯无法接通</LastAutumn_RebelRadioHostileDisconnected>
+  <LastAutumn_RebelRadioHostileDisconnected>起义军拒绝通讯，信号监听已暂停。可按 Esc 或点击右上角关闭窗口。</LastAutumn_RebelRadioHostileDisconnected>
   <LastAutumn_RebelRadioAcceptQuest>领取任务</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>……稍等，查询中</LastAutumn_RebelRadioQueryingQuests>
   <LastAutumn_RebelRadioNoQuest>……目前没有什么有价值的任务</LastAutumn_RebelRadioNoQuest>
