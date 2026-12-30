@@ -5,6 +5,7 @@ namespace LastAutumn;
 public enum RebelSpecialCommsKind
 {
     None = 0,
+    // Archived queued comms (enum values preserved for save compatibility).
     IntroRebelRadio = 1,
     GhostParcelIntact = 2,
     GhostParcelOpened = 3,
@@ -18,6 +19,9 @@ public enum RebelSpecialCommsKind
 public sealed class PendingRebelSpecialComms : IExposable
 {
     public const string StartNodeId = "start";
+
+    internal static bool IsActiveKind(RebelSpecialCommsKind kind) =>
+        kind == RebelSpecialCommsKind.WhoIsTheMoleAlert;
 
     private RebelSpecialCommsKind kind;
     private string resumeNodeId = StartNodeId;

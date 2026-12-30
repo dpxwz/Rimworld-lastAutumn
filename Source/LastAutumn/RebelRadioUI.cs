@@ -42,17 +42,6 @@ public sealed class Dialog_RebelRadio : Window
         public Action OnRevealComplete;
     }
 
-    private static readonly string[] IntroRebelRadioLineKeys =
-    {
-        "LastAutumn_RebelSpecialComms_Intro_Line1",
-        "LastAutumn_RebelSpecialComms_Intro_Line2",
-        "LastAutumn_RebelSpecialComms_Intro_Line3",
-        "LastAutumn_RebelSpecialComms_Intro_Line4",
-        "LastAutumn_RebelSpecialComms_Intro_Line5",
-        "LastAutumn_RebelSpecialComms_Intro_Line6",
-        "LastAutumn_RebelSpecialComms_Intro_Line7"
-    };
-
     private static readonly string[] GhostParcelOfferLineKeys =
     {
         "LastAutumn_GhostParcel_Offer_Line1",
@@ -77,35 +66,6 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_GhostParcel_Decline_Line2"
     };
 
-    private static readonly string[] GhostParcelIntactLineKeys =
-    {
-        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1",
-        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2",
-        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line3",
-        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line4",
-        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line5",
-        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line6",
-        "LastAutumn_RebelSpecialComms_GhostParcelIntact_Line7"
-    };
-
-    private static readonly string[] GhostParcelOpenedLineKeys =
-    {
-        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line1",
-        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line2",
-        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line3",
-        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line4",
-        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line5",
-        "LastAutumn_RebelSpecialComms_GhostParcelOpened_Line6"
-    };
-
-    private static readonly string[] GhostParcelIncompleteLineKeys =
-    {
-        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line1",
-        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line2",
-        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line3",
-        "LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4"
-    };
-
     private static readonly string[] WhoIsTheMoleAlertLineKeys =
     {
         "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line1",
@@ -114,33 +74,6 @@ public sealed class Dialog_RebelRadio : Window
         "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line4",
         "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line5",
         "LastAutumn_RebelSpecialComms_WhoIsTheMole_Line6"
-    };
-
-    private static readonly string[] GrayAccompliceSucceededLineKeys =
-    {
-        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line1",
-        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line2",
-        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line3",
-        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line4",
-        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line5",
-        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line6",
-        "LastAutumn_RebelSpecialComms_GrayAccompliceSucceeded_Line7"
-    };
-
-    private static readonly string[] WhoIsTheMoleSuccessLineKeys =
-    {
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line1",
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line2",
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line3",
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleSuccess_Line4"
-    };
-
-    private static readonly string[] WhoIsTheMoleFailedLineKeys =
-    {
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line1",
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line2",
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line3",
-        "LastAutumn_RebelSpecialComms_WhoIsTheMoleFailed_Line4"
     };
 
     private static readonly string[] BlindSpotRelayOfferLineKeys =
@@ -266,7 +199,7 @@ public sealed class Dialog_RebelRadio : Window
             return;
         }
 
-        AddRx("LastAutumn_RebelRadioGreetingPlaceholder".Translate(), TextTone.Prompt);
+        AddRx("LastAutumn_RadioGreetingConnected".Translate(), TextTone.Prompt);
         AppendProject144Options(campaign);
     }
 
@@ -278,22 +211,6 @@ public sealed class Dialog_RebelRadio : Window
         Action afterComms = () => AppendProject144Options(campaign);
         switch (comms.Kind)
         {
-            case RebelSpecialCommsKind.IntroRebelRadio:
-                AddResumableCommsLines(campaign, comms, IntroRebelRadioLineKeys, TextTone.Normal, afterComms);
-                break;
-
-            case RebelSpecialCommsKind.GhostParcelIntact:
-                AddResumableCommsLines(campaign, comms, GhostParcelIntactLineKeys, TextTone.Normal, afterComms);
-                break;
-
-            case RebelSpecialCommsKind.GhostParcelOpened:
-                AddResumableCommsLines(campaign, comms, GhostParcelOpenedLineKeys, TextTone.Normal, afterComms);
-                break;
-
-            case RebelSpecialCommsKind.GhostParcelIncomplete:
-                AddResumableCommsLines(campaign, comms, GhostParcelIncompleteLineKeys, TextTone.Normal, afterComms);
-                break;
-
             case RebelSpecialCommsKind.WhoIsTheMoleAlert:
                 AddResumableCommsLines(campaign, comms, WhoIsTheMoleAlertLineKeys, TextTone.Normal, () =>
                 {
@@ -303,16 +220,10 @@ public sealed class Dialog_RebelRadio : Window
                 });
                 break;
 
-            case RebelSpecialCommsKind.GrayAccompliceSucceeded:
-                AddResumableCommsLines(campaign, comms, GrayAccompliceSucceededLineKeys, TextTone.Normal, afterComms);
-                break;
-
-            case RebelSpecialCommsKind.WhoIsTheMoleSuccess:
-                AddResumableCommsLines(campaign, comms, WhoIsTheMoleSuccessLineKeys, TextTone.Normal, afterComms);
-                break;
-
-            case RebelSpecialCommsKind.WhoIsTheMoleFailed:
-                AddResumableCommsLines(campaign, comms, WhoIsTheMoleFailedLineKeys, TextTone.Normal, afterComms);
+            default:
+                campaign?.CompleteRebelSpecialComms(comms);
+                AddRx("LastAutumn_RadioGreetingConnected".Translate(), TextTone.Prompt);
+                afterComms();
                 break;
         }
     }

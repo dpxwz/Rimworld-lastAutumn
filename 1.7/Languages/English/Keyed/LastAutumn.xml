@@ -266,12 +266,7 @@
   <LastAutumn_RebelTelemetryLinkLost>LINK LOST</LastAutumn_RebelTelemetryLinkLost>
   <LastAutumn_RebelTelemetryChannel>CHANNEL HOP-ENC</LastAutumn_RebelTelemetryChannel>
   <LastAutumn_RebelTelemetrySweepClear>OVERSIGHT CLEAR</LastAutumn_RebelTelemetrySweepClear>
-  <LastAutumn_KingdomRadioGreeting1>...Connection established. Go ahead.</LastAutumn_KingdomRadioGreeting1>
-  <LastAutumn_KingdomRadioGreeting2>...Connection established. How is progress?</LastAutumn_KingdomRadioGreeting2>
-  <LastAutumn_KingdomRadioGreeting3>...Connection established.</LastAutumn_KingdomRadioGreeting3>
-  <LastAutumn_KingdomRadioGreeting4>...Connection established. How does the nutrient paste taste?</LastAutumn_KingdomRadioGreeting4>
-  <LastAutumn_KingdomRadioGreeting5>...Connection established. Hazelnut on the line.</LastAutumn_KingdomRadioGreeting5>
-  <LastAutumn_KingdomRadioGreeting6>...Connection established... sorry, just woke up.</LastAutumn_KingdomRadioGreeting6>
+  <LastAutumn_RadioGreetingConnected>Connection established.</LastAutumn_RadioGreetingConnected>
   <LastAutumn_KingdomRadioGoodwillUnavailable>Ratkin Kingdom not found</LastAutumn_KingdomRadioGoodwillUnavailable>
   <LastAutumn_KingdomRadioExchangeSupplies>Exchange supplies</LastAutumn_KingdomRadioExchangeSupplies>
   <LastAutumn_KingdomRadioExchangeBalance>Kingdom contribution available: {0}</LastAutumn_KingdomRadioExchangeBalance>
@@ -494,91 +489,6 @@
   <LastAutumn_DeserterSearchersLeaving>Having failed to find {0}, the Provost Corps has ended its search and is leaving.</LastAutumn_DeserterSearchersLeaving>
   <LastAutumn_DeserterSpotted>{0} spotted {1}. The Provost Corps is moving in to subdue and take {1} away.</LastAutumn_DeserterSpotted>
   <LastAutumn_DeserterKidnapped>The Provost Corps captured {0} and carried them away.</LastAutumn_DeserterKidnapped>
-  <LastAutumn_SpecialComms_SubjectMale>he</LastAutumn_SpecialComms_SubjectMale>
-  <LastAutumn_SpecialComms_SubjectFemale>she</LastAutumn_SpecialComms_SubjectFemale>
-  <LastAutumn_SpecialComms_SubjectMaleCap>He</LastAutumn_SpecialComms_SubjectMaleCap>
-  <LastAutumn_SpecialComms_SubjectFemaleCap>She</LastAutumn_SpecialComms_SubjectFemaleCap>
-  <LastAutumn_SpecialComms_ObjectiveMale>him</LastAutumn_SpecialComms_ObjectiveMale>
-  <LastAutumn_SpecialComms_ObjectiveFemale>her</LastAutumn_SpecialComms_ObjectiveFemale>
-  <LastAutumn_SpecialComms_StaticInterference>!@#$%...&amp;*</LastAutumn_SpecialComms_StaticInterference>
-  <LastAutumn_SpecialComms_DeserterCompleted_Intro1>You've heard about Project 144, haven't you? The Provost Corps turned the place upside down, and the only one they couldn't find was {0}.</LastAutumn_SpecialComms_DeserterCompleted_Intro1>
-  <LastAutumn_SpecialComms_DeserterCompleted_Intro2>The Provost Corps is already preparing to close the case as missing—nothing to do if they can't find a trace.</LastAutumn_SpecialComms_DeserterCompleted_Intro2>
-  <LastAutumn_SpecialComms_DeserterCompleted_Intro3>Per procedure, I have to double-check with you one more time.</LastAutumn_SpecialComms_DeserterCompleted_Intro3>
-  <LastAutumn_SpecialComms_DeserterCompleted_Intro4>Is the fugitive {0} at Colony 143?</LastAutumn_SpecialComms_DeserterCompleted_Intro4>
-  <LastAutumn_SpecialComms_DeserterCompleted_Intro5>Don't do anything stupid. &lt;i&gt;They're listening.&lt;/i&gt;</LastAutumn_SpecialComms_DeserterCompleted_Intro5>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt1>The Provost Corps already searched here. No.</LastAutumn_SpecialComms_DeserterCompleted_Opt1>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1>Copy that. "No such person found; consistent with Provost Corps inspection"—I'll file and submit it as such.</LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply1>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2>Less trouble for everyone that way.</LastAutumn_SpecialComms_DeserterCompleted_Opt1_Reply2>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2>{0} is at Colony 143. We took {1} in.</LastAutumn_SpecialComms_DeserterCompleted_Opt2>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1>Sorry, must've been electromagnetic interference—I &lt;b&gt;didn't catch a single word&lt;/b&gt; of that.</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply1>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2>Let me ask one more time: &lt;i&gt;Is the fugitive {0} at Colony 143?&lt;/i&gt;</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply2>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3>Whatever you say, I am required to report it truthfully to the Academy of Engineering.</LastAutumn_SpecialComms_DeserterCompleted_Opt2_Reply3>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2a>Must've been interference just now. We've never seen {0}.</LastAutumn_SpecialComms_DeserterCompleted_Opt2a>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b>Repeat: {0} is indeed at Colony 143. We took {1} in.</LastAutumn_SpecialComms_DeserterCompleted_Opt2b>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1>...</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply1>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2>So? You expect me to write a blatant violation straight onto the report and hand it upstairs?</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply2>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3>...</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply3>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4>I'm filing and submitting this as "No such person found; consistent with Provost Corps inspection."</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply4>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5>You'd better pray the Provost Corps never audits this transmission.</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply5>
-  <LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6>Otherwise you can wait to become the next Project 144.</LastAutumn_SpecialComms_DeserterCompleted_Opt2b_Reply6>
-  <LastAutumn_SpecialComms_DeserterFailed_Intro1>I received a report from the Provost Corps saying you sheltered a deserter from Project 144.</LastAutumn_SpecialComms_DeserterFailed_Intro1>
-  <LastAutumn_SpecialComms_DeserterFailed_Intro2>The higher-ups at the Academy of Engineering are asking why you took {0} in.</LastAutumn_SpecialComms_DeserterFailed_Intro2>
-  <LastAutumn_SpecialComms_DeserterFailed_Intro3>You do have a reason for openly defying orders, right? Even a made-up one will do.</LastAutumn_SpecialComms_DeserterFailed_Intro3>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt1>The site is short-handed—no reason to turn away skilled labor.</LastAutumn_SpecialComms_DeserterFailed_Opt1>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1>Copy that. "Tight schedule, labor shortage"—filing and submitting now.</LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply1>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2>Don't cross the capital again. You saw how Project 144 ended up.</LastAutumn_SpecialComms_DeserterFailed_Opt1_Reply2>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt2>{0} claimed to be a wanderer—we didn't know {1} was a fugitive.</LastAutumn_SpecialComms_DeserterFailed_Opt2>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1>{0} broadcast a distress call on a public radio channel. That excuse only fools people who don't read the attachments.</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply1>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2>I'll polish it into "Tight schedule, labor shortage" for the report. At least that way, if the higher-ups want someone to blame, they can blame their own resource allocation.</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply2>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3>Next time, think of a plausible excuse ahead of time.</LastAutumn_SpecialComms_DeserterFailed_Opt2_Reply3>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt3>Project 144 was massacred by the Provost Corps. We only saved an innocent survivor.</LastAutumn_SpecialComms_DeserterFailed_Opt3>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1>&lt;i&gt;Are you insane?!&lt;/i&gt; Don't say that on an Academy channel.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply1>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2>I was Project 144's liaison too. They really were... uh... assigned impossibly high quotas.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply2>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3>Insubordination was, in a sense—a foreseeable outcome.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply3>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4>Anyway, I'll polish this into "Tight schedule, labor shortage" for the report. At least that way, if the higher-ups want someone to blame, they can blame their own resource allocation.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply4>
-  <LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5>Think twice before you speak next time.</LastAutumn_SpecialComms_DeserterFailed_Opt3_Reply5>
-  <LastAutumn_SpecialComms_DeserterExpired_Intro1>A couple days ago, we intercepted a distress signal on a public band from a self-proclaimed "survivor" of Project 144.</LastAutumn_SpecialComms_DeserterExpired_Intro1>
-  <LastAutumn_SpecialComms_DeserterExpired_Intro2>Per procedure, I need to verify with you: Did Project 143 take that deserter in?</LastAutumn_SpecialComms_DeserterExpired_Intro2>
-  <LastAutumn_SpecialComms_DeserterExpired_Opt1>No, we ignored that transmission.</LastAutumn_SpecialComms_DeserterExpired_Opt1>
-  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1>Understood. Marking as "No contact, case closed."</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply1>
-  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>The Provost Corps has been tearing the area around Project 144 apart these past two days.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply2>
-  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>Good thing you said no, otherwise upstairs would have buried me in paperwork again.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply3>
-  <LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>As for {0}... probably froze to death. In this weather, there aren't any settlements near Project 144.</LastAutumn_SpecialComms_DeserterExpired_Opt1_Reply4>
-  <LastAutumn_SpecialComms_IntroHazelnut_Line1>Hello? Do you copy?</LastAutumn_SpecialComms_IntroHazelnut_Line1>
-  <LastAutumn_SpecialComms_IntroHazelnut_Line2>Looks like you do.</LastAutumn_SpecialComms_IntroHazelnut_Line2>
-  <LastAutumn_SpecialComms_IntroHazelnut_Line3>This is Communications Officer Hazelnut of Capital Relay Station 7. I handle daily comms and directive relays between Projects 140–149 and the capital—on duty 24 hours a day, so just ask if you need anything.</LastAutumn_SpecialComms_IntroHazelnut_Line3>
-  <LastAutumn_SpecialComms_IntroHazelnut_Line4>That said, I'm only the messenger. If the higher-ups turn a request down, don't blame me.</LastAutumn_SpecialComms_IntroHazelnut_Line4>
-  <LastAutumn_SpecialComms_IntroHazelnut_Line5>That is all. Over and out.</LastAutumn_SpecialComms_IntroHazelnut_Line5>
-  <LastAutumn_SpecialComms_IntroMetaHints_Intro1>Hey.</LastAutumn_SpecialComms_IntroMetaHints_Intro1>
-  <LastAutumn_SpecialComms_IntroMetaHints_Intro2>First time playing "The Last Autumn"?</LastAutumn_SpecialComms_IntroMetaHints_Intro2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Intro3>Want a few tips?</LastAutumn_SpecialComms_IntroMetaHints_Intro3>
-  <LastAutumn_SpecialComms_IntroMetaHints_Opt1>No thanks</LastAutumn_SpecialComms_IntroMetaHints_Opt1>
-  <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>Nice. I like someone with confidence.</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply1>
-  <LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>I'll be watching you.</LastAutumn_SpecialComms_IntroMetaHints_Opt1_Reply2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Opt2>Tell me more</LastAutumn_SpecialComms_IntroMetaHints_Opt2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail1>First, take a look at "Concealment" in the bottom-right corner.</LastAutumn_SpecialComms_IntroMetaHints_Detail1>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail2>Can't spot it? Go ahead and close the radio to check—I'll hold your place in our chat.</LastAutumn_SpecialComms_IntroMetaHints_Detail2>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail3>The harder your Energy Tower and Steam Hubs burn, the louder your heat signature—and the faster Concealment drops.</LastAutumn_SpecialComms_IntroMetaHints_Detail3>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail4>Unexpected events can affect how well hidden you stay, too.</LastAutumn_SpecialComms_IntroMetaHints_Detail4>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail5>Higher Concealment means lighter raids. Blow your cover completely, though, and raids hit twice as hard.</LastAutumn_SpecialComms_IntroMetaHints_Detail5>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail6>And yes, that stacks on top of your difficulty settings.</LastAutumn_SpecialComms_IntroMetaHints_Detail6>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail7>Oh, and the raid cap's been uncorked too—things are going to get lively later on.</LastAutumn_SpecialComms_IntroMetaHints_Detail7>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail8>Clever as you are, you're probably thinking: what if I never upgrade or turn on the Energy Tower and stay fully hidden forever?</LastAutumn_SpecialComms_IntroMetaHints_Detail8>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail9>Actually, yes.</LastAutumn_SpecialComms_IntroMetaHints_Detail9>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail10>Too bad the weather won't wait for you. See "Ice Age" in the bottom-right?</LastAutumn_SpecialComms_IntroMetaHints_Detail10>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail11>Temperature, sunlight, and ordinary power generation will keep dropping day by day.</LastAutumn_SpecialComms_IntroMetaHints_Detail11>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail12>And this deep freeze will keep getting worse for years.</LastAutumn_SpecialComms_IntroMetaHints_Detail12>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail13>Only steam generators can shrug off weather like this without losing output.</LastAutumn_SpecialComms_IntroMetaHints_Detail13>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail14>As for campfires, heaters, or whatever heating gadgets you brought from other mods...</LastAutumn_SpecialComms_IntroMetaHints_Detail14>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail15>they're all heavily weakened out here and won't come close to holding back the cold.</LastAutumn_SpecialComms_IntroMetaHints_Detail15>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail16>Refuse to upgrade the Energy Tower and you'll freeze solid sooner or later.</LastAutumn_SpecialComms_IntroMetaHints_Detail16>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail17>Of course, if you brought some wildly overpowered mod and still survive without touching the tower...</LastAutumn_SpecialComms_IntroMetaHints_Detail17>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail18>well, what can I say—you win this round.</LastAutumn_SpecialComms_IntroMetaHints_Detail18>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail19>By the way, every Energy Tower upgrade moves the story into the next Chapter.</LastAutumn_SpecialComms_IntroMetaHints_Detail19>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail20>New story beats, events, and quests rotate in as you go.</LastAutumn_SpecialComms_IntroMetaHints_Detail20>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail21>That's all for now.</LastAutumn_SpecialComms_IntroMetaHints_Detail21>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail22>Have fun.</LastAutumn_SpecialComms_IntroMetaHints_Detail22>
-  <LastAutumn_SpecialComms_IntroMetaHints_Detail23>I'll always be watching you.</LastAutumn_SpecialComms_IntroMetaHints_Detail23>
   <LastAutumn_SpecialComms_RebelContact_Intro1>Hey.</LastAutumn_SpecialComms_RebelContact_Intro1>
   <LastAutumn_SpecialComms_RebelContact_Intro2>Don't cut the transmission just yet.</LastAutumn_SpecialComms_RebelContact_Intro2>
   <LastAutumn_SpecialComms_RebelContact_Intro3>We're the Ratkin Rebel Army.</LastAutumn_SpecialComms_RebelContact_Intro3>
@@ -621,58 +531,11 @@
   <LastAutumn_RebelRadioOpen>Contact the Rebel Army</LastAutumn_RebelRadioOpen>
   <LastAutumn_RebelRadioOpenDesc>Open Ratkin Rebel Army communications.</LastAutumn_RebelRadioOpenDesc>
   <LastAutumn_RebelRadioTitle>Rebel Army communications</LastAutumn_RebelRadioTitle>
-  <LastAutumn_RebelRadioGreetingPlaceholder>...Encrypted channel established.</LastAutumn_RebelRadioGreetingPlaceholder>
   <LastAutumn_RebelRadioHostileDisconnected>Unable to establish communications.</LastAutumn_RebelRadioHostileDisconnected>
   <LastAutumn_RebelRadioAcceptQuest>Accept a quest</LastAutumn_RebelRadioAcceptQuest>
   <LastAutumn_RebelRadioQueryingQuests>...Hold on, checking.</LastAutumn_RebelRadioQueryingQuests>
   <LastAutumn_RebelRadioNoQuest>...Nothing worthwhile on the board right now.</LastAutumn_RebelRadioNoQuest>
   <LastAutumn_RebelRadioWipButton>In development</LastAutumn_RebelRadioWipButton>
-  <LastAutumn_RebelSpecialComms_Intro_Line1>Hello?</LastAutumn_RebelSpecialComms_Intro_Line1>
-  <LastAutumn_RebelSpecialComms_Intro_Line2>Mhm, looks like the package arrived safe and sound.</LastAutumn_RebelSpecialComms_Intro_Line2>
-  <LastAutumn_RebelSpecialComms_Intro_Line3>Contacting you through the Kingdom's radio isn't impossible, just way too much trouble.</LastAutumn_RebelSpecialComms_Intro_Line3>
-  <LastAutumn_RebelSpecialComms_Intro_Line4>Now that you've agreed to work with us, let's use this machine from here on out.</LastAutumn_RebelSpecialComms_Intro_Line4>
-  <LastAutumn_RebelSpecialComms_Intro_Line5>By the way, this thing runs on an encrypted link too.</LastAutumn_RebelSpecialComms_Intro_Line5>
-  <LastAutumn_RebelSpecialComms_Intro_Line6>Report it to the Provost Corps and they still won't catch a thing.</LastAutumn_RebelSpecialComms_Intro_Line6>
-  <LastAutumn_RebelSpecialComms_Intro_Line7>Well then, pleasure doing business with you~</LastAutumn_RebelSpecialComms_Intro_Line7>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line1>...By the way, considering how long we've been working together, let me give you the off-the-record rundown on those three departments.</LastAutumn_SpecialComms_RoyalHearingHints_Line1>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line2>The lords at the Interior Ministry don't actually know art—they only care how impressive the ledger looks. Material doesn't matter; as long as the sculptures are decent quality, packed up under a trade beacon, and hit the total value, they'll stamp the papers.</LastAutumn_SpecialComms_RoyalHearingHints_Line2>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line3>The Provost Corps is about the same. Anything decent that isn't biocoded will pass—no need to forge brand-new guns when salvaged weapons from raids work just as well.</LastAutumn_SpecialComms_RoyalHearingHints_Line3>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line4>The only real hazard is that "Overloaded Steam Hub" the Academy slipped into the terms. It burns triple the coal and likes to catch fire on its own—Project 148 burned down half a wooden warehouse during their test run.</LastAutumn_SpecialComms_RoyalHearingHints_Line4>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line5>Build it inside a separate stone-walled enclosure away from anything flammable before you fuel it. Still, don't panic if it blows—the Academy will shamelessly drop-pod you a fresh blueprint to run it again.</LastAutumn_SpecialComms_RoyalHearingHints_Line5>
-  <LastAutumn_SpecialComms_RoyalHearingHints_Line6>Everything I just said is strictly personal commentary from Relay Station 7. Don't put it on any official form.</LastAutumn_SpecialComms_RoyalHearingHints_Line6>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line1>The shuttle brought the engineer back to the capital safely. For once, the Academy of Engineering signed off on the report without nitpicking.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line1>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line2>Though... according to the engineer's debrief, your team ran straight into a "Whiteout" out by the train?</LastAutumn_SpecialComms_SnowpiercerCompleted_Line2>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line3>Honestly, that's got the Royal Meteorological Office scrambling right now.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line3>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>From the monitoring data they've compiled over the past few weeks, those freak blizzards that slash temperatures by dozens of degrees aren't isolated anomalies—and they're growing more frequent and wider in reach.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line4>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line5>The wasteland is already freezing as it is. If a whiteout like that rolls straight over Project 143, a winter coat alone won't keep anyone alive outdoors.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line5>
-  <LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>Stockpile coal and get your indoor heating ready while you still have breathing room. It's only going to get uglier from here.</LastAutumn_SpecialComms_SnowpiercerCompleted_Line6>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>Heads-up—I just got the latest frontier thermal-recon summary from the survey wing.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line1>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line2>Project 143's heat plume, smoke, and perimeter traffic aren't blending into the wasteland anymore.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line2>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>Until now, your cover held well enough that wasteland raiders and roving gangs barely knew what was here, sending only stray scouts to probe.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line3>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>That cover is basically gone now. To nearby raiders, Project 143 is a completely exposed settlement.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line4>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>The next raids won't hold back—and pushing the Energy Tower any harder will only draw fiercer sieges.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line5>
-  <LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>Stop counting on the snow to hide you—reinforce your defenses.</LastAutumn_SpecialComms_ConcealmentBelowHalf_Line6>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Intro1>...Oh, while the main band is quiet, there's one small thing I wanted to check with you.</LastAutumn_SpecialComms_DoubleAgentProbe_Intro1>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Intro2>While sorting through Station 7's relay logs last night, I noticed strange short-burst encrypted static popping up every so often right around Project 143's coordinates.</LastAutumn_SpecialComms_DoubleAgentProbe_Intro2>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Intro3>It's not on the Academy's frequency table, and it's definitely not a merchant caravan band... just brief, tight bursts, like someone exchanging messages they don't want overheard.</LastAutumn_SpecialComms_DoubleAgentProbe_Intro3>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Intro4>Relax—I already tagged those entries as "frontier geomagnetic interference" and buried them in the archive. If I filed a real security review, the Provost Corps would tear both Station 7 and Project 143 apart by tomorrow, and I am not working overtime for that.</LastAutumn_SpecialComms_DoubleAgentProbe_Intro4>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Intro5>Just asking off the record... your radio at Project 143 hasn't been having any strange "malfunctions" lately, has it?</LastAutumn_SpecialComms_DoubleAgentProbe_Intro5>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt1>Definitely geomagnetic interference. Signals out here are always flaky.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt1>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply1>Right, I figured—the magnetic field out in the wasteland is a mess anyway.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply1>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply2>Then I'll purge those "interference logs" as routine noise. Just one word of advice: next time you run into "geomagnetic interference," keep the footprint small enough that I can still cover it up.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt1_Reply2>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt2>If you already logged it as a geomagnetic storm, why bring it up with me?</LastAutumn_SpecialComms_DoubleAgentProbe_Opt2>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply1>Because if I don't ask, and the Provost Corps ever traces that sideband back here, it won't just be your heads on the block—it'll be the duty officer at Station 7 too.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply1>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply2>Relax, I'm just a salaried relay clerk with zero interest in hunting rebels for the Crown. I just need to know you're being careful and won't drag me down with you.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt2_Reply2>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt3>We're just trying to survive out on the ice. Keeping another door open isn't a crime.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt3>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply1>...</LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply1>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply2>Don't let a third pair of ears hear you say that. You saw what happened to Project 144—the capital is on a hair trigger right now.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply2>
-  <LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply3>I didn't hear a word just now, and none of this is going into the log. Whose wire you're holding is your business—just watch your step.</LastAutumn_SpecialComms_DoubleAgentProbe_Opt3_Reply3>
-  <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line1>By the way, just talking out loud—haven't you noticed how paranoid the capital's been getting lately?</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line1>
-  <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line2>Ever since Project 144 was restaffed with that "unquestionably loyal" garrison, I barely hear a single casual word on their channel anymore—nothing but stiff encrypted check-ins.</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line2>
-  <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line3>Yesterday I accidentally caught sight of a special-ordnance receipt routed to the Provost Corps, and it honestly gave me chills.</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line3>
-  <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line4>To make sure Project 144 can never mutiny again—or fall into rebel hands—the Provost Corps strapped a "dead man's switch" wired straight into the central Energy Tower onto one of the garrison.</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line4>
-  <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>If the carrier dies, or anyone even tries to strip the device off them, it detonates on the spot and blows the entire Energy Tower to scrap.</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line5>
-  <LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>They'd rather blow up a tower that could save hundreds of lives than let anyone else touch it... The capital really is losing its mind. Good thing Project 143 stays out of trouble, right?</LastAutumn_SpecialComms_Chapter4DeadManSwitch_Line6>
   <LastAutumn_KingdomFallbackName>Ratkin Kingdom</LastAutumn_KingdomFallbackName>
   <LastAutumn_RebelQuestKingdomSuspicionWarning>{0} noticed traces of your contact with the Rebel Army, goodwill -{1}.</LastAutumn_RebelQuestKingdomSuspicionWarning>
 </LanguageData>

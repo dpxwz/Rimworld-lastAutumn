@@ -103,8 +103,6 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int GrayAccompliceDelayTicks = GenDate.TicksPerDay;
     private const int WhoIsTheMoleRollIntervalTicks = GenDate.TicksPerDay;
     private const float WhoIsTheMoleDailyChance = 0.15f;
-    private const float TimeBoundCommsTriggerChance = 0.25f;
-    private const float ConcealmentBelowHalfThreshold = 0.4999f;
 
     private Building_EnergyTower tower;
     private ChapterDef currentChapter;
@@ -241,27 +239,12 @@ public sealed class LastAutumnCampaign : GameComponent
         pendingRebelSpecialComms.Count > 0 ? pendingRebelSpecialComms[0] : null;
     internal PendingRebelSpecialComms GetOrScheduleActiveRebelSpecialComms()
     {
-        if (!introRebelRadioCommsScheduled)
-        {
-            introRebelRadioCommsScheduled = true;
-            pendingRebelSpecialComms.Insert(0, new PendingRebelSpecialComms(RebelSpecialCommsKind.IntroRebelRadio));
-        }
-
-        if (pendingRebelSpecialComms.Count == 0)
-            TryRollTimeBoundRebelSpecialComms();
-
+        pendingRebelSpecialComms.RemoveAll(c => c == null || !PendingRebelSpecialComms.IsActiveKind(c.Kind));
         return ActiveRebelSpecialComms;
     }
     internal void EnqueueRebelSpecialComms(RebelSpecialCommsKind kind)
     {
-        if (kind == RebelSpecialCommsKind.None)
-            return;
-
-        pendingRebelSpecialComms.Add(new PendingRebelSpecialComms(kind));
-    }
-    private void EnqueueRebelSpecialCommsUnique(RebelSpecialCommsKind kind)
-    {
-        if (kind == RebelSpecialCommsKind.None || pendingRebelSpecialComms.Exists(c => c != null && c.Kind == kind))
+        if (!PendingRebelSpecialComms.IsActiveKind(kind))
             return;
 
         pendingRebelSpecialComms.Add(new PendingRebelSpecialComms(kind));
@@ -482,14 +465,6 @@ public sealed class LastAutumnCampaign : GameComponent
             if (!grayAccompliceIssued && !grayAccompliceResolved && grayAccompliceTick < 0)
                 grayAccompliceTick = Find.TickManager.TicksGame + GrayAccompliceDelayTicks;
         }
-
-        RebelSpecialCommsKind commsKind = outcome switch
-        {
-            GhostParcelOutcome.Intact => RebelSpecialCommsKind.GhostParcelIntact,
-            GhostParcelOutcome.Opened => RebelSpecialCommsKind.GhostParcelOpened,
-            _ => RebelSpecialCommsKind.GhostParcelIncomplete
-        };
-        EnqueueRebelSpecialComms(commsKind);
     }
 
     internal void NotifyGrayAccompliceResolved(Quest quest, bool succeeded = false)
@@ -502,73 +477,22 @@ public sealed class LastAutumnCampaign : GameComponent
         }
 
         if (succeeded)
-        {
             grayAccompliceSucceeded = true;
-            if (!grayAccompliceSuccessCommsScheduled && !RebelsAreHostile)
-            {
-                grayAccompliceSuccessCommsScheduled = true;
-                EnqueueRebelSpecialCommsUnique(RebelSpecialCommsKind.GrayAccompliceSucceeded);
-            }
-        }
     }
 
     internal void NotifyWhoIsTheMoleOutcome(bool moleStopped)
     {
-        if (RebelsAreHostile)
-            return;
-
-        EnqueueRebelSpecialCommsUnique(moleStopped
-            ? RebelSpecialCommsKind.WhoIsTheMoleSuccess
-            : RebelSpecialCommsKind.WhoIsTheMoleFailed);
+        // Archived queued comms: WhoIsTheMoleSuccess / WhoIsTheMoleFailed.
     }
 
     internal void NotifySnowpiercerCompleted(Quest quest, SnowpiercerVariant variant)
     {
-        if (variant != SnowpiercerVariant.KingdomRescue)
-            return;
-
-        if (!snowpiercerCompletedCommsScheduled)
-        {
-            snowpiercerCompletedCommsScheduled = true;
-            EnqueueSpecialCommsUnique(KingdomSpecialCommsKind.SnowpiercerCompleted);
-        }
+        // Archived queued comms: SnowpiercerCompleted.
     }
 
     internal void NotifyConcealmentDroppedBelowHalf()
     {
-        if (concealmentBelowHalfCommsScheduled)
-            return;
-
-        concealmentBelowHalfCommsScheduled = true;
-        EnqueueSpecialCommsUnique(KingdomSpecialCommsKind.ConcealmentBelowHalf);
-    }
-
-    private bool HasReachedGrayAccompliceCompleted() =>
-        grayAccompliceResolved || grayAccompliceSucceeded ||
-        blindSpotRelayIssued || switchThePrinceIssued || project144RaidIssued;
-
-    private bool HasProject144RaidEnded()
-    {
-        if (project144Resolved)
-            return true;
-
-        if (Find.QuestManager == null)
-            return false;
-
-        List<Quest> quests = Find.QuestManager.QuestsListForReading;
-        for (int i = 0; i < quests.Count; i++)
-        {
-            Quest quest = quests[i];
-            if (quest != null &&
-                (quest.root == LastAutumnDefs.LastAutumn_Project144Raid ||
-                 quest.root == LastAutumnDefs.LastAutumn_Project144Kingdom) &&
-                quest.State != QuestState.Ongoing && quest.State != QuestState.NotYetAccepted)
-            {
-                return true;
-            }
-        }
-
-        return false;
+        // Archived queued comms: ConcealmentBelowHalf.
     }
 
     private void EnsureWhoIsTheMoleScheduled()
@@ -1523,11 +1447,7 @@ public sealed class LastAutumnCampaign : GameComponent
     }
     internal PendingKingdomSpecialComms GetOrScheduleActiveSpecialComms()
     {
-        if (!introHazelnutCommsScheduled)
-        {
-            introHazelnutCommsScheduled = true;
-            pendingSpecialComms.Insert(0, new PendingKingdomSpecialComms(KingdomSpecialCommsKind.IntroHazelnut));
-        }
+        pendingSpecialComms.RemoveAll(c => c == null || !PendingKingdomSpecialComms.IsActiveKind(c.Kind));
 
         if (!rebelContactCommsScheduled && rebelContactCommsTick >= 0 &&
             Find.TickManager.TicksGame >= rebelContactCommsTick)
@@ -1536,83 +1456,13 @@ public sealed class LastAutumnCampaign : GameComponent
             pendingSpecialComms.Add(new PendingKingdomSpecialComms(KingdomSpecialCommsKind.RebelContact));
         }
 
-        if (!royalHearingHintsCommsScheduled && !royalHearingFinalRewardGranted &&
-            (royalHearingAppliedForBlueprint || royalHearingInteriorIssued ||
-             royalHearingInspectorateIssued || royalHearingEngineeringIssued))
-        {
-            royalHearingHintsCommsScheduled = true;
-            EnqueueSpecialCommsUnique(KingdomSpecialCommsKind.RoyalHearingHints);
-        }
-
-        if (!concealmentBelowHalfCommsScheduled &&
-            Current.Game?.GetComponent<LastAutumnConcealment>() is { Enabled: true } concealment &&
-            concealment.Concealment < ConcealmentBelowHalfThreshold)
-        {
-            NotifyConcealmentDroppedBelowHalf();
-        }
-
-        if (!doubleAgentProbeCommsScheduled && !KingdomIsHostile && HasReachedGrayAccompliceCompleted())
-        {
-            doubleAgentProbeCommsScheduled = true;
-            EnqueueSpecialCommsUnique(KingdomSpecialCommsKind.DoubleAgentProbe);
-        }
-
-        if (pendingSpecialComms.Count == 0)
-            TryRollTimeBoundKingdomSpecialComms();
-
         return ActiveSpecialComms;
-    }
-
-    private void TryRollTimeBoundKingdomSpecialComms()
-    {
-        var eligible = new List<KingdomSpecialCommsKind>();
-        if (CanTriggerTimeBoundKingdomComms(KingdomSpecialCommsKind.Chapter4DeadManSwitch))
-            eligible.Add(KingdomSpecialCommsKind.Chapter4DeadManSwitch);
-
-        if (eligible.Count == 0 || !Rand.Chance(TimeBoundCommsTriggerChance))
-            return;
-
-        KingdomSpecialCommsKind chosen = eligible.RandomElement();
-        triggeredTimeBoundKingdomComms.Add(chosen);
-        pendingSpecialComms.Add(new PendingKingdomSpecialComms(chosen));
-    }
-
-    private bool CanTriggerTimeBoundKingdomComms(KingdomSpecialCommsKind kind)
-    {
-        if (triggeredTimeBoundKingdomComms.Contains(kind))
-            return false;
-
-        return kind switch
-        {
-            KingdomSpecialCommsKind.Chapter4DeadManSwitch =>
-                currentChapter?.number == 4 && !HasProject144RaidEnded(),
-            _ => false
-        };
-    }
-
-    private void TryRollTimeBoundRebelSpecialComms()
-    {
-        var eligible = new List<RebelSpecialCommsKind>();
-        if (eligible.Count == 0 || !Rand.Chance(TimeBoundCommsTriggerChance))
-            return;
-
-        RebelSpecialCommsKind chosen = eligible.RandomElement();
-        triggeredTimeBoundRebelComms.Add(chosen);
-        pendingRebelSpecialComms.Add(new PendingRebelSpecialComms(chosen));
     }
 
     internal void EnqueueSpecialComms(KingdomSpecialCommsKind kind, string subjectName = null,
         Gender subjectGender = Gender.Female)
     {
-        if (kind == KingdomSpecialCommsKind.None)
-            return;
-
-        pendingSpecialComms.Add(new PendingKingdomSpecialComms(kind, subjectName, subjectGender));
-    }
-    private void EnqueueSpecialCommsUnique(KingdomSpecialCommsKind kind, string subjectName = null,
-        Gender subjectGender = Gender.Female)
-    {
-        if (kind == KingdomSpecialCommsKind.None || pendingSpecialComms.Exists(c => c != null && c.Kind == kind))
+        if (!PendingKingdomSpecialComms.IsActiveKind(kind))
             return;
 
         pendingSpecialComms.Add(new PendingKingdomSpecialComms(kind, subjectName, subjectGender));
@@ -1622,12 +1472,7 @@ public sealed class LastAutumnCampaign : GameComponent
         if (comms == null)
             return;
 
-        bool removed = pendingSpecialComms.Remove(comms);
-        if (removed && comms.Kind == KingdomSpecialCommsKind.IntroHazelnut && !introMetaHintsCommsScheduled)
-        {
-            introMetaHintsCommsScheduled = true;
-            pendingSpecialComms.Insert(0, new PendingKingdomSpecialComms(KingdomSpecialCommsKind.IntroMetaHints));
-        }
+        pendingSpecialComms.Remove(comms);
     }
     internal bool HasRandomIncident(IncidentDef incident) => randomIncidentPool.Contains(incident);
     internal int Chapter5WhiteoutTick => chapter5WhiteoutTick;
@@ -1933,11 +1778,11 @@ public sealed class LastAutumnCampaign : GameComponent
             pendingSnakeInTheNestDrops ??= new List<PendingSnakeInTheNestDrop>();
             pendingSnakeInTheNestDrops.RemoveAll(d => d == null);
             pendingSpecialComms ??= new List<PendingKingdomSpecialComms>();
-            pendingSpecialComms.RemoveAll(c => c == null || c.Kind == KingdomSpecialCommsKind.None);
+            pendingSpecialComms.RemoveAll(c => c == null || !PendingKingdomSpecialComms.IsActiveKind(c.Kind));
             triggeredTimeBoundKingdomComms ??= new List<KingdomSpecialCommsKind>();
             triggeredTimeBoundKingdomComms.RemoveAll(k => k == KingdomSpecialCommsKind.None);
             pendingRebelSpecialComms ??= new List<PendingRebelSpecialComms>();
-            pendingRebelSpecialComms.RemoveAll(c => c == null || c.Kind == RebelSpecialCommsKind.None);
+            pendingRebelSpecialComms.RemoveAll(c => c == null || !PendingRebelSpecialComms.IsActiveKind(c.Kind));
             triggeredTimeBoundRebelComms ??= new List<RebelSpecialCommsKind>();
             triggeredTimeBoundRebelComms.RemoveAll(k => k == RebelSpecialCommsKind.None);
             tower?.SyncChapterValues();

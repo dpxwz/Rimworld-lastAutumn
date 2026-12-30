@@ -46,27 +46,7 @@
   <LastAutumn_GhostParcelCourierReportLost>Admit all crates were lost</LastAutumn_GhostParcelCourierReportLost>
   <LastAutumn_GhostParcelCourierWait>Hold on a moment</LastAutumn_GhostParcelCourierWait>
 
-  <LastAutumn_GhostParcelResolvedIntact>All three crates were handed over intact. Rebel Command will contact you shortly by radio.</LastAutumn_GhostParcelResolvedIntact>
-  <LastAutumn_GhostParcelResolvedOpened>All three crates were handed over, though the signs of tampering were noticed. Rebel Command will contact you shortly by radio.</LastAutumn_GhostParcelResolvedOpened>
-  <LastAutumn_GhostParcelResolvedIncomplete>Failed to return all crates. The courier has left; Rebel Command will contact you shortly by radio.</LastAutumn_GhostParcelResolvedIncomplete>
-
-  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1>All three crates came back completely untouched. Nicely done.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line1>
-  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2>Since you passed the test, I won't keep you in the dark anymore.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line2>
-  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line3>That wasn't smuggled cargo at all—it was a trap job.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line3>
-  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line4>Every crate was wired to detonate the instant anyone got nosy and pried the lid open.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line4>
-  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line5>We didn't care about the crates—we needed to know whether Project 143 could actually be trusted to follow orders.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line5>
-  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line6>Congratulations. You proved you're not the kind of fool who sells out for a peek inside a box.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line6>
-  <LastAutumn_RebelSpecialComms_GhostParcelIntact_Line7>Don't worry, that Kingdom logistics station I mentioned wasn't an empty promise—when the timing's right, the next big job is yours.</LastAutumn_RebelSpecialComms_GhostParcelIntact_Line7>
-
-  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line1>All three crates made it back, so I'll give you credit for getting the job done.</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line1>
-  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line2>Though... I don't think I need to ask where that smell of gunpowder on the lid came from, do I?</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line2>
-  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line3>Curiosity killed the cat, Commander.</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line3>
-  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line4>I told you crystal-clear not to open them. I imagine the little surprise inside already taught your people a lesson.</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line4>
-  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line5>Listen closely: if you want to be an ally of the Rebel Army, nerve isn't enough—you follow orders to the letter.</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line5>
-  <LastAutumn_RebelSpecialComms_GhostParcelOpened_Line6>Since you delivered all three back, I'll let this slide once. Don't make it a habit.</LastAutumn_RebelSpecialComms_GhostParcelOpened_Line6>
-
-  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line1>...Our courier is back, with a lot less than we dropped off.</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line1>
-  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line2>Whether the commissariat took them or you lost them yourselves makes no difference to us.</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line2>
-  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line3>Frankly, I'm starting to question whether Project 143 lacks competence, or simply can't be trusted.</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line3>
-  <LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4>We're still watching you—if you still want intel on that Kingdom logistics station later, you'd better not botch the next one.</LastAutumn_RebelSpecialComms_GhostParcelIncomplete_Line4>
+  <LastAutumn_GhostParcelResolvedIntact>All three crates were handed over intact.</LastAutumn_GhostParcelResolvedIntact>
+  <LastAutumn_GhostParcelResolvedOpened>All three crates were handed over, though the signs of tampering were noticed.</LastAutumn_GhostParcelResolvedOpened>
+  <LastAutumn_GhostParcelResolvedIncomplete>Failed to return all crates. The courier has left.</LastAutumn_GhostParcelResolvedIncomplete>
 </LanguageData>

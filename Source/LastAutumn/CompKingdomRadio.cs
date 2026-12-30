@@ -22,20 +22,9 @@ public sealed class CompKingdomRadio : ThingComp
 
     internal static readonly int[] ContributionTiers = { 1, 5, 10, 50 };
 
-    private static readonly string[] DailyGreetingKeys =
-    {
-        "LastAutumn_KingdomRadioGreeting1",
-        "LastAutumn_KingdomRadioGreeting2",
-        "LastAutumn_KingdomRadioGreeting3",
-        "LastAutumn_KingdomRadioGreeting4",
-        "LastAutumn_KingdomRadioGreeting5",
-        "LastAutumn_KingdomRadioGreeting6"
-    };
-
     internal static string PickDailyGreeting()
     {
-        int index = UnityEngine.Random.Range(0, DailyGreetingKeys.Length);
-        return DailyGreetingKeys[index].Translate();
+        return "LastAutumn_RadioGreetingConnected".Translate();
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

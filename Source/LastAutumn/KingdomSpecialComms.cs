@@ -5,6 +5,7 @@ namespace LastAutumn;
 public enum KingdomSpecialCommsKind
 {
     None = 0,
+    // Archived queued comms (enum values preserved for save compatibility).
     DeserterCompleted = 1,
     DeserterFailed = 2,
     DeserterExpired = 3,
@@ -32,6 +33,9 @@ public sealed class PendingKingdomSpecialComms : IExposable
     public const string DeserterCompletedRetryNodeId = "deserter_completed_retry";
     public const string IntroMetaHintsDetailNodeId = "intro_meta_hints_detail";
     public const string RebelContactOfferNodeId = "rebel_contact_offer";
+
+    internal static bool IsActiveKind(KingdomSpecialCommsKind kind) =>
+        kind == KingdomSpecialCommsKind.RebelContact;
 
     private KingdomSpecialCommsKind kind;
     private string subjectName;
@@ -75,21 +79,6 @@ public sealed class PendingKingdomSpecialComms : IExposable
         get => resumeLineIndex < 0 ? 0 : resumeLineIndex;
         set => resumeLineIndex = value < 0 ? 0 : value;
     }
-
-    public string SubjectPronoun =>
-        (subjectGender == Gender.Female
-            ? "LastAutumn_SpecialComms_SubjectFemale"
-            : "LastAutumn_SpecialComms_SubjectMale").Translate().RawText;
-
-    public string ObjectivePronoun =>
-        (subjectGender == Gender.Female
-            ? "LastAutumn_SpecialComms_ObjectiveFemale"
-            : "LastAutumn_SpecialComms_ObjectiveMale").Translate().RawText;
-
-    public string SubjectPronounCap =>
-        (subjectGender == Gender.Female
-            ? "LastAutumn_SpecialComms_SubjectFemaleCap"
-            : "LastAutumn_SpecialComms_SubjectMaleCap").Translate().RawText;
 
     public void ExposeData()
     {
