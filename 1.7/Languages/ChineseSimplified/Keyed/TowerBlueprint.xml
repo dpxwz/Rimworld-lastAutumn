@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LA_Plan_Title>能量塔改装</LA_Plan_Title>
+  <LA_Plan_Desc>查看当前塔体蓝图，试装插件并保存方案。预览不会消耗材料或改变实际运行。</LA_Plan_Desc>
+  <LA_Plan_Project>皇家工程院  /  第 143 号工程</LA_Plan_Project>
+  <LA_Plan_Effects>改装效果预览</LA_Plan_Effects>
+  <LA_Plan_Empty>尚未选择插件</LA_Plan_Empty>
+  <LA_Plan_Fit>选择插件</LA_Plan_Fit>
+  <LA_Plan_Locked>第 {0} 章解锁</LA_Plan_Locked>
+  <LA_Plan_Info>仅预览方案，不改变能量塔运行</LA_Plan_Info>
+  <LA_Plan_Remove>拆下插件</LA_Plan_Remove>
+  <LA_Plan_Chosen>已选</LA_Plan_Chosen>
+  <LA_Plan_Save>保存方案</LA_Plan_Save>
+  <LA_Plan_Reset>还原</LA_Plan_Reset>
+  <LA_Plan_Sample>试用示例</LA_Plan_Sample>
+  <LA_Plan_Saved>能量塔改装方案已保存。</LA_Plan_Saved>
+  <LA_Plan_Boiler>锅炉系统</LA_Plan_Boiler>
+  <LA_Plan_Core>炉芯系统</LA_Plan_Core>
+  <LA_Plan_Radiator>散热系统</LA_Plan_Radiator>
+  <LA_Plan_Control>控制系统</LA_Plan_Control>
+  <LA_Plan_Output>最大供热量</LA_Plan_Output>
+  <LA_Plan_Coal>单位热量耗煤</LA_Plan_Coal>
+  <LA_Plan_Radiation>暖气片散热能力</LA_Plan_Radiation>
+  <LA_Plan_Wear>维护值衰减速度</LA_Plan_Wear>
+  <LA_Plan_Efficient>高效燃烧室</LA_Plan_Efficient>
+  <LA_Plan_Pressure>增压锅炉</LA_Plan_Pressure>
+  <LA_Plan_Mixed>混合燃料炉膛</LA_Plan_Mixed>
+  <LA_Plan_MixedRule>可改烧木材或化合燃料</LA_Plan_MixedRule>
+  <LA_Plan_Slow>低温慢燃锅炉</LA_Plan_Slow>
+  <LA_Plan_SlowRule>负荷低于 60% 时耗煤 -40%，否则 +20%</LA_Plan_SlowRule>
+  <LA_Plan_Pulverized>煤粉喷射装置</LA_Plan_Pulverized>
+  <LA_Plan_PulverizedRule>消耗煤炭和维护值，短时提高供热</LA_Plan_PulverizedRule>
+  <LA_Plan_Reinforced>强化炉芯外壳</LA_Plan_Reinforced>
+  <LA_Plan_Dual>双循环炉芯</LA_Plan_Dual>
+  <LA_Plan_Thermoelectric>热电转换核心</LA_Plan_Thermoelectric>
+  <LA_Plan_ThermoelectricRule>供热时同步发电</LA_Plan_ThermoelectricRule>
+  <LA_Plan_Regulator>自调节炉芯</LA_Plan_Regulator>
+  <LA_Plan_RegulatorRule>低负荷时恢复维护值，高负荷时加速衰减</LA_Plan_RegulatorRule>
+  <LA_Plan_Unbound>无约束反应炉芯</LA_Plan_Unbound>
+  <LA_Plan_UnboundRule>可超载至额定功率的 200%，持续积累压力</LA_Plan_UnboundRule>
+  <LA_Plan_Pump>高压输热泵</LA_Plan_Pump>
+  <LA_Plan_Ring>环形散热阵列</LA_Plan_Ring>
+  <LA_Plan_RingRule>消耗额外热量，为塔周围的室外区域供暖</LA_Plan_RingRule>
+  <LA_Plan_Flush>蒸汽冲刷装置</LA_Plan_Flush>
+  <LA_Plan_FlushRule>可主动融化塔周围的积雪</LA_Plan_FlushRule>
+  <LA_Plan_Priority>分区供热歧管</LA_Plan_Priority>
+  <LA_Plan_PriorityRule>可设置各用热设备的供热优先级</LA_Plan_PriorityRule>
+  <LA_Plan_Recovery>余热回收装置</LA_Plan_Recovery>
+  <LA_Plan_RecoveryRule>回收设备余热，补充蓄热水箱</LA_Plan_RecoveryRule>
+  <LA_Plan_AutoRepair>自动维护中枢</LA_Plan_AutoRepair>
+  <LA_Plan_AutoRepairRule>自动消耗钢铁和零部件维护塔体</LA_Plan_AutoRepairRule>
+  <LA_Plan_Emergency>紧急供热协议</LA_Plan_Emergency>
+  <LA_Plan_EmergencyRule>可延后维护停机，事后须大修</LA_Plan_EmergencyRule>
+  <LA_Plan_Suppressor>热信号抑制器</LA_Plan_Suppressor>
+  <LA_Plan_SuppressorRule>减少供热造成的隐蔽值损失</LA_Plan_SuppressorRule>
+  <LA_Plan_Defence>蒸汽防御矩阵</LA_Plan_Defence>
+  <LA_Plan_DefenceRule>释放高压蒸汽，敌我均会受伤</LA_Plan_DefenceRule>
+  <LA_Plan_Dawn>最后的黎明</LA_Plan_Dawn>
+  <LA_Plan_DawnRule>一次性极限运行 24 小时，随后停机重建</LA_Plan_DawnRule>
+</LanguageData>

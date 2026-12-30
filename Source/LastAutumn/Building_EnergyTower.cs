@@ -29,6 +29,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
     private const int RoofCheckInterval = 30;
 
     private CompTowerCoal coalComp;
+    // A saved design only. The simulation never reads preview modifiers.
+    internal readonly string[] BlueprintPlan = new string[TowerBlueprint.Slots.Length];
     private float efficiencyUpgradeMultiplier = 1f;
     private float currentHeatOutputPerSecond;
     private bool hasUnmetDemand;
@@ -615,6 +617,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public override void ExposeData()
     {
         base.ExposeData();
+        for (int i = 0; i < BlueprintPlan.Length; i++)
+            Scribe_Values.Look(ref BlueprintPlan[i], "blueprint" + TowerBlueprint.Slots[i].Key);
         Scribe_Values.Look(ref efficiencyUpgradeMultiplier, "efficiencyUpgradeMultiplier", 1f);
         Scribe_Values.Look(ref currentHeatOutputPerSecond, "currentHeatOutputPerSecond", 0f);
         Scribe_Values.Look(ref hasUnmetDemand, "hasUnmetDemand", false);
@@ -864,6 +868,15 @@ public sealed class Building_EnergyTower : Building_HeatSource
     {
         foreach (Gizmo gizmo in base.GetGizmos())
             yield return gizmo;
+
+        if (Spawned && Faction == Faction.OfPlayer && Chapter != null)
+            yield return new Command_Action
+            {
+                defaultLabel = "LA_Plan_Title".Translate(),
+                defaultDesc = "LA_Plan_Desc".Translate(),
+                icon = ContentFinder<Texture2D>.Get("UI/TowerBlueprint/Seal"),
+                action = () => Find.WindowStack.Add(new Dialog_TowerBlueprint(this))
+            };
 
         if (Spawned && Faction == Faction.OfPlayer && ConnectsToHeatingNetwork)
         {
