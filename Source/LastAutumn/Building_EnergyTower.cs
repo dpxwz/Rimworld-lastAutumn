@@ -390,6 +390,8 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
         if (!Spawned)
             return;
 
+        if (legacyResearch != null)
+            MigrateResearch();
         if (this.IsHashIntervalTick(MaintenanceTickInterval))
             TickRemoteLockout();
 
@@ -623,8 +625,6 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
     public override void ExposeData()
     {
         base.ExposeData();
-        for (int i = 0; i < BlueprintPlan.Length; i++)
-            Scribe_Values.Look(ref BlueprintPlan[i], "blueprint" + TowerBlueprint.Slots[i].Key);
         ExposeModules();
         Scribe_Values.Look(ref efficiencyUpgradeMultiplier, "efficiencyUpgradeMultiplier", 1f);
         Scribe_Values.Look(ref currentHeatOutputPerSecond, "currentHeatOutputPerSecond", 0f);

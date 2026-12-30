@@ -1,4 +1,3 @@
-using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -27,10 +26,9 @@ internal sealed class Dialog_TowerBlueprint : Window
     };
 
     private readonly Building_EnergyTower tower;
-    private readonly string[] draft;
     private readonly int stage;
     private readonly Texture2D drawing;
-    private Summary summary;
+    private readonly Summary summary;
 
     private static Texture2D Art(string name) => ContentFinder<Texture2D>.Get("UI/TowerBlueprint/" + name);
     private static Texture2D ModuleIcon(Slot slot) =>
@@ -41,8 +39,7 @@ internal sealed class Dialog_TowerBlueprint : Window
         this.tower = tower;
         stage = Mathf.Clamp(tower.Chapter.number, 1, 5);
         drawing = Art("Stage" + stage);
-        draft = (string[])tower.BlueprintPlan.Clone();
-        summary = new Summary(draft, stage);
+        summary = new Summary(tower.BlueprintPlan, stage);
         forcePause = true;
         absorbInputAroundWindow = true;
         closeOnCancel = true;
@@ -80,10 +77,6 @@ internal sealed class Dialog_TowerBlueprint : Window
         Widgets.DrawBoxSolid(chapter, new Color(0.02f, 0.12f, 0.25f, 0.4f));
         Rule(chapter, Muted);
         Write(chapter, $"CH. {stage:00}     /     {tower.Chapter.LabelCap}", Gold, GameFont.Small, TextAnchor.MiddleCenter);
-        Rect balance = new(pad, 137, side, 25);
-        Write(balance, "LA_Plan_Points".Translate(Math.Floor(tower.ModulePoints).ToString("0"),
-            tower.PointsPerDay.ToString("0.#")), Benefit);
-        TooltipHandler.TipRegion(balance, Label("PointHelp"));
         DrawSummary(new Rect(r.width - pad - side, 30f, side, r.height * .38f - 36f));
 
         for (int i = 0; i < Slots.Length; i++)
@@ -98,22 +91,7 @@ internal sealed class Dialog_TowerBlueprint : Window
         float y = r.height - 70f;
         if (Button(new Rect(pad, y, 82, 36), "Close".Translate()))
             Close();
-        Write(new Rect(pad + 96, y, r.width - 2 * pad - 340, 36f), Label("Info"), Muted);
-        if (stage >= 3)
-        {
-            float x = r.width - pad;
-            if (Button(new Rect(x - 114, y, 114, 36), Label("Save"), true))
-            {
-                tower.ApplyModules(draft);
-                Messages.Message(Label("Saved"), MessageTypeDefOf.TaskCompletion, historical: false);
-                Close();
-            }
-            if (Button(new Rect(x - 213, y, 88, 36), Label("Reset")))
-            {
-                Array.Copy(tower.BlueprintPlan, draft, draft.Length);
-                summary = new Summary(draft, stage);
-            }
-        }
+        Write(new Rect(pad + 96, y, r.width - 2 * pad - 100, 36f), Label("Info"), Muted);
     }
 
     private void DrawSlot(int index, Rect rect, Rect plate, bool left)
@@ -138,12 +116,12 @@ internal sealed class Dialog_TowerBlueprint : Window
         float size = Mathf.Min(rect.height - 10f, rect.width * .27f);
         Rect tile = new(rect.x, rect.y, size, size);
         Widgets.DrawBoxSolidWithOutline(tile, hover ? Panel : Paper, color);
-        var module = slot.Find(draft[index]);
+        var module = slot.Find(tower.BlueprintPlan[index]);
         if (!locked && module != null)
         {
             Outline(tile.ContractedBy(4), Muted);
             GUI.DrawTexture(tile.ContractedBy(size * .08f), ModuleIcon(slot));
-            TooltipHandler.TipRegion(rect, module.Description());
+            TooltipHandler.TipRegion(rect, module.Description() + "\n" + Label("Remove"));
         }
         else if (locked)
         {
@@ -161,11 +139,20 @@ internal sealed class Dialog_TowerBlueprint : Window
             $"0{index + 1}  {Label(slot.Key)}", color, GameFont.Medium);
         string value = locked ? "LA_Plan_Locked".Translate(slot.Chapter).ToString()
             : slot.Tier == 0 ? Label("Preview")
-            : !tower.TierAvailable(slot) ? Label("NeedPrevious")
-            : module == null ? Label("Fit") : Label(module.Key);
+            : module == null ? Label("Vacant") : Label(module.Key);
         Write(new Rect(x, tile.center.y + 3, rect.xMax - x, 24), value, locked || module == null ? Muted : Gold);
-        if (!locked && Widgets.ButtonInvisible(rect))
-            Find.WindowStack.Add(new Picker(this, index));
+        if (locked || !Widgets.ButtonInvisible(rect))
+            return;
+        if (slot.Tier == 0)
+            Find.WindowStack.Add(new Dialog_MessageBox(Label("PreviewOnly") + "\n\n" +
+                string.Join("\n\n", System.Array.ConvertAll(slot.Options, m => Label(m.Key) + "\n" + m.Description()))));
+        else if (tower.Installed(index) is Thing_TowerModule chip)
+        {
+            Close();
+            chip.ChooseWorker(tower, true);
+        }
+        else
+            Find.WindowStack.Add(new Dialog_MessageBox(Label("Info")));
     }
 
     private void DrawSummary(Rect r)
@@ -183,7 +170,7 @@ internal sealed class Dialog_TowerBlueprint : Window
         {
             if (pair.Value == 0)
                 continue;
-            bool positive = pair.Key == Stat.Output || pair.Key == Stat.Radiation;
+            bool positive = pair.Key is Stat.Output or Stat.Radiation or Stat.Research;
             Write(new Rect(r.x, y, r.width - 56, step), Label(pair.Key.ToString()), Ink);
             Write(new Rect(r.xMax - 56, y, 56, step), Percent(pair.Value),
                 positive == (pair.Value > 0) ? Benefit : Cost, GameFont.Small, TextAnchor.MiddleRight);
@@ -231,85 +218,10 @@ internal sealed class Dialog_TowerBlueprint : Window
         GUI.color = Color.white;
     }
 
-    private static bool Button(Rect r, string text, bool primary = false)
+    private static bool Button(Rect r, string text)
     {
-        bool hover = Mouse.IsOver(r);
-        Widgets.DrawBoxSolidWithOutline(r, primary ? (hover ? Ink : Gold) : hover ? Panel : Paper, Muted);
-        Write(r, text, primary ? Paper : Ink, GameFont.Small, TextAnchor.MiddleCenter);
+        Widgets.DrawBoxSolidWithOutline(r, Mouse.IsOver(r) ? Panel : Paper, Muted);
+        Write(r, text, Ink, GameFont.Small, TextAnchor.MiddleCenter);
         return Widgets.ButtonInvisible(r);
-    }
-
-    private sealed class Picker : Window
-    {
-        private readonly Dialog_TowerBlueprint owner;
-        private readonly int index;
-
-        internal Picker(Dialog_TowerBlueprint owner, int index)
-        {
-            this.owner = owner;
-            this.index = index;
-            forcePause = true;
-            absorbInputAroundWindow = true;
-            doCloseX = closeOnCancel = closeOnClickedOutside = true;
-            closeOnAccept = false;
-        }
-
-        public override Vector2 InitialSize => new(Mathf.Min(620f, UI.screenWidth - 40f),
-            Mathf.Min(610f, UI.screenHeight - 40f));
-
-        public override void DoWindowContents(Rect r)
-        {
-            Slot slot = Slots[index];
-            var tower = owner.tower;
-            bool available = tower.TierAvailable(slot);
-            Widgets.DrawBoxSolidWithOutline(r, Panel, Muted);
-            GUI.DrawTexture(new Rect(14, 6, 38, 38), ModuleIcon(slot));
-            Write(new Rect(60, 8, r.width - 92, 36), Label(slot.Key) + "   /   " +
-                (slot.Tier == 0 ? Label("Preview") : "LA_Plan_Tier".Translate(slot.Tier).ToString()), Ink, GameFont.Medium);
-            string hint = slot.Tier == 0 ? Label("PreviewOnly") : !available ? Label("NeedPrevious") :
-                "LA_Plan_Points".Translate(Math.Floor(tower.ModulePoints).ToString("0"), tower.PointsPerDay.ToString("0.#")).ToString()
-                + "    " + Label("Spend");
-            Write(new Rect(16, 47, r.width - 32, 26), hint, available ? Benefit : Gold);
-            float step = (r.height - 138f) / slot.Options.Length;
-            for (int i = 0; i < slot.Options.Length; i++)
-            {
-                Module module = slot.Options[i];
-                Rect row = new(14, 78 + i * step, r.width - 28, step - 6);
-                bool selected = owner.draft[index] == module.Key;
-                bool known = available && tower.Learned(module.Key);
-                Widgets.DrawBoxSolidWithOutline(row, Paper, selected ? Gold : Muted);
-                if (known && Mouse.IsOver(row))
-                    Widgets.DrawHighlight(row);
-                Write(new Rect(row.x + 12, row.y + 3, row.width - 170, 26), Label(module.Key), selected ? Gold : Ink);
-                Write(new Rect(row.x + 12, row.y + 28, row.width - 24, row.height - 30), module.Description(), Muted);
-                Rect action = new(row.xMax - 154, row.y + 4, 144, 25);
-                if (known)
-                {
-                    Write(action, Label(selected ? "Chosen" : "Select"), selected ? Gold : Benefit, GameFont.Small, TextAnchor.MiddleRight);
-                    if (Widgets.ButtonInvisible(row))
-                        Select(module.Key);
-                }
-                else if (slot.Tier > 0)
-                {
-                    string cost = "LA_Plan_Cost".Translate(slot.Cost);
-                    if (available && tower.ModulePoints >= slot.Cost)
-                    {
-                        if (Button(action, cost, true) && tower.Research(slot, module))
-                            Select(module.Key);
-                    }
-                    else
-                        Write(action, cost, Muted, GameFont.Small, TextAnchor.MiddleRight);
-                }
-            }
-            if (owner.draft[index] != null && Button(new Rect(14, r.height - 52, r.width - 28, 36), Label("Remove")))
-                Select(null);
-        }
-
-        private void Select(string key)
-        {
-            owner.draft[index] = key;
-            owner.summary = new Summary(owner.draft, owner.stage);
-            Close();
-        }
     }
 }

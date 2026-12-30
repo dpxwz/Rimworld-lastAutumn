@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LA_Plan_Title>能量塔改装</LA_Plan_Title>
-  <LA_Plan_Desc>使用能量塔产热积累的专用科研点研发插件，选择插件后应用改装。</LA_Plan_Desc>
+  <LA_Plan_Desc>查看已安装的实体插件和合计效果。点击已安装的插槽安排拆卸。</LA_Plan_Desc>
   <LA_Plan_Project>皇家工程院  /  第 143 号工程</LA_Plan_Project>
-  <LA_Plan_Effects>改装效果预览</LA_Plan_Effects>
-  <LA_Plan_Empty>尚未选择插件</LA_Plan_Empty>
-  <LA_Plan_Fit>研发或安装插件</LA_Plan_Fit>
+  <LA_Plan_Effects>当前改装效果</LA_Plan_Effects>
+  <LA_Plan_Empty>尚未安装插件</LA_Plan_Empty>
+  <LA_Plan_Fit>安装到能量塔</LA_Plan_Fit>
   <LA_Plan_Locked>第 {0} 章解锁</LA_Plan_Locked>
-  <LA_Plan_Info>研发立即扣点，应用后更换插件。</LA_Plan_Info>
+  <LA_Plan_Info>在精密制造台制作插件，选中殖民者右键点击成品安装。点击已装插件可安排拆卸。</LA_Plan_Info>
   <LA_Plan_Remove>拆下插件</LA_Plan_Remove>
-  <LA_Plan_Chosen>已选</LA_Plan_Chosen>
-  <LA_Plan_Save>应用改装</LA_Plan_Save>
-  <LA_Plan_Reset>还原</LA_Plan_Reset>
-  <LA_Plan_Saved>能量塔改装已应用。</LA_Plan_Saved>
   <LA_Plan_Boiler>锅炉系统</LA_Plan_Boiler>
   <LA_Plan_Core>炉芯系统</LA_Plan_Core>
   <LA_Plan_Radiator>散热系统</LA_Plan_Radiator>
@@ -57,11 +53,8 @@
   <LA_Plan_Points>插件科研点 {0}（+{1}／天）</LA_Plan_Points>
   <LA_Plan_PointHelp>每产出 10,000 heat 获得 1 点，分流发电的热量也计入。每日产量按当前实际产热估算。只能使用这些点数研发插件。</LA_Plan_PointHelp>
   <LA_Plan_Research>插件科研点产出</LA_Plan_Research>
-  <LA_Plan_Tier>等级 {0} · 插件研发</LA_Plan_Tier>
   <LA_Plan_NeedPrevious>需先研发一项锅炉科技</LA_Plan_NeedPrevious>
-  <LA_Plan_Select>已研发 · 选择</LA_Plan_Select>
   <LA_Plan_Cost>研发  ·  {0} 点</LA_Plan_Cost>
-  <LA_Plan_Spend>研发立即扣点并选中，应用后安装。</LA_Plan_Spend>
   <LA_Plan_Preview>设计预览</LA_Plan_Preview>
   <LA_Plan_PreviewOnly>此组插件仅供预览，暂不开放研发和安装。</LA_Plan_PreviewOnly>
   <LA_Plan_Order>燃料优先级</LA_Plan_Order>
@@ -71,4 +64,12 @@
   <LA_Plan_Conversion>发电分流 {0} heat/s → {1} W · 管网供热 {2} heat/s</LA_Plan_Conversion>
   <LA_Plan_Allocation>heat/s  ·  预计发电 {0} W，剩余供暖上限 {1} heat/s</LA_Plan_Allocation>
   <LA_Plan_Diagnostics>自检测节点</LA_Plan_Diagnostics>
+  <LA_Plan_Vacant>空插槽</LA_Plan_Vacant>
+  <LA_Plan_Install>安装 {0} 到能量塔</LA_Plan_Install>
+  <LA_Plan_Replace>（替换 {0}）</LA_Plan_Replace>
+  <LA_Plan_NoTower>此地图没有可用的能量塔</LA_Plan_NoTower>
+  <LA_Plan_Already>已安装同款插件</LA_Plan_Already>
+  <LA_Plan_Unavailable>无法操作，请检查禁用、路径和占用状态</LA_Plan_Unavailable>
+  <LA_Plan_Short>需要 {0} 点插件科研点</LA_Plan_Short>
+  <LA_Plan_Unlock>已研发{0}，精密制造台已解锁对应配方。</LA_Plan_Unlock>
 </LanguageData>

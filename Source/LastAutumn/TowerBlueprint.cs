@@ -42,7 +42,6 @@ internal static class TowerBlueprint
         internal readonly int Chapter;
         internal readonly Module[] Options;
         internal int Tier => Key switch { "Boiler" => 1, "Core" => 2, _ => 0 };
-        internal int Cost => Tier switch { 1 => 100, 2 => 250, _ => 0 };
         internal Slot(string key, int chapter, params Module[] options)
         {
             Key = key;

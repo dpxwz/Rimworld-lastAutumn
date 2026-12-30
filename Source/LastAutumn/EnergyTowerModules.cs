@@ -11,7 +11,7 @@ public sealed partial class Building_EnergyTower
 {
     internal const int WattsPerHeat = 6;
     private double modulePoints;
-    private HashSet<string> learnedModules = new();
+    private HashSet<string> legacyResearch;
     private bool boosted;
     private int powerHeatTarget;
     private float convertedHeat;
@@ -29,7 +29,6 @@ public sealed partial class Building_EnergyTower
     internal int PowerHeatTarget => Core == "Thermoelectric" ? powerHeatTarget : 0;
     internal float ConvertedWatts => convertedHeat * WattsPerHeat;
     internal int FuelOrder => fuelOrder;
-    internal bool Learned(string key) => learnedModules.Contains(key);
 
     internal bool TierAvailable(Slot slot)
     {
@@ -40,58 +39,62 @@ public sealed partial class Building_EnergyTower
         foreach (var previous in Slots)
             if (previous.Tier == slot.Tier - 1)
                 foreach (var option in previous.Options)
-                    if (Learned(option.Key))
+                    if (TowerModuleResearch.Project(option.Key).IsFinished)
                         return true;
         return false;
     }
 
-    internal bool Research(Slot slot, Module module)
+    internal bool Research(ResearchProjectDef project)
     {
-        if (!TierAvailable(slot) || slot.Find(module.Key) != module || ModulePoints < slot.Cost ||
-            !learnedModules.Add(module.Key))
+        Slot slot = TowerModuleResearch.SlotFor(project);
+        if (slot == null || !Spawned || Faction != Faction.OfPlayer || !TierAvailable(slot) ||
+            ModulePoints < project.baseCost || project.IsFinished)
             return false;
-        modulePoints = ModulePoints - slot.Cost;
+        TowerModuleResearch.Complete(project);
+        modulePoints = ModulePoints - project.baseCost;
         return true;
     }
 
     private void ExposeModules()
     {
         Scribe_Values.Look(ref modulePoints, "modulePoints");
-        Scribe_Collections.Look(ref learnedModules, "learnedTowerModules", LookMode.Value);
         Scribe_Values.Look(ref boosted, "towerBoosted");
         Scribe_Values.Look(ref powerHeatTarget, "powerHeatTarget");
         Scribe_Values.Look(ref convertedHeat, "convertedHeat");
         Scribe_Values.Look(ref fuelOrder, "towerFuelOrder");
+        Scribe_Deep.Look(ref installedModules, "installedTowerModules", this);
+        if (Scribe.mode == LoadSaveMode.LoadingVars || legacyResearch != null)
+            Scribe_Collections.Look(ref legacyResearch, "learnedTowerModules", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.LoadingVars)
             return;
 
-        // Old saves contain free preview selections, not completed technologies.
-        learnedModules ??= new HashSet<string>();
-        for (int i = 0; i < Slots.Length; i++)
-            if (Slots[i].Find(BlueprintPlan[i]) == null || !Learned(BlueprintPlan[i]))
-                BlueprintPlan[i] = null;
+        if (installedModules == null)
+        {
+            // Only the previous paid system had a learned list. Never convert free previews.
+            installedModules = NewModuleHolder();
+            for (int i = 0; i < Slots.Length; i++)
+            {
+                string key = null;
+                Scribe_Values.Look(ref key, "blueprint" + Slots[i].Key);
+                if (Slots[i].Tier > 0 && Slots[i].Find(key) != null && legacyResearch?.Contains(key) == true)
+                    installedModules.TryAdd(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(Thing_TowerModule.Prefix + key)));
+            }
+        }
+        RefreshInstalledModules();
         boosted &= Boiler == "Pulverized";
         if (Core != "Thermoelectric")
             convertedHeat = 0f;
         fuelOrder = Mathf.Clamp(fuelOrder, 0, 5);
     }
 
-    internal void ApplyModules(string[] plan)
+    private void MigrateResearch()
     {
-        for (int i = 0; i < Slots.Length; i++)
-        {
-            var slot = Slots[i];
-            if (slot.Tier == 0)
-                continue;
-            if (plan[i] != null && (!TierAvailable(slot) || !Learned(plan[i]) || slot.Find(plan[i]) == null))
-                return;
-        }
-        if (Boiler == plan[0] && Core == plan[1])
-            return;
-        BlueprintPlan[0] = plan[0];
-        BlueprintPlan[1] = plan[1];
-        boosted &= Boiler == "Pulverized";
-        ModulesChanged();
+        foreach (Slot slot in Slots)
+            if (slot.Tier > 0)
+                foreach (Module module in slot.Options)
+                    if (legacyResearch.Contains(module.Key))
+                        TowerModuleResearch.Complete(TowerModuleResearch.Project(module.Key));
+        legacyResearch = null;
     }
 
     private void ModulesChanged()

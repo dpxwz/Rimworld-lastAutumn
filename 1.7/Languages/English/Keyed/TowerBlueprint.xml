@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LA_Plan_Title>Tower refit</LA_Plan_Title>
-  <LA_Plan_Desc>Spend research points earned from tower heat to unlock modules, then apply your loadout.</LA_Plan_Desc>
+  <LA_Plan_Desc>Inspect installed modules and their effects. Click an occupied slot to assign removal.</LA_Plan_Desc>
   <LA_Plan_Project>Royal Academy  /  Project 143</LA_Plan_Project>
-  <LA_Plan_Effects>Projected effects</LA_Plan_Effects>
-  <LA_Plan_Empty>No modules selected</LA_Plan_Empty>
-  <LA_Plan_Fit>Research / fit</LA_Plan_Fit>
+  <LA_Plan_Effects>Current effects</LA_Plan_Effects>
+  <LA_Plan_Empty>No modules installed</LA_Plan_Empty>
+  <LA_Plan_Fit>Fit to tower</LA_Plan_Fit>
   <LA_Plan_Locked>Unlocks in Ch. {0}</LA_Plan_Locked>
-  <LA_Plan_Info>Research spends points immediately. Apply to fit modules.</LA_Plan_Info>
+  <LA_Plan_Info>Craft at a fabrication bench. With a colonist selected, right-click the module to fit it. Click a fitted module to remove it.</LA_Plan_Info>
   <LA_Plan_Remove>Remove module</LA_Plan_Remove>
-  <LA_Plan_Chosen>Selected</LA_Plan_Chosen>
-  <LA_Plan_Save>Apply refit</LA_Plan_Save>
-  <LA_Plan_Reset>Revert</LA_Plan_Reset>
-  <LA_Plan_Saved>Tower refit applied.</LA_Plan_Saved>
   <LA_Plan_Boiler>Boiler</LA_Plan_Boiler>
   <LA_Plan_Core>Furnace core</LA_Plan_Core>
   <LA_Plan_Radiator>Heat distribution</LA_Plan_Radiator>
@@ -57,11 +53,8 @@
   <LA_Plan_Points>Module RP {0} (+{1}/day)</LA_Plan_Points>
   <LA_Plan_PointHelp>Every 10,000 heat produced earns 1 point, including heat diverted to power. The daily estimate uses current production. Only these points can unlock modules.</LA_Plan_PointHelp>
   <LA_Plan_Research>Module research rate</LA_Plan_Research>
-  <LA_Plan_Tier>Tier {0} · Module research</LA_Plan_Tier>
   <LA_Plan_NeedPrevious>Research a boiler module first</LA_Plan_NeedPrevious>
-  <LA_Plan_Select>Researched · Select</LA_Plan_Select>
   <LA_Plan_Cost>Research · {0} RP</LA_Plan_Cost>
-  <LA_Plan_Spend>Research spends RP and selects the module. Apply to fit.</LA_Plan_Spend>
   <LA_Plan_Preview>Design preview</LA_Plan_Preview>
   <LA_Plan_PreviewOnly>These concepts are not yet available for research or installation.</LA_Plan_PreviewOnly>
   <LA_Plan_Order>Fuel priority</LA_Plan_Order>
@@ -71,4 +64,12 @@
   <LA_Plan_Conversion>Power diversion {0} heat/s → {1} W · Heating {2} heat/s</LA_Plan_Conversion>
   <LA_Plan_Allocation>heat/s  ·  Up to {0} W, leaving up to {1} heat/s for heating</LA_Plan_Allocation>
   <LA_Plan_Diagnostics>Diagnostic node</LA_Plan_Diagnostics>
+  <LA_Plan_Vacant>Empty slot</LA_Plan_Vacant>
+  <LA_Plan_Install>Fit {0} to energy tower</LA_Plan_Install>
+  <LA_Plan_Replace>(replaces {0})</LA_Plan_Replace>
+  <LA_Plan_NoTower>No energy tower on this map</LA_Plan_NoTower>
+  <LA_Plan_Already>Already installed</LA_Plan_Already>
+  <LA_Plan_Unavailable>Check access, reservations and handling ability</LA_Plan_Unavailable>
+  <LA_Plan_Short>Requires {0} module RP</LA_Plan_Short>
+  <LA_Plan_Unlock>{0} researched. Recipe unlocked at the fabrication bench.</LA_Plan_Unlock>
 </LanguageData>

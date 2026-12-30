@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_ModuleResearch_Efficient.label>高效燃烧室</LastAutumn_ModuleResearch_Efficient.label>
+  <LastAutumn_ModuleResearch_Efficient.description>等级 1 · 锅炉系统插件。单位热量耗煤降低 20%。\n\n第三章起可研发。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Efficient.description>
+  <LastAutumn_ModuleResearch_Pressure.label>增压锅炉</LastAutumn_ModuleResearch_Pressure.label>
+  <LastAutumn_ModuleResearch_Pressure.description>等级 1 · 锅炉系统插件。最大供热量提高 30%，单位热量耗煤增加 15%。\n\n第三章起可研发。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Pressure.description>
+  <LastAutumn_ModuleResearch_Mixed.label>混合燃料炉膛</LastAutumn_ModuleResearch_Mixed.label>
+  <LastAutumn_ModuleResearch_Mixed.description>等级 1 · 锅炉系统插件。可按优先级使用煤炭、木材和化合燃料。每单位木材折合 0.5 煤，化合燃料折合 0.8 煤。\n\n第三章起可研发。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Mixed.description>
+  <LastAutumn_ModuleResearch_Slow.label>低温慢燃锅炉</LastAutumn_ModuleResearch_Slow.label>
+  <LastAutumn_ModuleResearch_Slow.description>等级 1 · 锅炉系统插件。负荷低于 60% 时耗煤降低 40%，否则耗煤增加 20%。\n\n第三章起可研发。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Slow.description>
+  <LastAutumn_ModuleResearch_Pulverized.label>煤粉喷射装置</LastAutumn_ModuleResearch_Pulverized.label>
+  <LastAutumn_ModuleResearch_Pulverized.description>等级 1 · 锅炉系统插件。可开关强化燃烧。开启时供热上限 ×1.5，耗煤与维护衰减 ×2。\n\n第三章起可研发。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Pulverized.description>
+  <LastAutumn_ModuleResearch_Reinforced.label>强化炉芯外壳</LastAutumn_ModuleResearch_Reinforced.label>
+  <LastAutumn_ModuleResearch_Reinforced.description>等级 2 · 炉芯系统插件。维护值衰减速度降低 35%。\n\n第四章起，需先研发任意一项锅炉科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Reinforced.description>
+  <LastAutumn_ModuleResearch_Dual.label>双循环炉芯</LastAutumn_ModuleResearch_Dual.label>
+  <LastAutumn_ModuleResearch_Dual.description>等级 2 · 炉芯系统插件。最大供热量提高 30%，维护值衰减速度提高 50%。\n\n第四章起，需先研发任意一项锅炉科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Dual.description>
+  <LastAutumn_ModuleResearch_Thermoelectric.label>热电转换核心</LastAutumn_ModuleResearch_Thermoelectric.label>
+  <LastAutumn_ModuleResearch_Thermoelectric.description>等级 2 · 炉芯系统插件。可分流产热发电，每 1 heat/s 产生 6 W，不受冰气时代减益影响。\n\n第四章起，需先研发任意一项锅炉科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Thermoelectric.description>
+  <LastAutumn_ModuleResearch_Regulator.label>自调节炉芯</LastAutumn_ModuleResearch_Regulator.label>
+  <LastAutumn_ModuleResearch_Regulator.description>等级 2 · 炉芯系统插件。运行负荷低于 60% 时每天恢复 10 点维护值，达到 60% 时衰减加快 50%。\n\n第四章起，需先研发任意一项锅炉科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Regulator.description>
+  <LastAutumn_ModuleResearch_Diagnostics.label>自检测节点</LastAutumn_ModuleResearch_Diagnostics.label>
+  <LastAutumn_ModuleResearch_Diagnostics.description>等级 2 · 炉芯系统插件。能量塔插件科研点产出提高 25%。\n\n第四章起，需先研发任意一项锅炉科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Diagnostics.description>
+</LanguageData>

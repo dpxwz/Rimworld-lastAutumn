@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchTabDef>
+    <defName>LastAutumn_TowerModules</defName>
+    <label>Tower modules</label>
+    <generalTitle>Energy tower modules</generalTitle>
+    <generalDescription>Every 10,000 heat produced earns one module research point. Select a project to spend points and unlock its fabrication bench recipe. Research any boiler module to access core research in chapter 4.</generalDescription>
+  </ResearchTabDef>
+
+  <JobDef>
+    <defName>LastAutumn_InstallTowerModule</defName>
+    <driverClass>LastAutumn.JobDriver_TowerModule</driverClass>
+    <reportString>installing TargetA in TargetB.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>LastAutumn_RemoveTowerModule</defName>
+    <driverClass>LastAutumn.JobDriver_TowerModule</driverClass>
+    <reportString>removing TargetA from TargetB.</reportString>
+  </JobDef>
+
+  <ThingDef Name="LastAutumn_ModuleBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>LastAutumn.Thing_TowerModule</thingClass>
+    <stackLimit>1</stackLimit>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <statBases>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers><li>FabricationBench</li></recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Efficient</defName>
+    <label>Efficient burner</label>
+    <description>Tier 1 · Boiler module. Reduces coal per unit of heat by 20%.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Efficient</defName>
+    <label>efficient burner module</label>
+    <description>Boiler module. Reduces coal per unit of heat by 20%.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleBoiler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases><WorkToMake>6000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Efficient</researchPrerequisite>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Pressure</defName>
+    <label>Boosted boiler</label>
+    <description>Tier 1 · Boiler module. Increases maximum heat output by 30% and coal per unit of heat by 15%.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Pressure</defName>
+    <label>boosted boiler module</label>
+    <description>Boiler module. Increases maximum heat output by 30% and coal per unit of heat by 15%.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleBoiler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <statBases><WorkToMake>8000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Pressure</researchPrerequisite>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Mixed</defName>
+    <label>Multi-fuel firebox</label>
+    <description>Tier 1 · Boiler module. Prioritize fuels. Wood counts as 0.5 coal, chemfuel as 0.8.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>2</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Mixed</defName>
+    <label>multi-fuel firebox module</label>
+    <description>Boiler module. Prioritize fuels. Wood counts as 0.5 coal, chemfuel as 0.8.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleBoiler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>45</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <statBases><WorkToMake>8500</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Mixed</researchPrerequisite>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Slow</defName>
+    <label>Slow burner</label>
+    <description>Tier 1 · Boiler module. Below 60% load, coal use -40%. Otherwise +20%\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>3</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Slow</defName>
+    <label>slow burner module</label>
+    <description>Boiler module. Below 60% load, coal use -40%. Otherwise +20%\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleBoiler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>35</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases><WorkToMake>7000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Slow</researchPrerequisite>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Pulverized</defName>
+    <label>Coal injector</label>
+    <description>Tier 1 · Boiler module. Toggle forced firing. Heat capacity ×1.5, coal use and wear ×2.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>0</researchViewX>
+    <researchViewY>4</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Pulverized</defName>
+    <label>coal injector module</label>
+    <description>Boiler module. Toggle forced firing. Heat capacity ×1.5, coal use and wear ×2.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleBoiler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>55</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases><WorkToMake>9500</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Pulverized</researchPrerequisite>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Reinforced</defName>
+    <label>Reinforced shell</label>
+    <description>Tier 2 · Furnace core module. Slows maintenance decay by 35%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>250</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Reinforced</defName>
+    <label>reinforced shell module</label>
+    <description>Furnace core module. Slows maintenance decay by 35%.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>10000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Reinforced</researchPrerequisite>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Dual</defName>
+    <label>Dual-loop core</label>
+    <description>Tier 2 · Furnace core module. Increases maximum heat output by 30% and maintenance decay by 50%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>250</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Dual</defName>
+    <label>dual-loop core module</label>
+    <description>Furnace core module. Increases maximum heat output by 30% and maintenance decay by 50%.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>12000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Dual</researchPrerequisite>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Thermoelectric</defName>
+    <label>Thermoelectric core</label>
+    <description>Tier 2 · Furnace core module. Divert heat at 6 W per heat/s. Immune to Ice Age power loss.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>250</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>2</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Thermoelectric</defName>
+    <label>thermoelectric core module</label>
+    <description>Furnace core module. Divert heat at 6 W per heat/s. Immune to Ice Age power loss.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>14000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Thermoelectric</researchPrerequisite>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Regulator</defName>
+    <label>Regulating core</label>
+    <description>Tier 2 · Furnace core module. Running below 60% load restores 10 maintenance/day. At 60% or more, wear rises 50%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>250</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>3</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Regulator</defName>
+    <label>regulating core module</label>
+    <description>Furnace core module. Running below 60% load restores 10 maintenance/day. At 60% or more, wear rises 50%.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>35</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>13000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Regulator</researchPrerequisite>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Diagnostics</defName>
+    <label>Diagnostic node</label>
+    <description>Tier 2 · Furnace core module. Increases tower module research point production by 25%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_TowerModules</tab>
+    <baseCost>250</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1</researchViewX>
+    <researchViewY>4</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Diagnostics</defName>
+    <label>diagnostic node module</label>
+    <description>Furnace core module. Increases tower module research point production by 25%.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>10000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Diagnostics</researchPrerequisite>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

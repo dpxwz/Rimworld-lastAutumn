@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LastAutumn_TowerModules.label>能量塔插件</LastAutumn_TowerModules.label>
+  <LastAutumn_TowerModules.generalTitle>能量塔插件研发</LastAutumn_TowerModules.generalTitle>
+  <LastAutumn_TowerModules.generalDescription>能量塔每产出 10,000 heat 即积累 1 点插件科研点。选中科技并消耗专用点数，解锁精密制造台的对应配方。第三章开放锅炉科技，研发任意一项后，第四章可研发炉芯科技。</LastAutumn_TowerModules.generalDescription>
+</LanguageData>
