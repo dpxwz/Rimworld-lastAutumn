@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能量塔改装 · 第 143 号工程</title>
+<style>
+:root {
+  --ink:#f1f8fb; --sub:#bfdbec; --line:#a3d1ec88; --navy:#082f55;
+  --brass:#ffda90; --good:#92f6d2; --bad:#ffae93;
+  --mono:Consolas,monospace; --serif:"SimSun","Songti SC",serif;
+  --u:min(1vw,1.65vh); color:var(--ink); background:#092f57;
+  font:clamp(13px,1.14 * var(--u),22px)/1.5 "Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+button:disabled{cursor:default}
+svg{display:block;overflow:visible;pointer-events:none}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sheet{
+  position:relative;isolation:isolate;overflow:hidden;min-height:620px;height:100dvh;
+  background:radial-gradient(ellipse at 49% 42%,#20679c,#114d82 49%,#0a3867 92%);
+}
+#sheet:before,#sheet:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#sheet:before{
+  --g:rgba(189,224,252,.077);--h:rgba(189,224,252,.105);
+  background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px),
+                   linear-gradient(var(--h) 1px,transparent 1px),linear-gradient(90deg,var(--h) 1px,transparent 1px);
+  background-size:1.5rem 1.5rem,1.5rem 1.5rem,7.5rem 7.5rem,7.5rem 7.5rem;
+  background-position:center center;
+}
+#sheet:after{
+  z-index:2;opacity:.21;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.94' d='M0 0H180V180H0z'/%3E%3C/svg%3E");
+}
+#border{position:absolute;inset:1.35rem;border:1px solid #d1ecff91;outline:1px solid #add8f451;outline-offset:.32rem;pointer-events:none}
+#border i{position:absolute;width:1.2rem;height:1.2rem}
+#border i:before,#border i:after{content:"";background:#d8edff;position:absolute;top:50%;width:100%;height:1px}
+#border i:after{transform:rotate(90deg)}
+#border span{position:absolute;transform:translate(-50%,-50%);font: .68rem var(--mono);color:#bee5ffb8}
+#border .top{margin-top:.7rem}
+#border .bottom{margin-top:-.7rem}
+#border .left{margin-left:.7rem}
+#border .right{margin-left:-.7rem}
+#workspace{position:relative;height:100%;max-width:200vh;margin:auto}
+header,#summary,footer{position:absolute}
+header{top:6.4%;left:5.2%}
+.logo{display:flex;align-items:center;gap:1rem}
+#seal{width:4.1rem;height:4.1rem}
+h1{font:900 2.45rem/1.2 var(--serif);letter-spacing:.12em;text-shadow:0 2px 3px #08365a55}
+.eyebrow{display:flex;align-items:center;gap:.72rem;color:var(--sub);font-size:.78rem;letter-spacing:.19em;margin-top:.32rem}
+.eyebrow:before{content:"";width:1.9em;height:1px;background:var(--sub)}
+#chapters{display:flex;align-items:center;justify-content:space-between;width:18rem;margin-top:1.4rem;border-block:1px solid var(--line);background:#05284942}
+#chapters button{display:grid;place-items:center;width:2.5rem;height:2.5rem}
+#chapters button:disabled{opacity:.32}
+#chapters button:enabled:hover,.close:hover{background:#d8ecff22;color:var(--brass)}
+#chapter{font-weight:600;letter-spacing:.12em}
+#chapter em{font:600 1.05em var(--mono);letter-spacing:.07em;color:var(--brass);margin-right:1em;padding-right:1em;border-right:1px solid var(--line)}
+#summary{right:5.2%;top:6.6%;width:19rem;padding:0 .1rem .7rem;border-bottom:1px solid var(--line)}
+#summary h2{display:flex;gap:.55em;align-items:center;font-size:1.16em;letter-spacing:.1em;padding-bottom:.55em;margin-bottom:.48em;border-bottom:2px solid #ceeaffbd}
+#summary h2 small{margin-left:auto;letter-spacing:.05em;font-size:.7em;font-weight:400;color:var(--sub)}
+#totals{display:grid;gap:.35em}
+.stat{display:flex;align-items:center;gap:.65em;font-size:.96em}
+.stat .icon{color:var(--sub);width:1.15em;height:1.15em}
+.stat b{font:bold 1.22em var(--mono);margin-left:auto}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.note{font-size:.84em;color:var(--sub);overflow-wrap:anywhere}
+#drawing{position:absolute;height:89%;width:49%;left:25.5%;top:4.5%}
+#leaders{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;width:17.2rem;text-align:left;display:flex;align-items:center;gap:1.05rem;isolation:isolate;padding-bottom:.8rem;border-bottom:1.5px solid #ecf8ff}
+.slot.left{left:8%}.slot.right{right:8%}
+.slot[data-id="2"]{top:31%}.slot[data-id="1"]{top:41%}
+.slot[data-id="0"]{top:64%}.slot[data-id="3"]{top:70%}
+.tile{flex:none;display:grid;place-items:center;width:5.3rem;aspect-ratio:1;background:linear-gradient(145deg,#1b5583,#062d55);border:1px solid #d3edff;box-shadow:inset 0 0 0 .24rem #10395c,inset 0 0 0 calc(.24rem + 1px) #92c6e799,0 .2rem .6rem #072c5055;position:relative}
+.tile:before,.tile:after{content:"";position:absolute;inset:-2px;background:linear-gradient(currentColor,currentColor) top left,linear-gradient(currentColor,currentColor) bottom right;background-repeat:no-repeat;background-size:.9rem 3px}
+.tile:after{transform:rotate(90deg)}
+.tile svg{width:82%;height:82%;stroke-width:1.6;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.slot .name{display:flex;align-items:center;gap:.5em;font-size:1.24rem;font-weight:bold;letter-spacing:.06em}
+.name small{font:normal .76em var(--mono);color:#b5d8f3}
+.slot .module{margin-top:.5em;color:var(--brass);display:flex;align-items:center;gap:.52em;font-size:1em}
+.module:before{content:"";width:.39em;aspect-ratio:1;background:currentColor;transform:rotate(45deg)}
+.slot.empty .tile,.slot.lock .tile{background:#0b315552;border:1px dashed #bddffa;box-shadow:none}
+.slot.empty .tile svg,.slot.lock .tile svg{width:40%;height:40%;stroke-width:1.3}
+.slot.empty .module,.slot.lock .module{color:var(--sub)}
+.empty .module:before,.lock .module:before{display:none}
+.slot.lock{opacity:.6;border-bottom-style:dashed}
+.slot:enabled:hover,.slot:focus-visible{color:var(--brass);border-color:var(--brass)}
+.slot:enabled:hover .tile{background:#265d84;border-color:var(--brass)}
+footer{bottom:6%;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.hint,.actions,.action,.close,.dialogHead{display:flex;align-items:center;gap:.65rem}
+.hint{color:var(--sub);font-size:.92rem}
+.actions{pointer-events:auto;gap:1rem}
+.action{border:1px solid #b2d7ecad;justify-content:center;padding:.72rem 1.24rem;font-weight:bold;letter-spacing:.09em;background:#082f55a8}
+.action:hover{background:#1e5685}
+.action.primary{color:#172f42;border:1px solid #ffedc2;outline:1px solid #f3ce92;outline-offset:2px;background:#f3d397}
+.action.primary:hover{background:#ffe7b9}
+#notice{position:absolute;bottom:calc(100% + .8rem);right:0;font-size:.9rem;color:var(--brass)}
+dialog{width:min(31rem,91vw);max-height:90dvh;overflow:auto;padding:1.3rem 1.6rem 1.65rem;color:var(--ink);background:linear-gradient(135deg,#164e79,#082d50);border:1px solid #d3eaff;outline:1px solid #abcfea88;outline-offset:4px;box-shadow:0 2rem 6rem #04162788}
+dialog::backdrop{background:#00182eb0}
+.dialogHead{justify-content:space-between;margin-bottom:1em}
+.dialogHead h2{font:700 1.45rem var(--serif)}
+.close{padding:.4rem}
+#options{display:grid;gap:.62rem}
+.option{display:block;text-align:left;border:1px solid #bedbfd4f;background:#05264670;padding:.8em 1em}
+.option b{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.option small{font-weight:400;color:var(--brass)}
+.option p{font-size:.9em;margin-top:.3em;color:#cfe5f7}
+.option.current{border-color:var(--brass)}
+.option:hover{background:#246293}
+@media (max-aspect-ratio:7/5) {
+ .slot.left{left:5%}.slot.right{right:5%}
+ #drawing{width:44%;left:28%}
+ .slot{width:16rem;gap:.75rem}
+}
+@media (max-width:860px), (max-aspect-ratio:1/1) {
+ :root{font-size:clamp(11px,2.3vw,15px)}
+ #sheet{min-height:max(740px,52rem)}
+ #border{inset:.75rem}#border span{display:none}
+ header,#summary{top:4%}
+ .logo{gap:.5rem}#seal{width:2.7rem;height:2.7rem}
+ h1{font-size:1.45rem}.eyebrow{font-size:.74rem;letter-spacing:.02em;margin-top:.17rem}
+ .eyebrow:before{display:none}
+ #chapters{width:13.4rem;margin-top:.9rem}#chapter{letter-spacing:.03em;font-size:.9rem}
+ #chapter em{margin-right:.45em;padding-right:.45em}
+ #summary{width:42%}#summary h2{font-size:1rem;letter-spacing:0;gap:.3em}
+ #summary h2 small{font-size:.75em}#totals{font-size:.95em}
+ .stat{gap:.3em}
+ .slot{width:22%;display:grid;justify-items:center;gap:.35rem;padding-bottom:.5rem;text-align:center}
+ .slot .name{font-size:1rem;justify-content:center}.name small,.module:before{display:none}
+ .slot .module{justify-content:center;font-size:.9rem;margin-top:.1rem}
+ .slot[data-id="2"]{top:29%}.slot[data-id="1"]{top:37%}
+ .slot[data-id="0"]{top:62%}.slot[data-id="3"]{top:68%}
+ #drawing{width:56%;left:22%;top:23%;height:62%}
+ footer{bottom:4%}.hint{font-size:.87rem;max-width:38%}.actions{gap:.55rem}
+ .action{padding:.65rem .82rem}
+}
+@media(max-width:360px){
+ #seal,.hint .icon{display:none}
+ #chapters{width:12rem}
+ .slot .module{font-size:.84rem}
+ .action{padding:.65rem .55rem}
+}
+</style>
+</head>
+<body>
+<main id="sheet">
+ <div id="border" aria-hidden="true"></div>
+ <div id="workspace">
+  <svg id="drawing" viewBox="0 0 1024 1536" xmlns="http://www.w3.org/2000/svg" aria-label="能量塔装配图" role="img"></svg>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <header>
+   <div class="logo">
+    <svg id="seal" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+    <div><h1>能量塔改装</h1><div class="eyebrow">皇家工程院 · 第 143 号工程</div></div>
+   </div>
+   <nav id="chapters" aria-label="预览章节">
+    <button id="prev" aria-label="上一章"></button><span id="chapter" aria-live="polite"></span><button id="next" aria-label="下一章"></button>
+   </nav>
+  </header>
+  <section id="summary"><h2></h2><div id="totals" aria-live="polite"></div></section>
+  <div id="slots"></div>
+  <footer>
+   <div class="hint"></div>
+   <div class="actions"><button id="reset" class="action">还原</button><button id="save" class="action primary">保存方案</button></div>
+   <div role="status" id="notice"></div>
+  </footer>
+ </div>
+</main>
+<dialog id="picker" aria-labelledby="pickerTitle">
+ <div class="dialogHead"><h2 id="pickerTitle"></h2><button class="close" aria-label="关闭"></button></div>
+ <div id="options"></div>
+</dialog>
+<script>
+"use strict";
+
+const $ = s => document.querySelector(s);
+const range = (n, make) => Array.from({length:n}, (_,i)=>make(i)).join('');
+const rad = a => a*Math.PI/180;
+const num = x => Math.round(x*100)/100;
+const pt = (y,r,a,aspect=.80) => [num(r*Math.cos(rad(a))), num(y+r*aspect*Math.sin(rad(a)))];
+const path = (d,fill='none',w=2,attr='')=>`<path d="${d}" fill="${fill}" stroke-width="${w}" ${attr}/>`;
+const oval = (x,y,r,h,fill='none',w=2,attr='')=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${fill}" stroke-width="${w}" ${attr}/>`;
+const line = (a,b,w=2,attr='')=>path(`M${a}L${b}`,'none',w,attr);
+const arc = (y,r,a=0,b=180,k=.80)=>`M${pt(y,r,a,k)}A${r} ${r*k} 0 ${Math.abs(b-a)>180?1:0} ${b>a?1:0} ${pt(y,r,b,k)}`;
+const group = (body,transform='',attr='')=>`<g transform="${transform}" ${attr}>${body}</g>`;
+const translate = (x,y,body)=>group(body,`translate(${x} ${y})`);
+const ink='#ecf8ff', blue='#174f80', dark='#103e69', light='#23689b', hatch='url(#hatch)', fine='url(#fine)';
+function studs(y,r,n,a=0,b=360,size=3){
+  return range(n,i=>oval(...pt(y,r,a+(b-a)*(i+.5)/n),size,size*.8,ink,0));
+}
+function pipe(d,width,fill=dark){
+  return path(d,'none',width+4,`stroke="${ink}"`)+path(d,'none',width,`stroke="${fill}"`)+
+    path(d,'none',1.4,'opacity=".75" transform="translate(-2 -3)"');
+}
+function band(y,r,height,fill=dark){
+  return path(arc(y,r)+`v${height}`+arc(y+height,r,180,0).replace('M','L')+'Z',fill,2.5)+path(arc(y+height-4,r),'none',1.2);
+}
+function drum(y,r,h){
+  return band(y,r,h,blue)+range(13,i=>{
+    let [x,t]=pt(y,r,i*15);
+    return line([x,t],[x,t+h],1.3)+line([x+3,t],[x+3,t+h],1,'opacity=".55"');
+  })+path(`M${r},${y}v${h}l-44 ${r*.45}v-${h}Z`,hatch,0)+
+    band(y+h-25,r+2,19)+studs(y+h-15,r+2,26,0,180,2.6);
+}
+function gauge(x,y,r,angle){
+  let dial=oval(0,5,r+3,r+3,dark,3)+oval(0,0,r,r,blue,3)+oval(0,0,r-7,r-7,dark)+oval(0,0,r-12,r-12)+
+    range(31,i=>line(pt(0,r-15,145+i*8,1),pt(0,r-(i%5?21:27),145+i*8,1),i%5?1.5:3))+
+    line(pt(0,13,angle+180,1),pt(0,r-17,angle,1),4)+oval(0,0,5,5,ink)+path('M-13 19H13M-8 24H8');
+  return group(dial,`translate(${x} ${y}) rotate(${x?-13:0}) scale(1 .78)`);
+}
+// The plate, scaffolding and pressure vessels use the same coordinates as the five 1024×1536 tower sprites.
+function foundation(ch){
+  let y=1137;
+  let s=band(y,410,16)+oval(0,y,410,328,blue,3)+oval(0,y,401,321)+oval(0,y,393,314)+
+    range(24,i=>line(pt(y,393,i*15+4),pt(y,277,i*15+4),1.6))+studs(y,397,72)+
+    oval(0,y,304,243,dark)+oval(0,y,290,232,hatch)+oval(0,y,270,216,dark,3);
+  s+=range(8,i=>{
+    const a=22.5+i*45,[x,t]=pt(y,350,a);
+    let plate=path('M-34 -17H34L40 -9V9L34 17H-34L-40 9V-9Z',dark)+
+      oval(-24,0,7,7,blue)+oval(24,0,7,7,blue)+range(5,j=>line([j*5-10,-12],[j*5-10,12],1.4));
+    return group(plate,`translate(${x} ${t}) scale(1 .8) rotate(${a})`);
+  });
+  if(ch===1){
+    return s+range(5,i=>{
+      let t=(i-2)*56,x=Math.sqrt(260**2-(t/.8)**2);
+      return pipe(`M${-x} ${y+t}H${x}`,9);
+    })+pipe('M116 952V1326',10)+range(3,i=>{
+      let x=-107+i*29;
+      return path(`M${x} 892h26l-67 423h-26Z`,blue)+line([x+7,904],[x-56,1302],1.2)+
+        oval(x+11,911,3,3,ink)+oval(x-50,1296,3,3,ink);
+    });
+  }
+  s+=oval(0,1109,224,179,blue,3)+oval(0,1110,203,162,dark)+oval(0,1112,169,135,hatch)+
+    oval(0,1114,142,114,dark)+studs(1110,214,32);
+  if(ch>=3){
+    s+=pipe('M-177 1061H-237V1137L-339 1166Q-360 1171 -342 1212A386 300 0 0 0 112 1409L135 1433',16)+
+      pipe('M-144 1133Q-197 1153 -191 1208L-217 1267Q-228 1288 -207 1301A315 214 0 0 0 246 1250Q258 1229 281 1244L312 1260V1285',32)+
+      range(6,i=>line([i*9-106,1327+i],[i*9-112,1365+i],3))+
+      range(4,i=>line([i*6+199,1269-i*5],[i*6+223,1299-i*5],2.6))+
+      oval(144,1310,24,22,dark,4)+oval(144,1310,16,15)+path('M144 1294v31m-16 -15h32',ink,3)+
+      oval(144,1310,5,5,ink)+oval(313,1287,26,18);
+  }
+  return s;
+}
+function scaffold(ch){
+  const top=[0,0,727,584,415][ch];
+  let s='';
+  if(ch===2)s+=pipe(`M-375 ${top+5}L-173 ${top-187}`,18)+pipe(`M-359 ${top+46}L-253 ${top-115}`,13)+
+    path('M-165 540V638q0 20 15 10l3 -9','none',4);
+  for(let x of [-378,-349,-267,-240])s+=pipe(`M${x} ${top+(x===-378||x===-267?-66:78)}v${1030-top}`,9);
+  s+=pipe(`M-350 ${top+130}L-244 1000M-244 ${top+119}L-350 1030M-349 1033V1195L-229 1050`,10);
+  for(let t of [991,top+90]) s+=range(4,i=>{
+    let x=-391+i*30;
+    return path(`M${x} ${t-92-i*4}l30 -4 47 175v15l-30 5Z`,blue)+
+      path(`M${x+3} ${t-83-i*4}l44 165 30 -5m-30 5v14M${x+17} ${t-70-i*4}l35 130`,'none',1.4);
+  });
+  return s;
+}
+function boiler(ch){
+  let s=drum(855,173,252)+band(913,177,34,hatch)+band(875,176,20,light)+studs(884,176,20,0,180);
+  s+=drum(747,164,152)+oval(0,789,164,132,blue,3)+oval(0,757,146,115,blue)+
+    range(16,i=>line(pt(749,92,22.5*i),pt(789,164,22.5*i),1.6))+oval(0,746,98,78,dark,3)+studs(746,91,20);
+  if(ch===3) s+=range(5,i=>{
+    let [x,t]=pt(744,55,72*i-10);
+    return oval(x,t,17,14,dark)+oval(x,t-8,17,14,blue)+oval(x,t-8,12,10,dark);
+  });
+  if(ch>=4)s+=gauge(0,1009,71,ch===4?240:320);
+  return s;
+}
+function furnace(ch){
+  let s=drum(595,152,88)+drum(348,165,226)+band(450,170,24,hatch)+
+    range(9,i=>{
+      let [x,y]=pt(343,168,i*22.5);
+      return pipe(`M${x} ${y+174}V${y}l${num(-x/13)} -28`,i%2?19:13,light)+
+        line([x-8,y+154],[x+8,y+154],3);
+    })+oval(0,350,166,133,blue,3)+oval(0,348,150,120,dark)+studs(350,157,32);
+  if(ch===4) s+=range(7,i=>{
+    let [x,y]=i===6?[0,343]:pt(343,86,i*60),r=i===6?35:27;
+    return oval(x,y,r,r*.8,dark)+oval(x,y-13,r,r*.8,light,3)+oval(x,y-13,r-6,(r-6)*.8,hatch);
+  });
+  if(ch===5){
+    s+=band(334,228,18)+oval(0,334,228,182,blue,3)+oval(0,336,215,172,hatch)+
+      oval(0,310,211,163,blue,3)+range(20,i=>{
+        let a=18*i;
+        return path(`M${pt(304,103,a)}Q${pt(291,166,a)} ${pt(310,211,a,.773)}`,'none',2.8)+
+          line(pt(306,115,a+1.5),pt(308,205,a+1.5,.773),1.1);
+      })+oval(0,304,111,89,light,3)+studs(304,104,24)+oval(0,304,96,77,dark,3)+
+      oval(0,306,89,70,hatch)+oval(0,326,75,53,blue)+oval(0,337,60,41,dark)+oval(0,349,41,26,fine);
+  }
+  return s;
+}
+function tower(ch){
+  let s=foundation(ch);
+  if(ch===1)return s;
+  const rings=ch<4?[899]:[899,645,477];
+  const top=[0,0,864,722,339,233][ch];
+  for(let y of rings)s+=pipe(arc(y,223,180,360),11);
+  for(let i=0;i<4;i++){
+    let a=202.5+i*45, [x,t]=pt(top,220,a);
+    s+=pipe(`M${x} ${t}V${pt(1115,220,a)[1]}`,11)+oval(x,t,6,4,light);
+  }
+  if(ch>=3){
+    s+=boiler(ch);
+    if(ch>=4)s+=furnace(ch);
+    s+=path('M-224 755L-288 856L-293 954L-236 1057L-181 1016L-240 916L-220 810Z',fine)+
+      path('M-222 706L-298 816L-297 907L-241 1006V1055M-298 816V857M-297 907V947','none',5)+
+      range(8,i=>line([-261,1007+i*27],[-217,992+i*27],3))+pipe('M-263 986v224M-218 973v222',6);
+  }
+  if(ch>=4)s+=path('M214 338L271 412L281 534L216 568L216 536L242 505L229 388Z',fine)+
+    path('M215 295L269 362L285 463L281 535M269 362V411M285 463L242 477','none',4);
+  for(let y of rings)s+=band(y,228,15)+studs(y+8,228,24,0,180,2.3);
+  for(let i=0;i<3;i++){
+    const a=22.5+i*45,b=a+45;
+    for(let [t,u] of [[898,1112],...(ch>=4?[[478,641]]:[])]){
+      s+=pipe(`M${pt(t,220,a)}L${pt(u,220,b)}`,8);
+      if(ch>=4)s+=pipe(`M${pt(t,220,b)}L${pt(u,220,a)}`,8);
+    }
+  }
+  for(let i=0;i<4;i++){
+    let a=22.5+i*45,[x,t]=pt(top,220,a),u=pt(1115,220,a)[1];
+    s+=pipe(`M${x} ${t}V${u}`,12)+oval(x,t,7,5,light)+
+      path(`M${x-9} ${u-23}h18l8 26 -11 6h-23Z`,dark)+oval(x,u-6,3,3,ink);
+    for(let y of rings)s+=translate(x,pt(y+9,220,a)[1],path('M-12 -11h24v22h-24Z',blue)+oval(0,0,4,4));
+  }
+  if(ch<5)s+=scaffold(ch);
+  if(ch===5)s+=pipe('M-222 350L-347 1260M224 350L357 1200',3)+gauge(49,777,62,242);
+  return s;
+}
+
+
+function drafting(ch){
+  const top=[0,800,525,515,177,51][ch],mid=(top+1470)/2;
+  const label=(x,y,text,rotation=0)=>`<text transform="translate(${x} ${y}) rotate(${rotation})" text-anchor="middle" fill="#d7f1ff" stroke="none" font-size="22" font-family="Consolas,monospace" letter-spacing="2">${text}</text>`;
+  const dash='stroke-dasharray="23 8 4 8"';
+  let s=line([0,top-65],[0,1545],1.6,dash)+line([-543,1137],[543,1137],1.6,dash)+
+    oval(0,1137,443,354,'none',1.7,dash)+oval(0,1137,457,365,'none',1.2)+
+    range(120,i=>line(pt(1137,460,i*3),pt(1137,i%5?467:484,i*3),i%5?1:2))+
+    line([-460,top],[-44,top],1.5)+line([-461,1475],[-127,1475],1.5)+
+    path(`M-440 ${top}v${mid-top-72}M-440 ${mid+72}V1475M-449 ${top+9}l18 -18M-449 1484l18 -18`)+
+    label(-433,mid,`EL. +${[0,'0.00','4.20','6.00','10.50','12.00'][ch]}`,-90)+
+    path('M-409 1206V1540M409 1206V1540M-409 1523H-68M68 1523H409M-419 1533l20 -20M399 1533l20 -20','none',1.5)+label(0,1530,'Ø 7 000');
+  if(ch>=3){
+    const y=ch===3?746:320;
+    s+=oval(0,y,260,208,'none',1.4,dash)+oval(0,y,277,222,'none',1.2)+
+      line([-370,y],[370,y],1.5,dash)+path(`M310 ${y-208}H76M310 ${y+208}H76M291 ${y-208}v146m0 124v146M281 ${y-198}l20 -20M281 ${y+218}l20 -20`,'none',1.5)+
+      label(298,y,'Ø 3 800',-90)+range(8,i=>line(pt(y,253,i*45),pt(y,292,i*45),1.5));
+  }
+  return group(s,'','opacity=".60"');
+}
+function drawTower(){
+  // Keep the short stages centred while retaining space for the callouts.
+  const offset=[0,-374,-222,-222,-57,0][chapter];
+  $('#drawing').innerHTML=`<defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="9" height="9" fill="${dark}"/><path d="M0 0V9" stroke="#b6e3ff" stroke-width="2"/>
+    </pattern>
+    <pattern id="fine" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+      <rect width="6" height="6" fill="${blue}"/><path d="M0 0V6" stroke="#ceeaff" stroke-width="2"/>
+    </pattern></defs>
+    <g id="plate" stroke="${ink}" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(512 ${offset})">
+      ${drafting(chapter)}${tower(chapter)}
+    </g>`;
+  $('#drawing').setAttribute('aria-label',stages[chapter]+'装配蓝图');
+}
+function artwork(){
+  $('#seal').innerHTML=group(
+    range(14,i=>group(path('M-6 -34L-5 -43H5L6 -34Z',ink,0),`rotate(${i*360/14})`))+
+    oval(0,0,35,35,'none',6)+oval(0,0,29,29,'none',1)+
+    path('M-19 19H19M-14 13H14L10 2V-17H-10V2ZM-14 -14H14M-14 -4H14M-13 4H13M-5 -12V-5M0 -12V-5M5 -12V-5M-8 6V11M0 6V11M8 6V11','none',3)+
+    path('M-25 9L-17 -5V10ZM25 9L17 -5V10Z',ink,0),'',`stroke="${ink}"`);
+  $('#border').innerHTML=range(4,i=>`<i style="left:calc(${i%2*100}% - .6rem);top:calc(${Math.floor(i/2)*100}% - .6rem)"></i>`)+
+    [0,100].map(x=>range(6,i=>`<span class="${x?"right":"left"}" style="left:${x}%;top:${(i+.5)*100/6}%">${String.fromCharCode(65+i)}</span>`)+
+      range(10,i=>`<span class="${x?"bottom":"top"}" style="top:${x}%;left:${5+i*10}%">${i+1}</span>`)).join('');
+}
+const icons={
+  prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',close:'M5 5l14 14M19 5L5 19',
+  plus:'M12 3v18M3 12h18',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',save:'M4 3h13l4 4v14H3V3ZM8 3v6h8V3M7 21v-8h10v8',
+  mouse:'M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0ZM12 6v4',
+  chart:'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+  heat:'M13 2c2 6-3 7 1 11 2-1 3-3 3-5 8 12-5 18-11 11-3-4-1-8 1-10 0 2 1 3 2 3 2-3-1-5 4-10Z',
+  coal:'M2 15l5-9 9-2 6 10-4 6H6ZM7 6l6 6 3-8m-3 8-7 8m7-8 5 8M2 15l11-3 9 2',
+  wear:'M14 4a6 6 0 0 0-4 8l-7 6a2 2 0 0 0 3 3l7-7a6 6 0 0 0 8-7l-4 4-4-4 3-4Z',
+  air:'M3 7h11a2.5 2.5 0 1 0-2-4M2 12h17a2 2 0 1 0-2-3M4 17h11a2.5 2.5 0 1 1-2 4'
+};
+const icon = id=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]}"/></svg>`;
+function part(i){
+  const drawings=[
+    path('M12 53V21Q12 10 24 10H43Q53 10 53 22V53ZM9 53H56M16 53V59H23V53M42 53V59H49V53M11 21H54M11 25H54M11 46H54M18 10V5H26V10M39 10V5H47V10M12 28H6V42H12M53 29H59V42H53')+
+      oval(32,35,9,9)+oval(32,35,6,6)+path('M32 35L36 31M17 29V42M47 29V42M22 14H42M22 17H42'),
+    path('M16 15L23 7H41L48 15V49L41 57H23L16 49ZM12 15H52V20H12ZM12 44H52V49H12ZM19 10H45M19 54H45M12 23H7V41H12M52 23H57V41H52M20 23V41M44 23V41M20 32H25M39 32H44M32 20V25M32 39V44')+
+      oval(32,32,8,8)+path('M32 27L36 32 32 37 28 32Z')+range(5,j=>line([22+j*5,12],[22+j*5,15])),
+    path('M9 17H5V10H16M55 46H60V54H48M9 21H56M9 43H56M17 51V57H24V51M41 51V57H48V51')+
+      range(6,j=>translate(8+j*8,0,path('M0 47V16L2 11H5L7 16V47L5 52H2ZM3 16V46',dark,1.6)))+
+      path('M14 7Q17 4 14 2M30 7Q33 4 30 2M46 7Q49 4 46 2'),
+    path('M7 13H57V52H7ZM11 17H53V38H11ZM16 31L25 31 30 23 35 35 40 27 48 27M13 44H31M13 48H31M15 52V57H20V52M44 52V57H49V52')+
+      oval(39,45,3,3)+oval(49,45,3,3)
+  ];
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${drawings[i]}</svg>`;
+}
+
+
+const stages=['','基座','施工井架','锅炉','炉芯','完工塔体'];
+const systems=['锅炉系统','炉芯系统','散热系统','控制系统'];
+const unlock=[3,4,5,5];
+const stats={
+ heat:['最大供热量',1],coal:['单位热量耗煤',-1],air:['暖气片散热能力',1],wear:['维护值衰减速度',-1]
+};
+// Only unconditional percentage modifiers stack. Abilities and conditional rules stay separate.
+const modules=[
+ [
+  ['高效燃烧室',{coal:-20}],
+  ['增压锅炉',{heat:30,coal:15}],
+  ['混合燃料炉膛',{},'可改烧木材或化合燃料'],
+  ['低温慢燃锅炉',{},'负荷低于 60% 时耗煤 −40%，否则 +20%'],
+  ['煤粉喷射装置',{},'强化燃烧可消耗煤炭和维护值，短时提高供热量']
+ ],[
+  ['强化炉芯外壳',{wear:-35}],
+  ['双循环炉芯',{heat:40,wear:50}],
+  ['热电转换核心',{coal:20},'供热时同步发电'],
+  ['自调节炉芯',{},'低负荷时恢复维护值，高负荷时加速衰减'],
+  ['无约束反应炉芯',{},'可超载至额定功率的 200%，持续积累压力']
+ ],[
+  ['高压输热泵',{air:35}],
+  ['环形散热阵列',{},'消耗额外热量，为塔周围的室外区域供暖'],
+  ['蒸汽冲刷装置',{},'可主动融化塔周围的积雪'],
+  ['分区供热歧管',{},'可设置各用热设备的供热优先级'],
+  ['余热回收装置',{},'回收设备余热，补充蓄热水箱']
+ ],[
+  ['自动维护中枢',{},'自动消耗钢铁和零部件维护塔体'],
+  ['紧急供热协议',{},'可延后维护停机，事后须大修'],
+  ['热信号抑制器',{heat:-15},'供热造成的隐蔽值损失降低'],
+  ['蒸汽防御矩阵',{},'可释放高压蒸汽，敌我均会受伤'],
+  ['最后的黎明',{},'一次性极限运行 24 小时，随后停机重建']
+ ]
+];
+const key='lastAutumn.blueprint.v1';
+let chapter=5, saved=[0,1,0,-1];
+try{
+  const stored=JSON.parse(localStorage.getItem(key));
+  if(Array.isArray(stored)&&stored.length===4&&stored.every((m,i)=>Number.isInteger(m)&&(m===-1||modules[i][m])))saved=stored;
+}catch{}
+let plan=saved.slice(), timer;
+const available=i=>chapter>=unlock[i];
+const signed=v=> (v>0?'+':'−')+Math.abs(v)+'%';
+function effects(){
+  const total={},notes=[];
+  let count=0;
+  plan.forEach((m,i)=>{
+    if(!available(i)||m===-1)return;
+    count++;
+    const [,values,note]=modules[i][m];
+    for(const [key,value] of Object.entries(values))total[key]=(total[key]||0)+value;
+    if(note)notes.push(note);
+  });
+  $('#summary h2').innerHTML=icon('chart')+'改装效果汇总'+`<small>已安装 ${count} / 4</small>`;
+  const list=Object.keys(stats).filter(k=>total[k]).sort((a,b)=>Math.sign(total[b]*stats[b][1])-Math.sign(total[a]*stats[a][1]));
+  $('#totals').innerHTML=list.map(k=>`<div class="stat">${icon(k)}${stats[k][0]}<b class="${total[k]*stats[k][1]>0?'good':'bad'}">${signed(total[k])}</b></div>`).join('')+
+    notes.map(note=>`<div class="note">◇ ${note}</div>`).join('')||
+    '<div class="note">暂无生效的改装插件</div>';
+}
+function leaders(){
+  const matrix=$('#plate').getScreenCTM(),bounds=$('#workspace').getBoundingClientRect();
+  const targets=[
+    [[-194,1240],[176,1133],[-215,961],[260,1013]],
+    [[-195,1202],[179,1110],[-194,865],[204,915]],
+    [[-124,968],[95,833],[-67,705],[184,1073]],
+    [[-118,1005],[135,551],[-107,301],[56,980]],
+    [[-119,999],[130,559],[-128,291],[109,759]]
+  ][chapter-1];
+  $('#leaders').innerHTML=targets.map(([x,y],i)=>{
+    const node=new DOMPoint(x,y).matrixTransform(matrix),slot=$('.slot[data-id="'+i+'"]');
+    const box=slot.getBoundingClientRect(),side=i%2?-1:1;
+    const start=(side===1?box.right:box.left)-bounds.left-.5*side,t=box.bottom-bounds.top-.75;
+    const end=node.x-bounds.left,b=node.y-bounds.top;
+    const elbow=start+side*Math.max(0,Math.abs(end-start)-Math.min(Math.abs(t-b),Math.abs(end-start)*.78));
+    const active=slot.matches(':enabled:hover,:focus-visible');
+    const color=active?'#ffda90':ink;
+    const radius=Math.min(8,box.width*.065);
+    const d=`M${start} ${t}H${elbow}L${end} ${b}`;
+    return group(path(d,'none',3.8,'stroke="#103858" opacity=".7"')+
+      path(d,'none',active?2.4:1.5,available(i)?'':'stroke-dasharray="5 5"')+
+      oval(end,b,radius,radius,dark,1.5)+oval(end,b,radius*.46,radius*.46,available(i)?'#ffda90':ink,0),
+      '',`stroke="${color}" opacity="${available(i)?1:.54}"`);
+  }).join('');
+}
+function render(){
+  $('#chapter').innerHTML=`<em>CH. 0${chapter}</em>${stages[chapter]}`;
+  $('#prev').disabled=chapter===1;
+  $('#next').disabled=chapter===5;
+  $('#notice').textContent='';
+  $('.hint').innerHTML=icon(chapter<3?'lock':'mouse')+(chapter<3?'第三章开放改装':'点击插槽安装或更换插件');
+  $('#slots').innerHTML=systems.map((name,i)=>{
+    const locked=!available(i),item=modules[i][plan[i]],state=locked?'lock':!item?'empty':'';
+    return `<button class="slot ${i%2?'right':'left'} ${state}" data-id="${i}" ${locked?'disabled':''}>
+      <span class="tile">${locked?icon('lock'):item?part(i):icon('plus')}</span>
+      <span><span class="name"><small>0${i+1}</small>${name}</span>
+      <span class="module">${locked?'第'+'一二三四五'[unlock[i]-1]+'章解锁':item?item[0]:'安装插件'}</span></span>
+    </button>`;
+  }).join('');
+  for(const button of document.querySelectorAll('.slot')){
+    button.onclick=()=>choose(Number(button.dataset.id));
+    for(const type of ['mouseenter','mouseleave','focus','blur'])button.addEventListener(type,leaders);
+  }
+  effects();
+  leaders();
+}
+function choose(i){
+  if(!available(i))return;
+  $('#pickerTitle').textContent=systems[i]+' · 选择插件';
+  $('#options').innerHTML=modules[i].map(([name,values,note],m)=>{
+    const desc=Object.entries(values).map(([k,v])=>`${stats[k][0]} <span class="${stats[k][1]*v>0?'good':'bad'}">${signed(v)}</span>`);
+    if(note)desc.push(note);
+    return `<button data-option="${m}" class="option ${m===plan[i]?'current':''}"><b>${name}${m===plan[i]?'<small>已安装</small>':''}</b><p>${desc.join('　')}</p></button>`;
+  }).join('')+(plan[i]===-1?'':'<button class="action" data-option="-1">拆下当前插件</button>');
+  for(const button of document.querySelectorAll('[data-option]'))button.onclick=()=>{
+    plan[i]=Number(button.dataset.option);
+    $('#picker').close();
+    render();
+    $('.slot[data-id="'+i+'"]').focus({preventScroll:true});
+  };
+  $('#picker').showModal();
+}
+function notify(message){
+  $('#notice').textContent=message;
+  clearTimeout(timer);
+  timer=setTimeout(()=>$('#notice').textContent='',2400);
+}
+function change(delta){
+  chapter=Math.max(1,Math.min(5,chapter+delta));
+  drawTower();
+  render();
+}
+for(const id of ['prev','next','save','reset'])$('#'+id).insertAdjacentHTML('afterbegin',icon(id));
+$('#prev').onclick=()=>change(-1);
+$('#next').onclick=()=>change(1);
+$('.close').innerHTML=icon('close');
+$('.close').onclick=()=>$('#picker').close();
+$('#picker').onclick=event=>{
+  if(event.target!==$('#picker'))return;
+  const r=event.target.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();
+};
+$('#reset').onclick=()=>{plan=saved.slice();render();notify('已还原至上次保存的方案')};
+$('#save').onclick=()=>{
+  saved=plan.slice();
+  try{localStorage.setItem(key,JSON.stringify(saved));notify('方案已保存在本机浏览器')}
+  catch{notify('浏览器存储不可用，仅在本次预览中保存')}
+};
+artwork();
+change(0);
+new ResizeObserver(leaders).observe($('#workspace'));
+
+</script>
+</body>
+</html>
