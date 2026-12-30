@@ -5,32 +5,25 @@
   <LastAutumn_OverloadedSteamHubRequiresBlueprint>Can only be built from the Academy of Engineering's monument blueprint.</LastAutumn_OverloadedSteamHubRequiresBlueprint>
   <LastAutumn_OverloadedSteamHubOnlyOneAllowed>Only one overloaded steam hub is allowed per map.</LastAutumn_OverloadedSteamHubOnlyOneAllowed>
 
-  <!-- Kingdom radio: Royal Hearing options and dialogue -->
-  <LastAutumn_RoyalHearing_OptApplyBlueprint>Apply for Energy Tower upgrade blueprint</LastAutumn_RoyalHearing_OptApplyBlueprint>
-  <LastAutumn_RoyalHearing_OptContactInterior>Contact Ministry of the Interior</LastAutumn_RoyalHearing_OptContactInterior>
-  <LastAutumn_RoyalHearing_OptContactInspectorate>Contact the Inspectorate</LastAutumn_RoyalHearing_OptContactInspectorate>
-  <LastAutumn_RoyalHearing_OptContactEngineering>Contact Academy of Engineering</LastAutumn_RoyalHearing_OptContactEngineering>
-
-  <LastAutumn_RoyalHearing_ApplyReply1>An upgrade blueprint? ...Ah, the energy tower boiler blueprint, right.</LastAutumn_RoyalHearing_ApplyReply1>
-  <LastAutumn_RoyalHearing_ApplyReply2>Hiss—</LastAutumn_RoyalHearing_ApplyReply2>
-  <LastAutumn_RoyalHearing_ApplyReply3>It can be approved, but every ministry in the capital is fighting for credit and dodging blame right now.</LastAutumn_RoyalHearing_ApplyReply3>
-  <LastAutumn_RoyalHearing_ApplyReply4>The boiler blueprint requires joint signatures from the Academy of Engineering, the Inspectorate, and the Finance Ministry before the quartermasters will release it.</LastAutumn_RoyalHearing_ApplyReply4>
-  <LastAutumn_RoyalHearing_ApplyReply5>So you'll have to negotiate with all three departments yourself.</LastAutumn_RoyalHearing_ApplyReply5>
-  <LastAutumn_RoyalHearing_ApplyReply6>Hold on, I'll sync their communications channels over to you.</LastAutumn_RoyalHearing_ApplyReply6>
-
-  <LastAutumn_RoyalHearing_InteriorChannelReply>The Ministry of the Interior demands qualifying sculptures in exchange for its seal.</LastAutumn_RoyalHearing_InteriorChannelReply>
-  <LastAutumn_RoyalHearing_InspectorateChannelReply>The Inspectorate demands qualifying weapons in exchange for its seal.</LastAutumn_RoyalHearing_InspectorateChannelReply>
-  <LastAutumn_RoyalHearing_EngineeringChannelReply>The Academy of Engineering has drop-podded an overloaded steam hub monument blueprint for you to build and test.</LastAutumn_RoyalHearing_EngineeringChannelReply>
-
   <!-- Parent quest: Royal Hearing: Three Seals -->
   <LastAutumn_RoyalHearingThreeSealsName>Royal Hearing: Three Seals</LastAutumn_RoyalHearingThreeSealsName>
-  <LastAutumn_RoyalHearingThreeSealsDescription>Without the official boiler upgrade blueprint, energy tower construction will soon stall.\n\nApply for the blueprint via the Kingdom communications radio, then satisfy the Ministry of the Interior, the Inspectorate, and the Academy of Engineering to secure all three seals. Completing this grants the Energy Tower Boiler Blueprint and {0} Kingdom contribution.</LastAutumn_RoyalHearingThreeSealsDescription>
-  <LastAutumn_RoyalHearingThreeSealsAwaitingApplication>Apply for the Energy Tower upgrade blueprint via the Kingdom radio.</LastAutumn_RoyalHearingThreeSealsAwaitingApplication>
-  <LastAutumn_RoyalHearingThreeSealsChannelsSynced>Contact each department via the Kingdom radio and fulfill their demands.</LastAutumn_RoyalHearingThreeSealsChannelsSynced>
-  <LastAutumn_RoyalHearingThreeSealsProgress>{0}\n\nSeals:\n- Ministry of the Interior: {1}\n- Inspectorate: {2}\n- Academy of Engineering: {3}</LastAutumn_RoyalHearingThreeSealsProgress>
+  <LastAutumn_RoyalHearingThreeSealsDescription>Without the official boiler upgrade blueprint, energy tower construction will soon stall. With the capital ministries squabbling over credit and dodging blame, the quartermasters will only release the boiler blueprint once it bears seals from the Ministry of the Interior, the Inspectorate, and the Royal Academy of Engineering.\n\nUse the buttons below to directly start and complete each department's sub-quest:\n- Ministry of the Interior: Deliver qualifying sculptures via orbital trade beacon.\n- The Inspectorate: Deliver qualifying weapons via orbital trade beacon.\n- Academy of Engineering: Build the drop-podded overloaded steam hub blueprint and complete its test run.\n\nCollecting all three seals grants the Energy Tower Boiler Blueprint and {0} Kingdom contribution.</LastAutumn_RoyalHearingThreeSealsDescription>
+  <LastAutumn_RoyalHearingThreeSealsProgress>Seals:\n- Ministry of the Interior: {0}\n- The Inspectorate: {1}\n- Academy of Engineering: {2}</LastAutumn_RoyalHearingThreeSealsProgress>
   <LastAutumn_RoyalHearingSealObtained>Obtained</LastAutumn_RoyalHearingSealObtained>
   <LastAutumn_RoyalHearingSealInProgress>In progress</LastAutumn_RoyalHearingSealInProgress>
-  <LastAutumn_RoyalHearingSealNotContacted>Not contacted</LastAutumn_RoyalHearingSealNotContacted>
+  <LastAutumn_RoyalHearingSealNotStarted>Not started</LastAutumn_RoyalHearingSealNotStarted>
+
+  <LastAutumn_RoyalHearingStartInteriorButton>Start: Ministry of the Interior (Sculptures)</LastAutumn_RoyalHearingStartInteriorButton>
+  <LastAutumn_RoyalHearingStartInspectorateButton>Start: The Inspectorate (Weapons)</LastAutumn_RoyalHearingStartInspectorateButton>
+  <LastAutumn_RoyalHearingStartEngineeringButton>Start: Academy of Engineering (Overloaded Hub)</LastAutumn_RoyalHearingStartEngineeringButton>
+  <LastAutumn_RoyalHearingViewInteriorButton>View: Ministry of the Interior (In progress)</LastAutumn_RoyalHearingViewInteriorButton>
+  <LastAutumn_RoyalHearingViewInspectorateButton>View: The Inspectorate (In progress)</LastAutumn_RoyalHearingViewInspectorateButton>
+  <LastAutumn_RoyalHearingViewEngineeringButton>View: Academy of Engineering (In progress)</LastAutumn_RoyalHearingViewEngineeringButton>
+  <LastAutumn_RoyalHearingDoneInteriorButton>Ministry of the Interior (Seal obtained)</LastAutumn_RoyalHearingDoneInteriorButton>
+  <LastAutumn_RoyalHearingDoneInspectorateButton>The Inspectorate (Seal obtained)</LastAutumn_RoyalHearingDoneInspectorateButton>
+  <LastAutumn_RoyalHearingDoneEngineeringButton>Academy of Engineering (Seal obtained)</LastAutumn_RoyalHearingDoneEngineeringButton>
+  <LastAutumn_RoyalHearingSubQuestStarted>Sub-quest started: {0}</LastAutumn_RoyalHearingSubQuestStarted>
+  <LastAutumn_RoyalHearingSubQuestUnavailable>Unable to start this department's sub-quest right now.</LastAutumn_RoyalHearingSubQuestUnavailable>
 
   <LastAutumn_RoyalHearingFinalRewardLabel>Three Seals Obtained: Boiler Blueprint Dispatched</LastAutumn_RoyalHearingFinalRewardLabel>
   <LastAutumn_RoyalHearingFinalRewardText>All three seals have been verified and the quartermasters have cleared the release.\n\nThe Energy Tower Boiler Blueprint has been drop-podded along with {0} Kingdom contribution.</LastAutumn_RoyalHearingFinalRewardText>

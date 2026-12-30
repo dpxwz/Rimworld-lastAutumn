@@ -5,32 +5,25 @@
   <LastAutumn_OverloadedSteamHubRequiresBlueprint>只能通过皇家工程院的纪念碑蓝图建造。</LastAutumn_OverloadedSteamHubRequiresBlueprint>
   <LastAutumn_OverloadedSteamHubOnlyOneAllowed>当前地图只能存在一座过载蒸汽枢纽。</LastAutumn_OverloadedSteamHubOnlyOneAllowed>
 
-  <!-- 王都通讯电台：王都听证会选项与对话 -->
-  <LastAutumn_RoyalHearing_OptApplyBlueprint>申请能量塔升级蓝图</LastAutumn_RoyalHearing_OptApplyBlueprint>
-  <LastAutumn_RoyalHearing_OptContactInterior>联系内政部</LastAutumn_RoyalHearing_OptContactInterior>
-  <LastAutumn_RoyalHearing_OptContactInspectorate>联系督军队</LastAutumn_RoyalHearing_OptContactInspectorate>
-  <LastAutumn_RoyalHearing_OptContactEngineering>联系工程院</LastAutumn_RoyalHearing_OptContactEngineering>
-
-  <LastAutumn_RoyalHearing_ApplyReply1>升级蓝图？……啊，能量塔锅炉的蓝图是吧</LastAutumn_RoyalHearing_ApplyReply1>
-  <LastAutumn_RoyalHearing_ApplyReply2>嘶——</LastAutumn_RoyalHearing_ApplyReply2>
-  <LastAutumn_RoyalHearing_ApplyReply3>批是能批，但现在王都各部都在抢功推责</LastAutumn_RoyalHearing_ApplyReply3>
-  <LastAutumn_RoyalHearing_ApplyReply4>锅炉的蓝图需要工程院，督军队和财务部三方联合签字，才能向仓管部门申请</LastAutumn_RoyalHearing_ApplyReply4>
-  <LastAutumn_RoyalHearing_ApplyReply5>所以得麻烦你自己向三个部门协商了</LastAutumn_RoyalHearing_ApplyReply5>
-  <LastAutumn_RoyalHearing_ApplyReply6>我稍等把这三个部门的通讯频道给你同步过去</LastAutumn_RoyalHearing_ApplyReply6>
-
-  <LastAutumn_RoyalHearing_InteriorChannelReply>内政部要求上缴一批合格雕塑，以换取印章。</LastAutumn_RoyalHearing_InteriorChannelReply>
-  <LastAutumn_RoyalHearing_InspectorateChannelReply>督军队要求上缴一批合格武器，以换取印章。</LastAutumn_RoyalHearing_InspectorateChannelReply>
-  <LastAutumn_RoyalHearing_EngineeringChannelReply>皇家工程院已空投“过载蒸汽枢纽”的纪念碑蓝图，要求建造并完成运行测试。</LastAutumn_RoyalHearing_EngineeringChannelReply>
-
   <!-- 总任务：王都听证会：三份印章 -->
   <LastAutumn_RoyalHearingThreeSealsName>王都听证会：三份印章</LastAutumn_RoyalHearingThreeSealsName>
-  <LastAutumn_RoyalHearingThreeSealsDescription>缺乏正式的锅炉升级蓝图，能量塔施工即将受阻。\n\n请通过王都通讯电台申请升级蓝图，并分别满足内政部、督军队与工程院的要求以集齐三份印章。完成后将获得「能量塔蓝图-锅炉」与 {0} 点王国贡献。</LastAutumn_RoyalHearingThreeSealsDescription>
-  <LastAutumn_RoyalHearingThreeSealsAwaitingApplication>请通过王都通讯电台申请能量塔升级蓝图。</LastAutumn_RoyalHearingThreeSealsAwaitingApplication>
-  <LastAutumn_RoyalHearingThreeSealsChannelsSynced>请在王都通讯电台联系各部门并完成其要求。</LastAutumn_RoyalHearingThreeSealsChannelsSynced>
-  <LastAutumn_RoyalHearingThreeSealsProgress>{0}\n\n印章进度：\n- 内政部：{1}\n- 督军队：{2}\n- 工程院：{3}</LastAutumn_RoyalHearingThreeSealsProgress>
+  <LastAutumn_RoyalHearingThreeSealsDescription>缺乏正式的锅炉升级蓝图，能量塔施工即将受阻。王都各部门正在互相推责抢功，锅炉蓝图的审批需要内政部、督军队与皇家工程院三方联合盖章，仓管部门才会放行。\n\n请直接在下方点击对应按钮，分别开启并完成三个部门的子任务以集齐三份印章：\n- 内政部：通过轨道贸易信标上缴一批合格雕塑。\n- 督军队：通过轨道贸易信标上缴一批合格武器。\n- 工程院：按空投蓝图建造过载蒸汽枢纽并完成运行测试。\n\n集齐三份印章后，将获得「能量塔蓝图-锅炉」与 {0} 点王国贡献。</LastAutumn_RoyalHearingThreeSealsDescription>
+  <LastAutumn_RoyalHearingThreeSealsProgress>印章进度：\n- 内政部：{0}\n- 督军队：{1}\n- 工程院：{2}</LastAutumn_RoyalHearingThreeSealsProgress>
   <LastAutumn_RoyalHearingSealObtained>已获得</LastAutumn_RoyalHearingSealObtained>
   <LastAutumn_RoyalHearingSealInProgress>进行中</LastAutumn_RoyalHearingSealInProgress>
-  <LastAutumn_RoyalHearingSealNotContacted>未联系</LastAutumn_RoyalHearingSealNotContacted>
+  <LastAutumn_RoyalHearingSealNotStarted>未开启</LastAutumn_RoyalHearingSealNotStarted>
+
+  <LastAutumn_RoyalHearingStartInteriorButton>开启子任务：内政部（提交雕塑）</LastAutumn_RoyalHearingStartInteriorButton>
+  <LastAutumn_RoyalHearingStartInspectorateButton>开启子任务：督军队（提交武器）</LastAutumn_RoyalHearingStartInspectorateButton>
+  <LastAutumn_RoyalHearingStartEngineeringButton>开启子任务：工程院（过载蒸汽枢纽）</LastAutumn_RoyalHearingStartEngineeringButton>
+  <LastAutumn_RoyalHearingViewInteriorButton>查看子任务：内政部（进行中）</LastAutumn_RoyalHearingViewInteriorButton>
+  <LastAutumn_RoyalHearingViewInspectorateButton>查看子任务：督军队（进行中）</LastAutumn_RoyalHearingViewInspectorateButton>
+  <LastAutumn_RoyalHearingViewEngineeringButton>查看子任务：工程院（进行中）</LastAutumn_RoyalHearingViewEngineeringButton>
+  <LastAutumn_RoyalHearingDoneInteriorButton>内政部（已获得印章）</LastAutumn_RoyalHearingDoneInteriorButton>
+  <LastAutumn_RoyalHearingDoneInspectorateButton>督军队（已获得印章）</LastAutumn_RoyalHearingDoneInspectorateButton>
+  <LastAutumn_RoyalHearingDoneEngineeringButton>工程院（已获得印章）</LastAutumn_RoyalHearingDoneEngineeringButton>
+  <LastAutumn_RoyalHearingSubQuestStarted>已开启子任务：{0}</LastAutumn_RoyalHearingSubQuestStarted>
+  <LastAutumn_RoyalHearingSubQuestUnavailable>当前无法开启该部门的子任务。</LastAutumn_RoyalHearingSubQuestUnavailable>
 
   <LastAutumn_RoyalHearingFinalRewardLabel>三份印章集齐：锅炉蓝图已空投</LastAutumn_RoyalHearingFinalRewardLabel>
   <LastAutumn_RoyalHearingFinalRewardText>三方印章已核验通过，仓管部门已放行审批。\n\n「能量塔蓝图-锅炉」已空投送达，同时获得 {0} 点王国贡献。</LastAutumn_RoyalHearingFinalRewardText>

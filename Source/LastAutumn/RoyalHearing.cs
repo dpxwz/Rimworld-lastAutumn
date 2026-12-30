@@ -26,6 +26,9 @@ internal static class RoyalHearingUtility
     internal const float InteriorTargetMarketValue = 2000f;
     internal const float InspectorateTargetMarketValue = 2000f;
 
+    internal static string ThreeSealsDescription =>
+        "LastAutumn_RoyalHearingThreeSealsDescription".Translate(FinalContributionReward).RawText;
+
     internal static MonumentMarker CreateOverloadedSteamHubMonumentMarker()
     {
         var sketch = new Sketch();
@@ -313,8 +316,7 @@ public sealed class QuestNode_RoyalHearingThreeSeals : QuestNode
         Faction kingdom = LastAutumnCampaign.GetOrCreateKingdom();
 
         slate.Set("resolvedQuestName", "LastAutumn_RoyalHearingThreeSealsName".Translate().RawText);
-        slate.Set("resolvedQuestDescription", "LastAutumn_RoyalHearingThreeSealsDescription".Translate(
-            RoyalHearingUtility.FinalContributionReward).RawText);
+        slate.Set("resolvedQuestDescription", RoyalHearingUtility.ThreeSealsDescription);
 
         var part = quest.AddPart<QuestPart_RoyalHearingThreeSeals>();
         part.kingdom = kingdom;
@@ -352,29 +354,22 @@ public sealed class QuestPart_RoyalHearingThreeSeals : QuestPart
             if (campaign == null)
                 return null;
 
-            string stepStatus = campaign.RoyalHearingAppliedForBlueprint
-                ? "LastAutumn_RoyalHearingThreeSealsChannelsSynced".Translate()
-                : "LastAutumn_RoyalHearingThreeSealsAwaitingApplication".Translate();
-
-            string interiorStatus = FormatSealStatus(
-                campaign.RoyalHearingInteriorIssued, campaign.RoyalHearingInteriorCompleted);
-            string inspectorateStatus = FormatSealStatus(
-                campaign.RoyalHearingInspectorateIssued, campaign.RoyalHearingInspectorateCompleted);
-            string engineeringStatus = FormatSealStatus(
-                campaign.RoyalHearingEngineeringIssued, campaign.RoyalHearingEngineeringCompleted);
+            string interiorStatus = FormatSealStatus(campaign, RoyalHearingDepartment.Interior);
+            string inspectorateStatus = FormatSealStatus(campaign, RoyalHearingDepartment.Inspectorate);
+            string engineeringStatus = FormatSealStatus(campaign, RoyalHearingDepartment.Engineering);
 
             return "LastAutumn_RoyalHearingThreeSealsProgress".Translate(
-                stepStatus, interiorStatus, inspectorateStatus, engineeringStatus);
+                interiorStatus, inspectorateStatus, engineeringStatus);
         }
     }
 
-    private static string FormatSealStatus(bool issued, bool completed)
+    private static string FormatSealStatus(LastAutumnCampaign campaign, RoyalHearingDepartment department)
     {
-        if (completed)
+        if (campaign.IsRoyalHearingDepartmentCompleted(department))
             return "LastAutumn_RoyalHearingSealObtained".Translate();
-        if (issued)
+        if (campaign.FindRoyalHearingSubQuest(department, activeOnly: true) != null)
             return "LastAutumn_RoyalHearingSealInProgress".Translate();
-        return "LastAutumn_RoyalHearingSealNotContacted".Translate();
+        return "LastAutumn_RoyalHearingSealNotStarted".Translate();
     }
 
     public override void ExposeData()
@@ -382,6 +377,124 @@ public sealed class QuestPart_RoyalHearingThreeSeals : QuestPart
         base.ExposeData();
         Scribe_References.Look(ref kingdom, "kingdom");
     }
+}
+
+[StaticConstructorOnStartup]
+[HarmonyPatch(typeof(MainTabWindow_Quests), "DoDescription")]
+internal static class RoyalHearingQuestTabPatches
+{
+    private const float ButtonWidth = 400f;
+    private const float ButtonHeight = 36f;
+    private const float ButtonSpacing = 6f;
+
+    private static readonly RoyalHearingDepartment[] OrderedDepartments =
+    {
+        RoyalHearingDepartment.Interior,
+        RoyalHearingDepartment.Inspectorate,
+        RoyalHearingDepartment.Engineering
+    };
+
+    static RoyalHearingQuestTabPatches()
+    {
+        new Harmony("alan.lastautumn").CreateClassProcessor(typeof(RoyalHearingQuestTabPatches)).Patch();
+    }
+
+    private static void Postfix(MainTabWindow_Quests __instance, Quest ___selected, Rect innerRect, ref float curY)
+    {
+        if (___selected == null || ___selected.State != QuestState.Ongoing)
+            return;
+
+        if (!___selected.TryGetFirstPartOfType(out QuestPart_RoyalHearingThreeSeals _))
+            return;
+
+        LastAutumnCampaign campaign = Current.Game?.GetComponent<LastAutumnCampaign>();
+        if (campaign == null)
+            return;
+
+        float width = Mathf.Min(innerRect.width, ButtonWidth);
+        for (int i = 0; i < OrderedDepartments.Length; i++)
+        {
+            RoyalHearingDepartment department = OrderedDepartments[i];
+            var buttonRect = new Rect(innerRect.x, curY, width, ButtonHeight);
+            DrawDepartmentButton(__instance, campaign, department, buttonRect);
+            curY += ButtonHeight + ButtonSpacing;
+        }
+
+        curY += 4f;
+    }
+
+    private static void DrawDepartmentButton(
+        MainTabWindow_Quests window,
+        LastAutumnCampaign campaign,
+        RoyalHearingDepartment department,
+        Rect rect)
+    {
+        if (campaign.IsRoyalHearingDepartmentCompleted(department))
+        {
+            Color prevColor = GUI.color;
+            GUI.color = new Color(0.55f, 0.92f, 0.62f);
+            Widgets.ButtonText(rect, GetDoneButtonLabel(department), active: false);
+            GUI.color = prevColor;
+            return;
+        }
+
+        Quest activeSubQuest = campaign.FindRoyalHearingSubQuest(department, activeOnly: true);
+        if (activeSubQuest != null)
+        {
+            if (Widgets.ButtonText(rect, GetViewButtonLabel(department)))
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                window?.Select(activeSubQuest);
+            }
+            return;
+        }
+
+        if (Widgets.ButtonText(rect, GetStartButtonLabel(department)))
+        {
+            Map preferredMap = Find.CurrentMap is { IsPlayerHome: true } currentHome ? currentHome : null;
+            Quest started = campaign.TryStartRoyalHearingSubQuest(department, preferredMap);
+            if (started != null)
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                Messages.Message(
+                    "LastAutumn_RoyalHearingSubQuestStarted".Translate(started.name),
+                    MessageTypeDefOf.PositiveEvent,
+                    historical: false);
+            }
+            else
+            {
+                SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                Messages.Message(
+                    "LastAutumn_RoyalHearingSubQuestUnavailable".Translate(),
+                    MessageTypeDefOf.RejectInput,
+                    historical: false);
+            }
+        }
+    }
+
+    private static string GetStartButtonLabel(RoyalHearingDepartment department) => department switch
+    {
+        RoyalHearingDepartment.Interior => "LastAutumn_RoyalHearingStartInteriorButton".Translate(),
+        RoyalHearingDepartment.Inspectorate => "LastAutumn_RoyalHearingStartInspectorateButton".Translate(),
+        RoyalHearingDepartment.Engineering => "LastAutumn_RoyalHearingStartEngineeringButton".Translate(),
+        _ => string.Empty
+    };
+
+    private static string GetViewButtonLabel(RoyalHearingDepartment department) => department switch
+    {
+        RoyalHearingDepartment.Interior => "LastAutumn_RoyalHearingViewInteriorButton".Translate(),
+        RoyalHearingDepartment.Inspectorate => "LastAutumn_RoyalHearingViewInspectorateButton".Translate(),
+        RoyalHearingDepartment.Engineering => "LastAutumn_RoyalHearingViewEngineeringButton".Translate(),
+        _ => string.Empty
+    };
+
+    private static string GetDoneButtonLabel(RoyalHearingDepartment department) => department switch
+    {
+        RoyalHearingDepartment.Interior => "LastAutumn_RoyalHearingDoneInteriorButton".Translate(),
+        RoyalHearingDepartment.Inspectorate => "LastAutumn_RoyalHearingDoneInspectorateButton".Translate(),
+        RoyalHearingDepartment.Engineering => "LastAutumn_RoyalHearingDoneEngineeringButton".Translate(),
+        _ => string.Empty
+    };
 }
 
 public sealed class QuestNode_RoyalHearingInterior : QuestNode

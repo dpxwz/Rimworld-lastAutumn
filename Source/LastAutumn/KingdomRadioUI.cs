@@ -651,7 +651,7 @@ public sealed class Dialog_KingdomRadio : Window
         }
 
         AddRx(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
-        AppendRoyalHearingOptions(campaign);
+        AppendCampaignOptions(campaign);
     }
 
     private void AppendActivePenalties()
@@ -670,50 +670,19 @@ public sealed class Dialog_KingdomRadio : Window
             AddSystem("· " + penaltyLines[i], tone);
     }
 
-    private void AppendRoyalHearingOptions(LastAutumnCampaign campaign)
+    private void AppendCampaignOptions(LastAutumnCampaign campaign)
     {
         if (campaign == null)
             return;
 
         QuestPart_Project144Raid switchableC2 = campaign.FindSwitchableToC2Quest();
-        bool hasApplyBlueprint = campaign.CanShowApplyBoilerBlueprintOption;
-        bool hasDepartmentOptions = !hasApplyBlueprint && campaign.CanShowRoyalHearingDepartmentOptions;
-
-        if (!hasApplyBlueprint && !hasDepartmentOptions && switchableC2 == null)
+        if (switchableC2 == null)
             return;
 
         int groupId = BeginOptionGroup();
-
-        if (hasApplyBlueprint)
-        {
-            AddOption(groupId, "LastAutumn_RoyalHearing_OptApplyBlueprint".Translate(),
-                () => HandleApplyBoilerBlueprint(campaign));
-        }
-        else if (hasDepartmentOptions)
-        {
-            if (!campaign.RoyalHearingInteriorIssued)
-            {
-                AddOption(groupId, "LastAutumn_RoyalHearing_OptContactInterior".Translate(),
-                    () => HandleContactRoyalHearingDepartment(campaign, RoyalHearingDepartment.Interior));
-            }
-            if (!campaign.RoyalHearingInspectorateIssued)
-            {
-                AddOption(groupId, "LastAutumn_RoyalHearing_OptContactInspectorate".Translate(),
-                    () => HandleContactRoyalHearingDepartment(campaign, RoyalHearingDepartment.Inspectorate));
-            }
-            if (!campaign.RoyalHearingEngineeringIssued)
-            {
-                AddOption(groupId, "LastAutumn_RoyalHearing_OptContactEngineering".Translate(),
-                    () => HandleContactRoyalHearingDepartment(campaign, RoyalHearingDepartment.Engineering));
-            }
-        }
-
-        if (switchableC2 != null)
-        {
-            AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2".Translate(),
-                () => HandlePromptSwitchToC2(campaign, switchableC2),
-                tone: TextTone.Red);
-        }
+        AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2".Translate(),
+            () => HandlePromptSwitchToC2(campaign, switchableC2),
+            tone: TextTone.Red);
     }
 
     private void HandlePromptSwitchToC2(LastAutumnCampaign campaign, QuestPart_Project144Raid questPart)
@@ -727,7 +696,7 @@ public sealed class Dialog_KingdomRadio : Window
         if (questPart == null || !questPart.CanSwitchToC2)
         {
             AddSystem("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
-            AppendRoyalHearingOptions(campaign);
+            AppendCampaignOptions(campaign);
             return;
         }
 
@@ -753,63 +722,14 @@ public sealed class Dialog_KingdomRadio : Window
                 AddSystem("LastAutumn_Project144_KingdomSwitchC2Unavailable".Translate(), TextTone.Warning);
             }
 
-            AppendRoyalHearingOptions(campaign);
+            AppendCampaignOptions(campaign);
         }, tone: TextTone.Red);
 
         AddOption(groupId, "LastAutumn_Project144_KingdomOptSwitchC2Cancel".Translate(), () =>
         {
             AddSystem("LastAutumn_Project144_KingdomSwitchC2Cancelled".Translate(), TextTone.Muted);
-            AppendRoyalHearingOptions(campaign);
+            AppendCampaignOptions(campaign);
         });
-    }
-
-    private void HandleApplyBoilerBlueprint(LastAutumnCampaign campaign)
-    {
-        if (campaign == null || !CompKingdomRadio.CheckCanContactKingdom())
-        {
-            Close();
-            return;
-        }
-
-        campaign.MarkRoyalHearingAppliedForBlueprint();
-        AddRx("LastAutumn_RoyalHearing_ApplyReply1".Translate(), TextTone.Normal);
-        AddRx("LastAutumn_RoyalHearing_ApplyReply2".Translate(), TextTone.Normal);
-        AddRx("LastAutumn_RoyalHearing_ApplyReply3".Translate(), TextTone.Normal);
-        AddRx("LastAutumn_RoyalHearing_ApplyReply4".Translate(), TextTone.Normal);
-        AddRx("LastAutumn_RoyalHearing_ApplyReply5".Translate(), TextTone.Normal);
-        AddRx("LastAutumn_RoyalHearing_ApplyReply6".Translate(), TextTone.Normal);
-
-        AppendRoyalHearingOptions(campaign);
-    }
-
-    private void HandleContactRoyalHearingDepartment(LastAutumnCampaign campaign, RoyalHearingDepartment department)
-    {
-        if (campaign == null || !CompKingdomRadio.CheckCanContactKingdom())
-        {
-            Close();
-            return;
-        }
-
-        Quest quest = campaign.TryStartRoyalHearingSubQuest(department, map);
-        if (quest == null)
-        {
-            AddSystem("LastAutumn_KingdomRadioNoQuest".Translate(), TextTone.Warning);
-        }
-        else
-        {
-            string replyKey = department switch
-            {
-                RoyalHearingDepartment.Interior => "LastAutumn_RoyalHearing_InteriorChannelReply",
-                RoyalHearingDepartment.Inspectorate => "LastAutumn_RoyalHearing_InspectorateChannelReply",
-                RoyalHearingDepartment.Engineering => "LastAutumn_RoyalHearing_EngineeringChannelReply",
-                _ => null
-            };
-            if (!string.IsNullOrEmpty(replyKey))
-                AddSystem(replyKey.Translate(), TextTone.Normal);
-            AddSystem("LastAutumn_KingdomRadioQuestReceived".Translate(quest.name), TextTone.Success);
-        }
-
-        AppendRoyalHearingOptions(campaign);
     }
 
     private void PresentSpecialComms(LastAutumnCampaign campaign, PendingKingdomSpecialComms comms, bool isOpening)
@@ -831,7 +751,7 @@ public sealed class Dialog_KingdomRadio : Window
                 if (isOpening)
                 {
                     AddRx(CompKingdomRadio.PickDailyGreeting(), TextTone.Prompt);
-                    AppendRoyalHearingOptions(campaign);
+                    AppendCampaignOptions(campaign);
                 }
                 break;
         }

@@ -1271,18 +1271,60 @@ public sealed class LastAutumnCampaign : GameComponent
         return quest;
     }
     internal bool RoyalHearingUnlocked => royalHearingUnlocked;
-    internal bool RoyalHearingAppliedForBlueprint => royalHearingAppliedForBlueprint;
     internal bool RoyalHearingInteriorIssued => royalHearingInteriorIssued;
     internal bool RoyalHearingInspectorateIssued => royalHearingInspectorateIssued;
     internal bool RoyalHearingEngineeringIssued => royalHearingEngineeringIssued;
     internal bool RoyalHearingInteriorCompleted => royalHearingInteriorCompleted;
     internal bool RoyalHearingInspectorateCompleted => royalHearingInspectorateCompleted;
     internal bool RoyalHearingEngineeringCompleted => royalHearingEngineeringCompleted;
-    internal bool CanShowApplyBoilerBlueprintOption =>
-        royalHearingUnlocked && !royalHearingAppliedForBlueprint && !royalHearingFinalRewardGranted;
-    internal bool CanShowRoyalHearingDepartmentOptions =>
-        royalHearingUnlocked && royalHearingAppliedForBlueprint && !royalHearingFinalRewardGranted &&
-        (!royalHearingInteriorIssued || !royalHearingInspectorateIssued || !royalHearingEngineeringIssued);
+
+    internal static QuestScriptDef GetRoyalHearingSubQuestDef(RoyalHearingDepartment department) => department switch
+    {
+        RoyalHearingDepartment.Interior => LastAutumnDefs.LastAutumn_RoyalHearingInterior,
+        RoyalHearingDepartment.Inspectorate => LastAutumnDefs.LastAutumn_RoyalHearingInspectorate,
+        RoyalHearingDepartment.Engineering => LastAutumnDefs.LastAutumn_RoyalHearingEngineering,
+        _ => null
+    };
+
+    internal bool IsRoyalHearingDepartmentCompleted(RoyalHearingDepartment department) => department switch
+    {
+        RoyalHearingDepartment.Interior => royalHearingInteriorCompleted,
+        RoyalHearingDepartment.Inspectorate => royalHearingInspectorateCompleted,
+        RoyalHearingDepartment.Engineering => royalHearingEngineeringCompleted,
+        _ => false
+    };
+
+    internal bool IsRoyalHearingDepartmentIssued(RoyalHearingDepartment department) => department switch
+    {
+        RoyalHearingDepartment.Interior => royalHearingInteriorIssued,
+        RoyalHearingDepartment.Inspectorate => royalHearingInspectorateIssued,
+        RoyalHearingDepartment.Engineering => royalHearingEngineeringIssued,
+        _ => false
+    };
+
+    internal Quest FindRoyalHearingSubQuest(RoyalHearingDepartment department, bool activeOnly = false)
+    {
+        QuestScriptDef questDef = GetRoyalHearingSubQuestDef(department);
+        if (questDef == null || Find.QuestManager == null)
+            return null;
+
+        Quest completedFallback = null;
+        List<Quest> quests = Find.QuestManager.QuestsListForReading;
+        for (int i = 0; i < quests.Count; i++)
+        {
+            Quest q = quests[i];
+            if (q == null || q.root != questDef)
+                continue;
+
+            if (q.State == QuestState.Ongoing || q.State == QuestState.NotYetAccepted)
+                return q;
+
+            if (!activeOnly && q.State == QuestState.EndedSuccess && completedFallback == null)
+                completedFallback = q;
+        }
+
+        return completedFallback;
+    }
 
     internal void UnlockRoyalHearingFromQuest()
     {
@@ -1290,41 +1332,17 @@ public sealed class LastAutumnCampaign : GameComponent
         royalHearingPending = false;
     }
 
-    internal void MarkRoyalHearingAppliedForBlueprint()
-    {
-        royalHearingUnlocked = true;
-        royalHearingAppliedForBlueprint = true;
-    }
-
     internal Quest TryStartRoyalHearingSubQuest(RoyalHearingDepartment department, Map preferredMap = null)
     {
-        QuestScriptDef questDef;
-        switch (department)
-        {
-            case RoyalHearingDepartment.Interior:
-                if (royalHearingInteriorIssued)
-                    return null;
-                questDef = LastAutumnDefs.LastAutumn_RoyalHearingInterior;
-                break;
+        QuestScriptDef questDef = GetRoyalHearingSubQuestDef(department);
+        if (questDef == null || IsRoyalHearingDepartmentCompleted(department))
+            return null;
 
-            case RoyalHearingDepartment.Inspectorate:
-                if (royalHearingInspectorateIssued)
-                    return null;
-                questDef = LastAutumnDefs.LastAutumn_RoyalHearingInspectorate;
-                break;
-
-            case RoyalHearingDepartment.Engineering:
-                if (royalHearingEngineeringIssued)
-                    return null;
-                questDef = LastAutumnDefs.LastAutumn_RoyalHearingEngineering;
-                break;
-
-            default:
-                return null;
-        }
+        if (FindRoyalHearingSubQuest(department, activeOnly: true) != null)
+            return null;
 
         Map map = preferredMap ?? tower?.Map ?? Find.AnyPlayerHomeMap;
-        if (map == null || questDef == null)
+        if (map == null)
             return null;
 
         var slate = new Slate();
@@ -1871,7 +1889,11 @@ public sealed class LastAutumnCampaign : GameComponent
             }
 
             if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingThreeSeals)
+            {
                 royalHearingUnlocked = true;
+                if (quest.State == QuestState.Ongoing || quest.State == QuestState.NotYetAccepted)
+                    quest.description = RoyalHearingUtility.ThreeSealsDescription;
+            }
 
             if (quest.root == LastAutumnDefs.LastAutumn_RoyalHearingInterior)
             {
