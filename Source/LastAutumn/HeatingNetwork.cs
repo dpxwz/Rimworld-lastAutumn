@@ -757,7 +757,7 @@ public sealed class HeatingNetwork : MapComponent
                 if (energyTower.IsManualHeatOutput)
                     continue;
 
-                if (remainingAutoNeed <= 0f)
+                if (remainingAutoNeed <= 0f && energyTower.PowerHeatTarget <= 0)
                 {
                     energyTower.ResetCurrentOutput();
                     continue;

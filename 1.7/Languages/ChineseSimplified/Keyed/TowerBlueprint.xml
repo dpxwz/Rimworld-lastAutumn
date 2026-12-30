@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LA_Plan_Title>能量塔改装</LA_Plan_Title>
-  <LA_Plan_Desc>查看当前塔体蓝图，试装插件并保存方案。预览不会消耗材料或改变实际运行。</LA_Plan_Desc>
+  <LA_Plan_Desc>使用能量塔产热积累的专用科研点研发插件，选择插件后应用改装。</LA_Plan_Desc>
   <LA_Plan_Project>皇家工程院  /  第 143 号工程</LA_Plan_Project>
   <LA_Plan_Effects>改装效果预览</LA_Plan_Effects>
   <LA_Plan_Empty>尚未选择插件</LA_Plan_Empty>
-  <LA_Plan_Fit>选择插件</LA_Plan_Fit>
+  <LA_Plan_Fit>研发或安装插件</LA_Plan_Fit>
   <LA_Plan_Locked>第 {0} 章解锁</LA_Plan_Locked>
-  <LA_Plan_Info>仅预览方案，不改变能量塔运行</LA_Plan_Info>
+  <LA_Plan_Info>研发立即扣点，应用后更换插件。</LA_Plan_Info>
   <LA_Plan_Remove>拆下插件</LA_Plan_Remove>
   <LA_Plan_Chosen>已选</LA_Plan_Chosen>
-  <LA_Plan_Save>保存方案</LA_Plan_Save>
+  <LA_Plan_Save>应用改装</LA_Plan_Save>
   <LA_Plan_Reset>还原</LA_Plan_Reset>
-  <LA_Plan_Sample>试用示例</LA_Plan_Sample>
-  <LA_Plan_Saved>能量塔改装方案已保存。</LA_Plan_Saved>
+  <LA_Plan_Saved>能量塔改装已应用。</LA_Plan_Saved>
   <LA_Plan_Boiler>锅炉系统</LA_Plan_Boiler>
   <LA_Plan_Core>炉芯系统</LA_Plan_Core>
   <LA_Plan_Radiator>散热系统</LA_Plan_Radiator>
@@ -25,19 +24,17 @@
   <LA_Plan_Efficient>高效燃烧室</LA_Plan_Efficient>
   <LA_Plan_Pressure>增压锅炉</LA_Plan_Pressure>
   <LA_Plan_Mixed>混合燃料炉膛</LA_Plan_Mixed>
-  <LA_Plan_MixedRule>可改烧木材或化合燃料</LA_Plan_MixedRule>
+  <LA_Plan_MixedRule>可设置优先级。木材折合 0.5 煤，化合燃料折合 0.8 煤。</LA_Plan_MixedRule>
   <LA_Plan_Slow>低温慢燃锅炉</LA_Plan_Slow>
   <LA_Plan_SlowRule>负荷低于 60% 时耗煤 -40%，否则 +20%</LA_Plan_SlowRule>
   <LA_Plan_Pulverized>煤粉喷射装置</LA_Plan_Pulverized>
-  <LA_Plan_PulverizedRule>消耗煤炭和维护值，短时提高供热</LA_Plan_PulverizedRule>
+  <LA_Plan_PulverizedRule>可开关强化燃烧。开启时供热上限 ×1.5，耗煤与维护衰减 ×2。</LA_Plan_PulverizedRule>
   <LA_Plan_Reinforced>强化炉芯外壳</LA_Plan_Reinforced>
   <LA_Plan_Dual>双循环炉芯</LA_Plan_Dual>
   <LA_Plan_Thermoelectric>热电转换核心</LA_Plan_Thermoelectric>
-  <LA_Plan_ThermoelectricRule>供热时同步发电</LA_Plan_ThermoelectricRule>
+  <LA_Plan_ThermoelectricRule>可分流产热发电，每 1 heat/s 产生 6 W，不受冰气时代减益影响。</LA_Plan_ThermoelectricRule>
   <LA_Plan_Regulator>自调节炉芯</LA_Plan_Regulator>
-  <LA_Plan_RegulatorRule>低负荷时恢复维护值，高负荷时加速衰减</LA_Plan_RegulatorRule>
-  <LA_Plan_Unbound>无约束反应炉芯</LA_Plan_Unbound>
-  <LA_Plan_UnboundRule>可超载至额定功率的 200%，持续积累压力</LA_Plan_UnboundRule>
+  <LA_Plan_RegulatorRule>运行负荷低于 60% 时每天恢复 10 点维护值，达到 60% 时衰减加快 50%。</LA_Plan_RegulatorRule>
   <LA_Plan_Pump>高压输热泵</LA_Plan_Pump>
   <LA_Plan_Ring>环形散热阵列</LA_Plan_Ring>
   <LA_Plan_RingRule>消耗额外热量，为塔周围的室外区域供暖</LA_Plan_RingRule>
@@ -57,4 +54,21 @@
   <LA_Plan_DefenceRule>释放高压蒸汽，敌我均会受伤</LA_Plan_DefenceRule>
   <LA_Plan_Dawn>最后的黎明</LA_Plan_Dawn>
   <LA_Plan_DawnRule>一次性极限运行 24 小时，随后停机重建</LA_Plan_DawnRule>
+  <LA_Plan_Points>插件科研点 {0}（+{1}／天）</LA_Plan_Points>
+  <LA_Plan_PointHelp>每产出 10,000 heat 获得 1 点，分流发电的热量也计入。每日产量按当前实际产热估算。只能使用这些点数研发插件。</LA_Plan_PointHelp>
+  <LA_Plan_Research>插件科研点产出</LA_Plan_Research>
+  <LA_Plan_Tier>等级 {0} · 插件研发</LA_Plan_Tier>
+  <LA_Plan_NeedPrevious>需先研发一项锅炉科技</LA_Plan_NeedPrevious>
+  <LA_Plan_Select>已研发 · 选择</LA_Plan_Select>
+  <LA_Plan_Cost>研发  ·  {0} 点</LA_Plan_Cost>
+  <LA_Plan_Spend>研发立即扣点并选中，应用后安装。</LA_Plan_Spend>
+  <LA_Plan_Preview>设计预览</LA_Plan_Preview>
+  <LA_Plan_PreviewOnly>此组插件仅供预览，暂不开放研发和安装。</LA_Plan_PreviewOnly>
+  <LA_Plan_Order>燃料优先级</LA_Plan_Order>
+  <LA_Plan_Boost>强化燃烧</LA_Plan_Boost>
+  <LA_Plan_PowerTarget>发电分流 {0}</LA_Plan_PowerTarget>
+  <LA_Plan_PowerHelp>指定每秒优先分流发电的热量，每 1 heat/s 产生 6 W。自动模式额外产热，手动模式从总输出中扣除，剩余热量供暖。</LA_Plan_PowerHelp>
+  <LA_Plan_Conversion>发电分流 {0} heat/s → {1} W · 管网供热 {2} heat/s</LA_Plan_Conversion>
+  <LA_Plan_Allocation>heat/s  ·  预计发电 {0} W，剩余供暖上限 {1} heat/s</LA_Plan_Allocation>
+  <LA_Plan_Diagnostics>自检测节点</LA_Plan_Diagnostics>
 </LanguageData>

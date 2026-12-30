@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LA_Plan_Title>Tower refit</LA_Plan_Title>
-  <LA_Plan_Desc>Inspect this tower's blueprint, try modules and save a design. Previewing costs no materials and does not change operation.</LA_Plan_Desc>
+  <LA_Plan_Desc>Spend research points earned from tower heat to unlock modules, then apply your loadout.</LA_Plan_Desc>
   <LA_Plan_Project>Royal Academy  /  Project 143</LA_Plan_Project>
   <LA_Plan_Effects>Projected effects</LA_Plan_Effects>
   <LA_Plan_Empty>No modules selected</LA_Plan_Empty>
-  <LA_Plan_Fit>Select module</LA_Plan_Fit>
+  <LA_Plan_Fit>Research / fit</LA_Plan_Fit>
   <LA_Plan_Locked>Unlocks in Ch. {0}</LA_Plan_Locked>
-  <LA_Plan_Info>Preview only. Tower operation is unchanged.</LA_Plan_Info>
+  <LA_Plan_Info>Research spends points immediately. Apply to fit modules.</LA_Plan_Info>
   <LA_Plan_Remove>Remove module</LA_Plan_Remove>
   <LA_Plan_Chosen>Selected</LA_Plan_Chosen>
-  <LA_Plan_Save>Save plan</LA_Plan_Save>
+  <LA_Plan_Save>Apply refit</LA_Plan_Save>
   <LA_Plan_Reset>Revert</LA_Plan_Reset>
-  <LA_Plan_Sample>Try sample</LA_Plan_Sample>
-  <LA_Plan_Saved>Tower refit plan saved.</LA_Plan_Saved>
+  <LA_Plan_Saved>Tower refit applied.</LA_Plan_Saved>
   <LA_Plan_Boiler>Boiler</LA_Plan_Boiler>
   <LA_Plan_Core>Furnace core</LA_Plan_Core>
   <LA_Plan_Radiator>Heat distribution</LA_Plan_Radiator>
@@ -25,19 +24,17 @@
   <LA_Plan_Efficient>Efficient burner</LA_Plan_Efficient>
   <LA_Plan_Pressure>Boosted boiler</LA_Plan_Pressure>
   <LA_Plan_Mixed>Multi-fuel firebox</LA_Plan_Mixed>
-  <LA_Plan_MixedRule>Can burn wood or chemfuel</LA_Plan_MixedRule>
+  <LA_Plan_MixedRule>Prioritize fuels. Wood counts as 0.5 coal, chemfuel as 0.8.</LA_Plan_MixedRule>
   <LA_Plan_Slow>Slow burner</LA_Plan_Slow>
   <LA_Plan_SlowRule>Below 60% load, coal use -40%. Otherwise +20%</LA_Plan_SlowRule>
   <LA_Plan_Pulverized>Coal injector</LA_Plan_Pulverized>
-  <LA_Plan_PulverizedRule>Spend coal and maintenance for a burst of heat</LA_Plan_PulverizedRule>
+  <LA_Plan_PulverizedRule>Toggle forced firing. Heat capacity ×1.5, coal use and wear ×2.</LA_Plan_PulverizedRule>
   <LA_Plan_Reinforced>Reinforced shell</LA_Plan_Reinforced>
   <LA_Plan_Dual>Dual-loop core</LA_Plan_Dual>
   <LA_Plan_Thermoelectric>Thermoelectric core</LA_Plan_Thermoelectric>
-  <LA_Plan_ThermoelectricRule>Generate power while heating</LA_Plan_ThermoelectricRule>
+  <LA_Plan_ThermoelectricRule>Divert heat at 6 W per heat/s. Immune to Ice Age power loss.</LA_Plan_ThermoelectricRule>
   <LA_Plan_Regulator>Regulating core</LA_Plan_Regulator>
-  <LA_Plan_RegulatorRule>Low load restores maintenance. High load increases wear</LA_Plan_RegulatorRule>
-  <LA_Plan_Unbound>Unrestricted core</LA_Plan_Unbound>
-  <LA_Plan_UnboundRule>Overdrive reaches 200% power and builds pressure</LA_Plan_UnboundRule>
+  <LA_Plan_RegulatorRule>Running below 60% load restores 10 maintenance/day. At 60% or more, wear rises 50%.</LA_Plan_RegulatorRule>
   <LA_Plan_Pump>Pressure pump</LA_Plan_Pump>
   <LA_Plan_Ring>Radiator ring</LA_Plan_Ring>
   <LA_Plan_RingRule>Spend heat to warm the outdoors around the tower</LA_Plan_RingRule>
@@ -57,4 +54,21 @@
   <LA_Plan_DefenceRule>Release scalding steam that can hit allies</LA_Plan_DefenceRule>
   <LA_Plan_Dawn>The Last Dawn</LA_Plan_Dawn>
   <LA_Plan_DawnRule>Run at full overload for 24 hours, then shut down for rebuilding</LA_Plan_DawnRule>
+  <LA_Plan_Points>Module RP {0} (+{1}/day)</LA_Plan_Points>
+  <LA_Plan_PointHelp>Every 10,000 heat produced earns 1 point, including heat diverted to power. The daily estimate uses current production. Only these points can unlock modules.</LA_Plan_PointHelp>
+  <LA_Plan_Research>Module research rate</LA_Plan_Research>
+  <LA_Plan_Tier>Tier {0} · Module research</LA_Plan_Tier>
+  <LA_Plan_NeedPrevious>Research a boiler module first</LA_Plan_NeedPrevious>
+  <LA_Plan_Select>Researched · Select</LA_Plan_Select>
+  <LA_Plan_Cost>Research · {0} RP</LA_Plan_Cost>
+  <LA_Plan_Spend>Research spends RP and selects the module. Apply to fit.</LA_Plan_Spend>
+  <LA_Plan_Preview>Design preview</LA_Plan_Preview>
+  <LA_Plan_PreviewOnly>These concepts are not yet available for research or installation.</LA_Plan_PreviewOnly>
+  <LA_Plan_Order>Fuel priority</LA_Plan_Order>
+  <LA_Plan_Boost>Forced firing</LA_Plan_Boost>
+  <LA_Plan_PowerTarget>Divert {0}</LA_Plan_PowerTarget>
+  <LA_Plan_PowerHelp>Set heat/s diverted first at 6 W per heat/s. Auto adds this to demand. Manual splits its set output. The rest goes to heating.</LA_Plan_PowerHelp>
+  <LA_Plan_Conversion>Power diversion {0} heat/s → {1} W · Heating {2} heat/s</LA_Plan_Conversion>
+  <LA_Plan_Allocation>heat/s  ·  Up to {0} W, leaving up to {1} heat/s for heating</LA_Plan_Allocation>
+  <LA_Plan_Diagnostics>Diagnostic node</LA_Plan_Diagnostics>
 </LanguageData>

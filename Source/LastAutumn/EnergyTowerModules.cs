@@ -1,0 +1,253 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using static LastAutumn.TowerBlueprint;
+
+namespace LastAutumn;
+
+public sealed partial class Building_EnergyTower
+{
+    internal const int WattsPerHeat = 6;
+    private double modulePoints;
+    private HashSet<string> learnedModules = new();
+    private bool boosted;
+    private int powerHeatTarget;
+    private float convertedHeat;
+    private int fuelOrder;
+    private CompTowerGenerator generator;
+
+    internal string Boiler => BlueprintPlan[0];
+    internal string Core => BlueprintPlan[1];
+    // Keep fractional earnings, but don't leave a whole point locked behind
+    // floating point noise after e.g. 1,000 consecutive 0.1-point payments.
+    internal double ModulePoints => Math.Round(modulePoints, 8);
+    internal double PointsPerHeat => (Core == "Diagnostics" ? 1.25 : 1.0) / 10000;
+    internal double PointsPerDay => currentHeatOutputPerSecond * PointsPerHeat *
+        GenDate.TicksPerDay / GenTicks.TicksPerRealSecond;
+    internal int PowerHeatTarget => Core == "Thermoelectric" ? powerHeatTarget : 0;
+    internal float ConvertedWatts => convertedHeat * WattsPerHeat;
+    internal int FuelOrder => fuelOrder;
+    internal bool Learned(string key) => learnedModules.Contains(key);
+
+    internal bool TierAvailable(Slot slot)
+    {
+        if ((Chapter?.number ?? 0) < slot.Chapter || slot.Tier == 0)
+            return false;
+        if (slot.Tier == 1)
+            return true;
+        foreach (var previous in Slots)
+            if (previous.Tier == slot.Tier - 1)
+                foreach (var option in previous.Options)
+                    if (Learned(option.Key))
+                        return true;
+        return false;
+    }
+
+    internal bool Research(Slot slot, Module module)
+    {
+        if (!TierAvailable(slot) || slot.Find(module.Key) != module || ModulePoints < slot.Cost ||
+            !learnedModules.Add(module.Key))
+            return false;
+        modulePoints = ModulePoints - slot.Cost;
+        return true;
+    }
+
+    private void ExposeModules()
+    {
+        Scribe_Values.Look(ref modulePoints, "modulePoints");
+        Scribe_Collections.Look(ref learnedModules, "learnedTowerModules", LookMode.Value);
+        Scribe_Values.Look(ref boosted, "towerBoosted");
+        Scribe_Values.Look(ref powerHeatTarget, "powerHeatTarget");
+        Scribe_Values.Look(ref convertedHeat, "convertedHeat");
+        Scribe_Values.Look(ref fuelOrder, "towerFuelOrder");
+        if (Scribe.mode != LoadSaveMode.LoadingVars)
+            return;
+
+        // Old saves contain free preview selections, not completed technologies.
+        learnedModules ??= new HashSet<string>();
+        for (int i = 0; i < Slots.Length; i++)
+            if (Slots[i].Find(BlueprintPlan[i]) == null || !Learned(BlueprintPlan[i]))
+                BlueprintPlan[i] = null;
+        boosted &= Boiler == "Pulverized";
+        if (Core != "Thermoelectric")
+            convertedHeat = 0f;
+        fuelOrder = Mathf.Clamp(fuelOrder, 0, 5);
+    }
+
+    internal void ApplyModules(string[] plan)
+    {
+        for (int i = 0; i < Slots.Length; i++)
+        {
+            var slot = Slots[i];
+            if (slot.Tier == 0)
+                continue;
+            if (plan[i] != null && (!TierAvailable(slot) || !Learned(plan[i]) || slot.Find(plan[i]) == null))
+                return;
+        }
+        if (Boiler == plan[0] && Core == plan[1])
+            return;
+        BlueprintPlan[0] = plan[0];
+        BlueprintPlan[1] = plan[1];
+        boosted &= Boiler == "Pulverized";
+        ModulesChanged();
+    }
+
+    private void ModulesChanged()
+    {
+        manualHeatOutputPerSecond = Mathf.Min(manualHeatOutputPerSecond, MaxHeatOutputPerSecond);
+        powerHeatTarget = Mathf.Min(powerHeatTarget, Mathf.FloorToInt(MaxHeatOutputPerSecond));
+        ResetCurrentOutput();
+        RefreshHeatingNetworkOverlay();
+    }
+
+    private float OutputFactor => (1f + (Boiler == "Pressure" ? .3f : 0f) + (Core == "Dual" ? .3f : 0f))
+        * (boosted ? 1.5f : 1f);
+
+    internal float FuelFactor(float heat) => Boiler switch
+    {
+        "Efficient" => .8f,
+        "Pressure" => 1.15f,
+        "Slow" => heat < MaxHeatOutputPerSecond * .6f ? .6f : 1.2f,
+        "Pulverized" when boosted => 2f,
+        _ => 1f
+    };
+
+    private float WearFactor => (boosted ? 2f : 1f) * (Core switch
+    {
+        "Reinforced" => .65f,
+        "Dual" => 1.5f,
+        "Regulator" when currentHeatOutputPerSecond >= MaxHeatOutputPerSecond * .6f => 1.5f,
+        _ => 1f
+    });
+
+    internal float DailyWearAt(float value)
+    {
+        if (Core == "Regulator" && !IsMaintenanceShutdown && currentHeatOutputPerSecond > 0f &&
+            currentHeatOutputPerSecond < MaxHeatOutputPerSecond * .6f)
+            return -10f;
+        return GetDailyMaintenanceDecayRate(value, MaintenanceDecayMultiplier);
+    }
+
+    private void UpdateTowerPower()
+    {
+        if (Core == "Thermoelectric" || generator != null)
+        {
+            generator ??= GetComp<CompTowerGenerator>();
+            generator?.SetWatts(ConvertedWatts);
+        }
+    }
+
+    internal void SetPowerHeat(int heat)
+    {
+        powerHeatTarget = Mathf.Clamp(heat, 0, Mathf.FloorToInt(MaxHeatOutputPerSecond));
+        RefreshHeatingNetworkOverlay();
+    }
+
+    private IEnumerable<Gizmo> ModuleCommands()
+    {
+        if (Boiler == "Pulverized")
+            yield return new Command_Toggle
+            {
+                icon = ContentFinder<Texture2D>.Get("Things/Item/LastAutumn/TowerModuleBoiler"),
+                defaultLabel = TowerBlueprint.Label("Boost"),
+                defaultDesc = TowerBlueprint.Label("PulverizedRule"),
+                isActive = () => boosted,
+                toggleAction = ToggleCombustion
+            };
+        if (Boiler == "Mixed")
+            yield return new Command_Action
+            {
+                icon = ContentFinder<Texture2D>.Get("Things/Item/LastAutumn/TowerModuleBoiler"),
+                defaultLabel = TowerBlueprint.Label("Order"),
+                defaultDesc = TowerBlueprint.Label("MixedRule") + "\n" + TowerFuel.OrderLabel(fuelOrder),
+                action = () =>
+                {
+                    var options = new List<FloatMenuOption>();
+                    for (int i = 0; i < 6; i++)
+                    {
+                        int order = i;
+                        options.Add(new FloatMenuOption(TowerFuel.OrderLabel(i), () => fuelOrder = order));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(options));
+                }
+            };
+        if (Core == "Thermoelectric")
+            yield return new Command_Action
+            {
+                icon = ContentFinder<Texture2D>.Get("Things/Item/LastAutumn/TowerModuleCore"),
+                defaultLabel = "LA_Plan_PowerTarget".Translate(PowerHeatTarget),
+                defaultDesc = TowerBlueprint.Label("PowerHelp"),
+                action = () => Find.WindowStack.Add(new Dialog_TowerConversion(this))
+            };
+    }
+
+    internal void ToggleCombustion()
+    {
+        if (Boiler != "Pulverized")
+            return;
+        boosted = !boosted;
+        ModulesChanged();
+    }
+}
+
+public sealed class CompTowerGenerator : CompPowerTrader
+{
+    public override void SetUpPowerVars()
+    {
+        base.SetUpPowerVars();
+        PowerOutput = ((Building_EnergyTower)parent).ConvertedWatts;
+    }
+
+    internal void SetWatts(float watts)
+    {
+        if (watts > 0 && !PowerOn)
+            PowerOn = true;
+        PowerOutput = watts;
+    }
+
+    public override string CompInspectStringExtra() => parent is Building_EnergyTower { Core: "Thermoelectric" }
+        ? base.CompInspectStringExtra() : null;
+}
+
+internal sealed class Dialog_TowerConversion : Window
+{
+    private readonly Building_EnergyTower tower;
+    private int target;
+    private string buffer;
+
+    internal Dialog_TowerConversion(Building_EnergyTower tower)
+    {
+        this.tower = tower;
+        target = tower.PowerHeatTarget;
+        buffer = target.ToString();
+        doCloseX = forcePause = absorbInputAroundWindow = true;
+    }
+
+    public override Vector2 InitialSize => new(480, 270);
+
+    public override void DoWindowContents(Rect r)
+    {
+        int max = Mathf.FloorToInt(tower.MaxHeatOutputPerSecond);
+        Widgets.Label(new Rect(0, 0, r.width - 24, 60), "LA_Plan_PowerHelp".Translate());
+        int value = Mathf.RoundToInt(Widgets.HorizontalSlider(new Rect(0, 70, r.width, 25), target, 0, max));
+        if (value != target)
+        {
+            target = value;
+            buffer = target.ToString();
+        }
+        Widgets.TextFieldNumeric(new Rect(0, 110, 88, 30), ref target, ref buffer, 0, max);
+        float capacity = tower.EffectiveMaxHeatOutputPerSecond;
+        if (tower.IsManualHeatOutput)
+            capacity = Mathf.Min(capacity, tower.ManualHeatOutputPerSecond);
+        float power = Mathf.Min(target, capacity);
+        Widgets.Label(new Rect(98, 112, r.width - 98, 56),
+            "LA_Plan_Allocation".Translate((power * Building_EnergyTower.WattsPerHeat).ToString("0"), (capacity - power).ToString("0.#")));
+        if (Widgets.ButtonText(new Rect(r.width / 2 - 80, 184, 160, 36), "Accept".Translate()))
+        {
+            tower.SetPowerHeat(target);
+            Close();
+        }
+    }
+}

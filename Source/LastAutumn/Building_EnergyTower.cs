@@ -12,7 +12,7 @@ public enum EnergyTowerHeatOutputMode
     Manual = 1
 }
 
-public sealed class Building_EnergyTower : Building_HeatSource
+public sealed partial class Building_EnergyTower : Building_HeatSource
 {
     public const float MaxMaintenance = 100f;
     public const float MinMaintenance = EnergyTowerRemoteLockoutUtility.SelfDestructMaintenanceValue;
@@ -29,7 +29,6 @@ public sealed class Building_EnergyTower : Building_HeatSource
     private const int RoofCheckInterval = 30;
 
     private CompTowerCoal coalComp;
-    // A saved design only. The simulation never reads preview modifiers.
     internal readonly string[] BlueprintPlan = new string[TowerBlueprint.Slots.Length];
     private float efficiencyUpgradeMultiplier = 1f;
     private float currentHeatOutputPerSecond;
@@ -64,7 +63,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
     public IReadOnlyList<EnergyTowerOutputDef> Outputs => Chapter?.outputs ?? (IReadOnlyList<EnergyTowerOutputDef>)Array.Empty<EnergyTowerOutputDef>();
 
-    public override float MaxHeatOutputPerSecond => Chapter?.heatOutputPerSecond ?? 0f;
+    public override float MaxHeatOutputPerSecond => (Chapter?.heatOutputPerSecond ?? 0f) * OutputFactor;
     public float Maintenance => ConnectsToHeatingNetwork ? Mathf.Clamp(maintenance, MinMaintenance, MaxMaintenance) : MaxMaintenance;
     public float TargetMaintenance => Mathf.Clamp(targetMaintenance, 0f, MaxMaintenance);
     public bool IsMaintenanceShutdown => ConnectsToHeatingNetwork && maintenanceShutdown;
@@ -121,9 +120,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
         }
     }
 
-    public float MaintenanceDecayMultiplier => IsWhiteoutActive ? WhiteoutMaintenanceDecayMultiplier : 1f;
+    public float MaintenanceDecayMultiplier => WearFactor * (IsWhiteoutActive ? WhiteoutMaintenanceDecayMultiplier : 1f);
     public float CurrentDailyMaintenanceDecay => ConnectsToHeatingNetwork
-        ? GetDailyMaintenanceDecayRate(maintenance, MaintenanceDecayMultiplier)
+        ? DailyWearAt(maintenance)
         : 0f;
     public float AutoMaintenanceTriggerThreshold => targetMaintenance >= MaxMaintenance - 1f
         ? MaxMaintenance - HighTargetTriggerBuffer
@@ -141,9 +140,9 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public bool IsManualHeatOutput => ConnectsToHeatingNetwork && heatOutputMode == EnergyTowerHeatOutputMode.Manual;
     public float ManualHeatOutputPerSecond => ConnectsToHeatingNetwork ? Mathf.Clamp(manualHeatOutputPerSecond, 0f, MaxHeatOutputPerSecond) : 0f;
     public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal && !IsMaintenanceShutdown && !IsBlockedByRoof
-        ? (IsManualHeatOutput
+        ? Mathf.Max(0f, (IsManualHeatOutput
             ? Mathf.Min(ManualHeatOutputPerSecond, EffectiveMaxHeatOutputPerSecond)
-            : EffectiveMaxHeatOutputPerSecond)
+            : EffectiveMaxHeatOutputPerSecond) - PowerHeatTarget)
         : 0f;
     public override bool IsSourceSwitchedOffForUI => IsManualHeatOutput && ManualHeatOutputPerSecond <= 0.05f;
     public override bool IsSourceOutOfFuelForUI => ConnectsToHeatingNetwork && !HasCoal;
@@ -158,7 +157,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
     public float CurrentHeatOutputPerSecond => currentHeatOutputPerSecond;
     internal bool HasUnmetHeatDemand => hasUnmetDemand;
 
-    public override float HeatOutputPerSecond => currentHeatOutputPerSecond;
+    public override float HeatOutputPerSecond => Mathf.Max(0, currentHeatOutputPerSecond - convertedHeat);
 
     public float EfficiencyUpgradeMultiplier => efficiencyUpgradeMultiplier > 0f ? efficiencyUpgradeMultiplier : 1f;
 
@@ -197,12 +196,13 @@ public sealed class Building_EnergyTower : Building_HeatSource
         }
     }
 
-    public float CoalPerHeatSecond => (CoalComp?.BaseCoalPerHeatSecond ?? 0.001f) / CoalEfficiency;
+    public float CoalPerHeatSecond => CoalRate(currentHeatOutputPerSecond);
+    private float CoalRate(float heat) => (CoalComp?.BaseCoalPerHeatSecond ?? 0.001f) * FuelFactor(heat) / CoalEfficiency;
     public float CurrentCoalConsumptionPerSecond => currentHeatOutputPerSecond * CoalPerHeatSecond;
     public float CurrentCoalConsumptionPerDay => EstimateCoalConsumptionPerDay(currentHeatOutputPerSecond);
 
     public float EstimateCoalConsumptionPerDay(float heatPerSecond) =>
-        Mathf.Max(0f, heatPerSecond) * CoalPerHeatSecond * GenDate.TicksPerDay / GenTicks.TicksPerRealSecond;
+        Mathf.Max(0f, heatPerSecond) * CoalRate(heatPerSecond) * GenDate.TicksPerDay / GenTicks.TicksPerRealSecond;
 
     public override Graphic Graphic => Chapter?.towerGraphic?.GraphicColoredFor(this) ?? base.Graphic;
 
@@ -542,6 +542,11 @@ public sealed class Building_EnergyTower : Building_HeatSource
     {
         float prevMultiplier = MaintenanceOutputMultiplier;
         float dailyDecay = CurrentDailyMaintenanceDecay;
+        if (dailyDecay < 0f)
+        {
+            AddMaintenance(-dailyDecay * ticks / GenDate.TicksPerDay, MaxMaintenance);
+            return;
+        }
         if (dailyDecay > 0f && maintenance > 0f)
         {
             float delta = dailyDecay * ticks / GenDate.TicksPerDay;
@@ -602,6 +607,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
     {
         base.SpawnSetup(map, respawningAfterLoad);
         SyncChapterValues();
+        UpdateTowerPower();
         lastBlockedByRoof = IsBlockedByRoof;
         if (lastBlockedByRoof)
             ResetCurrentOutput();
@@ -619,6 +625,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
         base.ExposeData();
         for (int i = 0; i < BlueprintPlan.Length; i++)
             Scribe_Values.Look(ref BlueprintPlan[i], "blueprint" + TowerBlueprint.Slots[i].Key);
+        ExposeModules();
         Scribe_Values.Look(ref efficiencyUpgradeMultiplier, "efficiencyUpgradeMultiplier", 1f);
         Scribe_Values.Look(ref currentHeatOutputPerSecond, "currentHeatOutputPerSecond", 0f);
         Scribe_Values.Look(ref hasUnmetDemand, "hasUnmetDemand", false);
@@ -679,10 +686,24 @@ public sealed class Building_EnergyTower : Building_HeatSource
     internal void ResetCurrentOutput()
     {
         currentHeatOutputPerSecond = 0f;
+        convertedHeat = 0f;
+        UpdateTowerPower();
         hasUnmetDemand = false;
     }
 
     internal float ConsumeCoalForHeatDemand(float requestedHeatPerSecond)
+    {
+        // The heating network calls this once per simulated second. Only actual
+        // production counts, including the fraction diverted before distribution.
+        float target = PowerHeatTarget;
+        float gross = ProduceHeat(requestedHeatPerSecond + (IsManualHeatOutput ? 0f : target));
+        convertedHeat = Mathf.Min(target, gross);
+        UpdateTowerPower();
+        modulePoints += gross * PointsPerHeat;
+        return gross - convertedHeat;
+    }
+
+    private float ProduceHeat(float requestedHeatPerSecond)
     {
         float effectiveMax = EffectiveMaxHeatOutputPerSecond;
         if (IsMaintenanceShutdown || IsBlockedByRoof || effectiveMax <= 0f)
@@ -715,7 +736,7 @@ public sealed class Building_EnergyTower : Building_HeatSource
             return 0f;
         }
 
-        float coalNeeded = requested * CoalPerHeatSecond;
+        float coalNeeded = requested * CoalRate(requested);
         if (coalNeeded <= 0f)
         {
             currentHeatOutputPerSecond = requested;
@@ -797,7 +818,10 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
             status += "\n" + "LastAutumn_TowerCoalConsumption".Translate(
                 CurrentCoalConsumptionPerDay.ToString("0.#"),
-                CoalEfficiency.ToStringPercent("F0"));
+                (CoalEfficiency / FuelFactor(currentHeatOutputPerSecond)).ToStringPercent("F0"));
+            if (Core == "Thermoelectric")
+                status += "\n" + "LA_Plan_Conversion".Translate(convertedHeat.ToString("0.#"),
+                    (convertedHeat * WattsPerHeat).ToString("0"), HeatOutputPerSecond.ToString("0.#"));
 
             if (IsMaintenanceShutdown)
             {
@@ -880,6 +904,8 @@ public sealed class Building_EnergyTower : Building_HeatSource
 
         if (Spawned && Faction == Faction.OfPlayer && ConnectsToHeatingNetwork)
         {
+            foreach (var moduleCommand in ModuleCommands())
+                yield return moduleCommand;
             yield return new Gizmo_TowerMaintenanceStatus(this);
 
             yield return new Command_Action
@@ -1097,7 +1123,7 @@ public sealed class Dialog_SetTowerManualHeatOutput : Window
         Rect coalRect = new Rect(inRect.x, curY, inRect.width, 20f);
         Widgets.Label(coalRect, "LastAutumn_SetManualHeatCoalEstimate".Translate(
             estimatedCoalPerDay.ToString("0.#"),
-            tower.CoalEfficiency.ToStringPercent("F0")));
+            (tower.CoalEfficiency / tower.FuelFactor(targetValue)).ToStringPercent("F0")));
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
         curY += 26f;

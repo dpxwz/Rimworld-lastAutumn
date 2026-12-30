@@ -446,11 +446,11 @@ public sealed class Dialog_SetTowerTargetMaintenance : Window
         {
             GUI.color = new Color(0.98f, 0.36f, 0.32f);
             Widgets.Label(previewRect, "LastAutumn_SetTargetMaintenanceShutdownWarning".Translate(
-                Building_EnergyTower.GetDailyMaintenanceDecayRate(targetValue, tower.MaintenanceDecayMultiplier).ToString("0.#")));
+                tower.DailyWearAt(targetValue).ToString("0.#")));
         }
         else
         {
-            float previewDecay = Building_EnergyTower.GetDailyMaintenanceDecayRate(targetValue, tower.MaintenanceDecayMultiplier);
+            float previewDecay = tower.DailyWearAt(targetValue);
             float previewOutputMult = Building_EnergyTower.EstimateMaintenanceOutputMultiplier(targetValue);
             GUI.color = targetValue < Building_EnergyTower.MaintenanceDegradeThreshold
                 ? new Color(1f, 0.66f, 0.18f)

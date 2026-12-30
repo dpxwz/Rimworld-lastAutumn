@@ -7,7 +7,7 @@ namespace LastAutumn;
 // The stable keys are shared by the save data and the two language files.
 internal static class TowerBlueprint
 {
-    internal enum Stat { Output, Coal, Radiation, Wear }
+    internal enum Stat { Output, Coal, Radiation, Wear, Research }
 
     internal sealed class Module
     {
@@ -41,6 +41,8 @@ internal static class TowerBlueprint
         internal readonly string Key;
         internal readonly int Chapter;
         internal readonly Module[] Options;
+        internal int Tier => Key switch { "Boiler" => 1, "Core" => 2, _ => 0 };
+        internal int Cost => Tier switch { 1 => 100, 2 => 250, _ => 0 };
         internal Slot(string key, int chapter, params Module[] options)
         {
             Key = key;
@@ -59,9 +61,9 @@ internal static class TowerBlueprint
             new("Mixed"), new("Slow"), new("Pulverized")),
         new("Core", 4,
             new("Reinforced", (Stat.Wear, -35)),
-            new("Dual", (Stat.Output, 40), (Stat.Wear, 50)),
-            new("Thermoelectric", true, (Stat.Coal, 20)),
-            new("Regulator"), new("Unbound")),
+            new("Dual", (Stat.Output, 30), (Stat.Wear, 50)),
+            new("Thermoelectric"),
+            new("Regulator"), new("Diagnostics", (Stat.Research, 25))),
         new("Radiator", 5,
             new("Pump", (Stat.Radiation, 35)),
             new("Ring"), new("Flush"), new("Priority"), new("Recovery")),

@@ -81,6 +81,13 @@
         <coalPerHeatSecond>0.000016</coalPerHeatSecond>
         <baseEfficiency>1</baseEfficiency>
       </li>
+      <li Class="CompProperties_Power">
+        <compClass>LastAutumn.CompTowerGenerator</compClass>
+        <!-- PowerNet recognises generators by a negative rating. The component sets actual watts. -->
+        <basePowerConsumption>-1</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <showPowerNeededIfOff>false</showPowerNeededIfOff>
+      </li>
     </comps>
   </ThingDef>
 

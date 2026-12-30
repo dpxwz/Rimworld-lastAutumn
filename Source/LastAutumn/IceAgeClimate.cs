@@ -79,7 +79,7 @@ internal static class IceAgePowerOutput
     private static void Postfix(CompPowerTrader __instance, ref float __result)
     {
         if (__result > 0f &&
-            __instance is not CompPowerPlantSteamGenerator &&
+            __instance is not (CompPowerPlantSteamGenerator or CompTowerGenerator) &&
             GameCondition_IceAge.IsActiveOn(__instance.parent?.Map))
         {
             __result *= IceAgeClimate.PowerOutputMultiplier;

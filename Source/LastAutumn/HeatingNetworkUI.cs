@@ -217,9 +217,9 @@ internal static class HeatingNetworkOverlayHUD
             {
                 label = tower.IsManualHeatOutput
                     ? "LastAutumn_MapBadgeTowerManual".Translate(
-                        HeatingNetwork.FormatHeat(tower.CurrentHeatOutputPerSecond),
+                        HeatingNetwork.FormatHeat(tower.HeatOutputPerSecond),
                         HeatingNetwork.FormatHeat(tower.MaxHeatOutputPerSecond))
-                    : $"{HeatingNetwork.FormatHeat(tower.CurrentHeatOutputPerSecond)}/{HeatingNetwork.FormatHeat(tower.MaxHeatOutputPerSecond)}";
+                    : $"{HeatingNetwork.FormatHeat(tower.HeatOutputPerSecond)}/{HeatingNetwork.FormatHeat(tower.MaxHeatOutputPerSecond)}";
                 accent = SourceGoldColor;
             }
             else
@@ -1003,7 +1003,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         GUI.color = online ? new Color(0.84f, 0.88f, 0.92f) : MutedColor;
         string outputText = source is Building_EnergyTower tower
             ? "LastAutumn_OverviewTowerOutputLine".Translate(
-                HeatingNetwork.FormatHeat(tower.CurrentHeatOutputPerSecond),
+                HeatingNetwork.FormatHeat(tower.HeatOutputPerSecond),
                 HeatingNetwork.FormatHeat(tower.AvailableHeatOutputPerSecond),
                 HeatingNetwork.FormatHeat(tower.MaxHeatOutputPerSecond))
             : "LastAutumn_OverviewHubOutputLine".Translate(
