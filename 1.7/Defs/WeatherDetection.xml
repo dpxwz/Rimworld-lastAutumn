@@ -32,8 +32,8 @@
     <graphicData>
       <texPath>Things/Building/LastAutumn/GeomagneticWeatherRecorder/GeomagneticWeatherRecorder</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2, 4.5)</drawSize>
-      <drawOffset>(0, 0, 1.75)</drawOffset>
+      <drawSize>(1.5, 2.75)</drawSize>
+      <drawOffset>(0, 0, 1)</drawOffset>
     </graphicData>
     <size>(1, 1)</size>
     <rotatable>false</rotatable>
