@@ -453,29 +453,26 @@
   <LastAutumn_MineralProspectingInsufficientCoal>贸易信标范围内煤矿不足（{0}/{1}）。</LastAutumn_MineralProspectingInsufficientCoal>
   <LastAutumn_MineralProspectingNoDeliverySpace>煤矿样本附近没有空位接收蓝图。</LastAutumn_MineralProspectingNoDeliverySpace>
   <LastAutumn_DevPlayChapter1Intro>播放第一章开场过场动画</LastAutumn_DevPlayChapter1Intro>
-  <LastAutumn_Ch1Intro_FallbackColonist>那名工程师</LastAutumn_Ch1Intro_FallbackColonist>
-  <LastAutumn_Ch1Intro_FallbackWorkerA>工程队员甲</LastAutumn_Ch1Intro_FallbackWorkerA>
-  <LastAutumn_Ch1Intro_FallbackWorkerB>工程队员乙</LastAutumn_Ch1Intro_FallbackWorkerB>
-  <LastAutumn_Ch1Intro_PronounMale>他</LastAutumn_Ch1Intro_PronounMale>
-  <LastAutumn_Ch1Intro_PronounFemale>她</LastAutumn_Ch1Intro_PronounFemale>
-  <LastAutumn_Ch1Intro_PossessiveMale>他</LastAutumn_Ch1Intro_PossessiveMale>
-  <LastAutumn_Ch1Intro_PossessiveFemale>她</LastAutumn_Ch1Intro_PossessiveFemale>
-  <LastAutumn_Ch1Intro_Act1_Line1>王国143号密令：最后的秋天</LastAutumn_Ch1Intro_Act1_Line1>
-  <LastAutumn_Ch1Intro_Act1_Line2>---绝密---</LastAutumn_Ch1Intro_Act1_Line2>
-  <LastAutumn_Ch1Intro_Act1_Line3>派遣工程队前往“荒土”，建立以能量塔为核心的末日堡垒</LastAutumn_Ch1Intro_Act1_Line3>
-  <LastAutumn_Ch1Intro_Act1_Line4>此工程具有V级保密等级，禁止向无关人员披露</LastAutumn_Ch1Intro_Act1_Line4>
-  <LastAutumn_Ch1Intro_Act1_Line5>皇家工程院将于近期送来能量塔的详细图纸</LastAutumn_Ch1Intro_Act1_Line5>
-  <LastAutumn_Ch1Intro_Act1_Line6>以上</LastAutumn_Ch1Intro_Act1_Line6>
-  <LastAutumn_Ch1Intro_Act1_Line7>---通讯结束---</LastAutumn_Ch1Intro_Act1_Line7>
-  <LastAutumn_Ch1Intro_Act2_Line1>多年以后，{0}回到{1}的故乡的时候，会想起当年第一次见到能量塔基座的时候</LastAutumn_Ch1Intro_Act2_Line1>
-  <LastAutumn_Ch1Intro_Act2_Line2>{0}是为数不多的幸运儿之一</LastAutumn_Ch1Intro_Act2_Line2>
-  <LastAutumn_Ch1Intro_Act3_Line1>这就是上头指定的七号工地？就这鸟不拉屎的鬼地方?</LastAutumn_Ch1Intro_Act3_Line1>
-  <LastAutumn_Ch1Intro_Act3_Line2>又不是让你白干活，上头都给三倍津贴了还不满意？</LastAutumn_Ch1Intro_Act3_Line2>
-  <LastAutumn_Ch1Intro_Act3_Line3>而且，要是哪些谣言是真的，钱马上就要变身外之物了。</LastAutumn_Ch1Intro_Act3_Line3>
-  <LastAutumn_Ch1Intro_Act3_Line4>说什么大降温，马上全球都要零下一百度……</LastAutumn_Ch1Intro_Act3_Line4>
-  <LastAutumn_Ch1Intro_Act3_Line5>哈，你还真信他们的鬼话啊，皇室日常发癫罢了，赶紧干完活，我还想回家过圣诞呢</LastAutumn_Ch1Intro_Act3_Line5>
-  <LastAutumn_Ch1Intro_Act4_Heading>第1章</LastAutumn_Ch1Intro_Act4_Heading>
-  <LastAutumn_Ch1Intro_Act4_Subtitle>破土</LastAutumn_Ch1Intro_Act4_Subtitle>
+  <LastAutumn_Ch1Intro_PW_Heading>CHAPTER1</LastAutumn_Ch1Intro_PW_Heading>
+  <LastAutumn_Ch1Intro_PW_Project>143工程</LastAutumn_Ch1Intro_PW_Project>
+  <LastAutumn_Ch1Intro_PW_ContractDay>工程院合同第1天</LastAutumn_Ch1Intro_PW_ContractDay>
+  <LastAutumn_Ch1Intro_DirNorth>北</LastAutumn_Ch1Intro_DirNorth>
+  <LastAutumn_Ch1Intro_DirSouth>南</LastAutumn_Ch1Intro_DirSouth>
+  <LastAutumn_Ch1Intro_DirEast>东</LastAutumn_Ch1Intro_DirEast>
+  <LastAutumn_Ch1Intro_DirWest>西</LastAutumn_Ch1Intro_DirWest>
+  <LastAutumn_Ch1Intro_Coordinates>{0} {1}</LastAutumn_Ch1Intro_Coordinates>
+  <LastAutumn_Ch1Intro_Weather>天气：{0}</LastAutumn_Ch1Intro_Weather>
+  <LastAutumn_Ch1Intro_FallbackWeather>晴朗</LastAutumn_Ch1Intro_FallbackWeather>
+  <LastAutumn_Ch1Intro_LocalTime>{0}当地时间</LastAutumn_Ch1Intro_LocalTime>
+  <LastAutumn_Ch1Intro_FallbackLocation>未知地域</LastAutumn_Ch1Intro_FallbackLocation>
+  <LastAutumn_Ch1Intro_AC_Speaker>皇家工程院通讯部门</LastAutumn_Ch1Intro_AC_Speaker>
+  <LastAutumn_Ch1Intro_AC_Line1>就是这了，143工程的选址</LastAutumn_Ch1Intro_AC_Line1>
+  <LastAutumn_Ch1Intro_AC_Line2>先别急着抱怨，把你扔到这鸟不拉屎的地方自然是有原因的</LastAutumn_Ch1Intro_AC_Line2>
+  <LastAutumn_Ch1Intro_AC_Line3>——虽然你的访问权限不允许你知道原因</LastAutumn_Ch1Intro_AC_Line3>
+  <LastAutumn_Ch1Intro_AC_Line4>不过，你也不需要知道原因</LastAutumn_Ch1Intro_AC_Line4>
+  <LastAutumn_Ch1Intro_AC_Line5>把能量塔建好，通过工程部验收，你的津贴一分钱也不会少</LastAutumn_Ch1Intro_AC_Line5>
+  <LastAutumn_Ch1Intro_AC_Line6>一手交钱，一手交货，就这么简单</LastAutumn_Ch1Intro_AC_Line6>
+  <LastAutumn_Ch1Intro_AC_Line7>后续请通过王国通讯电台联络</LastAutumn_Ch1Intro_AC_Line7>
   <LastAutumn_DeserterName>逃兵</LastAutumn_DeserterName>
   <LastAutumn_DeserterDescription>{0} 向我们发来通讯，称自己是 144 号工程的幸存者——该工地因抗命并劫夺预制材料蓝图，遭到皇室督军队清洗。\n\n{0} 趁看守疏忽逃了出来，请求我们为{1}提供庇护并加入殖民地；作为回报，{0}会交出随身携带的预制材料蓝图。\n\n警告：如果我们接纳 {0}，鼠族王国的督军队很快就会追查到这里。</LastAutumn_DeserterDescription>
   <LastAutumn_Deserter_ObjectiveMale>他</LastAutumn_Deserter_ObjectiveMale>

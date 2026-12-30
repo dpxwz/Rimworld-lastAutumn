@@ -5,6 +5,7 @@ using CutsceneFramework;
 using HarmonyLib;
 using LudeonTK;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -14,14 +15,16 @@ internal static class Chapter1IntroCutscene
 {
     internal const string DefName = "LastAutumn_Chapter1Intro";
     private const string SourceHanSansFont = ChapterTitleCardOverlay.FontDefName;
-    private const string TypewriterSound = "CF_TypewriterTick";
 
-    private const float Act1TypewriterSpeed = 12f;
-    private const float Act2TypewriterSpeed = 11f;
-    private const float Act3TypewriterSpeed = 18f;
-    private const float CameraStartNorthOffset = 26f;
-    private const float CameraStartSize = 18f;
-    private const float CameraEndSize = 16f;
+    private const float DefaultTemplateTypewriterSpeed = 32f;
+    private const float WingmanStartTime = 0.2f;
+    private const float WingmanFadeIn = 0.35f;
+    private const float WingmanFadeOut = 0.5f;
+    private const float WingmanHoldDuration = 3.5f;
+    private const float MinWingmanDuration = 6.5f;
+    private const float PostWingmanGap = 0.35f;
+    private const float AceCombatFadeIn = 0.25f;
+    private const float AceCombatFadeOut = 0.35f;
 
     internal static bool Play(Building_EnergyTower tower)
     {
@@ -33,280 +36,175 @@ internal static class Chapter1IntroCutscene
         if (!float.IsFinite(speedMultiplier) || speedMultiplier <= 0.01f)
             speedMultiplier = 1f;
 
-        List<Pawn> colonists = CollectColonists(map);
-        Pawn protagonist = colonists.Count > 0 ? colonists.RandomElement() : null;
-        PickDialogueSpeakers(colonists, out Pawn colonistA, out Pawn colonistB);
-
-        string protagonistName = protagonist?.LabelShortCap ?? "LastAutumn_Ch1Intro_FallbackColonist".Translate().ToString();
-        bool isFemale = protagonist?.gender == Gender.Female;
-        string subjectPronoun = (isFemale ? "LastAutumn_Ch1Intro_PronounFemale" : "LastAutumn_Ch1Intro_PronounMale").Translate().ToString();
-        string possessivePronoun = (isFemale ? "LastAutumn_Ch1Intro_PossessiveFemale" : "LastAutumn_Ch1Intro_PossessiveMale").Translate().ToString();
+        Vector2 longLat = GetLongLat(map);
 
         var def = new CutsceneDef
         {
             defName = DefName,
             label = "chapter 1 intro",
-            playbackMode = CutscenePlaybackMode.Cinematic,
+            playbackMode = CutscenePlaybackMode.AceCombatOverlay,
+            dialogueOverlaySpeed = DialogueOverlaySpeed.KeepCurrent,
             font = SourceHanSansFont,
-            independentDialogueTimeline = true,
-            pauseGame = true,
-            restoreCameraOnEnd = false,
-            restoreTimeSpeedOnEnd = true,
-            allowEscSkip = true,
-            showEscHint = true,
-            showLetterbox = true,
-            letterboxHeightRatio = 0.075f,
-            trajectoryMode = CameraTrajectoryMode.Keyframes
+            aceCombatKeepSameSpeaker = true,
+            allowEscSkip = true
         };
 
-        // Act 1: Opening black screen, classified directive lines revealed right-aligned with typewriter sound.
-        string[] act1Lines =
+        var wingmanLines = new List<ProjectWingmanLine>
         {
-            "LastAutumn_Ch1Intro_Act1_Line1".Translate().ToString(),
-            "LastAutumn_Ch1Intro_Act1_Line2".Translate().ToString(),
-            "LastAutumn_Ch1Intro_Act1_Line3".Translate().ToString(),
-            "LastAutumn_Ch1Intro_Act1_Line4".Translate().ToString(),
-            "LastAutumn_Ch1Intro_Act1_Line5".Translate().ToString(),
-            "LastAutumn_Ch1Intro_Act1_Line6".Translate().ToString(),
-            "LastAutumn_Ch1Intro_Act1_Line7".Translate().ToString()
+            new ProjectWingmanLine(ProjectWingmanSize.Large, "LastAutumn_Ch1Intro_PW_Heading".Translate().ToString()),
+            new ProjectWingmanLine(ProjectWingmanSize.Medium, "LastAutumn_Ch1Intro_PW_Project".Translate().ToString()),
+            new ProjectWingmanLine(ProjectWingmanSize.Medium, "LastAutumn_Ch1Intro_PW_ContractDay".Translate().ToString()),
+            new ProjectWingmanLine(
+                ProjectWingmanSize.Small,
+                FormatCoordinates(longLat),
+                FormatWeather(map),
+                FormatLocalTime(longLat)),
+            new ProjectWingmanLine(ProjectWingmanSize.Small, ResolveLocationName(map))
         };
 
-        float cursor = 0.6f;
-        float[] act1Starts = new float[act1Lines.Length];
-        for (int i = 0; i < act1Lines.Length; i++)
+        var wingmanSubtitle = new CutsceneSubtitle
         {
-            act1Starts[i] = cursor;
-            float typingTime = CountVisibleChars(act1Lines[i]) / (Act1TypewriterSpeed * speedMultiplier);
-            float pauseAfter = i == 1 ? 0.55f : 0.45f;
-            cursor += typingTime + pauseAfter;
-        }
-
-        const float act1Hold = 1.6f;
-        const float act1FadeOut = 0.8f;
-        float act1End = cursor + act1Hold + act1FadeOut;
-
-        for (int i = 0; i < act1Lines.Length; i++)
-        {
-            def.subtitles.Add(new CutsceneSubtitle
-            {
-                startTime = act1Starts[i],
-                duration = act1End - act1Starts[i],
-                fadeIn = 0.05f,
-                fadeOut = act1FadeOut,
-                text = act1Lines[i],
-                anchor = CutsceneScreenAnchor.Center,
-                pixelOffset = new Vector2(0f, (i - 3) * 42f),
-                maxWidth = 0.74f,
-                font = SourceHanSansFont,
-                fontSize = 24,
-                alignment = TextAnchor.MiddleRight,
-                color = Color.white,
-                shadowColor = new Color(0f, 0f, 0f, 0f),
-                typewriterCharsPerSec = Act1TypewriterSpeed,
-                tickSoundDefName = TypewriterSound
-            });
-        }
-
-        // Act 2: Still on black screen, right-aligned narration about a random colonist.
-        string act2Line1 = "LastAutumn_Ch1Intro_Act2_Line1".Translate(protagonistName, possessivePronoun, subjectPronoun).ToString();
-        string act2Line2 = "LastAutumn_Ch1Intro_Act2_Line2".Translate(subjectPronoun.CapitalizeFirst()).ToString();
-
-        float act2Line1Start = act1End + 0.6f;
-        float act2Line1TypeTime = CountVisibleChars(act2Line1) / (Act2TypewriterSpeed * speedMultiplier);
-        float act2Line2Start = act2Line1Start + act2Line1TypeTime + 0.8f;
-        float act2Line2TypeTime = CountVisibleChars(act2Line2) / (Act2TypewriterSpeed * speedMultiplier);
-        const float act2Hold = 1.8f;
-        const float act2FadeOut = 0.8f;
-        float act2End = act2Line2Start + act2Line2TypeTime + act2Hold + act2FadeOut;
-
-        def.subtitles.Add(new CutsceneSubtitle
-        {
-            startTime = act2Line1Start,
-            duration = act2End - act2Line1Start,
-            fadeIn = 0.05f,
-            fadeOut = act2FadeOut,
-            text = act2Line1,
-            anchor = CutsceneScreenAnchor.Center,
-            pixelOffset = new Vector2(0f, -28f),
-            maxWidth = 0.84f,
-            font = SourceHanSansFont,
-            fontSize = 25,
-            alignment = TextAnchor.MiddleRight,
-            color = Color.white,
-            shadowColor = new Color(0f, 0f, 0f, 0f),
-            typewriterCharsPerSec = Act2TypewriterSpeed,
-            tickSoundDefName = TypewriterSound
-        });
-
-        def.subtitles.Add(new CutsceneSubtitle
-        {
-            startTime = act2Line2Start,
-            duration = act2End - act2Line2Start,
-            fadeIn = 0.05f,
-            fadeOut = act2FadeOut,
-            text = act2Line2,
-            anchor = CutsceneScreenAnchor.Center,
-            pixelOffset = new Vector2(0f, 34f),
-            maxWidth = 0.84f,
-            font = SourceHanSansFont,
-            fontSize = 25,
-            alignment = TextAnchor.MiddleRight,
-            color = Color.white,
-            shadowColor = new Color(0f, 0f, 0f, 0f),
-            typewriterCharsPerSec = Act2TypewriterSpeed,
-            tickSoundDefName = TypewriterSound
-        });
-
-        // Continuous black screen covering Acts 1 & 2, then fading out smoothly into Act 3.
-        def.blackouts.Add(new CutsceneBlackout
-        {
-            startTime = 0f,
-            fadeIn = 0f,
-            holdDuration = act2End,
-            fadeOut = 2.0f,
-            coverOverlays = false,
-            easing = CutsceneEasing.SmoothStep
-        });
-
-        // Act 3: Five non-interactive RPG dialogues (timeout-only) while the camera pans down to the tower.
-        float act3Start = act2End + 0.4f;
-        var dialogueSpecs = new (string speakerKey, DialoguePortraitSide side, string text, float timeout)[]
-        {
-            ("colonistA", DialoguePortraitSide.Left, "LastAutumn_Ch1Intro_Act3_Line1".Translate().ToString(), 2.2f),
-            ("colonistB", DialoguePortraitSide.Right, "LastAutumn_Ch1Intro_Act3_Line2".Translate().ToString(), 2.2f),
-            ("colonistB", DialoguePortraitSide.Right, "LastAutumn_Ch1Intro_Act3_Line3".Translate().ToString(), 2.3f),
-            ("colonistB", DialoguePortraitSide.Right, "LastAutumn_Ch1Intro_Act3_Line4".Translate().ToString(), 2.3f),
-            ("colonistA", DialoguePortraitSide.Left, "LastAutumn_Ch1Intro_Act3_Line5".Translate().ToString(), 2.8f)
+            style = CutsceneSubtitleStyle.ProjectWingman,
+            startTime = WingmanStartTime,
+            fadeIn = WingmanFadeIn,
+            fadeOut = WingmanFadeOut,
+            lines = wingmanLines
         };
 
-        float totalDialogueRealTime = 0f;
-        foreach (var spec in dialogueSpecs)
-        {
-            def.dialogues.Add(new CutsceneDialogue
-            {
-                startTime = act3Start,
-                duration = 0f,
-                waitForInput = true,
-                allowInteraction = false,
-                autoAdvanceTimeout = spec.timeout,
-                speakerKey = spec.speakerKey,
-                portraitSide = spec.side,
-                anchor = CutsceneScreenAnchor.BottomCenter,
-                font = SourceHanSansFont,
-                text = spec.text,
-                typewriterCharsPerSec = Act3TypewriterSpeed,
-                tickSoundDefName = TypewriterSound
-            });
+        int wingmanChars = CountProjectWingmanChars(wingmanLines, wingmanSubtitle.separator);
+        float wingmanTypeTime = wingmanChars / (DefaultTemplateTypewriterSpeed * speedMultiplier);
+        wingmanSubtitle.duration = Mathf.Max(MinWingmanDuration, wingmanTypeTime + WingmanHoldDuration + WingmanFadeOut);
+        def.subtitles.Add(wingmanSubtitle);
 
-            totalDialogueRealTime += (CountVisibleChars(spec.text) / (Act3TypewriterSpeed * speedMultiplier)) + spec.timeout + 0.02f;
+        // Start Ace Combat radio subtitles only after the Project Wingman briefing has completely disappeared.
+        float cursor = wingmanSubtitle.startTime + wingmanSubtitle.duration + PostWingmanGap;
+        string speaker = "LastAutumn_Ch1Intro_AC_Speaker".Translate().ToString();
+        int speakerChars = RichTextTypewriter.CountVisibleCharacters(speaker);
+        string[] radioLines =
+        {
+            "LastAutumn_Ch1Intro_AC_Line1".Translate().ToString(),
+            "LastAutumn_Ch1Intro_AC_Line2".Translate().ToString(),
+            "LastAutumn_Ch1Intro_AC_Line3".Translate().ToString(),
+            "LastAutumn_Ch1Intro_AC_Line4".Translate().ToString(),
+            "LastAutumn_Ch1Intro_AC_Line5".Translate().ToString(),
+            "LastAutumn_Ch1Intro_AC_Line6".Translate().ToString(),
+            "LastAutumn_Ch1Intro_AC_Line7".Translate().ToString()
+        };
+
+        for (int i = 0; i < radioLines.Length; i++)
+        {
+            int bodyChars = CountVisibleChars(radioLines[i]);
+            int typedChars = (i == 0 ? speakerChars : 0) + bodyChars;
+            float typeTime = typedChars / (DefaultTemplateTypewriterSpeed * speedMultiplier);
+            float readHold = Mathf.Clamp(1.8f + bodyChars * 0.06f, 2.2f, 3.6f);
+            float duration = typeTime + readHold + AceCombatFadeOut;
+
+            def.subtitles.Add(CutsceneSubtitle.CreateAceCombat(
+                speaker: speaker,
+                text: radioLines[i],
+                color: AceCombatSubtitleColor.Green,
+                startTime: cursor,
+                duration: duration,
+                fadeIn: AceCombatFadeIn,
+                fadeOut: AceCombatFadeOut));
+
+            cursor += duration;
         }
-
-        CutsceneTargetSpec towerStartSpec = tower != null
-            ? CutsceneTargetSpec.FromKey("energyTower", new Vector3(0f, 0f, CameraStartNorthOffset))
-            : CutsceneTargetSpec.FromCell(map.Center, new Vector3(0f, 0f, CameraStartNorthOffset));
-        CutsceneTargetSpec towerEndSpec = tower != null
-            ? CutsceneTargetSpec.FromKey("energyTower")
-            : CutsceneTargetSpec.FromCell(map.Center);
-
-        // Instant camera placement north of the energy tower during the opening blackout.
-        def.cameraTrack.Add(new CameraKeyframe
-        {
-            startTime = 0f,
-            duration = 0f,
-            cut = true,
-            to = towerStartSpec,
-            size = CameraStartSize
-        });
-
-        // Ease to a stop over the energy tower as the final dialogue times out.
-        def.cameraTrack.Add(new CameraKeyframe
-        {
-            startTime = act3Start,
-            duration = totalDialogueRealTime,
-            from = towerStartSpec,
-            to = towerEndSpec,
-            fromSize = CameraStartSize,
-            size = CameraEndSize,
-            easing = CutsceneEasing.EaseInOutSine
-        });
 
         var context = new CutsceneContext { TargetMap = map };
-        if (tower != null)
-            context.WithTarget("energyTower", tower);
+        return CutsceneManager.Play(def, context);
+    }
 
-        if (colonistA != null)
-            context.WithSpeaker("colonistA", colonistA);
-        else
-            context.WithSpeaker("colonistA", "LastAutumn_Ch1Intro_FallbackWorkerA".Translate().ToString());
+    private static Vector2 GetLongLat(Map map)
+    {
+        if (map != null && map.Tile.Valid && Find.WorldGrid != null)
+            return Find.WorldGrid.LongLatOf(map.Tile);
+        return Vector2.zero;
+    }
 
-        if (colonistB != null)
-            context.WithSpeaker("colonistB", colonistB);
-        else
-            context.WithSpeaker("colonistB", "LastAutumn_Ch1Intro_FallbackWorkerB".Translate().ToString());
+    private static string FormatCoordinates(Vector2 longLat)
+    {
+        SplitDms(longLat.y, out int latDeg, out int latMin, out int latSec);
+        SplitDms(longLat.x, out int lonDeg, out int lonMin, out int lonSec);
+        string latDir = (longLat.y < 0f ? "LastAutumn_Ch1Intro_DirSouth" : "LastAutumn_Ch1Intro_DirNorth").Translate().ToString();
+        string lonDir = (longLat.x < 0f ? "LastAutumn_Ch1Intro_DirWest" : "LastAutumn_Ch1Intro_DirEast").Translate().ToString();
+        string latPart = $"{latDeg}°{latMin}′{latSec}″ {latDir}";
+        string lonPart = $"{lonDeg}°{lonMin}′{lonSec}″ {lonDir}";
+        return "LastAutumn_Ch1Intro_Coordinates".Translate(latPart, lonPart).ToString();
+    }
 
-        return ChapterTitleCardOverlay.Play(def, context, act3Start + totalDialogueRealTime,
-            "LastAutumn_Ch1Intro_Act4_Heading".Translate().ToString(),
-            "LastAutumn_Ch1Intro_Act4_Subtitle".Translate().ToString());
+    private static void SplitDms(float decimalDegrees, out int degrees, out int minutes, out int seconds)
+    {
+        int totalSeconds = Mathf.RoundToInt(Mathf.Abs(decimalDegrees) * 3600f);
+        degrees = totalSeconds / 3600;
+        minutes = (totalSeconds % 3600) / 60;
+        seconds = totalSeconds % 60;
+    }
+
+    private static string FormatWeather(Map map)
+    {
+        string weatherLabel = map?.weatherManager?.curWeather?.LabelCap.ToString();
+        if (string.IsNullOrWhiteSpace(weatherLabel))
+            weatherLabel = WeatherDefOf.Clear?.LabelCap.ToString() ?? "LastAutumn_Ch1Intro_FallbackWeather".Translate().ToString();
+        return "LastAutumn_Ch1Intro_Weather".Translate(weatherLabel).ToString();
+    }
+
+    private static string FormatLocalTime(Vector2 longLat)
+    {
+        int hour = 6;
+        int minute = 0;
+        if (Find.TickManager != null)
+        {
+            int dayTick = GenDate.DayTick(Find.TickManager.TicksAbs, longLat.x);
+            int totalMinutes = Mathf.FloorToInt(dayTick / (float)GenDate.TicksPerDay * 1440f) % 1440;
+            hour = totalMinutes / 60;
+            minute = totalMinutes % 60;
+        }
+        return "LastAutumn_Ch1Intro_LocalTime".Translate($"{hour:00}{minute:00}").ToString();
+    }
+
+    private static string ResolveLocationName(Map map)
+    {
+        Tile tileInfo = map?.TileInfo;
+        if (tileInfo != null)
+        {
+            string landmarkName = tileInfo.Landmark?.name;
+            if (!string.IsNullOrWhiteSpace(landmarkName))
+                return landmarkName;
+
+            string featureName = tileInfo.feature?.name;
+            if (!string.IsNullOrWhiteSpace(featureName))
+                return featureName;
+        }
+
+        string biomeName = map?.Biome?.LabelCap.ToString();
+        if (!string.IsNullOrWhiteSpace(biomeName))
+            return biomeName;
+
+        string parentName = map?.Parent?.LabelCap.ToString();
+        if (!string.IsNullOrWhiteSpace(parentName))
+            return parentName;
+
+        return "LastAutumn_Ch1Intro_FallbackLocation".Translate().ToString();
+    }
+
+    private static int CountProjectWingmanChars(List<ProjectWingmanLine> lines, string separator)
+    {
+        int total = 0;
+        foreach (ProjectWingmanLine line in lines)
+        {
+            if (line == null)
+                continue;
+            string rowText = line.parts?.Count > 0 ? string.Join(separator, line.parts) : line.text;
+            if (!string.IsNullOrEmpty(rowText))
+                total += RichTextTypewriter.CountVisibleCharacters(rowText);
+        }
+        return Mathf.Max(1, total);
     }
 
     private static int CountVisibleChars(string text)
     {
         return Mathf.Max(1, RichTextTypewriter.CountVisibleCharacters(text));
-    }
-
-    private static List<Pawn> CollectColonists(Map map)
-    {
-        var result = new List<Pawn>();
-        if (map?.mapPawns != null)
-        {
-            foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-            {
-                if (pawn != null && !pawn.Dead)
-                    result.Add(pawn);
-            }
-
-            if (result.Count == 0)
-            {
-                foreach (Pawn pawn in map.mapPawns.FreeColonists)
-                {
-                    if (pawn != null && !pawn.Dead)
-                        result.Add(pawn);
-                }
-            }
-        }
-
-        if (result.Count == 0)
-        {
-            foreach (Pawn pawn in PawnsFinder.AllMaps_FreeColonists)
-            {
-                if (pawn != null && !pawn.Dead)
-                    result.Add(pawn);
-            }
-        }
-
-        return result;
-    }
-
-    private static void PickDialogueSpeakers(List<Pawn> colonists, out Pawn colonistA, out Pawn colonistB)
-    {
-        colonistA = null;
-        colonistB = null;
-        if (colonists.Count == 0)
-            return;
-
-        colonistA = colonists.RandomElement();
-        if (colonists.Count < 2)
-            return;
-
-        var others = new List<Pawn>(colonists.Count - 1);
-        for (int i = 0; i < colonists.Count; i++)
-        {
-            if (colonists[i] != colonistA)
-                others.Add(colonists[i]);
-        }
-
-        if (others.Count > 0)
-            colonistB = others.RandomElement();
     }
 
     [DebugAction("The Last Autumn", "Play Chapter 1 intro cutscene", allowedGameStates = AllowedGameStates.PlayingOnMap)]

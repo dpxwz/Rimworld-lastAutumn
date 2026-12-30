@@ -25,12 +25,8 @@
   <CutsceneFramework.CutsceneDef>
     <defName>LastAutumn_Chapter1Intro</defName>
     <label>chapter 1 intro</label>
-    <playbackMode>Cinematic</playbackMode>
+    <playbackMode>AceCombatOverlay</playbackMode>
     <font>CF_SourceHanSans</font>
-    <independentDialogueTimeline>true</independentDialogueTimeline>
-    <restoreCameraOnEnd>false</restoreCameraOnEnd>
-    <showLetterbox>true</showLetterbox>
-    <letterboxHeightRatio>0.075</letterboxHeightRatio>
   </CutsceneFramework.CutsceneDef>
   <CutsceneFramework.CutsceneDef>
     <defName>LastAutumn_Chapter2Intro</defName>
