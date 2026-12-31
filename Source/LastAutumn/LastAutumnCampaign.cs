@@ -206,8 +206,10 @@ public sealed class LastAutumnCampaign : GameComponent
 
     public LastAutumnCampaign(Game game)
     {
+        Glossary = new KingdomGlossary(this);
     }
 
+    internal KingdomGlossary Glossary { get; }
     public Building_EnergyTower Tower => tower;
     public ChapterDef CurrentChapter => currentChapter;
     public IReadOnlyList<IncidentDef> FixedIncidentPool => fixedIncidentPool;
@@ -1688,6 +1690,7 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Collections.Look(ref debugTriggeredQuestIds, "debugTriggeredQuestIds", LookMode.Value);
         Scribe_Values.Look(ref kingdomContribution, "kingdomContribution");
         Scribe_Values.Look(ref kingdomRadioBootSeen, "kingdomRadioBootSeen");
+        Glossary.ExposeData();
         Scribe_Values.Look(ref rebelRadioBootSeen, "rebelRadioBootSeen");
         Scribe_Values.Look(ref nextKingdomQuestTick, "nextKingdomQuestTick");
         Scribe_Collections.Look(ref recentKingdomQuests, "recentKingdomQuests", LookMode.Def);

@@ -2,9 +2,11 @@
 <LanguageData>
   <LastAutumn_KingdomRadioGlossary>词条</LastAutumn_KingdomRadioGlossary>
   <LastAutumn_KingdomRadioGlossaryDesc>查阅143工程的背景资料和严寒生存须知。</LastAutumn_KingdomRadioGlossaryDesc>
+  <LastAutumn_Glossary_Select>请从左侧选择词条。红点表示有未读或更新的内容。</LastAutumn_Glossary_Select>
 
   <LastAutumn_Glossary_IceAge>冰气时代</LastAutumn_Glossary_IceAge>
   <LastAutumn_Glossary_IceAgeText>一个在民间广为流传的谣言——至少王国官方的说法如此，其出处已不可溯源，流传版本也多种多样，各种细节互相冲突，但总体而言，所有谣言都指向一个未来：在不久的将来，一场前所未有的大降温将降临，气温将降到完全不宜居水平，这颗星球上的文明将就此终结</LastAutumn_Glossary_IceAgeText>
+  <LastAutumn_Glossary_IceAgeChapter2Text>日子确实一天天变冷了。这不是错觉，而是气象观测仪白纸黑字记录下的数据。平均两天，气温就会下降一度，异常的地磁扰动使发电机产出也受影响。\n\n没人知道降温何时会停止，这可能只是一次自然的小冰期——歉收，饥荒，几十年后低温将成为常态，人们习惯了一年六个月雪季的日子，最初的恐慌被抛于脑后。也有可能是鼠族从未见过的冰汽时代，星球文明的终结。</LastAutumn_Glossary_IceAgeChapter2Text>
 
   <LastAutumn_Glossary_Concealment>隐蔽值</LastAutumn_Glossary_Concealment>
   <LastAutumn_Glossary_ConcealmentText>隐蔽值代表了袭击者对143工程的知情程度，隐蔽值越低，袭击将会越猛烈。工程院对外隐瞒了143工程的存在，所有有关文件都被列为高度机密，外加其本就偏僻的选址，短时间内应该不会有大量海盗找上门。但是，能量塔和蒸汽枢纽燃烧释放的烟雾会暴露143工程的位置。寒冬中的黑烟将更加显眼。</LastAutumn_Glossary_ConcealmentText>
@@ -17,4 +19,31 @@
 
   <LastAutumn_Glossary_IndoorFrost>室内霜冻</LastAutumn_Glossary_IndoorFrost>
   <LastAutumn_Glossary_IndoorFrostText>电子元件和机械元件在极低温下的表现会大打折扣，不仅会影响工作效率，故障率也会直线上升。低温下的床也会令人难以入眠，休息效率降低。\n另外，虽然比在地上吃饭稍微好一点，大概也没人想在结冰的餐厅里吃饭</LastAutumn_Glossary_IndoorFrostText>
+
+  <LastAutumn_Glossary_Project14x>14x工程</LastAutumn_Glossary_Project14x>
+  <LastAutumn_Glossary_Project14xText>143工程并不是孤例，从工程部的日常通讯来看，编号140到149一共十个殖民地都承载了和143工程类似的任务，在人烟稀少的地区建立能量塔基地</LastAutumn_Glossary_Project14xText>
+
+  <LastAutumn_Glossary_EnergyTower>能量塔</LastAutumn_Glossary_EnergyTower>
+  <LastAutumn_Glossary_EnergyTowerText>工程院在基础的建设指导和图纸之外，拒绝进一步解释能量塔的实际用处。但从其图纸来看，能量塔似乎只是一个……烧煤炭的热水器？</LastAutumn_Glossary_EnergyTowerText>
+
+  <LastAutumn_Glossary_SteamHub>蒸汽枢纽</LastAutumn_Glossary_SteamHub>
+  <LastAutumn_Glossary_SteamHubText>一种缩小版的能量塔，和能量塔一样能烧煤供暖，但效率比能量塔更低，带来的隐蔽值惩罚也更大。而且，因为缺少自动化控制组件，蒸汽枢纽一旦启用便只能以最大功率工作</LastAutumn_Glossary_SteamHubText>
+
+  <LastAutumn_Glossary_TowerBackdoor>能量塔安全后门</LastAutumn_Glossary_TowerBackdoor>
+  <LastAutumn_Glossary_TowerBackdoorText>工程部在能量塔上设置的安全后门系统能远程降低能量塔的最大输出并在需要时向能量塔发出自爆指令，作为143工程反抗王都时的惩罚手段。\n\n我们要么乖乖听王都的命令，要么找到能量塔解码器无效化安全后门，或者还有第三种伤敌一千自损八百的解决方法：能量塔自爆后，安全后门系统也将损坏而无法使用。自爆所带来的伤害应该是能修复的，但相当费时，殖民地未必能在缺少能量塔供热的情况下撑过那么久</LastAutumn_Glossary_TowerBackdoorText>
+
+  <LastAutumn_Glossary_RiceShochu>米烧酒</LastAutumn_Glossary_RiceShochu>
+  <LastAutumn_Glossary_RiceShochuText>来自王国北部的烈酒配方，仅需稻米和简单发酵即可制作，作为御寒用品流传到王国各处。相当难喝，但能以相当便宜的价格让你大醉不醒。\n\n服用后获得24小时的最低舒适温度-20度效果，并增加25%醉酒（作为参考，啤酒增加15%醉酒）</LastAutumn_Glossary_RiceShochuText>
+
+  <LastAutumn_Glossary_HandWarmer>暖宝宝</LastAutumn_Glossary_HandWarmer>
+  <LastAutumn_Glossary_HandWarmerText>来自人类帝国的科技，便于量产与携带且无副作用。北方雪鼠部落中关于是拥抱近乎完美的新科技还是坚持百年以来的御寒传统的争论至今也没有个结果。\n\n使用后获得12小时的最低舒适温度-30度效果</LastAutumn_Glossary_HandWarmerText>
+
+  <LastAutumn_Glossary_Pervitin>柏飞丁</LastAutumn_Glossary_Pervitin>
+  <LastAutumn_Glossary_PervitinText>俗称冰毒，一种中枢神经兴奋剂，具有强效抗寒和止痛效果。单次服用增加50%柏飞丁亢奋，在严重度50%以上时能获得高达-60度的最低舒适温度增益。代价是，柏飞丁和其他精神药物一样，有成瘾和随机过量的风险</LastAutumn_Glossary_PervitinText>
+
+  <LastAutumn_Glossary_SteamGenerator>蒸汽发电机</LastAutumn_Glossary_SteamGenerator>
+  <LastAutumn_Glossary_SteamGeneratorText>工程部研制的对异常地磁环境有高度抗性的发电机，不受冰汽时代异常地磁变化带来的发电量惩罚影响，但只能使用能量塔产出的高压蒸汽驱动</LastAutumn_Glossary_SteamGeneratorText>
+
+  <LastAutumn_Glossary_RebelArmy>鼠族起义军</LastAutumn_Glossary_RebelArmy>
+  <LastAutumn_Glossary_RebelArmyText>主要由农奴，底层市民阶级，和少数反对王都的知识分子组成的革命组织，长期政治诉求为推翻皇室和贵族统治，建立平民共和国。\n\n约50年前曾有一次成功的起义，一度占领王都，但最后因为内部冲突外加王国使用生化武器不了了之。起义军残党在那次事件后分裂为独立军阀势力和继续在地下活动的组织——联系我们的似乎就是后者。</LastAutumn_Glossary_RebelArmyText>
 </LanguageData>

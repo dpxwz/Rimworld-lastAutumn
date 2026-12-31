@@ -2,9 +2,11 @@
 <LanguageData>
   <LastAutumn_KingdomRadioGlossary>Glossary</LastAutumn_KingdomRadioGlossary>
   <LastAutumn_KingdomRadioGlossaryDesc>Read about Project 143 and survival in extreme cold.</LastAutumn_KingdomRadioGlossaryDesc>
+  <LastAutumn_Glossary_Select>Select an entry on the left. A red dot marks an unread or updated entry.</LastAutumn_Glossary_Select>
 
   <LastAutumn_Glossary_IceAge>Ice Age</LastAutumn_Glossary_IceAge>
   <LastAutumn_Glossary_IceAgeText>A rumor that has spread far and wide, at least according to the Kingdom's official account. Nobody can trace it back to its source. The many versions contradict one another on countless details, yet they all foretell the same future. Sometime soon, temperatures will plummet on a scale never seen before. The planet will grow too cold to inhabit, and civilization here will come to an end.</LastAutumn_Glossary_IceAgeText>
+  <LastAutumn_Glossary_IceAgeChapter2Text>It really is getting colder by the day. We have it in black and white now, straight from the weather instruments. On average, the temperature drops one degree every two days. Unusual geomagnetic disturbances are affecting generator output, too.\n\nNobody knows when the cooling will stop. Perhaps this is just a natural little ice age. Crop failures, famine, then a few decades on, the cold will be ordinary. People will have grown used to six months of snow a year and forgotten the panic of those first days. Or we may be facing an ice age unlike anything the Ratkin have ever seen. The end of civilization on this planet.</LastAutumn_Glossary_IceAgeChapter2Text>
 
   <LastAutumn_Glossary_Concealment>Concealment</LastAutumn_Glossary_Concealment>
   <LastAutumn_Glossary_ConcealmentText>Concealment measures how much raiders know about Project 143. The lower your concealment, the fiercer the raids. The Academy has kept the project's very existence a secret and classified every document concerning it as top secret. Given how remote the site is, we should have some time before pirates show up in force. But the smoke from the energy tower and steam hubs will give away our position. Black smoke stands out even more in the depths of winter.</LastAutumn_Glossary_ConcealmentText>
@@ -17,4 +19,31 @@
 
   <LastAutumn_Glossary_IndoorFrost>Indoor Frost</LastAutumn_Glossary_IndoorFrost>
   <LastAutumn_Glossary_IndoorFrostText>Electronic and mechanical components perform poorly in extreme cold. Work slows down and breakdowns become far more frequent. Cold beds make it harder to fall asleep and leave people less rested.\nAnd while it might be a slight improvement over eating on the ground, who wants to eat in a dining room covered in ice?</LastAutumn_Glossary_IndoorFrostText>
+
+  <LastAutumn_Glossary_Project14x>Project 14x</LastAutumn_Glossary_Project14x>
+  <LastAutumn_Glossary_Project14xText>Project 143 has company. Judging by routine traffic from the Engineering Department, all ten colonies numbered 140 through 149 have much the same orders as we do. Each is to establish an energy tower base in a sparsely populated region.</LastAutumn_Glossary_Project14xText>
+
+  <LastAutumn_Glossary_EnergyTower>Energy Tower</LastAutumn_Glossary_EnergyTower>
+  <LastAutumn_Glossary_EnergyTowerText>The Academy gave us blueprints and basic construction instructions, then refused to say what the energy tower is actually for. Looking at the plans, though, it seems to be just... a coal-fired water heater?</LastAutumn_Glossary_EnergyTowerText>
+
+  <LastAutumn_Glossary_SteamHub>Steam Hub</LastAutumn_Glossary_SteamHub>
+  <LastAutumn_Glossary_SteamHubText>A miniature energy tower. It burns coal for heat, too, but does so less efficiently and costs us more concealment. The steam hub lacks automatic controls, so once switched on, it can only run at full power.</LastAutumn_Glossary_SteamHubText>
+
+  <LastAutumn_Glossary_TowerBackdoor>Energy Tower Security Backdoor</LastAutumn_Glossary_TowerBackdoor>
+  <LastAutumn_Glossary_TowerBackdoorText>The Engineering Department built a backdoor into the energy tower to punish Project 143 if we defy the capital. They can remotely limit the tower's maximum output and, if necessary, order it to self-destruct.\n\nWe can follow orders or find an energy tower decoder to disable the backdoor. There may be a third option, though it would cost us dearly. If the tower blows, it takes the backdoor with it. We should be able to repair the damage, given enough time. Whether the colony can survive that long without heat from the tower is another matter.</LastAutumn_Glossary_TowerBackdoorText>
+
+  <LastAutumn_Glossary_RiceShochu>Rice Shochu</LastAutumn_Glossary_RiceShochu>
+  <LastAutumn_Glossary_RiceShochuText>The recipe for this strong liquor comes from the north of the Kingdom. All it takes is rice and a little fermentation. It spread throughout the Kingdom as a way to ward off the cold. Tastes awful, but you can drink yourself senseless for next to nothing.\n\nLowers minimum comfortable temperature by 20°C for 24 hours and increases drunkenness by 25%. For comparison, beer adds 15%.</LastAutumn_Glossary_RiceShochuText>
+
+  <LastAutumn_Glossary_HandWarmer>Hand Warmer</LastAutumn_Glossary_HandWarmer>
+  <LastAutumn_Glossary_HandWarmerText>Technology from the human Empire. Easy to mass-produce, easy to carry, and free of side effects. The northern snow ratkin tribes are still arguing over whether to embrace this nearly perfect invention or stick to their centuries-old ways of keeping warm.\n\nLowers minimum comfortable temperature by 30°C for 12 hours.</LastAutumn_Glossary_HandWarmerText>
+
+  <LastAutumn_Glossary_Pervitin>Pervitin</LastAutumn_Glossary_Pervitin>
+  <LastAutumn_Glossary_PervitinText>Commonly known as crystal meth, this central nervous system stimulant offers powerful pain relief and resistance to cold. One dose adds 50% to the pervitin high. Above 50% severity, the high can lower minimum comfortable temperature by as much as 60°C. Like other psychoactive drugs, pervitin carries a risk of addiction and random overdose.</LastAutumn_Glossary_PervitinText>
+
+  <LastAutumn_Glossary_SteamGenerator>Steam Generator</LastAutumn_Glossary_SteamGenerator>
+  <LastAutumn_Glossary_SteamGeneratorText>The Engineering Department designed this generator to withstand severe geomagnetic disturbances. The anomalies that come with the Ice Age leave its power output unaffected. It runs exclusively on high-pressure steam from the energy tower.</LastAutumn_Glossary_SteamGeneratorText>
+
+  <LastAutumn_Glossary_RebelArmy>Ratkin Rebel Army</LastAutumn_Glossary_RebelArmy>
+  <LastAutumn_Glossary_RebelArmyText>A revolutionary organization made up mostly of serfs, the urban poor and a handful of intellectuals who oppose the capital. Their long-term aim is to overthrow the royal family and the nobility and establish a republic governed by commoners.\n\nAbout fifty years ago, an uprising briefly put them in control of the capital. Infighting and the Kingdom's use of biological and chemical weapons brought it to an end. Some survivors set themselves up as independent warlords. Others went underground and kept organizing. It seems the latter have made contact with us.</LastAutumn_Glossary_RebelArmyText>
 </LanguageData>

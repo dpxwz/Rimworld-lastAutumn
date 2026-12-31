@@ -239,6 +239,8 @@ public sealed class Dialog_KingdomRadio : Window
         Rect glossaryRect = new Rect(penaltyRect.x - 8f - glossaryWidth, penaltyRect.y, glossaryWidth, penaltyRect.height);
         if (Widgets.ButtonText(glossaryRect, glossaryLabel))
             deferredAction = Dialog_KingdomGlossary.Open;
+        if (campaign.Glossary.HasUnread)
+            Dialog_KingdomGlossary.DrawUnreadDot(glossaryRect.xMax - 7f, glossaryRect.y + 7f);
         rightX = glossaryRect.x - 10f;
 
         Text.Font = GameFont.Medium;

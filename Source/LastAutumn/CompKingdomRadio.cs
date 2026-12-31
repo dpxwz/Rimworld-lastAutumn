@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace LastAutumn;
@@ -42,7 +43,7 @@ public sealed class CompKingdomRadio : ThingComp
         };
         yield return command;
 
-        yield return new Command_Action
+        yield return new GlossaryCommand
         {
             defaultLabel = "LastAutumn_KingdomRadioGlossary".Translate(),
             defaultDesc = "LastAutumn_KingdomRadioGlossaryDesc".Translate(),
@@ -50,6 +51,16 @@ public sealed class CompKingdomRadio : ThingComp
             alsoClickIfOtherInGroupClicked = false,
             action = Dialog_KingdomGlossary.Open
         };
+    }
+
+    private sealed class GlossaryCommand : Command_Action
+    {
+        public override void DrawIcon(Rect rect, Material buttonMat, GizmoRenderParms parms)
+        {
+            base.DrawIcon(rect, buttonMat, parms);
+            if (Current.Game.GetComponent<LastAutumnCampaign>().Glossary.HasUnread)
+                Dialog_KingdomGlossary.DrawUnreadDot(rect.xMax - 9f, rect.y + 9f);
+        }
     }
 
     public override string CompInspectStringExtra()

@@ -6,27 +6,30 @@ namespace LastAutumn;
 internal sealed class Dialog_KingdomGlossary : Window
 {
     private static readonly Color Accent = new Color(0.36f, 0.72f, 1f);
-    private readonly (string title, string body)[] entries =
-    {
-        Entry("IceAge"),
-        Entry("Concealment"),
-        Entry("RoyalAcademy"),
-        Entry("ColdStress"),
-        Entry("IndoorFrost")
-    };
-    private int selected;
+    private readonly KingdomGlossary glossary;
+    private readonly KingdomGlossary.Entry[] entries;
+    private readonly float[] rowHeights;
+    private int selected = -1;
+    private Vector2 listScroll;
     private Vector2 bodyScroll;
 
-    private static (string title, string body) Entry(string name)
+    internal static void DrawUnreadDot(float x, float y)
     {
-        string key = "LastAutumn_Glossary_" + name;
-        return (key.Translate(), (key + "Text").Translate());
+        Color previous = GUI.color;
+        GUI.color = new Color(1f, 0.15f, 0.12f);
+        GUI.DrawTexture(new Rect(x - 6f, y - 6f, 12f, 12f), TexUI.DotHighlight);
+        GUI.color = previous;
     }
 
     public static void Open() => Find.WindowStack.Add(new Dialog_KingdomGlossary());
 
     private Dialog_KingdomGlossary()
     {
+        glossary = Current.Game.GetComponent<LastAutumnCampaign>().Glossary;
+        entries = glossary.Entries;
+        rowHeights = new float[entries.Length];
+        if (!glossary.IsUnread(entries[0]))
+            selected = 0;
         forcePause = true;
         absorbInputAroundWindow = true;
         doCloseX = true;
@@ -47,31 +50,51 @@ internal sealed class Dialog_KingdomGlossary : Window
         Text.Font = GameFont.Small;
         DrawList(new Rect(inRect.x, inRect.y + 46f, listWidth, inRect.height - 46f));
 
+        if (selected < 0)
+        {
+            Text.Anchor = TextAnchor.UpperLeft;
+            Widgets.Label(new Rect(bodyX, inRect.y + 60f, inRect.xMax - bodyX, inRect.height - 60f),
+                "LastAutumn_Glossary_Select".Translate());
+            return;
+        }
+
         Text.Font = GameFont.Medium;
         GUI.color = RadioTerminalHelper.TextTxColor;
         Rect titleRect = new Rect(bodyX, inRect.y, inRect.xMax - bodyX - 32f, 36f);
-        if (Text.CalcSize(entries[selected].title).x > titleRect.width)
+        if (Text.CalcSize(entries[selected].Title).x > titleRect.width)
             Text.Font = GameFont.Small;
-        Widgets.Label(titleRect, entries[selected].title);
+        Widgets.Label(titleRect, entries[selected].Title);
         GUI.color = Color.white;
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
         Widgets.DrawBoxSolid(new Rect(bodyX, inRect.y + 46f, inRect.xMax - bodyX, 1f),
             RadioTerminalHelper.TelemetryDividerColor);
         Rect body = new Rect(bodyX, inRect.y + 60f, inRect.xMax - bodyX, inRect.height - 60f);
-        Widgets.LabelScrollable(body, entries[selected].body, ref bodyScroll);
+        Widgets.LabelScrollable(body, entries[selected].Body, ref bodyScroll);
     }
 
     private void DrawList(Rect rect)
     {
         Widgets.DrawBoxSolid(rect, RadioTerminalHelper.TelemetryBgColor);
-        float rowHeight = Mathf.Min(56f, rect.height / entries.Length);
+        float width = rect.width - 18f;
+        float textWidth = width - 32f;
+        float height = 0f;
         for (int i = 0; i < entries.Length; i++)
         {
-            Rect row = new Rect(rect.x, rect.y + i * rowHeight, rect.width, rowHeight);
+            rowHeights[i] = Mathf.Max(32f, Text.CalcHeight(entries[i].Title, textWidth) + 8f);
+            height += rowHeights[i];
+        }
+
+        Widgets.BeginScrollView(rect, ref listScroll, new Rect(0f, 0f, width, height));
+        float y = 0f;
+        for (int i = 0; i < entries.Length; i++)
+        {
+            Rect row = new Rect(0f, y, width, rowHeights[i]);
+            y += row.height;
             if (Widgets.ButtonInvisible(row) && selected != i)
             {
                 selected = i;
+                glossary.MarkRead(entries[i]);
                 bodyScroll = Vector2.zero;
             }
 
@@ -83,8 +106,11 @@ internal sealed class Dialog_KingdomGlossary : Window
             else if (Mouse.IsOver(row))
                 Widgets.DrawHighlight(row);
 
-            Widgets.Label(new Rect(row.x + 12f, row.y, row.width - 24f, row.height), entries[i].title);
+            Widgets.Label(new Rect(row.x + 10f, row.y, textWidth, row.height), entries[i].Title);
             GUI.color = Color.white;
+            if (glossary.IsUnread(entries[i]))
+                DrawUnreadDot(row.xMax - 11f, row.center.y);
         }
+        Widgets.EndScrollView();
     }
 }
