@@ -54,7 +54,7 @@
   <LA_Plan_Order>Fuel priority</LA_Plan_Order>
   <LA_Plan_Boost>Forced firing</LA_Plan_Boost>
   <LA_Plan_PowerTarget>Divert {0}</LA_Plan_PowerTarget>
-  <LA_Plan_PowerHelp>Set heat/s diverted first at 6 W per heat/s. Auto adds this to demand. Manual splits its set output. The rest goes to heating.</LA_Plan_PowerHelp>
+  <LA_Plan_PowerHelp>Each heat/s produces 6 W. Auto adds demand. Manual splits its set output. Radial heating takes priority over power, then snow melting and pipes.</LA_Plan_PowerHelp>
   <LA_Plan_Conversion>Power diversion {0} heat/s → {1} W · Heating {2} heat/s</LA_Plan_Conversion>
   <LA_Plan_Allocation>heat/s  ·  Up to {0} W, leaving up to {1} heat/s for heating</LA_Plan_Allocation>
   <LA_Plan_Diagnostics>Diagnostic node</LA_Plan_Diagnostics>
@@ -76,4 +76,9 @@
   <LA_Plan_Recirculation>Heat recirculator</LA_Plan_Recirculation>
   <LA_Plan_RecirculationRule>Stores up to 1,000,000 heat without loss. Covers network shortages.</LA_Plan_RecirculationRule>
   <LA_Plan_RecirculationHelp>Stores up to 1,000,000 heat without loss. Charges at up to 1,000 heat/s when enabled. Supplies up to 1,250 heat/s during shortages. Removing the module keeps the heat in the tower until reinstalled.</LA_Plan_RecirculationHelp>
+  <LA_Plan_RadialArray>Radial heating array</LA_Plan_RadialArray>
+  <LA_Plan_RadialArrayRule>Toggle radial heating. Requests 50% of current capacity for up to 9,000 energy/s.</LA_Plan_RadialArrayRule>
+  <LA_Plan_RadialAction>Radial heating</LA_Plan_RadialAction>
+  <LA_Plan_RadialHelp>The closest indoor cell sets the rate for the entire room.\n\nWithin 15 cells — 6 energy/s per cell\nWithin 25 cells — 4 energy/s per cell\nWithin 35 cells — 3 energy/s per cell\nWithin 45 cells — 2 energy/s per cell\n\nHeats rooms up to 21°C. Rooms share 9,000 energy/s in proportion to demand. Place an exclusion spot from Architect → Temperature to skip a room.\n\nWhile on, the array takes priority and requests half the tower's effective maximum output even when no rooms need heat. Manual output limits and fuel shortages reduce heating proportionally.</LA_Plan_RadialHelp>
+  <LA_Plan_RadialStatus>Radial heating · Supplied/requested {0}/{1} heat/s\n{2} rooms allocated {3} energy/s</LA_Plan_RadialStatus>
 </LanguageData>

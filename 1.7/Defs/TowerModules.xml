@@ -423,4 +423,35 @@
       <skillRequirements><Crafting>10</Crafting></skillRequirements>
     </recipeMaker>
   </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_RadialArray</defName>
+    <label>Radial heating array</label>
+    <description>Tier 3 · Heat distribution module. Unlocks radial heating and the radial heating exclusion spot. While enabled, the array requests half the tower's effective maximum output, even when all rooms are warm. Rooms within 15/25/35/45 cells receive 6/4/3/2 energy/s per indoor cell up to 21°C. The closest cell sets the rate for the entire room. Rooms share a limit of 9,000 energy/s.\n\nRequires chapter 5 and any core project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>4.65</researchViewX>
+    <researchViewY>1.5</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_RadialArray</defName>
+    <label>radial heating array module</label>
+    <description>Heat distribution module. Toggle radial heating to warm rooms up to 21°C without pipes. Rooms within 15/25/35/45 cells receive 6/4/3/2 energy/s per indoor cell, based on the closest cell. All rooms share 9,000 energy/s. While on, the array always requests half the tower's effective maximum output. Use an exclusion spot to skip a room.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleRadiator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Plasteel>50</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>20000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_RadialArray</researchPrerequisite>
+      <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
 </Defs>

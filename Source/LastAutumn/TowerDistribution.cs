@@ -71,6 +71,7 @@ public sealed partial class Building_EnergyTower
     private void ExposeDistribution()
     {
         Reservoir.ExposeData();
+        ExposeRadialHeating();
         Scribe_Values.Look(ref flushEnabled, "towerFlushEnabled");
         Scribe_Values.Look(ref flushRadius, "towerFlushRadius", 25);
         Scribe_Values.Look(ref flushHeat, "towerFlushHeat");
@@ -81,6 +82,7 @@ public sealed partial class Building_EnergyTower
 
     private void DistributionChanged()
     {
+        ResetRadialHeating();
         flushEnabled = false;
         flushHeat = 0f;
         Reservoir.BeginNetworkTick();
@@ -127,6 +129,9 @@ public sealed partial class Building_EnergyTower
         base.DrawExtraSelectionOverlays();
         if (Distribution == "Flush" && Spawned)
             GenDraw.DrawRadiusRing(Position, flushRadius, new Color(.55f, .9f, 1f));
+        if (Distribution == "RadialArray" && Spawned)
+            foreach (var band in RadialBands)
+                GenDraw.DrawRadiusRing(Position, band.Radius, band.Color);
     }
 
     private void SetFlushRadius(int radius)
@@ -137,6 +142,23 @@ public sealed partial class Building_EnergyTower
 
     private IEnumerable<Gizmo> DistributionCommands()
     {
+        if (Distribution == "RadialArray")
+            yield return new Command_Toggle
+            {
+                defaultLabel = TowerBlueprint.Label("RadialAction"),
+                defaultDesc = TowerBlueprint.Label("RadialHelp"),
+                icon = Installed(2).def.uiIcon,
+                isActive = () => RadialHeating,
+                toggleAction = () =>
+                {
+                    if (RadialHeating)
+                        ResetRadialHeating();
+                    else
+                        radialEnabled = true;
+                    ResetCurrentOutput();
+                    RefreshHeatingNetworkOverlay();
+                }
+            };
         if (Distribution == "Recirculation")
         {
             yield return new Gizmo_WaterTankHeatStatus(Reservoir);

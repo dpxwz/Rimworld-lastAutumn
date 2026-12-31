@@ -26,4 +26,6 @@
   <LastAutumn_Module_Flush.description>散热系统插件。解锁「蒸汽冲刷」，持续融化塔周围的积雪。半径可调至 50 格，最多消耗 500 heat/s，无雪时待机。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Flush.description>
   <LastAutumn_Module_Recirculation.label>热内循环装置插件</LastAutumn_Module_Recirculation.label>
   <LastAutumn_Module_Recirculation.description>散热系统插件。能量塔可储存 1,000,000 heat，过剩时充热，管网缺热时自动补热，无自然散热损耗。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Recirculation.description>
+  <LastAutumn_Module_RadialArray.label>环形散热阵列插件</LastAutumn_Module_RadialArray.label>
+  <LastAutumn_Module_RadialArray.description>散热系统插件。开启「环形供热」后，无需管道即可为室内供暖至 21℃。距塔 15/25/35/45 格内，每格室内面积分别获得 6/4/3/2 energy/s，按最近一格确定整间房的档位。总上限 9,000 energy/s。开启期间固定请求能量塔当前有效产热上限的 50%。可放置禁用供暖标记排除房间。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_RadialArray.description>
 </LanguageData>

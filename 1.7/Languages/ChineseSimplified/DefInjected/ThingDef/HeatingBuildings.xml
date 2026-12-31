@@ -38,4 +38,6 @@
   <LastAutumn_SteamGeneratorSmall.description>利用供暖管道中的高压蒸汽驱动涡轮发电的工业机组。只要热源不断，严寒天气也不会削弱其发电效率。</LastAutumn_SteamGeneratorSmall.description>
   <LastAutumn_SteamGeneratorLarge.label>大型蒸汽发电机（2×2）</LastAutumn_SteamGeneratorLarge.label>
   <LastAutumn_SteamGeneratorLarge.description>利用供暖管道中的高压蒸汽驱动涡轮发电的工业机组。只要热源不断，严寒天气也不会削弱其发电效率。</LastAutumn_SteamGeneratorLarge.description>
+  <LastAutumn_NoHeatingSpot.label>禁用供暖标记</LastAutumn_NoHeatingSpot.label>
+  <LastAutumn_NoHeatingSpot.description>禁止能量塔为这个房间提供环形供热。暖气片和其他供暖设备仍可正常工作。移除房间内的所有标记后恢复环形供热。</LastAutumn_NoHeatingSpot.description>
 </LanguageData>

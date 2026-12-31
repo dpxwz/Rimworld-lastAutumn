@@ -54,7 +54,7 @@
   <LA_Plan_Order>燃料优先级</LA_Plan_Order>
   <LA_Plan_Boost>强化燃烧</LA_Plan_Boost>
   <LA_Plan_PowerTarget>发电分流 {0}</LA_Plan_PowerTarget>
-  <LA_Plan_PowerHelp>指定每秒优先分流发电的热量，每 1 heat/s 产生 6 W。自动模式额外产热，手动模式从总输出中扣除，剩余热量供暖。</LA_Plan_PowerHelp>
+  <LA_Plan_PowerHelp>每 1 heat/s 产生 6 W。自动模式额外产热，手动模式从总输出中扣除。环形供热优先于发电，发电优先于融雪和管网。</LA_Plan_PowerHelp>
   <LA_Plan_Conversion>发电分流 {0} heat/s → {1} W · 管网供热 {2} heat/s</LA_Plan_Conversion>
   <LA_Plan_Allocation>heat/s  ·  预计发电 {0} W，剩余供暖上限 {1} heat/s</LA_Plan_Allocation>
   <LA_Plan_Diagnostics>自检测节点</LA_Plan_Diagnostics>
@@ -76,4 +76,9 @@
   <LA_Plan_Recirculation>热内循环装置</LA_Plan_Recirculation>
   <LA_Plan_RecirculationRule>无损储热上限 1,000,000 heat，缺热时自动补热。</LA_Plan_RecirculationRule>
   <LA_Plan_RecirculationHelp>最多储存 1,000,000 heat，无自然损耗。允许充热时每秒最多充入 1,000 heat，管网缺热时每秒最多补充 1,250 heat。拆下插件后热量保留在塔内，重新安装后可用。</LA_Plan_RecirculationHelp>
+  <LA_Plan_RadialArray>环形散热阵列</LA_Plan_RadialArray>
+  <LA_Plan_RadialArrayRule>可开启环形供热，固定请求当前上限的 50%，最多散热 9,000 energy/s。</LA_Plan_RadialArrayRule>
+  <LA_Plan_RadialAction>环形供热</LA_Plan_RadialAction>
+  <LA_Plan_RadialHelp>按房间距塔最近的一格确定整间房的供热强度。\n\n15 格内　6 energy/s 每格\n25 格内　4 energy/s 每格\n35 格内　3 energy/s 每格\n45 格内　2 energy/s 每格\n\n供暖至 21℃。总需求超过 9,000 energy/s 时按比例分配。可在「建筑 → 温度」放置禁用供暖标记排除整间房。\n\n开启期间始终优先请求能量塔当前有效产热上限的 50%，即使没有房间需要加热。手动限产或燃料不足时按实际供给比例散热。</LA_Plan_RadialHelp>
+  <LA_Plan_RadialStatus>环形供热 · 实供／请求 {0}/{1} heat/s\n{2} 间房分配到 {3} energy/s</LA_Plan_RadialStatus>
 </LanguageData>

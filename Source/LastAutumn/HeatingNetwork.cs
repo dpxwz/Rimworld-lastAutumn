@@ -764,7 +764,8 @@ public sealed class HeatingNetwork : MapComponent
                 if (energyTower.IsManualHeatOutput)
                     continue;
 
-                if (remainingAutoNeed <= 0f && energyTower.PowerHeatTarget <= 0 && !energyTower.Flushing)
+                if (remainingAutoNeed <= 0f && energyTower.PowerHeatTarget <= 0 &&
+                    !energyTower.Flushing && !energyTower.RadialHeating)
                 {
                     energyTower.ResetCurrentOutput();
                     continue;

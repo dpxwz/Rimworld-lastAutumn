@@ -65,7 +65,7 @@ internal static class TowerBlueprint
             new("Regulator"), new("Diagnostics", (Stat.Research, 25))),
         new("Radiator", 5,
             new("Pump", (Stat.Radiation, 35)),
-            new("Flush"), new("Recirculation")),
+            new("Flush"), new("Recirculation"), new("RadialArray")),
         new("Control", 5,
             new("AutoRepair"), new("Emergency"),
             new("Suppressor", true, (Stat.Output, -15)),

@@ -830,4 +830,31 @@
       </li>
     </modExtensions>
   </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>LastAutumn_NoHeatingSpot</defName>
+    <label>radial heating exclusion spot</label>
+    <description>Excludes this entire room from the energy tower's radial heating. Radiators and other heaters still work. Remove all exclusion spots in the room to resume radial heating.</description>
+    <graphicData>
+      <texPath>Things/Building/LastAutumn/NoHeatingSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <statBases><WorkToBuild>0</WorkToBuild></statBases>
+    <rotatable>false</rotatable>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <useHitPoints>false</useHitPoints>
+    <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites>
+      <li>LastAutumn_ModuleResearch_RadialArray</li>
+    </researchPrerequisites>
+    <passability>Standable</passability>
+    <building>
+      <sowTag>SupportPlantsOnly</sowTag>
+      <canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+      <ai_chillDestination>false</ai_chillDestination>
+      <wakeDormantPawnsOnConstruction>false</wakeDormantPawnsOnConstruction>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+  </ThingDef>
 </Defs>

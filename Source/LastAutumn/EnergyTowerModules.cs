@@ -249,6 +249,7 @@ internal sealed class Dialog_TowerConversion : Window
         float capacity = tower.EffectiveMaxHeatOutputPerSecond;
         if (tower.IsManualHeatOutput)
             capacity = Mathf.Min(capacity, tower.ManualHeatOutputPerSecond);
+        capacity = Mathf.Max(0f, capacity - tower.RadialHeatRequest);
         float power = Mathf.Min(target, capacity);
         Widgets.Label(new Rect(98, 112, r.width - 98, 56),
             "LA_Plan_Allocation".Translate((power * Building_EnergyTower.WattsPerHeat).ToString("0"),
