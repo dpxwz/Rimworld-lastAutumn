@@ -8,11 +8,11 @@ namespace LastAutumn;
 
 public sealed class GenStep_Project141Ruins : GenStep
 {
-    private const int PlaceholderBodyguardRegularCount = 4;
-    private const int PlaceholderBodyguardEliteCount = 1;
-    private const float PlaceholderThreeWayThreatFactor = 0.85f;
-    private const float PlaceholderThreeWayMinPoints = 500f;
-    private const float PlaceholderThreeWayMaxPoints = 1500f;
+    private const int BodyguardRegularCount = 4;
+    private const int BodyguardEliteCount = 1;
+    private const float ThreeWayThreatFactor = 0.85f;
+    private const float ThreeWayMinPoints = 500f;
+    private const float ThreeWayMaxPoints = 1500f;
 
     public override int SeedPart => 141;
 
@@ -89,19 +89,19 @@ public sealed class GenStep_Project141Ruins : GenStep
             return;
 
         Pawn engineer = SpawnEngineer(map, center, rebels);
-        var bodyguards = new List<Pawn>(PlaceholderBodyguardRegularCount + PlaceholderBodyguardEliteCount);
+        var bodyguards = new List<Pawn>(BodyguardRegularCount + BodyguardEliteCount);
 
         PawnKindDef regularKind = LastAutumnDefs.RatkinRebel ?? LastAutumnDefs.RatkinSoldier ?? LastAutumnDefs.RatkinColonist;
         PawnKindDef eliteKind = LastAutumnDefs.RatkinRebelElite ?? regularKind;
 
-        for (int i = 0; i < PlaceholderBodyguardRegularCount; i++)
+        for (int i = 0; i < BodyguardRegularCount; i++)
         {
             Pawn guard = SpawnGuard(map, center, rebels, regularKind, 5, 13);
             if (guard != null)
                 bodyguards.Add(guard);
         }
 
-        for (int i = 0; i < PlaceholderBodyguardEliteCount; i++)
+        for (int i = 0; i < BodyguardEliteCount; i++)
         {
             Pawn elite = SpawnGuard(map, center, rebels, eliteKind, 4, 10);
             if (elite != null)
@@ -177,7 +177,7 @@ public sealed class GenStep_Project141Ruins : GenStep
 
         Map home = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.Map ?? Find.AnyPlayerHomeMap;
         float basePoints = home != null ? StorytellerUtility.DefaultThreatPointsNow(home) : 800f;
-        float combatPoints = Mathf.Clamp(basePoints * PlaceholderThreeWayThreatFactor, PlaceholderThreeWayMinPoints, PlaceholderThreeWayMaxPoints);
+        float combatPoints = Mathf.Clamp(basePoints * ThreeWayThreatFactor, ThreeWayMinPoints, ThreeWayMaxPoints);
 
         IntVec3 kingdomEntry = FindEdgeEntryCell(map, preferWestOrNorth: true);
         IntVec3 rebelEntry = FindEdgeEntryCell(map, preferWestOrNorth: false);

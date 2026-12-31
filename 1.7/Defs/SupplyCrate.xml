@@ -35,7 +35,7 @@
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>(1, 1)</drawSize>
         </openGraphicData>
-        <!-- Placeholder defaults; story scripts can override via Building_SupplyCrate.Configure. -->
+        <!-- Fallback defaults; story scripts override via Building_SupplyCrate.Configure. -->
         <defaultLockpickWork>600</defaultLockpickWork>
         <defaultLoot>
           <li>

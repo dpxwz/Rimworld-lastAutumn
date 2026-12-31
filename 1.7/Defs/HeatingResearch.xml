@@ -7,13 +7,12 @@
     <generalDescription>Research heating systems, coal mining and other colony technologies.\n\nThe three rightmost columns contain boiler (chapter 3), core (chapter 4) and heat distribution (chapter 5) modules. Every 10,000 heat produced earns one module research point. Spend these points to unlock fabrication bench recipes. Research any module in a tier to access the next tier once its chapter opens.</generalDescription>
   </ResearchTabDef>
 
-  <!-- Research costs, tech levels, and layout coordinates are temporary. -->
   <ResearchProjectDef>
     <defName>LastAutumn_BasicHeatingFacilities</defName>
     <label>basic heating facilities</label>
     <description>Construct steam heating pipes and basic radiators to distribute and radiate heat across the colony.</description>
     <tab>LastAutumn_Research</tab>
-    <baseCost>100</baseCost>
+    <baseCost>200</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>0</researchViewX>
     <researchViewY>0</researchViewY>
@@ -27,7 +26,7 @@
     <prerequisites>
       <li>LastAutumn_BasicHeatingFacilities</li>
     </prerequisites>
-    <baseCost>200</baseCost>
+    <baseCost>500</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>1</researchViewX>
     <researchViewY>0</researchViewY>
@@ -38,7 +37,7 @@
     <label>steam hub</label>
     <description>Build compact coal-fired steam hubs to act as secondary heat sources for outlying pipe networks.</description>
     <tab>LastAutumn_Research</tab>
-    <baseCost>400</baseCost>
+    <baseCost>600</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>2</researchViewX>
     <researchViewY>3</researchViewY>
@@ -49,7 +48,7 @@
     <label>steam generator</label>
     <description>Harness steam from the heating pipe network to drive power turbines unaffected by extreme cold.</description>
     <tab>LastAutumn_Research</tab>
-    <baseCost>100</baseCost>
+    <baseCost>400</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>0</researchViewX>
     <researchViewY>3</researchViewY>

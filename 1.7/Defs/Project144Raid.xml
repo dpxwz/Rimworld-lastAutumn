@@ -138,10 +138,10 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.7,0.7)</drawSize>
     </graphicData>
-    <!-- Placeholder stats; one-time quest story item with no recipe. -->
+    <!-- One-time quest story item with no recipe. -->
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
-      <MarketValue>1</MarketValue>
+      <MarketValue>0</MarketValue>
       <Mass>0.5</Mass>
       <Flammability>0</Flammability>
     </statBases>

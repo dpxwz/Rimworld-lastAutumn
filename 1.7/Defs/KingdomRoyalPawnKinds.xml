@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chapter 5 王室人物与皇室护卫 PawnKindDef（均挂 LastAutumn.QuestOnlyPawnKind，不进入随机生成与普通袭击池；数值与技能范围为占位值）。 -->
+<!-- Chapter 5 王室人物与皇室护卫 PawnKindDef（均挂 LastAutumn.QuestOnlyPawnKind，不进入随机生成与普通袭击池）。 -->
 <Defs>
   <HediffDef ParentName="LastAutumn_RefugeeStatus">
     <defName>LastAutumn_RoyalGuest</defName>
@@ -16,18 +16,17 @@
   <PawnKindDef ParentName="RKBasePawnKind">
     <defName>LastAutumn_RoyalMonarch</defName>
     <label>Ratkin Kingdom monarch</label>
-    <!-- Placeholder combatPower, age, resistance, and skill ranges -->
     <combatPower>45</combatPower>
     <isFighter>false</isFighter>
     <factionLeader>true</factionLeader>
     <canBeScattered>false</canBeScattered>
     <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
-    <minGenerationAge>28</minGenerationAge>
-    <maxGenerationAge>45</maxGenerationAge>
+    <minGenerationAge>32</minGenerationAge>
+    <maxGenerationAge>50</maxGenerationAge>
     <chemicalAddictionChance>0</chemicalAddictionChance>
     <itemQuality>Excellent</itemQuality>
-    <initialResistanceRange>25~40</initialResistanceRange>
-    <initialWillRange>15~25</initialWillRange>
+    <initialResistanceRange>30~45</initialResistanceRange>
+    <initialWillRange>18~28</initialWillRange>
     <!-- Lock both childhood and adulthood to RatkinNoble; exclude RatkinPriest (prevents rolling Ratkin_Sister). -->
     <backstoryFiltersOverride>
       <li>
@@ -69,11 +68,15 @@
     <skills>
       <li>
         <skill>Social</skill>
-        <range>10~16</range>
+        <range>12~18</range>
       </li>
       <li>
         <skill>Intellectual</skill>
-        <range>8~14</range>
+        <range>10~15</range>
+      </li>
+      <li>
+        <skill>Artistic</skill>
+        <range>6~12</range>
       </li>
     </skills>
     <modExtensions>
@@ -85,13 +88,12 @@
   <PawnKindDef ParentName="RKBasePawnKind">
     <defName>LastAutumn_RoyalHeir</defName>
     <label>Ratkin royal heir</label>
-    <!-- Placeholder combatPower, age, resistance, and skill ranges -->
     <combatPower>40</combatPower>
     <isFighter>false</isFighter>
     <canBeScattered>false</canBeScattered>
     <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
     <minGenerationAge>16</minGenerationAge>
-    <maxGenerationAge>24</maxGenerationAge>
+    <maxGenerationAge>22</maxGenerationAge>
     <chemicalAddictionChance>0</chemicalAddictionChance>
     <itemQuality>Excellent</itemQuality>
     <initialResistanceRange>20~35</initialResistanceRange>

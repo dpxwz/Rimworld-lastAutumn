@@ -88,7 +88,7 @@ public sealed class QuestPart_Snowpiercer : QuestPartActivable
     internal const int ShuttleArrivalDelayTicks = 12 * GenDate.TicksPerHour; // 30,000 ticks
     internal const int ShuttleWaitDurationTicks = 72 * GenDate.TicksPerHour; // 180,000 ticks
     internal const int WorkerCount = 4;
-    internal const int HostileSoldierCount = 6; // Placeholder count for Variants A & B
+    internal const int HostileSoldierCount = 6; // Matches the 6 guard stations in LastAutumn_SnowpiercerPrefab for Variants A & B
 
     internal SnowpiercerVariant variant;
     internal Faction kingdom;

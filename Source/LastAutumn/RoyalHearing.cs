@@ -22,7 +22,7 @@ public enum RoyalHearingDepartment
 internal static class RoyalHearingUtility
 {
     internal const int FinalContributionReward = 40;
-    // Placeholder market value thresholds for Interior Ministry (sculptures) and Inspectorate (weapons).
+    // Market value thresholds for Interior Ministry (sculptures) and Inspectorate (weapons); 2000 + 2000 matches 40 contribution (4000 silver).
     internal const float InteriorTargetMarketValue = 2000f;
     internal const float InspectorateTargetMarketValue = 2000f;
 

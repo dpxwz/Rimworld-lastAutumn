@@ -312,7 +312,6 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
 {
     internal const float SpotRadius = 12f;
 
-    // Placeholder penalty and timing values.
     internal const int TrespassGoodwillPenalty = 10;
     internal const int TamperGoodwillPenalty = 40;
     internal const int GuardEscapedGoodwillPenalty = 80;

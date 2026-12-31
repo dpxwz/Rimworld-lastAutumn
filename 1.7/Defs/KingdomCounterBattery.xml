@@ -52,7 +52,7 @@
     </building>
   </ThingDef>
 
-  <!-- Sympathetic-detonation artillery ammo crate placeholder. -->
+  <!-- Sympathetic-detonation artillery ammo crate (reuses tinted RatkinArmsCrate sprite). -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_ArtilleryAmmoCrate</defName>
     <label>artillery ammo crate</label>

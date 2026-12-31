@@ -132,8 +132,8 @@ public sealed class PlaceWorker_SteamHub : PlaceWorker
 
 public sealed class Building_OverloadedSteamHub : Building_SteamHub
 {
-    // Placeholder mean time between spontaneous fires while actively fueled and running.
-    internal const float SpontaneousFireMtbHours = 12f;
+    // Mean time between spontaneous fires while actively fueled and running (~3 expected fires over the 48h Engineering test).
+    internal const float SpontaneousFireMtbHours = 16f;
     private const int SpontaneousFireCheckIntervalTicks = 250;
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)

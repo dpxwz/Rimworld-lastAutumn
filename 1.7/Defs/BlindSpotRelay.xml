@@ -96,7 +96,6 @@
     </building>
     <comps>
       <li Class="CompProperties_Hackable">
-        <!-- Placeholder work, matching the Kingdom radio. -->
         <defence>450</defence>
         <effectHacking>HackingTerminal</effectHacking>
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
@@ -106,7 +105,7 @@
     </comps>
   </ThingDef>
 
-  <!-- Placeholder stats, size, and texture copied from vanilla Royalty WeatherController. -->
+  <!-- Graphic currently reuses vanilla Royalty WeatherController (6x6 footprint). -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_WeatherMonitoringDevice</defName>
     <label>weather monitoring device</label>
@@ -140,7 +139,7 @@
       </damageData>
     </graphicData>
     <statBases>
-      <MaxHitPoints>1500</MaxHitPoints>
+      <MaxHitPoints>1200</MaxHitPoints>
       <Flammability>0</Flammability>
     </statBases>
     <damageMultipliers>
@@ -156,9 +155,8 @@
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
     <killedLeavings>
-      <Steel>60</Steel>
-      <ComponentIndustrial>1</ComponentIndustrial>
-      <Plasteel>10</Plasteel>
+      <Steel>80</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
       <ChunkSlagSteel>4</ChunkSlagSteel>
     </killedLeavings>
     <comps>

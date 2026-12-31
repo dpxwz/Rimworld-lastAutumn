@@ -21,7 +21,6 @@
     </root>
   </QuestScriptDef>
 
-  <!-- Placeholder construction cost, power draw, mass, and hit points pending balance. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_WeatherProbe</defName>
     <label>weather probe</label>
@@ -49,9 +48,9 @@
     </thingCategories>
     <statBases>
       <MaxHitPoints>150</MaxHitPoints>
-      <WorkToBuild>1200</WorkToBuild>
-      <Mass>15</Mass>
-      <Flammability>0.5</Flammability>
+      <WorkToBuild>1500</WorkToBuild>
+      <Mass>18</Mass>
+      <Flammability>0.4</Flammability>
     </statBases>
     <costList>
       <Steel>80</Steel>

@@ -9,17 +9,16 @@ namespace LastAutumn;
 public sealed class RatkinArmsCrateExtension : DefModExtension
 {
     public GraphicData openGraphicData;
-    // Placeholder trap explosion parameters.
     public float explosionRadius = 2.9f;
     public int explosionDamage = 35;
-    public int openWorkTicks = 60;
+    public int openWorkTicks = 120;
 }
 
 public sealed class Building_RatkinArmsCrate : Building
 {
     private const float FallbackExplosionRadius = 2.9f;
     private const int FallbackExplosionDamage = 35;
-    private const int FallbackOpenWorkTicks = 60;
+    private const int FallbackOpenWorkTicks = 120;
 
     private bool isOpened;
     private int linkedQuestId = -1;

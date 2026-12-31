@@ -12,8 +12,7 @@
     <gameCondition>LastAutumn_CommsTowerCollapse</gameCondition>
     <letterLabel>Communications tower collapse</letterLabel>
     <letterDef>ThreatSmall</letterDef>
-    <!-- Placeholder selection weight pending balance. -->
-    <baseChance>1</baseChance>
+    <baseChance>1.2</baseChance>
   </IncidentDef>
 
   <GameConditionDef>

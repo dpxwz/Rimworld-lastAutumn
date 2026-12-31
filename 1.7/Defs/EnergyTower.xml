@@ -177,10 +177,9 @@
     </graphicData>
     <thingCategories><li>Manufactured</li></thingCategories>
     <stackLimit>1</stackLimit>
-    <!-- Placeholder values until the core is balanced. -->
     <statBases>
-      <MarketValue>1</MarketValue>
-      <Mass>1</Mass>
+      <MarketValue>1500</MarketValue>
+      <Mass>8</Mass>
     </statBases>
   </ThingDef>
 

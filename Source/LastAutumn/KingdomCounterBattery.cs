@@ -2165,7 +2165,7 @@ public sealed class GenStep_KingdomArtilleryBattery : GenStep
             gunnerAnchors[gunner] = i < gunWorldCells.Count ? gunWorldCells[i] : spawnCell;
         }
 
-        // 4. Spawn guards (placeholder Ratkin soldiers; strictly excludes Elite Commissars).
+        // 4. Spawn guards (Ratkin soldiers and defenders; strictly excludes Elite Commissars).
         for (int i = 0; i < record.initialGuards; i++)
         {
             IntVec3 desired = guardLocals.Count > 0

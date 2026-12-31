@@ -575,7 +575,7 @@
       <ChunkSlagSteel>
         <position>(13, 0, 26)</position>
       </ChunkSlagSteel>
-      <!-- Fixed salvage supplies placed on the NE warehouse shelves (placeholder quantities). -->
+      <!-- Fixed salvage supplies placed on the NE warehouse shelves. -->
       <Steel>
         <positions>
           <li>(28, 0, 34)</li>

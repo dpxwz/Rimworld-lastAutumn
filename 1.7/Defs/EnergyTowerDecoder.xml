@@ -38,10 +38,9 @@
       <LastAutumn_EnergyTowerCore>1</LastAutumn_EnergyTowerCore>
       <ComponentSpacer>5</ComponentSpacer>
     </costList>
-    <!-- Placeholder crafting and melee stats. -->
     <statBases>
-      <WorkToMake>12000</WorkToMake>
-      <Mass>1.2</Mass>
+      <WorkToMake>18000</WorkToMake>
+      <Mass>2.5</Mass>
       <Flammability>0.4</Flammability>
     </statBases>
     <equippedAngleOffset>-45</equippedAngleOffset>
@@ -61,7 +60,7 @@
         <capacities>
           <li>Blunt</li>
         </capacities>
-        <power>6</power>
+        <power>8</power>
         <cooldownTime>2.0</cooldownTime>
       </li>
     </tools>

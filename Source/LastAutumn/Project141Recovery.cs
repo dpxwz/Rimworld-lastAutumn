@@ -85,7 +85,6 @@ public sealed class QuestPart_Project141Recovery : QuestPartActivable
     internal const int ShuttleWaitDurationTicks = 72 * GenDate.TicksPerHour;
     internal const int DelayedDropTicks = 2 * GenDate.TicksPerDay;
 
-    // Placeholder goodwill penalties.
     internal const int RefuseRebelsGoodwillPenalty = 50;
     internal const int HandedToRebelsKingdomGoodwillPenalty = 35;
 
@@ -972,9 +971,9 @@ public sealed class Site_Project141 : Site
 
 public sealed class MapComponent_Project141 : MapComponent
 {
-    private const float PlaceholderAmbushThreatFactor = 0.85f;
-    private const float PlaceholderAmbushMinPoints = 450f;
-    private const float PlaceholderAmbushMaxPoints = 1600f;
+    private const float AmbushThreatFactor = 0.85f;
+    private const float AmbushMinPoints = 450f;
+    private const float AmbushMaxPoints = 1600f;
 
     private bool isProject141Map;
     private SnakeInTheNestVariant variant = SnakeInTheNestVariant.KingdomArrestRebelsHostile;
@@ -1213,7 +1212,7 @@ public sealed class MapComponent_Project141 : MapComponent
 
         Map home = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.Map ?? Find.AnyPlayerHomeMap;
         float basePoints = home != null ? StorytellerUtility.DefaultThreatPointsNow(home) : 800f;
-        float raidPoints = Mathf.Clamp(basePoints * PlaceholderAmbushThreatFactor, PlaceholderAmbushMinPoints, PlaceholderAmbushMaxPoints);
+        float raidPoints = Mathf.Clamp(basePoints * AmbushThreatFactor, AmbushMinPoints, AmbushMaxPoints);
 
         if (!RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entryCell, map, CellFinder.EdgeRoadChance_Hostile))
             entryCell = CellFinder.RandomEdgeCell(map);
@@ -1294,7 +1293,7 @@ public sealed class MapComponent_Project141 : MapComponent
 
         Map home = Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.Map ?? Find.AnyPlayerHomeMap;
         float basePoints = home != null ? StorytellerUtility.DefaultThreatPointsNow(home) : 800f;
-        float raidPoints = Mathf.Clamp(basePoints * PlaceholderAmbushThreatFactor, PlaceholderAmbushMinPoints, PlaceholderAmbushMaxPoints);
+        float raidPoints = Mathf.Clamp(basePoints * AmbushThreatFactor, AmbushMinPoints, AmbushMaxPoints);
 
         if (!RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entryCell, map, CellFinder.EdgeRoadChance_Hostile))
             entryCell = CellFinder.RandomEdgeCell(map);
@@ -1872,7 +1871,7 @@ public sealed class JobDriver_Project141CarryEngineerOut : JobDriver
 public sealed class LordJob_Project141ThreeWayBattle : LordJob
 {
     internal const string RivalDefeatedMemo = "RivalFactionDefeated";
-    // Placeholder linger duration after winning the three-way skirmish (~2.5 in-game hours).
+    // Linger duration after winning the three-way skirmish (~2.5 in-game hours).
     internal const int PostVictoryLingerTicks = 6250;
 
     private Faction ownFaction;

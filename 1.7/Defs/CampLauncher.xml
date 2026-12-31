@@ -22,15 +22,14 @@
     <uiOrder>2201</uiOrder>
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
-    <!-- Provisional building stats and costs match the vanilla launcher. -->
     <statBases>
-      <MaxHitPoints>200</MaxHitPoints>
-      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>3600</WorkToBuild>
       <Flammability>0.5</Flammability>
     </statBases>
     <costList>
-      <Steel>50</Steel>
-      <ComponentIndustrial>1</ComponentIndustrial>
+      <Steel>75</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <comps>
       <li Class="CompProperties_Refuelable">

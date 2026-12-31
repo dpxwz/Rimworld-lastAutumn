@@ -15,19 +15,17 @@
     <destroyable>false</destroyable>
     <useHitPoints>false</useHitPoints>
     <minifiedDef>LastAutumn_MinifiedKingdomRadio</minifiedDef>
-    <!-- Placeholder storage category and carrying weight. -->
     <thingCategories>
       <li>BuildingsMisc</li>
     </thingCategories>
     <statBases>
-      <Mass>5</Mass>
+      <Mass>8</Mass>
       <Flammability>0</Flammability>
     </statBases>
     <building>
       <deconstructible>false</deconstructible>
       <neverBuildable>true</neverBuildable>
-      <!-- Placeholder uninstall work. -->
-      <uninstallWork>200</uninstallWork>
+      <uninstallWork>300</uninstallWork>
     </building>
     <comps>
       <li>

@@ -10,8 +10,8 @@ namespace LastAutumn;
 
 public sealed class Building_WeatherMonitoringDevice : Building
 {
-    // Placeholder work duration (5 seconds at 60 ticks/sec); saves progress across interruptions.
-    private const float InstallWorkRequired = 300f;
+    // 7.5 seconds at 60 ticks/sec; saves progress across interruptions.
+    private const float InstallWorkRequired = 450f;
 
     private float installWorkDone;
     private bool relayInstalled;

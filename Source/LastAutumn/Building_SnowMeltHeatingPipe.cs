@@ -6,8 +6,8 @@ namespace LastAutumn;
 
 public sealed class SnowMeltPipeProperties : DefModExtension
 {
-    public float heatRequiredPerSecond = 2f;
-    public float snowMeltPerSecond = 0.02f;
+    public float heatRequiredPerSecond = 4f;
+    public float snowMeltPerSecond = 0.015f;
     public int meltRadius = 1;
 }
 

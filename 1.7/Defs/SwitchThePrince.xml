@@ -86,10 +86,9 @@
     <useHitPoints>true</useHitPoints>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <tickerType>Normal</tickerType>
-    <!-- Placeholder hit points and flammability. -->
     <statBases>
       <MaxHitPoints>150</MaxHitPoints>
-      <Flammability>0.5</Flammability>
+      <Flammability>0.4</Flammability>
     </statBases>
     <building>
       <deconstructible>false</deconstructible>
@@ -98,7 +97,6 @@
     </building>
     <comps>
       <li Class="CompProperties_Hackable">
-        <!-- Placeholder hack defence matching vanilla AncientTerminal pattern. -->
         <defence>450</defence>
         <effectHacking>HackingTerminal</effectHacking>
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>

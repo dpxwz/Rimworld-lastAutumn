@@ -24,13 +24,12 @@
     <allowedArchonexusCount>80</allowedArchonexusCount>
   </ThingDef>
 
-  <!-- Research costs, tech levels and layout are placeholders. -->
   <ResearchProjectDef>
     <defName>LastAutumn_BasicCoalMining</defName>
     <label>basic coal mining</label>
     <description>Build hand-operated coal drills to extract fuel from beneath the permafrost.</description>
     <tab>LastAutumn_Research</tab>
-    <baseCost>100</baseCost>
+    <baseCost>200</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>0</researchViewX>
     <researchViewY>1</researchViewY>
@@ -41,7 +40,7 @@
     <description>Channel piped steam into geared coal drills to greatly accelerate coal mining.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites><li>LastAutumn_BasicCoalMining</li></prerequisites>
-    <baseCost>200</baseCost>
+    <baseCost>500</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>1</researchViewX>
     <researchViewY>1</researchViewY>
@@ -52,13 +51,12 @@
     <description>Construct automated steam coal drills that extract coal unattended while supplied with piped heat.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites><li>LastAutumn_EfficientCoalMining</li></prerequisites>
-    <baseCost>400</baseCost>
+    <baseCost>1000</baseCost>
     <techLevel>Industrial</techLevel>
     <researchViewX>2</researchViewX>
     <researchViewY>1</researchViewY>
   </ResearchProjectDef>
 
-  <!-- Construction, durability, heat demand and automatic throughput are placeholders. -->
   <ThingDef Name="LastAutumn_CoalDrillBase" ParentName="BuildingBase" Abstract="True">
     <designationCategory>Production</designationCategory>
     <rotatable>true</rotatable>
@@ -104,7 +102,16 @@
       <texPath>Things/Building/LastAutumn/CoalDrills/ManualCoalDrill/ManualCoalDrill</texPath>
       <drawSize>(1,1)</drawSize>
     </graphicData>
-    <costList><Steel>60</Steel></costList>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Beauty>-10</Beauty>
+      <Mass>15</Mass>
+    </statBases>
+    <building>
+      <uninstallWork>600</uninstallWork>
+    </building>
+    <costList><Steel>50</Steel></costList>
     <comps><li Class="LastAutumn.CompProperties_CoalDrill" /></comps>
   </ThingDef>
   <ThingDef ParentName="LastAutumn_StaffedCoalDrillBase">
@@ -118,10 +125,19 @@
       <texPath>Things/Building/LastAutumn/CoalDrills/GearedCoalDrill/GearedCoalDrill</texPath>
       <drawSize>(3,2)</drawSize>
     </graphicData>
-    <costList><Steel>100</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <statBases>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Beauty>-20</Beauty>
+      <Mass>35</Mass>
+    </statBases>
+    <building>
+      <uninstallWork>1500</uninstallWork>
+    </building>
+    <costList><Steel>120</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
     <comps>
       <li Class="LastAutumn.CompProperties_CoalDrill">
-        <heatPerSecond>20</heatPerSecond>
+        <heatPerSecond>40</heatPerSecond>
         <heatedSpeedFactor>3</heatedSpeedFactor>
       </li>
     </comps>
@@ -137,11 +153,17 @@
       <texPath>Things/Building/LastAutumn/CoalDrills/SteamCoalDrill/SteamCoalDrill</texPath>
       <drawSize>(3,2)</drawSize>
     </graphicData>
-    <costList><Steel>160</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <statBases>
+      <MaxHitPoints>360</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Beauty>-25</Beauty>
+      <Mass>45</Mass>
+    </statBases>
+    <costList><Steel>200</Steel><ComponentIndustrial>6</ComponentIndustrial></costList>
     <comps>
       <li Class="LastAutumn.CompProperties_CoalDrill">
-        <heatPerSecond>40</heatPerSecond>
-        <heatedSpeedFactor>1</heatedSpeedFactor>
+        <heatPerSecond>80</heatPerSecond>
+        <heatedSpeedFactor>0.5</heatedSpeedFactor>
       </li>
     </comps>
   </ThingDef>

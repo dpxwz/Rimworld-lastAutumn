@@ -277,7 +277,6 @@
     <speedPerTime>-1.5</speedPerTime>
   </FleckDef>
 
-  <!-- Snow-melt heating pipe construction cost, durability, heat demand, and snow-melt rate are placeholders. -->
   <ThingDef ParentName="LastAutumn_HeatingPipeBase">
     <defName>LastAutumn_SnowMeltHeatingPipe</defName>
     <label>snow-melt heating pipe</label>
@@ -295,8 +294,8 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
-      <MaxHitPoints>75</MaxHitPoints>
-      <WorkToBuild>80</WorkToBuild>
+      <MaxHitPoints>70</MaxHitPoints>
+      <WorkToBuild>100</WorkToBuild>
     </statBases>
     <costList>
       <Steel>4</Steel>
@@ -314,8 +313,8 @@
         <junctionTexturePrefix>Things/Building/LastAutumn/Pipes/SnowMeltHeatingPipe_Junction</junctionTexturePrefix>
       </li>
       <li Class="LastAutumn.SnowMeltPipeProperties">
-        <heatRequiredPerSecond>2</heatRequiredPerSecond>
-        <snowMeltPerSecond>0.02</snowMeltPerSecond>
+        <heatRequiredPerSecond>4</heatRequiredPerSecond>
+        <snowMeltPerSecond>0.015</snowMeltPerSecond>
         <meltRadius>1</meltRadius>
       </li>
     </modExtensions>
@@ -328,7 +327,7 @@
     </researchPrerequisites>
   </ThingDef>
 
-  <!-- Advanced radiator construction costs are placeholders; heating output and heat demand are balanced (2.0 energy per heat). -->
+  <!-- Advanced radiators deliver 2.0 energy per heat (double the thermal efficiency of basic radiators). -->
   <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
     <defName>LastAutumn_AdvancedCastRadiatorSmall</defName>
     <label>advanced cast radiator (1×1)</label>
@@ -340,10 +339,11 @@
     </graphicData>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
-      <WorkToBuild>350</WorkToBuild>
+      <WorkToBuild>500</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>30</Steel>
+      <Steel>40</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
@@ -368,10 +368,11 @@
     </graphicData>
     <statBases>
       <MaxHitPoints>150</MaxHitPoints>
-      <WorkToBuild>550</WorkToBuild>
+      <WorkToBuild>800</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>50</Steel>
+      <Steel>70</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
@@ -395,11 +396,12 @@
       <drawSize>(2, 2)</drawSize>
     </graphicData>
     <statBases>
-      <MaxHitPoints>225</MaxHitPoints>
-      <WorkToBuild>850</WorkToBuild>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>1300</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>85</Steel>
+      <Steel>120</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
@@ -429,10 +431,11 @@
     </graphicData>
     <statBases>
       <MaxHitPoints>90</MaxHitPoints>
-      <WorkToBuild>300</WorkToBuild>
+      <WorkToBuild>450</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>25</Steel>
+      <Steel>35</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
@@ -465,11 +468,12 @@
       <drawOffsetWest>(0, 0, -0.2265625)</drawOffsetWest>
     </graphicData>
     <statBases>
-      <MaxHitPoints>125</MaxHitPoints>
-      <WorkToBuild>480</WorkToBuild>
+      <MaxHitPoints>130</MaxHitPoints>
+      <WorkToBuild>720</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>45</Steel>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
@@ -583,7 +587,7 @@
     </modExtensions>
   </ThingDef>
 
-  <!-- Steam hub construction costs are placeholders; heat output (up to two 13x13 rooms at full freeze) and coal consumption (0.020 coal/day per heat/s, 80% of tower efficiency) are balanced. -->
+  <!-- Steam hub: heat output (up to two 13x13 rooms at full freeze) and coal consumption (0.020 coal/day per heat/s, 80% of tower efficiency). -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_SteamHub</defName>
     <label>steam hub</label>
@@ -611,12 +615,13 @@
       <drawOffset>(0, 0, 0.9375)</drawOffset>
     </graphicData>
     <statBases>
-      <MaxHitPoints>240</MaxHitPoints>
-      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
       <Flammability>0</Flammability>
     </statBases>
     <costList>
-      <Steel>80</Steel>
+      <Steel>120</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <building>
       <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
@@ -653,7 +658,7 @@
     </modExtensions>
   </ThingDef>
 
-  <!-- Overloaded steam hub: 3x coal consumption and 3x heat output of standard steam hub, same build cost/work, only buildable via Engineering Academy monument blueprint; Flammability and spontaneous fire MTB are placeholders. -->
+  <!-- Overloaded steam hub: 3x coal consumption and 3x heat output of standard steam hub, same build cost/work, only buildable via Engineering Academy monument blueprint. -->
   <ThingDef ParentName="BuildingBase">
     <defName>LastAutumn_OverloadedSteamHub</defName>
     <label>overloaded steam hub</label>
@@ -679,12 +684,13 @@
       <color>(255, 175, 150)</color>
     </graphicData>
     <statBases>
-      <MaxHitPoints>240</MaxHitPoints>
-      <WorkToBuild>900</WorkToBuild>
-      <Flammability>0.7</Flammability>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Flammability>0.6</Flammability>
     </statBases>
     <costList>
-      <Steel>80</Steel>
+      <Steel>120</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <building>
       <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
@@ -721,7 +727,7 @@
     </modExtensions>
   </ThingDef>
 
-  <!-- Steam generator construction costs and durability are placeholders; heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
+  <!-- Steam generators: heat demand and power output are balanced against vanilla wood-to-chemfuel power generation (small: 7.5 W/heat = 1.11x vanilla; large: 8.0 W/heat = 1.19x vanilla). -->
   <ThingDef Name="LastAutumn_SteamGeneratorBase" ParentName="BuildingBase" Abstract="True">
     <description>An industrial steam-turbine generator driven by high-pressure steam from heating pipes. As long as heat flows, extreme cold will not diminish its power output.</description>
     <thingClass>LastAutumn.Building_SteamGenerator</thingClass>
@@ -773,8 +779,8 @@
       <drawSize>(1, 1)</drawSize>
     </graphicData>
     <statBases>
-      <MaxHitPoints>150</MaxHitPoints>
-      <WorkToBuild>1200</WorkToBuild>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
       <Beauty>-10</Beauty>
     </statBases>
     <costList>
@@ -808,13 +814,13 @@
       <drawSize>(2, 2)</drawSize>
     </graphicData>
     <statBases>
-      <MaxHitPoints>300</MaxHitPoints>
-      <WorkToBuild>2500</WorkToBuild>
+      <MaxHitPoints>340</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
       <Beauty>-20</Beauty>
     </statBases>
     <costList>
-      <Steel>140</Steel>
-      <ComponentIndustrial>4</ComponentIndustrial>
+      <Steel>160</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
     </costList>
     <comps>
       <li Class="CompProperties_Power">

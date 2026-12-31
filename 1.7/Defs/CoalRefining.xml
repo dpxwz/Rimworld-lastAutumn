@@ -7,7 +7,7 @@
     <jobString>Refining coal from wood.</jobString>
     <effectWorking>Cremate</effectWorking>
     <soundWorking>Recipe_Cremate</soundWorking>
-    <!-- Placeholder quantities and work match Make_ChemfuelFromWood. -->
+    <!-- 0.5 coal per wood matches Multi-fuel firebox wood equivalence and Make_ChemfuelFromWood batch size/work. -->
     <workAmount>2000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <allowMixingIngredients>true</allowMixingIngredients>

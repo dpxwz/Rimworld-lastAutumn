@@ -22,20 +22,18 @@
     <useHitPoints>true</useHitPoints>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <minifiedDef>LastAutumn_MinifiedRatkinArmsCrate</minifiedDef>
-    <!-- Placeholder storage category, hit points, mass, and flammability. -->
     <thingCategories>
       <li>BuildingsMisc</li>
     </thingCategories>
     <statBases>
-      <MaxHitPoints>150</MaxHitPoints>
-      <Mass>15</Mass>
-      <Flammability>0.5</Flammability>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>25</Mass>
+      <Flammability>0.7</Flammability>
     </statBases>
     <building>
       <deconstructible>false</deconstructible>
       <neverBuildable>true</neverBuildable>
-      <!-- Placeholder uninstall work. -->
-      <uninstallWork>200</uninstallWork>
+      <uninstallWork>300</uninstallWork>
     </building>
     <modExtensions>
       <li Class="LastAutumn.RatkinArmsCrateExtension">
@@ -44,10 +42,9 @@
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>(1, 1)</drawSize>
         </openGraphicData>
-        <!-- Placeholder trap explosion and interaction values. -->
         <explosionRadius>2.9</explosionRadius>
         <explosionDamage>35</explosionDamage>
-        <openWorkTicks>60</openWorkTicks>
+        <openWorkTicks>120</openWorkTicks>
       </li>
     </modExtensions>
   </ThingDef>
@@ -56,11 +53,10 @@
     <defName>LastAutumn_MinifiedRatkinArmsCrate</defName>
     <label>packed wooden crate</label>
     <thingClass>LastAutumn.MinifiedRatkinArmsCrate</thingClass>
-    <!-- Placeholder hit points and flammability. -->
     <useHitPoints>true</useHitPoints>
     <statBases>
-      <MaxHitPoints>150</MaxHitPoints>
-      <Flammability>0.5</Flammability>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.7</Flammability>
     </statBases>
   </ThingDef>
 
