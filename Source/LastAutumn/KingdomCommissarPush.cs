@@ -29,7 +29,7 @@ internal static class KingdomCommissarPushTuning
     internal const float TargetCommissarShareMid = 0.175f;
     internal const int CommissarCapHeadcountThreshold = 40;
 
-    // Placeholder tuning constants per spec §5.1 K-E2 & §2.3.
+    // Tuning constants per spec §5.1 K-E2 & §2.3.
     internal const float FleeCasualtyThreshold = 0.45f;
     internal const int WarmthDurationTicks = 12 * GenDate.TicksPerHour;
     internal const int HeavyArmorEnableEscortBudget = 1000;
@@ -38,7 +38,7 @@ internal static class KingdomCommissarPushTuning
     internal const int TimeoutMinTicks = 30000;
     internal const int TimeoutMaxTicks = 40000;
 
-    // Whiteout HowlingWind Moving capacity compensation (§2.3 placeholders).
+    // Whiteout HowlingWind Moving capacity compensation (§2.3).
     internal const float RegularRaiderHowlingWindMovingFactor = 0.55f;
     internal const float EliteCommissarHowlingWindMovingFactor = 0.70f;
 

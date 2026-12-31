@@ -15,6 +15,7 @@ public static class LastAutumnDefs
     public static ThingDef LastAutumn_EnergyTowerUpgradeRig;
     public static ThingDef LastAutumn_EnergyTowerUpgradeBoiler;
     public static ThingDef LastAutumn_EnergyTowerUpgradeCore;
+    public static ThingDef LastAutumn_EnergyTowerUpgradeComplete;
     public static JobDef LastAutumn_UpgradeEnergyTower;
     public static JobDef LastAutumn_MaintainEnergyTower;
     public static JobDef LastAutumn_DisableTowerRemoteControl;

@@ -14,7 +14,7 @@ namespace LastAutumn;
 
 public sealed class QuestNode_Project144Raid : QuestNode
 {
-    // Placeholder reward / penalty constants across all Project 144 routes (Spec §§ 7 & 8.2).
+    // Reward / penalty constants across all Project 144 routes (Spec §§ 7 & 8.2).
     internal const int VictoryAContributionReward = 200;
     internal const int VictoryAContributionRewardHoldFireViolated = 100;
     internal const int VictoryAKingdomGoodwillReward = 20;
@@ -859,7 +859,7 @@ public sealed class QuestPart_Project144Raid : QuestPartActivable
         if (home == null)
             return;
 
-        // Placeholder rebel supply drop pods (B standard vs C1 rich reward pack, Spec § 7).
+        // Rebel supply drop pods (B standard vs C1 rich reward pack, Spec § 7).
         var entries = isRichC1Pack
             ? new (ThingDef def, int count)[]
             {
@@ -1177,7 +1177,7 @@ public sealed class Project144TunnelSpawner : LastAutumnTunnelSpawner
 
 public sealed partial class MapComponent_Project144Raid : MapComponent
 {
-    // Placeholder timing, penalty, threshold, and troop-sizing constants (Spec §§ 5.1, 5.2, 6).
+    // Timing, penalty, and casualty-threshold constants (Spec §§ 5.1, 5.2, 6).
     internal const float SpotRadius = 12f;
     internal const int IllegalActionWarnIntervalTicks = 60;
     internal const int IllegalActionGoodwillPenalty = 5;

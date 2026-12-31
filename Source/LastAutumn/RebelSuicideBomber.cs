@@ -51,7 +51,7 @@ internal static class RebelSuicideBomberTuning
     internal const float PervitinInitialSeverity = 1.0f; // Stage 2 (intense >= 0.505), lasts ~12h in stage 2
     internal const float SuicideBomberHowlingWindMovingFactor = 0.80f;
 
-    // Main-force rebel infantry elite ratio tuning placeholders.
+    // Main-force rebel infantry elite ratio tuning.
     internal const int EliteEnableMainBudget = 700;
     internal const float EliteBudgetShare = 0.36f;
 

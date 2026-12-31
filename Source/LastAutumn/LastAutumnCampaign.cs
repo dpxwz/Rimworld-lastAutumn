@@ -89,14 +89,10 @@ public sealed class LastAutumnCampaign : GameComponent
     private const int WeatherDetectionDelayTicks = 7 * GenDate.TicksPerDay;
     private const int DeserterQuestDelayTicks = 3 * GenDate.TicksPerDay;
     private const int WinterTaxDelayTicks = 7 * GenDate.TicksPerDay;
-    // Placeholder delay for Chapter 3 Snake in the Nest (Project 141) trigger.
     private const int Project141DelayTicks = 2 * GenDate.TicksPerDay;
     private const int SnowpiercerDelayTicks = 7 * GenDate.TicksPerDay;
-    // Placeholder delays / penalties for Project 144 Chapter 4 trigger & Chapter 5 cutoff.
-    internal const int Project144PostSnowpiercerDelayTicks = 3 * GenDate.TicksPerDay;
-    internal const int Project144Chapter4FallbackDelayTicks = 15 * GenDate.TicksPerDay;
+    internal const float Project144TowerUpgradeProgressThreshold = 0.25f;
     internal const int Project144Chapter5ExpiredAcceptedGoodwillPenalty = 20;
-    // Placeholder delay for the guaranteed Chapter 5 whiteout incident.
     private const int Chapter5WhiteoutDelayTicks = 14 * GenDate.TicksPerDay;
     private const int RebelContactDelayTicks = 3 * GenDate.TicksPerDay;
     private const int RebelDeliveryDelayTicks = GenDate.TicksPerDay;
@@ -171,10 +167,9 @@ public sealed class LastAutumnCampaign : GameComponent
     private bool blindSpotRelayResolved;
     private bool switchThePrinceIssued;
     private bool project144RaidIssued;
+    private bool project144Pending;
     private bool project144TriggerEvaluated;
     private bool project144Resolved;
-    private int project144Chapter4EnteredTick = -1;
-    private int project144SnowpiercerEndedTick = -1;
     private Project144EntryVariant project144EntryVariant;
     private bool project144RebelOfferDeclinedInEntryC;
     private Project144RouteMode project144ChosenRoute;
@@ -578,42 +573,33 @@ public sealed class LastAutumnCampaign : GameComponent
         return true;
     }
 
-    private bool HasActiveNonDebugSnowpiercerQuest() =>
-        HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_Snowpiercer) ||
-        HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_SnowpiercerRebel) ||
-        HasActiveNonDebugQuest(LastAutumnDefs.LastAutumn_SnowpiercerIntercept);
-
     private void TryEvaluateProject144Trigger()
     {
-        if (Find.TickManager.TicksGame % 30 != 0)
-            return;
-
         if (!ScenPart_LastAutumn.IsEnabled || project144TriggerEvaluated || project144Resolved)
             return;
 
         if (currentChapter?.number != 4)
             return;
 
-        int ticks = Find.TickManager.TicksGame;
-        if (project144Chapter4EnteredTick < 0)
-            project144Chapter4EnteredTick = ticks;
-
-        // Primary trigger path: Snowpiercer issued and all non-debug Snowpiercer quests settled + delay.
-        if (snowpiercerIssued && !HasActiveNonDebugSnowpiercerQuest())
+        if (project144Pending)
         {
-            if (project144SnowpiercerEndedTick < 0)
-                project144SnowpiercerEndedTick = ticks;
-
-            if (ticks >= project144SnowpiercerEndedTick + Project144PostSnowpiercerDelayTicks)
-            {
-                TriggerProject144Automatic();
-                return;
-            }
+            project144Pending = false;
+            TriggerProject144Automatic(tower?.Map);
+            return;
         }
 
-        // Fallback trigger path: Chapter 4 elapsed >= fallback delay.
-        if (ticks >= project144Chapter4EnteredTick + Project144Chapter4FallbackDelayTicks)
-            TriggerProject144Automatic();
+        if (Find.TickManager.TicksGame % 30 != 0 || tower?.Spawned != true)
+            return;
+
+        if (tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeComplete) is Frame completeFrame)
+        {
+            NotifyCompleteProgress(completeFrame);
+            if (project144Pending)
+            {
+                project144Pending = false;
+                TriggerProject144Automatic(tower.Map);
+            }
+        }
     }
 
     internal void TriggerProject144Automatic(Map preferredMap = null)
@@ -724,6 +710,7 @@ public sealed class LastAutumnCampaign : GameComponent
             }
         }
 
+        project144Pending = false;
         project144TriggerEvaluated = false;
         project144Resolved = false;
         project144EntryVariant = Project144EntryVariant.None;
@@ -1205,6 +1192,7 @@ public sealed class LastAutumnCampaign : GameComponent
 
     private void ExpireActiveProject144QuestsForChapter5()
     {
+        project144Pending = false;
         List<Quest> quests = Find.QuestManager?.QuestsListForReading;
         bool handledAnyQuest = false;
         if (quests != null)
@@ -1744,10 +1732,9 @@ public sealed class LastAutumnCampaign : GameComponent
         Scribe_Values.Look(ref blindSpotRelayResolved, "blindSpotRelayResolved");
         Scribe_Values.Look(ref switchThePrinceIssued, "switchThePrinceIssued");
         Scribe_Values.Look(ref project144RaidIssued, "project144RaidIssued");
+        Scribe_Values.Look(ref project144Pending, "project144Pending");
         Scribe_Values.Look(ref project144TriggerEvaluated, "project144TriggerEvaluated");
         Scribe_Values.Look(ref project144Resolved, "project144Resolved");
-        Scribe_Values.Look(ref project144Chapter4EnteredTick, "project144Chapter4EnteredTick", -1);
-        Scribe_Values.Look(ref project144SnowpiercerEndedTick, "project144SnowpiercerEndedTick", -1);
         Scribe_Values.Look(ref project144EntryVariant, "project144EntryVariant", Project144EntryVariant.None);
         Scribe_Values.Look(ref project144RebelOfferDeclinedInEntryC, "project144RebelOfferDeclinedInEntryC");
         Scribe_Values.Look(ref project144ChosenRoute, "project144ChosenRoute", Project144RouteMode.None);
@@ -1989,8 +1976,9 @@ public sealed class LastAutumnCampaign : GameComponent
             project141Pending = true;
         if (!snowpiercerIssued && snowpiercerTick < 0 && currentChapter?.number >= 4)
             snowpiercerTick = Find.TickManager.TicksGame + SnowpiercerDelayTicks;
-        if (currentChapter?.number == 4 && project144Chapter4EnteredTick < 0 && !project144TriggerEvaluated)
-            project144Chapter4EnteredTick = Find.TickManager.TicksGame;
+        if (!project144TriggerEvaluated && !project144Resolved && currentChapter?.number == 4 && tower?.Spawned == true &&
+            tower.FindUpgradeProject(LastAutumnDefs.LastAutumn_EnergyTowerUpgradeComplete) is Frame completeFrame)
+            NotifyCompleteProgress(completeFrame);
         if (!chapter5WhiteoutTriggered && chapter5WhiteoutTick < 0 && currentChapter?.number >= 5)
             chapter5WhiteoutTick = Find.TickManager.TicksGame + Chapter5WhiteoutDelayTicks;
     }
@@ -2343,6 +2331,16 @@ public sealed class LastAutumnCampaign : GameComponent
             project141Pending = true;
     }
 
+    internal void NotifyCompleteProgress(Frame frame)
+    {
+        if (ScenPart_LastAutumn.IsEnabled && !project144TriggerEvaluated && !project144Resolved &&
+            currentChapter?.number == 4 && tower?.Spawned == true &&
+            frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeComplete &&
+            frame.PercentComplete >= Project144TowerUpgradeProgressThreshold &&
+            frame.Map == tower.Map && frame.Position == tower.Position && frame.Faction == tower.Faction)
+            project144Pending = true;
+    }
+
     private void TryIssueMineralProspecting()
     {
         if (!mineralProspectingPending || Find.TickManager.TicksGame < GenDate.TicksPerDay ||
@@ -2561,8 +2559,6 @@ public sealed class LastAutumnCampaign : GameComponent
         }
         if (next.number == 4 && !project141Issued)
             project141Pending = true;
-        if (next.number == 4 && project144Chapter4EnteredTick < 0)
-            project144Chapter4EnteredTick = Find.TickManager.TicksGame;
         if (next.number == 4 && !snowpiercerIssued && snowpiercerTick < 0)
             snowpiercerTick = Find.TickManager.TicksGame + SnowpiercerDelayTicks;
         if (next.number >= 5)
