@@ -79,7 +79,7 @@
   <LastAutumn_HeatNetSurplusPeak>Heating network: +{0}/s surplus ({1} demand / {2} available, {3} peak)</LastAutumn_HeatNetSurplusPeak>
   <LastAutumn_HeatNetComposition>Network: {0} pipes, {1} heat sources, {2} consumers</LastAutumn_HeatNetComposition>
   <LastAutumn_HeatNetCompositionRated>Network: {0} pipes, {1} heat sources, {2} consumers ({3}/s rated max)</LastAutumn_HeatNetCompositionRated>
-  <LastAutumn_HeatNetStorageLine>Heat storage: {0} / {1} ({2} tank(s))</LastAutumn_HeatNetStorageLine>
+  <LastAutumn_HeatNetStorageLine>Heat storage: {0} / {1} ({2} unit(s))</LastAutumn_HeatNetStorageLine>
   <LastAutumn_WaterTankAllowChargingLabel>Allow charging</LastAutumn_WaterTankAllowChargingLabel>
   <LastAutumn_WaterTankAllowChargingDesc>When enabled, stores heat whenever the network has a surplus. When disabled, only discharges during heat deficits.</LastAutumn_WaterTankAllowChargingDesc>
   <LastAutumn_WaterTankStoredLine>Stored heat: {0} / {1} ({2})</LastAutumn_WaterTankStoredLine>

@@ -31,15 +31,9 @@
   <LA_Plan_ThermoelectricRule>Divert heat at 6 W per heat/s. Immune to Ice Age power loss.</LA_Plan_ThermoelectricRule>
   <LA_Plan_Regulator>Regulating core</LA_Plan_Regulator>
   <LA_Plan_RegulatorRule>Running below 60% load restores 10 maintenance/day. At 60% or more, wear rises 50%.</LA_Plan_RegulatorRule>
-  <LA_Plan_Pump>Pressure pump</LA_Plan_Pump>
-  <LA_Plan_Ring>Radiator ring</LA_Plan_Ring>
-  <LA_Plan_RingRule>Spend heat to warm the outdoors around the tower</LA_Plan_RingRule>
-  <LA_Plan_Flush>Steam jets</LA_Plan_Flush>
-  <LA_Plan_FlushRule>Melt nearby snow on demand</LA_Plan_FlushRule>
-  <LA_Plan_Priority>Zoning manifold</LA_Plan_Priority>
-  <LA_Plan_PriorityRule>Set heating priorities for individual devices</LA_Plan_PriorityRule>
-  <LA_Plan_Recovery>Heat recovery</LA_Plan_Recovery>
-  <LA_Plan_RecoveryRule>Recover waste heat for storage tanks</LA_Plan_RecoveryRule>
+  <LA_Plan_Pump>High-pressure heat pump</LA_Plan_Pump>
+  <LA_Plan_Flush>Steam flush unit</LA_Plan_Flush>
+  <LA_Plan_FlushRule>Melts snow within 50 cells at up to 500 heat/s.</LA_Plan_FlushRule>
   <LA_Plan_AutoRepair>Auto-service hub</LA_Plan_AutoRepair>
   <LA_Plan_AutoRepairRule>Use steel and components for automatic upkeep</LA_Plan_AutoRepairRule>
   <LA_Plan_Emergency>Emergency heat</LA_Plan_Emergency>
@@ -72,4 +66,14 @@
   <LA_Plan_Unavailable>Check access, reservations and handling ability</LA_Plan_Unavailable>
   <LA_Plan_Short>Requires {0} module RP</LA_Plan_Short>
   <LA_Plan_Unlock>{0} researched. Recipe unlocked at the fabrication bench.</LA_Plan_Unlock>
+  <LA_Plan_NeedCore>Research a core module first</LA_Plan_NeedCore>
+  <LA_Plan_PumpBonus>High-pressure pump · Radiator output +35%</LA_Plan_PumpBonus>
+  <LA_Plan_FlushAction>Steam flush</LA_Plan_FlushAction>
+  <LA_Plan_FlushRadius>Radius: {0} cells</LA_Plan_FlushRadius>
+  <LA_Plan_FlushCost>Radius: {0} cells · {1} heat/s</LA_Plan_FlushCost>
+  <LA_Plan_FlushHelp>Continuously melts snow. Idles when clear. Cost scales with area up to 500 heat/s. Power takes priority, then snow melting, then heating. Limited heat slows melting.</LA_Plan_FlushHelp>
+  <LA_Plan_FlushStatus>Steam flush · {0} cells · {1} heat/s</LA_Plan_FlushStatus>
+  <LA_Plan_Recirculation>Heat recirculator</LA_Plan_Recirculation>
+  <LA_Plan_RecirculationRule>Stores up to 1,000,000 heat without loss. Covers network shortages.</LA_Plan_RecirculationRule>
+  <LA_Plan_RecirculationHelp>Stores up to 1,000,000 heat without loss. Charges at up to 1,000 heat/s when enabled. Supplies up to 1,250 heat/s during shortages. Removing the module keeps the heat in the tower until reinstalled.</LA_Plan_RecirculationHelp>
 </LanguageData>

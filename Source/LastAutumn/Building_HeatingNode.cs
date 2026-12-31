@@ -179,8 +179,28 @@ public abstract class Building_HeatSource : Building_HeatingNode
     }
 }
 
-public abstract class Building_HeatStorage : Building_HeatingNode
+internal interface IHeatStorage
 {
+    Building_HeatingNode Node { get; }
+    float StoredHeat { get; }
+    float MaxStoredHeat { get; }
+    float StoredHeatPercent { get; }
+    float LastNetworkHeatFlowPerSecond { get; }
+    float CurrentNaturalHeatLossPerSecond { get; }
+    bool IsStorageSwitchedOffForUI { get; }
+    float MaxChargeIntakeThisSecond { get; }
+    float MaxDischargeOutputThisSecond { get; }
+    float EstimatedChargeDemandForSnapshot { get; }
+    float EstimatedDischargeAvailableForSnapshot { get; }
+    void BeginNetworkTick();
+    float ApplyNaturalHeatLoss();
+    float ReceiveCharge(float amount);
+    float DischargeHeat(float amount);
+}
+
+public abstract class Building_HeatStorage : Building_HeatingNode, IHeatStorage
+{
+    public Building_HeatingNode Node => this;
     public abstract float StoredHeat { get; }
     public abstract float MaxStoredHeat { get; }
     public abstract float MaxChargePerSecond { get; }
@@ -195,13 +215,13 @@ public abstract class Building_HeatStorage : Building_HeatingNode
     public virtual bool AllowChargingForUI => true;
     public float StoredHeatPercent => MaxStoredHeat > 0f ? Mathf.Clamp01(StoredHeat / MaxStoredHeat) : 0f;
 
-    internal abstract float MaxChargeIntakeThisSecond { get; }
-    internal abstract float MaxDischargeOutputThisSecond { get; }
-    internal abstract float EstimatedChargeDemandForSnapshot { get; }
-    internal abstract float EstimatedDischargeAvailableForSnapshot { get; }
+    public abstract float MaxChargeIntakeThisSecond { get; }
+    public abstract float MaxDischargeOutputThisSecond { get; }
+    public abstract float EstimatedChargeDemandForSnapshot { get; }
+    public abstract float EstimatedDischargeAvailableForSnapshot { get; }
 
-    internal abstract void BeginNetworkTick();
-    internal abstract float ApplyNaturalHeatLoss();
-    internal abstract float ReceiveCharge(float amount);
-    internal abstract float DischargeHeat(float amount);
+    public abstract void BeginNetworkTick();
+    public abstract float ApplyNaturalHeatLoss();
+    public abstract float ReceiveCharge(float amount);
+    public abstract float DischargeHeat(float amount);
 }

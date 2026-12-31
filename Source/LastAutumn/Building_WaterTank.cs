@@ -59,7 +59,7 @@ public sealed class Building_WaterTank : Building_HeatStorage
     public override float CurrentNaturalHeatLossPerSecond =>
         storedHeat > StoredHeatEpsilon ? PotentialNaturalHeatLossPerSecond : 0f;
 
-    internal override float MaxChargeIntakeThisSecond
+    public override float MaxChargeIntakeThisSecond
     {
         get
         {
@@ -70,7 +70,7 @@ public sealed class Building_WaterTank : Building_HeatStorage
         }
     }
 
-    internal override float MaxDischargeOutputThisSecond
+    public override float MaxDischargeOutputThisSecond
     {
         get
         {
@@ -80,7 +80,7 @@ public sealed class Building_WaterTank : Building_HeatStorage
         }
     }
 
-    internal override float EstimatedChargeDemandForSnapshot
+    public override float EstimatedChargeDemandForSnapshot
     {
         get
         {
@@ -92,7 +92,7 @@ public sealed class Building_WaterTank : Building_HeatStorage
         }
     }
 
-    internal override float EstimatedDischargeAvailableForSnapshot
+    public override float EstimatedDischargeAvailableForSnapshot
     {
         get
         {
@@ -138,13 +138,13 @@ public sealed class Building_WaterTank : Building_HeatStorage
         }
     }
 
-    internal override void BeginNetworkTick()
+    public override void BeginNetworkTick()
     {
         lastNetworkHeatFlowPerSecond = 0f;
         lastNaturalHeatLossPerSecond = 0f;
     }
 
-    internal override float ApplyNaturalHeatLoss()
+    public override float ApplyNaturalHeatLoss()
     {
         if (storedHeat <= StoredHeatEpsilon)
         {
@@ -161,7 +161,7 @@ public sealed class Building_WaterTank : Building_HeatStorage
         return loss;
     }
 
-    internal override float ReceiveCharge(float amount)
+    public override float ReceiveCharge(float amount)
     {
         if (!CanTransferHeat || !allowCharging || amount <= 0f)
             return 0f;
@@ -175,7 +175,7 @@ public sealed class Building_WaterTank : Building_HeatStorage
         return accepted;
     }
 
-    internal override float DischargeHeat(float amount)
+    public override float DischargeHeat(float amount)
     {
         if (!CanTransferHeat || amount <= 0f)
             return 0f;
@@ -334,9 +334,9 @@ public sealed class Gizmo_WaterTankHeatStatus : Gizmo
     private static readonly Color ChargingTextColor = new Color(0.32f, 0.90f, 0.48f);
     private static readonly Color DischargingTextColor = new Color(1f, 0.66f, 0.18f);
 
-    private readonly Building_WaterTank tank;
+    private readonly IHeatStorage tank;
 
-    public Gizmo_WaterTankHeatStatus(Building_WaterTank tank)
+    internal Gizmo_WaterTankHeatStatus(IHeatStorage tank)
     {
         this.tank = tank;
         Order = -99f;
@@ -393,7 +393,7 @@ public sealed class Gizmo_WaterTankHeatStatus : Gizmo
 
         if (Mouse.IsOver(rect))
         {
-            TooltipHandler.TipRegion(rect, () => BuildTooltip(), tank.thingIDNumber ^ 0x51A7E2);
+            TooltipHandler.TipRegion(rect, () => BuildTooltip(), tank.Node.thingIDNumber ^ 0x51A7E2);
         }
 
         return new GizmoResult(GizmoState.Clear);
@@ -401,16 +401,18 @@ public sealed class Gizmo_WaterTankHeatStatus : Gizmo
 
     private string BuildTooltip()
     {
+        if (tank is not Building_WaterTank water)
+            return TowerBlueprint.Label("RecirculationHelp");
         return "LastAutumn_WaterTankGizmoTip".Translate(
             Building_WaterTank.FormatStoredHeat(tank.StoredHeat),
             Building_WaterTank.FormatStoredHeat(tank.MaxStoredHeat),
             HeatingNetwork.FormatPercent(tank.StoredHeatPercent),
-            HeatingNetwork.FormatHeat(tank.MaxChargePerSecond),
-            HeatingNetwork.FormatHeat(tank.MaxDischargePerSecond),
+            HeatingNetwork.FormatHeat(water.MaxChargePerSecond),
+            HeatingNetwork.FormatHeat(water.MaxDischargePerSecond),
             HeatingNetwork.FormatHeat(tank.CurrentNaturalHeatLossPerSecond),
-            HeatingNetwork.FormatHeat(tank.PotentialNaturalHeatLossPerSecond),
-            tank.AmbientRoomTemperature.ToStringTemperature("F0"),
-            HeatingNetwork.FormatHeat(tank.MinHeatLossPerSecond),
-            tank.OptimalAmbientTemperature.ToStringTemperature("F0"));
+            HeatingNetwork.FormatHeat(water.PotentialNaturalHeatLossPerSecond),
+            water.AmbientRoomTemperature.ToStringTemperature("F0"),
+            HeatingNetwork.FormatHeat(water.MinHeatLossPerSecond),
+            water.OptimalAmbientTemperature.ToStringTemperature("F0"));
     }
 }

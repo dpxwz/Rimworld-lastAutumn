@@ -41,7 +41,7 @@ internal static class TowerBlueprint
         internal readonly string Key;
         internal readonly int Chapter;
         internal readonly Module[] Options;
-        internal int Tier => Key switch { "Boiler" => 1, "Core" => 2, _ => 0 };
+        internal int Tier => Key switch { "Boiler" => 1, "Core" => 2, "Radiator" => 3, _ => 0 };
         internal Slot(string key, int chapter, params Module[] options)
         {
             Key = key;
@@ -65,7 +65,7 @@ internal static class TowerBlueprint
             new("Regulator"), new("Diagnostics", (Stat.Research, 25))),
         new("Radiator", 5,
             new("Pump", (Stat.Radiation, 35)),
-            new("Ring"), new("Flush"), new("Priority"), new("Recovery")),
+            new("Flush"), new("Recirculation")),
         new("Control", 5,
             new("AutoRepair"), new("Emergency"),
             new("Suppressor", true, (Stat.Output, -15)),

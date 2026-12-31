@@ -63,6 +63,8 @@ public sealed partial class Building_EnergyTower
         Scribe_Values.Look(ref convertedHeat, "convertedHeat");
         Scribe_Values.Look(ref fuelOrder, "towerFuelOrder");
         Scribe_Deep.Look(ref installedModules, "installedTowerModules", this);
+        if (Scribe.mode != LoadSaveMode.LoadingVars)
+            ExposeDistribution();
         if (Scribe.mode == LoadSaveMode.LoadingVars || legacyResearch != null)
             Scribe_Collections.Look(ref legacyResearch, "learnedTowerModules", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.LoadingVars)
@@ -81,6 +83,7 @@ public sealed partial class Building_EnergyTower
             }
         }
         RefreshInstalledModules();
+        ExposeDistribution();
         boosted &= Boiler == "Pulverized";
         if (Core != "Thermoelectric")
             convertedHeat = 0f;
@@ -150,6 +153,8 @@ public sealed partial class Building_EnergyTower
 
     private IEnumerable<Gizmo> ModuleCommands()
     {
+        foreach (Gizmo command in DistributionCommands())
+            yield return command;
         if (Boiler == "Pulverized")
             yield return new Command_Toggle
             {
@@ -246,7 +251,8 @@ internal sealed class Dialog_TowerConversion : Window
             capacity = Mathf.Min(capacity, tower.ManualHeatOutputPerSecond);
         float power = Mathf.Min(target, capacity);
         Widgets.Label(new Rect(98, 112, r.width - 98, 56),
-            "LA_Plan_Allocation".Translate((power * Building_EnergyTower.WattsPerHeat).ToString("0"), (capacity - power).ToString("0.#")));
+            "LA_Plan_Allocation".Translate((power * Building_EnergyTower.WattsPerHeat).ToString("0"),
+                Mathf.Max(0f, capacity - power - tower.FlushHeat).ToString("0.#")));
         if (Widgets.ButtonText(new Rect(r.width / 2 - 80, 184, 160, 36), "Accept".Translate()))
         {
             tower.SetPowerHeat(target);

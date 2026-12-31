@@ -35,6 +35,8 @@ public sealed class Building_Radiator : Building_HeatConsumer
     private OverlayHandle? switchedOffOverlay;
     private bool heating;
     private float previousSecondSupply;
+    internal bool PumpActive { get; set; }
+    private float PumpFactor => PumpActive ? 1.35f : 1f;
     private float lastHeatSupplyFraction;
     private int lastHeatSuppliedTick = -9999;
 
@@ -53,6 +55,9 @@ public sealed class Building_Radiator : Building_HeatConsumer
     public override void ExposeData()
     {
         base.ExposeData();
+        bool pump = PumpActive;
+        Scribe_Values.Look(ref pump, "towerPump");
+        PumpActive = pump;
         Scribe_Values.Look(ref heating, "radiatorHeating");
         Scribe_Values.Look(ref lastHeatSupplyFraction, "radiatorSupplyFraction");
         Scribe_Values.Look(ref lastHeatSuppliedTick, "radiatorSupplyTick", -9999);
@@ -125,7 +130,7 @@ public sealed class Building_Radiator : Building_HeatConsumer
         // Only a full-power request from the intervening network tick can
         // contribute heat. Standby and missed deliveries carry no energy.
         previousSecondSupply = heating && GenTicks.TicksGame - lastHeatSuppliedTick == GenTicks.TicksPerRealSecond
-            ? lastHeatSupplyFraction : 0f;
+            ? lastHeatSupplyFraction * PumpFactor : 0f;
         Room room = Position.GetRoom(Map);
         heating = IsSwitchedOn && HasWallSupport && room != null && !room.UsesOutdoorTemperature &&
             room.Temperature < Mathf.Min(TemperatureControl.TargetTemperature, 120f);
@@ -145,7 +150,7 @@ public sealed class Building_Radiator : Building_HeatConsumer
         if (!heating || !HeatingNetwork.IsRoomHeatingTick)
             return;
 
-        float suppliedSeconds = previousSecondSupply + supplyFraction;
+        float suppliedSeconds = previousSecondSupply + supplyFraction * PumpFactor;
         if (suppliedSeconds <= 0f)
             return;
 
@@ -168,6 +173,8 @@ public sealed class Building_Radiator : Building_HeatConsumer
             HeatRequiredPerSecond.ToString("0.#"),
             StandbyHeatRequiredPerSecond.ToString("0.#"));
         heating += "\n" + (HasWallSupport ? network.ConsumerStatus(this) : "LastAutumn_RadiatorNeedsWall".Translate().ToString());
+        if (PumpActive)
+            heating += "\n" + TowerBlueprint.Label("PumpBonus");
         string netSummary = network.DescribeConsumerNetworkBrief(this);
         if (!string.IsNullOrEmpty(netSummary))
             heating += "\n" + netSummary;

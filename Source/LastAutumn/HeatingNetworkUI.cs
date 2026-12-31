@@ -844,7 +844,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
             "LastAutumn_OverviewStoragesHeader".Translate(entry.Storages.Count));
 
         Rect listRect = new Rect(inner.x, inner.y + 28f, inner.width, inner.height - 28f);
-        var sortedStorages = new List<Building_HeatStorage>(entry.Storages);
+        var sortedStorages = new List<IHeatStorage>(entry.Storages);
         sortedStorages.Sort((a, b) =>
         {
             int capCmp = b.MaxStoredHeat.CompareTo(a.MaxStoredHeat);
@@ -868,7 +868,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         Widgets.EndScrollView();
     }
 
-    private static void DrawStorageRow(Rect row, Building_HeatStorage storage)
+    private static void DrawStorageRow(Rect row, IHeatStorage storage)
     {
         bool hovered = Mouse.IsOver(row);
         Widgets.DrawBoxSolid(row, hovered ? RowHoverColor : RowBgColor);
@@ -905,7 +905,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         Widgets.DrawBoxSolid(new Rect(row.x, row.y, 4f, row.height), statusColor);
 
         Rect iconRect = new Rect(row.x + 8f, row.y + 10f, 32f, 32f);
-        Widgets.ThingIcon(iconRect, storage);
+        Widgets.ThingIcon(iconRect, storage.Node);
 
         float textX = iconRect.xMax + 8f;
         float textW = row.xMax - textX - 8f;
@@ -913,7 +913,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = Color.white;
-        Widgets.Label(new Rect(textX, row.y + 4f, textW - 70f, 22f), storage.LabelCap);
+        Widgets.Label(new Rect(textX, row.y + 4f, textW - 70f, 22f), storage.Node.LabelCap);
 
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.MiddleRight;
@@ -931,7 +931,7 @@ public sealed class Dialog_HeatingNetworkOverview : Window
 
         GUI.color = Color.white;
         if (Widgets.ButtonInvisible(row))
-            CameraJumper.TryJumpAndSelect(storage);
+            CameraJumper.TryJumpAndSelect(storage.Node);
     }
 
     private static void DrawSourceRow(Rect row, Building_HeatSource source)

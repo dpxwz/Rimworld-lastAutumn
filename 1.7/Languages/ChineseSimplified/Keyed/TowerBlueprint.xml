@@ -32,14 +32,8 @@
   <LA_Plan_Regulator>自调节炉芯</LA_Plan_Regulator>
   <LA_Plan_RegulatorRule>运行负荷低于 60% 时每天恢复 10 点维护值，达到 60% 时衰减加快 50%。</LA_Plan_RegulatorRule>
   <LA_Plan_Pump>高压输热泵</LA_Plan_Pump>
-  <LA_Plan_Ring>环形散热阵列</LA_Plan_Ring>
-  <LA_Plan_RingRule>消耗额外热量，为塔周围的室外区域供暖</LA_Plan_RingRule>
   <LA_Plan_Flush>蒸汽冲刷装置</LA_Plan_Flush>
-  <LA_Plan_FlushRule>可主动融化塔周围的积雪</LA_Plan_FlushRule>
-  <LA_Plan_Priority>分区供热歧管</LA_Plan_Priority>
-  <LA_Plan_PriorityRule>可设置各用热设备的供热优先级</LA_Plan_PriorityRule>
-  <LA_Plan_Recovery>余热回收装置</LA_Plan_Recovery>
-  <LA_Plan_RecoveryRule>回收设备余热，补充蓄热水箱</LA_Plan_RecoveryRule>
+  <LA_Plan_FlushRule>持续融雪，半径最多 50 格，最高 500 heat/s。</LA_Plan_FlushRule>
   <LA_Plan_AutoRepair>自动维护中枢</LA_Plan_AutoRepair>
   <LA_Plan_AutoRepairRule>自动消耗钢铁和零部件维护塔体</LA_Plan_AutoRepairRule>
   <LA_Plan_Emergency>紧急供热协议</LA_Plan_Emergency>
@@ -72,4 +66,14 @@
   <LA_Plan_Unavailable>无法操作，请检查禁用、路径和占用状态</LA_Plan_Unavailable>
   <LA_Plan_Short>需要 {0} 点插件科研点</LA_Plan_Short>
   <LA_Plan_Unlock>已研发{0}，精密制造台已解锁对应配方。</LA_Plan_Unlock>
+  <LA_Plan_NeedCore>需先研发一项炉芯科技</LA_Plan_NeedCore>
+  <LA_Plan_PumpBonus>高压输热泵 · 最大散热能力 +35%</LA_Plan_PumpBonus>
+  <LA_Plan_FlushAction>蒸汽冲刷</LA_Plan_FlushAction>
+  <LA_Plan_FlushRadius>半径 {0} 格</LA_Plan_FlushRadius>
+  <LA_Plan_FlushCost>半径 {0} 格，消耗 {1} heat/s</LA_Plan_FlushCost>
+  <LA_Plan_FlushHelp>持续融化半径内的积雪，无雪时待机。耗热随面积增加，最高 500 heat/s。优先发电，再融雪，余热进入管网。供热不足时融雪减慢。</LA_Plan_FlushHelp>
+  <LA_Plan_FlushStatus>蒸汽冲刷 · 半径 {0} 格，消耗 {1} heat/s</LA_Plan_FlushStatus>
+  <LA_Plan_Recirculation>热内循环装置</LA_Plan_Recirculation>
+  <LA_Plan_RecirculationRule>无损储热上限 1,000,000 heat，缺热时自动补热。</LA_Plan_RecirculationRule>
+  <LA_Plan_RecirculationHelp>最多储存 1,000,000 heat，无自然损耗。允许充热时每秒最多充入 1,000 heat，管网缺热时每秒最多补充 1,250 heat。拆下插件后热量保留在塔内，重新安装后可用。</LA_Plan_RecirculationHelp>
 </LanguageData>

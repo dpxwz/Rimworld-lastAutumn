@@ -142,7 +142,7 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
     public override float AvailableHeatOutputPerSecond => ConnectsToHeatingNetwork && HasCoal && !IsMaintenanceShutdown && !IsBlockedByRoof
         ? Mathf.Max(0f, (IsManualHeatOutput
             ? Mathf.Min(ManualHeatOutputPerSecond, EffectiveMaxHeatOutputPerSecond)
-            : EffectiveMaxHeatOutputPerSecond) - PowerHeatTarget)
+            : EffectiveMaxHeatOutputPerSecond) - PowerHeatTarget - flushHeat)
         : 0f;
     public override bool IsSourceSwitchedOffForUI => IsManualHeatOutput && ManualHeatOutputPerSecond <= 0.05f;
     public override bool IsSourceOutOfFuelForUI => ConnectsToHeatingNetwork && !HasCoal;
@@ -157,7 +157,7 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
     public float CurrentHeatOutputPerSecond => currentHeatOutputPerSecond;
     internal bool HasUnmetHeatDemand => hasUnmetDemand;
 
-    public override float HeatOutputPerSecond => Mathf.Max(0, currentHeatOutputPerSecond - convertedHeat);
+    public override float HeatOutputPerSecond => Mathf.Max(0, currentHeatOutputPerSecond - convertedHeat - flushHeat);
 
     public float EfficiencyUpgradeMultiplier => efficiencyUpgradeMultiplier > 0f ? efficiencyUpgradeMultiplier : 1f;
 
@@ -687,6 +687,7 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
     {
         currentHeatOutputPerSecond = 0f;
         convertedHeat = 0f;
+        flushHeat = 0f;
         UpdateTowerPower();
         hasUnmetDemand = false;
     }
@@ -696,11 +697,13 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
         // The heating network calls this once per simulated second. Only actual
         // production counts, including the fraction diverted before distribution.
         float target = PowerHeatTarget;
-        float gross = ProduceHeat(requestedHeatPerSecond + (IsManualHeatOutput ? 0f : target));
+        float flushRequest = PrepareFlush();
+        float gross = ProduceHeat(requestedHeatPerSecond + (IsManualHeatOutput ? 0f : target + flushRequest));
         convertedHeat = Mathf.Min(target, gross);
+        RunFlush(flushRequest, gross - convertedHeat);
         UpdateTowerPower();
         modulePoints += gross * PointsPerHeat;
-        return gross - convertedHeat;
+        return HeatOutputPerSecond;
     }
 
     private float ProduceHeat(float requestedHeatPerSecond)
@@ -822,6 +825,8 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
             if (Core == "Thermoelectric")
                 status += "\n" + "LA_Plan_Conversion".Translate(convertedHeat.ToString("0.#"),
                     (convertedHeat * WattsPerHeat).ToString("0"), HeatOutputPerSecond.ToString("0.#"));
+            if (Flushing)
+                status += "\n" + "LA_Plan_FlushStatus".Translate(flushRadius, flushHeat.ToString("0.#"));
 
             if (IsMaintenanceShutdown)
             {

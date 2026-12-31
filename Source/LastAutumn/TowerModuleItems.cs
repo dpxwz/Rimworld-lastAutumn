@@ -59,6 +59,8 @@ public sealed partial class Building_EnergyTower : IThingHolder
             return false;
         }
         RefreshInstalledModules();
+        if (chip.SlotIndex == 2)
+            DistributionChanged();
         boosted &= Boiler == "Pulverized";
         ModulesChanged();
         return true;

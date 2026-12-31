@@ -183,7 +183,7 @@
     <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>4</researchViewX>
+    <researchViewX>3.825</researchViewX>
     <researchViewY>0</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
@@ -214,7 +214,7 @@
     <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>4</researchViewX>
+    <researchViewX>3.825</researchViewX>
     <researchViewY>0.5</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
@@ -245,7 +245,7 @@
     <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>4</researchViewX>
+    <researchViewX>3.825</researchViewX>
     <researchViewY>1</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
@@ -276,7 +276,7 @@
     <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>4</researchViewX>
+    <researchViewX>3.825</researchViewX>
     <researchViewY>1.5</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
@@ -307,7 +307,7 @@
     <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>4</researchViewX>
+    <researchViewX>3.825</researchViewX>
     <researchViewY>2</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
@@ -328,6 +328,99 @@
     <recipeMaker>
       <researchPrerequisite>LastAutumn_ModuleResearch_Diagnostics</researchPrerequisite>
       <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Pump</defName>
+    <label>High-pressure heat pump</label>
+    <description>Tier 3 · Heat distribution module. Raises maximum radiator output by 35% on the tower’s heating network without increasing heat demand.\n\nRequires chapter 5 and any core project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>4.65</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Pump</defName>
+    <label>high-pressure heat pump module</label>
+    <description>Heat distribution module. Raises maximum radiator output by 35% on the tower’s heating network without increasing heat demand.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleRadiator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>55</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>14500</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Pump</researchPrerequisite>
+      <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Flush</defName>
+    <label>Steam flush unit</label>
+    <description>Tier 3 · Heat distribution module. Unlocks a continuous steam flush that melts snow within an adjustable radius of up to 50 cells. Uses up to 500 heat/s and idles when clear.\n\nRequires chapter 5 and any core project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>4.65</researchViewX>
+    <researchViewY>0.5</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Flush</defName>
+    <label>steam flush unit module</label>
+    <description>Heat distribution module. Unlocks a continuous steam flush that melts snow within an adjustable radius of up to 50 cells. Uses up to 500 heat/s and idles when clear.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleRadiator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>65</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <Plasteel>35</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>16000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Flush</researchPrerequisite>
+      <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Recirculation</defName>
+    <label>Heat recirculator</label>
+    <description>Tier 3 · Heat distribution module. Stores up to 1,000,000 heat in the tower without passive loss. Charges from surplus and releases heat during network shortages.\n\nRequires chapter 5 and any core project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>4.65</researchViewX>
+    <researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Recirculation</defName>
+    <label>heat recirculator module</label>
+    <description>Heat distribution module. Stores up to 1,000,000 heat in the tower without passive loss. Charges from surplus and releases heat during network shortages.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleRadiator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Plasteel>50</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>20000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Recirculation</researchPrerequisite>
+      <skillRequirements><Crafting>10</Crafting></skillRequirements>
     </recipeMaker>
   </ThingDef>
 </Defs>

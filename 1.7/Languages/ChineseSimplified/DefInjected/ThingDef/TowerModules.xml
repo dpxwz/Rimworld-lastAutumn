@@ -20,4 +20,10 @@
   <LastAutumn_Module_Regulator.description>炉芯系统插件。运行负荷低于 60% 时每天恢复 10 点维护值，达到 60% 时衰减加快 50%。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Regulator.description>
   <LastAutumn_Module_Diagnostics.label>自检测节点插件</LastAutumn_Module_Diagnostics.label>
   <LastAutumn_Module_Diagnostics.description>炉芯系统插件。能量塔插件科研点产出提高 25%。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Diagnostics.description>
+  <LastAutumn_Module_Pump.label>高压输热泵插件</LastAutumn_Module_Pump.label>
+  <LastAutumn_Module_Pump.description>散热系统插件。与能量塔处于同一供暖管网的暖气片最大散热能力提高 35%，耗热不变。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Pump.description>
+  <LastAutumn_Module_Flush.label>蒸汽冲刷装置插件</LastAutumn_Module_Flush.label>
+  <LastAutumn_Module_Flush.description>散热系统插件。解锁「蒸汽冲刷」，持续融化塔周围的积雪。半径可调至 50 格，最多消耗 500 heat/s，无雪时待机。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Flush.description>
+  <LastAutumn_Module_Recirculation.label>热内循环装置插件</LastAutumn_Module_Recirculation.label>
+  <LastAutumn_Module_Recirculation.description>散热系统插件。能量塔可储存 1,000,000 heat，过剩时充热，管网缺热时自动补热，无自然散热损耗。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Recirculation.description>
 </LanguageData>

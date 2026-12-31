@@ -2,5 +2,5 @@
 <LanguageData>
   <LastAutumn_Research.label>最后的秋天</LastAutumn_Research.label>
   <LastAutumn_Research.generalTitle>最后的秋天研究项目</LastAutumn_Research.generalTitle>
-  <LastAutumn_Research.generalDescription>研究供暖设施、采煤技术和其他殖民地科技。\n\n右侧两列依次为锅炉插件和炉芯插件。能量塔每产出 10,000 heat 积累 1 点插件科研点，消耗专用点数可解锁精密制造台的对应配方。第三章开放锅炉科技，研发其中任意一项后，第四章可研发炉芯科技。</LastAutumn_Research.generalDescription>
+  <LastAutumn_Research.generalDescription>研究供暖设施、采煤技术和其他殖民地科技。\n\n右侧三列依次为锅炉、炉芯和散热系统插件，对应第三、四、五章。能量塔每产出 10,000 heat 积累 1 点插件科研点，消耗专用点数可解锁精密制造台的对应配方。每级至少研发一项，才能在下一章研发更高一级的插件。</LastAutumn_Research.generalDescription>
 </LanguageData>

@@ -168,7 +168,7 @@ internal sealed class NetworkOverviewEntry
     public readonly NetworkSnapshot Snapshot;
     public readonly List<Building_HeatSource> Sources;
     public readonly List<Building_HeatConsumer> Consumers;
-    public readonly List<Building_HeatStorage> Storages;
+    public readonly List<IHeatStorage> Storages;
     public readonly HashSet<Building_HeatingNode> Nodes;
     public readonly Building_HeatingNode AnchorNode;
     public readonly bool IsUnconnectedGroup;
@@ -177,7 +177,7 @@ internal sealed class NetworkOverviewEntry
         NetworkSnapshot snapshot,
         List<Building_HeatSource> sources,
         List<Building_HeatConsumer> consumers,
-        List<Building_HeatStorage> storages,
+        List<IHeatStorage> storages,
         HashSet<Building_HeatingNode> nodes,
         Building_HeatingNode anchorNode,
         bool isUnconnectedGroup = false)
@@ -207,7 +207,7 @@ public sealed class HeatingNetwork : MapComponent
         public readonly HashSet<Building_HeatingNode> Nodes = new();
         public readonly List<Building_HeatSource> Sources = new();
         public readonly List<Building_HeatConsumer> Consumers = new();
-        public readonly List<Building_HeatStorage> Storages = new();
+        public readonly List<IHeatStorage> Storages = new();
         public readonly List<Building_EnergyTower> Towers = new();
         public readonly List<Building_HeatingNode> Pipes = new();
         public int PipeCount;
@@ -343,6 +343,8 @@ public sealed class HeatingNetwork : MapComponent
     }
 
     public bool IsConnected(Building_HeatingPipe pipe) => IsConnected((Building_HeatingNode)pipe);
+
+    internal void TowerRefitted(Building_EnergyTower changed) => MarkAffectedNetworks(changed);
 
     public bool IsConnected(Building_Radiator radiator) => IsConnected((Building_HeatingNode)radiator);
 
@@ -545,12 +547,12 @@ public sealed class HeatingNetwork : MapComponent
             Building_HeatingNode anchor = network.Towers.Count > 0 ? network.Towers[0]
                 : network.Sources.Count > 0 ? network.Sources[0]
                 : network.Consumers.Count > 0 ? network.Consumers[0]
-                : network.Storages[0];
+                : network.Storages[0].Node;
             entries.Add(new NetworkOverviewEntry(
                 snapshot,
                 new List<Building_HeatSource>(network.Sources),
                 new List<Building_HeatConsumer>(network.Consumers),
-                new List<Building_HeatStorage>(network.Storages),
+                new List<IHeatStorage>(network.Storages),
                 new HashSet<Building_HeatingNode>(network.Nodes),
                 anchor,
                 isUnconnectedGroup: false));
@@ -621,7 +623,7 @@ public sealed class HeatingNetwork : MapComponent
                 isoSnap,
                 new List<Building_HeatSource>(),
                 isolatedConsumers,
-                new List<Building_HeatStorage>(),
+                new List<IHeatStorage>(),
                 isolatedNodes,
                 isolatedConsumers[0],
                 isUnconnectedGroup: true));
@@ -720,7 +722,7 @@ public sealed class HeatingNetwork : MapComponent
 
             for (int i = 0; i < network.Storages.Count; i++)
             {
-                Building_HeatStorage storage = network.Storages[i];
+                IHeatStorage storage = network.Storages[i];
                 storage.BeginNetworkTick();
                 storage.ApplyNaturalHeatLoss();
             }
@@ -732,11 +734,16 @@ public sealed class HeatingNetwork : MapComponent
                     actualSupply += energyTower.ConsumeCoalForHeatDemand(energyTower.ManualHeatOutputPerSecond);
             }
 
+            bool pump = network.Towers.Exists(static t => t.Distribution == "Pump");
             activeConsumers.Clear();
             foreach (Building_HeatConsumer consumer in network.Consumers)
             {
-                if (consumer is Building_Radiator radiator && IsRoomHeatingTick)
-                    radiator.SampleHeatDemand();
+                if (consumer is Building_Radiator radiator)
+                {
+                    if (IsRoomHeatingTick)
+                        radiator.SampleHeatDemand();
+                    radiator.PumpActive = pump;
+                }
                 float demand = consumer.CurrentHeatDemand;
                 if (demand <= 0f)
                     continue;
@@ -757,7 +764,7 @@ public sealed class HeatingNetwork : MapComponent
                 if (energyTower.IsManualHeatOutput)
                     continue;
 
-                if (remainingAutoNeed <= 0f && energyTower.PowerHeatTarget <= 0)
+                if (remainingAutoNeed <= 0f && energyTower.PowerHeatTarget <= 0 && !energyTower.Flushing)
                 {
                     energyTower.ResetCurrentOutput();
                     continue;
@@ -789,7 +796,7 @@ public sealed class HeatingNetwork : MapComponent
                     float chargeFraction = Mathf.Min(1f, surplus / totalChargeDemand);
                     for (int i = 0; i < network.Storages.Count; i++)
                     {
-                        Building_HeatStorage storage = network.Storages[i];
+                        IHeatStorage storage = network.Storages[i];
                         float intake = storage.MaxChargeIntakeThisSecond;
                         if (intake > 0f)
                             storage.ReceiveCharge(intake * chargeFraction);
@@ -804,7 +811,7 @@ public sealed class HeatingNetwork : MapComponent
                     float dischargeFraction = Mathf.Min(1f, deficit / totalAvailableDischarge);
                     for (int i = 0; i < network.Storages.Count; i++)
                     {
-                        Building_HeatStorage storage = network.Storages[i];
+                        IHeatStorage storage = network.Storages[i];
                         float avail = storage.MaxDischargeOutputThisSecond;
                         if (avail > 0f)
                             actualSupply += storage.DischargeHeat(avail * dischargeFraction);
@@ -1041,7 +1048,7 @@ public sealed class HeatingNetwork : MapComponent
 
         for (int i = 0; i < network.Storages.Count; i++)
         {
-            Building_HeatStorage storage = network.Storages[i];
+            IHeatStorage storage = network.Storages[i];
             storedHeat += storage.StoredHeat;
             storedHeatCapacity += storage.MaxStoredHeat;
             storageAvailableDischarge += storage.EstimatedDischargeAvailableForSnapshot;
@@ -1332,6 +1339,8 @@ public sealed class HeatingNetwork : MapComponent
                         network.Sources.Add(source);
                         if (source is Building_EnergyTower energyTower)
                         {
+                            if (energyTower.Distribution == "Recirculation")
+                                network.Storages.Add(energyTower.Reservoir);
                             if (energyTower == tower)
                                 network.Towers.Insert(0, energyTower);
                             else
