@@ -4,7 +4,7 @@
     <defName>LastAutumn_Research</defName>
     <label>The Last Autumn</label>
     <generalTitle>The Last Autumn research</generalTitle>
-    <generalDescription>Research heating systems and coal mining technologies.</generalDescription>
+    <generalDescription>Research heating systems, coal mining and other colony technologies.\n\nThe two rightmost columns contain boiler modules (chapter 3) and core modules (chapter 4). Every 10,000 heat produced earns one module research point. Spend these points to unlock fabrication bench recipes. Research any boiler module to access core research in chapter 4.</generalDescription>
   </ResearchTabDef>
 
   <!-- Research costs, tech levels, and layout coordinates are temporary. -->

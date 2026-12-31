@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <ResearchTabDef>
-    <defName>LastAutumn_TowerModules</defName>
-    <label>Tower modules</label>
-    <generalTitle>Energy tower modules</generalTitle>
-    <generalDescription>Every 10,000 heat produced earns one module research point. Select a project to spend points and unlock its fabrication bench recipe. Research any boiler module to access core research in chapter 4.</generalDescription>
-  </ResearchTabDef>
-
   <JobDef>
     <defName>LastAutumn_InstallTowerModule</defName>
     <driverClass>LastAutumn.JobDriver_TowerModule</driverClass>
@@ -42,10 +35,10 @@
     <defName>LastAutumn_ModuleResearch_Efficient</defName>
     <label>Efficient burner</label>
     <description>Tier 1 · Boiler module. Reduces coal per unit of heat by 20%.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>0</researchViewX>
+    <researchViewX>3</researchViewX>
     <researchViewY>0</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
@@ -71,11 +64,11 @@
     <defName>LastAutumn_ModuleResearch_Pressure</defName>
     <label>Boosted boiler</label>
     <description>Tier 1 · Boiler module. Increases maximum heat output by 30% and coal per unit of heat by 15%.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>0</researchViewX>
-    <researchViewY>1</researchViewY>
+    <researchViewX>3</researchViewX>
+    <researchViewY>0.5</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Pressure</defName>
@@ -100,11 +93,11 @@
     <defName>LastAutumn_ModuleResearch_Mixed</defName>
     <label>Multi-fuel firebox</label>
     <description>Tier 1 · Boiler module. Prioritize fuels. Wood counts as 0.5 coal, chemfuel as 0.8.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>0</researchViewX>
-    <researchViewY>2</researchViewY>
+    <researchViewX>3</researchViewX>
+    <researchViewY>1</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Mixed</defName>
@@ -129,11 +122,11 @@
     <defName>LastAutumn_ModuleResearch_Slow</defName>
     <label>Slow burner</label>
     <description>Tier 1 · Boiler module. Below 60% load, coal use -40%. Otherwise +20%\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>0</researchViewX>
-    <researchViewY>3</researchViewY>
+    <researchViewX>3</researchViewX>
+    <researchViewY>1.5</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Slow</defName>
@@ -158,11 +151,11 @@
     <defName>LastAutumn_ModuleResearch_Pulverized</defName>
     <label>Coal injector</label>
     <description>Tier 1 · Boiler module. Toggle forced firing. Heat capacity ×1.5, coal use and wear ×2.\n\nRequires chapter 3. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>100</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>0</researchViewX>
-    <researchViewY>4</researchViewY>
+    <researchViewX>3</researchViewX>
+    <researchViewY>2</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Pulverized</defName>
@@ -187,10 +180,10 @@
     <defName>LastAutumn_ModuleResearch_Reinforced</defName>
     <label>Reinforced shell</label>
     <description>Tier 2 · Furnace core module. Slows maintenance decay by 35%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>1</researchViewX>
+    <researchViewX>4</researchViewX>
     <researchViewY>0</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
@@ -218,11 +211,11 @@
     <defName>LastAutumn_ModuleResearch_Dual</defName>
     <label>Dual-loop core</label>
     <description>Tier 2 · Furnace core module. Increases maximum heat output by 30% and maintenance decay by 50%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>1</researchViewX>
-    <researchViewY>1</researchViewY>
+    <researchViewX>4</researchViewX>
+    <researchViewY>0.5</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Dual</defName>
@@ -249,11 +242,11 @@
     <defName>LastAutumn_ModuleResearch_Thermoelectric</defName>
     <label>Thermoelectric core</label>
     <description>Tier 2 · Furnace core module. Divert heat at 6 W per heat/s. Immune to Ice Age power loss.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>1</researchViewX>
-    <researchViewY>2</researchViewY>
+    <researchViewX>4</researchViewX>
+    <researchViewY>1</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Thermoelectric</defName>
@@ -280,11 +273,11 @@
     <defName>LastAutumn_ModuleResearch_Regulator</defName>
     <label>Regulating core</label>
     <description>Tier 2 · Furnace core module. Running below 60% load restores 10 maintenance/day. At 60% or more, wear rises 50%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>1</researchViewX>
-    <researchViewY>3</researchViewY>
+    <researchViewX>4</researchViewX>
+    <researchViewY>1.5</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Regulator</defName>
@@ -311,11 +304,11 @@
     <defName>LastAutumn_ModuleResearch_Diagnostics</defName>
     <label>Diagnostic node</label>
     <description>Tier 2 · Furnace core module. Increases tower module research point production by 25%.\n\nRequires chapter 4 and any boiler project. Spend tower module points to unlock the fabrication bench recipe.</description>
-    <tab>LastAutumn_TowerModules</tab>
+    <tab>LastAutumn_Research</tab>
     <baseCost>250</baseCost>
     <techLevel>Industrial</techLevel>
-    <researchViewX>1</researchViewX>
-    <researchViewY>4</researchViewY>
+    <researchViewX>4</researchViewX>
+    <researchViewY>2</researchViewY>
   </ResearchProjectDef>
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Diagnostics</defName>
