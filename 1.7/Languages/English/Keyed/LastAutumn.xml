@@ -17,8 +17,10 @@
   <LastAutumn_TowerWorkProgress>Construction {0} complete · Current limit {1}</LastAutumn_TowerWorkProgress>
   <LastAutumn_TowerWaitingFor>Waiting for {0}</LastAutumn_TowerWaitingFor>
   <LastAutumn_PartialTowerUpgradeDesc>Work unlocks in proportion to delivered prefabricated materials; building past 50% requires the matching blueprint.</LastAutumn_PartialTowerUpgradeDesc>
-  <LastAutumn_CoreTowerUpgradeDesc>Starts with 25% work unlocked. Completing deliveries of advanced components, the energy tower core, and the boiler blueprint unlocks 25% each, capped by prefabricated material delivered.</LastAutumn_CoreTowerUpgradeDesc>
-  <LastAutumn_WaitingForCoreParts>Waiting for advanced components, the energy tower core, or the boiler blueprint.</LastAutumn_WaitingForCoreParts>
+  <LastAutumn_CoreTowerUpgradeDesc>Starts with 25% work unlocked. Completing deliveries of advanced components, the energy tower core, and the core blueprint unlocks 25% each, capped by prefabricated material delivered.</LastAutumn_CoreTowerUpgradeDesc>
+  <LastAutumn_WaitingForCoreParts>Waiting for advanced components, the energy tower core, or the core blueprint.</LastAutumn_WaitingForCoreParts>
+  <LastAutumn_CompleteTowerUpgradeDesc>Starts with 25% work unlocked. Completing deliveries of advanced components, gold, energy tower cores, and the complete blueprint unlocks 18.75% each, capped by prefabricated material delivered.</LastAutumn_CompleteTowerUpgradeDesc>
+  <LastAutumn_WaitingForCompleteParts>Waiting for advanced components, gold, energy tower cores, or the complete blueprint.</LastAutumn_WaitingForCompleteParts>
   <LastAutumn_DevAdvanceUpgrade>DEV: Advance to {0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>Skip materials and construction work to advance immediately. Any current upgrade project is canceled using the standard construction rules.</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevAdvanceIceAge>Advance Ice Age by 10%</LastAutumn_DevAdvanceIceAge>

@@ -1030,6 +1030,8 @@ public sealed partial class Building_EnergyTower : Building_HeatSource
         };
         if (next.upgradeProject == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore)
             command.defaultDesc += "\n" + "LastAutumn_CoreTowerUpgradeDesc".Translate();
+        else if (next.upgradeProject == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeComplete)
+            command.defaultDesc += "\n" + "LastAutumn_CompleteTowerUpgradeDesc".Translate();
         else if (EnergyTowerConstruction.UsesPartialDeliveries(next.upgradeProject))
             command.defaultDesc += "\n" + "LastAutumn_PartialTowerUpgradeDesc".Translate();
         AcceptanceReport report = GenConstruct.CanPlaceBlueprintAt(next.upgradeProject, Position, Rotation, Map);

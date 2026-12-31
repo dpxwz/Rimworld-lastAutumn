@@ -17,8 +17,10 @@
   <LastAutumn_TowerWorkProgress>已施工 {0} · 当前上限 {1}</LastAutumn_TowerWorkProgress>
   <LastAutumn_TowerWaitingFor>等待送达{0}</LastAutumn_TowerWaitingFor>
   <LastAutumn_PartialTowerUpgradeDesc>可随预制材料送达比例同步施工；超过 50% 需先送达对应蓝图。</LastAutumn_PartialTowerUpgradeDesc>
-  <LastAutumn_CoreTowerUpgradeDesc>初始可施工 25%，交齐高级零部件、能量塔核心、锅炉蓝图各再解锁 25%，同时受预制材料送达比例限制。</LastAutumn_CoreTowerUpgradeDesc>
-  <LastAutumn_WaitingForCoreParts>等待补齐高级零部件、能量塔核心或锅炉蓝图。</LastAutumn_WaitingForCoreParts>
+  <LastAutumn_CoreTowerUpgradeDesc>初始可施工 25%，交齐高级零部件、能量塔核心、核心蓝图各再解锁 25%，同时受预制材料送达比例限制。</LastAutumn_CoreTowerUpgradeDesc>
+  <LastAutumn_WaitingForCoreParts>等待补齐高级零部件、能量塔核心或核心蓝图。</LastAutumn_WaitingForCoreParts>
+  <LastAutumn_CompleteTowerUpgradeDesc>初始可施工 25%，交齐高级零部件、黄金、能量塔核心、完整蓝图各再解锁 18.75%，同时受预制材料送达比例限制。</LastAutumn_CompleteTowerUpgradeDesc>
+  <LastAutumn_WaitingForCompleteParts>等待补齐高级零部件、黄金、能量塔核心或完整蓝图。</LastAutumn_WaitingForCompleteParts>
   <LastAutumn_DevAdvanceUpgrade>DEV：立即升级为{0}</LastAutumn_DevAdvanceUpgrade>
   <LastAutumn_DevAdvanceUpgradeDesc>跳过材料和工时，立即进入下一建造阶段。正在进行的升级工程会按原版规则取消。</LastAutumn_DevAdvanceUpgradeDesc>
   <LastAutumn_DevAdvanceIceAge>冰气时代推进 10%</LastAutumn_DevAdvanceIceAge>

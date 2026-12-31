@@ -92,7 +92,8 @@ internal static class EnergyTowerConstruction
         project != null &&
         (project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeRig ||
          project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeBoiler ||
-         project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore);
+         project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore ||
+         project == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeComplete);
 
     internal static float WorkLimit(Frame frame)
     {
@@ -106,6 +107,7 @@ internal static class EnergyTowerConstruction
         double prefabFraction = 1d;
         double partsFraction = 1d;
         bool coreUpgrade = frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore;
+        bool completeUpgrade = frame.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeComplete;
         ThingDef missingPart = null;
         foreach (ThingDefCountClass cost in frame.TotalMaterialCost())
         {
@@ -116,11 +118,17 @@ internal static class EnergyTowerConstruction
                 prefabFraction = (double)delivered / cost.count;
             else
             {
-                // The core has three non-prefab costs, each holding back one quarter until fully delivered.
-                partsFraction = coreUpgrade ? partsFraction - 0.25d : 0.5d;
+                // Non-prefab milestones hold back progress until fully delivered:
+                // - Rig / Boiler: 1 milestone holds back 50% (starts at 50%).
+                // - Core: 3 milestones hold back 25% each (starts at 25%, matching Project 141).
+                // - Complete: 4 milestones hold back 18.75% (3/16) each (starts at 25%, matching Project 144).
+                partsFraction = coreUpgrade ? partsFraction - 0.25d :
+                    completeUpgrade ? partsFraction - 0.1875d :
+                    0.5d;
                 missingPart = cost.thingDef;
             }
         }
+        partsFraction = System.Math.Max(0d, partsFraction);
         limitingMaterial = prefabFraction < partsFraction ? LastAutumnDefs.LastAutumn_PrefabricatedMaterial : missingPart;
         return (float)(frame.WorkToBuild * System.Math.Min(prefabFraction, partsFraction));
     }
@@ -149,10 +157,20 @@ internal static class EnergyTowerConstruction
             (limit / __instance.WorkToBuild).ToStringPercent("F1"));
         if (limitingMaterial != null && __instance.workDone >= limit)
         {
-            bool waitingForCorePart = __instance.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore &&
-                limitingMaterial != LastAutumnDefs.LastAutumn_PrefabricatedMaterial;
-            __result += "\n" + (waitingForCorePart ? "LastAutumn_WaitingForCoreParts".Translate() :
-                "LastAutumn_TowerWaitingFor".Translate(limitingMaterial.LabelCap));
+            if (__instance.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeCore &&
+                limitingMaterial != LastAutumnDefs.LastAutumn_PrefabricatedMaterial)
+            {
+                __result += "\n" + "LastAutumn_WaitingForCoreParts".Translate();
+            }
+            else if (__instance.BuildDef == LastAutumnDefs.LastAutumn_EnergyTowerUpgradeComplete &&
+                limitingMaterial != LastAutumnDefs.LastAutumn_PrefabricatedMaterial)
+            {
+                __result += "\n" + "LastAutumn_WaitingForCompleteParts".Translate();
+            }
+            else
+            {
+                __result += "\n" + "LastAutumn_TowerWaitingFor".Translate(limitingMaterial.LabelCap);
+            }
         }
     }
 
