@@ -83,6 +83,10 @@ dotnet build Source/LastAutumn/LastAutumn.csproj -c Release
 
 输出为 `1.7/Assemblies/LastAutumn.dll`。构建后按安装步骤同步 Mod 文件并重启游戏。开发者模式下，「Debug Actions → The Last Autumn」可重播开场、调整隐蔽值或将全球地表温度增减 10°C。调试温度偏移可叠加并随存档保留，测试剧情分支时请使用独立存档。
 
+### 无头自动化测试与 MCP 桥接
+
+如需让 AI Agent（Antigravity、Claude Code、Codex CLI、Claude Desktop 等）直接无头启动 RimWorld 1.7、载入实际 Mod 环境存档、执行 Debug Action 与 Architect 建造并读取室内温控/气候/供热管网遥测，可使用同级目录工具项目 `C:\Projects\RimWorld-MCP-Bridge`（基于 GABS + RimBridgeServer + `LastAutumn.BridgeTools`）。配置方法、工具清单与 13×13 散热器稳态基准结果见 [无头自动化测试与MCP桥接指南](Docs/无头自动化测试与MCP桥接指南.md)。
+
 ## 扩展章节
 
 章节记录位于 `1.7/Defs/Chapters.xml`，升级项目及施工数值位于 `1.7/Defs/EnergyTower.xml`。增加章节时，新建 `ChapterDef` 和对应的 `upgradeProject`，将上一章的 `nextChapter` 指向新章。塔的升级命令会自动跟随这个链接。
