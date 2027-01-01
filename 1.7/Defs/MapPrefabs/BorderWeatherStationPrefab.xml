@@ -7,41 +7,45 @@
     <modExtensions>
       <li Class="LastAutumn.OutpostStations">
         <guards>
-          <li>(6,0,12)</li>
-          <li>(38,0,6)</li>
-          <li>(13,0,20)</li>
-          <li>(7,0,29)</li>
-          <li>(19,0,39)</li>
-          <li>(30,0,34)</li>
-          <li>(39,0,20)</li>
+          <li>(38,0,12)</li>
+          <li>(7,0,12)</li>
+          <li>(8,0,20)</li>
+          <li>(22,0,34)</li>
+          <li>(27,0,33)</li>
+          <li>(39,0,23)</li>
+          <li>(19,0,19)</li>
         </guards>
         <patrol>
-          <li>(7,0,7)</li>
-          <li>(8,0,13)</li>
-          <li>(16,0,5)</li>
-          <li>(21,0,12)</li>
+          <li>(38,0,12)</li>
+          <li>(30,0,12)</li>
+          <li>(30,0,7)</li>
           <li>(26,0,5)</li>
-          <li>(35,0,13)</li>
-          <li>(43,0,6)</li>
-          <li>(44,0,12)</li>
-          <li>(13,0,19)</li>
-          <li>(6,0,21)</li>
-          <li>(14,0,27)</li>
-          <li>(6,0,28)</li>
-          <li>(4,0,34)</li>
-          <li>(20,0,33)</li>
-          <li>(4,0,40)</li>
-          <li>(18,0,40)</li>
-          <li>(28,0,34)</li>
-          <li>(27,0,41)</li>
-          <li>(39,0,39)</li>
-          <li>(42,0,30)</li>
-          <li>(42,0,28)</li>
-          <li>(33,0,27)</li>
-          <li>(34,0,18)</li>
-          <li>(39,0,20)</li>
+          <li>(26,0,13)</li>
+          <li>(7,0,12)</li>
+          <li>(22,0,12)</li>
+          <li>(15,0,14)</li>
+          <li>(10,0,14)</li>
+          <li>(8,0,20)</li>
+          <li>(14,0,18)</li>
+          <li>(13,0,29)</li>
+          <li>(13,0,34)</li>
+          <li>(22,0,34)</li>
+          <li>(17,0,40)</li>
+          <li>(8,0,34)</li>
+          <li>(5,0,31)</li>
+          <li>(27,0,33)</li>
+          <li>(34,0,40)</li>
+          <li>(40,0,41)</li>
+          <li>(41,0,29)</li>
+          <li>(34,0,27)</li>
+          <li>(39,0,23)</li>
+          <li>(33,0,21)</li>
+          <li>(33,0,18)</li>
+          <li>(34,0,32)</li>
           <li>(19,0,19)</li>
+          <li>(19,0,28)</li>
           <li>(28,0,28)</li>
+          <li>(28,0,19)</li>
         </patrol>
       </li>
       <li Class="LastAutumn.WeatherStationLayout">
@@ -60,6 +64,125 @@
             <terminal>(40,0,43)</terminal>
           </li>
         </locks>
+        <patrolRoutes>
+          <!-- Guard 1: Sector 1 East — East corridor, Duty Office (Terminal 1), and South Gate foyer -->
+          <li>
+            <id>SouthEast_Duty</id>
+            <waypoints>
+              <li><cell>(38,0,12)</cell><waitTicks>90</waitTicks><facing>East</facing></li>
+              <li><cell>(30,0,12)</cell><waitTicks>30</waitTicks><facing>South</facing></li>
+              <li><cell>(30,0,7)</cell><waitTicks>90</waitTicks><facing>East</facing></li>
+              <li><cell>(31,0,7)</cell></li>
+              <li><cell>(31,0,4)</cell></li>
+              <li><cell>(28,0,4)</cell></li>
+              <li><cell>(28,0,5)</cell></li>
+              <li><cell>(26,0,5)</cell><waitTicks>90</waitTicks><facing>South</facing></li>
+              <li><cell>(26,0,13)</cell><waitTicks>60</waitTicks><facing>West</facing></li>
+              <li><cell>(28,0,13)</cell></li>
+              <li><cell>(28,0,12)</cell></li>
+            </waypoints>
+          </li>
+          <!-- Guard 2: Sector 1 West — South-West corridor and Security Door 1 approach -->
+          <li>
+            <id>SouthWest_Corridor</id>
+            <waypoints>
+              <li><cell>(7,0,12)</cell><waitTicks>90</waitTicks><facing>West</facing></li>
+              <li><cell>(22,0,12)</cell><waitTicks>90</waitTicks><facing>East</facing></li>
+              <li><cell>(15,0,12)</cell></li>
+              <li><cell>(15,0,14)</cell></li>
+              <li><cell>(10,0,14)</cell><waitTicks>90</waitTicks><facing>East</facing></li>
+              <li><cell>(10,0,12)</cell></li>
+            </waypoints>
+          </li>
+          <!-- Guard 3: Sector 2 West — West Barracks and West inner corridor -->
+          <li>
+            <id>West_Corridor</id>
+            <waypoints>
+              <li><cell>(8,0,20)</cell><waitTicks>120</waitTicks><facing>West</facing></li>
+              <li><cell>(14,0,20)</cell></li>
+              <li><cell>(14,0,18)</cell><waitTicks>90</waitTicks><facing>South</facing></li>
+              <li><cell>(14,0,26)</cell></li>
+              <li><cell>(13,0,26)</cell></li>
+              <li><cell>(13,0,34)</cell><waitTicks>90</waitTicks><facing>East</facing></li>
+              <li><cell>(13,0,29)</cell><waitTicks>60</waitTicks><facing>West</facing></li>
+              <li><cell>(13,0,26)</cell></li>
+              <li><cell>(14,0,26)</cell></li>
+              <li><cell>(14,0,20)</cell></li>
+            </waypoints>
+          </li>
+          <!-- Guard 4: Sector 2 NW — NW Hallway (Door 2), Infirmary, Mess Hall, and Watch Office (Terminal 2) -->
+          <li>
+            <id>NorthWest_Circuit</id>
+            <waypoints>
+              <li><cell>(22,0,34)</cell><waitTicks>90</waitTicks><facing>South</facing></li>
+              <li><cell>(17,0,34)</cell></li>
+              <li><cell>(17,0,40)</cell><waitTicks>60</waitTicks><facing>North</facing></li>
+              <li><cell>(9,0,40)</cell></li>
+              <li><cell>(9,0,38)</cell></li>
+              <li><cell>(8,0,37)</cell></li>
+              <li><cell>(8,0,34)</cell></li>
+              <li><cell>(5,0,34)</cell></li>
+              <li><cell>(5,0,31)</cell><waitTicks>90</waitTicks><facing>East</facing></li>
+              <li><cell>(10,0,31)</cell></li>
+              <li><cell>(10,0,29)</cell></li>
+              <li><cell>(13,0,29)</cell></li>
+              <li><cell>(13,0,34)</cell></li>
+            </waypoints>
+          </li>
+          <!-- Guard 5: Sector 3 NE — NE Hallway (Door 2), Briefing, Command Office (Terminal 3), and Comms -->
+          <li>
+            <id>NorthEast_Circuit</id>
+            <waypoints>
+              <li><cell>(27,0,33)</cell><waitTicks>90</waitTicks><facing>West</facing></li>
+              <li><cell>(30,0,33)</cell></li>
+              <li><cell>(30,0,37)</cell></li>
+              <li><cell>(34,0,37)</cell></li>
+              <li><cell>(34,0,40)</cell></li>
+              <li><cell>(36,0,40)</cell></li>
+              <li><cell>(36,0,38)</cell></li>
+              <li><cell>(43,0,38)</cell></li>
+              <li><cell>(43,0,41)</cell></li>
+              <li><cell>(40,0,41)</cell><waitTicks>90</waitTicks><facing>North</facing></li>
+              <li><cell>(43,0,41)</cell></li>
+              <li><cell>(43,0,38)</cell></li>
+              <li><cell>(42,0,38)</cell></li>
+              <li><cell>(42,0,33)</cell></li>
+              <li><cell>(41,0,32)</cell></li>
+              <li><cell>(41,0,29)</cell></li>
+              <li><cell>(38,0,29)</cell></li>
+              <li><cell>(38,0,27)</cell></li>
+              <li><cell>(34,0,27)</cell></li>
+              <li><cell>(34,0,33)</cell></li>
+            </waypoints>
+          </li>
+          <!-- Guard 6: Sector 3 East — Armory and East inner corridor (Security Door 3) -->
+          <li>
+            <id>East_Corridor</id>
+            <waypoints>
+              <li><cell>(39,0,23)</cell><waitTicks>120</waitTicks><facing>East</facing></li>
+              <li><cell>(39,0,21)</cell></li>
+              <li><cell>(33,0,21)</cell><waitTicks>60</waitTicks><facing>West</facing></li>
+              <li><cell>(33,0,18)</cell><waitTicks>90</waitTicks><facing>North</facing></li>
+              <li><cell>(33,0,25)</cell></li>
+              <li><cell>(34,0,25)</cell></li>
+              <li><cell>(34,0,32)</cell><waitTicks>90</waitTicks><facing>West</facing></li>
+              <li><cell>(34,0,25)</cell></li>
+              <li><cell>(33,0,25)</cell></li>
+              <li><cell>(33,0,21)</cell></li>
+              <li><cell>(39,0,21)</cell></li>
+            </waypoints>
+          </li>
+          <!-- Guard 7: Sector 4 Courtyard — Clockwise perimeter loop around the weather monitoring device -->
+          <li>
+            <id>Courtyard_Device</id>
+            <waypoints>
+              <li><cell>(19,0,19)</cell><waitTicks>90</waitTicks><facing>North</facing></li>
+              <li><cell>(19,0,28)</cell><waitTicks>90</waitTicks><facing>East</facing></li>
+              <li><cell>(28,0,28)</cell><waitTicks>90</waitTicks><facing>South</facing></li>
+              <li><cell>(28,0,19)</cell><waitTicks>90</waitTicks><facing>West</facing></li>
+            </waypoints>
+          </li>
+        </patrolRoutes>
       </li>
     </modExtensions>
     <things>

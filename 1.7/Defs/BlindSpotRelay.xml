@@ -172,6 +172,14 @@
     <reportString>installing signal relay on TargetA.</reportString>
   </JobDef>
 
+  <JobDef>
+    <defName>LastAutumn_WeatherStationPatrolStep</defName>
+    <driverClass>LastAutumn.JobDriver_WeatherStationPatrolStep</driverClass>
+    <reportString>patrolling.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
   <DutyDef>
     <defName>LastAutumn_WeatherStationPatrol</defName>
     <thinkNode Class="ThinkNode_Priority">

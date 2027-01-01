@@ -99,6 +99,7 @@ public static class LastAutumnDefs
     public static SitePartDef LastAutumn_BorderWeatherStation;
     public static ThingDef LastAutumn_WeatherMonitoringDevice;
     public static JobDef LastAutumn_InstallSignalRelay;
+    public static JobDef LastAutumn_WeatherStationPatrolStep;
     public static JobDef LastAutumn_InstallTowerModule;
     public static JobDef LastAutumn_RemoveTowerModule;
     public static DutyDef LastAutumn_StationPatrol;

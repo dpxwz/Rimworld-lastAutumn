@@ -137,6 +137,66 @@ class Sites(unittest.TestCase):
         reachable = flood(start, path)
         self.assertTrue(any(neighbors(p) & reachable for p in device))
 
+    def test_weather_station_patrol_routes(self):
+        prefab = self.prefabs["BorderWeatherStation"]
+        floor, buildings, _, _ = layout(prefab, self.defs)
+        ext = prefab.find("modExtensions/li[@Class='LastAutumn.WeatherStationLayout']")
+        guards = [numbers(n.text)[::2] for n in prefab.findall("modExtensions/li[@Class='LastAutumn.OutpostStations']/guards/li")]
+        routes = ext.findall("patrolRoutes/li")
+        self.assertEqual(len(routes), len(guards))
+
+        doors = cells(prefab, "Door")
+        sec_doors = cells(prefab, "LastAutumn_StationSecurityDoor")
+        blocked = buildings.keys() - doors
+        valid_facings = {"North", "East", "South", "West"}
+        seen_ids = set()
+
+        for guard_spawn, route in zip(guards, routes):
+            route_id = route.findtext("id")
+            self.assertTrue(route_id)
+            self.assertNotIn(route_id, seen_ids)
+            seen_ids.add(route_id)
+
+            ping_pong = (route.findtext("pingPong", "false").lower() == "true")
+            wps = route.findall("waypoints/li")
+            self.assertGreaterEqual(len(wps), 2, route_id)
+            pts = []
+            for wp in wps:
+                pos = numbers(wp.findtext("cell"))[::2]
+                wait = int(wp.findtext("waitTicks", "0"))
+                facing = wp.findtext("facing")
+                self.assertGreaterEqual(wait, 0, (route_id, pos))
+                if facing is not None:
+                    self.assertIn(facing, valid_facings, (route_id, pos, facing))
+                self.assertIn(pos, floor, (route_id, pos))
+                self.assertNotIn(pos, blocked, (route_id, pos))
+                self.assertNotIn(pos, sec_doors, (route_id, pos))
+                pts.append(pos)
+
+            self.assertEqual(pts[0], guard_spawn, route_id)
+
+            pairs = list(zip(pts, pts[1:]))
+            if not ping_pong:
+                pairs.append((pts[-1], pts[0]))
+            for (x0, z0), (x1, z1) in pairs:
+                dx, dz = x1 - x0, z1 - z0
+                if abs(dx) == 1 and abs(dz) == 1:
+                    step_cells = [(x1, z1)]
+                else:
+                    self.assertTrue(dx == 0 or dz == 0, f"Non-cardinal segment {(x0, z0)}->{(x1, z1)} in {route_id}")
+                    sx = 0 if dx == 0 else (1 if dx > 0 else -1)
+                    sz = 0 if dz == 0 else (1 if dz > 0 else -1)
+                    step_cells = []
+                    cx, cz = x0, z0
+                    while (cx, cz) != (x1, z1):
+                        cx += sx
+                        cz += sz
+                        step_cells.append((cx, cz))
+                for c in step_cells:
+                    self.assertIn(c, floor, (route_id, c))
+                    self.assertNotIn(c, blocked, (route_id, c, buildings.get(c)))
+                    self.assertNotIn(c, sec_doors, (route_id, c))
+
     def test_artillery_batteries(self):
         battery = ET.parse(DEFS / "KingdomCounterBattery.xml")
         layouts = [n.text for n in battery.findall("GenStepDef/genStep/layouts/li")]

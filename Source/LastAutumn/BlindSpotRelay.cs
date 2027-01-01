@@ -326,6 +326,7 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
     private Building_WeatherMonitoringDevice weatherDevice;
     private List<Pawn> guards = new();
     private List<IntVec3> patrolPoints = new();
+    private List<WeatherStationGuardPatrolState> guardPatrolStates = new();
 
     private int trespassSightCount;
     private int lastGlobalTrespassWarnTick = -1000;
@@ -352,6 +353,7 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
     internal Building_WeatherMonitoringDevice WeatherDevice => weatherDevice;
     internal IReadOnlyList<Pawn> Guards => guards;
     internal IReadOnlyList<IntVec3> PatrolPoints => patrolPoints;
+    internal IReadOnlyList<WeatherStationGuardPatrolState> GuardPatrolStates => guardPatrolStates;
     internal bool IsKingdomHostile => Kingdom != null && Kingdom.HostileTo(Faction.OfPlayer);
     internal bool CombatStarted => combatStarted;
     internal bool FleeTriggered => fleeTriggered;
@@ -360,13 +362,32 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
         Faction stationKingdom,
         Building_WeatherMonitoringDevice device,
         List<Pawn> stationGuards,
-        List<IntVec3> waypoints)
+        List<IntVec3> waypoints,
+        List<WeatherStationGuardPatrolState> patrolStates = null)
     {
         isWeatherStationMap = true;
         kingdom = stationKingdom;
         weatherDevice = device;
         guards = stationGuards != null ? new List<Pawn>(stationGuards) : new List<Pawn>();
         patrolPoints = waypoints != null ? new List<IntVec3>(waypoints) : new List<IntVec3>();
+        guardPatrolStates = patrolStates != null
+            ? new List<WeatherStationGuardPatrolState>(patrolStates)
+            : new List<WeatherStationGuardPatrolState>();
+    }
+
+    internal WeatherStationGuardPatrolState GetPatrolState(Pawn pawn)
+    {
+        if (pawn == null || guardPatrolStates == null)
+            return null;
+
+        for (int i = 0; i < guardPatrolStates.Count; i++)
+        {
+            WeatherStationGuardPatrolState state = guardPatrolStates[i];
+            if (state?.guard == pawn)
+                return state;
+        }
+
+        return null;
     }
 
     internal bool IsStationGuard(Pawn pawn) =>
@@ -850,6 +871,7 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
         Scribe_References.Look(ref weatherDevice, "weatherDevice");
         Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);
         Scribe_Collections.Look(ref patrolPoints, "patrolPoints", LookMode.Value);
+        Scribe_Collections.Look(ref guardPatrolStates, "guardPatrolStates", LookMode.Deep);
         Scribe_Values.Look(ref trespassSightCount, "trespassSightCount", 0);
         Scribe_Values.Look(ref lastGlobalTrespassWarnTick, "lastGlobalTrespassWarnTick", -1000);
         Scribe_Values.Look(ref lastTamperWarnTick, "lastTamperWarnTick", -1000);
@@ -867,6 +889,8 @@ public sealed class MapComponent_BorderWeatherStation : MapComponent
             guards ??= new List<Pawn>();
             guards.RemoveAll(p => p == null);
             patrolPoints ??= new List<IntVec3>();
+            guardPatrolStates ??= new List<WeatherStationGuardPatrolState>();
+            guardPatrolStates.RemoveAll(s => s == null || s.guard == null || s.waypoints == null || s.waypoints.Count == 0);
         }
     }
 }
@@ -977,6 +1001,8 @@ public sealed class LordJob_WeatherStationGuard : LordJob, ISearchVisionProvider
 
 public sealed class LordToil_WeatherStationPatrol : LordToil
 {
+    public override bool AllowSatisfyLongNeeds => false;
+
     public override void UpdateAllDuties()
     {
         DutyDef dutyDef = LastAutumnDefs.LastAutumn_WeatherStationPatrol ?? DutyDefOf.WanderClose;
@@ -1117,6 +1143,157 @@ public sealed class JobGiver_WeatherStationEngageHostiles : ThinkNode_JobGiver
     }
 }
 
+public sealed class WeatherStationPatrolWaypointState : IExposable
+{
+    public IntVec3 cell;
+    public int waitTicks;
+    public Rot4 facing = Rot4.Invalid;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref cell, "cell");
+        Scribe_Values.Look(ref waitTicks, "waitTicks", 0);
+        Scribe_Values.Look(ref facing, "facing", Rot4.Invalid);
+    }
+}
+
+public sealed class WeatherStationGuardPatrolState : IExposable
+{
+    public Pawn guard;
+    public string routeId;
+    public bool pingPong;
+    public List<WeatherStationPatrolWaypointState> waypoints = new();
+    public int currentIndex;
+    public int stepDirection = 1;
+
+    internal WeatherStationPatrolWaypointState CurrentWaypoint
+    {
+        get
+        {
+            if (waypoints == null || waypoints.Count == 0)
+                return null;
+            if (currentIndex < 0 || currentIndex >= waypoints.Count)
+                currentIndex = 0;
+            return waypoints[currentIndex];
+        }
+    }
+
+    internal void Advance()
+    {
+        if (waypoints == null || waypoints.Count <= 1)
+            return;
+
+        if (!pingPong)
+        {
+            currentIndex = (currentIndex + 1) % waypoints.Count;
+            return;
+        }
+
+        if (stepDirection >= 0)
+        {
+            if (currentIndex + 1 < waypoints.Count)
+            {
+                currentIndex++;
+            }
+            else
+            {
+                stepDirection = -1;
+                currentIndex = Math.Max(0, waypoints.Count - 2);
+            }
+        }
+        else
+        {
+            if (currentIndex - 1 >= 0)
+            {
+                currentIndex--;
+            }
+            else
+            {
+                stepDirection = 1;
+                currentIndex = Math.Min(1, waypoints.Count - 1);
+            }
+        }
+    }
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref guard, "guard");
+        Scribe_Values.Look(ref routeId, "routeId");
+        Scribe_Values.Look(ref pingPong, "pingPong", false);
+        Scribe_Collections.Look(ref waypoints, "waypoints", LookMode.Deep);
+        Scribe_Values.Look(ref currentIndex, "currentIndex", 0);
+        Scribe_Values.Look(ref stepDirection, "stepDirection", 1);
+
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            waypoints ??= new List<WeatherStationPatrolWaypointState>();
+            if (stepDirection == 0)
+                stepDirection = 1;
+            if (waypoints.Count > 0 && (currentIndex < 0 || currentIndex >= waypoints.Count))
+                currentIndex = 0;
+        }
+    }
+}
+
+public sealed class JobDriver_WeatherStationPatrolStep : JobDriver
+{
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+
+    private WeatherStationGuardPatrolState FindPatrolState() =>
+        pawn?.Map?.GetComponent<MapComponent_BorderWeatherStation>()?.GetPatrolState(pawn);
+
+    private WeatherStationPatrolWaypointState ResolveActiveWaypoint(out WeatherStationGuardPatrolState state)
+    {
+        state = FindPatrolState();
+        WeatherStationPatrolWaypointState wp = state?.CurrentWaypoint;
+        if (wp != null && wp.cell == job.targetA.Cell)
+            return wp;
+        return null;
+    }
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        // Always yield a fixed 3-toil sequence so curToilIndex remains stable across save/load.
+        Toil gotoCell = Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
+        gotoCell.AddFailCondition(() => !job.targetA.Cell.InBounds(Map) || !job.targetA.Cell.Standable(Map));
+        yield return gotoCell;
+
+        Toil holdAndWatch = ToilMaker.MakeToil("WeatherStationPatrolWait");
+        holdAndWatch.defaultCompleteMode = ToilCompleteMode.Delay;
+        holdAndWatch.handlingFacing = true;
+        holdAndWatch.initAction = () =>
+        {
+            WeatherStationPatrolWaypointState wp = ResolveActiveWaypoint(out _);
+            int wait = wp?.waitTicks ?? 0;
+            if (wait <= 0)
+            {
+                ReadyForNextToil();
+                return;
+            }
+
+            ticksLeftThisToil = wait;
+            if (wp.facing.IsValid)
+                pawn.Rotation = wp.facing;
+        };
+        holdAndWatch.tickAction = () =>
+        {
+            WeatherStationPatrolWaypointState wp = ResolveActiveWaypoint(out _);
+            if (wp != null && wp.facing.IsValid && pawn.Rotation != wp.facing)
+                pawn.Rotation = wp.facing;
+        };
+        yield return holdAndWatch;
+
+        Toil advance = ToilMaker.MakeToil("WeatherStationPatrolAdvance");
+        advance.defaultCompleteMode = ToilCompleteMode.Instant;
+        advance.initAction = () =>
+        {
+            if (ResolveActiveWaypoint(out WeatherStationGuardPatrolState state) != null)
+                state.Advance();
+        };
+        yield return advance;
+    }
+}
+
 public sealed class JobGiver_WeatherStationPatrol : ThinkNode_JobGiver
 {
     protected override Job TryGiveJob(Pawn pawn)
@@ -1126,6 +1303,39 @@ public sealed class JobGiver_WeatherStationPatrol : ThinkNode_JobGiver
         if (map == null || comp == null)
             return null;
 
+        WeatherStationGuardPatrolState state = comp.GetPatrolState(pawn);
+        if (state != null && state.waypoints != null && state.waypoints.Count > 0)
+        {
+            JobDef stepJobDef = LastAutumnDefs.LastAutumn_WeatherStationPatrolStep
+                ?? DefDatabase<JobDef>.GetNamedSilentFail("LastAutumn_WeatherStationPatrolStep");
+            int attempts = state.waypoints.Count;
+            for (int i = 0; i < attempts; i++)
+            {
+                WeatherStationPatrolWaypointState wp = state.CurrentWaypoint;
+                if (wp != null &&
+                    wp.cell.InBounds(map) &&
+                    wp.cell.Standable(map) &&
+                    (wp.cell == pawn.Position || pawn.CanReach(wp.cell, PathEndMode.OnCell, Danger.Deadly)))
+                {
+                    if (stepJobDef != null)
+                    {
+                        Job stepJob = JobMaker.MakeJob(stepJobDef, wp.cell);
+                        stepJob.locomotionUrgency = LocomotionUrgency.Walk;
+                        stepJob.canBashDoors = false;
+                        return stepJob;
+                    }
+                }
+
+                state.Advance();
+            }
+
+            // Routed guards hold post briefly instead of falling back to random wandering.
+            Job hold = JobMaker.MakeJob(JobDefOf.Wait, 60);
+            hold.expiryInterval = 60;
+            return hold;
+        }
+
+        // Legacy fallback for saves created before fixed patrol routes existed.
         IReadOnlyList<IntVec3> points = comp.PatrolPoints;
         if (points != null && points.Count > 0)
         {
