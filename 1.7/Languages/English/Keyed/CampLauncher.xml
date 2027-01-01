@@ -2,6 +2,9 @@
 <LanguageData>
   <LA_CampPod_Set>Refugee camp supply schedule</LA_CampPod_Set>
   <LA_CampPod_SetDesc>Set the camp, shipment interval, cargo and deadline for this station.</LA_CampPod_SetDesc>
+  <LA_CampPod_ScheduleNow>Load schedule now</LA_CampPod_ScheduleNow>
+  <LA_CampPod_ScheduleNowDesc>Move the next scheduled loading and launch to right now. After launch, the following shipment will be scheduled {0} days from now.</LA_CampPod_ScheduleNowDesc>
+  <LA_CampPod_AlreadyDue>Already in the current loading window</LA_CampPod_AlreadyDue>
   <LA_CampPod_Send>Launch now</LA_CampPod_Send>
   <LA_CampPod_SendDesc>Send the current pod to a camp of your choice, even if empty. The scheduled destination stays the same.</LA_CampPod_SendDesc>
   <LA_CampPod_NoDestination>Select an available refugee camp</LA_CampPod_NoDestination>

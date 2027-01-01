@@ -45,6 +45,9 @@
         <canEjectFuel>true</canEjectFuel>
       </li>
     </comps>
+    <inspectorTabs>
+      <li>LastAutumn.ITab_CampLauncherContents</li>
+    </inspectorTabs>
     <placeWorkers><li>PlaceWorker_NotUnderRoof</li></placeWorkers>
     <researchPrerequisites><li>TransportPod</li></researchPrerequisites>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>

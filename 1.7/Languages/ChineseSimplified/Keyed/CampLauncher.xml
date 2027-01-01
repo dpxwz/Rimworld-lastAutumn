@@ -2,6 +2,9 @@
 <LanguageData>
   <LA_CampPod_Set>难民营补给日程</LA_CampPod_Set>
   <LA_CampPod_SetDesc>设置一个目标难民营、补给间隔、每次装载的货物和逾期发射规则。</LA_CampPod_SetDesc>
+  <LA_CampPod_ScheduleNow>立即开始装货</LA_CampPod_ScheduleNow>
+  <LA_CampPod_ScheduleNowDesc>将当前补给日程的下一次装货与发射时间提前至即刻。本次发射完成后，后续发射将按设定间隔（{0} 天后）重新计时。</LA_CampPod_ScheduleNowDesc>
+  <LA_CampPod_AlreadyDue>当前已处于装货发射窗口</LA_CampPod_AlreadyDue>
   <LA_CampPod_Send>立即发射</LA_CampPod_Send>
   <LA_CampPod_SendDesc>选择一个难民营，将当前运输舱立即发射，即使舱内没有货物。本次发射不改变日程的目标。</LA_CampPod_SendDesc>
   <LA_CampPod_NoDestination>请选择有效的难民营</LA_CampPod_NoDestination>

@@ -7,7 +7,7 @@ using Verse;
 
 namespace LastAutumn;
 
-public sealed class Building_CampLauncher : Building, IThingHolder
+public sealed class Building_CampLauncher : Building, IThingHolder, ISearchableContents
 {
     // The bay holds either assembly inputs or one unspawned vanilla pod. Only the
     // pod's cargo ticks, via GetChildHolders. Neither building exposes a fueling port.
@@ -17,7 +17,6 @@ public sealed class Building_CampLauncher : Building, IThingHolder
     private int intervalDays = 1;
     private bool sendLate;
     private long due = -1;
-    private static Graphic podGraphic;
 
     public Building_CampLauncher() => bay = new ThingOwner<Thing>(this) { dontTickContents = true };
 
@@ -28,10 +27,14 @@ public sealed class Building_CampLauncher : Building, IThingHolder
     internal bool SendLate => sendLate;
     internal CompTransporter Pod => bay.Count == 1 && bay[0].def == ThingDefOf.TransportPod
         ? bay[0].TryGetComp<CompTransporter>() : null;
-    private ThingOwner Cargo => Pod?.innerContainer;
+    internal ThingOwner Cargo => Pod?.innerContainer;
+    public ThingOwner SearchableContents => Cargo;
     private CompRefuelable Tank => GetComp<CompRefuelable>();
     private static int Now => Find.TickManager.TicksGame;
     private bool Due => due >= 0 && Now >= due;
+    internal bool HasSchedule => due >= 0 && manifest.Count > 0 &&
+        TransportersArrivalAction_SupplyRefugeeCamp.CanSupply(destination);
+    internal bool CanScheduleNow => HasSchedule && !Due;
     private bool Active => Due && manifest.Count > 0 && TransportersArrivalAction_SupplyRefugeeCamp.CanSupply(destination);
     private bool Late => sendLate && Due && Now - due >= GenDate.TicksPerDay;
     internal float LoadedMass => CollectionsMassCalculator.MassUsage(Cargo, IgnorePawnsInventoryMode.IgnoreIfAssignedToUnload);
@@ -59,13 +62,20 @@ public sealed class Building_CampLauncher : Building, IThingHolder
         }
     }
 
+    private Vector3 PadDrawPos(Vector3 drawLoc)
+    {
+        Vector3 pos = drawLoc - Rotation.FacingCell.ToVector3() * 0.45f;
+        pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
+        return pos;
+    }
+
+    private IntVec3 PadCell => PadDrawPos(DrawPos).ToIntVec3();
+
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
         base.DrawAt(drawLoc, flip);
-        if (Pod == null) return;
-        podGraphic ??= GraphicDatabase.Get<Graphic_Single>(ThingDefOf.TransportPod.graphicData.texPath,
-            ShaderDatabase.Cutout, Vector2.one, Color.white);
-        podGraphic.Draw(Position.ToVector3ShiftedWithAltitude(AltitudeLayer.BuildingOnTop), Rot4.North, null);
+        if (Pod is not { } pod) return;
+        pod.parent.Graphic.Draw(PadDrawPos(drawLoc), Rot4.North, pod.parent);
     }
 
     public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
@@ -96,6 +106,12 @@ public sealed class Building_CampLauncher : Building, IThingHolder
         sendLate = late;
         manifest = order;
         ReturnSurplus();
+    }
+
+    internal void ScheduleNow()
+    {
+        if (!CanScheduleNow) return;
+        due = Now;
     }
 
     private void ReturnSurplus()
@@ -176,7 +192,7 @@ public sealed class Building_CampLauncher : Building, IThingHolder
             return "TransportPodDestinationBeyondMaximumRange".Translate();
         if (!launching) return true;
         if (Pod == null) return "LA_CampPod_NoPod".Translate();
-        if (Position.Roofed(Map)) return "CommandLaunchGroupFailUnderRoof".Translate();
+        if (Position.Roofed(Map) || PadCell.Roofed(Map)) return "CommandLaunchGroupFailUnderRoof".Translate();
         if (LoadedMass > Capacity + 0.0001f) return "CommandLaunchGroupFailOverMassCapacity".Translate();
         if (Tank.Fuel < fuel || distance > launch.MaxLaunchDistanceAtFuelLevel(Tank.Fuel, layer))
             return "TransportPodNotEnoughFuel".Translate();
@@ -203,7 +219,7 @@ public sealed class Building_CampLauncher : Building, IThingHolder
         flight.worldObjectDef = props.worldObjectDef ?? WorldObjectDefOf.TravellingTransporters;
         Tank.ConsumeFuel(fuel);
         bay.ClearAndDestroyContents();
-        GenSpawn.Spawn(flight, Position, Map);
+        GenSpawn.Spawn(flight, PadCell, Map);
 
         // Skip missed slots, keeping the original cadence even after a late or redirected launch.
         if (Due)
@@ -225,6 +241,19 @@ public sealed class Building_CampLauncher : Building, IThingHolder
             icon = ContentFinder<Texture2D>.Get("UI/Commands/LoadTransporter"),
             action = () => Find.WindowStack.Add(new Dialog_CampLauncher(this))
         };
+        if (HasSchedule)
+        {
+            var loadNow = new Command_Action
+            {
+                groupable = false,
+                defaultLabel = "LA_CampPod_ScheduleNow".Translate(),
+                defaultDesc = "LA_CampPod_ScheduleNowDesc".Translate(intervalDays),
+                icon = ContentFinder<Texture2D>.Get("UI/Commands/TempReset"),
+                action = ScheduleNow
+            };
+            if (!CanScheduleNow) loadNow.Disable("LA_CampPod_AlreadyDue".Translate());
+            yield return loadNow;
+        }
         var fire = new Command_Action
         {
             groupable = false,
@@ -262,5 +291,31 @@ public sealed class Building_CampLauncher : Building, IThingHolder
             state = report ? "LA_CampPod_Ready".Translate() : report.Reason;
         }
         return (status + "\n" + destination.Label + " · " + state).Trim();
+    }
+}
+
+public sealed class ITab_CampLauncherContents : ITab_ContentsBase
+{
+    private Building_CampLauncher Station => SelThing as Building_CampLauncher;
+
+    public override IList<Thing> container => Station?.Cargo ?? (IList<Thing>)Array.Empty<Thing>();
+
+    public override bool UseDiscardMessage => false;
+
+    public override bool IsVisible =>
+        Station != null &&
+        (Station.Faction == null || Station.Faction == Faction.OfPlayer) &&
+        Station.Pod != null;
+
+    public ITab_CampLauncherContents()
+    {
+        labelKey = "TabTransporterContents";
+        containedItemsKey = "ContainedItems";
+    }
+
+    protected override void OnDropThing(Thing t, int count)
+    {
+        base.OnDropThing(t, count);
+        Station?.Pod?.Notify_ThingRemoved(t);
     }
 }
