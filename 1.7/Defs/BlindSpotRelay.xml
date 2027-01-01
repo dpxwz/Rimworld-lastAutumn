@@ -75,7 +75,7 @@
   <ThingDef ParentName="LastAutumn_VaultBulkhead">
     <defName>LastAutumn_StationSecurityDoor</defName>
     <label>station security door</label>
-    <description>A reinforced door controlled by a separate access terminal. Select the locked door to locate its terminal.</description>
+    <description>A reinforced door controlled by a separate access terminal.</description>
     <thingClass>LastAutumn.Building_StationSecurityDoor</thingClass>
     <graphicData>
       <texPath>Things/Building/Door/Autodoor_Mover</texPath>
@@ -86,7 +86,7 @@
   <ThingDef ParentName="AncientTerminalBase">
     <defName>LastAutumn_StationAccessTerminal</defName>
     <label>station access terminal</label>
-    <description>A Kingdom security terminal. Hack it to unlock the connected security door.</description>
+    <description>A Kingdom security terminal linked to a station security door.</description>
     <thingClass>LastAutumn.Building_StationAccessTerminal</thingClass>
     <destroyable>false</destroyable>
     <useHitPoints>false</useHitPoints>

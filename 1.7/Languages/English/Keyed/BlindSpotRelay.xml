@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LastAutumn_BlindSpotRelayName>Blind-Spot Relay</LastAutumn_BlindSpotRelayName>
-  <LastAutumn_BlindSpotRelayDescription>The Ratkin Rebel Army wants to close a blind spot in its listening network using a Kingdom border weather station near {0}. Enter through the south gate, hack the terminals for all three security doors and install a relay on the weather monitoring device in the open courtyard.\n\nBring someone capable of hacking. Select a locked door to locate its terminal. Commissariat guards patrol the station. Getting caught or letting word of an attack get out will harm relations with the Kingdom.\n\nNo additional reward. You can only enter once. Leaving before installing the relay will fail the quest.</LastAutumn_BlindSpotRelayDescription>
-  <LastAutumn_StationDoorLocked>Locked. Follow the blue line to the access terminal and hack it.</LastAutumn_StationDoorLocked>
+  <LastAutumn_BlindSpotRelayDescription>The Ratkin Rebel Army wants to close a blind spot in its listening network using a Kingdom border weather station near {0}. Infiltrate the station and install a signal relay on its weather monitoring device.\n\nKingdom Commissariat guards patrol the site; getting caught or letting word of an attack get out will harm relations with the Kingdom.\n\nNo additional reward. This site can only be entered once; leaving before installing the relay will fail the quest.</LastAutumn_BlindSpotRelayDescription>
+  <LastAutumn_StationDoorLocked>Locked.</LastAutumn_StationDoorLocked>
   <LastAutumn_StationDoorUnlocked>Security door unlocked.</LastAutumn_StationDoorUnlocked>
 
   <LastAutumn_BlindSpotRelay_Offer_Line1>Actually, we do have a job we need your help with.</LastAutumn_BlindSpotRelay_Offer_Line1>
@@ -10,10 +10,10 @@
   <LastAutumn_BlindSpotRelay_Offer_Line3>The Kingdom runs a border weather station nearby, and the antenna mast on its weather monitoring device is in the exact spot we need.</LastAutumn_BlindSpotRelay_Offer_Line3>
   <LastAutumn_BlindSpotRelay_Offer_Line4>We need you to slip in and mount a signal relay onto that weather monitoring device so we can close the gap in our listening net.</LastAutumn_BlindSpotRelay_Offer_Line4>
   <LastAutumn_BlindSpotRelay_Offer_Line5>Same deal as before: no extra payout for this one, but once the relay is up we'll be able to feed you Kingdom movements the moment they happen.</LastAutumn_BlindSpotRelay_Offer_Line5>
-  <LastAutumn_BlindSpotRelay_Offer_Line6>Seven Commissariat guards patrol the station. There are three security doors on the way to the courtyard, so bring someone who can hack the terminals. Ready for the coordinates?</LastAutumn_BlindSpotRelay_Offer_Line6>
+  <LastAutumn_BlindSpotRelay_Offer_Line6>Commissariat guards patrol the station and the courtyard is sealed behind security doors, so keep a low profile. Ready for the coordinates?</LastAutumn_BlindSpotRelay_Offer_Line6>
   <LastAutumn_BlindSpotRelay_OptAccept>Send them over, we'll install the relay</LastAutumn_BlindSpotRelay_OptAccept>
   <LastAutumn_BlindSpotRelay_Accept_Line1>Copy that. Syncing the border weather station coordinates now.</LastAutumn_BlindSpotRelay_Accept_Line1>
-  <LastAutumn_BlindSpotRelay_Accept_Line2>I've sent the wiring diagram too. Go in through the south gate and look for the first terminal in the duty office. Stay out of sight while you install the relay.</LastAutumn_BlindSpotRelay_Accept_Line2>
+  <LastAutumn_BlindSpotRelay_Accept_Line2>The relay wiring diagram is in the packet. Watch out for the Commissariat patrols.</LastAutumn_BlindSpotRelay_Accept_Line2>
   <LastAutumn_BlindSpotRelay_OptDecline>We can't spare the crew right now, maybe later</LastAutumn_BlindSpotRelay_OptDecline>
   <LastAutumn_BlindSpotRelay_Decline_Line1>Fair enough. That weather station isn't going anywhere anytime soon.</LastAutumn_BlindSpotRelay_Decline_Line1>
   <LastAutumn_BlindSpotRelay_Decline_Line2>Call us back on the radio when you're ready to take it on.</LastAutumn_BlindSpotRelay_Decline_Line2>
