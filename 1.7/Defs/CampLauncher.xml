@@ -59,6 +59,7 @@
     <verb>load</verb>
     <gerund>loading</gerund>
     <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
     <canBeDoneByMechs>true</canBeDoneByMechs>
   </WorkGiverDef>
 

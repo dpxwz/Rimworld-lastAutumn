@@ -75,10 +75,10 @@ internal static class RefugeeCampUtility
     internal const int SimulationIntervalTicks = GenDate.TicksPerHour;
 
     // Resource consumption (same for civilians and nobles).
-    internal const float NutritionPerPawnPerDay = 1.6f;
+    internal const float NutritionPerPawnPerDay = 0.8f;
     internal const float ComfortBaselineTemp = 15f;
-    internal const float BaseCoalPerPawnPerDay = 0.5f;
-    internal const float CoalPerDegreeBelowBaselinePerPawnPerDay = 0.06f;
+    internal const float BaseCoalPerPawnPerDay = 0.25f;
+    internal const float CoalPerDegreeBelowBaselinePerPawnPerDay = 0.03f;
     internal const float WhiteoutTemperatureOffset = -50f;
 
     // Stress bar tuning (0..1 per bar, ticked every in-game hour).

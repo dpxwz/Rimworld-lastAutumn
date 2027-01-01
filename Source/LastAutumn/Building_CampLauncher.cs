@@ -34,7 +34,7 @@ public sealed class Building_CampLauncher : Building, IThingHolder
     private bool Due => due >= 0 && Now >= due;
     private bool Active => Due && manifest.Count > 0 && TransportersArrivalAction_SupplyRefugeeCamp.CanSupply(destination);
     private bool Late => sendLate && Due && Now - due >= GenDate.TicksPerDay;
-    private float LoadedMass => CollectionsMassCalculator.MassUsage(Cargo, IgnorePawnsInventoryMode.IgnoreIfAssignedToUnload);
+    internal float LoadedMass => CollectionsMassCalculator.MassUsage(Cargo, IgnorePawnsInventoryMode.IgnoreIfAssignedToUnload);
     internal List<ThingDefCountClass> Requested => Pod == null ? ThingDefOf.TransportPod.CostList :
         Active && !Late ? manifest : null;
 
