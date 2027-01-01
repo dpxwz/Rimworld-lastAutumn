@@ -35,5 +35,5 @@
   <LastAutumn_Module_Suppressor.label>热信号抑制模式插件</LastAutumn_Module_Suppressor.label>
   <LastAutumn_Module_Suppressor.description>控制系统插件。开启后本塔热信号降低 50%，维护值衰减速度变为 5 倍，自调节炉芯暂停低负荷自修复。实际供热量及蒸汽枢纽信号不变。白幕预设袭击不受隐蔽值影响。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Suppressor.description>
   <LastAutumn_Module_Defence.label>蒸汽防御矩阵插件</LastAutumn_Module_Defence.label>
-  <LastAutumn_Module_Defence.description>控制系统插件。解锁「高压蒸汽释放」。选择方向后消耗同一管网的 120,000 储热，蓄压 2 秒，随后在 1 秒内扫过 50 格、60° 扇形区域。对室外目标造成近端 60 至远端 12 点灼烧总伤害，分 4 次判定，热能穿甲 25%。敌我均受伤，蒸汽可穿过墙壁，山体和关闭的门仍会阻挡蒸汽。冷却 6 小时。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Defence.description>
+  <LastAutumn_Module_Defence.description>控制系统插件。解锁「高压蒸汽释放」。选择方向后消耗同一管网的 120,000 储热，蓄压 2 秒，随后在 1 秒内扫过 50 格、60° 扇形区域。对室外目标造成近端 60 至远端 12 点灼烧总伤害，分 4 次判定，热能穿甲 25%。蒸汽无视沿途所有障碍，敌我均会受伤。范围内只有室内目标免疫。冷却 6 小时。\n\n选择殖民者，右键点击此插件即可安装到能量塔。更换时会退回旧插件。</LastAutumn_Module_Defence.description>
 </LanguageData>

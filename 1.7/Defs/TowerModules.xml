@@ -550,7 +550,7 @@
   <ResearchProjectDef>
     <defName>LastAutumn_ModuleResearch_Defence</defName>
     <label>Steam defence matrix</label>
-    <description>Tier 4 · Control module. Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Hits all outdoor pawns including allies. Steam passes through walls. Rock and closed doors still block it. Cooldown 6 hours.\n\nRequires chapter 5 and any heat distribution project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <description>Tier 4 · Control module. Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Steam passes through all obstacles and hits allies as well as enemies. Only indoor pawns within the cone are protected. Cooldown 6 hours.\n\nRequires chapter 5 and any heat distribution project. Spend tower module points to unlock the fabrication bench recipe.</description>
     <tab>LastAutumn_Research</tab>
     <baseCost>750</baseCost>
     <techLevel>Industrial</techLevel>
@@ -560,7 +560,7 @@
   <ThingDef ParentName="LastAutumn_ModuleBase">
     <defName>LastAutumn_Module_Defence</defName>
     <label>steam defence matrix module</label>
-    <description>Control module. Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Hits all outdoor pawns including allies. Steam passes through walls. Rock and closed doors still block it. Cooldown 6 hours.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <description>Control module. Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Steam passes through all obstacles and hits allies as well as enemies. Only indoor pawns within the cone are protected. Cooldown 6 hours.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
     <graphicData>
       <texPath>Things/Item/LastAutumn/TowerModuleControl</texPath>
       <graphicClass>Graphic_Single</graphicClass>

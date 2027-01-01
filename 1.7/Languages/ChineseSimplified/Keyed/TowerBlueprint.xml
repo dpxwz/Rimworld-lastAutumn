@@ -48,7 +48,7 @@
   <LA_Plan_FuseText>一次性保险丝已触发，维护值恢复至 75，能量塔继续运行。保险丝已损毁，控制系统插槽现在为空。</LA_Plan_FuseText>
   <LA_Plan_SuppressorHelp>开启后本塔热信号降低 50%，维护值衰减速度变为 5 倍，自调节炉芯暂停低负荷自修复。实际供热量及蒸汽枢纽信号不变。白幕预设袭击不受隐蔽值影响。</LA_Plan_SuppressorHelp>
   <LA_Plan_SteamRelease>高压蒸汽释放</LA_Plan_SteamRelease>
-  <LA_Plan_SteamHelp>解锁「高压蒸汽释放」。选择方向后消耗同一管网的 120,000 储热，蓄压 2 秒，随后在 1 秒内扫过 50 格、60° 扇形区域。对室外目标造成近端 60 至远端 12 点灼烧总伤害，分 4 次判定，热能穿甲 25%。敌我均受伤，蒸汽可穿过墙壁，山体和关闭的门仍会阻挡蒸汽。冷却 6 小时。</LA_Plan_SteamHelp>
+  <LA_Plan_SteamHelp>解锁「高压蒸汽释放」。选择方向后消耗同一管网的 120,000 储热，蓄压 2 秒，随后在 1 秒内扫过 50 格、60° 扇形区域。对室外目标造成近端 60 至远端 12 点灼烧总伤害，分 4 次判定，热能穿甲 25%。蒸汽无视沿途所有障碍，敌我均会受伤。范围内只有室内目标免疫。冷却 6 小时。</LA_Plan_SteamHelp>
   <LA_Plan_SteamBalance>可用储热 {0} − {1} = {2} heat</LA_Plan_SteamBalance>
   <LA_Plan_SteamCooldown>冷却剩余 {0}</LA_Plan_SteamCooldown>
   <LA_Plan_SteamShutdown>能量塔维护停机中。</LA_Plan_SteamShutdown>

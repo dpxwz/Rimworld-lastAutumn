@@ -146,7 +146,7 @@ public sealed partial class Building_EnergyTower
         steamVictims = new HashSet<int>();
     }
 
-    // Both preview and wave use the same half-angle, room and obstruction tests.
+    // Both preview and wave check shelter only at the destination, never along the path.
     private bool SteamReaches(IntVec3 offset, IntVec3 direction)
     {
         float dot = offset.x * direction.x + offset.z * direction.z;
@@ -154,14 +154,8 @@ public sealed partial class Building_EnergyTower
             dot <= 0f || dot * dot < .75f * offset.LengthHorizontalSquared * direction.LengthHorizontalSquared)
             return false;
         IntVec3 cell = Position + offset;
-        if (!cell.InBounds(Map) || this.OccupiedRect().Contains(cell) ||
-            !(cell.GetRoom(Map)?.UsesOutdoorTemperature ?? !cell.Roofed(Map)))
-            return false;
-        foreach (var step in GenSight.PointsOnLineOfSight(Position, cell))
-            if (step.GetEdifice(Map) is Building b && b != this &&
-                (b is Building_Door door ? !door.Open : b.def.Fillage == FillCategory.Full && !b.def.IsWall))
-                return false;
-        return true;
+        return cell.InBounds(Map) && !this.OccupiedRect().Contains(cell) &&
+            (cell.GetRoom(Map)?.UsesOutdoorTemperature ?? !cell.Roofed(Map));
     }
 
     private void TickSteamRelease()
