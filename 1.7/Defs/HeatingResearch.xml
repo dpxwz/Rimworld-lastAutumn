@@ -21,14 +21,19 @@
   <ResearchProjectDef>
     <defName>LastAutumn_AdvancedHeatingFacilities</defName>
     <label>advanced heating facilities</label>
-    <description>Improve fin and conduction designs to build higher-efficiency advanced radiators for extreme cold.</description>
+    <description>Develop high-efficiency heat exchangers and precision finned radiators for extreme cold. Building advanced radiators requires advanced components.</description>
     <tab>LastAutumn_Research</tab>
     <prerequisites>
       <li>LastAutumn_BasicHeatingFacilities</li>
+      <li>Fabrication</li>
     </prerequisites>
-    <baseCost>500</baseCost>
-    <techLevel>Industrial</techLevel>
-    <researchViewX>1</researchViewX>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <researchViewX>2</researchViewX>
     <researchViewY>0</researchViewY>
   </ResearchProjectDef>
 

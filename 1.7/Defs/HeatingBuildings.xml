@@ -322,12 +322,13 @@
 
   <ThingDef Name="LastAutumn_AdvancedRadiatorBase" ParentName="LastAutumn_RadiatorBase" Abstract="True">
     <description>An improved finned radiator that draws heat from a heating pipe network to warm rooms more effectively.</description>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
     <researchPrerequisites Inherit="False">
       <li>LastAutumn_AdvancedHeatingFacilities</li>
     </researchPrerequisites>
   </ThingDef>
 
-  <!-- Advanced radiators deliver 2.0 energy per heat (double the thermal efficiency of basic radiators). -->
+  <!-- Advanced radiators are late-game Spacer heating fixtures delivering 2.0 energy per heat (double the thermal efficiency of basic radiators). -->
   <ThingDef ParentName="LastAutumn_AdvancedRadiatorBase">
     <defName>LastAutumn_AdvancedCastRadiatorSmall</defName>
     <label>advanced cast radiator (1×1)</label>
@@ -338,21 +339,22 @@
       <drawSize>(1, 1)</drawSize>
     </graphicData>
     <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>110</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>40</Steel>
+      <Steel>45</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
-        <energyPerSecond>110</energyPerSecond>
+        <energyPerSecond>140</energyPerSecond>
       </li>
     </comps>
     <modExtensions>
       <li Class="LastAutumn.RadiatorProperties">
-        <heatRequiredPerSecond>55</heatRequiredPerSecond>
+        <heatRequiredPerSecond>70</heatRequiredPerSecond>
       </li>
     </modExtensions>
   </ThingDef>
@@ -367,21 +369,22 @@
       <drawSize>(1, 2)</drawSize>
     </graphicData>
     <statBases>
-      <MaxHitPoints>150</MaxHitPoints>
-      <WorkToBuild>800</WorkToBuild>
+      <MaxHitPoints>170</MaxHitPoints>
+      <WorkToBuild>1700</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>70</Steel>
+      <Steel>80</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
-        <energyPerSecond>260</energyPerSecond>
+        <energyPerSecond>320</energyPerSecond>
       </li>
     </comps>
     <modExtensions>
       <li Class="LastAutumn.RadiatorProperties">
-        <heatRequiredPerSecond>130</heatRequiredPerSecond>
+        <heatRequiredPerSecond>160</heatRequiredPerSecond>
       </li>
     </modExtensions>
   </ThingDef>
@@ -396,21 +399,22 @@
       <drawSize>(2, 2)</drawSize>
     </graphicData>
     <statBases>
-      <MaxHitPoints>240</MaxHitPoints>
-      <WorkToBuild>1300</WorkToBuild>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>2800</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>120</Steel>
-      <ComponentIndustrial>3</ComponentIndustrial>
+      <Steel>140</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
-        <energyPerSecond>600</energyPerSecond>
+        <energyPerSecond>740</energyPerSecond>
       </li>
     </comps>
     <modExtensions>
       <li Class="LastAutumn.RadiatorProperties">
-        <heatRequiredPerSecond>300</heatRequiredPerSecond>
+        <heatRequiredPerSecond>370</heatRequiredPerSecond>
       </li>
     </modExtensions>
   </ThingDef>
@@ -430,21 +434,22 @@
       <drawOffsetWest>(0.2734375, 0, 0.0625)</drawOffsetWest>
     </graphicData>
     <statBases>
-      <MaxHitPoints>90</MaxHitPoints>
-      <WorkToBuild>450</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
     </statBases>
     <costList>
       <Steel>35</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
-        <energyPerSecond>100</energyPerSecond>
+        <energyPerSecond>120</energyPerSecond>
       </li>
     </comps>
     <modExtensions>
       <li Class="LastAutumn.RadiatorProperties">
-        <heatRequiredPerSecond>50</heatRequiredPerSecond>
+        <heatRequiredPerSecond>60</heatRequiredPerSecond>
         <wallOffset>(0, 0, -1)</wallOffset>
       </li>
     </modExtensions>
@@ -468,21 +473,22 @@
       <drawOffsetWest>(0, 0, -0.2265625)</drawOffsetWest>
     </graphicData>
     <statBases>
-      <MaxHitPoints>130</MaxHitPoints>
-      <WorkToBuild>720</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
     </statBases>
     <costList>
-      <Steel>60</Steel>
+      <Steel>65</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
     </costList>
     <comps>
       <li Class="LastAutumn.CompProperties_RadiatorTemperature">
-        <energyPerSecond>230</energyPerSecond>
+        <energyPerSecond>280</energyPerSecond>
       </li>
     </comps>
     <modExtensions>
       <li Class="LastAutumn.RadiatorProperties">
-        <heatRequiredPerSecond>115</heatRequiredPerSecond>
+        <heatRequiredPerSecond>140</heatRequiredPerSecond>
         <wallOffset>(-1, 0, 0)</wallOffset>
       </li>
     </modExtensions>

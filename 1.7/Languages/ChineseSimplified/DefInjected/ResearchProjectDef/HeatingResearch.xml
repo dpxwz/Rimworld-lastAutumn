@@ -3,7 +3,7 @@
   <LastAutumn_BasicHeatingFacilities.label>基础供暖设施</LastAutumn_BasicHeatingFacilities.label>
   <LastAutumn_BasicHeatingFacilities.description>研究蒸汽供暖管网的基础结构，架设管道与基础暖气片以输送并散发热量。</LastAutumn_BasicHeatingFacilities.description>
   <LastAutumn_AdvancedHeatingFacilities.label>进阶供暖设施</LastAutumn_AdvancedHeatingFacilities.label>
-  <LastAutumn_AdvancedHeatingFacilities.description>改良散热翅片与导热结构，制造更高效的进阶暖气片以应对极端严寒。</LastAutumn_AdvancedHeatingFacilities.description>
+  <LastAutumn_AdvancedHeatingFacilities.description>改良高导热翅片与精密换热结构，制造更高效的高级暖气片以应对后期极端严寒。建造高级暖气片需要消耗高级零部件。</LastAutumn_AdvancedHeatingFacilities.description>
   <LastAutumn_SteamHubResearch.label>蒸汽枢纽</LastAutumn_SteamHubResearch.label>
   <LastAutumn_SteamHubResearch.description>研制紧凑型燃煤蒸汽枢纽，为远离能量塔的边缘区域提供独立供暖热源。</LastAutumn_SteamHubResearch.description>
   <LastAutumn_SteamGeneratorResearch.label>蒸汽发电机</LastAutumn_SteamGeneratorResearch.label>
