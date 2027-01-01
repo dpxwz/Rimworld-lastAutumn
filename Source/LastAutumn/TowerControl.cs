@@ -159,7 +159,7 @@ public sealed partial class Building_EnergyTower
             return false;
         foreach (var step in GenSight.PointsOnLineOfSight(Position, cell))
             if (step.GetEdifice(Map) is Building b && b != this &&
-                (b is Building_Door door ? !door.Open : b.def.Fillage == FillCategory.Full))
+                (b is Building_Door door ? !door.Open : b.def.Fillage == FillCategory.Full && !b.def.IsWall))
                 return false;
         return true;
     }
