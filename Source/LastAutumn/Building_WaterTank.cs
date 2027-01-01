@@ -191,6 +191,12 @@ public sealed class Building_WaterTank : Building_HeatStorage
         return discharged;
     }
 
+    public override void SpendStoredFraction(float fraction)
+    {
+        if (CanTransferHeat)
+            storedHeat -= StoredHeat * Mathf.Clamp01(fraction);
+    }
+
     internal void SetStoredHeatForDev(float amount)
     {
         storedHeat = Mathf.Clamp(amount, 0f, MaxStoredHeat);

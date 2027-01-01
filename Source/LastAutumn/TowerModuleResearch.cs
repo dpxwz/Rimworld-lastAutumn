@@ -101,7 +101,8 @@ internal static class TowerModuleResearch
         var button = new Rect(area.x, area.y + 24f, area.width, 31f);
         string status = project.IsFinished ? "Finished".Translate().ToString()
             : tower == null || (tower.Chapter?.number ?? 0) < slot.Chapter ? "LA_Plan_Locked".Translate(slot.Chapter).ToString()
-            : !tower.TierAvailable(slot) ? Label(slot.Tier == 3 ? "NeedCore" : "NeedPrevious")
+            : !tower.TierAvailable(slot) ? Label(slot.Tier switch
+                { 4 => "NeedRadiator", 3 => "NeedCore", _ => "NeedPrevious" })
             : tower.ModulePoints < project.baseCost ? "LA_Plan_Short".Translate(project.baseCost).ToString()
             : null;
         using (new TextBlock(TextAnchor.MiddleCenter))

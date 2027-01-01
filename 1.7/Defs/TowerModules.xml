@@ -454,4 +454,127 @@
       <skillRequirements><Crafting>10</Crafting></skillRequirements>
     </recipeMaker>
   </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_AutoRepair</defName>
+    <label>Automatic maintenance hub</label>
+    <description>Tier 4 · Control module. Diverts up to 150 heat/s after other internal uses and before pipe distribution. Restores 1 maintenance per 1,000 heat up to the set target. Set the target to zero to disable. Replaces routine labor. Forced maintenance remains available and shutdown requires manual repairs.\n\nRequires chapter 5 and any heat distribution project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>750</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>6.2</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_AutoRepair</defName>
+    <label>automatic maintenance hub module</label>
+    <description>Control module. Diverts up to 150 heat/s after other internal uses and before pipe distribution. Restores 1 maintenance per 1,000 heat up to the set target. Set the target to zero to disable. Replaces routine labor. Forced maintenance remains available and shutdown requires manual repairs.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleControl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <Plasteel>60</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>24000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_AutoRepair</researchPrerequisite>
+      <skillRequirements><Crafting>12</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Emergency</defName>
+    <label>Single-use fuse</label>
+    <description>Tier 4 · Control module. When maintenance falls to 25, restores it to 75 before shutdown. Consumes the installed fuse and leaves the slot empty. Cannot restart a shut-down tower or prevent self-destruction.\n\nRequires chapter 5 and any heat distribution project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>6.2</researchViewX>
+    <researchViewY>0.5</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Emergency</defName>
+    <label>single-use fuse module</label>
+    <description>Control module. When maintenance falls to 25, restores it to 75 before shutdown. Consumes the installed fuse and leaves the slot empty. Cannot restart a shut-down tower or prevent self-destruction.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleControl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>35</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Plasteel>15</Plasteel>
+    </costList>
+    <statBases><WorkToMake>6000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Emergency</researchPrerequisite>
+      <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Suppressor</defName>
+    <label>Thermal signature suppression</label>
+    <description>Tier 4 · Control module. Halves this tower’s heat signature at five times the maintenance decay. Suspends low-load core regeneration. Actual output and steam hub signatures are unchanged. Concealment does not affect scripted whiteout waves.\n\nRequires chapter 5 and any heat distribution project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>6.2</researchViewX>
+    <researchViewY>1</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Suppressor</defName>
+    <label>thermal signature suppression module</label>
+    <description>Control module. Halves this tower’s heat signature at five times the maintenance decay. Suspends low-load core regeneration. Actual output and steam hub signatures are unchanged. Concealment does not affect scripted whiteout waves.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleControl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>65</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Plasteel>40</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>18000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Suppressor</researchPrerequisite>
+      <skillRequirements><Crafting>12</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>LastAutumn_ModuleResearch_Defence</defName>
+    <label>Steam defence matrix</label>
+    <description>Tier 4 · Control module. Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Hits all outdoor pawns including allies. Walls, rock and closed doors block steam. Cooldown 6 hours.\n\nRequires chapter 5 and any heat distribution project. Spend tower module points to unlock the fabrication bench recipe.</description>
+    <tab>LastAutumn_Research</tab>
+    <baseCost>750</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>6.2</researchViewX>
+    <researchViewY>1.5</researchViewY>
+  </ResearchProjectDef>
+  <ThingDef ParentName="LastAutumn_ModuleBase">
+    <defName>LastAutumn_Module_Defence</defName>
+    <label>steam defence matrix module</label>
+    <description>Control module. Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Hits all outdoor pawns including allies. Walls, rock and closed doors block steam. Cooldown 6 hours.\n\nSelect a colonist and right-click this module to install it in the energy tower. Any replaced module is returned intact.</description>
+    <graphicData>
+      <texPath>Things/Item/LastAutumn/TowerModuleControl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <Plasteel>70</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases><WorkToMake>26000</WorkToMake></statBases>
+    <recipeMaker>
+      <researchPrerequisite>LastAutumn_ModuleResearch_Defence</researchPrerequisite>
+      <skillRequirements><Crafting>12</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
 </Defs>

@@ -28,4 +28,12 @@
   <LastAutumn_ModuleResearch_Recirculation.description>等级 3 · 散热系统插件。能量塔可储存 1,000,000 heat，过剩时充热，管网缺热时自动补热，无自然散热损耗。\n\n第五章起，需先研发任意一项炉芯科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Recirculation.description>
   <LastAutumn_ModuleResearch_RadialArray.label>环形散热阵列</LastAutumn_ModuleResearch_RadialArray.label>
   <LastAutumn_ModuleResearch_RadialArray.description>等级 3 · 散热系统插件。解锁「环形供热」与禁用供暖标记。开启后固定请求能量塔当前有效产热上限的 50%，即使所有房间都已达温也会耗热。距塔 15/25/35/45 格内，每格室内面积分别获得 6/4/3/2 energy/s，按最近一格确定整间房的档位。总上限 9,000 energy/s，供暖至 21℃。\n\n第五章起，需先研发任意一项炉芯科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_RadialArray.description>
+  <LastAutumn_ModuleResearch_AutoRepair.label>自动维护中枢</LastAutumn_ModuleResearch_AutoRepair.label>
+  <LastAutumn_ModuleResearch_AutoRepair.description>等级 4 · 控制系统插件。按目标维护值自动维护，每 1,000 heat 恢复 1 点，每秒最多分流本塔 150 heat。优先满足塔内其他用途，剩余热量再送入管网。目标设为 0 时关闭。替代日常人工维护，仍可强制维护。停机后需人工抢修。\n\n第五章起，需先研发任意一项散热系统科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_AutoRepair.description>
+  <LastAutumn_ModuleResearch_Emergency.label>一次性保险丝</LastAutumn_ModuleResearch_Emergency.label>
+  <LastAutumn_ModuleResearch_Emergency.description>等级 4 · 控制系统插件。维护值降至 25 时立即恢复至 75，避免停机。触发后保险丝损毁，插槽清空。不能重启已停机的塔或阻止自毁。\n\n第五章起，需先研发任意一项散热系统科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Emergency.description>
+  <LastAutumn_ModuleResearch_Suppressor.label>热信号抑制模式</LastAutumn_ModuleResearch_Suppressor.label>
+  <LastAutumn_ModuleResearch_Suppressor.description>等级 4 · 控制系统插件。开启后本塔热信号降低 50%，维护值衰减速度变为 5 倍，自调节炉芯暂停低负荷自修复。实际供热量及蒸汽枢纽信号不变。白幕预设袭击不受隐蔽值影响。\n\n第五章起，需先研发任意一项散热系统科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Suppressor.description>
+  <LastAutumn_ModuleResearch_Defence.label>蒸汽防御矩阵</LastAutumn_ModuleResearch_Defence.label>
+  <LastAutumn_ModuleResearch_Defence.description>等级 4 · 控制系统插件。解锁「高压蒸汽释放」。选择方向后消耗同一管网的 120,000 储热，蓄压 2 秒，随后在 1 秒内扫过 50 格、60° 扇形区域。对室外目标造成近端 60 至远端 12 点灼烧总伤害，分 4 次判定，热能穿甲 25%。敌我均受伤，墙壁、山体和关闭的门可阻挡蒸汽。冷却 6 小时。\n\n第五章起，需先研发任意一项散热系统科技。仅可使用能量塔插件科研点。完成后可在精密制造台制作。</LastAutumn_ModuleResearch_Defence.description>
 </LanguageData>

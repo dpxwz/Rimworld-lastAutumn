@@ -63,6 +63,7 @@ public sealed partial class Building_EnergyTower
         Scribe_Values.Look(ref convertedHeat, "convertedHeat");
         Scribe_Values.Look(ref fuelOrder, "towerFuelOrder");
         Scribe_Deep.Look(ref installedModules, "installedTowerModules", this);
+        ExposeControl();
         if (Scribe.mode != LoadSaveMode.LoadingVars)
             ExposeDistribution();
         if (Scribe.mode == LoadSaveMode.LoadingVars || legacyResearch != null)
@@ -120,7 +121,7 @@ public sealed partial class Building_EnergyTower
         _ => 1f
     };
 
-    private float WearFactor => (boosted ? 2f : 1f) * (Core switch
+    private float WearFactor => (Suppressing ? 5f : 1f) * (boosted ? 2f : 1f) * (Core switch
     {
         "Reinforced" => .65f,
         "Dual" => 1.5f,
@@ -130,7 +131,7 @@ public sealed partial class Building_EnergyTower
 
     internal float DailyWearAt(float value)
     {
-        if (Core == "Regulator" && !IsMaintenanceShutdown && currentHeatOutputPerSecond > 0f &&
+        if (!Suppressing && Core == "Regulator" && !IsMaintenanceShutdown && currentHeatOutputPerSecond > 0f &&
             currentHeatOutputPerSecond < MaxHeatOutputPerSecond * .6f)
             return -10f;
         return GetDailyMaintenanceDecayRate(value, MaintenanceDecayMultiplier);
@@ -153,6 +154,17 @@ public sealed partial class Building_EnergyTower
 
     private IEnumerable<Gizmo> ModuleCommands()
     {
+        if (Control == "Suppressor")
+            yield return new Command_Toggle
+            {
+                icon = Installed(3).def.uiIcon,
+                defaultLabel = TowerBlueprint.Label("Suppressor"),
+                defaultDesc = TowerBlueprint.Label("SuppressorHelp"),
+                isActive = () => Suppressing,
+                toggleAction = () => suppressorEnabled = !suppressorEnabled
+            };
+        if (Control == "Defence")
+            yield return SteamCommand();
         foreach (Gizmo command in DistributionCommands())
             yield return command;
         if (Boiler == "Pulverized")

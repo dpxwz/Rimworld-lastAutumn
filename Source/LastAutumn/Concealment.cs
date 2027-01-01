@@ -67,8 +67,9 @@ public sealed class LastAutumnConcealment : GameComponent
         }
     }
 
+    internal bool Suppressing => Current.Game?.GetComponent<LastAutumnCampaign>()?.Tower?.Suppressing == true;
     public float EffectiveHeatSignature =>
-        CurrentTowerHeatOutput + CurrentSteamHubHeatOutput * SteamHubHeatConcealmentMultiplier;
+        CurrentTowerHeatOutput * (Suppressing ? .5f : 1f) + CurrentSteamHubHeatOutput * SteamHubHeatConcealmentMultiplier;
 
     public float NaturalRecoveryMultiplier => KingdomGoodwillPenalties.ConcealmentNaturalRecoveryMultiplier;
     public float EffectiveMaxNaturalRecoveryPerDay => MaxNaturalRecoveryPerDay * NaturalRecoveryMultiplier;
@@ -254,7 +255,7 @@ public sealed class GameCondition_Concealment : GameCondition
                 LastAutumnConcealment.ScenarioThreatPointsCap.ToString("F0"),
                 LastAutumnConcealment.FormatSignedPercent(tracker.DailyNaturalGain),
                 LastAutumnConcealment.FormatSignedPercent(-tracker.DailyHeatLoss),
-                tracker.CurrentTowerHeatOutput.ToString("0.#"),
+                tracker.CurrentTowerHeatOutput.ToString("0.#") + (tracker.Suppressing ? " × 50%" : ""),
                 tracker.CurrentSteamHubHeatOutput.ToString("0.#"),
                 LastAutumnConcealment.SteamHubHeatConcealmentMultiplier.ToString("0.#"),
                 tracker.EffectiveHeatSignature.ToString("0.#"),

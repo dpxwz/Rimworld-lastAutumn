@@ -61,6 +61,8 @@ public sealed partial class Building_EnergyTower : IThingHolder
         RefreshInstalledModules();
         if (chip.SlotIndex == 2)
             DistributionChanged();
+        if (chip.SlotIndex == 3)
+            suppressorEnabled = false;
         boosted &= Boiler == "Pulverized";
         ModulesChanged();
         return true;

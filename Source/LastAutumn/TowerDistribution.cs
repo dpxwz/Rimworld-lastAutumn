@@ -34,6 +34,7 @@ internal sealed class TowerReservoir : IHeatStorage
 
     public void BeginNetworkTick() => LastNetworkHeatFlowPerSecond = 0f;
     public float ApplyNaturalHeatLoss() => 0f;
+    public void SpendStoredFraction(float fraction) => stored -= stored * Mathf.Clamp01(fraction);
 
     public float ReceiveCharge(float amount)
     {

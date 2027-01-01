@@ -346,6 +346,33 @@ public sealed class HeatingNetwork : MapComponent
 
     internal void TowerRefitted(Building_EnergyTower changed) => MarkAffectedNetworks(changed);
 
+    internal float AvailableStoredHeat(Building_EnergyTower source)
+    {
+        RebuildChangedNetworks();
+        if (!nodeNetworks.TryGetValue(source, out var network))
+            return 0f;
+        float available = 0f;
+        foreach (var storage in network.Storages)
+            if (storage.MaxDischargeOutputThisSecond > 0f)
+                available += storage.StoredHeat;
+        return available;
+    }
+
+    // A steam blast is a one-off withdrawal. Revalidate all storage at firing
+    // time before bypassing ordinary per-second transfer limits.
+    internal bool TrySpendStoredHeat(Building_EnergyTower source, float cost)
+    {
+        float available = AvailableStoredHeat(source);
+        if (cost <= 0f || available < cost)
+            return false;
+        var network = nodeNetworks[source];
+        foreach (var storage in network.Storages)
+            if (storage.MaxDischargeOutputThisSecond > 0f)
+                storage.SpendStoredFraction(cost / available);
+        network.SnapshotTick = network.SnapshotFrame = -1;
+        return true;
+    }
+
     public bool IsConnected(Building_Radiator radiator) => IsConnected((Building_HeatingNode)radiator);
 
     public bool IsConnected(Building_HeatingNode node)
@@ -765,7 +792,7 @@ public sealed class HeatingNetwork : MapComponent
                     continue;
 
                 if (remainingAutoNeed <= 0f && energyTower.PowerHeatTarget <= 0 &&
-                    !energyTower.Flushing && !energyTower.RadialHeating)
+                    !energyTower.Flushing && !energyTower.RadialHeating && energyTower.RepairHeatRequest <= 0f)
                 {
                     energyTower.ResetCurrentOutput();
                     continue;

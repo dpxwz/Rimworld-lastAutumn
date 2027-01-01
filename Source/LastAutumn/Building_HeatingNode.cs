@@ -196,6 +196,7 @@ internal interface IHeatStorage
     float ApplyNaturalHeatLoss();
     float ReceiveCharge(float amount);
     float DischargeHeat(float amount);
+    void SpendStoredFraction(float fraction);
 }
 
 public abstract class Building_HeatStorage : Building_HeatingNode, IHeatStorage
@@ -224,4 +225,5 @@ public abstract class Building_HeatStorage : Building_HeatingNode, IHeatStorage
     public abstract float ApplyNaturalHeatLoss();
     public abstract float ReceiveCharge(float amount);
     public abstract float DischargeHeat(float amount);
+    public abstract void SpendStoredFraction(float fraction);
 }

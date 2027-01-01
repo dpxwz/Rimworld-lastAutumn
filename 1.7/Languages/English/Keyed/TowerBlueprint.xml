@@ -34,16 +34,27 @@
   <LA_Plan_Pump>High-pressure heat pump</LA_Plan_Pump>
   <LA_Plan_Flush>Steam flush unit</LA_Plan_Flush>
   <LA_Plan_FlushRule>Melts snow within 50 cells at up to 500 heat/s.</LA_Plan_FlushRule>
-  <LA_Plan_AutoRepair>Auto-service hub</LA_Plan_AutoRepair>
-  <LA_Plan_AutoRepairRule>Use steel and components for automatic upkeep</LA_Plan_AutoRepairRule>
-  <LA_Plan_Emergency>Emergency heat</LA_Plan_Emergency>
-  <LA_Plan_EmergencyRule>Delay shutdown at the cost of an overhaul</LA_Plan_EmergencyRule>
-  <LA_Plan_Suppressor>Heat suppressor</LA_Plan_Suppressor>
-  <LA_Plan_SuppressorRule>Reduce concealment loss from heating</LA_Plan_SuppressorRule>
-  <LA_Plan_Defence>Steam defence</LA_Plan_Defence>
-  <LA_Plan_DefenceRule>Release scalding steam that can hit allies</LA_Plan_DefenceRule>
-  <LA_Plan_Dawn>The Last Dawn</LA_Plan_Dawn>
-  <LA_Plan_DawnRule>Run at full overload for 24 hours, then shut down for rebuilding</LA_Plan_DawnRule>
+  <LA_Plan_AutoRepair>Automatic maintenance hub</LA_Plan_AutoRepair>
+  <LA_Plan_AutoRepairRule>Restores 1 maintenance per 1,000 heat, up to 150 heat/s.</LA_Plan_AutoRepairRule>
+  <LA_Plan_Emergency>Single-use fuse</LA_Plan_Emergency>
+  <LA_Plan_EmergencyRule>Consumed at 25 maintenance to restore the tower to 75.</LA_Plan_EmergencyRule>
+  <LA_Plan_Suppressor>Thermal signature suppression</LA_Plan_Suppressor>
+  <LA_Plan_SuppressorRule>When active, halves tower heat signature and multiplies wear by 5.</LA_Plan_SuppressorRule>
+  <LA_Plan_Defence>Steam defence matrix</LA_Plan_Defence>
+  <LA_Plan_DefenceRule>Unlocks a steam blast costing 120,000 heat with a 6-hour cooldown.</LA_Plan_DefenceRule>
+  <LA_Plan_NeedRadiator>Research a heat distribution module first</LA_Plan_NeedRadiator>
+  <LA_Plan_RepairStatus>Auto maintenance · {0} heat/s, target {1}</LA_Plan_RepairStatus>
+  <LA_Plan_FuseLabel>Energy tower fuse blown</LA_Plan_FuseLabel>
+  <LA_Plan_FuseText>The tower’s fuse restored maintenance to 75 and prevented a shutdown. The fuse was destroyed and the control slot is now empty.</LA_Plan_FuseText>
+  <LA_Plan_SuppressorHelp>Halves this tower’s heat signature at five times the maintenance decay. Suspends low-load core regeneration. Actual output and steam hub signatures are unchanged. Concealment does not affect scripted whiteout waves.</LA_Plan_SuppressorHelp>
+  <LA_Plan_SteamRelease>High-pressure steam release</LA_Plan_SteamRelease>
+  <LA_Plan_SteamHelp>Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Hits all outdoor pawns including allies. Walls, rock and closed doors block steam. Cooldown 6 hours.</LA_Plan_SteamHelp>
+  <LA_Plan_SteamBalance>Available heat {0} − {1} = {2} heat</LA_Plan_SteamBalance>
+  <LA_Plan_SteamCooldown>Ready in {0}</LA_Plan_SteamCooldown>
+  <LA_Plan_SteamShutdown>Tower shut down for maintenance.</LA_Plan_SteamShutdown>
+  <LA_Plan_SteamShort>Insufficient stored heat on this network.</LA_Plan_SteamShort>
+  <LA_Plan_SteamWarning>Warning! Non-hostile pawns in the blast area.</LA_Plan_SteamWarning>
+  <LA_Plan_SteamUnavailable>Steam release failed. Check the module, shutdown, cooldown and stored heat.</LA_Plan_SteamUnavailable>
   <LA_Plan_Points>Module RP {0} (+{1}/day)</LA_Plan_Points>
   <LA_Plan_PointHelp>Every 10,000 heat produced earns 1 point, including heat diverted to power. The daily estimate uses current production. Only these points can unlock modules.</LA_Plan_PointHelp>
   <LA_Plan_Research>Module research rate</LA_Plan_Research>
