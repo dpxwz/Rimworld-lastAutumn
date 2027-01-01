@@ -11,10 +11,13 @@ public sealed partial class Building_EnergyTower
     private const float HeatPerMaintenance = 1000f;
     private const float MaxRepairHeat = 150f;
     private const float SteamCost = 120000f;
-    private const int SteamRadius = 50;
+    private const int SteamRadius = 100;
+    private const float SteamArcDegrees = 30f;
+    private static readonly float SteamHalfAngleCosSquared = Mathf.Pow(Mathf.Cos(SteamArcDegrees * .5f * Mathf.Deg2Rad), 2f);
     private const int SteamWarmup = 120;
     private const int SteamTravel = 60;
     private const int SteamHits = 4;
+    private static readonly List<IntVec3>[] SteamRings = BuildSteamRings();
     private float repairHeat;
     private bool suppressorEnabled;
     private int steamReadyTick;
@@ -79,6 +82,25 @@ public sealed partial class Building_EnergyTower
     private static string SteamBalance(float stored) => "LA_Plan_SteamBalance".Translate(
         stored.ToString("N0"), SteamCost.ToString("N0"), Mathf.Max(0f, stored - SteamCost).ToString("N0"));
 
+    // GenRadial's table ends before 100 cells. Bucket each offset once by
+    // arrival tick so the preview and the wave cover the same complete disc.
+    private static List<IntVec3>[] BuildSteamRings()
+    {
+        var rings = new List<IntVec3>[SteamTravel];
+        for (int i = 0; i < rings.Length; i++)
+            rings[i] = new List<IntVec3>();
+        for (int z = -SteamRadius; z <= SteamRadius; z++)
+        for (int x = -SteamRadius; x <= SteamRadius; x++)
+        {
+            var offset = new IntVec3(x, 0, z);
+            if (offset == IntVec3.Zero || offset.LengthHorizontalSquared > SteamRadius * SteamRadius)
+                continue;
+            int tick = Mathf.CeilToInt(offset.LengthHorizontal * SteamTravel / SteamRadius) - 1;
+            rings[tick].Add(offset);
+        }
+        return rings;
+    }
+
     private void AimSteam()
     {
         var bands = new[] { new List<IntVec3>(), new List<IntVec3>(), new List<IntVec3>() };
@@ -101,11 +123,11 @@ public sealed partial class Building_EnergyTower
                 friendly = false;
                 foreach (var band in bands)
                     band.Clear();
-                int count = GenRadial.NumCellsInRadius(SteamRadius);
-                for (int i = 1; i < count; i++)
+                IntVec3 direction = last - Position;
+                foreach (var ring in SteamRings)
+                foreach (IntVec3 offset in ring)
                 {
-                    IntVec3 offset = GenRadial.RadialPattern[i];
-                    if (!SteamReaches(offset, last - Position))
+                    if (!SteamReaches(offset, direction))
                         continue;
                     IntVec3 cell = Position + offset;
                     bands[Mathf.Min(2, (int)(offset.LengthHorizontal * 3 / SteamRadius))].Add(cell);
@@ -151,7 +173,7 @@ public sealed partial class Building_EnergyTower
     {
         float dot = offset.x * direction.x + offset.z * direction.z;
         if (offset.LengthHorizontalSquared > SteamRadius * SteamRadius ||
-            dot <= 0f || dot * dot < .75f * offset.LengthHorizontalSquared * direction.LengthHorizontalSquared)
+            dot <= 0f || dot * dot < SteamHalfAngleCosSquared * offset.LengthHorizontalSquared * direction.LengthHorizontalSquared)
             return false;
         IntVec3 cell = Position + offset;
         return cell.InBounds(Map) && !this.OccupiedRect().Contains(cell) &&
@@ -177,11 +199,10 @@ public sealed partial class Building_EnergyTower
             FleckMaker.ThrowFireGlow(DrawPos, Map, 3f);
         if (age < SteamTravel)
         {
-            int first = GenRadial.NumCellsInRadius(SteamRadius * age / (float)SteamTravel);
-            int end = GenRadial.NumCellsInRadius(SteamRadius * (age + 1) / (float)SteamTravel);
-            for (int i = first; i < end; i++)
+            var ring = SteamRings[age];
+            for (int i = 0; i < ring.Count; i++)
             {
-                IntVec3 offset = GenRadial.RadialPattern[i];
+                IntVec3 offset = ring[i];
                 if (!SteamReaches(offset, steamDirection))
                     continue;
                 IntVec3 cell = Position + offset;

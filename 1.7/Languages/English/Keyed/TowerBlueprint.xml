@@ -48,7 +48,7 @@
   <LA_Plan_FuseText>The tower’s fuse restored maintenance to 75 and prevented a shutdown. The fuse was destroyed and the control slot is now empty.</LA_Plan_FuseText>
   <LA_Plan_SuppressorHelp>Halves this tower’s heat signature at five times the maintenance decay. Suspends low-load core regeneration. Actual output and steam hub signatures are unchanged. Concealment does not affect scripted whiteout waves.</LA_Plan_SuppressorHelp>
   <LA_Plan_SteamRelease>High-pressure steam release</LA_Plan_SteamRelease>
-  <LA_Plan_SteamHelp>Unlocks high-pressure steam release. Aim a 60° cone extending 50 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Steam passes through all obstacles and hits allies as well as enemies. Only indoor pawns within the cone are protected. Cooldown 6 hours.</LA_Plan_SteamHelp>
+  <LA_Plan_SteamHelp>Unlocks high-pressure steam release. Aim a 30° cone extending 100 cells. Spends 120,000 stored heat from this network. After 2 seconds of buildup, steam travels for 1 second. Deals 60 to 12 total burn damage with distance in 4 hits at 25% heat penetration. Steam passes through all obstacles and hits allies as well as enemies. Only indoor pawns within the cone are protected. Cooldown 6 hours.</LA_Plan_SteamHelp>
   <LA_Plan_SteamBalance>Available heat {0} − {1} = {2} heat</LA_Plan_SteamBalance>
   <LA_Plan_SteamCooldown>Ready in {0}</LA_Plan_SteamCooldown>
   <LA_Plan_SteamShutdown>Tower shut down for maintenance.</LA_Plan_SteamShutdown>
